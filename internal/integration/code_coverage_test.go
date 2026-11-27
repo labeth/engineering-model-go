@@ -25,11 +25,7 @@ func TestPaymentsExampleReportsCodeCoverage(t *testing.T) {
 	t.Setenv(composition.LockEnv, composition.LockModeCheck)
 	t.Setenv(composition.ModuleCacheEnv, composition.ModuleCacheReuse)
 	manifest := filepath.Join("examples", "payments-engineering-sample", "engmod.yml")
-	bundle, err := engmodel.LoadBundle(manifest)
-	if err != nil {
-		t.Fatal(err)
-	}
-	_, diags, err := engmodel.BuildTraceMatrixFromFiles(manifest, bundle.RequirementsPath, filepath.Dir(manifest))
+	_, diags, err := engmodel.BuildTraceMatrixFromFiles(manifest, filepath.Dir(manifest))
 	if err != nil {
 		t.Fatal(err)
 	}

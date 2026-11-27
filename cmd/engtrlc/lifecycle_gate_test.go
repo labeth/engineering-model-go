@@ -19,7 +19,7 @@ func TestRunRefusesModelWithoutLifecycle(t *testing.T) {
 	manifest := testutil.NoLifecycleModel(t)
 	out := filepath.Join(t.TempDir(), "trlc")
 	var stdout, stderr bytes.Buffer
-	code := run([]string{"--model", manifest, "--requirements", filepath.Join(filepath.Dir(manifest), "model", "requirements.yml"), "--out-dir", out}, &stdout, &stderr)
+	code := run([]string{"--model", manifest, "--out-dir", out}, &stdout, &stderr)
 	testutil.AssertRefusesWithFix(t, code, stdout.String()+stderr.String())
 	if _, err := os.Stat(out); err == nil {
 		t.Errorf("a refused model created the output directory %s", out)

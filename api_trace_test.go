@@ -52,7 +52,7 @@ func codeFindings(diagnostics []engmodel.Diagnostic) map[string]string {
 func TestBuildTraceMatrixFromFilesRowsOrphansAndFindings(t *testing.T) {
 	dir := childAReleased(t)
 	writeFile(t, filepath.Join(dir, "src", "more.go"), "// ENGMODEL-OWNER-UNIT: FU-ENCODER\npackage src\n\n// TRLC-LINKS: REQ-A-002, REQ-A-404\nfunc More() {}\n")
-	matrix, diagnostics, err := engmodel.BuildTraceMatrixFromFiles(filepath.Join(dir, "engmod.yml"), filepath.Join(dir, "model", "requirements.yml"), dir)
+	matrix, diagnostics, err := engmodel.BuildTraceMatrixFromFiles(filepath.Join(dir, "engmod.yml"), dir)
 	if err != nil {
 		t.Fatal(err)
 	}

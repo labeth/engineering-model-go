@@ -10,14 +10,14 @@ import (
 	"testing"
 )
 
-// schemaVersion is required in the design and workspace documents as well
+// schemaVersion is required in the workspace document as well
 // (ADR-EMG-061): the CUE schema declares it required, and because the schema
-// value is the constant 3 CUE fills it in, so the loaders reject a missing
+// value is the constant 3 CUE fills it in, so the loader rejects a missing
 // one on the decoded document, with the remedy in the error.
-// Mutation: dropping the EffectiveSchemaVersion call of LoadDesign or
-// LoadWorkspace accepts the document without schemaVersion.
+// Mutation: dropping the EffectiveSchemaVersion call of LoadWorkspace
+// accepts the document without schemaVersion.
 // TRLC-LINKS: REQ-EMG-044, REQ-EMG-046, REQ-EMG-125
-func TestSchemaVersionIsRequiredInDesignAndWorkspaceDocuments(t *testing.T) {
+func TestSchemaVersionIsRequiredInTheWorkspaceDocument(t *testing.T) {
 	dir := t.TempDir()
 	write := func(name, content string) string {
 		path := filepath.Join(dir, name)
@@ -26,12 +26,7 @@ func TestSchemaVersionIsRequiredInDesignAndWorkspaceDocuments(t *testing.T) {
 		}
 		return path
 	}
-	_, err := LoadDesign(write("design-without.yml", "design: {}\n"))
-	requireMissingSchemaVersion(t, "design without schemaVersion", err)
-	if _, err := LoadDesign(write("design-with.yml", "schemaVersion: 3\ndesign: {}\n")); err != nil {
-		t.Errorf("design with schemaVersion 3: %v", err)
-	}
-	_, err = LoadWorkspace(write("workspace-without.yml", "replacements: []\n"))
+	_, err := LoadWorkspace(write("workspace-without.yml", "replacements: []\n"))
 	requireMissingSchemaVersion(t, "workspace without schemaVersion", err)
 	if _, err := LoadWorkspace(write("workspace-with.yml", "schemaVersion: 3\nreplacements: []\n")); err != nil {
 		t.Errorf("workspace with schemaVersion 3: %v", err)

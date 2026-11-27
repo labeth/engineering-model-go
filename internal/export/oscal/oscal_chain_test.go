@@ -32,7 +32,6 @@ func TestGenerateOSCALAssessmentPlanFromFile_PaymentsSample(t *testing.T) {
 func TestGenerateOSCALAssessmentResultsFromFile_PaymentsSample(t *testing.T) {
 	const lastModified = "2026-09-19T00:00:00Z"
 	res, err := GenerateAssessmentResultsFromFile(filepath.Join("examples", "payments-engineering-sample", "engmod.yml"), AROptions{
-		RequirementsPath: filepath.Join("examples", "payments-engineering-sample", "model", "requirements.yml"),
 		CodeRoot:         filepath.Join("examples", "payments-engineering-sample", "src"),
 		LastModified:     lastModified,
 	})

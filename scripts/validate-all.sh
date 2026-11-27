@@ -116,13 +116,13 @@ section "Generation gates (engdoc 0 errors, engtrace 0 dangling) + regeneration"
 for entry in "${MODELS[@]}"; do
   name="${entry%%|*}"; dir="${entry#*|}"; g="$dir/generated"
   mkdir -p "$g"
-  if go run ./cmd/engdoc --model "$dir/engmod.yml" --requirements "$dir/model/requirements.yml" \
-       --design "$dir/model/views.yml" --out "$g/ARCHITECTURE.adoc" --decisions-out "$g/DECISIONS.adoc" 2>"$log_dir/$name.engdoc.err"; then
+  if go run ./cmd/engdoc --model "$dir/engmod.yml" \
+       --out "$g/ARCHITECTURE.adoc" --decisions-out "$g/DECISIONS.adoc" 2>"$log_dir/$name.engdoc.err"; then
     echo "  ok   engdoc   $name"
   else
     echo "  FAIL engdoc   $name"; grep -E '\[error\]' "$log_dir/$name.engdoc.err" | sed 's/^/         /' | head; fail=1
   fi
-  if go run ./cmd/engtrace --model "$dir/engmod.yml" --requirements "$dir/model/requirements.yml" \
+  if go run ./cmd/engtrace --model "$dir/engmod.yml" \
        --out "$g/TRACE-MATRIX.json" 2>"$log_dir/$name.engtrace.err"; then
     echo "  ok   engtrace $name"
   else
@@ -138,7 +138,7 @@ for entry in "${MODELS[@]}"; do
 
 done
 
-go run ./cmd/engoscal --model engmod.yml --requirements model/requirements.yml --code-root . \
+go run ./cmd/engoscal --model engmod.yml --code-root . \
   --profile-out generated/ARCHITECTURE.profile.json \
   --ssp-out generated/ARCHITECTURE.ssp.json \
   --ap-out generated/ARCHITECTURE.ap.json \
@@ -148,7 +148,7 @@ go run ./cmd/engoscal --model engmod.yml --requirements model/requirements.yml -
   --ap-href ./ARCHITECTURE.ap.json \
   --ssp-href ./ARCHITECTURE.ssp.json \
   --last-modified 2026-09-19T00:00:00Z >/dev/null
-go run ./cmd/engoscal --model engmod.yml --requirements model/requirements.yml \
+go run ./cmd/engoscal --model engmod.yml \
   --ar-out generated/compliance/OSCAL-ASSESSMENT-RESULTS.json \
   --ap-href ./ASSESSMENT-PLAN.json \
   --last-modified 2026-09-19T00:00:00Z >/dev/null

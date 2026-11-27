@@ -12,11 +12,11 @@ import (
 )
 
 // tierGapInput is what the tier gap of a model is computed from.
-type tierGapInput struct{ manifest, requirements, codeRoot string }
+type tierGapInput struct{ manifest, codeRoot string }
 
 // gap computes the gap to the target tier.
 func (in tierGapInput) gap(target string) (engmodel.TierGapReport, error) {
-	return engmodel.TierGapFromFiles(engmodel.TraceFiles{ModelPath: in.manifest, RequirementsPath: in.requirements, CodeRoot: in.codeRoot}, target)
+	return engmodel.TierGapFromFiles(engmodel.TraceFiles{ModelPath: in.manifest, CodeRoot: in.codeRoot}, target)
 }
 
 // TierGap for the payments example at tier mvp and target product lists
@@ -27,7 +27,7 @@ func (in tierGapInput) gap(target string) (engmodel.TierGapReport, error) {
 func TestTierGapListsWhatTheTargetRequires(t *testing.T) {
 	dir := copyExample(t, "payments-engineering-sample")
 	manifest := setLifecycle(t, dir, "mvp")
-	in := tierGapInput{manifest: manifest, requirements: filepath.Join(dir, "model", "requirements.yml"), codeRoot: dir}
+	in := tierGapInput{manifest: manifest, codeRoot: dir}
 	gap, err := in.gap(engmodel.TierProduct)
 	if err != nil {
 		t.Fatal(err)
@@ -78,7 +78,7 @@ func assertBlockingFindings(t *testing.T, gap engmodel.TierGapReport) {
 // assertEngtraceTierGap checks that engtrace --tier-gap prints the same gap.
 func assertEngtraceTierGap(t *testing.T, in tierGapInput, gap engmodel.TierGapReport) {
 	t.Helper()
-	out, err := exec.Command("go", "run", "./cmd/engtrace", "--model", in.manifest, "--requirements", in.requirements, "--code-root", in.codeRoot, "--tier-gap", "product").Output()
+	out, err := exec.Command("go", "run", "./cmd/engtrace", "--model", in.manifest, "--code-root", in.codeRoot, "--tier-gap", "product").Output()
 	if err != nil {
 		t.Fatalf("engtrace --tier-gap: %v\n%s", err, out)
 	}
@@ -106,7 +106,7 @@ func assertDependenciesBelowTarget(t *testing.T) {
 	removeLifecycle(t, filepath.Join(root, "repos", "child-b")) // a dependency without a tier
 	system := filepath.Join(root, "repos", "system")
 	manifest := setLifecycle(t, system, "mvp")
-	gap, err := tierGapInput{manifest: manifest, requirements: filepath.Join(system, "model", "requirements.yml")}.gap(engmodel.TierProduct)
+	gap, err := tierGapInput{manifest: manifest}.gap(engmodel.TierProduct)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -125,7 +125,7 @@ func assertAviationRecordsBelowFloor(t *testing.T) {
 	t.Helper()
 	dal := copyExample(t, "dal-c-flight-control-sample")
 	manifest := setLifecycleWith(t, dal, lifecycleChoice{tier: "mvp", bundles: []string{"foundation", "safety"}})
-	gap, err := tierGapInput{manifest: manifest, requirements: filepath.Join(dal, "model", "requirements.yml"), codeRoot: dal}.gap(engmodel.TierProduct)
+	gap, err := tierGapInput{manifest: manifest, codeRoot: dal}.gap(engmodel.TierProduct)
 	if err != nil {
 		t.Fatal(err)
 	}

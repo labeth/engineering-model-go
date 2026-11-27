@@ -19,10 +19,8 @@ import (
 // TRLC-LINKS: REQ-EMG-003
 func TestGenerateAsciiDocFromFiles_EndToEnd(t *testing.T) {
 	modelPath := filepath.Join("examples", "payments-engineering-sample", "engmod.yml")
-	requirementsPath := filepath.Join("examples", "payments-engineering-sample", "model", "requirements.yml")
-	designPath := filepath.Join("examples", "payments-engineering-sample", "model", "views.yml")
 
-	res, err := GenerateFromFiles(FilePaths{Architecture: modelPath, Requirements: requirementsPath, Design: designPath}, Options{})
+	res, err := GenerateFromFile(modelPath, Options{})
 	if err != nil {
 		t.Fatalf("generate asciidoc failed: %v", err)
 	}
@@ -85,13 +83,9 @@ func TestGenerateAsciiDoc_DecisionsDocumentAndMainDocLinks(t *testing.T) {
 // TRLC-LINKS: REQ-EMG-014
 func TestEngdocCLI_EndToEnd(t *testing.T) {
 	modelPath := filepath.Join("examples", "payments-engineering-sample", "engmod.yml")
-	requirementsPath := filepath.Join("examples", "payments-engineering-sample", "model", "requirements.yml")
-	designPath := filepath.Join("examples", "payments-engineering-sample", "model", "views.yml")
 
 	cmd := exec.Command("go", "run", "./cmd/engdoc",
 		"--model", modelPath,
-		"--requirements", requirementsPath,
-		"--design", designPath,
 	)
 	cmd.Env = os.Environ() // includes the test's ENGMOD_AS_OF
 	out, err := cmd.CombinedOutput()
@@ -110,16 +104,12 @@ func TestEngdocCLI_EndToEnd(t *testing.T) {
 // TRLC-LINKS: REQ-EMG-014
 func TestEngdocCLI_DecisionsOut(t *testing.T) {
 	modelPath := testutil.AcceptedRepoModel(t)
-	requirementsPath := filepath.Join(filepath.Dir(modelPath), "model", "requirements.yml")
-	designPath := filepath.Join(filepath.Dir(modelPath), "model", "views.yml")
 	outDir := t.TempDir()
 	mainOut := filepath.Join(outDir, "ARCHITECTURE.adoc")
 	decisionsOut := filepath.Join(outDir, "DECISIONS.adoc")
 
 	cmd := exec.Command("go", "run", "./cmd/engdoc",
 		"--model", modelPath,
-		"--requirements", requirementsPath,
-		"--design", designPath,
 		"--out", mainOut,
 		"--decisions-out", decisionsOut,
 	)

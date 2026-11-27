@@ -54,11 +54,11 @@ type TraceOptions = trace.Options
 // model, validates trace integrity, and returns the matrix together with diagnostics.
 // TRLC-LINKS: REQ-EMG-028, REQ-EMG-030, REQ-EMG-050, REQ-EMG-051, REQ-EMG-198
 // ENGMODEL-LINKS: FU-ALLOCATION-TRACE, FU-MODEL-LOADER, FU-CODEMAP-INFERENCE, IF-GO-TRACE, DO-TRACE-MATRIX, DO-MODEL-DIAGNOSTICS, FLOW-GO-READ-MODEL
-func BuildTraceMatrixFromFiles(modelPath, requirementsPath, codeRoot string) (TraceMatrix, []Diagnostic, error) {
-	return trace.BuildFromFiles(modelPath, requirementsPath, codeRoot)
+func BuildTraceMatrixFromFiles(modelPath, codeRoot string) (TraceMatrix, []Diagnostic, error) {
+	return trace.BuildFromFiles(modelPath, codeRoot)
 }
 
-// TraceFiles are the model, requirements and code-root paths of a trace build.
+// TraceFiles are the model and code-root paths of a trace build.
 // ENGMODEL-LINKS: FU-ALLOCATION-TRACE, FU-MODEL-LOADER
 type TraceFiles = trace.FileRequest
 

@@ -37,7 +37,6 @@ type EvaluationResult struct {
 // ENGMODEL-LINKS: FU-GEMARA-EXPORTER, CTRL-TRACEABILITY-COVERAGE
 type FileInputs struct {
 	ArchitecturePath string
-	RequirementsPath string
 	CodeRoot         string
 }
 
@@ -60,21 +59,13 @@ func GenerateEvaluationLogFromFiles(in FileInputs, options Options) (EvaluationR
 	return GenerateEvaluationLog(bundle, bundle.Requirements, EvalRun{CodeRoot: in.CodeRoot, Options: options})
 }
 
-// loadEvaluationBundle loads the architecture, the optional requirements file
-// and the composition-enriched bundle of a *FromFiles generator.
+// loadEvaluationBundle loads the model and enriches it with the composition of a *FromFiles generator.
 // TRLC-LINKS: REQ-EMG-015
 // ENGMODEL-LINKS: FU-GEMARA-EXPORTER, CTRL-TRACEABILITY-COVERAGE
 func loadEvaluationBundle(in FileInputs) (model.Bundle, error) {
 	bundle, err := codescan.LoadBundle(in.ArchitecturePath)
 	if err != nil {
 		return model.Bundle{}, err
-	}
-	if strings.TrimSpace(in.RequirementsPath) != "" {
-		requirements, err := model.LoadRequirements(in.RequirementsPath)
-		if err != nil {
-			return model.Bundle{}, err
-		}
-		bundle.Requirements = requirements
 	}
 	return composition.EnrichBundleFromComposition(bundle, "architecture", "assurance", "compliance", "requirements")
 }

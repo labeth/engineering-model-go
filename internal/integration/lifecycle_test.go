@@ -207,7 +207,7 @@ func assertOrphansDeferredAtPoc(t *testing.T, dir string) {
 	if err != nil {
 		t.Fatalf("render at poc: %v", err)
 	}
-	_, traceDiags, err := engmodel.BuildTraceMatrixFromFiles(manifest, bundle.RequirementsPath, dir)
+	_, traceDiags, err := engmodel.BuildTraceMatrixFromFiles(manifest, dir)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -31,14 +31,12 @@ type Tool struct {
 type Server struct {
 	tools map[string]Tool
 
-	bundle           *model.Bundle
-	canonical        *model.CanonicalBundle
-	requirements     *model.RequirementsDocument
-	design           *model.DesignDocument
-	modelPath        string
-	requirementsPath string
-	designPath       string
-	repoRoot         string
+	bundle       *model.Bundle
+	canonical    *model.CanonicalBundle
+	requirements *model.RequirementsDocument
+	design       *model.DesignDocument
+	modelPath    string
+	repoRoot     string
 
 	indexOnce sync.Once
 	indexErr  error
@@ -217,7 +215,7 @@ func (s *Server) toolErrorResult(name string, err error) map[string]any {
 // ENGMODEL-LINKS: FU-MCP-SERVER, EVT-MCP-TOOL-CALL-RECEIVED
 // ENGMODEL-LINKS: TR-MCP-CALL-RELOADS, TR-MCP-CALL-SERVED
 func (s *Server) refreshModel() error {
-	if s.modelPath == "" && s.requirementsPath == "" && s.designPath == "" {
+	if s.modelPath == "" {
 		return nil
 	}
 	if s.modelFileFingerprint() == s.fingerprint {
@@ -334,7 +332,7 @@ func (s *Server) requirementEditPlan(reqID string) []map[string]any {
 		return []map[string]any{{"step": "check_requirement_id", "reason": "requirement was not found", "requirementId": reqID}}
 	}
 	steps := []map[string]any{
-		{"step": "update_requirement", "reason": "change the authored requirement text and appliesTo list first", "files": []string{s.requirementsPath}, "ids": []string{req.ID}},
+		{"step": "update_requirement", "reason": "change the authored requirement text and appliesTo list first", "files": []string{s.bundle.RequirementsPath}, "ids": []string{req.ID}},
 	}
 	if len(req.AppliesTo) > 0 {
 		steps = append(steps, map[string]any{"step": "review_model_entities", "reason": "requirement appliesTo entities define the design surface to inspect", "ids": req.AppliesTo})
@@ -380,20 +378,18 @@ func mapKeys[V any](in map[string]V) []string {
 // ENGMODEL-LINKS: FU-MCP-SERVER, DO-MCP-TOOL-RESULT, DEP-LOCAL-WORKSPACE, DEP-CI-PIPELINE
 func (s *Server) generationCommands() []map[string]any {
 	modelPath := s.modelPath
-	requirementsPath := s.requirementsPath
-	designPath := s.designPath
 	generatedDir := s.generatedDir()
 	codeRoot := s.repoRoot
 	if codeRoot == "" {
 		codeRoot = filepath.Dir(filepath.Dir(modelPath))
 	}
 	commands := []map[string]any{
-		{"id": "engdoc.asciidoc", "command": fmt.Sprintf("go run ./cmd/engdoc --model %s --requirements %s --design %s --code-root %s --out %s --decisions-out %s", shellPath(modelPath), shellPath(requirementsPath), shellPath(designPath), shellPath(codeRoot), shellPath(filepath.Join(generatedDir, "ARCHITECTURE.adoc")), shellPath(filepath.Join(generatedDir, "DECISIONS.adoc"))), "outputs": []string{filepath.Join(generatedDir, "ARCHITECTURE.adoc"), filepath.Join(generatedDir, "DECISIONS.adoc")}},
+		{"id": "engdoc.asciidoc", "command": fmt.Sprintf("go run ./cmd/engdoc --model %s --code-root %s --out %s --decisions-out %s", shellPath(modelPath), shellPath(codeRoot), shellPath(filepath.Join(generatedDir, "ARCHITECTURE.adoc")), shellPath(filepath.Join(generatedDir, "DECISIONS.adoc"))), "outputs": []string{filepath.Join(generatedDir, "ARCHITECTURE.adoc"), filepath.Join(generatedDir, "DECISIONS.adoc")}},
 		{"id": "engdragon.threatdragon", "command": fmt.Sprintf("go run ./cmd/engdragon --model %s --format threat-dragon-v2 --out %s", shellPath(modelPath), shellPath(filepath.Join(generatedDir, "threat-dragon-v2.json"))), "outputs": []string{filepath.Join(generatedDir, "threat-dragon-v2.json")}},
 		{"id": "engdragon.openotm", "command": fmt.Sprintf("go run ./cmd/engdragon --model %s --format open-otm --out %s", shellPath(modelPath), shellPath(filepath.Join(generatedDir, "open-threat-model.json"))), "outputs": []string{filepath.Join(generatedDir, "open-threat-model.json")}},
 		{"id": "engstruct", "command": fmt.Sprintf("go run ./cmd/engstruct --model %s --out %s", shellPath(modelPath), shellPath(filepath.Join(generatedDir, "STRUCTURIZR.dsl"))), "outputs": []string{filepath.Join(generatedDir, "STRUCTURIZR.dsl")}},
-		{"id": "engtrlc", "command": fmt.Sprintf("go run ./cmd/engtrlc --model %s --requirements %s --out-dir %s", shellPath(modelPath), shellPath(requirementsPath), shellPath(filepath.Join(generatedDir, "trlc"))), "outputs": []string{filepath.Join(generatedDir, "trlc", "model.rsl"), filepath.Join(generatedDir, "trlc", "requirements.trlc")}},
-		{"id": "engoscal", "command": fmt.Sprintf("go run ./cmd/engoscal --model %s --requirements %s --code-root %s --ssp-out %s --ar-out %s --poam-out %s", shellPath(modelPath), shellPath(requirementsPath), shellPath(codeRoot), shellPath(filepath.Join(generatedDir, "ARCHITECTURE.ssp.json")), shellPath(filepath.Join(generatedDir, "ARCHITECTURE.ar.json")), shellPath(filepath.Join(generatedDir, "ARCHITECTURE.poam.json"))), "outputs": []string{filepath.Join(generatedDir, "ARCHITECTURE.ssp.json"), filepath.Join(generatedDir, "ARCHITECTURE.ar.json"), filepath.Join(generatedDir, "ARCHITECTURE.poam.json")}},
+		{"id": "engtrlc", "command": fmt.Sprintf("go run ./cmd/engtrlc --model %s --out-dir %s", shellPath(modelPath), shellPath(filepath.Join(generatedDir, "trlc"))), "outputs": []string{filepath.Join(generatedDir, "trlc", "model.rsl"), filepath.Join(generatedDir, "trlc", "requirements.trlc")}},
+		{"id": "engoscal", "command": fmt.Sprintf("go run ./cmd/engoscal --model %s --code-root %s --ssp-out %s --ar-out %s --poam-out %s", shellPath(modelPath), shellPath(codeRoot), shellPath(filepath.Join(generatedDir, "ARCHITECTURE.ssp.json")), shellPath(filepath.Join(generatedDir, "ARCHITECTURE.ar.json")), shellPath(filepath.Join(generatedDir, "ARCHITECTURE.poam.json"))), "outputs": []string{filepath.Join(generatedDir, "ARCHITECTURE.ssp.json"), filepath.Join(generatedDir, "ARCHITECTURE.ar.json"), filepath.Join(generatedDir, "ARCHITECTURE.poam.json")}},
 	}
 	for _, view := range s.bundle.Architecture.Views {
 		out := filepath.Join(generatedDir, view.ID+".mmd")

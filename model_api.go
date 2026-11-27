@@ -204,20 +204,6 @@ func LoadBundle(manifestPath string) (Bundle, error) {
 	return model.LoadBundle(manifestPath)
 }
 
-// LoadRequirements reads a single requirements document.
-// ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
-// TRLC-LINKS: REQ-EMG-001, REQ-EMG-044, REQ-EMG-046
-func LoadRequirements(path string) (RequirementsDocument, error) {
-	return model.LoadRequirements(path)
-}
-
-// LoadDesign reads a single design document.
-// ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
-// TRLC-LINKS: REQ-EMG-001, REQ-EMG-044, REQ-EMG-046
-func LoadDesign(path string) (DesignDocument, error) {
-	return model.LoadDesign(path)
-}
-
 // LoadCanonicalBundle loads the manifest at manifestPath and projects it into
 // the canonical semantic model; projection errors are returned as an error.
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-CANONICAL-SEMANTIC-MODEL

@@ -112,11 +112,7 @@ func (d disclosure) assertGemara(t *testing.T, r fixtureRepo) {
 func (d disclosure) assertMCP(t *testing.T, r fixtureRepo) {
 	t.Helper()
 	dir := filepath.Join(r.root, "repos", r.name)
-	server := mcpModel{
-		architecture: filepath.Join(dir, "engmod.yml"),
-		requirements: filepath.Join(dir, "model", "requirements.yml"),
-		design:       filepath.Join(dir, "model", "views.yml"),
-	}
+	server := mcpModel{architecture: filepath.Join(dir, "engmod.yml")}
 	for _, call := range []struct {
 		tool string
 		args map[string]any

@@ -270,11 +270,11 @@ requirements:
 
 func assertAppliedNotes(t *testing.T, target string) {
 	t.Helper()
-	after, err := model.LoadRequirements(target)
+	bundle, err := model.LoadBundle(filepath.Join(filepath.Dir(filepath.Dir(target)), "engmod.yml"))
 	if err != nil {
 		t.Fatalf("load applied requirements: %v", err)
 	}
-	if got := after.Requirements[0].Notes; got != "Applied." {
+	if got := bundle.Requirements.Requirements[0].Notes; got != "Applied." {
 		t.Fatalf("notes = %q, want Applied.", got)
 	}
 }

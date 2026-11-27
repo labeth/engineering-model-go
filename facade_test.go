@@ -82,9 +82,9 @@ func facadePackages1() []implPackage {
 		{dir: filepath.Join("internal", "generate")},
 		{dir: filepath.Join("internal", "asciidoc"), rootName: map[string]string{
 			"Options": "AsciiDocOptions", "Result": "AsciiDocResult",
-			"Generate": "GenerateAsciiDoc", "GenerateFromFiles": "GenerateAsciiDocFromFiles",
-			// the request structs of Generate and GenerateFromFiles.
-			"Inputs": "AsciiDocInputs", "FilePaths": "AsciiDocFiles",
+			"Generate": "GenerateAsciiDoc", "GenerateFromFile": "GenerateAsciiDocFromFile",
+			// the request struct of Generate.
+			"Inputs": "AsciiDocInputs",
 		}},
 		{dir: filepath.Join("internal", "composition"), internalOnly: []string{
 			// used by internal/asciidoc and internal/trace.

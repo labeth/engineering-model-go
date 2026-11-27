@@ -44,7 +44,6 @@ type oscalArgs struct {
 	importProfile string
 	systemName    string
 	systemDesc    string
-	reqPath       string
 	codeRoot      string
 	apHref        string
 	sspHref       string
@@ -66,7 +65,6 @@ func parseArgs() *oscalArgs {
 	flag.StringVar(&a.importProfile, "import-profile-href", "", "optional packaged aggregate profile href emitted by the SSP")
 	flag.StringVar(&a.systemName, "system-name", "", "optional SSP system-name override")
 	flag.StringVar(&a.systemDesc, "system-description", "", "optional SSP description override")
-	flag.StringVar(&a.reqPath, "requirements", "", "optional requirements YAML path for assessment-results generation")
 	flag.StringVar(&a.codeRoot, "code-root", "", "optional source tree root for verification/code inference in assessment-results")
 	flag.StringVar(&a.apHref, "ap-href", "", "optional assessment plan href for assessment-results import-ap")
 	flag.StringVar(&a.sspHref, "ssp-href", "", "optional SSP href for POA&M import-ssp")
@@ -244,7 +242,6 @@ func (a *oscalArgs) generateAP() (generated, error) {
 func (a *oscalArgs) generateAR() (generated, error) {
 	res, err := engmodel.GenerateOSCALAssessmentResultsFromFile(a.modelPath, engmodel.OSCALAROptions{
 		AssessmentPlanHref: strings.TrimSpace(a.apHref),
-		RequirementsPath:   strings.TrimSpace(a.reqPath),
 		CodeRoot:           strings.TrimSpace(a.codeRoot),
 		ProfileHref:        strings.TrimSpace(a.profile),
 		CatalogHref:        strings.TrimSpace(a.catalog),

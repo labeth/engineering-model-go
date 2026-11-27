@@ -155,7 +155,7 @@ Model: `LoadBundle`, `LoadCanonicalBundle`, `NewCanonicalBundle`,
 Primary entry points:
 - `GenerateFromFile(architecturePath, viewID)`
 - `Generate(bundle, viewID)`
-- `GenerateAsciiDocFromFiles(AsciiDocFiles{Architecture, Requirements, Design}, options)`
+- `GenerateAsciiDocFromFile(manifestPath, options)`
 - `GenerateStructurizrDSLFromFile(architecturePath)`
 - `ProjectSemanticModel(bundle)`
 - `GenerateSysMLV2FromFile(architecturePath)`
@@ -176,9 +176,9 @@ customer-supplied opaque objective references. See
 - `GenerateSysMLV2Projection(semanticModel)`
 - `SysMLV2Coverage()`
 - `GenerateThreatModelExportFromFile(architecturePath, options)`
-- `GenerateTRLCRequirementsFromFile(requirementsPath, options)`
+- `GenerateTRLCRequirementsFromFile(manifestPath, options)`
 - `GenerateLobsterActivityTraceFromDir(testsDir, options)`
-- `BuildTraceMatrixFromFiles(architecturePath, requirementsPath, options)`
+- `BuildTraceMatrixFromFiles(manifestPath, codeRoot)`
 
 Example:
 
@@ -505,8 +505,6 @@ Generate architecture AsciiDoc:
 ```bash
 go run ./cmd/engdoc \
   --model examples/payments-engineering-sample/engmod.yml \
-  --requirements examples/payments-engineering-sample/model/requirements.yml \
-  --design examples/payments-engineering-sample/model/views.yml \
   --code-root ./src \
   --view VIEW-ARCHITECTURE-INTENT \
   --view VIEW-TRACEABILITY \
@@ -533,7 +531,6 @@ Generate the machine-readable traceability matrix:
 ```bash
 go run ./cmd/engtrace \
   --model examples/payments-engineering-sample/engmod.yml \
-  --requirements examples/payments-engineering-sample/model/requirements.yml \
   --code-root examples/payments-engineering-sample/src \
   --format json \
   --out examples/payments-engineering-sample/generated/TRACE-MATRIX.json
@@ -707,7 +704,7 @@ projection.
 Generate TRLC requirements package:
 
 ```bash
-go run ./cmd/engtrlc --model examples/payments-engineering-sample/engmod.yml --requirements examples/payments-engineering-sample/model/requirements.yml --out-dir examples/payments-engineering-sample/generated/trlc --package PaymentsRequirements
+go run ./cmd/engtrlc --model examples/payments-engineering-sample/engmod.yml --out-dir examples/payments-engineering-sample/generated/trlc --package PaymentsRequirements
 ```
 
 Generate LOBSTER activity trace from tests:
@@ -1648,7 +1645,6 @@ Full chain:
 ```bash
 go run ./cmd/engoscal \
   --model examples/payments-engineering-sample/engmod.yml \
-  --requirements examples/payments-engineering-sample/model/requirements.yml \
   --code-root examples/payments-engineering-sample/src \
   --profile examples/payments-engineering-sample/oscal/profile-nist-800-53-low.json \
   --catalog examples/payments-engineering-sample/oscal/catalog-nist-800-53-rev5-subset.json \
@@ -1693,7 +1689,6 @@ Generate the catalogs and logs:
 ```bash
 go run ./cmd/enggemara \
   --model examples/payments-engineering-sample/engmod.yml \
-  --requirements examples/payments-engineering-sample/model/requirements.yml \
   --out-dir examples/payments-engineering-sample/generated/gemara \
   --version 1.0.0 --date 2026-06-26T00:00:00Z
 ```
@@ -1702,7 +1697,7 @@ Optionally emit OSCAL via the Gemara SDK bridge (additive; the hand-written OSCA
 SSP/AR/POA&M under `engoscal` are retained):
 
 ```bash
-go run ./cmd/enggemara --model <engmod.yml> --requirements <model/requirements.yml> \
+go run ./cmd/enggemara --model <engmod.yml> \
   --out-dir <dir> \
   --oscal-catalog-out <dir>/oscal-catalog.json \
   --oscal-ar-out <dir>/oscal-ar.json

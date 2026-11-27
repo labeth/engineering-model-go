@@ -24,10 +24,8 @@ func TestCompositionAndTraceMatrixTools(t *testing.T) {
 	initResp := rpcCall(t, s, map[string]any{
 		"jsonrpc": "2.0", "id": 1, "method": "initialize",
 		"params": map[string]any{"initializationOptions": map[string]any{
-			"modelPath":        filepath.Join(base, "engmod.yml"),
-			"requirementsPath": filepath.Join(base, "model", "requirements.yml"),
-			"designPath":       filepath.Join(base, "model", "views.yml"),
-			"repoRoot":         base,
+			"modelPath": filepath.Join(base, "engmod.yml"),
+			"repoRoot":  base,
 		}},
 	})
 	if initResp["error"] != nil {

@@ -402,7 +402,7 @@ func TestVerificationToolsReportFormalErrorWhenMatrixFails(t *testing.T) {
 	s := formalMCPServer(t, formalMCPEntry{req: "REQ-PAYMENTS-001", invariant: "INV-F-1", status: "fail", machine: "SM-ONE"})
 	// Break only the matrix build: the fingerprint is refreshed so the tool call
 	// does not reload the model (and fail there) first.
-	s.requirementsPath = filepath.Join(t.TempDir(), "missing-requirements.yml")
+	s.modelPath = filepath.Join(t.TempDir(), "engmod.yml")
 	s.fingerprint = s.modelFileFingerprint()
 
 	if _, err := s.formalGaps(); err == nil {

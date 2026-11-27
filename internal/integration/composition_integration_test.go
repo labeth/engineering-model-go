@@ -79,7 +79,7 @@ func assertAtlasAsciiDoc(t *testing.T, bundle model.Bundle) {
 
 func assertAtlasTrace(t *testing.T, manifest, requirementsPath string) {
 	t.Helper()
-	matrix, _, err := trace.BuildFromFiles(manifest, requirementsPath, "")
+	matrix, _, err := trace.BuildFromFiles(manifest, "")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -177,7 +177,7 @@ func TestRegistryDependencyPathsAreConfinedToTheModule(t *testing.T) {
 	assertNoSecret(t, res.Diagnostics)
 	assertEscapesRejected(t, res)
 	// The trace never reads the rejected dependency either.
-	_, traceDiags, err := trace.BuildFromFiles(filepath.Join(workspace, "engmod.yml"), filepath.Join(workspace, "model", "requirements.yml"), "")
+	_, traceDiags, err := trace.BuildFromFiles(filepath.Join(workspace, "engmod.yml"), "")
 	if err != nil {
 		t.Fatal(err)
 	}

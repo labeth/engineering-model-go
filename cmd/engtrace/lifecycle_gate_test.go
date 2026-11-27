@@ -2,7 +2,6 @@
 package main
 
 import (
-	"path/filepath"
 	"testing"
 
 	"github.com/labeth/engineering-model-go/internal/testutil"
@@ -15,6 +14,6 @@ import (
 // ENGMODEL-LINKS: FU-ALLOCATION-TRACE, FU-CLI-ORCHESTRATION
 func TestEngtraceRefusesModelWithoutLifecycle(t *testing.T) {
 	manifest := testutil.NoLifecycleModel(t)
-	code, stdout, stderr := testutil.RunMain(t, main, "--model", manifest, "--requirements", filepath.Join(filepath.Dir(manifest), "model", "requirements.yml"))
+	code, stdout, stderr := testutil.RunMain(t, main, "--model", manifest)
 	testutil.AssertRefusesWithFix(t, code, stdout+stderr)
 }

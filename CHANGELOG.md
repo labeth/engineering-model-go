@@ -8,6 +8,14 @@ semantic versioning.
 
 ### Changed
 
+- **Breaking: the requirements and the design come only from the manifest** (ADR-EMG-095). `engdoc` drops `--requirements` and
+  `--design`; `engtrace`, `engtrlc`, `engoscal` and `enggemara` drop `--requirements`; the MCP server ignores the
+  `requirementsPath` and `designPath` initialization options and has no mode without `modelPath`. In the Go API
+  `BuildTraceMatrixFromFiles(manifest, codeRoot)` loses the requirements path, `TraceFiles`, `GemaraFiles` and `OSCALAROptions`
+  lose `RequirementsPath`, `GenerateAsciiDocFromFiles(AsciiDocFiles{...}, o)` becomes `GenerateAsciiDocFromFile(manifest, o)`,
+  `GenerateTRLCRequirementsFromFile` takes the manifest (default package `requirements`), and `LoadRequirements` and `LoadDesign`
+  are removed. A second path to the same document could only ever name one file of it.
+
 - **The CUE schema has one file per model document** (`internal/model/schema/`): `manifest.cue` (engmod.yml), `workspace.cue`
   (engmod.work.yml), `catalog.cue`, `requirements.cue`, `architecture.cue`, `behavior.cue`, `assurance.cue`, `compliance.cue`,
   `views.cue`, `decisions.cue`, `aviation.cue` and `reqlinks.cue`, each with the types only that document uses; types shared by

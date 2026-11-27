@@ -40,10 +40,8 @@ func initializedServerWithDesign(t *testing.T) *Server {
 		"method":  "initialize",
 		"params": map[string]any{
 			"initializationOptions": map[string]any{
-				"modelPath":        filepath.Join(sample, "engmod.yml"),
-				"requirementsPath": filepath.Join(sample, "model", "requirements.yml"),
-				"designPath":       filepath.Join(sample, "model", "views.yml"),
-				"repoRoot":         filepath.Join("..", ".."),
+				"modelPath": filepath.Join(sample, "engmod.yml"),
+				"repoRoot":  filepath.Join("..", ".."),
 			},
 		},
 	})
@@ -596,9 +594,8 @@ func TestModelImplementationsReturnsLinkedSymbolsForFlowAndData(t *testing.T) {
 		"method":  "initialize",
 		"params": map[string]any{
 			"initializationOptions": map[string]any{
-				"modelPath":        filepath.Join("..", "..", "examples", "payments-engineering-sample", "engmod.yml"),
-				"requirementsPath": filepath.Join("..", "..", "examples", "payments-engineering-sample", "model", "requirements.yml"),
-				"repoRoot":         filepath.Join("..", ".."),
+				"modelPath": filepath.Join("..", "..", "examples", "payments-engineering-sample", "engmod.yml"),
+				"repoRoot":  filepath.Join("..", ".."),
 			},
 		},
 	})
@@ -640,9 +637,8 @@ func TestGraphSearchIncludesFlowsAndOtherModelEntities(t *testing.T) {
 		"method":  "initialize",
 		"params": map[string]any{
 			"initializationOptions": map[string]any{
-				"modelPath":        filepath.Join("..", "..", "examples", "payments-engineering-sample", "engmod.yml"),
-				"requirementsPath": filepath.Join("..", "..", "examples", "payments-engineering-sample", "model", "requirements.yml"),
-				"repoRoot":         filepath.Join("..", ".."),
+				"modelPath": filepath.Join("..", "..", "examples", "payments-engineering-sample", "engmod.yml"),
+				"repoRoot":  filepath.Join("..", ".."),
 			},
 		},
 	})
@@ -745,9 +741,8 @@ func initializedPaymentsServer(t *testing.T) *Server {
 		"method":  "initialize",
 		"params": map[string]any{
 			"initializationOptions": map[string]any{
-				"modelPath":        filepath.Join("..", "..", "examples", "payments-engineering-sample", "engmod.yml"),
-				"requirementsPath": filepath.Join("..", "..", "examples", "payments-engineering-sample", "model", "requirements.yml"),
-				"repoRoot":         filepath.Join("..", ".."),
+				"modelPath": filepath.Join("..", "..", "examples", "payments-engineering-sample", "engmod.yml"),
+				"repoRoot":  filepath.Join("..", ".."),
 			},
 		},
 	})

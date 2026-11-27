@@ -262,42 +262,6 @@ func aggregateComposition(input InputComposition) CompositionModel {
 	return out
 }
 
-// ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
-// TRLC-LINKS: REQ-EMG-001, REQ-EMG-044, REQ-EMG-046
-func LoadRequirements(path string) (RequirementsDocument, error) {
-	absPath, err := filepath.Abs(path)
-	if err != nil {
-		return RequirementsDocument{}, fmt.Errorf("resolve requirements path: %w", err)
-	}
-	var requirements RequirementsDocument
-	if err := decodeYAMLFile(absPath, &requirements); err != nil {
-		return RequirementsDocument{}, fmt.Errorf("decode requirements file: %w", err)
-	}
-	requirements.SchemaVersion, err = EffectiveSchemaVersion(requirements.SchemaVersion)
-	if err != nil {
-		return RequirementsDocument{}, fmt.Errorf("requirements schema: %w", err)
-	}
-	return requirements, nil
-}
-
-// ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
-// TRLC-LINKS: REQ-EMG-001, REQ-EMG-044, REQ-EMG-046
-func LoadDesign(path string) (DesignDocument, error) {
-	absPath, err := filepath.Abs(path)
-	if err != nil {
-		return DesignDocument{}, fmt.Errorf("resolve design path: %w", err)
-	}
-	var views ViewsDocument
-	if err := decodeYAMLFile(absPath, &views); err != nil {
-		return DesignDocument{}, fmt.Errorf("decode views file: %w", err)
-	}
-	views.SchemaVersion, err = EffectiveSchemaVersion(views.SchemaVersion)
-	if err != nil {
-		return DesignDocument{}, fmt.Errorf("views schema: %w", err)
-	}
-	return DesignDocument{SchemaVersion: views.SchemaVersion, Design: views.Design}, nil
-}
-
 // TRLC-LINKS: REQ-EMG-001, REQ-EMG-139
 func decodeYAMLFile(path string, out any) error {
 	b, err := os.ReadFile(path)

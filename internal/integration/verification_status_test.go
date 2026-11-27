@@ -49,16 +49,14 @@ assurance:
 	testutil.WriteFile(t, filepath.Join(dir, "state", "state.go"), "// ENGMODEL-OWNER-UNIT: FU-A\npackage state\n\n// TRLC-LINKS: REQ-CV-001\nfunc Decode() {}\n")
 	testutil.WriteFile(t, filepath.Join(dir, "state", "state_test.go"), "// ENGMODEL-OWNER-UNIT: FU-A\npackage state\n\nimport \"testing\"\n\n// TRLC-LINKS: REQ-CV-001\nfunc TestDecodeRejects(t *testing.T) { Decode() }\n")
 	manifest := filepath.Join(dir, "engmod.yml")
-	requirements := filepath.Join(dir, "model", "requirements.yml")
-	views := filepath.Join(dir, "model", "views.yml")
 
 	stale := func() (doc, tr int) {
 		t.Helper()
-		result, err := asciidoc.GenerateFromFiles(asciidoc.FilePaths{Architecture: manifest, Requirements: requirements, Design: views}, asciidoc.Options{})
+		result, err := asciidoc.GenerateFromFile(manifest, asciidoc.Options{})
 		if err != nil {
 			t.Fatalf("generate: %v %+v", err, result.Diagnostics)
 		}
-		_, traceDiags, err := trace.BuildFromFiles(manifest, requirements, "")
+		_, traceDiags, err := trace.BuildFromFiles(manifest, "")
 		if err != nil {
 			t.Fatal(err)
 		}
