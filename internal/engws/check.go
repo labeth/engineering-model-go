@@ -434,8 +434,9 @@ func tail(text string, n int) []string {
 // libraryCheck validates the model in-process like the template check: load
 // the bundle, generate the document (validation, EARS lint, trace integrity),
 // add composition diagnostics, and build the trace matrix with the checkout
-// as code root; dangling trace links fail.
-// TRLC-LINKS: REQ-EMG-068
+// as code root; dangling trace links fail. A POA&M defers entry that matches
+// nothing of the merged list, the complete list of the check, fails too.
+// TRLC-LINKS: REQ-EMG-068, REQ-EMG-223
 func libraryCheck(target CheckTarget) CheckResult {
 	result := CheckResult{Target: target, Method: "library"}
 	manifest := filepath.Join(target.Entry.Dir, "engmod.yml")
@@ -447,7 +448,8 @@ func libraryCheck(target CheckTarget) CheckResult {
 	if failure != "" {
 		return libraryFail(result, "%s", failure)
 	}
-	libraryTally(&result, engmodel.ApplyTierPolicy(bundle, run.diagnostics))
+	merged := engmodel.ApplyTierPolicy(bundle, run.diagnostics)
+	libraryTally(&result, append(merged, engmodel.UnusedDefers(bundle, merged)...))
 	return libraryFinish(result, run)
 }
 

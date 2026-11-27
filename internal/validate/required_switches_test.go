@@ -160,7 +160,7 @@ var codeShape = regexp.MustCompile(`^[a-z][a-z0-9]*(\.[a-z][a-z0-9_]*)+$`)
 var notRequiredSwitches = map[string]bool{
 	"lifecycle.requirement_unapproved": true, "lifecycle.requirement_unverified": true,
 	"lifecycle.aviation_profile_missing": true, "lifecycle.software_level_missing": true,
-	"lifecycle.poam_defers_core": true, "lifecycle.poam_overdue": true, "lifecycle.poam_defers_unused": true,
+	"lifecycle.poam_defers_core": true, "lifecycle.poam_overdue": true, "lifecycle.poam_defers_unused": true, "lifecycle.poam_defers_undated": true, "lifecycle.poam_defers_unreasoned": true,
 }
 
 // emittedBy parses a Go source file of this package and returns the
@@ -463,7 +463,7 @@ func deferringBundle(t *testing.T, c requiredCase) model.Bundle {
 		lc.Raise = []string{c.code}
 	}
 	b.Architecture.AuthoredArchitecture.POAMItems = []model.POAMItem{{ID: "POAM-X", Milestone: "tier:" + tier, Status: "in-progress",
-		Defers: []model.POAMDefer{{Code: c.code}, {Code: "requirement.orphan"}}}}
+		Defers: []model.POAMDefer{{Code: c.code, Path: c.path}, {Code: "requirement.orphan", Path: "requirements[0]"}}}}
 	return b
 }
 

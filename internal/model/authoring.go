@@ -22,8 +22,12 @@ import (
 // codeCoverage.exempt, the requirements list of machine states, transitions
 // and events, the non-deferrable gate codes, the POA&M ref and overdue date,
 // the removed-field errors and the lock, check template and engine pin errors,
-// and removes the compatibility field.
-const AuthoringContractVersion = "engineering-model.authoring.v8"
+// and removes the compatibility field. v9 (ADR-EMG-095) adds rules.ruleRollouts
+// (the maturity of the rules in rollout), the maturity and location of a
+// diagnostic in rollout, the stable-location path and any-entity ref of a POA&M
+// defers entry (exact code and a location, no pattern), the POA&M reason, and
+// lifecycle.poam_defers_undated and lifecycle.poam_defers_unreasoned.
+const AuthoringContractVersion = "engineering-model.authoring.v9"
 
 // AuthoringContract is compact machine context for editing the canonical YAML set.
 type AuthoringContract struct {

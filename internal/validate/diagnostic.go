@@ -36,6 +36,14 @@ type Diagnostic struct {
 	// command to execute. It is set for the codes of the required-switch
 	// table (remedies.go) and printed as "fix: <remedy>" by every CLI.
 	Remedy string `json:"remedy,omitempty"`
+	// Maturity is the rollout maturity (warn or enforce-new) of the rule of a
+	// finding in rollout, empty for an enforced rule (ADR-EMG-095).
+	Maturity string `json:"maturity,omitempty"`
+	// Location is the stable location of a finding of a rule in rollout: its
+	// path with each list position replaced by the ID of the item and without
+	// a line number, the path or ref a POA&M defers entry names to defer it
+	// (ADR-EMG-095).
+	Location string `json:"location,omitempty"`
 }
 
 // Line renders a diagnostic as "code [severity] message (path)", the form

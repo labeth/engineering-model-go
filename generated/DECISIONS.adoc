@@ -2856,6 +2856,67 @@ BuildTraceMatrixFromFilesWith(m, r, c, o) -> (TraceFiles{ModelPath: m, Requireme
 - The four api files, the callers in this repository and facade_test.go score 10.0; the baseline entries of the eleven functions in model/health-baseline.json no longer match a finding; the baseline was written again (enghealth baseline write) and has no entry.
 - The facade is no longer positional for these eleven functions while BuildTraceMatrixFromFiles and ReopenSysMLV2Project still are; a later change can give them the same structs for consistency, at the price of another break.
 
+[[ADR-EMG-095]]
+== ADR-EMG-095: New rules roll out in stages, and the POA&M defers are the one baseline of accepted existing findings
+
+Status:: proposed
+Date:: 2026-11-27
+
+=== Context
+
+A new engine rule hits every existing project at once and turns its CI red, as the RAPID and tier rules did on PR #1 and PR #2 of
+the engineering tool (colleague workflow study F29). The study asks for a staged mode (off, warn, enforce on new work, enforce), a
+baseline of accepted existing findings that fails on new findings, on expired entries and on stale entries, and a release
+convention that a new rule is a warning for one minor version. The engine already has a suppression mechanism: POA&M items with
+milestone tier:<tier>, a dueDate and defers {code, path, ref} that defer the findings they name (ADR-EMG-033), whose growth enghealth
+check reports as health.policy_weakened (REQ-EMG-155). Its gaps for a baseline: a ref names only a requirement and a path is
+positional; an entry may name a code pattern or a whole code, so it covers future findings; an item has no reason of its own; an
+unused entry is a warning below operational and is judged only for lifecycle.* codes; an overdue item is a warning below product;
+an item may defer without a dueDate; and an untiered error cannot be deferred, so a new rule that is an error at
+every tier has no stage between warning and error. The coordinator required one suppression mechanism, not a second baseline:
+format, and a hard baseline: each entry with a reason and an expiry, no wildcard. The owner: "do not make things backwards
+compatible". Recommended by the implementing agent, to be accepted by the owner.
+
+=== Decision
+
+(1) Each rule has a maturity: off, warn, enforce-new or enforce. The engine table engineRollouts (RuleRollouts()) lists the rules
+below enforce with the minor release that set the maturity; every other rule is enforced. A wrapper passes rules of its own to
+ApplyTierPolicyWith. (2) The effective severity is the lower of the tier result (row, POA&M defer, lifecycle.raise) and the
+maturity: off reports nothing; warn caps an error at a warning (a deferred row stays deferred) unless lifecycle.raise names the
+code; enforce-new keeps the tier result, and its deferred set is its defers entries, which defer a finding even when the rule is an
+error at every tier, so a finding is an error only outside the deferred set; enforce is the
+rule as before. A finding in rollout carries maturity and location, and an uncovered error at enforce-new names the entry that would
+defer it. (3) There is no baseline: field. The baseline is the POA&M defers. An entry names findings, never a rule: the exact code and
+the stable location (the path with list positions replaced by item IDs and no line number), by path or by ref, where ref is now the
+ID of any item on the location. A code pattern or an entry without a location names no finding and is unused; there is no
+compatibility path for the old pattern and code-wide entries. The location replaces a fingerprint: it is stable under insertions
+and readable in review. (4) The set is hard: an open item with defers
+needs a dueDate (lifecycle.poam_defers_undated, new) and a reason, a new item field that says why its findings are accepted
+(lifecycle.poam_defers_unreasoned, new), besides the riskRef every item has; the reason sits on the item, not on each entry,
+because an item groups the entries of one accepted debt; an overdue item
+with defers is lifecycle.poam_overdue at every tier; an entry that matches no finding is lifecycle.poam_defers_unused at every tier,
+judged by Bundle for lifecycle.* and by engws check (UnusedDefers, now exported) against the merged list of the complete check;
+and growth stays health.policy_weakened.
+(5) A baseline may not cover a core code or a gate code at any tier (lifecycle.poam_defers_core, as before): integrity and the gates
+that measure the baseline itself are never relaxed. It may cover an untiered error only of a rule at enforce-new, which is what
+lets such a rule roll out. A core or gate rule goes from warn to enforce. (6) Release convention (docs/rule-rollout.md): a new rule
+that can fire on an existing model ships at warn for one minor release, the next minor promotes it to enforce-new (enforce for a core
+or gate code), and a later minor enforces it and moves it to testdata/enforced-codes.txt. TestEngineRolloutsFollowTheReleaseConvention
+holds the table to the CHANGELOG, and TestEveryNewRuleStartsInRollout holds every code literal to the enforced list, the table or
+an opt-in list (a rule that fires only on a field a model opts into needs no rollout). (7) lifecycle.poam_defers_undated and
+lifecycle.poam_defers_unreasoned are the first rows: warn since v0.13, enforce from v0.14. The raised severities of lifecycle.poam_defers_unused and lifecycle.poam_overdue apply at
+once: both have been warnings at the lower tiers since v0.10, so their warn stage has run.
+
+=== Consequences
+
+- BREAKING for a model below operational with a POA&M entry that matches nothing or an overdue item that defers: both are errors at every tier. engws check now also judges the entries of non-lifecycle codes, so a stale defer of a trace or code finding fails there.
+- A defers ref that named a requirement keeps matching (a requirement ID is on the stable location of its paths); a ref can now name any entity, and a path can be written as the stable location.
+- BREAKING for a model with a defers entry that has a code pattern or no path and ref: it defers nothing and is lifecycle.poam_defers_unused, so the findings it covered return at their tier severity. tier.mjs debt of engineering-flow writes {code} alone for a group without paths and has to write one entry per finding instead.
+- An item with defers and no reason is a warning in v0.13 and an error from v0.14; every POA&M item of this repository with defers has a reason.
+- The check tool of engineering-flow (cicd/engmod-check) has to call UnusedDefers on its merged list, pass its own rules (ci.*, docs.*, openspec.*) to ApplyTierPolicyWith with a rollout table of its own, and write a dueDate, a reason and one located entry per finding on every item tier.mjs debt proposes; its pin has to move to the release that carries this.
+- A new rule now costs a row in engineRollouts and a CHANGELOG note, and a release after it costs a promotion; the CHANGELOG heading of a release makes the convention test fail until the rows of the previous minor are promoted.
+- The code scan of TestEveryNewRuleStartsInRollout reads the code families of the tier policy tests; a code of another family or one built at run time is not seen.
+
 [[DEC-CODE-EXEMPT-MODEL-ONLY]]
 == DEC-CODE-EXEMPT-MODEL-ONLY: Eight machine elements are model-only and have no code site, so they are exempt from element to code coverage
 

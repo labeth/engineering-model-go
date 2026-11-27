@@ -504,16 +504,21 @@ type POAMItem struct {
 	Status          string         `yaml:"status"`
 	ResponsibleRole string         `yaml:"responsibleRole"`
 	Artifacts       []POAMArtifact `yaml:"artifacts"`
-	// Defers names the diagnostics the item covers as evidence debt: while
-	// the item is open and its milestone is tier:<project tier>, each named
-	// code (at Path when set) is reported as a deferred warning.
+	// Defers names the findings the item accepts as existing (ADR-EMG-095):
+	// while the item is open, its milestone is tier:<project tier> and its
+	// DueDate has not passed, each named finding is reported as a deferred
+	// warning.
 	Defers []POAMDefer `yaml:"defers,omitempty"`
+	// Reason says why the findings of Defers are accepted until DueDate
+	// (ADR-EMG-095); an item with defers needs one
+	// (lifecycle.poam_defers_unreasoned).
+	Reason string `yaml:"reason,omitempty"`
 }
 
-// POAMDefer is one diagnostic a POA&M item defers: its code and, when set,
-// the diagnostic path it is limited to (positional, so it goes stale when
-// requirements are inserted) or the ID of the requirement it is limited to
-// (Ref, resolved to the requirement's current path by the validator).
+// POAMDefer is one finding set a POA&M item defers: the exact code and the
+// location, by Path (the diagnostic path or its stable location) or by Ref
+// (the ID of an item on the stable location). There is no code pattern and
+// no code-wide entry (ADR-EMG-095).
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type POAMDefer struct {
 	Code string `yaml:"code"`

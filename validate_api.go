@@ -157,3 +157,48 @@ const ExcludeAcceptedForms = validate.ExcludeAcceptedForms
 func ExcludePatternProblem(pattern string) string {
 	return validate.ExcludePatternProblem(pattern)
 }
+
+// Rule rollout (ADR-EMG-095).
+type (
+	// Maturity is how far a rule has rolled out: off, warn, enforce-new or
+	// enforce.
+	Maturity = validate.Maturity
+	// RuleRollout is one rule of a rollout table: code, maturity and the
+	// minor release that gave it that maturity.
+	RuleRollout = validate.RuleRollout
+)
+
+// The rule maturities.
+const (
+	MaturityOff        = validate.MaturityOff
+	MaturityWarn       = validate.MaturityWarn
+	MaturityEnforceNew = validate.MaturityEnforceNew
+	MaturityEnforce    = validate.MaturityEnforce
+)
+
+// RuleRollouts returns the engine rollout table, sorted by code; a rule it
+// does not list is enforced.
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE, DO-MODEL-AUTHORING-CONTRACT
+// TRLC-LINKS: REQ-EMG-220
+func RuleRollouts() []RuleRollout {
+	return validate.RuleRollouts()
+}
+
+// ApplyTierPolicyWith is ApplyTierPolicy with the caller's own rules in
+// rollout (together with the engine table): a wrapper that rolls out rules
+// of its own applies it to its merged list.
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+// TRLC-LINKS: REQ-EMG-220, REQ-EMG-221
+func ApplyTierPolicyWith(b Bundle, diags []Diagnostic, rules []RuleRollout) []Diagnostic {
+	return validate.ApplyTierPolicyWith(b, diags, rules)
+}
+
+// UnusedDefers returns lifecycle.poam_defers_unused, an error, for each
+// defers entry of an honoured POA&M item that matches none of diags. Pass
+// the merged list of a complete check (validation, lint, composition, code
+// scan and trace): the deferred set can only shrink.
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+// TRLC-LINKS: REQ-EMG-129, REQ-EMG-223
+func UnusedDefers(b Bundle, diags []Diagnostic) []Diagnostic {
+	return validate.UnusedDefers(b, diags)
+}

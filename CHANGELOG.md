@@ -6,7 +6,37 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- **New rules roll out in stages (ADR-EMG-095, REQ-EMG-220 to REQ-EMG-225).** Each rule has a maturity: `off`, `warn`,
+  `enforce-new` or `enforce`. `RuleRollouts()` (and `rules.ruleRollouts` of the authoring contract) lists the rules below
+  `enforce`; every other rule is enforced. The effective severity is the lower of the tier result and the maturity: `warn`
+  caps an error at a warning unless `lifecycle.raise` names the code; at `enforce-new` a finding is an error only outside the
+  deferred set, its POA&M defers entries, which defer it even when the rule is an error at every tier. A finding in rollout carries `maturity` and `location`. A wrapper with rules
+  of its own passes them to `ApplyTierPolicyWith`. Release convention (docs/rule-rollout.md, held by
+  `TestEngineRolloutsFollowTheReleaseConvention` and `TestEveryNewRuleStartsInRollout`): a new rule that can fire on an
+  existing model ships at `warn` for one minor release, the next minor promotes it to `enforce-new` (`enforce` for a core or
+  gate code), a later minor enforces it.
+- **The POA&M defers are the baseline of accepted existing findings.** There is no second format. A defers entry names
+  findings by their **stable location** (the path with list positions replaced by item IDs and without a line number): `path`
+  is the path as written or its stable location, and `ref` is the ID of any item on it (before: a requirement only).
+  `UnusedDefers` is exported, and `engws check` judges every defers entry against its merged list.
+- **`lifecycle.poam_defers_undated` and `lifecycle.poam_defers_unreasoned`** (new, in rollout at `warn` in this release,
+  errors at every tier from v0.14): an open POA&M item with defers and no `dueDate`, or no `reason`. A POA&M item has a new
+  field `reason`: why the deferred findings are accepted until the `dueDate`. Set both.
+
 ### Changed
+
+- **Breaking: a defers entry names findings, never a rule.** An entry needs the exact code and a `path` or `ref`; a code
+  pattern (`family.*`) or an entry without a location defers nothing and is `lifecycle.poam_defers_unused` (error, every
+  tier). Replace a pattern or code-wide entry with one entry per finding (`path` is the `location` of the finding). A pattern
+  naming a core or gate code is now reported as unused, not as `lifecycle.poam_defers_core`.
+- **Breaking: stale and expired defers are errors at every tier.** `lifecycle.poam_defers_unused` (a defers entry that
+  matches no finding) was a warning below operational; `lifecycle.poam_overdue` of an item with defers was a warning below
+  product. Both have been warnings at the lower tiers since v0.10, so their warn stage has run. An overdue item without
+  defers keeps its rows. Remove the entries that match nothing, and complete an item or renew its `dueDate` (a later date is
+  `health.policy_weakened` in `enghealth check` until a `health.policyDecision` records it).
+- The authoring contract is `engineering-model.authoring.v9`.
 
 - **The CUE schema has one file per model document** (`internal/model/schema/`): `manifest.cue` (engmod.yml), `workspace.cue`
   (engmod.work.yml), `catalog.cue`, `requirements.cue`, `architecture.cue`, `behavior.cue`, `assurance.cue`, `compliance.cue`,

@@ -177,9 +177,9 @@ func TestPOAMDefersBindDiagnostics(t *testing.T) {
 	b := tierBundle("product")
 	b.Architecture.AuthoredArchitecture.POAMItems = []model.POAMItem{
 		{ID: "POAM-TIER-PRODUCT-01", Milestone: "tier:product", Status: "in-progress", Defers: []model.POAMDefer{{Code: "requirement.orphan", Path: "requirements[REQ-1]"}}},
-		{ID: "POAM-TIER-PRODUCT-02", Milestone: "tier:product", Status: "completed", Defers: []model.POAMDefer{{Code: "verification.unlinked"}}},
-		{ID: "POAM-TIER-MVP-01", Milestone: "tier:mvp", Status: "planned", Defers: []model.POAMDefer{{Code: "link.claimed_only"}}},
-		{ID: "POAM-TIER-PRODUCT-03", Milestone: "tier:product", Status: "planned", Defers: []model.POAMDefer{{Code: "model.duplicate_id"}, {Code: "lint.multiple_*"}, {Code: "composition.lock_check_skipped"}}},
+		{ID: "POAM-TIER-PRODUCT-02", Milestone: "tier:product", Status: "completed", Defers: []model.POAMDefer{{Code: "verification.unlinked", Path: "v"}}},
+		{ID: "POAM-TIER-MVP-01", Milestone: "tier:mvp", Status: "planned", Defers: []model.POAMDefer{{Code: "link.claimed_only", Path: "l"}}},
+		{ID: "POAM-TIER-PRODUCT-03", Milestone: "tier:product", Status: "planned", Defers: []model.POAMDefer{{Code: "model.duplicate_id", Path: "d"}, {Code: "lint.multiple_responses", Path: "x"}, {Code: "composition.lock_check_skipped", Path: "z"}}},
 	}
 	in := []Diagnostic{
 		{Code: "requirement.orphan", Severity: SeverityWarning, Path: "requirements[REQ-1]"},
