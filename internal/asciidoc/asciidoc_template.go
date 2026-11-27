@@ -445,6 +445,10 @@ type asciidocDecisionSection struct {
 	Context      string
 	Decision     string
 	Consequences []string
+	// AcceptedBy is the acceptance record of the decision as one line, and
+	// AcceptanceStatement its statement; both empty without acceptedBy.
+	AcceptedBy          string
+	AcceptanceStatement string
 }
 
 // ENGMODEL-LINKS: FU-ASCIIDOC-GENERATOR

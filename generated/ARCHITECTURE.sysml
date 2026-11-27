@@ -602,6 +602,12 @@ package 'engineering-model-go' {
     attribute 'ADR-EMG-088';
 
     @EngineeringElement {
+        sourceId = "ADR-EMG-230";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-230';
+
+    @EngineeringElement {
         sourceId = "AV-COMPOSED-MODEL-CONTENT";
         conceptKind = "engineering_extension";
     }
@@ -5026,7 +5032,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-126' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report a composed dependency whose life-cycle tier is below or unknown to the tier of the system.";
-        attribute 'notes' : 'String' = "ADR-EMG-034. With lifecycle in the composing system, each composed dependency (a composition subsystem resolved at its pin) is compared with its own manifest lifecycle: a child tier below the parent tier is composition.dependency_below_tier (tier keyed: D D W E E) unless a local risk recorded as accepted with a complete, resolving acceptedBy names the dependency alias in its dependencies field (preferred; each entry must be an engmod.yml dependency alias, else model.invalid_risk_dependency, error) or the composition subsystem that composes the dependency in appliesTo (older form, still honoured); the finding names both forms, the alias first; the one finding per dependency names the alias, the child and parent tiers and the system requirements whose links point into the child, in place of a requirement.unsatisfied per requirement (a linked requirement is never requirement.unsatisfied); a child without lifecycle is composition.dependency_tier_unknown (W at every tier; E from product with the safety bundle). A system without lifecycle gets neither. engws bump warns when the dependency at the new version declares lifecycle and the consumer pins an engine older than v0.10.0 in its .github/engmod-check go.mod (that engine rejects the key: composition.load_failed).";
+        attribute 'notes' : 'String' = "ADR-EMG-034. With lifecycle in the composing system, each composed dependency (a composition subsystem resolved at its pin) is compared with its own manifest lifecycle: a child tier below the parent tier is composition.dependency_below_tier (tier keyed: D D W E E) unless a local risk recorded as accepted with a complete, resolving acceptedBy names the dependency alias in its dependencies field (preferred; each entry must be an engmod.yml dependency alias, else model.invalid_risk_dependency, error) or the composition subsystem that composes the dependency in appliesTo (older form, still honoured); the finding names both forms, the alias first; the one finding per dependency names the alias, the child and parent tiers and the system requirements whose links point into the child, in place of a requirement.unsatisfied per requirement (a linked requirement is never requirement.unsatisfied); a child without lifecycle is composition.dependency_tier_unknown (W at every tier; E from product with the safety bundle). A system without lifecycle gets neither. engws bump no longer warns about a consumer whose check pins an engine older than v0.10.0 (REQ-EMG-237: no compatibility path; engine.pin_outdated asks for the current pin).";
     }
 
     @EngineeringElement {
@@ -5792,6 +5798,78 @@ package 'engineering-model-go' {
     requirement def 'REQ-EMG-211' {
         attribute 'text' : 'String' = "The engineering model go shall score 10.0 in the code health scan at tier operational for every source file of this repository.";
         attribute 'notes' : 'String' = "ADR-EMG-087, ADR-EMG-088. A requirement of this repository, not of the engine contract, so it is not published. It is met: model/health-baseline.json has no entry (the owner: \"get a 10/10 score in all files in model, tool, flow\"), and the scan of this repository at tier operational reports no finding, no waived finding, no file below the floor and no file a baseline covers. It is verified by TestEveryRepositoryFileScoresTen (cmd/enghealth), which reads the score of every file of the report, tests included, and fails for a file below 10.0, for a diagnostic, a finding, a waiver or a covered file, and for a baseline entry; the floor itself is held at 10.0 by the tests of REQ-EMG-209 and REQ-EMG-210. REQ-EMG-209 and REQ-EMG-210 are the rule that reports a file below the floor; this requirement is the target the owner set for the repository itself.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-230";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-230' {
+        attribute 'text' : 'String' = "The engineering model go shall accept an acceptance record with actor, date, statement, decision reference, role, revision and independence on every decision, risk and threat scenario.";
+        attribute 'notes' : 'String' = "ADR-EMG-230. One record type, model.AcceptanceRecord (CUE #AcceptanceRecord in common.cue), is the acceptedBy of a decision (new), a risk and a threat scenario. actor is the person who accepted: an ACT-* actor of the model, an @login or a name, never an AI model or agent (REQ-EMG-233). role is the RAPID or life-cycle role the acceptance was given in (free text, for example decide or owner) and revision the full git commit or tree SHA it applies to; both are optional, revision is required by REQ-EMG-234. independence is required (REQ-EMG-231). The authoring contract lists decision acceptedBy as an object of acceptanceRecord, risk acceptsFindings as list<string>, the role, revision and independence fields and the enum acceptanceRecord.independence. MCP model.entity (REQ-EMG-235) and the AsciiDoc documents (REQ-EMG-236) show the record. The owner: \"yes do 1 2 and 3\" (1: approval records tied to a revision).";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-231";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-231' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each acceptance record without a valid independence or with a revision that is no full git object name.";
+        attribute 'notes' : 'String' = "ADR-EMG-230. independence says how far the acceptance is from the author of what it accepts: author (the accepting person wrote it), same-model (an AI model wrote it and only that model checked it), other-model (another model checked it), other-person (a person other than its author accepts it); the values are those of the engineering-flow approval line. It is required: a record without it is incomplete, so an accepted risk or threat scenario is risk.acceptance_unrecorded naming independence and an accepted DEC-TIER-* or DEC-INFO-CLASS decision decision.acceptance_unrecorded (REQ-EMG-232). Another value, and a revision that is not 40 or 64 lowercase hexadecimal digits (an abbreviated SHA can become ambiguous and a policy compares it exactly), is model.invalid_acceptance (error) at the field; AcceptanceRefs.Resolves is false for such a record, so the Gemara policy does not list the risk as accepted.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-232";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-232' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall warn at each accepted tier or information class decision that lacks a complete acceptance record.";
+        attribute 'notes' : 'String' = "ADR-EMG-230. decision.acceptance_unrecorded (warning) at decisions[i].acceptedBy of a decision with status accepted whose ID is DEC-TIER-* or DEC-INFO-CLASS (or DEC-INFO-CLASS-*) and whose acceptedBy is missing or lacks actor, date, statement or decisionRef, or independence; the message names the missing parts and says the actor is a person. Other decisions are not asked, but the fields of any decision acceptedBy are checked as for risks (model.invalid_acceptance, acceptance.actor_not_person). It is a warning for now: the rule maturity that makes a new rule an error at the tiers that need it lands on another branch, and lifecycle.raise can raise it today. engineering-flow init writes the record of the tier decision with actor the --owner answer and statement \"tier answered at init\".";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-233";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-233' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall reject each acceptance record whose actor is not a person.";
+        attribute 'notes' : 'String' = "ADR-EMG-230. acceptance.actor_not_person (error, rank-0 core code, never deferred) at acceptedBy.actor of a decision, a risk or a threat scenario when the actor is an AI model id (a word claude, opus, sonnet, haiku, gpt or gpt*, chatgpt, codex, copilot, gemini, llama, mistral, deepseek or grok, case-insensitive), a provider/model form (anthropic/claude-opus, openai/o3; an @org/team handle is not one), a bot account (*[bot]), a registered engineering-flow agent name or an ACT-* actor ID with the word AI, LLM, AGENT or BOT. An ACT-* actor of the model, an @login and a name pass (Ai Tanaka and Claudette Ng are people). An agent never accepts on the owner's behalf: a model id goes in a review, never in an acceptance. An actor in a form other than ACT-* is not looked up in the actors of the model.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-234";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-234' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each accepted risk that accepts blocking findings without the revision it accepts them for.";
+        attribute 'notes' : 'String' = "ADR-EMG-230. The owner: \"i shall be able to take risk decisions around blocks like review for things\". A risk lists in acceptsFindings the blocking findings it accepts, by code (an engine diagnostic code or an engineering-flow policy code such as a missing human review or a pull request over its size limit); its acceptedBy.revision is then required, because the acceptance holds for that one revision only (the PR policy of engineering-flow reads acceptsFindings, acceptedBy.revision, acceptedBy.independence and acceptedBy.actor and clears a block only for a matching code at the head or tree SHA). An accepted risk with acceptsFindings and no revision is risk.acceptance_unrecorded naming revision (error). The engine does not check the codes: they belong to the policy that reads them. The existing risk acceptance (status accepted or response accept, complete acceptedBy, owner) covered who and when but not which block nor which revision; acceptsFindings and revision are the smallest addition.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-235";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-235' {
+        attribute 'text' : 'String' = "While mcp server is enabled, when mcp tool call is received, the engineering model go shall return each decision by ID with its acceptance record.";
+        attribute 'notes' : 'String' = "ADR-EMG-230. model.entity finds a decision by its ID after the authored architecture entities (kind decision) and returns it with AcceptedBy; a risk is returned with AcceptsFindings and the role, revision and independence of its record. A decision without acceptedBy is returned without the field (json omitempty), as are empty acceptsFindings, role, revision and independence.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-236";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-236' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall publish each authored acceptance record in the AsciiDoc architecture publication output.";
+        attribute 'notes' : 'String' = "ADR-EMG-230. The decision records document gives a decision with acceptedBy an Accepted by entry (actor, then the date, role, independence, revision and decision that are set) and an Acceptance statement entry after its Date; a decision without one renders as before. The architecture document gives, after the Gemara risks, a Risk Acceptance table of each risk with acceptedBy: the risk, the record on one line, the statement and the findings it accepts; without any record there is no table.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-237";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-237' {
+        attribute 'text' : 'String' = "The engineering model go shall provide no compatibility path for a removed model form.";
+        attribute 'notes' : 'String' = "ADR-EMG-230. The owner: \"do not make things backwards compatible\". A compatibility path is a name, a warning or a code path kept only for a removed form. Removed with this requirement: the State alias of MachineState in internal/model and in the root package (behavior.states was removed in v0.11.0, ADR-EMG-038; use MachineState), the engws bump warning for a consumer whose check pins an engine below v0.10.0 (every supported engine reads lifecycle; engine.pin_outdated already asks for the current pin) and the comments that still described a deprecated contract ref as read for one release. The loader rejections of removed fields (load.go, removed_fields.go) stay: they are errors that name the new form, not compatibility.";
     }
 
     @EngineeringElement {

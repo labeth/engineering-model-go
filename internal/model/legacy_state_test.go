@@ -2,6 +2,9 @@
 package model
 
 import (
+	"go/ast"
+	"go/parser"
+	"go/token"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -180,5 +183,27 @@ func TestStripLegacyStateVocabularyLeavesMachineDocumentsUntouched(t *testing.T)
 	out, err := StripLegacyStateVocabulary(source)
 	if err != nil || string(out) != string(source) {
 		t.Fatalf("got %q, %v", out, err)
+	}
+}
+
+// The former State alias of MachineState is gone from the model package and
+// from the engmodel facade: no compatibility name for the removed free state
+// list remains (ADR-EMG-038, ADR-EMG-230; the owner: "do not make things
+// backwards compatible").
+// Mutation: adding type State = MachineState back to types.go fails it.
+// TRLC-LINKS: REQ-EMG-237
+// ENGMODEL-LINKS: FU-MODEL-LOADER
+func TestNoStateAliasRemains(t *testing.T) {
+	for _, path := range []string{"types.go", filepath.Join("..", "..", "model_api.go")} {
+		file, err := parser.ParseFile(token.NewFileSet(), path, nil, parser.SkipObjectResolution)
+		if err != nil {
+			t.Fatal(err)
+		}
+		ast.Inspect(file, func(n ast.Node) bool {
+			if spec, ok := n.(*ast.TypeSpec); ok && spec.Name.Name == "State" {
+				t.Errorf("%s declares the removed alias State", path)
+			}
+			return true
+		})
 	}
 }

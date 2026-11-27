@@ -15,4 +15,5 @@ package model
 	context?:      string
 	decision?:     string
 	consequences?: #StringList
+	acceptedBy?:   #AcceptanceRecord
 }

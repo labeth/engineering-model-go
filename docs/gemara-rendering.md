@@ -80,7 +80,9 @@ is never used as a policy contact.
 
 `risks` follows the model risk `status`: `mitigated` lists only risks whose status is `closed`;
 `accepted` lists risks with a complete owner acceptance record (`acceptedBy`) whose actor is
-an actor of the model, whose date is a YYYY-MM-DD calendar date and whose `decisionRef`, if
+a person (an actor of the model, an @login or a name, never an AI model or agent), whose date is a
+YYYY-MM-DD calendar date, whose `independence` is one of `author`, `same-model`, `other-model` and
+`other-person`, whose `revision`, if set, is a full git SHA and whose `decisionRef`, if
 set, names an accepted decision, and whose status is `accepted` or whose response is `accept`
 with a status other than `open`. Open and mitigating risks are still being treated. Gemara `Risks` has only these two lists and no notes
 field, so they are left out of both and the export diagnostic `gemara.policy_risks_untreated`

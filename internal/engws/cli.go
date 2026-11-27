@@ -744,9 +744,6 @@ func (c *cliCall) printBumpResult(repo, alias string, result BumpResult) {
 	if result.LockWritten {
 		fmt.Fprintf(w, "engws: %s %s regenerated (workspace off)\n", repo, "engmod.lock.yml")
 	}
-	for _, warning := range result.Warnings {
-		fmt.Fprintf(w, "engws: warning: %s\n", warning)
-	}
 	for _, l := range result.Links {
 		printBumpLink(w, l, c.flags.show)
 	}

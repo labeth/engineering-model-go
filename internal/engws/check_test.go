@@ -105,7 +105,7 @@ func TestCheckRunsLibraryCheckAndFailsOnErrors(t *testing.T) {
 		t.Fatalf("broken check: %d\n%s", code, out)
 	}
 	assertAllIn(t, labeledText{What: "broken check", Body: out}, "FAIL if-b (", "[error]")
-	assertAllIn(t, labeledText{What: "if-a is a top system and must still pass", Body: out}, "ok   if-a (0 errors, 2 warnings) [library; top system]")
+	assertAllIn(t, labeledText{What: "if-a is a top system and must still pass", Body: out}, "ok   if-a (0 errors, 3 warnings) [library; top system]")
 	code, out, _ = runMain(t, reg, "--root", root, "check", "--in-process", "--summary")
 	if code != 1 {
 		t.Fatalf("--summary exit: %d\n%s", code, out)

@@ -56,7 +56,7 @@ Each phase is one reviewable change set with its own tests; the tier-up effort (
 | **3. Alias and dead code** | MCP argument aliases and duplicate tools, `Summary.Verified`, `LinksSuspect`, `BaseCatalogRef`, `Compatibility`, `CodeSources`, `--allow-suspect`, `engoscal --out` | old skill-directory fallbacks, `previousHookScripts`, `.engflow/approved-usage.md`, the sync-spec fallback |
 | **4. Deprecated features** | delete `composition.allocations` and delegation code, `contract.provides[].ref` (migrate the two Atlas examples), `pinned.fingerprint`, `engws migrate-links` | PR-policy legacy rules and `--require-agree` |
 | **5. Warnings to errors** | `dependency_tier_unknown`, aviation profile, `catalog.term_unreferenced` where strict | the floor rules (`ci.*`, `spec.scenario_drift`, `openspec.substage_missing`), `ci.language_job_missing`, a local `ci.ai_path_record_missing` |
-| **6. Tombstones** | `model.State`, `legacy_state.go`, `StripLegacyStateVocabulary` | migration text in the README |
+| **6. Tombstones** | `model.State` (removed with REQ-EMG-237, ADR-EMG-230, as is the `engws bump` warning for an engine below v0.10.0), `legacy_state.go`, `StripLegacyStateVocabulary` | migration text in the README |
 | **7. Docs and contract** | rewrite README sections, REQ and ADR notes, bump `AuthoringContractVersion` | one "upgrade" section replaces the migration guides |
 
 Phase 6 waits for the first tag after v0.11.0, because `release-check` still reads the v0.10.0 tag with the stripper.

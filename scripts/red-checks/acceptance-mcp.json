@@ -1,0 +1,10 @@
+[
+ {
+  "file": "internal/mcp/server_entity.go",
+  "find": "if entity, ok := entityByID(s.bundle.Architecture.Decisions, id); ok {",
+  "replace": "if entity, ok := entityByID(s.bundle.Architecture.Decisions, id); ok && false {",
+  "req": [
+   "REQ-EMG-235"
+  ]
+ }
+]

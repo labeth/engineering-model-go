@@ -310,6 +310,11 @@ type Decision struct {
 	Context      string   `yaml:"context"`
 	Decision     string   `yaml:"decision"`
 	Consequences []string `yaml:"consequences"`
+	// AcceptedBy records the person who accepted the decision (REQ-EMG-230):
+	// expected on an accepted DEC-TIER-* or DEC-INFO-CLASS decision
+	// (decision.acceptance_unrecorded). The json omitempty keeps the semantic
+	// metadata of a decision without it unchanged.
+	AcceptedBy *AcceptanceRecord `yaml:"acceptedBy" json:",omitempty"`
 }
 
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
@@ -476,18 +481,52 @@ type Risk struct {
 	// AcceptedBy records the owner's acceptance; required when the risk is
 	// accepted (status accepted or response accept).
 	AcceptedBy *AcceptanceRecord `yaml:"acceptedBy"`
+	// AcceptsFindings names the blocking findings (engine diagnostic codes or
+	// engineering-flow policy codes, for example a missing human review or a
+	// pull request over its size limit) the owner accepted as this risk for
+	// the one revision in acceptedBy.revision, which is then required
+	// (REQ-EMG-234).
+	AcceptsFindings []string `yaml:"acceptsFindings,omitempty" json:",omitempty"`
 }
 
-// AcceptanceRecord is the evidence that an owner accepted a risk or threat
-// scenario: who (an ACT-* actor), when (YYYY-MM-DD) and the owner's own words
-// (statement) or a decision whose context quotes the owner (decisionRef).
+// AcceptanceRecord is the evidence that a person accepted a decision, a risk
+// or a threat scenario: who (an ACT-* actor, an @login or a name, never an AI
+// model or agent), when (YYYY-MM-DD), the person's own words (statement) or a
+// decision whose context quotes them (decisionRef), how independent the
+// acceptance is of the author of what it accepts (independence: author,
+// same-model, other-model or other-person) and, optionally, the RAPID or
+// life-cycle role it was given in and the git tree or commit SHA it applies
+// to (revision; required when the record accepts blocking findings).
+// TRLC-LINKS: REQ-EMG-230, REQ-EMG-231
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL, FU-THREAT-EXPORTER
 type AcceptanceRecord struct {
-	Actor       string `yaml:"actor"`
-	Date        string `yaml:"date"`
-	Statement   string `yaml:"statement"`
-	DecisionRef string `yaml:"decisionRef"`
+	Actor        string `yaml:"actor"`
+	Date         string `yaml:"date"`
+	Statement    string `yaml:"statement"`
+	DecisionRef  string `yaml:"decisionRef"`
+	Role         string `yaml:"role,omitempty" json:",omitempty"`
+	Revision     string `yaml:"revision,omitempty" json:",omitempty"`
+	Independence string `yaml:"independence,omitempty" json:",omitempty"`
 }
+
+// The independence values of an acceptance record: how far the acceptance is
+// from the author of what it accepts (REQ-EMG-231).
+const (
+	// IndependenceAuthor: the accepting person wrote it.
+	IndependenceAuthor = "author"
+	// IndependenceSameModel: an AI model wrote it and only that model checked
+	// it before the person accepted.
+	IndependenceSameModel = "same-model"
+	// IndependenceOtherModel: an AI model wrote it and another model checked
+	// it before the person accepted.
+	IndependenceOtherModel = "other-model"
+	// IndependenceOtherPerson: a person other than its author accepted it.
+	IndependenceOtherPerson = "other-person"
+)
+
+// Independences are the independence values of an acceptance record, from
+// the least to the most independent.
+var Independences = []string{IndependenceAuthor, IndependenceSameModel, IndependenceOtherModel, IndependenceOtherPerson}
 
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type POAMArtifact struct {
@@ -530,13 +569,6 @@ type TrustBoundary struct {
 	ParentRef    string   `yaml:"parentRef"`
 	Members      []string `yaml:"members"`
 }
-
-// State is the former name of MachineState. behavior.states was removed in
-// v0.11.0 (ADR-EMG-038): every state belongs to exactly one machine.
-//
-// Deprecated: use MachineState; the alias only keeps older callers compiling.
-// TRLC-LINKS: REQ-EMG-139
-type State = MachineState
 
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL, EVT-MODEL-UPDATED, EVT-GENERATION-RUN-REQUESTED, EVT-VALIDATION-FAILED, EVT-ARTIFACT-GENERATED
 type Event struct {

@@ -6,6 +6,25 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Breaking
+
+- **Acceptance records name a person, an independence and a revision (ADR-EMG-230, REQ-EMG-230 to 236).** `acceptedBy`
+  (`AcceptanceRecord`) gains `independence` (required: `author`, `same-model`, `other-model` or `other-person`, the values of the
+  engineering-flow approval line), `role` and `revision` (a full 40 or 64 hexadecimal git commit or tree SHA). Every accepted risk
+  and threat scenario must add `independence`, or it is `risk.acceptance_unrecorded`. An invalid `independence` or `revision` is
+  `model.invalid_acceptance`. `actor` is the person who accepted (an `ACT-*` actor, an `@login` or a name): an AI model id, a
+  provider/model form, a bot account or an agent is the new rank-0 error `acceptance.actor_not_person`.
+- **Decisions take `acceptedBy`.** An accepted `DEC-TIER-*` or `DEC-INFO-CLASS` decision without a complete record is the new
+  warning `decision.acceptance_unrecorded` (rule maturity, on another branch, decides when it becomes an error; `lifecycle.raise`
+  can raise it now). engineering-flow init writes it for the tier decision.
+- **A risk can accept blocking findings.** `acceptsFindings` lists the codes of the blocks the owner accepts as the risk (for
+  example a missing human review); the acceptance holds for `acceptedBy.revision` only, which is then required.
+- MCP `model.entity` returns decisions by ID with their record; `DECISIONS.adoc` shows `Accepted by` and `Acceptance statement`, and
+  the architecture document a `Risk Acceptance` table.
+- **Removed compatibility shims (REQ-EMG-237).** The `State` alias of `MachineState` is gone from `internal/model` and the root
+  package (use `MachineState`); `engws bump` no longer warns about a consumer that pins an engine below v0.10.0 and `BumpResult`
+  has no `Warnings` field.
+
 ### Changed
 
 - **The CUE schema has one file per model document** (`internal/model/schema/`): `manifest.cue` (engmod.yml), `workspace.cue`

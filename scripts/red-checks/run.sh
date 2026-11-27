@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Red checks of the Go API requirements REQ-EMG-189 to REQ-EMG-206 (the facade of ADR-EMG-079 to 081) and of REQ-EMG-211
-# (every file of this repository scores 10.0).
+# (every file of this repository scores 10.0), and of the acceptance records REQ-EMG-230 to REQ-EMG-237 (ADR-EMG-230).
 #
 # Every file here is a list of mutations of the engine's own source for red-check.mjs of engineering-flow: the
 # requirement the mutation is evidence for, the file, the text to find and the text to put in its place. A mutation is
@@ -32,4 +32,9 @@ check internal-codemap.json ./internal/codemap
 check internal-engws.json ./internal/engws -run 'TestModelDiff'
 # REQ-EMG-211: a branchy function in a source file, in a test file, in a main package file, and a baseline entry.
 check repository-floor.json ./cmd/enghealth -run 'TestEveryRepositoryFileScoresTen'
+# REQ-EMG-230 to REQ-EMG-237: acceptance records of decisions, risks and threat scenarios, and the removed State alias.
+check acceptance-validate.json ./internal/validate -run 'TestAuthoringContractShowsAcceptanceRecords|TestAcceptanceRecordNeedsIndependenceAndAFullRevision|TestAcceptedTierAndInformationClassDecisionsNeedAcceptedBy|TestActorNotPersonNamesModelsBotsAndAgents|TestAcceptanceActorMustBeAPerson|TestBlockAcceptanceNeedsARevision'
+check acceptance-mcp.json ./internal/mcp -run 'TestModelEntityShowsAcceptanceRecords'
+check acceptance-asciidoc.json ./internal/asciidoc -run 'TestDecisionRecordsShowAcceptedBy|TestGemaraChapterShowsRiskAcceptance|TestArchitectureDocumentShowsRiskAcceptance'
+check acceptance-model.json ./internal/model -run 'TestNoStateAliasRemains'
 exit $status
