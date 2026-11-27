@@ -21,14 +21,14 @@ module:
   introduction: Test introduction
   kind: system
 documents:
-  catalog: model/catalog.yml
-  requirements: model/requirements.yml
-  architecture: model/architecture.yml
-  behavior: model/behavior.yml
-  assurance: model/assurance.yml
-  compliance: model/compliance.yml
-  views: model/views.yml
-  decisions: model/decisions.yml
+  catalog: [model/catalog.yml]
+  requirements: [model/requirements.yml]
+  architecture: [model/architecture.yml]
+  behavior: [model/behavior.yml]
+  assurance: [model/assurance.yml]
+  compliance: [model/compliance.yml]
+  views: [model/views.yml]
+  decisions: [model/decisions.yml]
 dependencies: []
 publications: []
 inferenceHints: {}
@@ -119,7 +119,7 @@ func TestManifestRequiresEveryExplicitDomainDocument(t *testing.T) {
 	fields := []string{"catalog", "requirements", "architecture", "behavior", "assurance", "compliance", "views", "decisions"}
 	for _, field := range fields {
 		t.Run(field, func(t *testing.T) {
-			line := "  " + field + ": model/" + field + ".yml\n"
+			line := "  " + field + ": [model/" + field + ".yml]\n"
 			dir := writeV2Fixture(t, strings.Replace(validManifest, line, "", 1))
 			_, err := LoadBundle(filepath.Join(dir, "engmod.yml"))
 			if err == nil || !strings.Contains(err.Error(), "documents."+field) {
@@ -131,7 +131,7 @@ func TestManifestRequiresEveryExplicitDomainDocument(t *testing.T) {
 
 // TRLC-LINKS: REQ-EMG-044, REQ-EMG-046
 func TestLoadBundleUsesOnlyExplicitDocumentPaths(t *testing.T) {
-	manifest := strings.Replace(validManifest, "catalog: model/catalog.yml", "catalog: model/vocabulary.yml", 1)
+	manifest := strings.Replace(validManifest, "catalog: [model/catalog.yml]", "catalog: [model/vocabulary.yml]", 1)
 	dir := writeV2Fixture(t, manifest)
 	if err := os.Rename(filepath.Join(dir, "model", "catalog.yml"), filepath.Join(dir, "model", "vocabulary.yml")); err != nil {
 		t.Fatal(err)
@@ -140,8 +140,8 @@ func TestLoadBundleUsesOnlyExplicitDocumentPaths(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if filepath.Base(bundle.CatalogPath) != "vocabulary.yml" {
-		t.Fatalf("explicit catalog path was not used: %s", bundle.CatalogPath)
+	if files := bundle.Sources.Files("catalog"); len(files) != 1 || filepath.Base(files[0]) != "vocabulary.yml" {
+		t.Fatalf("explicit catalog path was not used: %v", files)
 	}
 }
 
@@ -156,7 +156,7 @@ func TestManifestRejectsInferenceHintsTopLevel(t *testing.T) {
 		t.Fatalf("want a load error naming topLevel, got %v", err)
 	}
 	var doc ManifestDocument
-	if err := validateCanonicalYAML("engmod.yml", []byte(manifest), &doc); err == nil || !strings.Contains(err.Error(), "topLevel") {
+	if err := validateCanonicalParts([]DocumentPart{{Path: "engmod.yml", Data: []byte(manifest)}}, &doc); err == nil || !strings.Contains(err.Error(), "topLevel") {
 		t.Fatalf("want a CUE schema error naming topLevel, got %v", err)
 	}
 	dec := yaml.NewDecoder(strings.NewReader(manifest))
@@ -251,13 +251,13 @@ func TestBuildAuthoringContractDescribesSchemaV2(t *testing.T) {
 }
 
 // requireCompleteDocumentContract fails unless the document is required, at
-// the current schema version and names its path and schema path.
+// the current schema version and names its files and schema path.
 func requireCompleteDocumentContract(t *testing.T, document AuthoringDocument) {
 	t.Helper()
 	if !document.Required || document.SchemaVersion != CurrentSchemaVersion {
 		t.Fatalf("incomplete document contract: %+v", document)
 	}
-	if document.Path == "" || document.SchemaPath == "" {
+	if len(document.Files) == 0 || document.SchemaPath == "" {
 		t.Fatalf("incomplete document contract: %+v", document)
 	}
 }

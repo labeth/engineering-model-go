@@ -17,7 +17,7 @@ func linkChildBundle() model.Bundle {
 	b.Architecture.Contract = model.ContractModel{
 		Provides: []model.ContractEntry{
 			{ID: "CAP-A", Kind: "capability", Note: "Deliver A."},
-			{ID: "CAP-B", Kind: "capability", Ref: "REQ-B", Note: "Deliver B."},
+			{ID: "CAP-B", Kind: "capability", Note: "Deliver B."},
 			{ID: "IF-A", Kind: "interface", Note: "Wire A."},
 		},
 		Assumptions: []model.ContractAssumption{

@@ -36,7 +36,7 @@ func formalEntry1(req, status string) string {
 
 func inferFormal(t *testing.T, root string) ([]VerificationCheck, []validate.Diagnostic) {
 	t.Helper()
-	bundle := model.Bundle{ArchitecturePath: filepath.Join(root, "engmod.yml")}
+	bundle := model.Bundle{ManifestPath: filepath.Join(root, "engmod.yml"), Manifest: model.ManifestDocument{SchemaVersion: model.CurrentSchemaVersion}}
 	requirements := model.RequirementsDocument{Requirements: []model.Requirement{{ID: "REQ-X-1"}, {ID: "REQ-X-2"}}}
 	return InferVerificationChecks(VerificationScan{Bundle: bundle, Requirements: requirements, InferredCode: nil, CodeRoot: ""})
 }

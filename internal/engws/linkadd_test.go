@@ -73,7 +73,7 @@ func (r linkAddRepo) requireRefusalMessages(t *testing.T) {
 // create it and add documents.reqLinks.
 func (r linkAddRepo) requireCreatedLinkFile(t *testing.T) {
 	t.Helper()
-	replaceIn(t, filepath.Join(r.system, "engmod.yml"), textEdit{Old: "  reqLinks: model/req-links.yml\n", New: ""})
+	replaceIn(t, filepath.Join(r.system, "engmod.yml"), textEdit{Old: "  reqLinks: [model/req-links.yml]\n", New: ""})
 	if err := os.Remove(r.links); err != nil {
 		t.Fatal(err)
 	}
@@ -84,7 +84,7 @@ func (r linkAddRepo) requireCreatedLinkFile(t *testing.T) {
 	if got := read(t, r.links); got != "schemaVersion: 3\nreqLinks:\n- id: LNK-SYS-003-BRIDGE\n  child: bridge::AOU-B-1\n  evidence:\n  - REQ-SYS-003\n  pinned:\n    version: v0.1.0\n  status: claimed\n" {
 		t.Fatalf("created link file:\n%s", got)
 	}
-	if manifest := read(t, filepath.Join(r.system, "engmod.yml")); !strings.Contains(manifest, "  reqLinks: model/req-links.yml\n") {
+	if manifest := read(t, filepath.Join(r.system, "engmod.yml")); !strings.Contains(manifest, "  reqLinks: [model/req-links.yml]\n") {
 		t.Fatalf("documents.reqLinks not added:\n%s", manifest)
 	}
 }

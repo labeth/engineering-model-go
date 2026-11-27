@@ -1,0 +1,26 @@
+[
+ {
+  "file": "internal/gitmodel/gitmodel.go",
+  "find": "\tfiles, err := model.ResolveDocumentFiles(meta.Documents, model.ListMatcher(tree))",
+  "replace": "\t_ = tree\n\tfiles, err := model.ResolveDocumentFiles(meta.Documents, model.DirMatcher(repo))",
+  "req": [
+   "REQ-EMG-216"
+  ]
+ },
+ {
+  "file": "internal/engws/normalize.go",
+  "find": "\tif bytes.Equal(p.other, p.here) {",
+  "replace": "\tif bytes.Equal(p.other, p.other) {",
+  "req": [
+   "REQ-EMG-217"
+  ]
+ },
+ {
+  "file": "internal/engws/normalize.go",
+  "find": "\tcase req.ref != \"\" && req.against != \"\":",
+  "replace": "\tcase req.ref == \"-\":",
+  "req": [
+   "REQ-EMG-217"
+  ]
+ }
+]

@@ -13,17 +13,22 @@ package model
 	kind:         #NonEmpty
 }
 
+// #DocumentFiles lists the files of one document: paths or globs (* ? [ ]
+// within one path segment) relative to the manifest directory, read as one
+// document. A document in one file is a list of one path.
+#DocumentFiles: [#NonEmpty, ...#NonEmpty]
+
 #DocumentReferences: {
-	catalog:      #NonEmpty
-	requirements: #NonEmpty
-	architecture: #NonEmpty
-	behavior:     #NonEmpty
-	assurance:    #NonEmpty
-	compliance:   #NonEmpty
-	views:        #NonEmpty
-	decisions:    #NonEmpty
-	aviation?:    #NonEmpty
-	reqLinks?:    #NonEmpty
+	catalog:      #DocumentFiles
+	requirements: #DocumentFiles
+	architecture: #DocumentFiles
+	behavior:     #DocumentFiles
+	assurance:    #DocumentFiles
+	compliance:   #DocumentFiles
+	views:        #DocumentFiles
+	decisions:    #DocumentFiles
+	aviation?:    #DocumentFiles
+	reqLinks?:    #DocumentFiles
 }
 
 #ManifestDependency: {

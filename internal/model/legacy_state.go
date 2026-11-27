@@ -8,10 +8,6 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-// LegacyStateRemovedMessage is the tail of every diagnostic for the state
-// vocabulary retired in v0.11.0 (ADR-EMG-038).
-const LegacyStateRemovedMessage = "was removed in v0.11.0: model state behavior with behavior.machines (see ADR-EMG-038)"
-
 // legacyStateMappingTypes are the relationship types that only described
 // free-floating states: transitions_to (state -> state) and triggered_by
 // (state -> event, handled in a state). guarded_by is not listed; it stays.
@@ -47,25 +43,6 @@ func LegacyStateVocabulary(source []byte) (path, mappingType string, found bool)
 		}
 	}
 	return "", "", false
-}
-
-// rejectLegacyStateVocabulary turns the removed state vocabulary of a
-// behavior document into one precise error before the strict decoder reports
-// an unknown field or an unsupported relationship kind.
-//
-// TRLC-LINKS: REQ-EMG-139
-func rejectLegacyStateVocabulary(path string, source []byte, out any) error {
-	if _, ok := out.(*BehaviorDocument); !ok {
-		return nil
-	}
-	field, mappingType, found := LegacyStateVocabulary(source)
-	if !found {
-		return nil
-	}
-	if mappingType != "" {
-		return fmt.Errorf("%s: %s (%s) %s", path, field, mappingType, LegacyStateRemovedMessage)
-	}
-	return fmt.Errorf("%s: %s %s", path, field, LegacyStateRemovedMessage)
 }
 
 // StripLegacyStateVocabulary returns a behavior document source without the

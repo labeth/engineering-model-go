@@ -45,10 +45,7 @@ type CodeItem struct {
 
 // TRLC-LINKS: REQ-EMG-010
 func ModelRootDir(bundle model.Bundle) string {
-	if bundle.ManifestPath != "" {
-		return filepath.Dir(bundle.ManifestPath)
-	}
-	return filepath.Dir(bundle.ArchitecturePath)
+	return filepath.Dir(bundle.ManifestPath)
 }
 
 // ENGMODEL-LINKS: FU-CODEMAP-INFERENCE, CTRL-TRACEABILITY-COVERAGE, DEP-LOCAL-WORKSPACE

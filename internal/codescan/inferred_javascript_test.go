@@ -40,7 +40,7 @@ func checkJavaScriptInference(t *testing.T, ext string) {
 // the requirements (one check, not run), each without diagnostics.
 func assertCleanInference(t *testing.T, root string, reqIDs ...string) {
 	t.Helper()
-	bundle := model.Bundle{ArchitecturePath: filepath.Join(root, "engmod.yml")}
+	bundle := model.Bundle{ManifestPath: filepath.Join(root, "engmod.yml"), Manifest: model.ManifestDocument{SchemaVersion: model.CurrentSchemaVersion}}
 	code, diags := InferCodeItems(bundle, "")
 	if len(diags) != 0 || len(code) != 4 {
 		t.Fatalf("code: %+v diagnostics: %+v", code, diags)

@@ -98,7 +98,7 @@ func verificationFixture(t *testing.T, files map[string]string, reqIDs ...string
 	for name, content := range files {
 		testutil.WriteFile(t, filepath.Join(root, filepath.FromSlash(name)), content)
 	}
-	bundle := model.Bundle{ArchitecturePath: filepath.Join(root, "engmod.yml")}
+	bundle := model.Bundle{ManifestPath: filepath.Join(root, "engmod.yml"), Manifest: model.ManifestDocument{SchemaVersion: model.CurrentSchemaVersion}}
 	reqs := model.RequirementsDocument{}
 	for _, id := range reqIDs {
 		reqs.Requirements = append(reqs.Requirements, model.Requirement{ID: id})

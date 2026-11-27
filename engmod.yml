@@ -13,14 +13,14 @@ module:
     '
   kind: system
 documents:
-  catalog: model/catalog.yml
-  requirements: model/requirements.yml
-  architecture: model/architecture.yml
-  behavior: model/behavior.yml
-  assurance: model/assurance.yml
-  compliance: model/compliance.yml
-  views: model/views.yml
-  decisions: model/decisions.yml
+  catalog: [model/catalog.yml]
+  requirements: [model/requirements.yml]
+  architecture: [model/architecture.yml]
+  behavior: [model/behavior.yml]
+  assurance: [model/assurance.yml]
+  compliance: [model/compliance.yml]
+  views: [model/views.yml]
+  decisions: [model/decisions.yml]
 dependencies: []
 publications:
 - id: public
@@ -385,6 +385,13 @@ publications:
   - REQ-EMG-208
   - REQ-EMG-209
   - REQ-EMG-210
+  - REQ-EMG-212
+  - REQ-EMG-213
+  - REQ-EMG-214
+  - REQ-EMG-215
+  - REQ-EMG-216
+  - REQ-EMG-217
+  - REQ-EMG-218
   views:
   - VIEW-ARCHITECTURE-INTENT
   - VIEW-TRACEABILITY

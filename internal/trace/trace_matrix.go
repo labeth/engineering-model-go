@@ -1077,7 +1077,7 @@ func composeForTrace(bundle model.Bundle, options Options) (composition.Composit
 		diags = append(diags, validate.Diagnostic{
 			Code: "composition.resolve_failed", Severity: validate.SeverityWarning,
 			Message: fmt.Sprintf("composition could not be resolved (linked requirements may appear orphan): %v", err),
-			Path:    bundle.ArchitecturePath,
+			Path:    bundle.ManifestPath,
 		})
 	}
 	return result, append(diags, result.Diagnostics...)

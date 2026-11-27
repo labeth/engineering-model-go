@@ -155,7 +155,7 @@ func TestLifecycleSafetyBundleNeedsAviation(t *testing.T) {
 		}
 	}
 	b.Aviation = &model.AviationDocument{Aviation: model.AviationProfile{Profile: model.AirborneProfile{SoftwareLevel: "C"}}}
-	b.Manifest.Documents.Aviation = "model/aviation.yml"
+	b.Manifest.Documents.Aviation = []string{"model/aviation.yml"}
 	diags = Bundle(b)
 	if got := append(codesOf(diags, "lifecycle.aviation_profile_missing"), codesOf(diags, "lifecycle.software_level_missing")...); len(got) != 0 {
 		t.Errorf("with aviation: %+v", got)

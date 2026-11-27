@@ -54,8 +54,7 @@ func ReviewLinks(repo string) ([]LinkReview, error) {
 // AcceptLink records the review of link req.ID in the model in repo:
 // pinned.version set to the dependency pin (the published dependency,
 // composed with the workspace off, decision D9), reviewedBy, reviewedOn
-// (today), the rationale and status accepted, a deprecated fingerprint
-// removed. Only the touched lines of the requirement link file change. It
+// (today), the rationale and status accepted. Only the touched lines of the requirement link file change. It
 // refuses an actor the model does not define, an unknown link, a broken
 // link, one whose item cannot be resolved and a model that does not compose
 // with the workspace off. It then evaluates the link again and fails when
@@ -71,8 +70,8 @@ func AcceptLink(repo string, req linkreview.AcceptRequest) (reqlinks.LinkStatus,
 		return reqlinks.LinkStatus{}, err
 	}
 	var data []byte
-	if ctx.Bundle.ReqLinksPath != "" {
-		if data, err = os.ReadFile(ctx.Bundle.ReqLinksPath); err != nil {
+	if file := linkreview.LinkFile(ctx.Bundle, req.ID); file != "" {
+		if data, err = os.ReadFile(file); err != nil {
 			return reqlinks.LinkStatus{}, err
 		}
 	}

@@ -1,0 +1,10 @@
+[
+ {
+  "file": "internal/health/modelpolicy.go",
+  "find": "\t\t\tfiles = append(files, matched...)",
+  "replace": "\t\t\tfiles = append(files, matched[:min(1, len(matched))]...)",
+  "req": [
+   "REQ-EMG-216"
+  ]
+ }
+]

@@ -404,7 +404,7 @@ func (r *bumpRun) repinLinks(comp engmodel.CompositionResult) (BumpResult, error
 	if len(r.result.Repinned) == 0 {
 		return r.result, nil
 	}
-	if err := r.writeRepins(comp.Root.Bundle.ReqLinksPath); err != nil {
+	if err := r.writeRepins(comp.Root.Bundle); err != nil {
 		return r.rollback(err)
 	}
 	return r.result, nil
@@ -421,22 +421,6 @@ func (r *bumpRun) classifyLinks() {
 			r.result.NeedReview = true
 		}
 	}
-}
-
-// writeRepins sets pinned.version of every moved link in the link file.
-// TRLC-LINKS: REQ-EMG-100
-func (r *bumpRun) writeRepins(linksPath string) error {
-	data, err := os.ReadFile(linksPath)
-	if err != nil {
-		return err
-	}
-	edited := data
-	for _, id := range r.result.Repinned {
-		if edited, err = yamledit.SetKey(edited, yamledit.KeyAt{Find: yamledit.FindListItem(yamledit.ListItem{Keys: []string{"reqLinks"}, IDKey: "id", ID: id, Sub: []string{"pinned"}}), Key: "version"}, yamledit.Scalar(r.target.Version)); err != nil {
-			return fmt.Errorf("%s: link %s: %w", linksPath, id, err)
-		}
-	}
-	return writeFileAtomic(linksPath, edited)
 }
 
 // rollback restores engmod.yml, go.mod, go.sum and the lock together, so

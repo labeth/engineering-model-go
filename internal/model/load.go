@@ -2,7 +2,6 @@
 package model
 
 import (
-	"bytes"
 	"fmt"
 	"io"
 	"os"
@@ -21,23 +20,6 @@ const CurrentSchemaVersion = 3
 // SchemaVersionLine is the top-level manifest or document line that declares
 // the current schema version, for code that writes a document.
 var SchemaVersionLine = fmt.Sprintf("schemaVersion: %d", CurrentSchemaVersion)
-
-// ResolveDocumentReferences validates the explicit schema-v2 document map.
-// TRLC-LINKS: REQ-EMG-044, REQ-EMG-046, REQ-EMG-053
-func ResolveDocumentReferences(meta ModelMeta) (DocumentReferences, error) {
-	refs := meta.Documents
-	for kind, path := range map[string]string{
-		"catalog": refs.Catalog, "requirements": refs.Requirements,
-		"architecture": refs.Architecture, "behavior": refs.Behavior,
-		"assurance": refs.Assurance, "compliance": refs.Compliance,
-		"views": refs.Views, "decisions": refs.Decisions,
-	} {
-		if path == "" {
-			return DocumentReferences{}, fmt.Errorf("model.documents.%s is required", kind)
-		}
-	}
-	return refs, nil
-}
 
 // SchemaVersionRemedy is the fix for a document whose schemaVersion is
 // missing or not the current one (ADR-EMG-061). It names only what exists
@@ -75,16 +57,22 @@ func EffectiveSchemaVersion(version int) (int, error) {
 	return version, nil
 }
 
+// LoadBundle reads the engmod.yml manifest at manifestPath and every document
+// it names, each merged from the files of its documents entry.
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL, IF-GO-PKG-MODEL, FLOW-ENGINE-INTEGRATIONS
-// TRLC-LINKS: REQ-EMG-001, REQ-EMG-044, REQ-EMG-046, REQ-EMG-049, REQ-EMG-051, REQ-EMG-053, REQ-EMG-054, REQ-EMG-094, REQ-EMG-132
+// TRLC-LINKS: REQ-EMG-001, REQ-EMG-044, REQ-EMG-046, REQ-EMG-049, REQ-EMG-051, REQ-EMG-053, REQ-EMG-054, REQ-EMG-094, REQ-EMG-132, REQ-EMG-212, REQ-EMG-213
 func LoadBundle(manifestPath string) (Bundle, error) {
 	manifestPath, manifest, err := loadManifest(manifestPath)
 	if err != nil {
 		return Bundle{}, err
 	}
-
-	bundle := Bundle{ManifestPath: manifestPath, Manifest: manifest}
-	loader := documentLoader{baseDir: filepath.Dir(manifestPath), refs: manifest.Documents}
+	baseDir := filepath.Dir(manifestPath)
+	files, err := ResolveDocumentFiles(manifest.Documents, DirMatcher(baseDir))
+	if err != nil {
+		return Bundle{}, fmt.Errorf("%s: %w", manifestPath, err)
+	}
+	bundle := Bundle{ManifestPath: manifestPath, Manifest: manifest, Sources: DocumentSources{}}
+	loader := documentLoader{baseDir: baseDir, files: files, sources: bundle.Sources}
 	architectureInput, err := loader.loadCore(&bundle)
 	if err != nil {
 		return Bundle{}, err
@@ -92,18 +80,17 @@ func LoadBundle(manifestPath string) (Bundle, error) {
 	if err := loader.loadAviation(&bundle, architectureInput); err != nil {
 		return Bundle{}, err
 	}
-	if err := loader.loadReqLinks(&bundle); err != nil {
+	if err := loader.loadOptional("reqLinks", &bundle.ReqLinks); err != nil {
 		return Bundle{}, err
 	}
 	bundle.Architecture = assembleArchitecture(manifest, architectureInput, bundle)
 	bundle.Design = DesignDocument{SchemaVersion: CurrentSchemaVersion, Design: bundle.Views.Design}
-	bundle.DesignPath = bundle.ViewsPath
 	return bundle, nil
 }
 
 // loadManifest resolves the manifest path and decodes the manifest at the
 // current schema version.
-// TRLC-LINKS: REQ-EMG-001, REQ-EMG-044, REQ-EMG-046
+// TRLC-LINKS: REQ-EMG-001, REQ-EMG-044, REQ-EMG-046, REQ-EMG-212
 func loadManifest(manifestPath string) (string, ManifestDocument, error) {
 	if filepath.Base(filepath.Clean(manifestPath)) != "engmod.yml" {
 		return "", ManifestDocument{}, fmt.Errorf("engmod.yml is the only supported model entry point")
@@ -112,9 +99,15 @@ func loadManifest(manifestPath string) (string, ManifestDocument, error) {
 	if err != nil {
 		return "", ManifestDocument{}, fmt.Errorf("resolve manifest path: %w", err)
 	}
-
+	data, err := os.ReadFile(manifestPath)
+	if err != nil {
+		return "", ManifestDocument{}, fmt.Errorf("decode manifest file: read %s: %w", manifestPath, err)
+	}
+	if err := checkDocumentLists(manifestPath, data); err != nil {
+		return "", ManifestDocument{}, fmt.Errorf("decode manifest file: %w", err)
+	}
 	var manifest ManifestDocument
-	if err := decodeYAMLFile(manifestPath, &manifest); err != nil {
+	if _, err := DecodeDocument("manifest", []DocumentPart{{Path: manifestPath, Data: data}}, &manifest); err != nil {
 		return "", ManifestDocument{}, fmt.Errorf("decode manifest file: %w", err)
 	}
 	manifest.SchemaVersion, err = EffectiveSchemaVersion(manifest.SchemaVersion)
@@ -124,48 +117,52 @@ func loadManifest(manifestPath string) (string, ManifestDocument, error) {
 	return manifestPath, manifest, nil
 }
 
-// documentLoader decodes the documents a manifest references, relative to the
-// manifest directory.
+// documentLoader decodes the documents of a manifest from their files,
+// relative to the manifest directory, and records their sources.
 type documentLoader struct {
 	baseDir string
-	refs    DocumentReferences
+	files   DocumentFiles
+	sources DocumentSources
 }
 
-// documentSlot is one referenced document: its manifest path, the label used
-// in a decode error, where it decodes to and where its resolved path goes.
+// documentSlot is one document of the manifest: its kind and where it
+// decodes to.
 type documentSlot struct {
-	ref  string
 	kind string
 	out  any
-	path *string
 }
 
-// decode resolves and decodes one referenced document and returns its path.
-// TRLC-LINKS: REQ-EMG-001, REQ-EMG-044, REQ-EMG-046, REQ-EMG-053
+// decode reads the files of one document, merges and decodes them, and
+// records the sources of the document.
+// TRLC-LINKS: REQ-EMG-001, REQ-EMG-044, REQ-EMG-046, REQ-EMG-053, REQ-EMG-212, REQ-EMG-213
 func (l documentLoader) decode(slot documentSlot) error {
-	path := filepath.Join(l.baseDir, slot.ref)
-	*slot.path = path
-	if err := decodeYAMLFile(path, slot.out); err != nil {
+	rels := l.files[slot.kind]
+	files := make([]string, 0, len(rels))
+	for _, rel := range rels {
+		files = append(files, filepath.Join(l.baseDir, filepath.FromSlash(rel)))
+	}
+	parts, err := ReadDocumentParts(files)
+	if err != nil {
 		return fmt.Errorf("decode %s file: %w", slot.kind, err)
 	}
+	source, err := DecodeDocument(slot.kind, parts, slot.out)
+	if err != nil {
+		return fmt.Errorf("decode %s file: %w", slot.kind, err)
+	}
+	l.sources[slot.kind] = source
 	return nil
 }
 
 // loadCore decodes the required documents in manifest order into the bundle
 // and returns the architecture input, which the bundle keeps only in
 // assembled form.
-// TRLC-LINKS: REQ-EMG-001, REQ-EMG-044, REQ-EMG-046, REQ-EMG-053
+// TRLC-LINKS: REQ-EMG-001, REQ-EMG-044, REQ-EMG-046, REQ-EMG-053, REQ-EMG-212
 func (l documentLoader) loadCore(b *Bundle) (ArchitectureInputDocument, error) {
 	var architectureInput ArchitectureInputDocument
 	slots := []documentSlot{
-		{l.refs.Catalog, "catalog", &b.Catalog, &b.CatalogPath},
-		{l.refs.Decisions, "decisions", &b.Decisions, &b.DecisionsPath},
-		{l.refs.Requirements, "requirements", &b.Requirements, &b.RequirementsPath},
-		{l.refs.Architecture, "architecture", &architectureInput, &b.ArchitecturePath},
-		{l.refs.Behavior, "behavior", &b.Behavior, &b.BehaviorPath},
-		{l.refs.Assurance, "assurance", &b.Assurance, &b.AssurancePath},
-		{l.refs.Compliance, "compliance", &b.Compliance, &b.CompliancePath},
-		{l.refs.Views, "views", &b.Views, &b.ViewsPath},
+		{"catalog", &b.Catalog}, {"decisions", &b.Decisions}, {"requirements", &b.Requirements},
+		{"architecture", &architectureInput}, {"behavior", &b.Behavior}, {"assurance", &b.Assurance},
+		{"compliance", &b.Compliance}, {"views", &b.Views},
 	}
 	for _, slot := range slots {
 		if err := l.decode(slot); err != nil {
@@ -175,14 +172,23 @@ func (l documentLoader) loadCore(b *Bundle) (ArchitectureInputDocument, error) {
 	return architectureInput, nil
 }
 
+// loadOptional decodes an optional document when the manifest names it.
+// TRLC-LINKS: REQ-EMG-053, REQ-EMG-132, REQ-EMG-212
+func (l documentLoader) loadOptional(kind string, out any) error {
+	if len(l.files[kind]) == 0 {
+		return nil
+	}
+	return l.decode(documentSlot{kind, out})
+}
+
 // loadAviation decodes and validates the optional aviation document.
 // TRLC-LINKS: REQ-EMG-053, REQ-EMG-054, REQ-EMG-094
 func (l documentLoader) loadAviation(b *Bundle, architectureInput ArchitectureInputDocument) error {
-	if l.refs.Aviation == "" {
+	if len(l.files["aviation"]) == 0 {
 		return nil
 	}
 	var document AviationDocument
-	if err := l.decode(documentSlot{l.refs.Aviation, "aviation", &document, &b.AviationPath}); err != nil {
+	if err := l.decode(documentSlot{"aviation", &document}); err != nil {
 		return err
 	}
 	diagnostics := ValidateAviation(document, b.Requirements, architectureInput)
@@ -196,15 +202,6 @@ func (l documentLoader) loadAviation(b *Bundle, architectureInput ArchitectureIn
 	}
 	b.Aviation = &document
 	return nil
-}
-
-// loadReqLinks decodes the optional requirement link document.
-// TRLC-LINKS: REQ-EMG-132
-func (l documentLoader) loadReqLinks(b *Bundle) error {
-	if l.refs.ReqLinks == "" {
-		return nil
-	}
-	return l.decode(documentSlot{l.refs.ReqLinks, "reqLinks", &b.ReqLinks, &b.ReqLinksPath})
 }
 
 // authoredFromDocuments gathers the authored architecture from the
@@ -252,7 +249,7 @@ func assembleArchitecture(manifest ManifestDocument, architectureInput Architect
 
 // TRLC-LINKS: REQ-EMG-047, REQ-EMG-049, REQ-EMG-051
 func aggregateComposition(input InputComposition) CompositionModel {
-	out := CompositionModel{Allocations: input.Allocations, Satisfactions: input.Satisfactions}
+	out := CompositionModel{Satisfactions: input.Satisfactions}
 	for _, subsystem := range input.Subsystems {
 		out.Subsystems = append(out.Subsystems, Subsystem{
 			ID: subsystem.ID, Name: subsystem.Name, Dependency: subsystem.Dependency,
@@ -262,30 +259,16 @@ func aggregateComposition(input InputComposition) CompositionModel {
 	return out
 }
 
+// decodeYAMLFile reads and decodes one single-file document (the workspace
+// file) like the documents of a manifest.
 // TRLC-LINKS: REQ-EMG-001, REQ-EMG-139
 func decodeYAMLFile(path string, out any) error {
 	b, err := os.ReadFile(path)
 	if err != nil {
 		return fmt.Errorf("read %s: %w", path, err)
 	}
-	if err := checkSchemaVersion(path, b, out); err != nil {
-		return err
-	}
-	if err := rejectLegacyStateVocabulary(path, b, out); err != nil {
-		return err
-	}
-	if err := validateCanonicalYAML(path, b, out); err != nil {
-		return fmt.Errorf("validate %s: %w", path, err)
-	}
-	dec := yaml.NewDecoder(bytes.NewReader(b))
-	dec.KnownFields(true)
-	if err := dec.Decode(out); err != nil {
-		return fmt.Errorf("decode %s: %w", path, err)
-	}
-	if err := ensureSingleYAMLDocument(dec); err != nil {
-		return fmt.Errorf("decode %s: %w", path, err)
-	}
-	return nil
+	_, err = DecodeDocument(filepath.Base(path), []DocumentPart{{Path: path, Data: b}}, out)
+	return err
 }
 
 // checkSchemaVersion rejects a document whose top-level schemaVersion is

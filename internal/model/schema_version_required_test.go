@@ -127,15 +127,15 @@ var badSchemaVersions = []badSchemaVersion{
 // TRLC-LINKS: REQ-EMG-044, REQ-EMG-046, REQ-EMG-125, REQ-EMG-166
 func schemaFixture(t *testing.T, kind schemaDocumentKind) string {
 	t.Helper()
-	const anchor = "  decisions: model/decisions.yml\n"
+	const anchor = "  decisions: [model/decisions.yml]\n"
 	manifest := validManifest
 	extra := ""
 	switch kind.name {
 	case "aviation":
-		manifest = strings.Replace(manifest, anchor, anchor+"  aviation: model/aviation.yml\n", 1)
+		manifest = strings.Replace(manifest, anchor, anchor+"  aviation: [model/aviation.yml]\n", 1)
 		extra = "schemaVersion: 3\naviation: {}\n"
 	case "reqLinks":
-		manifest = strings.Replace(manifest, anchor, anchor+"  reqLinks: model/req-links.yml\n", 1)
+		manifest = strings.Replace(manifest, anchor, anchor+"  reqLinks: [model/req-links.yml]\n", 1)
 		extra = "schemaVersion: 3\nreqLinks: []\n"
 	}
 	dir := writeV2Fixture(t, manifest)

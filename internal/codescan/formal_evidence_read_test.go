@@ -229,7 +229,7 @@ func TestFormalEvidenceNamingAnOutsideFileIsStaleInTheInference(t *testing.T) {
 
 // TRLC-LINKS: REQ-EMG-146
 func model2Bundle(root string) model.Bundle {
-	return model.Bundle{ArchitecturePath: filepath.Join(root, "engmod.yml")}
+	return model.Bundle{ManifestPath: filepath.Join(root, "engmod.yml"), Manifest: model.ManifestDocument{SchemaVersion: model.CurrentSchemaVersion}}
 }
 
 // TRLC-LINKS: REQ-EMG-146

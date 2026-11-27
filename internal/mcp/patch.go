@@ -20,7 +20,6 @@ import (
 	"sort"
 	"strings"
 
-	goyaml "github.com/goccy/go-yaml"
 	yaml "gopkg.in/yaml.v3"
 
 	"github.com/labeth/engineering-model-go/internal/model"
@@ -270,20 +269,22 @@ type patchTarget struct {
 	before []byte
 }
 
-// loadPatchTarget resolves document to a manifest document inside the model
-// root and reads it.
-// TRLC-LINKS: REQ-EMG-113
+// loadPatchTarget resolves document to the manifest document file inside
+// the model root that model.patch edits for the entity id, and reads it: a
+// file the argument names, the only file of the document kind it names, or
+// the file of that kind that defines id.
+// TRLC-LINKS: REQ-EMG-113, REQ-EMG-215
 // ENGMODEL-LINKS: FU-MCP-SERVER, CTRL-MCP-PATH-BOUNDARY, CTRL-REPO-LOCAL-WRITES
-func (s *Server) loadPatchTarget(document string) (patchTarget, error) {
+func (s *Server) loadPatchTarget(document, id string) (patchTarget, error) {
 	if s.bundle == nil || strings.TrimSpace(s.bundle.ManifestPath) == "" {
 		return patchTarget{}, fmt.Errorf("model.patch requires a model loaded from engmod.yml")
 	}
 	root := filepath.Dir(s.bundle.ManifestPath)
-	documents, err := readPatchManifestDocuments(s.bundle.ManifestPath)
+	_, documents, err := readManifestDocuments(s.bundle.ManifestPath)
 	if err != nil {
 		return patchTarget{}, err
 	}
-	rel, err := patchDocumentRel(documents, document)
+	rel, err := patchDocumentRel(documents, patchDocument{document: document, id: id, root: root, sources: s.bundle.Sources})
 	if err != nil {
 		return patchTarget{}, err
 	}
@@ -309,27 +310,19 @@ func readPatchTarget(root, rel string) (patchTarget, error) {
 	return patchTarget{rel: rel, path: target, before: before}, nil
 }
 
-// readPatchManifestDocuments reads the documents the manifest lists, by key.
-// TRLC-LINKS: REQ-EMG-113
-// ENGMODEL-LINKS: FU-MCP-SERVER, CTRL-MCP-PATH-BOUNDARY, CTRL-REPO-LOCAL-WRITES
-func readPatchManifestDocuments(manifestPath string) (map[string]string, error) {
-	manifestBytes, err := os.ReadFile(manifestPath)
-	if err != nil {
-		return nil, fmt.Errorf("read manifest: %w", err)
-	}
-	var manifest model.ManifestDocument
-	if err := goyaml.Unmarshal(manifestBytes, &manifest); err != nil {
-		return nil, fmt.Errorf("decode manifest: %w", err)
-	}
-	return manifestDocuments(manifest.Documents), nil
+// patchDocument is the document argument of a model.patch call with the
+// entity and the model it is resolved in.
+type patchDocument struct {
+	document, id, root string
+	sources            model.DocumentSources
 }
 
-// patchDocumentRel resolves document to the model relative path of a
-// manifest document model.patch may edit.
-// TRLC-LINKS: REQ-EMG-113
+// patchDocumentRel resolves the document argument to the model relative path
+// of a manifest document file model.patch may edit.
+// TRLC-LINKS: REQ-EMG-113, REQ-EMG-215
 // ENGMODEL-LINKS: FU-MCP-SERVER, CTRL-MCP-PATH-BOUNDARY, CTRL-REPO-LOCAL-WRITES
-func patchDocumentRel(documents map[string]string, document string) (string, error) {
-	key, rel, err := resolveDiagnoseDocument(documents, document)
+func patchDocumentRel(documents modelDocuments, at patchDocument) (string, error) {
+	key, rel, err := documents.resolveEntity(at)
 	if err != nil {
 		return "", fmt.Errorf("%s", strings.Replace(err.Error(), "model.diagnose", "model.patch", 1))
 	}
@@ -351,7 +344,7 @@ func (s *Server) modelPatch(args map[string]any) (map[string]any, error) {
 	if err != nil {
 		return nil, err
 	}
-	target, err := s.loadPatchTarget(req.document)
+	target, err := s.loadPatchTarget(req.document, req.id)
 	if err != nil {
 		return nil, err
 	}

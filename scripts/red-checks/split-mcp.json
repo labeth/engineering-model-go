@@ -1,0 +1,18 @@
+[
+ {
+  "file": "internal/mcp/documents.go",
+  "find": "\tif files := r.documents[kind]; len(files) == 1 {",
+  "replace": "\tif files := r.documents[kind]; len(files) >= 1 {",
+  "req": [
+   "REQ-EMG-214"
+  ]
+ },
+ {
+  "file": "internal/mcp/documents.go",
+  "find": "\tif len(d[kind]) > 1 {",
+  "replace": "\tif len(d[kind]) > 99 {",
+  "req": [
+   "REQ-EMG-215"
+  ]
+ }
+]

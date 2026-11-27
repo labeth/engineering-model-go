@@ -324,6 +324,17 @@ func (s *Server) requirementSupportPath(reqID string) []map[string]any {
 	return out
 }
 
+// requirementFiles is the requirements file that defines the requirement id,
+// else every requirements file.
+// TRLC-LINKS: REQ-EMG-007, REQ-EMG-215
+// ENGMODEL-LINKS: FU-MCP-SERVER, DO-MCP-TOOL-RESULT
+func (s *Server) requirementFiles(id string) []string {
+	if file, ok := s.bundle.Sources.EntityFile("requirements", id); ok {
+		return []string{file}
+	}
+	return s.bundle.Sources.Files("requirements")
+}
+
 // TRLC-LINKS: REQ-EMG-007
 // ENGMODEL-LINKS: FU-MCP-SERVER, DO-MCP-TOOL-RESULT, FU-CODEMAP-INFERENCE, CTRL-TRACEABILITY-COVERAGE, DEP-LOCAL-WORKSPACE
 func (s *Server) requirementEditPlan(reqID string) []map[string]any {
@@ -332,7 +343,7 @@ func (s *Server) requirementEditPlan(reqID string) []map[string]any {
 		return []map[string]any{{"step": "check_requirement_id", "reason": "requirement was not found", "requirementId": reqID}}
 	}
 	steps := []map[string]any{
-		{"step": "update_requirement", "reason": "change the authored requirement text and appliesTo list first", "files": []string{s.bundle.RequirementsPath}, "ids": []string{req.ID}},
+		{"step": "update_requirement", "reason": "change the authored requirement text and appliesTo list first", "files": s.requirementFiles(req.ID), "ids": []string{req.ID}},
 	}
 	if len(req.AppliesTo) > 0 {
 		steps = append(steps, map[string]any{"step": "review_model_entities", "reason": "requirement appliesTo entities define the design surface to inspect", "ids": req.AppliesTo})

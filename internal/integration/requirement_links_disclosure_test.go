@@ -222,7 +222,7 @@ func addEscapingSibling(t *testing.T, root, system string) {
 	escaping := filepath.Join(root, "repos", "escaping")
 	copyDir(t, system, escaping)
 	editFile(t, filepath.Join(escaping, "engmod.yml"), textEdit{from: "modelId: REQLINKS-SYSTEM", to: "modelId: ESCAPING-SYSTEM"})
-	editFile(t, filepath.Join(escaping, "engmod.yml"), textEdit{from: "reqLinks: model/req-links.yml", to: "reqLinks: ../../escaped-links.yml"})
+	editFile(t, filepath.Join(escaping, "engmod.yml"), textEdit{from: "reqLinks: [model/req-links.yml]", to: "reqLinks: [../../escaped-links.yml]"})
 	data, err := os.ReadFile(filepath.Join(system, "model", "req-links.yml"))
 	if err != nil {
 		t.Fatal(err)

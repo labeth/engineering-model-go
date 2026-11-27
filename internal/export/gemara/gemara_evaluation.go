@@ -132,7 +132,7 @@ func GenerateEvaluationLog(bundle model.Bundle, requirements model.RequirementsD
 // TRLC-LINKS: REQ-EMG-015
 // ENGMODEL-LINKS: FU-GEMARA-EXPORTER, CTRL-TRACEABILITY-COVERAGE
 func evaluationModelRoot(bundle model.Bundle) string {
-	if bundle.ManifestPath == "" && bundle.ArchitecturePath == "" {
+	if bundle.ManifestPath == "" {
 		return ""
 	}
 	return codescan.ModelRootDir(bundle)

@@ -57,13 +57,6 @@ func (v *bundleValidator) checkMappings() {
 	}
 }
 
-// removedStateMapping reports whether a mapping uses a state relationship type that was removed.
-// ENGMODEL-LINKS: FU-VALIDATION-ENGINE, CTRL-TRACEABILITY-COVERAGE, STATE-MODEL-VALID, STATE-MODEL-INVALID, EVT-VALIDATION-FAILED, FU-VIEW-PROJECTION, IF-GO-PKG-VALIDATE
-// TRLC-LINKS: REQ-EMG-001, REQ-EMG-009, REQ-EMG-011, REQ-EMG-035, REQ-EMG-036, REQ-EMG-037, REQ-EMG-041, REQ-EMG-043, REQ-EMG-049, REQ-EMG-065, REQ-EMG-070, REQ-EMG-082, REQ-EMG-083, REQ-EMG-085, REQ-EMG-090, REQ-EMG-094, REQ-EMG-124, REQ-EMG-126, REQ-EMG-128, REQ-EMG-132, REQ-EMG-133, REQ-EMG-138, REQ-EMG-139
-func removedStateMapping(m model.Mapping) bool {
-	return m.Type == "transitions_to" || m.Type == "triggered_by"
-}
-
 // checkMappingType requires a known mapping type.
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE, CTRL-TRACEABILITY-COVERAGE, STATE-MODEL-VALID, STATE-MODEL-INVALID, EVT-VALIDATION-FAILED, FU-VIEW-PROJECTION, IF-GO-PKG-VALIDATE
 // TRLC-LINKS: REQ-EMG-001, REQ-EMG-009, REQ-EMG-011, REQ-EMG-035, REQ-EMG-036, REQ-EMG-037, REQ-EMG-041, REQ-EMG-043, REQ-EMG-049, REQ-EMG-065, REQ-EMG-070, REQ-EMG-082, REQ-EMG-083, REQ-EMG-085, REQ-EMG-090, REQ-EMG-094, REQ-EMG-124, REQ-EMG-126, REQ-EMG-128, REQ-EMG-132, REQ-EMG-133, REQ-EMG-138, REQ-EMG-139
@@ -71,11 +64,7 @@ func (v *bundleValidator) checkMappingType(path string, m model.Mapping) {
 	if allowedMappingTypes[m.Type] {
 		return
 	}
-	message := fmt.Sprintf("unknown mapping type %q", m.Type)
-	if removedStateMapping(m) {
-		message = fmt.Sprintf("mapping type %q %s", m.Type, model.LegacyStateRemovedMessage)
-	}
-	v.fail("model.unknown_mapping_type", path, message)
+	v.fail("model.unknown_mapping_type", path, fmt.Sprintf("unknown mapping type %q", m.Type))
 }
 
 // checkMappingEnds requires both ends of a mapping to exist and not to be inferred ids.
@@ -120,7 +109,7 @@ func (v *bundleValidator) isGuard(id string) bool {
 // TRLC-LINKS: REQ-EMG-001, REQ-EMG-009, REQ-EMG-011, REQ-EMG-035, REQ-EMG-036, REQ-EMG-037, REQ-EMG-041, REQ-EMG-043, REQ-EMG-049, REQ-EMG-065, REQ-EMG-070, REQ-EMG-082, REQ-EMG-083, REQ-EMG-085, REQ-EMG-090, REQ-EMG-094, REQ-EMG-124, REQ-EMG-126, REQ-EMG-128, REQ-EMG-132, REQ-EMG-133, REQ-EMG-138, REQ-EMG-139
 func (v *bundleValidator) checkMappingPair(path string, m model.Mapping) {
 	fromKind, toKind := v.kindByID[m.From], v.kindByID[m.To]
-	if removedStateMapping(m) || fromKind == "" || toKind == "" {
+	if !allowedMappingTypes[m.Type] || fromKind == "" || toKind == "" {
 		return
 	}
 	if !mappingPairAllowed(m.Type, fromKind, toKind) {

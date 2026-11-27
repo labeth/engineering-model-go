@@ -1,0 +1,18 @@
+[
+ {
+  "file": "internal/reqdelta/requirements_files.go",
+  "find": "\t\tfile, _ := bundle.Sources.EntityFile(\"requirements\", r.ID)",
+  "replace": "\t\tfile := bundle.Sources.Files(\"requirements\")[0]",
+  "req": [
+   "REQ-EMG-215"
+  ]
+ },
+ {
+  "file": "internal/reqdelta/requirements_files.go",
+  "find": "\tif named.rel != \"\" {",
+  "replace": "\tif false && named.rel != \"\" {",
+  "req": [
+   "REQ-EMG-215"
+  ]
+ }
+]

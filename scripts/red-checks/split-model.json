@@ -1,0 +1,98 @@
+[
+ {
+  "file": "internal/model/documents.go",
+  "find": "\t\tinto.Content = append(into.Content, item)\n",
+  "replace": "\t\t_ = into\n",
+  "req": [
+   "REQ-EMG-212"
+  ]
+ },
+ {
+  "file": "internal/model/documents.go",
+  "find": "ok && node.Kind == yaml.ScalarNode {",
+  "replace": "ok && node.Kind == yaml.AliasNode {",
+  "req": [
+   "REQ-EMG-212"
+  ]
+ },
+ {
+  "file": "internal/model/documents.go",
+  "find": "\tif first.File == m.file {",
+  "replace": "\tif first.File != \"\" {",
+  "req": [
+   "REQ-EMG-213"
+  ]
+ },
+ {
+  "file": "internal/model/documents.go",
+  "find": "\t\tm.file, e.key.Line, e.key.Column, m.kind, keyPath, first.File, first.Line, first.Column)",
+  "replace": "\t\tm.file, e.key.Line, e.key.Column, m.kind, keyPath, m.file, first.Line, first.Column)",
+  "req": [
+   "REQ-EMG-213"
+  ]
+ },
+ {
+  "file": "internal/model/schema.go",
+  "find": "\tfor _, file := range files[1:] {",
+  "replace": "\tfor _, file := range files[:0] {",
+  "req": [
+   "REQ-EMG-214"
+  ]
+ },
+ {
+  "file": "internal/model/documents.go",
+  "find": "Path: listPath + \"[\" + strconv.Itoa(at.local) + \"]\"}",
+  "replace": "Path: listPath + \"[\" + strconv.Itoa(at.merged) + \"]\"}",
+  "req": [
+   "REQ-EMG-214"
+  ]
+ },
+ {
+  "file": "internal/model/writeback.go",
+  "find": "\tfor _, id := range b.entitiesOfUnit(kind, unit) {",
+  "replace": "\tfor _, id := range b.entitiesOfUnit(kind, \"\") {",
+  "req": [
+   "REQ-EMG-215"
+  ]
+ },
+ {
+  "file": "internal/model/documents.go",
+  "find": "\t\tif value := documents.Content[i]; value.Kind == yaml.ScalarNode {",
+  "replace": "\t\tif value := documents.Content[i]; value.Kind == yaml.AliasNode {",
+  "req": [
+   "REQ-EMG-216"
+  ]
+ },
+ {
+  "file": "internal/model/normalize.go",
+  "find": "\t\t\tnode[key] = sortedByID(v)",
+  "replace": "\t\t\tnode[key] = v",
+  "req": [
+   "REQ-EMG-217"
+  ]
+ },
+ {
+  "file": "internal/model/normalize.go",
+  "find": "\tdelete(manifest, \"documents\")\n",
+  "replace": "",
+  "req": [
+   "REQ-EMG-217"
+  ]
+ },
+ {
+  "file": "internal/model/schema/reqlinks.cue",
+  "find": "\tversion: #ExactVersion\n}",
+  "replace": "\tversion: #ExactVersion\n\tfingerprint?: string\n}",
+  "req": [
+   "REQ-EMG-218"
+  ]
+ },
+ {
+  "file": "internal/model/schema/behavior.cue",
+  "find": "\tmachines?:      [...#Machine]\n}",
+  "replace": "\tmachines?:      [...#Machine]\n\tstates?: [...]\n}",
+  "req": [
+   "REQ-EMG-218"
+  ]
+ }
+]

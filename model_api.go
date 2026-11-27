@@ -14,7 +14,6 @@ type (
 	AirborneReview              = model.AirborneReview
 	AirborneTool                = model.AirborneTool
 	AirborneVerificationCase    = model.AirborneVerificationCase
-	Allocation                  = model.Allocation
 	ArchitectureDocument        = model.ArchitectureDocument
 	AssuranceDocument           = model.AssuranceDocument
 	AssuranceModel              = model.AssuranceModel
@@ -62,6 +61,8 @@ type (
 	DocumentDefinition          = model.DocumentDefinition
 	DocumentReferences          = model.DocumentReferences
 	DocumentSection             = model.DocumentSection
+	DocumentSource              = model.DocumentSource
+	DocumentSources             = model.DocumentSources
 	Event                       = model.Event
 	EvidenceReference           = model.EvidenceReference
 	Expected                    = model.Expected
@@ -95,6 +96,7 @@ type (
 	POAMArtifact                = model.POAMArtifact
 	POAMItem                    = model.POAMItem
 	POAMDefer                   = model.POAMDefer
+	Position                    = model.Position
 	ProblemReport               = model.ProblemReport
 	ReferencedElement           = model.ReferencedElement
 	ReqLink                     = model.ReqLink
@@ -202,6 +204,26 @@ func RequirementLinkMode(manifest ManifestDocument) string {
 // TRLC-LINKS: REQ-EMG-001, REQ-EMG-044, REQ-EMG-046, REQ-EMG-049, REQ-EMG-051, REQ-EMG-053, REQ-EMG-054, REQ-EMG-194, REQ-EMG-206
 func LoadBundle(manifestPath string) (Bundle, error) {
 	return model.LoadBundle(manifestPath)
+}
+
+// CanonicalModel returns the canonical form of the model of the manifest: the
+// manifest without its documents entry and every document merged from its
+// files, as plain YAML data with the lists the files share sorted by id. Two
+// models hold the same content exactly when their canonical forms are equal,
+// whatever files their documents are split over (engws normalize).
+// ENGMODEL-LINKS: FU-MODEL-LOADER, IF-GO-MODEL-LOADING
+// TRLC-LINKS: REQ-EMG-217
+func CanonicalModel(manifestPath string) ([]byte, error) {
+	return model.CanonicalModel(manifestPath)
+}
+
+// WriteMergedModel writes the model of the manifest into dir with one file
+// per document: engmod.yml naming model/<kind>.yml, each document merged
+// from its files in load order.
+// ENGMODEL-LINKS: FU-MODEL-LOADER, IF-GO-MODEL-LOADING
+// TRLC-LINKS: REQ-EMG-217
+func WriteMergedModel(manifestPath, dir string) error {
+	return model.WriteMergedModel(manifestPath, dir)
 }
 
 // LoadCanonicalBundle loads the manifest at manifestPath and projects it into

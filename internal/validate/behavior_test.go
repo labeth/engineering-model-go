@@ -456,14 +456,15 @@ func TestGuardedByAcceptsMachinesAndRejectsRemovedStateRelationships(t *testing.
 }
 
 // assertRemovedStateMappings checks that both removed state relationship types
-// are rejected, in order, with the removal message.
+// are rejected, in order, as unknown mapping types: they have no message of
+// their own (REQ-EMG-218).
 func assertRemovedStateMappings(t *testing.T, removed []Diagnostic) {
 	t.Helper()
 	if len(removed) != 2 || removed[0].Path != "authoredArchitecture.mappings[3]" || removed[1].Path != "authoredArchitecture.mappings[4]" {
 		t.Fatalf("want both removed types rejected, got %+v", removed)
 	}
 	for i, typ := range []string{"transitions_to", "triggered_by"} {
-		want := fmt.Sprintf("mapping type %q was removed in v0.11.0: model state behavior with behavior.machines (see ADR-EMG-038)", typ)
+		want := fmt.Sprintf("unknown mapping type %q", typ)
 		if removed[i].Message != want {
 			t.Fatalf("message = %q, want %q", removed[i].Message, want)
 		}

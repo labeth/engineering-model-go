@@ -126,21 +126,24 @@ type DesignDocument struct {
 	Design        DesignModel `yaml:"design"`
 }
 
-// DocumentReferences makes the complete schema-v2 domain document set explicit.
-// TRLC-LINKS: REQ-EMG-044, REQ-EMG-046
+// DocumentReferences names the files of each domain document: for every
+// kind a list of paths or globs relative to the manifest directory, whose
+// files are read as one document (documents.go). A document in one file is a
+// list of one path.
+// TRLC-LINKS: REQ-EMG-044, REQ-EMG-046, REQ-EMG-212
 type DocumentReferences struct {
-	Catalog      string `yaml:"catalog"`
-	Requirements string `yaml:"requirements"`
-	Architecture string `yaml:"architecture"`
-	Behavior     string `yaml:"behavior"`
-	Assurance    string `yaml:"assurance"`
-	Compliance   string `yaml:"compliance"`
-	Views        string `yaml:"views"`
-	Decisions    string `yaml:"decisions"`
-	Aviation     string `yaml:"aviation,omitempty"`
-	// ReqLinks is the optional requirement link file (model/req-links.yml):
+	Catalog      []string `yaml:"catalog"`
+	Requirements []string `yaml:"requirements"`
+	Architecture []string `yaml:"architecture"`
+	Behavior     []string `yaml:"behavior"`
+	Assurance    []string `yaml:"assurance"`
+	Compliance   []string `yaml:"compliance"`
+	Views        []string `yaml:"views"`
+	Decisions    []string `yaml:"decisions"`
+	Aviation     []string `yaml:"aviation,omitempty"`
+	// ReqLinks is the optional requirement link document (model/req-links.yml):
 	// links from this model's requirements to dependency contract items.
-	ReqLinks string `yaml:"reqLinks,omitempty"`
+	ReqLinks []string `yaml:"reqLinks,omitempty"`
 }
 
 // ModuleIdentity is the published identity and human-facing metadata of a model.
@@ -764,7 +767,6 @@ type ArchitectureInput struct {
 // InputComposition references manifest dependencies and their selected publications.
 type InputComposition struct {
 	Subsystems    []InputSubsystem `yaml:"subsystems"`
-	Allocations   []Allocation     `yaml:"allocations"` // removed (model.allocations_removed): decoded only to report it
 	Satisfactions []Satisfaction   `yaml:"satisfactions"`
 }
 
@@ -1090,17 +1092,14 @@ type ContractAssumption struct {
 type ContractEntry struct {
 	ID   string `yaml:"id"`
 	Kind string `yaml:"kind"` // interface|capability|assumption
-	Ref  string `yaml:"ref"`  // removed on provides (model.provides_ref_removed): decoded only to report it
 	Note string `yaml:"note"`
 }
 
 // CompositionModel holds parent-only composition data: referenced subsystems and satisfactions.
-// Absent in a leaf system. Allocations is decoded only so that validation can report
-// model.allocations_removed; nothing reads it (ADR-EMG-078).
+// Absent in a leaf system.
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type CompositionModel struct {
 	Subsystems    []Subsystem    `yaml:"subsystems"`
-	Allocations   []Allocation   `yaml:"allocations"`
 	Satisfactions []Satisfaction `yaml:"satisfactions"`
 }
 
@@ -1131,18 +1130,6 @@ type WorkspaceReplacement struct {
 	Path   string `yaml:"path"`
 }
 
-// Allocation is the removed binding of a parent requirement onto an alias-qualified
-// identifier of a subsystem. It still decodes so that the error
-// model.allocations_removed can carry its remedy (ADR-EMG-078).
-// TRLC-LINKS: REQ-EMG-049, REQ-EMG-051, REQ-EMG-187
-// ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
-type Allocation struct {
-	Requirement string `yaml:"requirement"` // this system's requirement id
-	To          string `yaml:"to"`          // subsystem id or hardware item id
-	Target      string `yaml:"target"`      // alias::ID selected by the subsystem publication
-	Rationale   string `yaml:"rationale"`
-}
-
 // Satisfaction records how a published subsystem need is satisfied by a
 // publication-qualified provider or a local hardware item.
 // TRLC-LINKS: REQ-EMG-049, REQ-EMG-051
@@ -1154,18 +1141,10 @@ type Satisfaction struct {
 
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type Bundle struct {
-	ManifestPath     string
-	ArchitecturePath string
-	BehaviorPath     string
-	AssurancePath    string
-	CompliancePath   string
-	ViewsPath        string
-	CatalogPath      string
-	DecisionsPath    string
-	RequirementsPath string
-	DesignPath       string
-	AviationPath     string
-	ReqLinksPath     string
+	ManifestPath string
+	// Sources are, per document kind, the files the document was read from
+	// and the file and line of each of its stable IDs, keys and list items.
+	Sources DocumentSources
 
 	Manifest     ManifestDocument
 	Architecture ArchitectureDocument

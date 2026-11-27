@@ -143,7 +143,7 @@ func evaluate(manifest string, options composition.ResolutionOptions) (Context, 
 	if err != nil {
 		return Context{}, composition.CompositionResult{}, err
 	}
-	if bundle.ReqLinksPath == "" {
+	if !bundle.Sources.Has("reqLinks") {
 		return Context{Manifest: manifest, Bundle: bundle}, composition.CompositionResult{}, nil
 	}
 	return EvaluateBundle(manifest, bundle, options)
@@ -471,15 +471,14 @@ type AcceptRequest struct {
 // AcceptReview prepares the review of link req.ID in ctx: pinned.version set
 // to the dependency pin (the version reviewed), reviewedBy, reviewedOn
 // (date, YYYY-MM-DD), the rationale and status accepted, editing only the
-// touched lines of data (the requirement link file); a pinned.fingerprint is
-// left as it is (validation reports model.pinned_fingerprint_removed). It
+// touched lines of data (the requirement link file that defines the link). It
 // refuses an actor the model does not define, an unknown link, a broken
 // link and one whose item is not resolved at the dependency pin. Nothing is
 // written.
 // TRLC-LINKS: REQ-EMG-101, REQ-EMG-106
 // ENGMODEL-LINKS: FU-ALLOCATION-TRACE
 func AcceptReview(ctx Context, data []byte, req AcceptRequest) (Acceptance, error) {
-	if ctx.Bundle.ReqLinksPath == "" {
+	if !ctx.Bundle.Sources.Has("reqLinks") {
 		return Acceptance{}, fmt.Errorf("%s names no documents.reqLinks", filepath.Base(ctx.Manifest))
 	}
 	if !isActor(ctx, req.By) {
@@ -492,7 +491,7 @@ func AcceptReview(ctx Context, data []byte, req AcceptRequest) (Acceptance, erro
 		}
 		return Acceptance{Status: *status}, err
 	}
-	path := ctx.Bundle.ReqLinksPath
+	path := LinkFile(ctx.Bundle, req.ID)
 	edited, err := applyAcceptEdits(data, *status, req)
 	if err != nil {
 		return Acceptance{Status: *status}, fmt.Errorf("%s: link %s: %w", filepath.Base(path), req.ID, err)
@@ -504,6 +503,20 @@ func AcceptReview(ctx Context, data []byte, req AcceptRequest) (Acceptance, erro
 		return Acceptance{Status: *status}, fmt.Errorf("%s: edit produced invalid YAML (nothing written): %w", filepath.Base(path), err)
 	}
 	return Acceptance{Status: *status, Path: path, Before: data, After: edited}, nil
+}
+
+// LinkFile is the requirement link file that defines link id: the file to
+// read and edit for it. It is the first link file when no file defines it
+// (AcceptReview then refuses the unknown link), and "" without a link file.
+// TRLC-LINKS: REQ-EMG-101, REQ-EMG-215
+func LinkFile(b model.Bundle, id string) string {
+	if file, ok := b.Sources.EntityFile("reqLinks", id); ok {
+		return file
+	}
+	if files := b.Sources.Files("reqLinks"); len(files) > 0 {
+		return files[0]
+	}
+	return ""
 }
 
 // isActor reports whether the model defines actor id.
@@ -529,7 +542,7 @@ func acceptableStatus(ctx Context, id string) (*reqlinks.LinkStatus, error) {
 	}
 	switch {
 	case status == nil:
-		return nil, fmt.Errorf("no requirement link %s in %s", id, filepath.Base(ctx.Bundle.ReqLinksPath))
+		return nil, fmt.Errorf("no requirement link %s in documents.reqLinks", id)
 	case status.State == reqlinks.StateBroken:
 		return status, fmt.Errorf("link %s is broken: %s does not exist at %s; remove the link or link another contract item", id, status.Child, status.Version)
 	case status.Item == nil:

@@ -97,14 +97,14 @@ module:
   introduction: ""
   kind: system
 `+manifestExtra+`documents:
-  catalog: model/catalog.yml
-  requirements: model/requirements.yml
-  architecture: model/architecture.yml
-  behavior: model/behavior.yml
-  assurance: model/assurance.yml
-  compliance: model/compliance.yml
-  views: model/views.yml
-  decisions: model/decisions.yml
+  catalog: [model/catalog.yml]
+  requirements: [model/requirements.yml]
+  architecture: [model/architecture.yml]
+  behavior: [model/behavior.yml]
+  assurance: [model/assurance.yml]
+  compliance: [model/compliance.yml]
+  views: [model/views.yml]
+  decisions: [model/decisions.yml]
 `)
 	WriteFile(t, filepath.Join(dir, "model", "catalog.yml"), "schemaVersion: "+modelSchemaVersion+"\ncatalog: {}\n")
 	WriteFile(t, filepath.Join(dir, "model", "requirements.yml"), "schemaVersion: "+modelSchemaVersion+"\nlintRun: {mode: guided}\nrequirements:\n  - id: REQ-CHILD\n    text: Child requirement.\n  - id: REQ-SHARED-001\n    text: Shared requirement.\n  - id: REQ-PARENT\n    text: Parent requirement.\n")
@@ -136,14 +136,14 @@ module:
     architecture: [FG-NATS, FU-NATS, IF-WS, DO-WS, ACT-OWNER, CAP-SCHEMA]
     assurance: [TB-BUS, CTRL-SCHEMA]
 documents:
-  catalog: model/catalog.yml
-  requirements: model/requirements.yml
-  architecture: model/architecture.yml
-  behavior: model/behavior.yml
-  assurance: model/assurance.yml
-  compliance: model/compliance.yml
-  views: model/views.yml
-  decisions: model/decisions.yml
+  catalog: [model/catalog.yml]
+  requirements: [model/requirements.yml]
+  architecture: [model/architecture.yml]
+  behavior: [model/behavior.yml]
+  assurance: [model/assurance.yml]
+  compliance: [model/compliance.yml]
+  views: [model/views.yml]
+  decisions: [model/decisions.yml]
 `
 
 // ifaceArchitecture is the architecture document of the iface module.
@@ -264,7 +264,7 @@ var fixtureRequirementTexts = []struct{ id, text string }{
 // write replaces the fixed requirements of the module in dir by the same
 // requirements, the realizing one with realizes; the realizing requirement is
 // added when the fixed ones lack it.
-// TRLC-LINKS: REQ-EMG-047, REQ-EMG-184
+// TRLC-LINKS: REQ-EMG-047
 func (r fixtureRealization) write(t testing.TB, dir string) {
 	t.Helper()
 	var b strings.Builder

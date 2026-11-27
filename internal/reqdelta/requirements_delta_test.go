@@ -65,20 +65,20 @@ func assertPlannedLists(t *testing.T, result RequirementsDeltaResult) {
 
 func assertPlannedYAML(t *testing.T, result RequirementsDeltaResult) {
 	t.Helper()
-	if !strings.Contains(string(result.YAML), "# keep this requirement comment") {
-		t.Fatalf("expected updated requirement comment to be preserved:\n%s", result.YAML)
+	if !strings.Contains(string(plannedYAML(result)), "# keep this requirement comment") {
+		t.Fatalf("expected updated requirement comment to be preserved:\n%s", plannedYAML(result))
 	}
-	if !strings.Contains(string(result.YAML), "# keep this field comment") {
-		t.Fatalf("expected updated field comment to be preserved:\n%s", result.YAML)
+	if !strings.Contains(string(plannedYAML(result)), "# keep this field comment") {
+		t.Fatalf("expected updated field comment to be preserved:\n%s", plannedYAML(result))
 	}
-	if !strings.Contains(string(result.YAML), "# keep this appliesTo comment") {
-		t.Fatalf("expected updated sequence item comment to be preserved:\n%s", result.YAML)
+	if !strings.Contains(string(plannedYAML(result)), "# keep this appliesTo comment") {
+		t.Fatalf("expected updated sequence item comment to be preserved:\n%s", plannedYAML(result))
 	}
-	if !strings.Contains(string(result.YAML), "# keep this duplicate appliesTo comment") {
-		t.Fatalf("expected duplicate sequence item comment to be preserved:\n%s", result.YAML)
+	if !strings.Contains(string(plannedYAML(result)), "# keep this duplicate appliesTo comment") {
+		t.Fatalf("expected duplicate sequence item comment to be preserved:\n%s", plannedYAML(result))
 	}
-	if strings.Contains(string(result.YAML), "REQ-TST-002") {
-		t.Fatalf("removed requirement remains in candidate:\n%s", result.YAML)
+	if strings.Contains(string(plannedYAML(result)), "REQ-TST-002") {
+		t.Fatalf("removed requirement remains in candidate:\n%s", plannedYAML(result))
 	}
 }
 
@@ -149,7 +149,7 @@ requirements:
 // TRLC-LINKS: REQ-EMG-033, REQ-EMG-185
 func TestApplyRequirementsDelta_RejectsConcurrentWriterLock(t *testing.T) {
 	root := writeRequirementsDeltaFixture(t)
-	release, err := acquireRequirementsLock(filepath.Join(root, "model", "requirements.yml"))
+	release, err := acquireRequirementsLock(canonical(t, root))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -173,7 +173,7 @@ func TestApplyRequirementsDelta_SharesLockAcrossDirectorySymlinks(t *testing.T) 
 	if err := os.Symlink(root, alias); err != nil {
 		t.Skipf("directory symlink unavailable: %v", err)
 	}
-	release, err := acquireRequirementsLock(filepath.Join(root, "model", "requirements.yml"))
+	release, err := acquireRequirementsLock(canonical(t, root))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -191,31 +191,43 @@ requirements:
 }
 
 // TRLC-LINKS: REQ-EMG-033
-func TestRequirementsPath_CanonicalizesDirectorySymlink(t *testing.T) {
+func TestModelRoot_CanonicalizesDirectorySymlink(t *testing.T) {
 	root := writeRequirementsDeltaFixture(t)
 	alias := filepath.Join(t.TempDir(), "model")
 	if err := os.Symlink(root, alias); err != nil {
 		t.Skipf("directory symlink unavailable: %v", err)
 	}
+	target, err := modelRoot(alias)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := canonical(t, root); target != want {
+		t.Fatalf("model root = %q, want canonical path %q", target, want)
+	}
+}
 
-	target, err := requirementsPath(alias)
+// canonical is dir with its symlinks resolved.
+func canonical(t *testing.T, dir string) string {
+	t.Helper()
+	resolved, err := filepath.EvalSymlinks(dir)
 	if err != nil {
 		t.Fatal(err)
 	}
-	canonicalRoot, err := filepath.EvalSymlinks(root)
-	if err != nil {
-		t.Fatal(err)
+	return resolved
+}
+
+// plannedYAML is the new content of the one requirements file a delta changes.
+func plannedYAML(result RequirementsDeltaResult) []byte {
+	if len(result.Files) != 1 {
+		return nil
 	}
-	if want := filepath.Join(canonicalRoot, "model", "requirements.yml"); target != want {
-		t.Fatalf("requirements path = %q, want canonical path %q", target, want)
-	}
+	return result.Files[0].YAML
 }
 
 // TRLC-LINKS: REQ-EMG-033
 func TestApplyRequirementsDelta_ReusesReleasedLockFile(t *testing.T) {
 	root := writeRequirementsDeltaFixture(t)
-	target := filepath.Join(root, "model", "requirements.yml")
-	release, err := acquireRequirementsLock(target)
+	release, err := acquireRequirementsLock(canonical(t, root))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -389,14 +401,14 @@ module:
   introduction: ""
   kind: system
 documents:
-  catalog: model/catalog.yml
-  requirements: model/requirements.yml
-  architecture: model/architecture.yml
-  behavior: model/behavior.yml
-  assurance: model/assurance.yml
-  compliance: model/compliance.yml
-  views: model/views.yml
-  decisions: model/decisions.yml
+  catalog: [model/catalog.yml]
+  requirements: [model/requirements.yml]
+  architecture: [model/architecture.yml]
+  behavior: [model/behavior.yml]
+  assurance: [model/assurance.yml]
+  compliance: [model/compliance.yml]
+  views: [model/views.yml]
+  decisions: [model/decisions.yml]
 dependencies: []
 publications: []
 inferenceHints: {}

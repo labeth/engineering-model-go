@@ -10,6 +10,7 @@ import (
 	"sync"
 
 	"cuelang.org/go/cue"
+	"cuelang.org/go/cue/ast"
 	"cuelang.org/go/cue/build"
 	"cuelang.org/go/cue/cuecontext"
 	cueerrors "cuelang.org/go/cue/errors"
@@ -25,32 +26,107 @@ var (
 	canonicalSchemaErr  error
 )
 
-// validateCanonicalYAML validates authored YAML against the CUE contract before
-// the runtime API representation is populated by strict Go decoding.
+// validateCanonicalParts validates the files of one document, merged as the
+// loader merges them, against the CUE contract before strict Go decoding
+// populates the runtime representation. Each file keeps its own positions,
+// so an error names the file, line and column it is in.
 //
-// TRLC-LINKS: REQ-EMG-035, REQ-EMG-053, REQ-EMG-054
+// TRLC-LINKS: REQ-EMG-035, REQ-EMG-053, REQ-EMG-054, REQ-EMG-212, REQ-EMG-214
 // ENGMODEL-LINKS: FU-MODEL-LOADER, FU-VALIDATION-ENGINE, DO-CANONICAL-SEMANTIC-MODEL
-func validateCanonicalYAML(path string, source []byte, out any) error {
+func validateCanonicalParts(parts []DocumentPart, out any) error {
 	schema, err := cueSchemaForDocument(out)
 	if err != nil {
 		return err
 	}
-
-	file, err := cueyaml.Extract(path, source)
-	if err != nil {
-		return fmt.Errorf("parse YAML for CUE validation: %w", err)
+	files := make([]*ast.File, 0, len(parts))
+	for _, part := range parts {
+		file, err := cueyaml.Extract(part.Path, part.Data)
+		if err != nil {
+			return fmt.Errorf("validate %s: parse YAML for CUE validation: %w", part.Path, err)
+		}
+		files = append(files, file)
 	}
-	instance := cuecontext.New().BuildFile(file)
+	instance := cuecontext.New().BuildFile(mergeCUEFiles(files))
 	if err := instance.Err(); err != nil {
-		return fmt.Errorf("build YAML value for CUE validation: %w", err)
+		return fmt.Errorf("validate %s: build YAML value for CUE validation: %w", describeParts(parts), err)
 	}
-
 	validated := schema.Unify(instance)
 	if err := validated.Validate(cue.Concrete(true), cue.Final()); err != nil {
 		details := strings.TrimSpace(cueerrors.Details(err, nil))
-		return fmt.Errorf("CUE schema validation failed:\n%s", details)
+		return fmt.Errorf("validate %s: CUE schema validation failed:\n%s", describeParts(parts), details)
 	}
 	return nil
+}
+
+// mergeCUEFiles merges the CUE values of the files of a document as the
+// loader merges their YAML: structs field by field, lists by concatenation,
+// and the first value of a field set in several files (the YAML merge allows
+// that for schemaVersion only).
+// TRLC-LINKS: REQ-EMG-212
+func mergeCUEFiles(files []*ast.File) *ast.File {
+	merged := &ast.StructLit{Elts: files[0].Decls}
+	for _, file := range files[1:] {
+		mergeCUEStruct(merged, &ast.StructLit{Elts: file.Decls})
+	}
+	files[0].Decls = merged.Elts
+	return files[0]
+}
+
+// mergeCUEStruct merges the fields of from into into.
+// TRLC-LINKS: REQ-EMG-212
+func mergeCUEStruct(into, from *ast.StructLit) {
+	fields := map[string]*ast.Field{}
+	for _, decl := range into.Elts {
+		if field, name, ok := cueField(decl); ok {
+			fields[name] = field
+		}
+	}
+	for _, decl := range from.Elts {
+		mergeCUEDecl(into, fields, decl)
+	}
+}
+
+// mergeCUEDecl merges one declaration of a later file into the struct whose
+// fields are fields: a field it already has merges its value, any other
+// declaration is added.
+// TRLC-LINKS: REQ-EMG-212
+func mergeCUEDecl(into *ast.StructLit, fields map[string]*ast.Field, decl ast.Decl) {
+	field, name, ok := cueField(decl)
+	if existing, set := fields[name]; ok && set {
+		existing.Value = mergeCUEValue(existing.Value, field.Value)
+		return
+	}
+	into.Elts = append(into.Elts, decl)
+	if ok {
+		fields[name] = field
+	}
+}
+
+// cueField returns a declaration as a field with its label name.
+// TRLC-LINKS: REQ-EMG-212
+func cueField(decl ast.Decl) (*ast.Field, string, bool) {
+	field, ok := decl.(*ast.Field)
+	if !ok {
+		return nil, "", false
+	}
+	name, _, err := ast.LabelName(field.Label)
+	return field, name, err == nil
+}
+
+// mergeCUEValue merges two values of one field.
+// TRLC-LINKS: REQ-EMG-212
+func mergeCUEValue(a, b ast.Expr) ast.Expr {
+	switch x := a.(type) {
+	case *ast.StructLit:
+		if y, ok := b.(*ast.StructLit); ok {
+			mergeCUEStruct(x, y)
+		}
+	case *ast.ListLit:
+		if y, ok := b.(*ast.ListLit); ok {
+			x.Elts = append(x.Elts, y.Elts...)
+		}
+	}
+	return a
 }
 
 // TRLC-LINKS: REQ-EMG-035

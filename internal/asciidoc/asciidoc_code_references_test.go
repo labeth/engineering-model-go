@@ -38,7 +38,7 @@ func TestInferCodeItemsDistinctFiles(t *testing.T) {
 	root := t.TempDir()
 	writeBuildinfoFixture(t, root, "APP-001")
 	writeBuildinfoFixture(t, root, "OTA-001")
-	bundle := model.Bundle{ArchitecturePath: filepath.Join(root, "engmod.yml")}
+	bundle := model.Bundle{ManifestPath: filepath.Join(root, "engmod.yml"), Manifest: model.ManifestDocument{SchemaVersion: model.CurrentSchemaVersion}}
 	items, diags := codescan.InferCodeItems(bundle, "")
 	if len(diags) != 0 {
 		t.Fatalf("diagnostics: %+v", diags)

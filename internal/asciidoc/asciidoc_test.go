@@ -49,7 +49,7 @@ func TestGenerateAsciiDocFromFiles_EndToEnd(t *testing.T) {
 
 // TRLC-LINKS: REQ-EMG-014
 func TestGenerateAsciiDoc_DecisionsDocumentAndMainDocLinks(t *testing.T) {
-	bundle := model.Bundle{ArchitecturePath: filepath.Join(t.TempDir(), "engmod.yml"), Architecture: model.ArchitectureDocument{
+	bundle := model.Bundle{ManifestPath: filepath.Join(t.TempDir(), "engmod.yml"), Manifest: model.ManifestDocument{SchemaVersion: model.CurrentSchemaVersion}, Architecture: model.ArchitectureDocument{
 		Model: model.ModelMeta{ID: "decisions-sample", Title: "Decisions Sample"},
 		Decisions: []model.Decision{{
 			ID:           "ADR-SAMPLE-001",
@@ -347,7 +347,7 @@ func mediaChestViews() []model.View {
 
 // mediaChestBundle is a model with a view of every kind, a threat model and a state machine.
 func mediaChestBundle(t *testing.T) model.Bundle {
-	return model.Bundle{ArchitecturePath: filepath.Join(t.TempDir(), "engmod.yml"), Architecture: model.ArchitectureDocument{
+	return model.Bundle{ManifestPath: filepath.Join(t.TempDir(), "engmod.yml"), Manifest: model.ManifestDocument{SchemaVersion: model.CurrentSchemaVersion}, Architecture: model.ArchitectureDocument{
 		Model:                model.ModelMeta{ID: "m", Title: "m"},
 		AuthoredArchitecture: mediaChestAuthored(),
 		Views:                mediaChestViews(),
@@ -410,7 +410,7 @@ func referenceBlockByID(doc, id string) string {
 
 // TRLC-LINKS: REQ-EMG-003
 func TestGenerateAsciiDoc_InteractionFlowViewAndReferences(t *testing.T) {
-	bundle := model.Bundle{ArchitecturePath: filepath.Join(t.TempDir(), "engmod.yml"), Architecture: model.ArchitectureDocument{
+	bundle := model.Bundle{ManifestPath: filepath.Join(t.TempDir(), "engmod.yml"), Manifest: model.ManifestDocument{SchemaVersion: model.CurrentSchemaVersion}, Architecture: model.ArchitectureDocument{
 		Model: model.ModelMeta{ID: "m", Title: "m"},
 		AuthoredArchitecture: model.AuthoredArchitecture{
 			FunctionalGroups: []model.FunctionalGroup{{ID: "FG-A", Name: "Group"}},

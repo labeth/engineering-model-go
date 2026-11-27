@@ -89,14 +89,32 @@ func (s *Server) fingerprintPaths() []string {
 	paths := []string{s.modelPath}
 	if s.bundle != nil {
 		b := s.bundle
-		paths = append(paths, b.ManifestPath, b.ArchitecturePath, b.BehaviorPath, b.AssurancePath, b.CompliancePath,
-			b.ViewsPath, b.CatalogPath, b.DecisionsPath, b.RequirementsPath, b.DesignPath, b.AviationPath, b.ReqLinksPath)
+		paths = append(paths, b.ManifestPath)
+		paths = append(paths, b.Sources.AllFiles()...)
 	}
 	if s.modelPath != "" {
 		dir := filepath.Dir(s.modelPath)
 		paths = append(paths, filepath.Join(dir, "engmod.lock.yml"), filepath.Join(dir, "engmod.lock.local.yml"), filepath.Join(dir, model.WorkspaceFileName))
+		paths = append(paths, currentDocumentFiles(s.modelPath)...)
 	}
 	return paths
+}
+
+// currentDocumentFiles are the files the documents of the manifest name now,
+// so a file a glob matches since the last load counts as a change; none when
+// the manifest cannot be read (its own hash then differs).
+// TRLC-LINKS: REQ-EMG-089, REQ-EMG-212
+// ENGMODEL-LINKS: FU-MCP-SERVER
+func currentDocumentFiles(manifestPath string) []string {
+	_, documents, err := readManifestDocuments(manifestPath)
+	if err != nil {
+		return nil
+	}
+	var out []string
+	for _, rel := range documents.files() {
+		out = append(out, filepath.Join(filepath.Dir(manifestPath), filepath.FromSlash(rel)))
+	}
+	return out
 }
 
 // hashModelFile feeds one file into the fingerprint: absent for a missing or
