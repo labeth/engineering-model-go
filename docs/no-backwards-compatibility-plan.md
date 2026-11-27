@@ -61,6 +61,10 @@ Each phase is one reviewable change set with its own tests; the tier-up effort (
 
 Phase 6 waits for the first tag after v0.11.0, because `release-check` still reads the v0.10.0 tag with the stripper.
 
+Phase 4 is finished by ADR-EMG-218: the removed fields no longer decode at all, so a model that writes one fails the
+load with the schema error `field not allowed`, and the loader's own message for the retired state vocabulary is gone.
+`StripLegacyStateVocabulary` stays for the revisions that are read (phase 6).
+
 ## Proposed decisions and the OWNER items
 
 - `engflow upgrade` is the single upgrade command; `stig project upgrade` stays the route for STIG projects.

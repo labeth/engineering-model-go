@@ -40,10 +40,8 @@ func initializedServerWithDesign(t *testing.T) *Server {
 		"method":  "initialize",
 		"params": map[string]any{
 			"initializationOptions": map[string]any{
-				"modelPath":        filepath.Join(sample, "engmod.yml"),
-				"requirementsPath": filepath.Join(sample, "model", "requirements.yml"),
-				"designPath":       filepath.Join(sample, "model", "views.yml"),
-				"repoRoot":         filepath.Join("..", ".."),
+				"modelPath": filepath.Join(sample, "engmod.yml"),
+				"repoRoot":  filepath.Join("..", ".."),
 			},
 		},
 	})
@@ -145,7 +143,7 @@ func TestModelAuthoringContractIsCompactAndActionable(t *testing.T) {
 	if !ok {
 		t.Fatalf("missing authoring contract: %+v", payload)
 	}
-	if contract["contractVersion"] != "engineering-model.authoring.v8" {
+	if contract["contractVersion"] != "engineering-model.authoring.v9" {
 		t.Fatalf("unexpected contract version: %v", contract["contractVersion"])
 	}
 	assertContractHealthGuide(t, contract)
@@ -190,6 +188,9 @@ func assertContractDocuments(t *testing.T, contract map[string]any) {
 	documents, _ := contract["documents"].([]any)
 	if len(documents) != 9 {
 		t.Fatalf("expected manifest plus eight domain documents, got %d", len(documents))
+	}
+	if first, _ := documents[0].(map[string]any); fmt.Sprintf("%v %v", first["kind"], first["files"]) != "manifest [engmod.yml]" {
+		t.Fatalf("each document lists its files, the manifest first: %+v", documents[0])
 	}
 	if _, present := contract["compatibility"]; present {
 		t.Fatalf("the authoring contract must carry no compatibility field (ADR-EMG-073): %+v", contract)
@@ -596,9 +597,8 @@ func TestModelImplementationsReturnsLinkedSymbolsForFlowAndData(t *testing.T) {
 		"method":  "initialize",
 		"params": map[string]any{
 			"initializationOptions": map[string]any{
-				"modelPath":        filepath.Join("..", "..", "examples", "payments-engineering-sample", "engmod.yml"),
-				"requirementsPath": filepath.Join("..", "..", "examples", "payments-engineering-sample", "model", "requirements.yml"),
-				"repoRoot":         filepath.Join("..", ".."),
+				"modelPath": filepath.Join("..", "..", "examples", "payments-engineering-sample", "engmod.yml"),
+				"repoRoot":  filepath.Join("..", ".."),
 			},
 		},
 	})
@@ -640,9 +640,8 @@ func TestGraphSearchIncludesFlowsAndOtherModelEntities(t *testing.T) {
 		"method":  "initialize",
 		"params": map[string]any{
 			"initializationOptions": map[string]any{
-				"modelPath":        filepath.Join("..", "..", "examples", "payments-engineering-sample", "engmod.yml"),
-				"requirementsPath": filepath.Join("..", "..", "examples", "payments-engineering-sample", "model", "requirements.yml"),
-				"repoRoot":         filepath.Join("..", ".."),
+				"modelPath": filepath.Join("..", "..", "examples", "payments-engineering-sample", "engmod.yml"),
+				"repoRoot":  filepath.Join("..", ".."),
 			},
 		},
 	})
@@ -745,9 +744,8 @@ func initializedPaymentsServer(t *testing.T) *Server {
 		"method":  "initialize",
 		"params": map[string]any{
 			"initializationOptions": map[string]any{
-				"modelPath":        filepath.Join("..", "..", "examples", "payments-engineering-sample", "engmod.yml"),
-				"requirementsPath": filepath.Join("..", "..", "examples", "payments-engineering-sample", "model", "requirements.yml"),
-				"repoRoot":         filepath.Join("..", ".."),
+				"modelPath": filepath.Join("..", "..", "examples", "payments-engineering-sample", "engmod.yml"),
+				"repoRoot":  filepath.Join("..", ".."),
 			},
 		},
 	})

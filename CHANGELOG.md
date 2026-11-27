@@ -8,6 +8,33 @@ semantic versioning.
 
 ### Changed
 
+- **Breaking: a model document may be split over files** (ADR-EMG-212, REQ-EMG-212 to REQ-EMG-217). Each
+  `documents.<kind>` of `engmod.yml` is a list of paths or globs, read as one document: write
+  `requirements: [model/requirements.yml]` (one file) or `requirements: [model/requirements/*.yml]` (one file per
+  unit). A single path is refused with the fix. The files merge key by key and list by list; an id defined in two
+  files and a scalar key set in two files are load errors that name both files and lines. In the Go API the
+  document path fields of `Bundle` (`ArchitecturePath`, `RequirementsPath`, `DesignPath`, `ReqLinksPath`, ...) are
+  replaced by `Bundle.Sources` (`Files(kind)`, `EntityFile(kind, id)`, `Entity(id)`), `DocumentReferences`
+  fields are `[]string`, and `RequirementsDeltaResult.YAML` is replaced by `Files` (one per changed requirements
+  file). Edits go to the file that defines the entity; a new requirement goes to the delta's `file:` or the file
+  of its first `appliesTo` unit. `model.diagnose` takes the path of one file of a split document. The authoring
+  contract is `engineering-model.authoring.v9` and lists the `files` of each document. New: `engws normalize`
+  (`--ref`, `--against`, `--merged-out`), `CanonicalModel` and `WriteMergedModel`. The requirements change lock
+  is `.requirements.engchange.lock` in the model root.
+
+- **Breaking: removed fields are schema errors** (ADR-EMG-218, REQ-EMG-218). `pinned.fingerprint`, contract
+  `ref`, `composition.allocations` (and the `Allocation` type), `behavior.states` and the relationship types
+  `transitions_to` and `triggered_by` fail the load with `field not allowed` at their file and line. The codes
+  `model.pinned_fingerprint_removed`, `model.provides_ref_removed` and `model.allocations_removed` are gone.
+
+- **Breaking: the requirements and the design come only from the manifest** (ADR-EMG-212). `engdoc` drops `--requirements` and
+  `--design`; `engtrace`, `engtrlc`, `engoscal` and `enggemara` drop `--requirements`; the MCP server ignores the
+  `requirementsPath` and `designPath` initialization options and has no mode without `modelPath`. In the Go API
+  `BuildTraceMatrixFromFiles(manifest, codeRoot)` loses the requirements path, `TraceFiles`, `GemaraFiles` and `OSCALAROptions`
+  lose `RequirementsPath`, `GenerateAsciiDocFromFiles(AsciiDocFiles{...}, o)` becomes `GenerateAsciiDocFromFile(manifest, o)`,
+  `GenerateTRLCRequirementsFromFile` takes the manifest (default package `requirements`), and `LoadRequirements` and `LoadDesign`
+  are removed. A second path to the same document could only ever name one file of it.
+
 - **The CUE schema has one file per model document** (`internal/model/schema/`): `manifest.cue` (engmod.yml), `workspace.cue`
   (engmod.work.yml), `catalog.cue`, `requirements.cue`, `architecture.cue`, `behavior.cue`, `assurance.cue`, `compliance.cue`,
   `views.cue`, `decisions.cue`, `aviation.cue` and `reqlinks.cue`, each with the types only that document uses; types shared by

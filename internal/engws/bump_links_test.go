@@ -32,9 +32,8 @@ func publishEncoderReleases(t *testing.T) *linksRegistry {
 	return registry
 }
 
-// pinOf returns the pinned version of a link in the file and whether the
-// link still records a (removed) fingerprint.
-func pinOf(t *testing.T, path, id string) (string, bool) {
+// pinOf returns the pinned version of a link in the file.
+func pinOf(t *testing.T, path, id string) string {
 	t.Helper()
 	var doc model.ReqLinksDocument
 	if err := decodeStrict([]byte(read(t, path)), &doc); err != nil {
@@ -42,11 +41,11 @@ func pinOf(t *testing.T, path, id string) (string, bool) {
 	}
 	for _, l := range doc.ReqLinks {
 		if l.ID == id {
-			return l.Pinned.Version, l.Pinned.Fingerprint != ""
+			return l.Pinned.Version
 		}
 	}
 	t.Fatalf("no link %s in %s", id, path)
-	return "", false
+	return ""
 }
 
 // encoderBump is the system workspace the encoder releases are bumped in.
@@ -62,7 +61,7 @@ func (b encoderBump) bump(t *testing.T, version string, flags ...string) (int, s
 // requirePin requires the link to be pinned at want.
 func (b encoderBump) requirePin(t *testing.T, id, want string) {
 	t.Helper()
-	if v, _ := pinOf(t, filepath.Join(b.system, "model", "req-links.yml"), id); v != want {
+	if v := pinOf(t, filepath.Join(b.system, "model", "req-links.yml"), id); v != want {
 		t.Fatalf("link %s pinned %s, want %s", id, v, want)
 	}
 }
@@ -179,7 +178,7 @@ func TestBumpUnresolvedAndRemovedItems(t *testing.T) {
 		t.Fatalf("bump: %d\n%s\n%s", code, out, errOut)
 	}
 	for _, id := range []string{"LNK-SYS-001-ENCODER", "LNK-SYS-002-ENCODER"} {
-		if v, _ := pinOf(t, links, id); v != "v0.1.0" {
+		if v := pinOf(t, links, id); v != "v0.1.0" {
 			t.Fatalf("%s moved to %s", id, v)
 		}
 	}

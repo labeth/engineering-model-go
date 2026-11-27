@@ -11,10 +11,8 @@ package mcp
 import (
 	"errors"
 	"fmt"
-	"os"
 	"path/filepath"
 	"regexp"
-	"sort"
 	"strconv"
 	"strings"
 
@@ -103,50 +101,6 @@ func firstNonBlank(values ...string) string {
 	return ""
 }
 
-// manifestDocuments returns the manifest document keys and their paths
-// relative to the model root.
-// TRLC-LINKS: REQ-EMG-069
-// ENGMODEL-LINKS: FU-MCP-SERVER, CTRL-MCP-PATH-BOUNDARY
-func manifestDocuments(refs model.DocumentReferences) map[string]string {
-	out := map[string]string{
-		"catalog": refs.Catalog, "requirements": refs.Requirements, "architecture": refs.Architecture,
-		"behavior": refs.Behavior, "assurance": refs.Assurance, "compliance": refs.Compliance,
-		"views": refs.Views, "decisions": refs.Decisions, "aviation": refs.Aviation,
-		"reqLinks": refs.ReqLinks,
-	}
-	for k, v := range out {
-		if strings.TrimSpace(v) == "" {
-			delete(out, k)
-			continue
-		}
-		out[k] = filepath.ToSlash(filepath.Clean(strings.TrimSpace(v)))
-	}
-	return out
-}
-
-// resolveDiagnoseDocument maps a document key or manifest-relative path to the
-// manifest document key and path. Anything else is rejected.
-// TRLC-LINKS: REQ-EMG-069
-// ENGMODEL-LINKS: FU-MCP-SERVER, CTRL-MCP-PATH-BOUNDARY, CTRL-STRICT-MCP-INPUT-SCHEMA
-func resolveDiagnoseDocument(documents map[string]string, document string) (string, string, error) {
-	document = strings.TrimSpace(document)
-	if rel, ok := documents[document]; ok {
-		return document, rel, nil
-	}
-	cleaned := filepath.ToSlash(filepath.Clean(document))
-	for key, rel := range documents {
-		if rel == cleaned {
-			return key, rel, nil
-		}
-	}
-	keys := make([]string, 0, len(documents))
-	for key := range documents {
-		keys = append(keys, key)
-	}
-	sort.Strings(keys)
-	return "", "", fmt.Errorf("model.diagnose document %q is not a manifest document (use one of: %s, or its path)", document, strings.Join(keys, ", "))
-}
-
 // modelDiagnose validates the model with one document's content replaced and
 // returns that document's diagnostics, the counts of the others and YAML parse
 // errors. The model is copied to a private temporary directory and never written.
@@ -161,10 +115,11 @@ func (s *Server) modelDiagnose(args map[string]any) (map[string]any, error) {
 	if parseErrors := yamlParseErrors(target.content); len(parseErrors) > 0 {
 		return parseErrorResult(out, parseErrors), nil
 	}
-	diags, err := diagnoseWithContent(target)
+	diags, sources, err := diagnoseWithContent(target)
 	if err != nil {
 		return nil, err
 	}
+	target.sources = sources
 	tally := tallyDiagnostics(diags, target, s.bundle.ManifestPath+":")
 	out["valid"] = tally.allErrors == 0
 	out["errors"] = tally.docErrors
@@ -176,29 +131,16 @@ func (s *Server) modelDiagnose(args map[string]any) (map[string]any, error) {
 }
 
 // diagnoseRequest is a validated model.diagnose request: the replaced content,
-// the model root, the manifest and the document it names.
+// the model root, the manifest, the document file it names and, after the
+// load, the sources of the documents.
 type diagnoseRequest struct {
 	content       string
 	root          string
 	key           string
 	rel           string
 	manifestBytes []byte
-	documents     map[string]string
-}
-
-// readManifestDocuments reads the manifest and returns its bytes and documents.
-// TRLC-LINKS: REQ-EMG-069, REQ-EMG-168
-// ENGMODEL-LINKS: FU-MCP-SERVER, DO-MCP-TOOL-RESULT, CTRL-MCP-PATH-BOUNDARY, FU-VALIDATION-ENGINE
-func readManifestDocuments(manifestPath string) ([]byte, map[string]string, error) {
-	manifestBytes, err := os.ReadFile(manifestPath)
-	if err != nil {
-		return nil, nil, fmt.Errorf("read manifest: %w", err)
-	}
-	var manifest model.ManifestDocument
-	if err := goyaml.Unmarshal(manifestBytes, &manifest); err != nil {
-		return nil, nil, fmt.Errorf("decode manifest: %w", err)
-	}
-	return manifestBytes, manifestDocuments(manifest.Documents), nil
+	documents     modelDocuments
+	sources       model.DocumentSources
 }
 
 // diagnoseArguments returns the document and the replacement content.
@@ -232,7 +174,7 @@ func (s *Server) diagnoseTarget(args map[string]any) (diagnoseRequest, error) {
 	if err != nil {
 		return diagnoseRequest{}, err
 	}
-	key, rel, err := resolveDiagnoseDocument(documents, document)
+	key, rel, err := documents.resolve(document)
 	if err != nil {
 		return diagnoseRequest{}, err
 	}
@@ -288,7 +230,7 @@ func tallyDiagnostics(diags []validate.Diagnostic, target diagnoseRequest, manif
 		if d.Severity == validate.SeverityError {
 			t.allErrors++
 		}
-		if diagnosticDocument(d.Path, target.root, target.documents) != target.key {
+		if target.diagnosticFile(d.Path) != target.rel {
 			t.addOther(d)
 			continue
 		}
@@ -332,7 +274,8 @@ func documentRow(d validate.Diagnostic, tree *ast.File, target diagnoseRequest) 
 	row := diagRows([]validate.Diagnostic{d})[0]
 	line, column := messagePosition(d.Message, target.rel)
 	if line == 0 {
-		locator := diagnosticLocator{tree: tree, key: target.key, requirementIDs: requirementIDsForLines(target.key, target.content)}
+		locator := diagnosticLocator{tree: tree, key: target.key, requirementIDs: requirementIDsForLines(target.key, target.content),
+			file: filepath.Join(target.root, filepath.FromSlash(target.rel)), source: target.sources[target.key]}
 		line, column = locator.locate(d)
 	}
 	if line > 0 {
@@ -372,30 +315,6 @@ func requirementIDsForLines(key, content string) []string {
 		ids = append(ids, strings.TrimSpace(r.ID))
 	}
 	return ids
-}
-
-// confineDocuments rejects manifest documents that are not local paths or
-// that resolve, after symlinks, outside the model root.
-// TRLC-LINKS: REQ-EMG-069, REQ-EMG-008
-// ENGMODEL-LINKS: FU-MCP-SERVER, CTRL-MCP-PATH-BOUNDARY
-func confineDocuments(root string, documents map[string]string) error {
-	realRoot, err := filepath.EvalSymlinks(root)
-	if err != nil {
-		return fmt.Errorf("resolve model root: %w", err)
-	}
-	for key, rel := range documents {
-		if !filepath.IsLocal(filepath.FromSlash(rel)) {
-			return fmt.Errorf("manifest document %s (%s) is outside the model root", key, rel)
-		}
-		resolved, err := filepath.EvalSymlinks(filepath.Join(root, filepath.FromSlash(rel)))
-		if err != nil {
-			continue // a missing document is reported by the loader
-		}
-		if inside, err := filepath.Rel(realRoot, resolved); err != nil || !filepath.IsLocal(inside) {
-			return fmt.Errorf("manifest document %s (%s) resolves outside the model root", key, rel)
-		}
-	}
-	return nil
 }
 
 // yamlParseErrors reports YAML syntax errors with line and column.

@@ -105,18 +105,30 @@ func (c *escapeCheck) check(field, ref string) {
 	}
 }
 
-// checkDocuments checks each document reference of the manifest.
-// TRLC-LINKS: REQ-EMG-049, REQ-EMG-017
+// checkDocuments checks each documents entry of the manifest: a pattern that
+// is absolute or leaves the module escapes, and so does each file it matches
+// that resolves outside the module through a symlink.
+// TRLC-LINKS: REQ-EMG-049, REQ-EMG-017, REQ-EMG-212
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, CTRL-MCP-PATH-BOUNDARY, DEP-LOCAL-WORKSPACE, REF-CUE-OCI-MODULE-REGISTRY
 func (c *escapeCheck) checkDocuments(d model.DocumentReferences) {
-	for _, ref := range []struct{ field, value string }{
-		{"documents.catalog", d.Catalog}, {"documents.requirements", d.Requirements},
-		{"documents.architecture", d.Architecture}, {"documents.behavior", d.Behavior},
-		{"documents.assurance", d.Assurance}, {"documents.compliance", d.Compliance},
-		{"documents.views", d.Views}, {"documents.decisions", d.Decisions},
-		{"documents.aviation", d.Aviation}, {"documents.reqLinks", d.ReqLinks},
-	} {
-		c.check(ref.field, ref.value)
+	for _, kind := range model.DocumentKinds {
+		for i, pattern := range d.Patterns(kind) {
+			c.checkDocumentPattern(fmt.Sprintf("documents.%s[%d]", kind, i), strings.TrimSpace(pattern))
+		}
+	}
+}
+
+// checkDocumentPattern checks one documents entry and the files it matches.
+// TRLC-LINKS: REQ-EMG-049, REQ-EMG-017, REQ-EMG-212
+// ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, CTRL-MCP-PATH-BOUNDARY
+func (c *escapeCheck) checkDocumentPattern(field, pattern string) {
+	if excludeEscapes(pattern) {
+		c.escape(field, pattern)
+		return
+	}
+	files, _ := model.DirMatcher(c.moduleRoot)(filepath.ToSlash(filepath.Clean(pattern)))
+	for _, file := range files {
+		c.check(field, file)
 	}
 }
 

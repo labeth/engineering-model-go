@@ -27,16 +27,27 @@ func (f policyFiles) with(more policyFiles) policyFiles {
 	return out
 }
 
+// reader reads the files of the map; a glob matches its names.
+func (f policyFiles) reader() PolicyReader {
+	names := make([]string, 0, len(f))
+	for name := range f {
+		names = append(names, name)
+	}
+	return PolicyReader{
+		Read: func(rel string) ([]byte, error) {
+			if s, ok := f[rel]; ok {
+				return []byte(s), nil
+			}
+			return nil, fmt.Errorf("%w: %s", os.ErrNotExist, rel)
+		},
+		Match: model.ListMatcher(names),
+	}
+}
+
 // policyOfFiles parses the model policy of a revision held in a map.
 func policyOfFiles(t *testing.T, f policyFiles) ModelPolicy {
 	t.Helper()
-	read := func(rel string) ([]byte, error) {
-		if s, ok := f[rel]; ok {
-			return []byte(s), nil
-		}
-		return nil, fmt.Errorf("%w: %s", os.ErrNotExist, rel)
-	}
-	p, err := ParseModelPolicy([]byte(f["engmod.yml"]), read)
+	p, err := ParseModelPolicy([]byte(f["engmod.yml"]), f.reader())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -53,9 +64,9 @@ lifecycle:
 health:
   baseline: {file: model/health-baseline.json, decision: DEC-HEALTH-A}
 documents:
-  requirements: model/requirements.yml
-  assurance: model/assurance.yml
-  decisions: model/decisions.yml
+  requirements: [model/requirements.yml]
+  assurance: [model/assurance.yml]
+  decisions: [model/decisions.yml]
 `
 	policyRequirementsBase = "schemaVersion: 3\nlintRun: {mode: strict}\nrequirements: []\n"
 	policyAssuranceBase    = `schemaVersion: 3
@@ -299,15 +310,42 @@ func TestParseModelPolicy(t *testing.T) {
 //
 // TRLC-LINKS: REQ-EMG-155
 func TestParseModelPolicyDocuments(t *testing.T) {
-	odd := policyFiles{"engmod.yml": "documents: {requirements: ../x.yml, assurance: /etc/passwd, decisions: model/none.yml}\n"}
+	odd := policyFiles{"engmod.yml": "documents: {requirements: [../x.yml], assurance: /etc/passwd, decisions: [model/none.yml]}\n"}
 	if q := policyOfFiles(t, odd); !q.Present || q.LintMode != "" || len(q.Poam) != 0 {
 		t.Errorf("odd documents: %+v", q)
 	}
-	read := func(string) ([]byte, error) { return []byte("a: [b"), nil }
-	if _, err := ParseModelPolicy([]byte("documents: {decisions: d.yml}\n"), read); err == nil {
+	read := PolicyReader{Read: func(string) ([]byte, error) { return []byte("a: [b"), nil }}
+	if _, err := ParseModelPolicy([]byte("documents: {decisions: [d.yml]}\n"), read); err == nil {
 		t.Error("a decisions file that is not YAML: no error")
 	}
 	if _, err := ParseModelPolicy([]byte("a: [b"), read); err == nil {
 		t.Error("a manifest that is not YAML: no error")
+	}
+}
+
+// The policy of a model whose documents are split over files is read from
+// every file a documents glob matches, and a manifest of a revision that
+// named one path per document is read as a list of that path: the split
+// base model has the policy of the one-file model.
+// Mutation: reading only the first file of a document loses DEC-HEALTH-A and
+// POAM-2.
+//
+// TRLC-LINKS: REQ-EMG-216
+func TestParseModelPolicyReadsSplitDocuments(t *testing.T) {
+	split := baseFiles().edited(t, edit{"engmod.yml", "  assurance: [model/assurance.yml]\n  decisions: [model/decisions.yml]\n",
+		"  assurance: [model/assurance.yml, model/assurance-2.yml]\n  decisions: [model/decisions/*.yml]\n"})
+	split = split.with(policyFiles{
+		"model/decisions/a.yml": "schemaVersion: 3\ndecisions:\n- {id: DEC-TIER-A, status: accepted}\n",
+		"model/decisions/b.yml": "schemaVersion: 3\ndecisions:\n- {id: DEC-HEALTH-A, status: accepted}\n",
+		"model/assurance.yml":   strings.Split(policyAssuranceBase, "  - id: POAM-2\n")[0],
+		"model/assurance-2.yml": "schemaVersion: 3\nassurance:\n  poamItems:\n  - id: POAM-2\n" + strings.Split(policyAssuranceBase, "  - id: POAM-2\n")[1],
+		"model/decisions.yml":   "",
+	})
+	onePath := baseFiles().edited(t, edit{"engmod.yml", "  requirements: [model/requirements.yml]\n", "  requirements: model/requirements.yml\n"})
+	want := policyOfFiles(t, baseFiles())
+	for name, files := range map[string]policyFiles{"split": split, "one path": onePath} {
+		if got := policyOfFiles(t, files); !reflect.DeepEqual(got.Accepted, want.Accepted) || len(got.Poam) != 2 || got.LintMode != "strict" {
+			t.Errorf("%s: accepted %v, %d POA&M items, lint %q; want %v, 2, strict", name, got.Accepted, len(got.Poam), got.LintMode, want.Accepted)
+		}
 	}
 }

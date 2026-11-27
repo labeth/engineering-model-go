@@ -38,15 +38,15 @@ module:
   introduction: Example schema-v2 model.
   kind: system
 documents:
-  catalog: model/catalog.yml
-  requirements: model/requirements.yml
-  architecture: model/architecture.yml
-  behavior: model/behavior.yml
-  assurance: model/assurance.yml
-  compliance: model/compliance.yml
-  views: model/views.yml
-  decisions: model/decisions.yml
-  # aviation: model/aviation.yml
+  catalog: [model/catalog.yml]
+  requirements: [model/requirements.yml]
+  architecture: [model/architecture.yml]
+  behavior: [model/behavior.yml]
+  assurance: [model/assurance.yml]
+  compliance: [model/compliance.yml]
+  views: [model/views.yml]
+  decisions: [model/decisions.yml]
+  # aviation: [model/aviation.yml]
 dependencies: []
 publications:
   - id: public
@@ -66,7 +66,47 @@ product it also needs a `health` block.
 
 `engmod.yml` is the only model entry point. Every manifest and domain document
 uses `schemaVersion: 3`; paths are explicit and no companion filename is
-inferred. AI agents should call the no-argument MCP tool
+inferred.
+
+### Documents split over files
+
+Each `documents` entry is a list of paths or globs relative to the manifest
+directory; a document in one file is a list of one path, the only shape (a single
+path is refused with the fix `write <kind>: [<path>]`). A document may be split over
+several files, for example one file per unit, and is read as one document
+(ADR-EMG-212):
+
+```yaml
+documents:
+  requirements: [model/requirements/*.yml]        # model/requirements/<unit>.yml
+  architecture: [model/architecture.yml, model/architecture-hw.yml]
+```
+
+- A glob uses `*`, `?` and `[...]` within one path segment; `**` is refused. The files
+  are read in list order, sorted within one glob. An entry that is absolute, leaves the
+  model directory or matches no file, and a file that two entries list, are load errors.
+- Every file declares `schemaVersion`. The top-level mappings of the files merge key by
+  key and their lists concatenate. A key whose value is not a mapping or a list in both
+  files (`lintRun.mode`) is set in one file only, and an `id` is defined in one file only:
+  both are load errors that name `file:line:column` of both places. The merged document
+  is validated against the CUE schema once, and a schema error names the file and line.
+- `Bundle.Sources` holds the files of each document and the file and line of every
+  stable ID, key and list item. `model.diagnose` takes the path of one file of a split
+  document (its kind names no single file) and reports the diagnostics that file writes;
+  the authoring contract lists the files of each document.
+- An edit goes to the file that defines the stable ID (`model.patch`, `engchange`,
+  `engws review-links`, `engws bump`). A new requirement goes into the file a delta names
+  in `file:`, else into the first file that has a requirement of its first `appliesTo`
+  unit; a new link goes into the file of the unit of its parent requirement; a document
+  of one file takes it there. A split document with no entity of the unit asks for the
+  file.
+- `engws normalize --ref <revision before the split>` proves the split lost nothing: it
+  compares the canonical form (the manifest without `documents` and every document
+  merged, as plain data, the lists sorted by id) of the working tree with that of the
+  revision, and prints the difference with exit 1. `--against <engmod.yml>` compares
+  with another model and `--merged-out DIR` writes the model with one file per document.
+
+AI agents should call the no-argument MCP tool
 `model.authoringContract` first; it returns the resolved
 document set, schema files, top-level YAML fields, stable-ID conventions,
 dependency/source rules, and recommended editing order without requiring a broad
@@ -155,7 +195,7 @@ Model: `LoadBundle`, `LoadCanonicalBundle`, `NewCanonicalBundle`,
 Primary entry points:
 - `GenerateFromFile(architecturePath, viewID)`
 - `Generate(bundle, viewID)`
-- `GenerateAsciiDocFromFiles(AsciiDocFiles{Architecture, Requirements, Design}, options)`
+- `GenerateAsciiDocFromFile(manifestPath, options)`
 - `GenerateStructurizrDSLFromFile(architecturePath)`
 - `ProjectSemanticModel(bundle)`
 - `GenerateSysMLV2FromFile(architecturePath)`
@@ -176,9 +216,9 @@ customer-supplied opaque objective references. See
 - `GenerateSysMLV2Projection(semanticModel)`
 - `SysMLV2Coverage()`
 - `GenerateThreatModelExportFromFile(architecturePath, options)`
-- `GenerateTRLCRequirementsFromFile(requirementsPath, options)`
+- `GenerateTRLCRequirementsFromFile(manifestPath, options)`
 - `GenerateLobsterActivityTraceFromDir(testsDir, options)`
-- `BuildTraceMatrixFromFiles(architecturePath, requirementsPath, options)`
+- `BuildTraceMatrixFromFiles(manifestPath, codeRoot)`
 
 Example:
 
@@ -505,8 +545,6 @@ Generate architecture AsciiDoc:
 ```bash
 go run ./cmd/engdoc \
   --model examples/payments-engineering-sample/engmod.yml \
-  --requirements examples/payments-engineering-sample/model/requirements.yml \
-  --design examples/payments-engineering-sample/model/views.yml \
   --code-root ./src \
   --view VIEW-ARCHITECTURE-INTENT \
   --view VIEW-TRACEABILITY \
@@ -533,7 +571,6 @@ Generate the machine-readable traceability matrix:
 ```bash
 go run ./cmd/engtrace \
   --model examples/payments-engineering-sample/engmod.yml \
-  --requirements examples/payments-engineering-sample/model/requirements.yml \
   --code-root examples/payments-engineering-sample/src \
   --format json \
   --out examples/payments-engineering-sample/generated/TRACE-MATRIX.json
@@ -707,7 +744,7 @@ projection.
 Generate TRLC requirements package:
 
 ```bash
-go run ./cmd/engtrlc --model examples/payments-engineering-sample/engmod.yml --requirements examples/payments-engineering-sample/model/requirements.yml --out-dir examples/payments-engineering-sample/generated/trlc --package PaymentsRequirements
+go run ./cmd/engtrlc --model examples/payments-engineering-sample/engmod.yml --out-dir examples/payments-engineering-sample/generated/trlc --package PaymentsRequirements
 ```
 
 Generate LOBSTER activity trace from tests:
@@ -886,24 +923,19 @@ The tier decision named by `lifecycle.tierDecision` must be accepted and carry a
 
 ### Removed fields
 
-Three fields that were deprecated are removed (ADR-EMG-075, ADR-EMG-078). They still decode, so that the
-error names the field; each is an untiered error (no tier or POA&M item changes it) at the field, with its
-remedy. Nothing in the engine reads or writes them: `engws review-links` leaves a fingerprint in place.
+A removed field is a field the schema does not define (ADR-EMG-218): a model that still writes one fails
+the load with the schema error `field not allowed` at its file and line, like any unknown field. There
+are no codes of their own any more. The fields and what to write instead:
 
-| Error code | Remedy |
+| Field | Write instead |
 |---|---|
-| `model.pinned_fingerprint_removed` | delete pinned.fingerprint; pin the dependency version only |
-| `model.provides_ref_removed` | name the realizing requirement with realizes, not ref |
-| `model.allocations_removed` | write requirement links (reqLinks) instead of composition.allocations |
+| `pinned.fingerprint` of a requirement link | nothing; pin the dependency version only |
+| `ref` of a `contract.provides` or `contract.requires` entry | name the realizing requirement with `realizes` |
+| `composition.allocations` | requirement links (`reqLinks`) |
+| `behavior.states`, relationship types `transitions_to` and `triggered_by` | `behavior.machines` |
 
-`model.pinned_fingerprint_removed` replaces the warning `link.fingerprint_deprecated` and applies to a
-requirement link that carries `pinned.fingerprint`. `model.provides_ref_removed` replaces the warning
-`contract.ref_deprecated` and applies to a `contract.provides` entry that carries `ref`; the `ref` of a
-`contract.requires` entry is read by nothing and was deleted from the examples.
-`model.allocations_removed` replaces the warning `composition.allocation_deprecated`: it applies to a manifest
-that carries `composition.allocations` and is reported once, at `composition.allocations`. A requirement is
-traced to a requirement of another model only with requirement links; `engws migrate-links` is removed and
-is rejected as an unknown command.
+A requirement is traced to a requirement of another model only with requirement links; `engws
+migrate-links` is removed and is rejected as an unknown command.
 
 ## Life-cycle tier
 
@@ -1542,10 +1574,8 @@ when it still does not pass. An accepted link without a model actor in `reviewed
 calendar date in `reviewedOn` is `link.review_unrecorded`; only accepted links at the
 dependency pin count toward the trace roll-up of the system requirement.
 
-`pinned.fingerprint` is removed: a link that carries it is the error
-`model.pinned_fingerprint_removed` at that field (untiered; remedy: delete
-`pinned.fingerprint` and pin the dependency version only). Nothing reads or writes it;
-`engws review-links` leaves it in place.
+`pinned.fingerprint` is removed: a link that carries it fails the load with the schema
+error `field not allowed` (see [Removed fields](#removed-fields)).
 
 **`engws status-suggest [--repo DIR] [--tree HASH] [--json]`** prints the status each
 requirement and control verification earns from this tree's evidence, and writes nothing:
@@ -1648,7 +1678,6 @@ Full chain:
 ```bash
 go run ./cmd/engoscal \
   --model examples/payments-engineering-sample/engmod.yml \
-  --requirements examples/payments-engineering-sample/model/requirements.yml \
   --code-root examples/payments-engineering-sample/src \
   --profile examples/payments-engineering-sample/oscal/profile-nist-800-53-low.json \
   --catalog examples/payments-engineering-sample/oscal/catalog-nist-800-53-rev5-subset.json \
@@ -1693,7 +1722,6 @@ Generate the catalogs and logs:
 ```bash
 go run ./cmd/enggemara \
   --model examples/payments-engineering-sample/engmod.yml \
-  --requirements examples/payments-engineering-sample/model/requirements.yml \
   --out-dir examples/payments-engineering-sample/generated/gemara \
   --version 1.0.0 --date 2026-06-26T00:00:00Z
 ```
@@ -1702,7 +1730,7 @@ Optionally emit OSCAL via the Gemara SDK bridge (additive; the hand-written OSCA
 SSP/AR/POA&M under `engoscal` are retained):
 
 ```bash
-go run ./cmd/enggemara --model <engmod.yml> --requirements <model/requirements.yml> \
+go run ./cmd/enggemara --model <engmod.yml> \
   --out-dir <dir> \
   --oscal-catalog-out <dir>/oscal-catalog.json \
   --oscal-ar-out <dir>/oscal-ar.json

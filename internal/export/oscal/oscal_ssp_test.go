@@ -190,7 +190,7 @@ func writeOSCALFixtures(t *testing.T, dir string) {
 
 // TRLC-LINKS: REQ-EMG-013
 func complianceFixtureBundle(dir string, controlIDs []string) model.Bundle {
-	return model.Bundle{ArchitecturePath: filepath.Join(dir, "engmod.yml"), Architecture: model.ArchitectureDocument{
+	return model.Bundle{ManifestPath: filepath.Join(dir, "engmod.yml"), Manifest: model.ManifestDocument{SchemaVersion: model.CurrentSchemaVersion}, Architecture: model.ArchitectureDocument{
 		Model: model.ModelMeta{ID: "sample-system", Title: "Sample System", Introduction: "Sample introduction."},
 		AuthoredArchitecture: model.AuthoredArchitecture{
 			FunctionalGroups: []model.FunctionalGroup{{ID: "FG-A", Name: "Group"}},

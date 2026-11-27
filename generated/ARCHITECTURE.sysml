@@ -602,6 +602,18 @@ package 'engineering-model-go' {
     attribute 'ADR-EMG-088';
 
     @EngineeringElement {
+        sourceId = "ADR-EMG-212";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-212';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-218";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-218';
+
+    @EngineeringElement {
         sourceId = "AV-COMPOSED-MODEL-CONTENT";
         conceptKind = "engineering_extension";
     }
@@ -1842,6 +1854,12 @@ package 'engineering-model-go' {
         conceptKind = "engineering_extension";
     }
     attribute 'COND-SCHEMA-CHECKS-MISMATCH';
+
+    @EngineeringElement {
+        sourceId = "COND-SPLIT-DOCUMENT-CONFLICT";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'COND-SPLIT-DOCUMENT-CONFLICT';
 
     @EngineeringElement {
         sourceId = "COND-SUBSYSTEM-REF-CYCLE";
@@ -4144,7 +4162,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-022' {
         attribute 'text' : 'String' = "Where system composition is enabled, when generation run is requested, the engineering model go shall reject an allocation that targets a subsystem identifier not published in the subsystem contract.";
-        attribute 'notes' : 'String' = "Retired by ADR-EMG-078: composition.allocations is removed, so there is no allocation to reject; a manifest that carries it is model.allocations_removed (REQ-EMG-187).";
+        attribute 'notes' : 'String' = "Retired by ADR-EMG-078: composition.allocations is removed, so there is no allocation to reject; a model that carries it fails the load with field not allowed (REQ-EMG-187, REQ-EMG-218).";
     }
 
     @EngineeringElement {
@@ -4342,7 +4360,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-044' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall load schema version 2 engmod manifest plus catalog plus requirements plus architecture plus behavior plus assurance plus compliance plus views plus decisions documents into one canonical semantic model.";
-        attribute 'notes' : 'String' = "engmod.yml is the only model entry point and every document path is explicit. YAML is the authoring format and CUE is the schema authority. Requirements may carry format-neutral qualification metadata such as title, category, rationale, source references, verification methods and criteria, priority, criticality, status, derived disposition, and tags. Views own design narratives plus generic document definitions, document-control metadata, content selections, authored sections, and external references; architecture does not contain behavior, assurance, compliance, dependency source, NAF, or projection-specific declarations.";
+        attribute 'notes' : 'String' = "engmod.yml is the only model entry point and the files of every document are explicit (a list of paths or globs, REQ-EMG-212). YAML is the authoring format and CUE is the schema authority. Requirements may carry format-neutral qualification metadata such as title, category, rationale, source references, verification methods and criteria, priority, criticality, status, derived disposition, and tags. Views own design narratives plus generic document definitions, document-control metadata, content selections, authored sections, and external references; architecture does not contain behavior, assurance, compliance, dependency source, NAF, or projection-specific declarations.";
     }
 
     @EngineeringElement {
@@ -4729,7 +4747,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-093' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall warn at each published capability without a realizing requirement.";
-        attribute 'notes' : 'String' = "contract.unrealized (warning) names a published capability with no realizing requirement. A contract.provides entry that carries ref is the error model.provides_ref_removed (REQ-EMG-184) and the ref counts as no realizer; the realizing requirement names the capability with realizes.";
+        attribute 'notes' : 'String' = "contract.unrealized (warning) names a published capability with no realizing requirement. A contract entry has no ref (a model that writes one fails the load, REQ-EMG-218); the realizing requirement names the capability with realizes.";
     }
 
     @EngineeringElement {
@@ -4873,7 +4891,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-109' {
         attribute 'text' : 'String' = "Where system composition is enabled, when generation run is requested, the engineering model go shall report each requirement link whose recorded fingerprint uses another canonical form than the engineering model go writes.";
-        attribute 'notes' : 'String' = "Retired by decision D23 (ADR-EMG-030): links record no fingerprint, so there is no canonical form to be outdated. A recorded pinned.fingerprint is the error model.pinned_fingerprint_removed (REQ-EMG-118, REQ-EMG-184); link.fingerprint_outdated no longer exists.";
+        attribute 'notes' : 'String' = "Retired by decision D23 (ADR-EMG-030): links record no fingerprint, so there is no canonical form to be outdated. A recorded pinned.fingerprint is not allowed by the schema (REQ-EMG-218); link.fingerprint_outdated no longer exists.";
     }
 
     @EngineeringElement {
@@ -4954,7 +4972,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-118' {
         attribute 'text' : 'String' = "When model updated event is received, the engineering model go shall warn at each requirement link that records a deprecated fingerprint.";
-        attribute 'notes' : 'String' = "Retired by ADR-EMG-075: pinned.fingerprint is the error model.pinned_fingerprint_removed (REQ-EMG-184), not a warning.";
+        attribute 'notes' : 'String' = "Retired by ADR-EMG-075: pinned.fingerprint was the error model.pinned_fingerprint_removed (REQ-EMG-184), not a warning; ADR-EMG-218 removed the field from the schema (REQ-EMG-218).";
     }
 
     @EngineeringElement {
@@ -5142,8 +5160,8 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-139' {
-        attribute 'text' : 'String' = "If behavior state is free-floating, then the engineering model go shall reject the state with a diagnostic that names the machines block.";
-        attribute 'notes' : 'String' = "ADR-EMG-038. Every state belongs to exactly one machine and STATE-* IDs are kept. The free-floating list and the transitions_to and triggered_by relationship types are removed in v0.11.0 (ADR-EMG-044): the loader rejects a document that still uses them, with no opt-in mode and no automatic migration; the diagnostic message names machines: and the owner rewrites the model by hand. The own model/behavior.yml of this repository is rewritten to machines (SM-MODEL-VALIDATION, SM-ARTIFACT-FRESHNESS, SM-LINK-LIFECYCLE).";
+        attribute 'text' : 'String' = "If behavior state is free-floating, then the engineering model go shall reject the behavior document.";
+        attribute 'notes' : 'String' = "ADR-EMG-038. Every state belongs to exactly one machine and STATE-* IDs are kept. The free-floating list and the transitions_to and triggered_by relationship types are removed in v0.11.0 (ADR-EMG-044): the schema does not define them, so the loader rejects a document that still uses them with the schema error of any field or value it does not allow, at the file and line (ADR-EMG-218, REQ-EMG-218; the message of its own that named machines: is gone); there is no opt-in mode and no automatic migration. StripLegacyStateVocabulary removes them only from a model read at a git revision (REQ-EMG-216). The own model/behavior.yml of this repository is rewritten to machines (SM-MODEL-VALIDATION, SM-ARTIFACT-FRESHNESS, SM-LINK-LIFECYCLE).";
     }
 
     @EngineeringElement {
@@ -5548,7 +5566,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-184' {
         attribute 'text' : 'String' = "If model declares a removed field, then the engineering model go shall reject the removed field with an error that names the remedy.";
-        attribute 'notes' : 'String' = "ADR-EMG-075, removal plan phase 4. A requirement link that carries pinned.fingerprint is the error model.pinned_fingerprint_removed and a contract provides entry that carries ref is the error model.provides_ref_removed. Each is an untiered error whose message names the field to delete, instead of the warning pinned.fingerprint was or a bare strict-decoding error. The two requires ref lines of the Atlas examples are deleted because nothing reads them.";
+        attribute 'notes' : 'String' = "Retired by ADR-EMG-218 (REQ-EMG-218): the decode-only fields and their codes model.pinned_fingerprint_removed and model.provides_ref_removed are removed; a model that writes pinned.fingerprint or a contract ref fails the load with the schema error of any field the schema does not define. It was ADR-EMG-075, removal plan phase 4.";
     }
 
     @EngineeringElement {
@@ -5575,7 +5593,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-187' {
         attribute 'text' : 'String' = "The engineering model go shall provide requirement links as the only way to trace a requirement to a requirement of another model.";
-        attribute 'notes' : 'String' = "ADR-EMG-078, removal plan phase 4. composition.allocations and the delegation built on them, and engws migrate-links, are removed. A model that carries composition.allocations is the untiered error model.allocations_removed with the remedy to write requirement links (reqLinks) instead. The trace summary keeps the delegated count that links produce; hardware allocation relationships of the semantic model are not touched.";
+        attribute 'notes' : 'String' = "ADR-EMG-078, removal plan phase 4. composition.allocations and the delegation built on them, and engws migrate-links, are removed. A model that carries composition.allocations fails the load with the schema error field not allowed (REQ-EMG-218, ADR-EMG-218; it was the untiered error model.allocations_removed). The trace summary keeps the delegated count that links produce; hardware allocation relationships of the semantic model are not touched.";
     }
 
     @EngineeringElement {
@@ -5792,6 +5810,69 @@ package 'engineering-model-go' {
     requirement def 'REQ-EMG-211' {
         attribute 'text' : 'String' = "The engineering model go shall score 10.0 in the code health scan at tier operational for every source file of this repository.";
         attribute 'notes' : 'String' = "ADR-EMG-087, ADR-EMG-088. A requirement of this repository, not of the engine contract, so it is not published. It is met: model/health-baseline.json has no entry (the owner: \"get a 10/10 score in all files in model, tool, flow\"), and the scan of this repository at tier operational reports no finding, no waived finding, no file below the floor and no file a baseline covers. It is verified by TestEveryRepositoryFileScoresTen (cmd/enghealth), which reads the score of every file of the report, tests included, and fails for a file below 10.0, for a diagnostic, a finding, a waiver or a covered file, and for a baseline entry; the floor itself is held at 10.0 by the tests of REQ-EMG-209 and REQ-EMG-210. REQ-EMG-209 and REQ-EMG-210 are the rule that reports a file below the floor; this requirement is the target the owner set for the repository itself.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-212";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-212' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall load each document from every file that its documents entry lists as one document.";
+        attribute 'notes' : 'String' = "ADR-EMG-212 (owner request F16: split the model files by unit, loaded as one document). documents.<kind> of engmod.yml is a list of paths or globs relative to the manifest directory (* ? [ ] within one path segment; no **, not absolute, not leaving the directory); a document in one file is a list of one path, the only shape, and a manifest that writes one path is refused with the fix \"write <kind>: [<path>]\". The files are read in list order, sorted within one glob; a file belongs to one document, and an entry that matches no file is an error. Every file declares schemaVersion; the top-level mappings of the files merge key by key and their lists concatenate; the merged document is validated against the CUE schema once, each file keeping its own positions, and decoded strictly. Bundle.Sources records the files of each document and the file and line of each stable ID, key and list item; the Bundle path fields of the documents are gone.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-213";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-213' {
+        attribute 'text' : 'String' = "If split document files conflict, then the engineering model go shall reject the model with an error that names the file and line of both definitions.";
+        attribute 'notes' : 'String' = "ADR-EMG-212. A conflict is an id that a second file of the document defines in a list the files share (nested lists such as architecture.functionalUnits included), or a key whose value is not a mapping or a list in both files (lintRun.mode, a mapping in one file and a list in another). schemaVersion is the one key every file sets. Within one file a duplicate id is model.duplicate_id of the validator as before. The error is file:line:column of the second definition, the document kind and path, and file:line:column of the first.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-214";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-214' {
+        attribute 'text' : 'String' = "The engineering model go shall name in each diagnostic of a document split over files the file that writes the reported element.";
+        attribute 'notes' : 'String' = "ADR-EMG-212. A CUE schema error carries the file, line and column of the file that holds the field. model.diagnose of the MCP server takes a file path as its document (the kind of a split document names no single file and is refused with its files), counts as its own only the diagnostics whose element that file writes (by stable ID or by the YAML path of the merged document, DocumentSource.Locate) and gives them their line in that file; requirement link diagnostics name the link file that defines the link. The authoring contract (engineering-model.authoring.v9) lists the files of each document instead of one path.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-215";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-215' {
+        attribute 'text' : 'String' = "The engineering model go shall write each edited entity of a split document to the file that defines it and each new entity to the file that the change names, or else to the file of its owning unit.";
+        attribute 'notes' : 'String' = "ADR-EMG-212. Edits go to the file that defines the stable ID (DocumentSources.EntityFile): model.patch of the MCP server with the document kind, engchange (a requirements delta updates and removes in the defining files and writes every changed file or none), engws review-links --accept and engws bump (each link in its own file). A new entity goes into the file the change names (file: of a requirements delta, the file path as document of a tool); else into the first file, in load order, that defines an entity of its owning unit (the first appliesTo of a requirement; the owning unit of the parent requirement of a link), and a document of one file takes it in that file. A split document with no entity of the unit, or a new entity without a unit, is an error that asks for the file: the tool never guesses where a new unit goes. The requirements change lock is .requirements.engchange.lock in the model root.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-216";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-216' {
+        attribute 'text' : 'String' = "The engineering model go shall read the documents of a model committed at a git revision from the files of that revision.";
+        attribute 'notes' : 'String' = "ADR-EMG-212. LoadBundleAtRef, WriteModelAtRef (contract-diff, release-check, model-diff, normalize --ref) and the policy of a base revision that enghealth check compares match the documents entries against the files of the tree at the revision (git ls-tree), never the working tree. A revision committed before documents entries were lists names one path per document; DocumentListManifest reads it as a list of that path, only for a revision that is read (the loader refuses that shape in a model being worked on), as the retired state vocabulary is stripped only there (ADR-EMG-077).";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-217";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-217' {
+        attribute 'text' : 'String' = "The engineering model go shall report whether two models hold the same content whatever files their documents are split over.";
+        attribute 'notes' : 'String' = "ADR-EMG-212, the equivalence acceptance of the colleague workflow (normalize(monolithic) == normalize(sharded)). CanonicalModel is the manifest without its documents entry and every document merged from its files as plain data (no comments, quoting or key order), schemaVersion dropped, and every list reached through mappings whose items all carry an id sorted by id; the order of steps and transitions inside an item is kept. engws normalize prints it; --ref REF compares it with the model as committed at REF (the revision before a split) and --against with the model of another manifest, exit 1 with the unified diff when they differ; --merged-out writes the merged model, engmod.yml naming model/<kind>.yml, into another directory (WriteMergedModel). A split by unit command is not provided: an author or agent moves items between files and normalize --ref proves the move.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-218";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-218' {
+        attribute 'text' : 'String' = "If model declares a removed field, then the engineering model go shall reject the field with the schema error at its file and line.";
+        attribute 'notes' : 'String' = "ADR-EMG-218, which supersedes the decode-only fields of ADR-EMG-075 and ADR-EMG-078 and the precise message of the retired state vocabulary (ADR-EMG-038): the owner, \"do not make things backwards compatible\". pinned.fingerprint, contract provides and requires ref, composition.allocations (and the Allocation type), behavior.states and the transitions_to and triggered_by relationship types are not in the schema or the Go types, so a model that still writes them fails the load with the field not allowed error of any unknown field, at the file and line. The codes model.pinned_fingerprint_removed, model.provides_ref_removed and model.allocations_removed and their remedies are gone, and an authored mapping of a retired type is model.unknown_mapping_type like any other unknown type. StripLegacyStateVocabulary stays for the models committed at a git revision (REQ-EMG-216).";
     }
 
     @EngineeringElement {

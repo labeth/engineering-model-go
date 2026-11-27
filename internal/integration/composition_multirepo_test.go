@@ -101,14 +101,14 @@ module:
     version: v0.1.0
     publications: [public]
 documents:
-  catalog: model/catalog.yml
-  requirements: model/requirements.yml
-  architecture: model/architecture.yml
-  behavior: model/behavior.yml
-  assurance: model/assurance.yml
-  compliance: model/compliance.yml
-  views: model/views.yml
-  decisions: model/decisions.yml
+  catalog: [model/catalog.yml]
+  requirements: [model/requirements.yml]
+  architecture: [model/architecture.yml]
+  behavior: [model/behavior.yml]
+  assurance: [model/assurance.yml]
+  compliance: [model/compliance.yml]
+  views: [model/views.yml]
+  decisions: [model/decisions.yml]
 `)
 	testutil.WriteFile(t, filepath.Join(dir, "model", "catalog.yml"), "schemaVersion: 3\ncatalog:\n  systems:\n    - id: SYS-SVC\n      name: service\n      definition: The service.\n      aliases: [the service]\n")
 	testutil.WriteFile(t, filepath.Join(dir, "model", "requirements.yml"), docs.requirements)
@@ -160,7 +160,7 @@ func TestQualifiedReferencesValidateAgainstPublishedEntities(t *testing.T) {
 		t.Fatalf("expected 0 errors, got err=%v %+v", err, errorsOf(diags))
 	}
 	manifest := filepath.Join(f.service, "engmod.yml")
-	matrix, traceDiags, err := trace.BuildFromFiles(manifest, filepath.Join(f.service, "model", "requirements.yml"), "")
+	matrix, traceDiags, err := trace.BuildFromFiles(manifest, "")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -237,7 +237,7 @@ func TestUnpublishedQualifiedCodeLinkIsOneDanglingLink(t *testing.T) {
 	docs := defaultServiceDocs()
 	docs.code = strings.Replace(docs.code, "nats::DO-WS", "nats::IF-NOPE", 1)
 	f := writeMultiRepoFixture(t, docs)
-	matrix, _, err := trace.BuildFromFiles(filepath.Join(f.service, "engmod.yml"), filepath.Join(f.service, "model", "requirements.yml"), "")
+	matrix, _, err := trace.BuildFromFiles(filepath.Join(f.service, "engmod.yml"), "")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -416,7 +416,7 @@ func linkServiceToIface(t *testing.T, f multiRepoFixture) {
 	ifaceManifest := filepath.Join(f.iface, "engmod.yml")
 	testutil.WriteFile(t, ifaceManifest, strings.Replace(mustRead(t, ifaceManifest), "    assurance: [TB-BUS, CTRL-SCHEMA]\n", "    assurance: [TB-BUS, CTRL-SCHEMA]\n    requirements: [REQ-IF-001]\n", 1))
 	manifest := filepath.Join(f.service, "engmod.yml")
-	testutil.WriteFile(t, manifest, strings.Replace(mustRead(t, manifest), "  decisions: model/decisions.yml\n", "  decisions: model/decisions.yml\n  reqLinks: model/req-links.yml\n", 1))
+	testutil.WriteFile(t, manifest, strings.Replace(mustRead(t, manifest), "  decisions: [model/decisions.yml]\n", "  decisions: [model/decisions.yml]\n  reqLinks: [model/req-links.yml]\n", 1))
 	testutil.WriteFile(t, filepath.Join(f.service, "model", "architecture.yml"), strings.Replace(defaultServiceDocs().architecture, "architecture:\n", "architecture:\n  actors:\n    - id: ACT-SVC-OWNER\n      name: Owner\n", 1))
 	testutil.WriteFile(t, filepath.Join(f.service, "model", "req-links.yml"), "schemaVersion: 3\nreqLinks:\n  - id: LNK-SVC-001-NATS\n    parent: REQ-SVC-001\n    child: nats::CAP-SCHEMA\n    pinned:\n      version: v0.1.0\n    status: accepted\n    reviewedBy: ACT-SVC-OWNER\n    reviewedOn: \"2026-11-02\"\n")
 }
@@ -434,7 +434,7 @@ func unlinkedCodeDocs() serviceDocs {
 // TRLC-LINKS: REQ-EMG-067
 func rowOf(t *testing.T, f multiRepoFixture, id string) trace.Row {
 	t.Helper()
-	matrix, _, err := trace.BuildFromFiles(filepath.Join(f.service, "engmod.yml"), filepath.Join(f.service, "model", "requirements.yml"), "")
+	matrix, _, err := trace.BuildFromFiles(filepath.Join(f.service, "engmod.yml"), "")
 	if err != nil {
 		t.Fatal(err)
 	}

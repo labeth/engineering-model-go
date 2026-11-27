@@ -20,8 +20,7 @@ them offline.
 
 ```sh
 go run ./cmd/engdoc --model examples/requirement-links/repos/system/engmod.yml \
-  --requirements examples/requirement-links/repos/system/model/requirements.yml \
-  --design examples/requirement-links/repos/system/model/views.yml --out /tmp/system.adoc
+  --out /tmp/system.adoc
 go test ./internal/integration -run RequirementLinks
 ```
 

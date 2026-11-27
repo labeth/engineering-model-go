@@ -27,8 +27,8 @@ type projectionContract struct {
 
 // projectionFixture holds the example models and documents the contracts use.
 type projectionFixture struct {
-	payments, coffee                   string
-	architecture, requirements, design string
+	payments, coffee string
+	architecture     string
 }
 
 func newProjectionFixture() projectionFixture {
@@ -37,14 +37,12 @@ func newProjectionFixture() projectionFixture {
 		payments:     payments,
 		coffee:       filepath.Join("examples", "coffee-fleet-ota-cloud-sample"),
 		architecture: filepath.Join(payments, "engmod.yml"),
-		requirements: filepath.Join(payments, "model", "requirements.yml"),
-		design:       filepath.Join(payments, "model", "views.yml"),
 	}
 }
 
 // mcp is the MCP server configuration of the payments example.
 func (f projectionFixture) mcp() mcpModel {
-	return mcpModel{architecture: f.architecture, requirements: f.requirements, design: f.design}
+	return mcpModel{architecture: f.architecture}
 }
 
 // TestSchemaV2ProjectionContract protects the observable shape of every output
@@ -103,7 +101,7 @@ func (f projectionFixture) documentContracts(t *testing.T) []projectionContract 
 		{
 			name: "asciidoc",
 			generate: func() (string, error) {
-				result, err := engmodel.GenerateAsciiDocFromFiles(engmodel.AsciiDocFiles{Architecture: f.architecture, Requirements: f.requirements, Design: f.design}, engmodel.AsciiDocOptions{})
+				result, err := engmodel.GenerateAsciiDocFromFile(f.architecture, engmodel.AsciiDocOptions{})
 				return result.Document, err
 			},
 			contains: []string{"= Sample Payments Layered Design", "[source,mermaid]", "=== Verification Inventory"},
@@ -159,7 +157,7 @@ func (f projectionFixture) threatAndRequirementContracts() []projectionContract 
 		{
 			name: "trlc",
 			generate: func() (string, error) {
-				result, err := engmodel.GenerateTRLCRequirementsFromFile(f.requirements, engmodel.TRLCExportOptions{})
+				result, err := engmodel.GenerateTRLCRequirementsFromFile(f.architecture, engmodel.TRLCExportOptions{})
 				return result.ModelRSL + "\n" + result.RequirementsTRLC, err
 			},
 			contains: []string{"type Requirement", "applies_to String [0 .. *]", "REQ-PAY-001"},
@@ -221,7 +219,7 @@ func (f projectionFixture) modelContracts() []projectionContract {
 	return []projectionContract{
 		{
 			name:     "trace-matrix",
-			generate: func() (string, error) { return traceMatrixJSON(f.architecture, f.requirements) },
+			generate: func() (string, error) { return traceMatrixJSON(f.architecture) },
 			contains: []string{`"model"`, `"sample-payments-layered-model"`, `"requirements"`, `"implemented"`, `"verified"`},
 			json:     true,
 		},
@@ -239,8 +237,8 @@ func (f projectionFixture) modelContracts() []projectionContract {
 }
 
 // traceMatrixJSON builds the trace matrix of the model and returns it as JSON.
-func traceMatrixJSON(architecture, requirements string) (string, error) {
-	matrix, diagnostics, err := engmodel.BuildTraceMatrixFromFiles(architecture, requirements, ".")
+func traceMatrixJSON(architecture string) (string, error) {
+	matrix, diagnostics, err := engmodel.BuildTraceMatrixFromFiles(architecture, ".")
 	if err != nil {
 		return "", err
 	}
@@ -311,8 +309,8 @@ func (f projectionFixture) mcpContracts() []projectionContract {
 	}
 }
 
-// mcpModel names the documents an MCP server is initialized with.
-type mcpModel struct{ architecture, requirements, design string }
+// mcpModel names the manifest an MCP server is initialized with.
+type mcpModel struct{ architecture string }
 
 // TRLC-LINKS: REQ-EMG-035, REQ-EMG-036, REQ-EMG-037
 func (m mcpModel) toolPayload(tool string, arguments map[string]any) (string, error) {
@@ -322,10 +320,8 @@ func (m mcpModel) toolPayload(tool string, arguments map[string]any) (string, er
 		"id":      1,
 		"method":  "initialize",
 		"params": map[string]any{"initializationOptions": map[string]any{
-			"modelPath":        m.architecture,
-			"requirementsPath": m.requirements,
-			"designPath":       m.design,
-			"repoRoot":         ".",
+			"modelPath": m.architecture,
+			"repoRoot":  ".",
 		}},
 	}
 	if _, err := callMCP(server, initialize); err != nil {

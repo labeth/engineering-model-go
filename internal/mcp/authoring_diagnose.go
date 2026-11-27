@@ -28,19 +28,19 @@ import (
 // composition analysis see the real project.
 // TRLC-LINKS: REQ-EMG-069
 // ENGMODEL-LINKS: FU-MCP-SERVER, FU-VALIDATION-ENGINE, CTRL-MCP-PATH-BOUNDARY
-func diagnoseWithContent(req diagnoseRequest) ([]validate.Diagnostic, error) {
+func diagnoseWithContent(req diagnoseRequest) ([]validate.Diagnostic, model.DocumentSources, error) {
 	tmp, err := os.MkdirTemp("", "engmod-diagnose-")
 	if err != nil {
-		return nil, fmt.Errorf("create temporary model copy: %w", err)
+		return nil, nil, fmt.Errorf("create temporary model copy: %w", err)
 	}
 	defer os.RemoveAll(tmp)
 	if err := writeDiagnoseCopy(tmp, req); err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	scratch := scratchDir(tmp)
 	bundle, err := model.LoadBundle(filepath.Join(tmp, "engmod.yml"))
 	if err != nil {
-		return loadFailureDiagnostics(err, scratch, req), nil
+		return loadFailureDiagnostics(err, scratch, req), nil, nil
 	}
 	rebaseBundle(&bundle, pathRebaser{tmp: tmp, root: req.root})
 	diags := bundleDiagnostics(bundle)
@@ -48,7 +48,7 @@ func diagnoseWithContent(req diagnoseRequest) ([]validate.Diagnostic, error) {
 		diags[i].Message = scratch.scrub(diags[i].Message)
 		diags[i].Path = scratch.scrub(diags[i].Path)
 	}
-	return validate.SortDiagnostics(diags), nil
+	return validate.SortDiagnostics(diags), bundle.Sources, nil
 }
 
 // scratchDir is the private temporary copy of the model.
@@ -81,7 +81,7 @@ func writeDiagnoseCopy(tmp string, req diagnoseRequest) error {
 	if err := writeCopyFile(tmp, "engmod.yml", req.manifestBytes); err != nil {
 		return fmt.Errorf("copy manifest: %w", err)
 	}
-	for _, rel := range req.documents {
+	for _, rel := range req.documents.files() {
 		data, err := copyDocumentData(req, rel)
 		if err != nil {
 			return err
@@ -116,12 +116,22 @@ func loadFailureDiagnostics(err error, scratch scratchDir, req diagnoseRequest) 
 	if errors.As(err, &aviation) {
 		out := []validate.Diagnostic{}
 		for _, d := range aviation.Diagnostics {
-			out = append(out, validate.Diagnostic{Code: d.Code, Severity: validate.SeverityError, Message: d.Message, Path: req.documents["aviation"] + "#" + d.Path})
+			out = append(out, validate.Diagnostic{Code: d.Code, Severity: validate.SeverityError, Message: d.Message, Path: aviationFile(req) + "#" + d.Path})
 		}
 		return out
 	}
 	msg := scratch.scrub(err.Error())
 	return []validate.Diagnostic{{Code: "model.load_failed", Severity: validate.SeverityError, Message: msg, Path: loadErrorPath(msg, req.documents, req.rel)}}
+}
+
+// aviationFile is the aviation file an aviation load error belongs to: the
+// only one, else the replaced document.
+// TRLC-LINKS: REQ-EMG-069, REQ-EMG-214
+func aviationFile(req diagnoseRequest) string {
+	if files := req.documents["aviation"]; len(files) == 1 {
+		return files[0]
+	}
+	return req.rel
 }
 
 // pathRebaser maps paths of the private copy back to the real model root.
@@ -139,16 +149,12 @@ func (r pathRebaser) rebase(p string) string {
 	return p
 }
 
-// rebaseBundle re-roots the loaded bundle's manifest and document paths.
-// TRLC-LINKS: REQ-EMG-069
+// rebaseBundle re-roots the loaded bundle's manifest and document files.
+// TRLC-LINKS: REQ-EMG-069, REQ-EMG-214
 // ENGMODEL-LINKS: FU-MCP-SERVER, FU-VALIDATION-ENGINE, CTRL-MCP-PATH-BOUNDARY
 func rebaseBundle(bundle *model.Bundle, r pathRebaser) {
 	bundle.ManifestPath = r.rebase(bundle.ManifestPath)
-	for _, p := range []*string{&bundle.ArchitecturePath, &bundle.BehaviorPath, &bundle.AssurancePath, &bundle.CompliancePath, &bundle.ViewsPath, &bundle.CatalogPath, &bundle.DecisionsPath, &bundle.RequirementsPath, &bundle.DesignPath, &bundle.AviationPath, &bundle.ReqLinksPath} {
-		if *p != "" {
-			*p = r.rebase(*p)
-		}
-	}
+	bundle.Sources = bundle.Sources.Rebase(r.rebase)
 }
 
 // bundleDiagnostics validates the in-memory bundle: canonical graph
@@ -176,30 +182,16 @@ func bundleDiagnostics(bundle model.Bundle) []validate.Diagnostic {
 	return append(diags, result.Diagnostics...)
 }
 
-// loadErrorPath attributes a load error to the document its message names.
-// TRLC-LINKS: REQ-EMG-069
-func loadErrorPath(msg string, documents map[string]string, target string) string {
-	for _, rel := range documents {
+// loadErrorPath attributes a load error to the document file its message
+// names.
+// TRLC-LINKS: REQ-EMG-069, REQ-EMG-214
+func loadErrorPath(msg string, documents modelDocuments, target string) string {
+	for _, rel := range documents.files() {
 		if rel != target && strings.Contains(msg, rel) && !strings.Contains(msg, target) {
 			return rel
 		}
 	}
 	return target
-}
-
-// diagnosticDocument returns the manifest document key a diagnostic path
-// belongs to, or "" when it cannot be attributed (code, canonical graph).
-// TRLC-LINKS: REQ-EMG-069
-// ENGMODEL-LINKS: FU-MCP-SERVER
-func diagnosticDocument(path, root string, documents map[string]string) string {
-	if document, _, _ := splitDiagnosticPath(path); document != "" {
-		return document
-	}
-	file := diagnosticFilePath(path)
-	if file == "" {
-		return ""
-	}
-	return documentForFile(path, relativeToRoot(file, root), documents)
 }
 
 // relativeToRoot returns file as a clean slash path relative to root when it
@@ -213,19 +205,6 @@ func relativeToRoot(file, root string) string {
 		}
 	}
 	return filepath.ToSlash(filepath.Clean(file))
-}
-
-// documentForFile returns the manifest key of the document file or the
-// "<document>#" prefix of path names.
-// TRLC-LINKS: REQ-EMG-069
-// ENGMODEL-LINKS: FU-MCP-SERVER
-func documentForFile(path, file string, documents map[string]string) string {
-	for key, rel := range documents {
-		if rel == file || strings.HasPrefix(path, rel+"#") {
-			return key
-		}
-	}
-	return ""
 }
 
 // splitDiagnosticPath returns the document key, its YAML root path and the
@@ -270,11 +249,15 @@ func atPathBoundary(rest string) bool {
 var diagnosticIndexRe = regexp.MustCompile(`\[([^\]]+)\]`)
 
 // diagnosticLocator finds diagnostics in the replaced document's YAML tree.
-// requirementIDs maps requirement ID path segments to list indexes.
+// requirementIDs maps requirement ID path segments to list indexes; file
+// and source map an index of a list the files of a split document share to
+// the index in this file.
 type diagnosticLocator struct {
 	tree           *ast.File
 	key            string
 	requirementIDs []string
+	file           string
+	source         model.DocumentSource
 }
 
 // locate locates a diagnostic in the document's YAML and returns its
@@ -292,8 +275,12 @@ func (l diagnosticLocator) locate(d validate.Diagnostic) (int, int) {
 	if at := strings.Index(rest, "@"); at >= 0 {
 		rest = rest[:at]
 	}
-	rest = diagnosticIndexRe.ReplaceAllStringFunc(rest, l.indexSegment)
-	return firstPathPosition(l.tree, "$."+yamlRoot+rest)
+	local := yamlRoot + rest
+	if pos, below, ok := l.source.Locate(local); ok && pos.File == l.file {
+		local = pos.Path + below
+	}
+	local = diagnosticIndexRe.ReplaceAllStringFunc(local, l.indexSegment)
+	return firstPathPosition(l.tree, "$."+local)
 }
 
 // indexSegment rewrites a "[REQ-ID]" path segment to its list index; numeric

@@ -16,16 +16,12 @@ type AsciiDocResult = asciidoc.Result
 // ENGMODEL-LINKS: FU-ASCIIDOC-GENERATOR, FU-CODEMAP-INFERENCE, CTRL-TRACEABILITY-COVERAGE, DEP-LOCAL-WORKSPACE
 type AsciiDocInputs = asciidoc.Inputs
 
-// AsciiDocFiles are the architecture, requirements and design paths
-// GenerateAsciiDocFromFiles loads.
-// ENGMODEL-LINKS: FU-ASCIIDOC-GENERATOR, FU-MODEL-LOADER
-type AsciiDocFiles = asciidoc.FilePaths
-
-// GenerateAsciiDocFromFiles loads the model files and renders the document.
+// GenerateAsciiDocFromFile loads the model of the engmod.yml manifest and
+// renders the document.
 // ENGMODEL-LINKS: FU-ASCIIDOC-GENERATOR, FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
 // TRLC-LINKS: REQ-EMG-001, REQ-EMG-003, REQ-EMG-014
-func GenerateAsciiDocFromFiles(files AsciiDocFiles, options AsciiDocOptions) (AsciiDocResult, error) {
-	return asciidoc.GenerateFromFiles(files, options)
+func GenerateAsciiDocFromFile(manifestPath string, options AsciiDocOptions) (AsciiDocResult, error) {
+	return asciidoc.GenerateFromFile(manifestPath, options)
 }
 
 // GenerateAsciiDoc validates and renders the model. With composition it

@@ -13,8 +13,6 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/gofrs/flock"
-	"github.com/labeth/engineering-model-go/internal/codescan"
 	"github.com/labeth/engineering-model-go/internal/model"
 	"github.com/labeth/engineering-model-go/internal/trace"
 	"github.com/labeth/engineering-model-go/internal/validate"
@@ -27,7 +25,12 @@ const requirementsDeltaVersion = 1
 // Updates replace the complete requirement entity.
 // ENGMODEL-LINKS: FU-MODEL-CHANGE, DO-REQUIREMENTS-DELTA, DO-REQUIREMENTS-DOCUMENT
 type RequirementsDelta struct {
-	Version      int                         `yaml:"version"`
+	Version int `yaml:"version"`
+	// File is the requirements file, relative to the model root, the added
+	// requirements go into; without it each goes into the file of its owning
+	// unit (model.Bundle.NewEntityFile). Updates and removals edit the file
+	// that defines the requirement.
+	File         string                      `yaml:"file,omitempty"`
 	Requirements RequirementsDeltaOperations `yaml:"requirements"`
 }
 
@@ -43,159 +46,15 @@ type RequirementsDeltaOperations struct {
 // ENGMODEL-LINKS: FU-MODEL-CHANGE, FU-VALIDATION-ENGINE, DO-REQUIREMENTS-DELTA, DO-REQUIREMENTS-DOCUMENT
 // ENGMODEL-LINKS: STATE-DELTA-PLANNED
 type RequirementsDeltaResult struct {
-	Candidate   model.RequirementsDocument
-	YAML        []byte
+	Candidate model.RequirementsDocument
+	// Files are the requirements files the delta changes, in load order, with
+	// their new content.
+	Files       []RequirementsFile
 	Diff        string
 	Added       []string
 	Updated     []string
 	Removed     []string
 	Diagnostics []validate.Diagnostic
-}
-
-type requirementsDeltaPlan struct {
-	result     RequirementsDeltaResult
-	targetPath string
-	source     []byte
-	mode       os.FileMode
-}
-
-// PlanRequirementsDelta loads a delta, applies it in memory, and validates the complete candidate.
-// It never modifies requirements.yml.
-// TRLC-LINKS: REQ-EMG-031, REQ-EMG-032
-// ENGMODEL-LINKS: FU-MODEL-CHANGE, FU-MODEL-LOADER, FU-VALIDATION-ENGINE, DO-REQUIREMENTS-DELTA, DO-REQUIREMENTS-DOCUMENT
-// ENGMODEL-LINKS: EVT-REQUIREMENTS-DELTA-RECEIVED
-func PlanRequirementsDelta(root, deltaPath string) (RequirementsDeltaResult, error) {
-	targetPath, err := requirementsPath(root)
-	if err != nil {
-		return RequirementsDeltaResult{}, err
-	}
-	plan, err := planRequirementsDelta(targetPath, deltaPath)
-	if err != nil {
-		return RequirementsDeltaResult{}, err
-	}
-	return plan.result, nil
-}
-
-// ApplyRequirementsDelta validates and atomically writes a requirements delta.
-// TRLC-LINKS: REQ-EMG-031, REQ-EMG-032, REQ-EMG-033, REQ-EMG-185
-// ENGMODEL-LINKS: FU-MODEL-CHANGE, FU-MODEL-LOADER, FU-VALIDATION-ENGINE, DO-REQUIREMENTS-DELTA, DO-REQUIREMENTS-DOCUMENT, DEP-LOCAL-WORKSPACE
-// ENGMODEL-LINKS: EVT-REQUIREMENTS-DELTA-RECEIVED, EVT-REQUIREMENTS-DELTA-APPLY-REQUESTED, TR-DELTA-APPLY, TR-DELTA-REJECT, STATE-DELTA-APPLIED
-// ENGMODEL-LINKS: STATE-DELTA-REFUSED, TR-DELTA-CANDIDATE-INVALIDATED, TR-DELTA-SOURCE-CHANGES, TR-DELTA-REFUSE-INVALID, TR-DELTA-REFUSE-CHANGED
-func ApplyRequirementsDelta(root, deltaPath string) (result RequirementsDeltaResult, err error) {
-	targetPath, err := requirementsPath(root)
-	if err != nil {
-		return RequirementsDeltaResult{}, err
-	}
-	release, err := acquireRequirementsLock(targetPath)
-	if err != nil {
-		return RequirementsDeltaResult{}, err
-	}
-	defer releaseRequirementsLock(release, &err)
-
-	plan, err := planRequirementsDelta(targetPath, deltaPath)
-	if err != nil {
-		return RequirementsDeltaResult{}, err
-	}
-	if err := verifyRequirementsPlanApplicable(plan); err != nil {
-		return plan.result, err
-	}
-	if err := writeFileAtomic(plan.targetPath, plan.result.YAML, plan.mode); err != nil {
-		return plan.result, err
-	}
-	return plan.result, nil
-}
-
-// releaseRequirementsLock releases the apply lock and reports a failed release when no earlier error is set.
-// TRLC-LINKS: REQ-EMG-033, REQ-EMG-185
-// ENGMODEL-LINKS: FU-MODEL-CHANGE, DEP-LOCAL-WORKSPACE
-func releaseRequirementsLock(release func() error, err *error) {
-	if releaseErr := release(); *err == nil && releaseErr != nil {
-		*err = fmt.Errorf("requirements applied but lock release failed: %w", releaseErr)
-	}
-}
-
-// verifyRequirementsPlanApplicable refuses an invalid candidate and a requirements file that changed since planning.
-// TRLC-LINKS: REQ-EMG-031, REQ-EMG-032, REQ-EMG-033, REQ-EMG-185
-// ENGMODEL-LINKS: FU-MODEL-CHANGE, FU-VALIDATION-ENGINE, DO-REQUIREMENTS-DELTA, DO-REQUIREMENTS-DOCUMENT
-// ENGMODEL-LINKS: STATE-DELTA-REFUSED, TR-DELTA-CANDIDATE-INVALIDATED, TR-DELTA-SOURCE-CHANGES, TR-DELTA-REFUSE-INVALID, TR-DELTA-REFUSE-CHANGED
-func verifyRequirementsPlanApplicable(plan requirementsDeltaPlan) error {
-	if validate.HasErrors(plan.result.Diagnostics) {
-		return fmt.Errorf("requirements delta candidate is invalid")
-	}
-	current, err := os.ReadFile(plan.targetPath)
-	if err != nil {
-		return fmt.Errorf("re-read requirements before apply: %w", err)
-	}
-	if !bytes.Equal(current, plan.source) {
-		return fmt.Errorf("requirements changed while delta was being planned")
-	}
-	return nil
-}
-
-// TRLC-LINKS: REQ-EMG-031, REQ-EMG-032
-// ENGMODEL-LINKS: FU-MODEL-CHANGE, FU-MODEL-LOADER, FU-VALIDATION-ENGINE
-// ENGMODEL-LINKS: STATE-DELTA-PLANNING, TR-DELTA-RECEIVE, TR-DELTA-REJECT, TR-DELTA-VALIDATED, EVT-REQUIREMENTS-CANDIDATE-VALIDATED
-// ENGMODEL-LINKS: TR-DELTA-RECEIVE-AFTER-REFUSAL
-func planRequirementsDelta(targetPath, deltaPath string) (requirementsDeltaPlan, error) {
-	rootPath := filepath.Dir(targetPath)
-	current, err := loadRequirementsSource(targetPath)
-	if err != nil {
-		return requirementsDeltaPlan{}, err
-	}
-	delta, err := loadRequirementsDelta(deltaPath)
-	if err != nil {
-		return requirementsDeltaPlan{}, err
-	}
-	candidateYAML, changes, err := mergeRequirementsYAML(current.source, current.document, delta)
-	if err != nil {
-		return requirementsDeltaPlan{}, err
-	}
-	var candidate model.RequirementsDocument
-	if err := decodeStrictYAML(candidateYAML, &candidate); err != nil {
-		return requirementsDeltaPlan{}, fmt.Errorf("decode merged requirements: %w", err)
-	}
-	bundle, err := codescan.LoadBundle(filepath.Join(filepath.Dir(rootPath), "engmod.yml"))
-	if err != nil {
-		return requirementsDeltaPlan{}, fmt.Errorf("load model bundle: %w", err)
-	}
-	result := RequirementsDeltaResult{
-		Candidate:   candidate,
-		YAML:        candidateYAML,
-		Diff:        renderRequirementsDiff(changes),
-		Added:       sortedRequirementKeys(changes.added),
-		Updated:     sortedRequirementKeys(changes.updated),
-		Removed:     sortedRequirementKeys(changes.removed),
-		Diagnostics: validateRequirementsCandidate(bundle, candidate),
-	}
-	return requirementsDeltaPlan{result: result, targetPath: targetPath, source: current.source, mode: current.mode}, nil
-}
-
-// requirementsSource is the requirements file as read: its bytes, mode and decoded document.
-type requirementsSource struct {
-	source   []byte
-	mode     os.FileMode
-	document model.RequirementsDocument
-}
-
-// loadRequirementsSource reads and strictly decodes the requirements file.
-// TRLC-LINKS: REQ-EMG-031, REQ-EMG-032
-// ENGMODEL-LINKS: FU-MODEL-CHANGE, FU-MODEL-LOADER, FU-VALIDATION-ENGINE
-// ENGMODEL-LINKS: STATE-DELTA-PLANNING, TR-DELTA-RECEIVE, TR-DELTA-REJECT, TR-DELTA-VALIDATED, EVT-REQUIREMENTS-CANDIDATE-VALIDATED
-// ENGMODEL-LINKS: TR-DELTA-RECEIVE-AFTER-REFUSAL
-func loadRequirementsSource(targetPath string) (requirementsSource, error) {
-	source, err := os.ReadFile(targetPath)
-	if err != nil {
-		return requirementsSource{}, fmt.Errorf("read requirements: %w", err)
-	}
-	info, err := os.Stat(targetPath)
-	if err != nil {
-		return requirementsSource{}, fmt.Errorf("stat requirements: %w", err)
-	}
-	var document model.RequirementsDocument
-	if err := decodeStrictYAML(source, &document); err != nil {
-		return requirementsSource{}, fmt.Errorf("decode requirements: %w", err)
-	}
-	return requirementsSource{source: source, mode: info.Mode(), document: document}, nil
 }
 
 // TRLC-LINKS: REQ-EMG-031
@@ -836,6 +695,14 @@ func (d requirementFieldDiff) render(output *strings.Builder) {
 	fmt.Fprintf(output, "  %s: %s -> %s\n", d.field, strconv.Quote(d.before), strconv.Quote(d.after))
 }
 
+// RequirementsFile is one changed requirements file: its absolute path and
+// its new content.
+// ENGMODEL-LINKS: FU-MODEL-CHANGE, DO-REQUIREMENTS-DOCUMENT
+type RequirementsFile struct {
+	Path string
+	YAML []byte
+}
+
 // TRLC-LINKS: REQ-EMG-034
 // ENGMODEL-LINKS: FU-MODEL-CHANGE, DO-REQUIREMENTS-DIFF
 func sortedRequirementKeys[T any](values map[string]T) []string {
@@ -845,57 +712,6 @@ func sortedRequirementKeys[T any](values map[string]T) []string {
 	}
 	sort.Strings(keys)
 	return keys
-}
-
-// TRLC-LINKS: REQ-EMG-033
-// ENGMODEL-LINKS: FU-MODEL-CHANGE, DO-REQUIREMENTS-DOCUMENT, DEP-LOCAL-WORKSPACE
-func requirementsPath(root string) (string, error) {
-	rootPath, err := filepath.Abs(strings.TrimSpace(root))
-	if err != nil {
-		return "", fmt.Errorf("resolve model root: %w", err)
-	}
-	rootPath, err = filepath.EvalSymlinks(rootPath)
-	if err != nil {
-		return "", fmt.Errorf("resolve canonical model root: %w", err)
-	}
-	targetPath := filepath.Join(rootPath, "model", "requirements.yml")
-	info, err := os.Lstat(targetPath)
-	if err != nil {
-		return "", fmt.Errorf("inspect requirements: %w", err)
-	}
-	if info.Mode()&os.ModeSymlink != 0 {
-		return "", fmt.Errorf("requirements path must not be a symbolic link")
-	}
-	if !info.Mode().IsRegular() {
-		return "", fmt.Errorf("requirements path must be a regular file")
-	}
-	return targetPath, nil
-}
-
-// TRLC-LINKS: REQ-EMG-033, REQ-EMG-185
-// ENGMODEL-LINKS: FU-MODEL-CHANGE, DEP-LOCAL-WORKSPACE
-// ENGMODEL-LINKS: STATE-DELTA-LOCKED, TR-DELTA-LOCK, TR-DELTA-LOCK-BUSY, TR-DELTA-OTHER-RUN-LOCKS, TR-DELTA-OTHER-RUN-UNLOCKS
-// ENGMODEL-LINKS: EVT-REQUIREMENTS-LOCK-CHANGED-BY-OTHER-RUN
-func acquireRequirementsLock(targetPath string) (func() error, error) {
-	targetDir, err := filepath.EvalSymlinks(filepath.Dir(targetPath))
-	if err != nil {
-		return nil, fmt.Errorf("resolve requirements change target directory: %w", err)
-	}
-	lockPath := filepath.Join(targetDir, ".requirements.yml.engchange.lock")
-	lock := flock.New(lockPath)
-	locked, err := lock.TryLock()
-	if err != nil {
-		return nil, fmt.Errorf("acquire requirements change lock: %w", err)
-	}
-	if !locked {
-		return nil, fmt.Errorf("requirements change already in progress: %s", targetPath)
-	}
-	return func() error {
-		if err := lock.Unlock(); err != nil {
-			return fmt.Errorf("release requirements change lock: %w", err)
-		}
-		return nil
-	}, nil
 }
 
 // TRLC-LINKS: REQ-EMG-033

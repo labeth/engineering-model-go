@@ -24,10 +24,8 @@ func TestCompositionAndTraceMatrixTools(t *testing.T) {
 	initResp := rpcCall(t, s, map[string]any{
 		"jsonrpc": "2.0", "id": 1, "method": "initialize",
 		"params": map[string]any{"initializationOptions": map[string]any{
-			"modelPath":        filepath.Join(base, "engmod.yml"),
-			"requirementsPath": filepath.Join(base, "model", "requirements.yml"),
-			"designPath":       filepath.Join(base, "model", "views.yml"),
-			"repoRoot":         base,
+			"modelPath": filepath.Join(base, "engmod.yml"),
+			"repoRoot":  base,
 		}},
 	})
 	if initResp["error"] != nil {
@@ -88,7 +86,7 @@ func writeMCPCompositionFixture(t *testing.T) string {
 	if err != nil {
 		t.Fatal(err)
 	}
-	writeMCPFile(t, manifest, strings.Replace(string(data), "  decisions: model/decisions.yml\n", "  decisions: model/decisions.yml\n  reqLinks: model/req-links.yml\n", 1))
+	writeMCPFile(t, manifest, strings.Replace(string(data), "  decisions: [model/decisions.yml]\n", "  decisions: [model/decisions.yml]\n  reqLinks: [model/req-links.yml]\n", 1))
 	writeMCPFile(t, filepath.Join(parent, "model", "req-links.yml"), "schemaVersion: 3\nreqLinks:\n  - id: LNK-PARENT-CHILD\n    parent: REQ-PARENT\n    child: child::CAP-CHILD\n    pinned:\n      version: v1.0.0\n    status: claimed\n")
 	writeMCPFile(t, filepath.Join(root, "engmod.work.yml"), "schemaVersion: 3\nreplacements:\n  - module: example.com/child@v1\n    path: ./child\n")
 	return parent
@@ -110,14 +108,14 @@ module:
   introduction: ""
   kind: system
 `+manifestExtra+testutil.CompleteSwitches+`documents:
-  catalog: model/catalog.yml
-  requirements: model/requirements.yml
-  architecture: model/architecture.yml
-  behavior: model/behavior.yml
-  assurance: model/assurance.yml
-  compliance: model/compliance.yml
-  views: model/views.yml
-  decisions: model/decisions.yml
+  catalog: [model/catalog.yml]
+  requirements: [model/requirements.yml]
+  architecture: [model/architecture.yml]
+  behavior: [model/behavior.yml]
+  assurance: [model/assurance.yml]
+  compliance: [model/compliance.yml]
+  views: [model/views.yml]
+  decisions: [model/decisions.yml]
 `)
 	writeMCPFile(t, filepath.Join(dir, "model", "catalog.yml"), "schemaVersion: 3\ncatalog: {}\n")
 	requirements := "schemaVersion: 3\nlintRun: {mode: guided}\nrequirements:\n  - id: REQ-PARENT\n    text: Parent requirement.\n  - id: REQ-CHILD\n    text: Child requirement.\n"

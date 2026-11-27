@@ -17,7 +17,11 @@ import (
 func loadedShapeBundle() model.Bundle {
 	b := completeBundleAt(model.TierMVP)
 	const v = model.CurrentSchemaVersion
-	b.ManifestPath, b.BehaviorPath, b.AssurancePath, b.CompliancePath, b.ViewsPath, b.ReqLinksPath = "engmod.yml", "b", "a", "c", "v", "r"
+	b.ManifestPath = "engmod.yml"
+	b.Sources = model.DocumentSources{}
+	for kind, file := range map[string]string{"behavior": "b", "assurance": "a", "compliance": "c", "views": "v", "reqLinks": "r"} {
+		b.Sources[kind] = model.DocumentSource{Files: []string{file}}
+	}
 	b.Manifest.SchemaVersion, b.Behavior.SchemaVersion, b.Assurance.SchemaVersion = v, v, v
 	b.Compliance.SchemaVersion, b.Views.SchemaVersion, b.ReqLinks.SchemaVersion = v, v, v
 	b.Aviation = &model.AviationDocument{SchemaVersion: v}

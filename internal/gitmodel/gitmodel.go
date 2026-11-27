@@ -11,7 +11,6 @@ import (
 	"path"
 	"path/filepath"
 	"regexp"
-	"sort"
 	"strings"
 
 	"github.com/labeth/engineering-model-go/internal/model"
@@ -43,43 +42,96 @@ func CheckRef(repo, ref string) error {
 	return nil
 }
 
-// WriteModelAtRef writes engmod.yml and every document the manifest names, as committed at ref, into dest
-// (directories 0700, files 0600), each stamped with the current schemaVersion and with the retired state
-// vocabulary stripped. It is the single place where a model of an older schema version is accepted
-// (ADR-EMG-077): the model at a ref is only ever read, never validated as a user's model.
-// TRLC-LINKS: REQ-EMG-102, REQ-EMG-103, REQ-EMG-186, REQ-EMG-190
+// WriteModelAtRef writes engmod.yml and every file of every document the manifest names, as committed at ref,
+// into dest (directories 0700, files 0600), each stamped with the current schemaVersion and with the retired state
+// vocabulary stripped. The documents entries, paths or globs, are matched against the files of the tree at ref; a
+// manifest of a revision that named one path per document reads as a list of that path. It is the single place
+// where a model of an older schema version is accepted (ADR-EMG-077): the model at a ref is only ever read, never
+// validated as a user's model.
+// TRLC-LINKS: REQ-EMG-102, REQ-EMG-103, REQ-EMG-186, REQ-EMG-190, REQ-EMG-216
 // ENGMODEL-LINKS: FU-CLI-ORCHESTRATION, FU-MODEL-LOADER
 func WriteModelAtRef(repo, ref, dest string) error {
-	manifest, err := Output(repo, "show", ref+":./engmod.yml")
+	manifest, files, err := documentsAtRef(repo, ref)
 	if err != nil {
-		return fmt.Errorf("%s has no engmod.yml at %s: %w", repo, ref, err)
-	}
-	var meta struct {
-		Documents map[string]string `yaml:"documents"`
-	}
-	if err := yaml.Unmarshal(manifest, &meta); err != nil {
-		return fmt.Errorf("engmod.yml at %s: %w", ref, err)
+		return err
 	}
 	if err := writePrivate(filepath.Join(dest, "engmod.yml"), StampCurrentVersion(manifest)); err != nil {
 		return err
 	}
 	rev := revision{repo: repo, ref: ref}
-	for _, key := range sortedKeys(meta.Documents) {
-		if err := rev.writeDocument(dest, manifestDocument{key: key, rel: meta.Documents[key]}); err != nil {
+	for _, kind := range model.DocumentKinds {
+		if err := rev.writeDocuments(dest, kind, files[kind]); err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
+// writeDocuments copies the files of one document kind.
+// TRLC-LINKS: REQ-EMG-102, REQ-EMG-216
+func (v revision) writeDocuments(dest, kind string, rels []string) error {
+	for _, rel := range rels {
+		if err := v.writeDocument(dest, manifestDocument{key: kind, rel: rel}); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// documentsAtRef reads engmod.yml at ref, with every documents entry a list, and the files of its documents in the
+// tree at ref.
+// TRLC-LINKS: REQ-EMG-102, REQ-EMG-190, REQ-EMG-216
+// ENGMODEL-LINKS: FU-CLI-ORCHESTRATION, FU-MODEL-LOADER
+func documentsAtRef(repo, ref string) ([]byte, model.DocumentFiles, error) {
+	manifest, err := Output(repo, "show", ref+":./engmod.yml")
+	if err != nil {
+		return nil, nil, fmt.Errorf("%s has no engmod.yml at %s: %w", repo, ref, err)
+	}
+	if manifest, err = model.DocumentListManifest(manifest); err != nil {
+		return nil, nil, fmt.Errorf("engmod.yml at %s: %w", ref, err)
+	}
+	var meta struct {
+		Documents model.DocumentReferences `yaml:"documents"`
+	}
+	if err := yaml.Unmarshal(manifest, &meta); err != nil {
+		return nil, nil, fmt.Errorf("engmod.yml at %s: %w", ref, err)
+	}
+	tree, err := TreeFiles(repo, ref)
+	if err != nil {
+		return nil, nil, err
+	}
+	files, err := model.ResolveDocumentFiles(meta.Documents, model.ListMatcher(tree))
+	if err != nil {
+		return nil, nil, fmt.Errorf("engmod.yml at %s: %w", ref, err)
+	}
+	return manifest, files, nil
+}
+
+// TreeFiles lists the files of the tree at ref below repo, as slash paths relative to repo.
+// TRLC-LINKS: REQ-EMG-216
+// ENGMODEL-LINKS: FU-MODEL-LOADER
+func TreeFiles(repo, ref string) ([]string, error) {
+	out, err := Output(repo, "ls-tree", "-r", "-z", "--name-only", ref, "--", ".")
+	if err != nil {
+		return nil, err
+	}
+	var files []string
+	for _, name := range strings.Split(string(out), "\x00") {
+		if name != "" {
+			files = append(files, name)
+		}
+	}
+	return files, nil
+}
+
 // revision is a repository at a ref.
 type revision struct{ repo, ref string }
 
-// manifestDocument is one entry of the manifest's documents map.
+// manifestDocument is one file of a document of the manifest: its kind and its path.
 type manifestDocument struct{ key, rel string }
 
-// writeDocument copies the document the manifest names, refusing a path that leaves the model directory.
-// TRLC-LINKS: REQ-EMG-102, REQ-EMG-103, REQ-EMG-186, REQ-EMG-190
+// writeDocument copies one document file, refusing a path that leaves the model directory.
+// TRLC-LINKS: REQ-EMG-102, REQ-EMG-103, REQ-EMG-186, REQ-EMG-190, REQ-EMG-216
 func (v revision) writeDocument(dest string, doc manifestDocument) error {
 	clean := path.Clean(filepath.ToSlash(strings.TrimSpace(doc.rel)))
 	if !insideTree(clean) {
@@ -111,16 +163,6 @@ func writePrivate(name string, data []byte) error {
 		return err
 	}
 	return os.WriteFile(name, data, 0o600)
-}
-
-// TRLC-LINKS: REQ-EMG-190
-func sortedKeys(m map[string]string) []string {
-	keys := make([]string, 0, len(m))
-	for key := range m {
-		keys = append(keys, key)
-	}
-	sort.Strings(keys)
-	return keys
 }
 
 // LoadBundleAtRef loads the model in repo as committed at a git ref, from a private temporary copy that is

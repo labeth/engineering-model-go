@@ -36,14 +36,13 @@ for bin in trlc lobster-trlc lobster-report lobster-html-report; do
   fi
 done
 
-REQ_FILE="${EXAMPLE_DIR}/model/requirements.yml"
 TESTS_DIR="${EXAMPLE_DIR}/tests"
 OUT_DIR="${EXAMPLE_DIR}/generated/lobster"
 TRLC_OUT_DIR="${EXAMPLE_DIR}/generated/trlc"
 
 mkdir -p "$OUT_DIR"
 
-go run ./cmd/engtrlc --model "$EXAMPLE_DIR/engmod.yml" --requirements "$REQ_FILE" --out-dir "${EXAMPLE_DIR}/generated/trlc" --package "$TRLC_PACKAGE"
+go run ./cmd/engtrlc --model "$EXAMPLE_DIR/engmod.yml" --out-dir "${EXAMPLE_DIR}/generated/trlc" --package "$TRLC_PACKAGE"
 
 TRLC_CONFIG="${OUT_DIR}/lobster-trlc-config.yml"
 cat > "$TRLC_CONFIG" <<EOF

@@ -51,7 +51,7 @@ func TestOwnerDiagnostics(t *testing.T) {
 	for name, content := range files {
 		testutil.WriteFile(t, filepath.Join(root, filepath.FromSlash(name)), content)
 	}
-	bundle := model.Bundle{ArchitecturePath: filepath.Join(root, "engmod.yml")}
+	bundle := model.Bundle{ManifestPath: filepath.Join(root, "engmod.yml"), Manifest: model.ManifestDocument{SchemaVersion: model.CurrentSchemaVersion}}
 	bundle.Architecture.AuthoredArchitecture.FunctionalUnits = []model.FunctionalUnit{{ID: "FU-A"}}
 	items, _ := codescan.InferCodeItems(bundle, root)
 
@@ -181,7 +181,7 @@ func machineFixture(t *testing.T, machines []model.Machine, files map[string]str
 	for name, content := range files {
 		testutil.WriteFile(t, filepath.Join(root, filepath.FromSlash(name)), content)
 	}
-	bundle := model.Bundle{ArchitecturePath: filepath.Join(root, "engmod.yml")}
+	bundle := model.Bundle{ManifestPath: filepath.Join(root, "engmod.yml"), Manifest: model.ManifestDocument{SchemaVersion: model.CurrentSchemaVersion}}
 	bundle.Architecture.AuthoredArchitecture.Machines = machines
 	code, _ := codescan.InferCodeItems(bundle, root)
 	checks, _ := codescan.InferVerificationChecks(codescan.VerificationScan{Bundle: bundle, Requirements: model.RequirementsDocument{}, InferredCode: code, CodeRoot: root})

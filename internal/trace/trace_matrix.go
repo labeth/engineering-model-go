@@ -959,21 +959,21 @@ type Options struct {
 	Composed *composition.CompositionResult
 }
 
-// FileRequest names the files a trace is built from: the model manifest, the
-// requirements document and the code root, which may be empty.
+// FileRequest names the files a trace is built from: the model manifest,
+// whose documents entry names the requirements, and the code root, which may
+// be empty.
 // TRLC-LINKS: REQ-EMG-030
 type FileRequest struct {
-	ModelPath        string
-	RequirementsPath string
-	CodeRoot         string
+	ModelPath string
+	CodeRoot  string
 }
 
 // BuildFromFiles loads a model, scans its code root, scopes the code to the
 // model, validates trace integrity, and returns the matrix together with diagnostics.
 // TRLC-LINKS: REQ-EMG-028, REQ-EMG-030, REQ-EMG-050, REQ-EMG-051
 // ENGMODEL-LINKS: FU-ALLOCATION-TRACE, FU-MODEL-LOADER, FU-CODEMAP-INFERENCE
-func BuildFromFiles(modelPath, requirementsPath, codeRoot string) (Matrix, []validate.Diagnostic, error) {
-	return BuildFromFilesWith(FileRequest{ModelPath: modelPath, RequirementsPath: requirementsPath, CodeRoot: codeRoot}, Options{})
+func BuildFromFiles(modelPath, codeRoot string) (Matrix, []validate.Diagnostic, error) {
+	return BuildFromFilesWith(FileRequest{ModelPath: modelPath, CodeRoot: codeRoot}, Options{})
 }
 
 // BuildFromFilesWith is BuildFromFiles with explicit
@@ -991,20 +991,11 @@ func BuildFromFilesWith(req FileRequest, options Options) (Matrix, []validate.Di
 	return buildFromBundle(bundle, req, options)
 }
 
-// loadRequestBundle loads the model of a request with its requirements.
+// loadRequestBundle loads the model of a request with the code index.
 // TRLC-LINKS: REQ-EMG-028, REQ-EMG-030, REQ-EMG-050, REQ-EMG-051, REQ-EMG-065, REQ-EMG-066, REQ-EMG-067, REQ-EMG-073, REQ-EMG-098, REQ-EMG-105, REQ-EMG-125
 // ENGMODEL-LINKS: FU-ALLOCATION-TRACE, FU-MODEL-LOADER, FU-CODEMAP-INFERENCE, FU-SYSTEM-COMPOSITION
 func loadRequestBundle(req FileRequest) (model.Bundle, error) {
-	bundle, err := codescan.LoadBundle(req.ModelPath)
-	if err != nil {
-		return model.Bundle{}, err
-	}
-	requirements, err := model.LoadRequirements(req.RequirementsPath)
-	if err != nil {
-		return model.Bundle{}, err
-	}
-	bundle.Requirements = requirements
-	return bundle, nil
+	return codescan.LoadBundle(req.ModelPath)
 }
 
 // buildFromBundle is BuildFromFilesWith for a loaded bundle (its
@@ -1086,7 +1077,7 @@ func composeForTrace(bundle model.Bundle, options Options) (composition.Composit
 		diags = append(diags, validate.Diagnostic{
 			Code: "composition.resolve_failed", Severity: validate.SeverityWarning,
 			Message: fmt.Sprintf("composition could not be resolved (linked requirements may appear orphan): %v", err),
-			Path:    bundle.ArchitecturePath,
+			Path:    bundle.ManifestPath,
 		})
 	}
 	return result, append(diags, result.Diagnostics...)

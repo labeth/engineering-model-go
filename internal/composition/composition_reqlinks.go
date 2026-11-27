@@ -29,13 +29,13 @@ import (
 // TRLC-LINKS: REQ-EMG-097, REQ-EMG-098
 // ENGMODEL-LINKS: FU-ALLOCATION-TRACE, FU-VALIDATION-ENGINE
 func LinkDiagnostics(system model.Bundle, deps []reqlinks.Dependency) []validate.Diagnostic {
-	path := system.ReqLinksPath
-	if path == "" {
-		path = "reqLinks"
+	path := "reqLinks"
+	if files := system.Sources.Files("reqLinks"); len(files) > 0 {
+		path = files[0]
 	}
 	var diags []validate.Diagnostic
 	for _, s := range reqlinks.EvaluateLinks(system, deps) {
-		if d, ok := linkProblem(s, path); ok {
+		if d, ok := linkProblem(s, linkFile(system, s.ID, path)); ok {
 			diags = append(diags, d)
 		}
 	}
@@ -44,6 +44,15 @@ func LinkDiagnostics(system model.Bundle, deps []reqlinks.Dependency) []validate
 		return diags
 	}
 	return append(diags, unverifiedAssumptionDiagnostics(system, deps, unverifiedSeverity{severity: severity, path: path})...)
+}
+
+// linkFile is the requirement link file that defines link id, else fallback.
+// TRLC-LINKS: REQ-EMG-097, REQ-EMG-214
+func linkFile(system model.Bundle, id, fallback string) string {
+	if file, ok := system.Sources.EntityFile("reqLinks", id); ok {
+		return file
+	}
+	return fallback
 }
 
 // linkProblem is the error of a link that is broken or names a child that is

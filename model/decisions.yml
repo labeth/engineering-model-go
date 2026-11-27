@@ -2560,3 +2560,62 @@ decisions:
   - 'Affected: every caller of the eleven functions. In this repository cmd/engdoc, cmd/enggemara, cmd/engsysml, cmd/engtrace, internal/mcp, internal/engws and the integration tests were adapted. Outside it, the check tool of the flow (cicd/engmod-check main.go and docs.go in engineering-flow, which call GenerateAsciiDoc, BuildTraceMatrixFromFilesWith and TierGapFromFilesWith) and the engineering tool (internal/server/api_flow.go, which calls TierGapFromFiles, and the .github/engmod-check template, a copy of the flow tool) do not compile against v0.12.0 until they adapt; they have to move their engine pin to v0.12.0 anyway (engine.pin_outdated).'
   - 'The four api files, the callers in this repository and facade_test.go score 10.0; the baseline entries of the eleven functions in model/health-baseline.json no longer match a finding; the baseline was written again (enghealth baseline write) and has no entry.'
   - 'The facade is no longer positional for these eleven functions while BuildTraceMatrixFromFiles and ReopenSysMLV2Project still are; a later change can give them the same structs for consistency, at the price of another break.'
+- id: ADR-EMG-212
+  title: 'A model document may be split over files, listed as paths or globs and read as one document'
+  status: proposed
+  date: 2026-11-27
+  context: |-
+    Parallel agents append to the same few model files, and line merges of those files corrupted the model four times (retro A1/A2,
+    colleague workflow report F16, takeover item 2: "the model is sharded into one file per unit or service, loaded as one document,
+    with a normalize check that proves a split loses nothing"). documents.<kind> of engmod.yml named one file per document, and a
+    second path to a document (--requirements, --design, requirementsPath, designPath, removed by the first commit of this change)
+    could only ever name one file of it. The owner: "do not make things backwards compatible" and "work auto do not ask quetsions
+    record anyhting for later if needed". Recommended by the implementing agent, to be accepted by the owner.
+  decision: |-
+    (1) documents.<kind> is a list of paths or globs relative to the manifest directory, the one shape: a document in one file is a
+    list of one path, and a manifest that writes a single path is refused with the fix "write <kind>: [<path>]". A glob uses * ? [ ]
+    within one path segment; ** is refused, so a glob never reaches into an unrelated tree. An entry that is absolute, leaves the
+    directory or matches no file, and a file that two entries list, are load errors. (2) The files are read in list order, sorted within
+    one glob. Every file declares schemaVersion. Their top-level mappings merge key by key and their lists concatenate; a key whose value
+    is not a mapping or a list in both files is set in one file only, and an id is defined in one file only in a list the files share;
+    both are errors naming file:line:column of both places. The merged document is validated against the CUE schema once, each file
+    keeping its own positions, and decoded strictly. (3) One representation in code: Bundle.Sources (DocumentSources) records the files
+    of each document and the file, line and local YAML path of every stable ID, key and list item; the Bundle path fields of the
+    documents are removed, not kept beside it. (4) Diagnostics and tools name the file: CUE errors carry the file, model.diagnose takes
+    a file path and attributes each diagnostic by stable ID or merged path, link diagnostics name the link file, and the authoring
+    contract (v9) lists the files of each document. (5) Write-back: an edit goes to the file that defines the stable ID. A new entity
+    goes into the file the change names (file: of a requirements delta, a file path as a tool's document), else into the first file that
+    defines an entity of its owning unit (the first appliesTo of a requirement; the owning unit of a link's parent requirement), and a
+    document of one file takes it there. A split document with no entity of the unit asks for the file: the tool never guesses where a
+    new unit goes. (6) A model read at a git revision matches the entries against the tree of the revision; a revision committed before
+    the lists names one path per document and is read as a list of that path, only there (as the retired state vocabulary is stripped
+    only there, ADR-EMG-077). (7) engws normalize proves a split lossless: the canonical form is the manifest without documents and
+    every document merged, as plain data with schemaVersion dropped and the lists the files share sorted by id; --ref REF compares it
+    with the revision before the split, --against with another manifest, and --merged-out writes the merged model. A split --by unit
+    command is not provided (not cheap to make correct for every kind; moving items by hand and normalize --ref is the proof).
+  consequences:
+  - 'BREAKING for every model: documents.<kind>: model/x.yml becomes documents.<kind>: [model/x.yml]. Every example and fixture of this repository is converted; engineering-flow and engineering-tool convert their manifests, templates and check tool when they move their engine pin.'
+  - 'BREAKING Go API: Bundle.ArchitecturePath, RequirementsPath, DesignPath, ReqLinksPath and the other document path fields are gone; callers use Bundle.Sources.Files(kind) and Bundle.Sources.EntityFile(kind, id). DocumentReferences fields are []string. RequirementsDeltaResult.YAML is replaced by Files, one entry per changed requirements file, and the change lock is .requirements.engchange.lock in the model root.'
+  - 'A team can split a document by unit (model/requirements/<unit>.yml) when it wants; parallel streams then append to different files, so their merges no longer interleave in one list.'
+  - 'REQ-EMG-212 to REQ-EMG-217 are the rule; REQ-EMG-219 is left unused.'
+- id: ADR-EMG-218
+  title: 'Removed fields are only fields the schema does not define'
+  status: proposed
+  date: 2026-11-27
+  context: |-
+    pinned.fingerprint, contract ref, composition.allocations (ADR-EMG-075, ADR-EMG-078) still decoded only so that validation could
+    report model.pinned_fingerprint_removed, model.provides_ref_removed and model.allocations_removed with a remedy, and the loader
+    turned behavior.states, transitions_to and triggered_by into a message of its own (ADR-EMG-038). The owner approved deleting these
+    shims ("do not make things backwards compatible"); the models of engineering-model-go, engineering-flow and engineering-tool use
+    none of the fields. Recommended by the implementing agent, to be accepted by the owner.
+  decision: |-
+    (1) The fields leave the CUE schema and the Go types (ReqLinkPin.Fingerprint, ContractEntry.Ref, InputComposition.Allocations,
+    CompositionModel.Allocations, the Allocation type and its facade alias), with removed_fields.go, its three codes and their remedies.
+    A model that writes one fails the load with the schema error of any unknown field, field not allowed at the file and line. (2) The
+    reject path of the retired state vocabulary goes: the schema refuses it like any other field or value, and an authored mapping of a
+    retired type is model.unknown_mapping_type. (3) StripLegacyStateVocabulary stays: the contract of a model committed before v0.11.0 is
+    still read at a git revision (release-check, contract-diff, model-diff, normalize --ref). (4) The State alias and the semantic
+    projections of the old vocabulary are not touched here (another change).
+  consequences:
+  - 'REQ-EMG-184 is retired and REQ-EMG-218 replaces it; REQ-EMG-139, REQ-EMG-187 and REQ-EMG-093 name the schema error instead of the removed codes.'
+  - 'A model that still writes a removed field gets a plain schema error with no remedy line; the README migration table keeps the old fix for one release note.'

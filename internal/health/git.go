@@ -383,6 +383,26 @@ func (g GitRepo) TrackedFiles(prefix string) ([]string, error) {
 	return files, nil
 }
 
+// TreeFiles lists the files of the tree at rev below Dir, as clean paths
+// relative to Dir, sorted.
+//
+// TRLC-LINKS: REQ-EMG-155, REQ-EMG-216
+func (g GitRepo) TreeFiles(rev string) ([]string, error) {
+	if err := checkRev(rev); err != nil {
+		return nil, err
+	}
+	out, _, err := g.run("ls-tree", "-r", "-z", "--name-only", rev, "--", ".")
+	if err != nil {
+		return nil, err
+	}
+	files, err := splitGitPaths(out)
+	if err != nil {
+		return nil, err
+	}
+	sort.Strings(files)
+	return files, nil
+}
+
 // notInWorkTree maps the failure of git outside a work tree to
 // ErrNotInWorkTree and leaves any other failure as it is.
 //

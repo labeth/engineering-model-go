@@ -6,9 +6,6 @@ package model
 	// The dependency version the link was reviewed at; equal to the
 	// dependency pin in engmod.yml once reviewed (decision D23).
 	version: #ExactVersion
-	// Removed (ADR-EMG-075): decoded only so validation reports the error
-	// model.pinned_fingerprint_removed with its remedy.
-	fingerprint?: string
 }
 
 #ReqLink: {

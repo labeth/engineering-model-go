@@ -35,7 +35,7 @@ func TestFunctionalPublicationScopePreservesParentsWithoutSiblings(t *testing.T)
 
 // TRLC-LINKS: REQ-EMG-003
 func TestArchitecturePublicationIncludesHardwareProjectionAndDistinctHeadings(t *testing.T) {
-	bundle := model.Bundle{ArchitecturePath: filepath.Join(t.TempDir(), "engmod.yml"), Architecture: model.ArchitectureDocument{
+	bundle := model.Bundle{ManifestPath: filepath.Join(t.TempDir(), "engmod.yml"), Manifest: model.ManifestDocument{SchemaVersion: model.CurrentSchemaVersion}, Architecture: model.ArchitectureDocument{
 		Model: model.ModelMeta{ID: "scope", Title: "Scope Example"},
 		AuthoredArchitecture: model.AuthoredArchitecture{
 			FunctionalGroups: []model.FunctionalGroup{{ID: "FG-A", Name: "Group A"}},
@@ -74,7 +74,7 @@ func scopeBeforeDiagram(section, explanation, status string) bool {
 
 // TRLC-LINKS: REQ-EMG-003
 func TestPublicationKeepsAuthoredScopeWithEachView(t *testing.T) {
-	bundle := model.Bundle{ArchitecturePath: filepath.Join(t.TempDir(), "engmod.yml"), Architecture: model.ArchitectureDocument{
+	bundle := model.Bundle{ManifestPath: filepath.Join(t.TempDir(), "engmod.yml"), Manifest: model.ManifestDocument{SchemaVersion: model.CurrentSchemaVersion}, Architecture: model.ArchitectureDocument{
 		Model:                model.ModelMeta{ID: "scope", Title: "Authored scope"},
 		AuthoredArchitecture: model.AuthoredArchitecture{TrustBoundaries: []model.TrustBoundary{{ID: "TB-A", Name: "Boundary"}}},
 		Views: []model.View{

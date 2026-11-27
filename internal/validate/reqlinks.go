@@ -153,8 +153,7 @@ func requirementLinkDiagnostics(b model.Bundle, validID func(string) bool) []Dia
 		c.checkRequirement(indexedPath("requirements", i), r)
 	}
 	c.checkUnrealized()
-	diags := append(c.diags, reqLinkFileDiagnostics(b, c.requirements, validID)...)
-	return append(diags, RemovedFieldDiagnostics(b)...)
+	return append(c.diags, reqLinkFileDiagnostics(b, c.requirements, validID)...)
 }
 
 // requirementIDSet is the set of the trimmed requirement ids.

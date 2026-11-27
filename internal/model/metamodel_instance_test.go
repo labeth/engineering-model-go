@@ -70,7 +70,7 @@ func TestGeneratedCUEAcceptsEveryOfficialMetaclassAndProperty(t *testing.T) {
 				t.Fatal(err)
 			}
 			var document ArchitectureDocument
-			if err := validateCanonicalYAML("official-fixture.yml", source, &document); err != nil {
+			if err := validateCanonicalParts([]DocumentPart{{Path: "official-fixture.yml", Data: source}}, &document); err != nil {
 				t.Fatalf("generated CUE rejected %s: %v", metaclass, err)
 			}
 		})
@@ -143,7 +143,7 @@ semantics:
         %s
 `, metaclass, test.property))
 			var document ArchitectureDocument
-			if err := validateCanonicalYAML("fixture.yml", source, &document); err == nil {
+			if err := validateCanonicalParts([]DocumentPart{{Path: "fixture.yml", Data: source}}, &document); err == nil {
 				t.Fatal("expected generated CUE binding to reject invalid official property")
 			}
 		})
@@ -313,7 +313,7 @@ func fixturePropertyValue(property OfficialSysMLProperty) MetamodelPropertyValue
 // ENGMODEL-LINKS: FU-MODEL-LOADER
 func TestRemovedBaseCatalogRefKeyIsRejected(t *testing.T) {
 	var document ArchitectureDocument
-	err := validateCanonicalYAML("fixture.yml", []byte("model:\n  id: MODEL-A\n  baseCatalogRef: catalog.yml\n"), &document)
+	err := validateCanonicalParts([]DocumentPart{{Path: "fixture.yml", Data: []byte("model:\n  id: MODEL-A\n  baseCatalogRef: catalog.yml\n")}}, &document)
 	if err == nil {
 		t.Fatal("baseCatalogRef must be rejected as an unknown model key")
 	}

@@ -500,7 +500,7 @@ func libraryGather(bundle model.Bundle, manifest, codeRoot string) (libraryRun, 
 		}
 		run.diagnostics = append(run.diagnostics, comp.Diagnostics...)
 	}
-	matrix, traceDiags, terr := engmodel.BuildTraceMatrixFromFiles(manifest, bundle.RequirementsPath, codeRoot)
+	matrix, traceDiags, terr := engmodel.BuildTraceMatrixFromFiles(manifest, codeRoot)
 	if terr != nil {
 		return run, fmt.Sprintf("trace: %v", terr)
 	}
