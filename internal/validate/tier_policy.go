@@ -169,7 +169,7 @@ var coreCodes = []string{
 	"code.dangling_*", "composition.cycle", "composition.lock_*",
 	"link.version_mismatch", "link.broken", "link.parent_unknown", "link.parent_missing", "link.child_unpublished",
 	"link.review_unrecorded", "link.invalid_status", "contract.realizer_unpublished", "requirement.realizes_unknown",
-	"risk.acceptance_unrecorded",
+	"risk.acceptance_unrecorded", "acceptance.actor_not_person",
 	"lifecycle.invalid_tier", "lifecycle.invalid_bundle", "lifecycle.tier_decision_mismatch",
 	"lifecycle.requirement_links_conflict", "lifecycle.poam_defers_core",
 	"lifecycle.missing", "lifecycle.bundles_missing", "lifecycle.tier_decision_missing",

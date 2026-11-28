@@ -31,18 +31,14 @@ package model
 	residualRisk?: string
 	rationale?:    string
 	acceptedBy?:   #AcceptanceRecord
+	// acceptsFindings names the blocking findings the owner accepted as this
+	// risk for the revision in acceptedBy.revision (REQ-EMG-234).
+	acceptsFindings?: #StringList
 }
 
 // #LocalID is an authored entity ID: alias::ID is reserved for imported
 // entities, so validation can tell them apart.
 #LocalID: string & !~"::"
-
-#AcceptanceRecord: {
-	actor?:       string
-	date?:        string
-	statement?:   string
-	decisionRef?: string
-}
 
 #POAMArtifact: #Evidence
 

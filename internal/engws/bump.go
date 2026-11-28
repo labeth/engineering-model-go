@@ -37,64 +37,10 @@ type BumpResult struct {
 	// item changed in meaning, is gone, or its pinned version cannot be
 	// resolved.
 	NeedReview bool
-	// Warnings are notes the bump prints: a dependency release that uses a
-	// manifest key the engine the consumer's own check pins rejects.
-	Warnings []string
 }
-
-// lifecycleEngine is the first engineering-model-go version that reads
-// engmod.yml lifecycle; an older engine rejects the key on load.
-const lifecycleEngine = "v0.10.0"
 
 // engineModule is the Go module of this engine.
 const engineModule = "github.com/labeth/engineering-model-go"
-
-// pinnedEngine returns the engineering-model-go version the consumer's
-// .github/engmod-check go.mod requires, or "" without one.
-// TRLC-LINKS: REQ-EMG-126
-// ENGMODEL-LINKS: FU-CLI-ORCHESTRATION
-func pinnedEngine(consumerDir string) string {
-	data, err := os.ReadFile(filepath.Join(consumerDir, ".github", "engmod-check", "go.mod"))
-	if err != nil {
-		return ""
-	}
-	file, err := modfile.ParseLax("go.mod", data, nil)
-	if err != nil {
-		return ""
-	}
-	for _, r := range file.Require {
-		if r.Mod.Path == engineModule {
-			return r.Mod.Version
-		}
-	}
-	return ""
-}
-
-// rejectedKeyWarnings returns a warning when the dependency alias of comp
-// declares lifecycle and the engine of the consumer's check is older than
-// v0.10.0: that engine fails to load the dependency (composition.load_failed).
-// TRLC-LINKS: REQ-EMG-126
-// ENGMODEL-LINKS: FU-CLI-ORCHESTRATION, FU-SYSTEM-COMPOSITION
-func rejectedKeyWarnings(comp engmodel.CompositionResult, consumerDir string, target BumpTarget) []string {
-	engine := pinnedEngine(consumerDir)
-	if comp.Root == nil || !engineRejectsLifecycle(engine) {
-		return nil
-	}
-	for _, child := range comp.Root.Children {
-		if child.Dependency == target.Alias && child.Bundle.Manifest.Lifecycle != nil {
-			return []string{fmt.Sprintf("%s %s declares lifecycle in its engmod.yml, which .github/engmod-check (engineering-model-go %s) rejects: its check fails with composition.load_failed until you bump that engine to %s or later", target.Alias, target.Version, engine, lifecycleEngine)}
-		}
-	}
-	return nil
-}
-
-// engineRejectsLifecycle reports whether a pinned engine version is valid
-// and older than the first engine that reads lifecycle.
-// TRLC-LINKS: REQ-EMG-126
-// ENGMODEL-LINKS: FU-CLI-ORCHESTRATION
-func engineRejectsLifecycle(engine string) bool {
-	return engine != "" && semver.IsValid(engine) && semver.Compare(engine, lifecycleEngine) < 0
-}
 
 // Bump link outcomes.
 const (
@@ -333,7 +279,6 @@ func (r *bumpRun) execute() (BumpResult, error) {
 		return r.rollback(err)
 	}
 	r.result.LockWritten = true
-	r.result.Warnings = rejectedKeyWarnings(comp, r.consumer.Dir, r.target)
 	return r.repinLinks(comp)
 }
 

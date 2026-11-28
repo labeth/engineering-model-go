@@ -165,6 +165,7 @@ contract.realizer_unpublished
 contract.requires
 contract.semver_too_small
 contract.unrealized
+decision.status
 gemara.control_needs_review
 gemara.enforcement_unjustified
 gemara.lexicon

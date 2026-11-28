@@ -2916,6 +2916,7 @@ once: both have been warnings at the lower tiers since v0.10, so their warn stag
 - The check tool of engineering-flow (cicd/engmod-check) has to call UnusedDefers on its merged list, pass its own rules (ci.*, docs.*, openspec.*) to ApplyTierPolicyWith with a rollout table of its own, and write a dueDate, a reason and one located entry per finding on every item tier.mjs debt proposes; its pin has to move to the release that carries this.
 - A new rule now costs a row in engineRollouts and a CHANGELOG note, and a release after it costs a promotion; the CHANGELOG heading of a release makes the convention test fail until the rows of the previous minor are promoted.
 - The code scan of TestEveryNewRuleStartsInRollout reads the code families of the tier policy tests; a code of another family or one built at run time is not seen.
+- Integration of 2026-11-27 (with ADR-EMG-212, ADR-EMG-218 and ADR-EMG-230, proposed): decision.acceptance_unrecorded enters engineRollouts at warn since v0.13 (enforce-new from v0.14); acceptance.actor_not_person is a rank-0 code enforced from its first release, listed in enforcedFromStart of the convention test, because a warning would let a PR gate honour an acceptsFindings accepted by an AI model or agent; the load errors of the split documents have no rollout (a model that does not load has no findings to stage). The scan skips literals that are .yml or .cue file names, and the codes ADR-EMG-218 removed leave testdata/enforced-codes.txt.
 
 [[ADR-EMG-212]]
 == ADR-EMG-212: A model document may be split over files, listed as paths or globs and read as one document
@@ -2991,6 +2992,55 @@ projections of the old vocabulary are not touched here (another change).
 
 - REQ-EMG-184 is retired and REQ-EMG-218 replaces it; REQ-EMG-139, REQ-EMG-187 and REQ-EMG-093 name the schema error instead of the removed codes.
 - A model that still writes a removed field gets a plain schema error with no remedy line; the README migration table keeps the old fix for one release note.
+
+[[ADR-EMG-230]]
+== ADR-EMG-230: Decisions, risks and threat scenarios share one acceptance record tied to a person, an independence and a revision
+
+Status:: proposed
+Date:: 2026-11-28
+
+=== Context
+
+The owner answered "yes do 1 2 and 3" to a proposal whose first item is approval records tied to a revision, and asked: "i shall
+be able to take risk decisions around blocks like review for things". Until now only risks and threat scenarios had acceptedBy
+(actor, date, statement, decisionRef: REQ-EMG-085, REQ-EMG-116); an accepted tier or information class decision recorded no one,
+nothing said how independent the acceptance was of the author, nothing tied it to the revision it was given for, and an AI model
+id could be written as the actor. engineering-flow writes approval lines in the form `Approval: <scope> · role <role> · by <@login
+| model id> · on <tree hash | head SHA> · evidence <…> · independence <author | same-model | other-model | other-person>`, where a
+model id may be by only for a review scope, never for merge, risk or acceptance. The owner also said "do not make things backwards
+compatible" and "work auto do not ask quetsions record anyhting for later if needed". Recommended by the implementing agent, to
+be accepted by the owner.
+
+=== Decision
+
+(1) model.AcceptanceRecord is the one record type of every acceptance: the acceptedBy of a decision (new), a risk and a threat
+scenario (REQ-EMG-230). It gains role (the RAPID or life-cycle role, optional), revision (the full 40 or 64 hexadecimal git commit
+or tree SHA it applies to, optional except for a block acceptance) and independence (REQ-EMG-231).
+(2) independence is required and takes exactly the values of the engineering-flow approval line: author, same-model, other-model,
+other-person. Required, because the policy that reads a record judges it by its independence and a record without it cannot be
+judged; no default, because a default would claim an independence nobody stated. Every existing accepted record has to add it
+(no backwards compatibility).
+(3) An accepted DEC-TIER-* or DEC-INFO-CLASS decision without a complete record is decision.acceptance_unrecorded, a warning for
+now (REQ-EMG-232): the rule maturity that makes a new rule an error at the tiers that need it lands on another branch;
+lifecycle.raise can raise it today.
+(4) The actor is a person: an ACT-* actor of the model, an @login or a name. An actor that names an AI model, a provider/model
+form, a bot account, an engineering-flow agent or an AI agent actor is acceptance.actor_not_person, a rank-0 error at every tier
+(REQ-EMG-233): an agent never accepts on the owner's behalf, and a model's check is recorded as a review.
+(5) A risk accepts blocking findings with acceptsFindings (codes) for the one revision in acceptedBy.revision, then required
+(REQ-EMG-234). The existing risk acceptance said who and when but neither which block nor which revision, so this is the smallest
+addition; the engine does not interpret the codes, the engineering-flow PR policy does.
+(6) MCP model.entity returns decisions with their record (REQ-EMG-235); the decision records and the architecture document show
+the records (REQ-EMG-236).
+(7) With this change the remaining compatibility shims named in the plan are removed (REQ-EMG-237): the State alias, the engws bump
+warning for an engine pinned below v0.10.0 and the comments about a deprecated contract ref.
+
+=== Consequences
+
+- Breaking for every model with an accepted risk or threat scenario: its acceptedBy needs independence (risk.acceptance_unrecorded until it has one). Callers of engmodel.State use engmodel.MachineState; BumpResult has no Warnings field.
+- engineering-flow init writes the acceptedBy of the tier decision with actor the --owner answer, statement "tier answered at init", date of init and independence author; its PR policy reads acceptsFindings, acceptedBy.revision, acceptedBy.independence and acceptedBy.actor of accepted risks to clear a block for the head or tree SHA only.
+- This repository's own DEC-TIER-OPERATIONAL has no acceptedBy, so its model check reports decision.acceptance_unrecorded until the owner records their acceptance; an agent does not write it for them.
+- The value set of independence must stay identical to the one of the engineering-flow approval line; a change to one is a change to both.
+- The authoring contract is engineering-model.authoring.v9: the integration of 2026-11-27 bumps it once from v8 for ADR-EMG-212, ADR-EMG-218, ADR-EMG-095 and this decision (independence becomes required), and AuthoringContractVersion and the CHANGELOG list every change of v9.
 
 [[DEC-CODE-EXEMPT-MODEL-ONLY]]
 == DEC-CODE-EXEMPT-MODEL-ONLY: Eight machine elements are model-only and have no code site, so they are exempt from element to code coverage

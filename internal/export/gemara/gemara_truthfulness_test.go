@@ -462,10 +462,10 @@ func TestGemaraPolicyRisksFollowRiskStatus(t *testing.T) {
 func policyRiskStatusBundle() model.Bundle {
 	b := gemaraTruthBundle("test")
 	a := &b.Architecture.AuthoredArchitecture
-	rec := &model.AcceptanceRecord{Actor: "ACT-A", Date: "2026-11-01", Statement: "I accept it."}
+	rec := &model.AcceptanceRecord{Actor: "ACT-A", Date: "2026-11-01", Statement: "I accept it.", Independence: "other-person"}
 	a.Actors = []model.Actor{{ID: "ACT-A", Name: "Owner A"}}
 	a.Risks = []model.Risk{
-		{ID: "RISK-UNRESOLVED", Title: "x", Likelihood: "low", Impact: "low", Status: "accepted", Response: "accept", AcceptedBy: &model.AcceptanceRecord{Actor: "ACT-NOBODY", Date: "2026-11-01", Statement: "I accept it."}},
+		{ID: "RISK-UNRESOLVED", Title: "x", Likelihood: "low", Impact: "low", Status: "accepted", Response: "accept", AcceptedBy: &model.AcceptanceRecord{Actor: "ACT-NOBODY", Date: "2026-11-01", Statement: "I accept it.", Independence: "other-person"}},
 		{ID: "RISK-OPEN", Title: "o", Likelihood: "low", Impact: "low", Status: "open", Response: "mitigate"},
 		{ID: "RISK-MITIGATING", Title: "m", Likelihood: "low", Impact: "low", Status: "mitigating", Response: "mitigate"},
 		{ID: "RISK-CLOSED", Title: "c", Likelihood: "low", Impact: "low", Status: "closed", Response: "mitigate"},
@@ -547,7 +547,7 @@ func TestGemaraModelConsistencyRejectsUnrecordedAcceptedRisk(t *testing.T) {
 	a := &b.Architecture.AuthoredArchitecture
 	a.Actors = []model.Actor{{ID: "ACT-A", Name: "Owner A"}}
 	a.Risks[0].Status = "accepted"
-	a.Risks[0].AcceptedBy = &model.AcceptanceRecord{Actor: "ACT-A", Date: "2026-11-01", Statement: "I accept it."}
+	a.Risks[0].AcceptedBy = &model.AcceptanceRecord{Actor: "ACT-A", Date: "2026-11-01", Statement: "I accept it.", Independence: "other-person"}
 	a.Risks[1].Status = "accepted"
 	res := generateTruth(t, b)
 	docs := copyDocs(res.YAML)

@@ -126,7 +126,6 @@ type (
 	SemanticValue               = model.SemanticValue
 	SQAAudit                    = model.SQAAudit
 	StableIdentifierGuide       = model.StableIdentifierGuide
-	State                       = model.State
 	StructuralCoverage          = model.StructuralCoverage
 	Subsystem                   = model.Subsystem
 	ThreatAssumption            = model.ThreatAssumption

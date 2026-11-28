@@ -24,6 +24,13 @@ var sinceForm = regexp.MustCompile(`^v(\d+)\.(\d+)$`)
 // the field. TestEveryNewRuleStartsInRollout accepts them.
 var optInCodes = map[string]string{}
 
+// enforcedFromStart are the new rank-0 codes that ship enforced, with no warn
+// stage, because a warning would let what they forbid pass a gate: code to the
+// reason. TestEveryNewRuleStartsInRollout accepts them.
+var enforcedFromStart = map[string]string{
+	"acceptance.actor_not_person": "an acceptance by an AI model, bot or agent; a warning would let a PR gate honour it (ADR-EMG-230)",
+}
+
 // releasedMinor returns the major and minor version of the latest release in
 // CHANGELOG.md.
 func releasedMinor(t *testing.T) (int, int) {
@@ -120,8 +127,9 @@ func enforcedCodes(t *testing.T) map[string]bool {
 }
 
 // A new rule starts in the rollout table: every code the engine emits is an
-// enforced code of testdata/enforced-codes.txt, a rule of engineRollouts or an
-// opt-in code, and every enforced code is still emitted. A rule enters the list
+// enforced code of testdata/enforced-codes.txt, a rule of engineRollouts, an
+// opt-in code or a rank-0 code enforced from the start, and every enforced
+// code is still emitted. A rule enters the list
 // of enforced codes only when a release promotes it.
 // Mutation: dropping the lifecycle.poam_defers_undated row of engineRollouts fails this test.
 // TRLC-LINKS: REQ-EMG-225
@@ -143,7 +151,7 @@ func unrolledCodes(emitted, enforced map[string]bool) []string {
 	}
 	var out []string
 	for code := range emitted {
-		if !enforced[code] && !inRollout[code] && optInCodes[code] == "" {
+		if !enforced[code] && !inRollout[code] && optInCodes[code] == "" && enforcedFromStart[code] == "" {
 			out = append(out, code)
 		}
 	}

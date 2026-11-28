@@ -1,0 +1,10 @@
+[
+ {
+  "file": "internal/model/types.go",
+  "find": "type TrustBoundary struct {",
+  "replace": "type State = MachineState\n\ntype TrustBoundary struct {",
+  "req": [
+   "REQ-EMG-237"
+  ]
+ }
+]

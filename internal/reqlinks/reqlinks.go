@@ -31,8 +31,7 @@ const (
 	KindAssumption Kind = "assumption"
 )
 
-// Realizer is a requirement that names a contract item in realizes (or, for
-// one release, the requirement a capability names in its deprecated ref).
+// Realizer is a requirement that names a contract item in realizes.
 // Text and VerificationCriteria are its meaning; the other fields are shown
 // in reviews and the trace but never compared (D23).
 // TRLC-LINKS: REQ-EMG-095

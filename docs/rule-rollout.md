@@ -24,6 +24,10 @@ convention a release follows.
 4. **A rule that fires only on a new field a model has to opt into** cannot turn an existing model red.
    It needs no rollout: list it in `optInCodes` of `internal/validate/rollout_convention_test.go` with
    the field.
+5. **A new rank-0 code whose warning would let what it forbids pass a gate** ships enforced. List it in
+   `enforcedFromStart` of `internal/validate/rollout_convention_test.go` with the reason. The only one is
+   `acceptance.actor_not_person` (ADR-EMG-230): an acceptance by an AI model, bot or agent never counts, and
+   a warning would let a PR gate honour its `acceptsFindings`.
 
 `off` is for a rule that is merged but not ready to report; it has the same one-minor limit as `warn`.
 
@@ -34,8 +38,9 @@ convention a release follows.
   code is at `enforce-new`. When the release after `Since` adds its heading to the CHANGELOG, the row fails
   until it is promoted.
 - `TestEveryNewRuleStartsInRollout`: every diagnostic code literal of the engine source (the families the
-  tier policy tests scan) is an enforced code, a rule of `engineRollouts` or an opt-in code; every enforced
-  code is still emitted. A new code that skips the table fails the build.
+  tier policy tests scan; a literal that is a `.yml` or `.cue` file name is not a code) is an enforced code, a
+  rule of `engineRollouts`, an opt-in code or a code enforced from the start; every enforced code is still
+  emitted. A new code that skips the table fails the build.
 
 ## What a project does
 
@@ -62,3 +67,7 @@ convention a release follows.
   `lifecycle.poam_defers_unused` and an expired item is `lifecycle.poam_overdue`, both errors: the set only
   shrinks. An item with defers and no `dueDate` or no `reason` is `lifecycle.poam_defers_undated` or
   `lifecycle.poam_defers_unreasoned` (at `warn` in v0.13, errors from v0.14).
+- The rules at `warn` in v0.13 are `lifecycle.poam_defers_undated`, `lifecycle.poam_defers_unreasoned` and
+  `decision.acceptance_unrecorded` (an accepted `DEC-TIER-*` or `DEC-INFO-CLASS` decision without a complete
+  `acceptedBy`; `enforce-new` from v0.14). The load errors of the split documents (ADR-EMG-212, ADR-EMG-218)
+  have no rollout: a model that does not load has no findings to stage.

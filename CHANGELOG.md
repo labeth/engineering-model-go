@@ -27,6 +27,23 @@ semantic versioning.
 
 ### Changed
 
+- **Breaking: acceptance records name a person, an independence and a revision (ADR-EMG-230, REQ-EMG-230 to 236).** `acceptedBy`
+  (`AcceptanceRecord`) gains `independence` (required: `author`, `same-model`, `other-model` or `other-person`, the values of the
+  engineering-flow approval line), `role` and `revision` (a full 40 or 64 hexadecimal git commit or tree SHA). Every accepted risk
+  and threat scenario must add `independence`, or it is `risk.acceptance_unrecorded`. An invalid `independence` or `revision` is
+  `model.invalid_acceptance`. `actor` is the person who accepted (an `ACT-*` actor, an `@login` or a name): an AI model id, a
+  provider/model form, a bot account or an agent is the new rank-0 error `acceptance.actor_not_person`. It is enforced from this
+  release, with no `warn` stage: an acceptance by an AI model or agent never counts, and a warning would let it pass a PR gate.
+- **Decisions take `acceptedBy`.** An accepted `DEC-TIER-*` or `DEC-INFO-CLASS` decision without a complete record is the new
+  warning `decision.acceptance_unrecorded`, in rollout at `warn` in this release (ADR-EMG-095, `RuleRollouts()`) and at
+  `enforce-new` from v0.14; `lifecycle.raise` can raise it now. engineering-flow init writes it for the tier decision.
+- **A risk can accept blocking findings.** `acceptsFindings` lists the codes of the blocks the owner accepts as the risk (for
+  example a missing human review); the acceptance holds for `acceptedBy.revision` only, which is then required.
+- MCP `model.entity` returns decisions by ID with their record; `DECISIONS.adoc` shows `Accepted by` and `Acceptance statement`, and
+  the architecture document a `Risk Acceptance` table.
+- **Breaking: removed compatibility shims (REQ-EMG-237).** The `State` alias of `MachineState` is gone from `internal/model` and the root
+  package (use `MachineState`); `engws bump` no longer warns about a consumer that pins an engine below v0.10.0 and `BumpResult`
+  has no `Warnings` field.
 - **Breaking: a model document may be split over files** (ADR-EMG-212, REQ-EMG-212 to REQ-EMG-217). Each
   `documents.<kind>` of `engmod.yml` is a list of paths or globs, read as one document: write
   `requirements: [model/requirements.yml]` (one file) or `requirements: [model/requirements/*.yml]` (one file per
@@ -66,7 +83,9 @@ semantic versioning.
   the `files` of each document instead of one path (ADR-EMG-212); refuses the removed decode-only fields (ADR-EMG-218); and adds
   `rules.ruleRollouts`, the `maturity` and `location` of a diagnostic in rollout, the stable-location `path` and any-entity
   `ref` of a POA&M defers entry (exact code and a location, no pattern), the POA&M `reason`, and
-  `lifecycle.poam_defers_undated` and `lifecycle.poam_defers_unreasoned` (ADR-EMG-095).
+  `lifecycle.poam_defers_undated` and `lifecycle.poam_defers_unreasoned` (ADR-EMG-095); and adds `independence`, `role` and
+  `revision` of `acceptedBy`, `acceptedBy` of a decision, `acceptsFindings` of a risk, `decision.acceptance_unrecorded` and
+  `acceptance.actor_not_person` (ADR-EMG-230). The `State` alias is gone.
 
 - **The CUE schema has one file per model document** (`internal/model/schema/`): `manifest.cue` (engmod.yml), `workspace.cue`
   (engmod.work.yml), `catalog.cue`, `requirements.cue`, `architecture.cue`, `behavior.cue`, `assurance.cue`, `compliance.cue`,

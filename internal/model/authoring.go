@@ -29,7 +29,9 @@ import (
 // and location of a diagnostic in rollout, the stable-location path and
 // any-entity ref of a POA&M defers entry (exact code and a location, no
 // pattern), the POA&M reason, and lifecycle.poam_defers_undated and
-// lifecycle.poam_defers_unreasoned.
+// lifecycle.poam_defers_unreasoned; and (ADR-EMG-230) adds the independence,
+// role and revision of acceptedBy, acceptedBy of a decision, acceptsFindings
+// of a risk, decision.acceptance_unrecorded and acceptance.actor_not_person.
 const AuthoringContractVersion = "engineering-model.authoring.v9"
 
 // AuthoringContract is compact machine context for editing the canonical YAML set.

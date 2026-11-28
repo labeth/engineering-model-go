@@ -62,7 +62,7 @@ func assertUnrecordedAcceptances(t *testing.T, b model.Bundle) {
 	t.Helper()
 	got := behaviorDiags(b, "risk.acceptance_unrecorded")
 	for _, d := range got {
-		if d.Severity != SeverityError || !strings.Contains(d.Message, "add acceptedBy with actor, date, statement or decisionRef (") {
+		if d.Severity != SeverityError || !strings.Contains(d.Message, "add acceptedBy with actor, date, statement or decisionRef, independence (") {
 			t.Fatalf("diagnostic must be an error naming the missing actor, date, statement or decisionRef: %+v", d)
 		}
 	}
@@ -75,9 +75,9 @@ func assertUnrecordedAcceptances(t *testing.T, b model.Bundle) {
 // completeAcceptances gives the two risks and the threat scenario complete acceptance records.
 func completeAcceptances(b model.Bundle) {
 	a := &b.Architecture.AuthoredArchitecture
-	a.Risks[0].AcceptedBy = &model.AcceptanceRecord{Actor: "ACT-OWNER", Date: "2026-11-01", Statement: "I accept this risk."}
-	a.Risks[1].AcceptedBy = &model.AcceptanceRecord{Actor: "ACT-OWNER", Date: "2026-11-01", DecisionRef: "DEC-ACCEPT"}
-	a.ThreatScenarios[0].AcceptedBy = &model.AcceptanceRecord{Actor: "ACT-OWNER", Date: "2026-11-01", Statement: "Accepted."}
+	a.Risks[0].AcceptedBy = &model.AcceptanceRecord{Actor: "ACT-OWNER", Date: "2026-11-01", Statement: "I accept this risk.", Independence: "other-person"}
+	a.Risks[1].AcceptedBy = &model.AcceptanceRecord{Actor: "ACT-OWNER", Date: "2026-11-01", DecisionRef: "DEC-ACCEPT", Independence: "other-person"}
+	a.ThreatScenarios[0].AcceptedBy = &model.AcceptanceRecord{Actor: "ACT-OWNER", Date: "2026-11-01", Statement: "Accepted.", Independence: "other-person"}
 }
 
 // A partial record names exactly the missing parts, and an acceptedBy actor,
@@ -91,9 +91,9 @@ func TestAcceptanceRecordFieldsResolve(t *testing.T) {
 	b := acceptanceTestBundle(
 		[]model.Risk{
 			{ID: "RISK-PARTIAL", Title: "p", Statement: "p", Status: "accepted", AcceptedBy: &model.AcceptanceRecord{Actor: "ACT-OWNER"}},
-			{ID: "RISK-BAD", Title: "b", Statement: "b", Status: "accepted", AcceptedBy: &model.AcceptanceRecord{Actor: "ACT-NOBODY", Date: "1 Nov", DecisionRef: "DEC-NONE"}},
+			{ID: "RISK-BAD", Title: "b", Statement: "b", Status: "accepted", AcceptedBy: &model.AcceptanceRecord{Actor: "ACT-NOBODY", Date: "1 Nov", DecisionRef: "DEC-NONE", Independence: "other-person"}},
 		}, nil)
-	expect(t, behaviorDiags(b, "risk.acceptance_unrecorded")).one(SeverityError, "authoredArchitecture.risks[0].acceptedBy", "add acceptedBy with date, statement or decisionRef (")
+	expect(t, behaviorDiags(b, "risk.acceptance_unrecorded")).one(SeverityError, "authoredArchitecture.risks[0].acceptedBy", "add acceptedBy with date, statement or decisionRef, independence (")
 	assertAcceptanceMissing(t)
 	invalid := behaviorDiags(b, "model.invalid_acceptance")
 	for _, d := range invalid {
@@ -114,9 +114,9 @@ func assertAcceptanceMissing(t *testing.T) {
 		rec  *model.AcceptanceRecord
 		want string
 	}{
-		{&model.AcceptanceRecord{Actor: "ACT-OWNER"}, "date|statement or decisionRef"},
-		{&model.AcceptanceRecord{Date: "2026-11-01", DecisionRef: "DEC-ACCEPT"}, "actor"},
-		{nil, "actor|date|statement or decisionRef"},
+		{&model.AcceptanceRecord{Actor: "ACT-OWNER"}, "date|statement or decisionRef|independence"},
+		{&model.AcceptanceRecord{Date: "2026-11-01", DecisionRef: "DEC-ACCEPT", Independence: "other-person"}, "actor"},
+		{nil, "actor|date|statement or decisionRef|independence"},
 	} {
 		if got := AcceptanceMissing(c.rec); strings.Join(got, "|") != c.want {
 			t.Fatalf("AcceptanceMissing(%+v) = %v, want %s", c.rec, got, c.want)
@@ -138,10 +138,10 @@ func assertAcceptanceMissing(t *testing.T) {
 func TestAcceptanceRecordNeedsCalendarDateAcceptedDecisionAndOwner(t *testing.T) {
 	b := acceptanceTestBundle(
 		[]model.Risk{
-			{ID: "RISK-DATE", Title: "d", Statement: "d", Status: "accepted", Owner: "ACT-OWNER", AcceptedBy: &model.AcceptanceRecord{Actor: "ACT-OWNER", Date: "2026-13-45", Statement: "ok"}},
-			{ID: "RISK-PROPOSED", Title: "p", Statement: "p", Status: "accepted", Owner: "ACT-OWNER", AcceptedBy: &model.AcceptanceRecord{Actor: "ACT-OWNER", Date: "2026-11-01", DecisionRef: "DEC-PROPOSED"}},
-			{ID: "RISK-OTHER", Title: "o", Statement: "o", Status: "accepted", Owner: "ACT-OWNER", AcceptedBy: &model.AcceptanceRecord{Actor: "ACT-OTHER", Date: "2026-11-01", Statement: "I accept it."}},
-			{ID: "RISK-NO-OWNER", Title: "n", Statement: "n", Status: "accepted", AcceptedBy: &model.AcceptanceRecord{Actor: "ACT-OTHER", Date: "2026-11-01", DecisionRef: "DEC-ACCEPT"}},
+			{ID: "RISK-DATE", Title: "d", Statement: "d", Status: "accepted", Owner: "ACT-OWNER", AcceptedBy: &model.AcceptanceRecord{Actor: "ACT-OWNER", Date: "2026-13-45", Statement: "ok", Independence: "other-person"}},
+			{ID: "RISK-PROPOSED", Title: "p", Statement: "p", Status: "accepted", Owner: "ACT-OWNER", AcceptedBy: &model.AcceptanceRecord{Actor: "ACT-OWNER", Date: "2026-11-01", DecisionRef: "DEC-PROPOSED", Independence: "other-person"}},
+			{ID: "RISK-OTHER", Title: "o", Statement: "o", Status: "accepted", Owner: "ACT-OWNER", AcceptedBy: &model.AcceptanceRecord{Actor: "ACT-OTHER", Date: "2026-11-01", Statement: "I accept it.", Independence: "other-person"}},
+			{ID: "RISK-NO-OWNER", Title: "n", Statement: "n", Status: "accepted", AcceptedBy: &model.AcceptanceRecord{Actor: "ACT-OTHER", Date: "2026-11-01", DecisionRef: "DEC-ACCEPT", Independence: "other-person"}},
 		}, nil)
 	a := &b.Architecture.AuthoredArchitecture
 	a.Actors = append(a.Actors, model.Actor{ID: "ACT-OTHER", Name: "Other"})
@@ -176,11 +176,11 @@ func TestAcceptanceRecordNeedsCalendarDateAcceptedDecisionAndOwner(t *testing.T)
 func TestAcceptanceByDecisionOnlyWarns(t *testing.T) {
 	b := acceptanceTestBundle(
 		[]model.Risk{
-			{ID: "RISK-DEC", Title: "d", Statement: "d", Status: "accepted", Owner: "ACT-OWNER", AcceptedBy: &model.AcceptanceRecord{Actor: "ACT-OWNER", Date: "2026-11-01", DecisionRef: "DEC-ACCEPT"}},
-			{ID: "RISK-BOTH", Title: "b", Statement: "b", Status: "accepted", AcceptedBy: &model.AcceptanceRecord{Actor: "ACT-OWNER", Date: "2026-11-01", DecisionRef: "DEC-ACCEPT", Statement: "I accept it."}},
-			{ID: "RISK-WORDS", Title: "w", Statement: "w", Status: "accepted", AcceptedBy: &model.AcceptanceRecord{Actor: "ACT-OWNER", Date: "2026-11-01", Statement: "I accept it."}},
+			{ID: "RISK-DEC", Title: "d", Statement: "d", Status: "accepted", Owner: "ACT-OWNER", AcceptedBy: &model.AcceptanceRecord{Actor: "ACT-OWNER", Date: "2026-11-01", DecisionRef: "DEC-ACCEPT", Independence: "other-person"}},
+			{ID: "RISK-BOTH", Title: "b", Statement: "b", Status: "accepted", AcceptedBy: &model.AcceptanceRecord{Actor: "ACT-OWNER", Date: "2026-11-01", DecisionRef: "DEC-ACCEPT", Statement: "I accept it.", Independence: "other-person"}},
+			{ID: "RISK-WORDS", Title: "w", Statement: "w", Status: "accepted", AcceptedBy: &model.AcceptanceRecord{Actor: "ACT-OWNER", Date: "2026-11-01", Statement: "I accept it.", Independence: "other-person"}},
 		},
-		[]model.ThreatScenario{{ID: "TS-DEC", Title: "t", AppliesTo: []string{"FU-A"}, Status: "accepted", AcceptedBy: &model.AcceptanceRecord{Actor: "ACT-OWNER", Date: "2026-11-01", DecisionRef: "DEC-ACCEPT"}}},
+		[]model.ThreatScenario{{ID: "TS-DEC", Title: "t", AppliesTo: []string{"FU-A"}, Status: "accepted", AcceptedBy: &model.AcceptanceRecord{Actor: "ACT-OWNER", Date: "2026-11-01", DecisionRef: "DEC-ACCEPT", Independence: "other-person"}}},
 	)
 	got := behaviorDiags(b, "risk.acceptance_by_decision_only")
 	for _, d := range got {

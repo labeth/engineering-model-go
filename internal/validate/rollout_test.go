@@ -196,7 +196,7 @@ func TestAuthoringRulesListTheRollouts(t *testing.T) {
 	for _, r := range AuthoringRules().RuleRollouts {
 		codes = append(codes, r.Code+"="+string(r.Maturity))
 	}
-	if got := strings.Join(codes, ","); got != "lifecycle.poam_defers_undated=warn,lifecycle.poam_defers_unreasoned=warn" {
+	if got := strings.Join(codes, ","); got != "decision.acceptance_unrecorded=warn,lifecycle.poam_defers_undated=warn,lifecycle.poam_defers_unreasoned=warn" {
 		t.Fatalf("AuthoringRules().RuleRollouts = %s", got)
 	}
 }

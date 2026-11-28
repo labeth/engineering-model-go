@@ -1,0 +1,26 @@
+[
+ {
+  "file": "internal/asciidoc/asciidoc_decisions.go",
+  "find": "\t\twriteDecisionAcceptance(&b, d)",
+  "replace": "\t\t_ = d",
+  "req": [
+   "REQ-EMG-236"
+  ]
+ },
+ {
+  "file": "internal/asciidoc/asciidoc_gemara.go",
+  "find": "\twriteRiskAcceptances(&b, bundle.Architecture.AuthoredArchitecture.Risks)",
+  "replace": "\t_ = bundle",
+  "req": [
+   "REQ-EMG-236"
+  ]
+ },
+ {
+  "file": "internal/asciidoc/asciidoc_gemara.go",
+  "find": "if r.AcceptedBy != nil {",
+  "replace": "if r.AcceptedBy != nil && false {",
+  "req": [
+   "REQ-EMG-236"
+  ]
+ }
+]
