@@ -2865,7 +2865,7 @@ Date:: 2026-11-27
 === Context
 
 A new engine rule hits every existing project at once and turns its CI red, as the RAPID and tier rules did on PR #1 and PR #2 of
-the engineering tool (colleague workflow study F29). The study asks for a staged mode (off, warn, enforce on new work, enforce), a
+the engineering tool (workflow study, finding F29). The study asks for a staged mode (off, warn, enforce on new work, enforce), a
 baseline of accepted existing findings that fails on new findings, on expired entries and on stale entries, and a release
 convention that a new rule is a warning for one minor version. The engine already has a suppression mechanism: POA&M items with
 milestone tier:<tier>, a dueDate and defers {code, path, ref} that defer the findings they name (ADR-EMG-033), whose growth enghealth
@@ -2926,8 +2926,8 @@ Date:: 2026-11-27
 
 === Context
 
-Parallel agents append to the same few model files, and line merges of those files corrupted the model four times (retro A1/A2,
-colleague workflow report F16, takeover item 2: "the model is sharded into one file per unit or service, loaded as one document,
+Parallel agents append to the same few model files, and line merges of those files corrupted the model four times (retro A1/A2;
+a workflow study recommends that "the model is sharded into one file per unit or service, loaded as one document,
 with a normalize check that proves a split loses nothing"). documents.<kind> of engmod.yml named one file per document, and a
 second path to a document (--requirements, --design, requirementsPath, designPath, removed by the first commit of this change)
 could only ever name one file of it. The owner: "do not make things backwards compatible" and "work auto do not ask quetsions

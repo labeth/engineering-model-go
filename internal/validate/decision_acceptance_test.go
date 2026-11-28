@@ -106,7 +106,7 @@ func TestActorNotPersonNamesModelsBotsAndAgents(t *testing.T) {
 		"claude-opus-5-5": "an AI model id", "Claude Opus": "an AI model id", "gpt-5": "an AI model id", "GPT4o": "an AI model id",
 		"opus": "an AI model id", "claude-code": "an AI model id", "anthropic/claude-opus-5-5": "a provider/model id", "openai/o3": "a provider/model id",
 		"github-actions[bot]": "a bot account", "ef-implementer": "an engineering-flow agent", "ACT-AI-AGENT": "an AI agent actor",
-		"@labeth": "", "@saab/owners": "", "Jane Doe": "", "ACT-OWNER": "", "Ai Tanaka": "", "Claudette Ng": "", "": "",
+		"@labeth": "", "@acme/owners": "", "Jane Doe": "", "ACT-OWNER": "", "Ai Tanaka": "", "Claudette Ng": "", "": "",
 	} {
 		if got := ActorNotPerson(actor); got != want {
 			t.Errorf("ActorNotPerson(%q) = %q, want %q", actor, got, want)
