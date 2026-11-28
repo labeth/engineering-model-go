@@ -16,9 +16,9 @@
   ]
  },
  {
-  "file": "internal/model/load.go",
-  "find": "parts, err := ReadDocumentParts(files)\n\tif err != nil {",
-  "replace": "parts, err := ReadDocumentParts(files)\n\tif err != nil && slot.kind != \"catalog\" {",
+  "file": "internal/model/documents.go",
+  "find": "if len(files) == 0 {\n\t\treturn nil, fmt.Errorf(\"documents.%s entry %q matches no file\", kind, pattern)",
+  "replace": "if len(files) == 0 && kind != \"catalog\" {\n\t\treturn nil, fmt.Errorf(\"documents.%s entry %q matches no file\", kind, pattern)",
   "req": [
    "REQ-EMG-206"
   ]
