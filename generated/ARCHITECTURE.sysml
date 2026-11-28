@@ -602,6 +602,12 @@ package 'engineering-model-go' {
     attribute 'ADR-EMG-088';
 
     @EngineeringElement {
+        sourceId = "ADR-EMG-095";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-095';
+
+    @EngineeringElement {
         sourceId = "ADR-EMG-212";
         conceptKind = "engineering_extension";
     }
@@ -3785,6 +3791,12 @@ package 'engineering-model-go' {
     attribute 'MODE-LOCAL-DEVELOPMENT';
 
     @EngineeringElement {
+        sourceId = "MODE-RULE-ENFORCE-NEW";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'MODE-RULE-ENFORCE-NEW';
+
+    @EngineeringElement {
         sourceId = "MODE-TIER-AT-LEAST-PRODUCT";
         conceptKind = "engineering_extension";
     }
@@ -5873,6 +5885,60 @@ package 'engineering-model-go' {
     requirement def 'REQ-EMG-218' {
         attribute 'text' : 'String' = "If model declares a removed field, then the engineering model go shall reject the field with the schema error at its file and line.";
         attribute 'notes' : 'String' = "ADR-EMG-218, which supersedes the decode-only fields of ADR-EMG-075 and ADR-EMG-078 and the precise message of the retired state vocabulary (ADR-EMG-038): the owner, \"do not make things backwards compatible\". pinned.fingerprint, contract provides and requires ref, composition.allocations (and the Allocation type), behavior.states and the transitions_to and triggered_by relationship types are not in the schema or the Go types, so a model that still writes them fails the load with the field not allowed error of any unknown field, at the file and line. The codes model.pinned_fingerprint_removed, model.provides_ref_removed and model.allocations_removed and their remedies are gone, and an authored mapping of a retired type is model.unknown_mapping_type like any other unknown type. StripLegacyStateVocabulary stays for the models committed at a git revision (REQ-EMG-216).";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-220";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-220' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each finding of a rule in rollout at the lower of the rule maturity and the severity of the project tier.";
+        attribute 'notes' : 'String' = "ADR-EMG-095. Each rule has a maturity: off, warn, enforce-new or enforce; a rule that the rollout table (RuleRollouts(), engineRollouts in internal/validate/rollout.go, plus the rules a wrapper passes to ApplyTierPolicyWith) does not list is enforced. ApplyTierPolicy computes the tier result first (the row of a tier-keyed code, the POA&M defer, lifecycle.raise) and then applies the maturity, so the effective severity is the lower of the two: off reports nothing; warn makes an error a warning and keeps a deferred row deferred, unless lifecycle.raise names the code (a project opts in early); enforce-new keeps the tier result and changes the deferred set of the rule (REQ-EMG-221); enforce changes nothing. A finding of a rule at warn or enforce-new carries maturity and its stable location (REQ-EMG-222). The policy stays idempotent and keeps working without lifecycle, where only the maturity applies.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-221";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-221' {
+        attribute 'text' : 'String' = "While a rule is at maturity enforce-new, when model check is requested, the engineering model go shall report a finding of the rule as an error only when no exact POA&M defers entry names the finding.";
+        attribute 'notes' : 'String' = "ADR-EMG-095. The deferred set of a rule at enforce-new is its exact defers entries: an entry of an honoured POA&M item (open, milestone tier:<project tier>, dueDate not before the date of the run) with the exact code of the finding and a path or ref that names its location (REQ-EMG-222). Such an entry defers the finding to a warning with deferred true and poamRef, even when the rule is untiered and so an error at every tier; a family pattern or an entry without a location defers none of it, an overdue item defers nothing, and an enforced untiered error is never deferred. A core or non-deferrable code is never at enforce-new (REQ-EMG-225). An uncovered error names in its remedy, after the rule's own remedy, the entry {code, path: <location>} that would defer it and that growing the deferred set needs a health.policyDecision.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-222";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-222' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall match each POA&M defers entry by its exact code to the stable location of each finding.";
+        attribute 'notes' : 'String' = "ADR-EMG-095. The stable location of a diagnostic path is the path with every list position that the documents resolve replaced by the ID of the item there and a trailing :line or :line:column removed (requirements[3].status is requirements[REQ-A].status, internal/a.go:12 is internal/a.go); a step that does not resolve, and the rest after it, is kept as written. A defers entry names findings, never a rule: its exact code and its path (the path as written or its stable location) or its ref, the ID of any item on the stable location (a requirement, a unit, an interface or another entity the finding is at or below); before, ref named only a requirement, and a code pattern (family.*) or an entry without a location named every finding of the codes. Such an entry now names no finding (it is unused, REQ-EMG-223): the owner's \"do not make things backwards compatible\", and the coordinator's \"no wildcard\". The same matching decides whether an entry is unused (REQ-EMG-223). The location is the key that replaces a fingerprint: it does not move when an item is inserted above the finding or a line above it changes, and it is readable in review.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-223";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-223' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report an error at every tier for each POA&M defers entry that names no finding and for each overdue POA&M item that defers findings.";
+        attribute 'notes' : 'String' = "ADR-EMG-095. The POA&M defers are the one baseline of accepted existing findings, so the set can only shrink and an entry has an expiry. lifecycle.poam_defers_unused (an entry of an honoured item that matches no diagnostic, or an entry of an open item with a code pattern or without a path and ref, which names no finding, REQ-EMG-222) was a warning below operational and is an error at every tier; lifecycle.poam_overdue is an error at every tier for an item with defers (an expired entry) and keeps its rows for an item without (an error from product, a warning below). Both stay non-deferrable. Bundle judges an entry with a pattern or without a location and the entries of lifecycle.* codes, which it alone emits; engws check judges every entry against its merged list, the complete list of the check (validation, lint, composition, code scan, trace), with UnusedDefers, which the root package exports for the check tool of engineering-flow. Growing the set (a new entry, a later dueDate, a changed milestone, a reopened item) is health.policy_weakened in enghealth check against the base revision (REQ-EMG-155).";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-224";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-224' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each open POA&M item that defers findings without a due date or a reason.";
+        attribute 'notes' : 'String' = "ADR-EMG-095. The baseline is hard: every deferred finding has an expiry and a reason. lifecycle.poam_defers_undated at authoredArchitecture.poamItems[i].dueDate: an item whose defers never expire would be a baseline without expiry. lifecycle.poam_defers_unreasoned at authoredArchitecture.poamItems[i].reason: the new field reason of a POA&M item says why its deferred findings are accepted until the due date (riskRef names the accepted risk, which many items share; the reason is the item's own). A completed item defers nothing and is not asked. Both rules are new and fire on existing models, so they are rows of the engine rollout table: warn since v0.13, a warning at every tier, and an error at every tier from v0.14 (warn to enforce, because a gate code is never deferred). Both are non-deferrable gate codes.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-225";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-225' {
+        attribute 'text' : 'String' = "The engineering model go shall hold each new rule of its own at maturity warn for one minor release.";
+        attribute 'notes' : 'String' = "ADR-EMG-095, docs/rule-rollout.md. A requirement of this repository, not of the engine contract, so it is not published. The release convention: a new rule that can fire on an existing model enters engineRollouts at warn with since the next minor release; the release after promotes it to enforce-new, or to enforce for a core or gate code; a later release enforces it, removes it from the table and adds it to internal/validate/testdata/enforced-codes.txt. A rule that fires only on a field a model opts into needs no rollout (optInCodes). TestEngineRolloutsFollowTheReleaseConvention holds every row to off, warn or enforce-new, a since of the latest release in CHANGELOG.md or the next minor and no core or gate code at enforce-new; TestEveryNewRuleStartsInRollout holds every diagnostic code literal of the source to an enforced code, a rollout row or an opt-in code.";
     }
 
     @EngineeringElement {

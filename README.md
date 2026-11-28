@@ -960,9 +960,10 @@ entry (`ValidateBundle`, `GenerateAsciiDoc`, the trace builders, `engws check`, 
 - a tier-keyed code gets the severity of its row at the project tier. **D** (deferred) is a
   warning with `deferred: true`: evidence debt that is reported and counted but never fails a check;
   every tier-keyed diagnostic carries `requiredFrom`, the tier from which it is an error;
-- an open POA&M item with `milestone: "tier:<project tier>"` and `defers: [{code, path?}]` defers the
+- an open POA&M item with `milestone: "tier:<project tier>"`, a `reason`, a `dueDate` and `defers: [{code, path?, ref?}]` defers the
   diagnostics it names (warning, `deferred`, `poamRef`); naming a rank-0 code is
-  `lifecycle.poam_defers_core` (error);
+  `lifecycle.poam_defers_core` (error). The defers are the one baseline of accepted existing findings,
+  see [Rule rollout and the deferred set](#rule-rollout-and-the-deferred-set);
 - `lifecycle.raise` makes the named codes (or `family.*`) errors;
 - rank-0 core codes (`CoreCodes()`: `model.duplicate_id`, `model.broken_reference`, `model.invalid_*`,
   `model.missing_*`, `code.dangling_*`, `composition.cycle`, `composition.lock_*`, the link integrity
@@ -973,6 +974,52 @@ entry (`ValidateBundle`, `GenerateAsciiDoc`, the trace builders, `engws check`, 
   at mvp or above is `lifecycle.requirement_links_conflict` (error);
 - only rank-0 and other untiered errors stop the AsciiDoc render; an error the tier policy sets fails
   the check, but the document is still produced for reviewers (D15 extended, ADR-EMG-032).
+
+### Rule rollout and the deferred set
+
+A new rule reaches existing models in stages (ADR-EMG-095, [docs/rule-rollout.md](docs/rule-rollout.md)).
+Each rule has a **maturity**; a rule that the rollout table (`RuleRollouts()`) does not list is enforced:
+
+| Maturity | Effect on a finding of the rule |
+|---|---|
+| `off` | not reported |
+| `warn` | at most a warning: an error of the tier row becomes a warning, a deferred row stays deferred; `lifecycle.raise` lifts the cap |
+| `enforce-new` | the tier severity, except that a defers entry (below) defers it, even when the rule is an error at every tier: a finding is an error only outside the deferred set |
+| `enforce` | the tier severity and the POA&M defers of every rule (tier-keyed codes and warnings only) |
+
+The effective severity is the lower of the tier result and the maturity. A finding of a rule at `warn` or
+`enforce-new` carries `maturity` and `location`, and an uncovered error at `enforce-new` names in its remedy the
+defers entry that would cover it. A new engine rule that can fire on an existing model ships at `warn` for one
+minor release, then moves to `enforce-new` or `enforce` (`TestEngineRolloutsFollowTheReleaseConvention`,
+`TestEveryNewRuleStartsInRollout`); a core or gate code goes from `warn` to `enforce`. In v0.13 the table holds
+`lifecycle.poam_defers_undated` and `lifecycle.poam_defers_unreasoned` at `warn`. A wrapper with rules of its own (the check tool of engineering-flow)
+passes them to `ApplyTierPolicyWith(bundle, diags, rules)`.
+
+The deferred set is the POA&M `defers` entries; there is no second baseline format. An entry names findings,
+never a rule, by:
+
+- `code`: the exact code; there is no code pattern (`family.*`);
+- `path`: the diagnostic path as written or its **stable location**, the path with every list position replaced
+  by the ID of the item and without a line number (`requirements[3].status` is
+  `requirements[REQ-A-007].status`, `internal/a.go:12` is `internal/a.go`), the `location` a diagnostic in rollout
+  prints;
+- `ref`: the ID of an item on the stable location: a requirement, a unit, an interface or any other entity the
+  finding is at or below.
+
+An entry needs the code and a `path` or `ref`; an entry with a code pattern or without a location names no
+finding and is `lifecycle.poam_defers_unused`. Nothing defers a core or gate code. The set is hard:
+
+- an open item with defers needs a `reason` (why the findings are accepted), a `dueDate` (the expiry) and,
+  as every item, a `riskRef`: without a `dueDate` it is `lifecycle.poam_defers_undated`, without a `reason`
+  `lifecycle.poam_defers_unreasoned` (both in rollout at `warn`, errors from v0.14);
+- an item past its `dueDate` defers nothing, and with defers it is `lifecycle.poam_overdue`, an error at every tier
+  (without defers, an error from product);
+- an entry that matches no diagnostic of the complete check is `lifecycle.poam_defers_unused`, an error at every
+  tier. Bundle judges the `lifecycle.*` entries; `engws check` judges every entry against its merged list
+  (validation, lint, composition, code scan, trace) with `UnusedDefers(bundle, merged)`;
+- `enghealth check` reports a new defers entry, a later `dueDate`, a changed milestone and a reopened item against
+  the base revision as `health.policy_weakened`, so the set can only shrink unless an accepted
+  `health.policyDecision` records the growth.
 
 New codes with `lifecycle`: `lifecycle.tier_decision_mismatch`, `lifecycle.requirement_links_conflict`,
 `lifecycle.poam_defers_core`, `lifecycle.invalid_tier`, `lifecycle.invalid_bundle` (errors),
@@ -1201,7 +1248,7 @@ weakening is reviewable. A `policyDecision` that does not exist or is not accept
 
 The scores come from this project's own heuristics over the scanned source (cyclomatic complexity, lines,
 nesting depth and similar); they are not CodeScene's Code Health and make no claim to match it. The
-authoring contract (`engineering-model.authoring.v8`) documents the block in its `health` section and the
+authoring contract (`engineering-model.authoring.v9`) documents the block in its `health` section and the
 field sets `health` (with `policyDecision`), `healthThreshold`, `healthOverride`, `healthWaiver` and
 `healthBaseline`.
 

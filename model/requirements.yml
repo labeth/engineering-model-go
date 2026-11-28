@@ -2268,3 +2268,69 @@ requirements:
       - FU-VALIDATION-ENGINE
       - FLOW-MODEL-CHECK
     realizes: [CAP-EMG-MODEL-AUTHORING]
+  - id: REQ-EMG-220
+    status: verified
+    text: When model check is requested, the engineering model go shall report each finding of a rule in rollout at the lower of the rule maturity and the severity of the project tier.
+    notes: 'ADR-EMG-095. Each rule has a maturity: off, warn, enforce-new or enforce; a rule that the rollout table (RuleRollouts(), engineRollouts in internal/validate/rollout.go, plus the rules a wrapper passes to ApplyTierPolicyWith) does not list is enforced. ApplyTierPolicy computes the tier result first (the row of a tier-keyed code, the POA&M defer, lifecycle.raise) and then applies the maturity, so the effective severity is the lower of the two: off reports nothing; warn makes an error a warning and keeps a deferred row deferred, unless lifecycle.raise names the code (a project opts in early); enforce-new keeps the tier result and changes the deferred set of the rule (REQ-EMG-221); enforce changes nothing. A finding of a rule at warn or enforce-new carries maturity and its stable location (REQ-EMG-222). The policy stays idempotent and keeps working without lifecycle, where only the maturity applies.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the rollout table lists one rule at off, warn, enforce-new and enforce, then a finding of the off rule is dropped, an error of the warn rule is a warning with maturity warn and location requirements[REQ-A] for the path requirements[0], an error of the enforce-new, enforced and unlisted rules stays an error, and with lifecycle.raise naming the warn rule it stays an error; with requirement.orphan at warn in the engine table, ApplyTierPolicy reports it as a warning at product (its row is an error) and as a deferred warning at poc.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-LIFECYCLE-POLICY]
+  - id: REQ-EMG-221
+    status: verified
+    text: While a rule is at maturity enforce-new, when model check is requested, the engineering model go shall report a finding of the rule as an error only when no exact POA&M defers entry names the finding.
+    notes: 'ADR-EMG-095. The deferred set of a rule at enforce-new is its exact defers entries: an entry of an honoured POA&M item (open, milestone tier:<project tier>, dueDate not before the date of the run) with the exact code of the finding and a path or ref that names its location (REQ-EMG-222). Such an entry defers the finding to a warning with deferred true and poamRef, even when the rule is untiered and so an error at every tier; a family pattern or an entry without a location defers none of it, an overdue item defers nothing, and an enforced untiered error is never deferred. A core or non-deferrable code is never at enforce-new (REQ-EMG-225). An uncovered error names in its remedy, after the rule''s own remedy, the entry {code, path: <location>} that would defer it and that growing the deferred set needs a health.policyDecision.'
+    verificationMethods: [test]
+    verificationCriteria: 'When an untiered rule is at enforce-new and a tier:poc item due 2027-01-31 defers it, then at 2026-12-01 a finding at requirements[0].status is a deferred warning with poamRef of the item for the entry path requirements[REQ-A].status, for the positional path, and for ref REQ-B at requirements[1].status, and stays an error for an entry of another requirement, for an item due 2026-11-30, for the code pattern x.* and for an entry without path or ref; an exact entry of an enforced untiered rule defers nothing; the remedy of an uncovered error names {code: x.new, path: requirements[REQ-B].text}, keeps the rule''s own remedy first and does not change when the policy is applied again.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-LIFECYCLE-POLICY]
+  - id: REQ-EMG-222
+    status: verified
+    text: When model check is requested, the engineering model go shall match each POA&M defers entry by its exact code to the stable location of each finding.
+    notes: 'ADR-EMG-095. The stable location of a diagnostic path is the path with every list position that the documents resolve replaced by the ID of the item there and a trailing :line or :line:column removed (requirements[3].status is requirements[REQ-A].status, internal/a.go:12 is internal/a.go); a step that does not resolve, and the rest after it, is kept as written. A defers entry names findings, never a rule: its exact code and its path (the path as written or its stable location) or its ref, the ID of any item on the stable location (a requirement, a unit, an interface or another entity the finding is at or below); before, ref named only a requirement, and a code pattern (family.*) or an entry without a location named every finding of the codes. Such an entry now names no finding (it is unused, REQ-EMG-223): the owner''s "do not make things backwards compatible", and the coordinator''s "no wildcard". The same matching decides whether an entry is unused (REQ-EMG-223). The location is the key that replaces a fingerprint: it does not move when an item is inserted above the finding or a line above it changes, and it is readable in review.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a model has the units FU-A and FU-B and the requirements REQ-A and REQ-B, then the stable location of requirements[1].status is requirements[REQ-B].status, of authoredArchitecture.functionalUnits[1].tags[0] is authoredArchitecture.functionalUnits[FU-B].tags[0], of internal/a.go:12:3 is internal/a.go, and requirements[9].status and an unbalanced path stay as written; a defers entry of code.unit_unlinked with ref FU-B defers a finding at functionalUnits[1] and below it, with ref FU-A or REQ-GONE it does not and is unused, with path authoredArchitecture.functionalUnits[FU-B] or internal/a.go it defers the finding at the position or at internal/a.go:12; an entry with the code pattern code.* or code.unit_*, or without a path and ref, defers no finding of code.unit_unlinked at any tier.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-LIFECYCLE-POLICY]
+  - id: REQ-EMG-223
+    status: verified
+    text: When model check is requested, the engineering model go shall report an error at every tier for each POA&M defers entry that names no finding and for each overdue POA&M item that defers findings.
+    notes: 'ADR-EMG-095. The POA&M defers are the one baseline of accepted existing findings, so the set can only shrink and an entry has an expiry. lifecycle.poam_defers_unused (an entry of an honoured item that matches no diagnostic, or an entry of an open item with a code pattern or without a path and ref, which names no finding, REQ-EMG-222) was a warning below operational and is an error at every tier; lifecycle.poam_overdue is an error at every tier for an item with defers (an expired entry) and keeps its rows for an item without (an error from product, a warning below). Both stay non-deferrable. Bundle judges an entry with a pattern or without a location and the entries of lifecycle.* codes, which it alone emits; engws check judges every entry against its merged list, the complete list of the check (validation, lint, composition, code scan, trace), with UnusedDefers, which the root package exports for the check tool of engineering-flow. Growing the set (a new entry, a later dueDate, a changed milestone, a reopened item) is health.policy_weakened in enghealth check against the base revision (REQ-EMG-155).'
+    verificationMethods: [test]
+    verificationCriteria: 'When a tier:<tier> item defers entries that no diagnostic matches, then each is lifecycle.poam_defers_unused, an error at poc, mvp, product and operational; an entry with a code pattern or without a path and ref is one lifecycle.poam_defers_unused error at every tier from Bundle and none from UnusedDefers, and a pattern that names a core code is not lifecycle.poam_defers_core; an item with defers past its dueDate is lifecycle.poam_overdue, an error at every tier, and without defers a warning at poc, prototype and mvp and an error at product and operational; engws check --in-process on a model whose item defers code.unit_unlinked with ref FU-GONE fails with lifecycle.poam_defers_unused [error].'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - FU-CLI-ORCHESTRATION
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-LIFECYCLE-POLICY]
+  - id: REQ-EMG-224
+    status: verified
+    text: When model check is requested, the engineering model go shall report each open POA&M item that defers findings without a due date or a reason.
+    notes: 'ADR-EMG-095. The baseline is hard: every deferred finding has an expiry and a reason. lifecycle.poam_defers_undated at authoredArchitecture.poamItems[i].dueDate: an item whose defers never expire would be a baseline without expiry. lifecycle.poam_defers_unreasoned at authoredArchitecture.poamItems[i].reason: the new field reason of a POA&M item says why its deferred findings are accepted until the due date (riskRef names the accepted risk, which many items share; the reason is the item''s own). A completed item defers nothing and is not asked. Both rules are new and fire on existing models, so they are rows of the engine rollout table: warn since v0.13, a warning at every tier, and an error at every tier from v0.14 (warn to enforce, because a gate code is never deferred). Both are non-deferrable gate codes.'
+    verificationMethods: [test]
+    verificationCriteria: 'When an open item at each tier defers requirement.orphan with no dueDate, or with a blank reason, then ApplyTierPolicy reports one lifecycle.poam_defers_undated, or lifecycle.poam_defers_unreasoned, warning with maturity warn at the dueDate, or reason, path, and without its row in the rollout table an error; an item with both reports neither, and a completed item without them reports neither; both codes are non-deferrable and not core.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-LIFECYCLE-POLICY]
+  - id: REQ-EMG-225
+    status: verified
+    text: The engineering model go shall hold each new rule of its own at maturity warn for one minor release.
+    notes: 'ADR-EMG-095, docs/rule-rollout.md. A requirement of this repository, not of the engine contract, so it is not published. The release convention: a new rule that can fire on an existing model enters engineRollouts at warn with since the next minor release; the release after promotes it to enforce-new, or to enforce for a core or gate code; a later release enforces it, removes it from the table and adds it to internal/validate/testdata/enforced-codes.txt. A rule that fires only on a field a model opts into needs no rollout (optInCodes). TestEngineRolloutsFollowTheReleaseConvention holds every row to off, warn or enforce-new, a since of the latest release in CHANGELOG.md or the next minor and no core or gate code at enforce-new; TestEveryNewRuleStartsInRollout holds every diagnostic code literal of the source to an enforced code, a rollout row or an opt-in code.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the latest release in CHANGELOG.md is v0.12.0, then every row of engineRollouts has since v0.12 or v0.13 and a maturity of off, warn or enforce-new, a row with since v0.11 is rejected, and every code the engine source emits is in testdata/enforced-codes.txt, in engineRollouts or in optInCodes; removing the lifecycle.poam_defers_undated row fails the build.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+    derived: true
+    derivedRationale: 'Colleague workflow study F29 (2026-11-18): a new engine rule hits every existing project at once and turned their CI red (the RAPID and tier rules on PR #1 and PR #2); the takeover asks for "a release convention (a new rule is a warning for one minor version)". REQ-EMG-220 is the maturity a rule has; this requirement is the convention the engine holds its own new rules to.'

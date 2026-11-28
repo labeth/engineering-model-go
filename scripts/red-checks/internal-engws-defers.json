@@ -1,0 +1,8 @@
+[
+ {
+  "file": "internal/engws/check.go",
+  "find": "libraryTally(&result, append(merged, engmodel.UnusedDefers(bundle, merged)...))",
+  "replace": "libraryTally(&result, merged)",
+  "req": ["REQ-EMG-223"]
+ }
+]

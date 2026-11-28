@@ -1,0 +1,64 @@
+# Rule rollout: the release convention
+
+A rule that is new in a release, or an existing rule whose severity a release raises, must not turn
+every existing project red at once (ADR-EMG-095). The engine rolls such a rule out through the
+maturities `off`, `warn`, `enforce-new` and `enforce`, and existing findings are accepted with POA&M
+defers, the one baseline of the model. The behaviour is described in the README section
+[Rule rollout and the deferred set](../README.md#rule-rollout-and-the-deferred-set); this page is the
+convention a release follows.
+
+## The convention
+
+1. **A new rule ships at `warn` for one minor release.** Add the code to `engineRollouts` in
+   `internal/validate/rollout.go` with `Maturity: MaturityWarn` and `Since: "v<major>.<next minor>"`.
+   The CHANGELOG entry names the code, the release that promotes it and how to fix or defer a finding.
+   During that release every finding is at most a warning; a project that wants it early lists the
+   code in `lifecycle.raise`.
+2. **The next minor release promotes it.** A rule that a POA&M item may defer moves to `enforce-new`:
+   every finding is an error at its tier severity unless a defers entry (the exact code and a `path`
+   or `ref`) of an open item with a `reason` and a `dueDate` defers it. A core or gate code (an error at every
+   tier, `CoreCodes()` and `NonDeferrableCodes()`) goes from `warn` to `enforce`: nothing may defer it.
+3. **A later minor release enforces it.** The code leaves `engineRollouts` and is added to
+   `internal/validate/testdata/enforced-codes.txt`. From then on the POA&M defers of every rule apply
+   (tier-keyed codes and warnings only); a defer of an untiered error defers nothing more.
+4. **A rule that fires only on a new field a model has to opt into** cannot turn an existing model red.
+   It needs no rollout: list it in `optInCodes` of `internal/validate/rollout_convention_test.go` with
+   the field.
+
+`off` is for a rule that is merged but not ready to report; it has the same one-minor limit as `warn`.
+
+## What the tests hold
+
+- `TestEngineRolloutsFollowTheReleaseConvention`: every row of `engineRollouts` is at `off`, `warn` or
+  `enforce-new`, its `Since` is the latest release in `CHANGELOG.md` or the next minor, and no core or gate
+  code is at `enforce-new`. When the release after `Since` adds its heading to the CHANGELOG, the row fails
+  until it is promoted.
+- `TestEveryNewRuleStartsInRollout`: every diagnostic code literal of the engine source (the families the
+  tier policy tests scan) is an enforced code, a rule of `engineRollouts` or an opt-in code; every enforced
+  code is still emitted. A new code that skips the table fails the build.
+
+## What a project does
+
+- Read the CHANGELOG of the engine release it moves to: the rules at `warn` are the ones that become errors
+  in the release after.
+- Before the promotion, fix the findings, or accept the ones that existed before the rule with a POA&M item:
+
+  ```yaml
+  poamItems:
+    - id: POAM-ROLLOUT-UNDATED
+      riskRef: RISK-EXISTING-FINDINGS      # the accepted risk
+      milestone: tier:product              # the project tier
+      dueDate: '2027-03-31'                # the expiry: past it the item defers nothing and fails
+      reason: 'The legacy interfaces predate the rule; their data objects are modelled by the due date.'
+      status: planned
+      defers:
+        - {code: architecture.interface_without_data, path: 'authoredArchitecture.interfaces[IF-LEGACY]'}
+  ```
+
+  Each entry names findings, never a rule: the exact code (no `family.*`) and a `path` or `ref`. The
+  `path` is the `location` the diagnostic prints in rollout; `ref` is the ID of an item on it. Adding the item is `health.policy_weakened`
+  in `enghealth check` (with a health block) until an accepted `health.policyDecision` records it.
+- An entry that no longer matches a finding, or names none (a code pattern, no `path` or `ref`), is
+  `lifecycle.poam_defers_unused` and an expired item is `lifecycle.poam_overdue`, both errors: the set only
+  shrinks. An item with defers and no `dueDate` or no `reason` is `lifecycle.poam_defers_undated` or
+  `lifecycle.poam_defers_unreasoned` (at `warn` in v0.13, errors from v0.14).

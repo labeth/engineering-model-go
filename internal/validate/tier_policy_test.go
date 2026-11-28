@@ -251,10 +251,16 @@ func addCodeLiterals(codes map[string]bool, path string) error {
 		return err
 	}
 	for _, m := range codeLiteral.FindAllStringSubmatch(string(data), -1) {
-		codes[m[1]] = true
+		if !documentFileName.MatchString(m[1]) {
+			codes[m[1]] = true
+		}
 	}
 	return nil
 }
+
+// documentFileName matches a literal of the code form that is a model or schema
+// file name (catalog.yml, catalog.cue), not a diagnostic code.
+var documentFileName = regexp.MustCompile(`\.(yml|cue)$`)
 
 // The rank-0 core codes are a closed list: exactly these patterns, each
 // matching at least one code the engine emits, none keyed by tier, and a

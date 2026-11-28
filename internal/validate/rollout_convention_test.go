@@ -1,0 +1,164 @@
+// ENGMODEL-OWNER-UNIT: FU-VALIDATION-ENGINE
+package validate
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"path/filepath"
+	"regexp"
+	"sort"
+	"strconv"
+	"strings"
+	"testing"
+)
+
+// releaseHeading is a released version heading of CHANGELOG.md.
+var releaseHeading = regexp.MustCompile(`(?m)^## \[(\d+)\.(\d+)\.\d+\]`)
+
+// sinceForm is the form of RuleRollout.Since.
+var sinceForm = regexp.MustCompile(`^v(\d+)\.(\d+)$`)
+
+// optInCodes are the new codes that fire only on a field a model has to opt
+// into, so they cannot turn an existing model red and need no rollout: code to
+// the field. TestEveryNewRuleStartsInRollout accepts them.
+var optInCodes = map[string]string{}
+
+// releasedMinor returns the major and minor version of the latest release in
+// CHANGELOG.md.
+func releasedMinor(t *testing.T) (int, int) {
+	t.Helper()
+	data, err := os.ReadFile(filepath.Join("..", "..", "CHANGELOG.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	m := releaseHeading.FindStringSubmatch(string(data))
+	if m == nil {
+		t.Fatal("CHANGELOG.md has no released version heading")
+	}
+	major, _ := strconv.Atoi(m[1])
+	minor, _ := strconv.Atoi(m[2])
+	return major, minor
+}
+
+// sinceProblem returns why a rule's Since breaks the release convention at
+// the released version, or "": it is vMAJOR.MINOR of the latest release or the
+// next one, so a rule ships at a maturity below enforce for one minor release
+// and the release after it has to promote it.
+func sinceProblem(r RuleRollout, major, minor int) string {
+	m := sinceForm.FindStringSubmatch(r.Since)
+	if m == nil {
+		return fmt.Sprintf("since %q is not vMAJOR.MINOR", r.Since)
+	}
+	if m[1] != strconv.Itoa(major) {
+		return fmt.Sprintf("since %s is not of major version %d", r.Since, major)
+	}
+	switch m[2] {
+	case strconv.Itoa(minor), strconv.Itoa(minor + 1):
+		return ""
+	}
+	return fmt.Sprintf("since %s: v%d.%d is released, so the rule had its minor release at %s; promote it (warn to enforce-new or enforce, enforce-new to enforce, which removes it from the table and adds it to testdata/enforced-codes.txt)", r.Since, major, minor, r.Maturity)
+}
+
+// maturityProblem returns why the maturity of an engine rule is not allowed:
+// enforce is not listed (an enforced rule leaves the table), and a core or
+// non-deferrable code cannot be at enforce-new, because nothing may defer it:
+// it goes from warn to enforce.
+func maturityProblem(r RuleRollout) string {
+	switch {
+	case r.Maturity != MaturityOff && r.Maturity != MaturityWarn && r.Maturity != MaturityEnforceNew:
+		return fmt.Sprintf("maturity %q: list off, warn or enforce-new; an enforced rule leaves the table", r.Maturity)
+	case r.Maturity == MaturityEnforceNew && (IsCoreCode(r.Code) || IsNonDeferrable(r.Code)):
+		return "a core or non-deferrable code cannot be at enforce-new: nothing may defer it, so it goes from warn to enforce"
+	}
+	return ""
+}
+
+// The engine rollout table follows the release convention of
+// docs/rule-rollout.md: a rule is listed at off, warn or enforce-new with the
+// minor release that set it, which is the latest release in CHANGELOG.md or the
+// next one, so a new rule is a warning for one minor release; a core or gate
+// code is never at enforce-new.
+// Mutation: a row with since v0.11, or a gate code at enforce-new, fails this test.
+// TRLC-LINKS: REQ-EMG-225
+func TestEngineRolloutsFollowTheReleaseConvention(t *testing.T) {
+	major, minor := releasedMinor(t)
+	for _, r := range RuleRollouts() {
+		if problem := rolloutProblem(r, major, minor); problem != "" {
+			t.Errorf("engineRollouts %s: %s", r.Code, problem)
+		}
+	}
+	if p := sinceProblem(RuleRollout{Code: "x", Since: fmt.Sprintf("v%d.%d", major, minor-1)}, major, minor); p == "" {
+		t.Error("sinceProblem accepts a rule older than the latest release")
+	}
+}
+
+// rolloutProblem is the first problem of a row, or "".
+func rolloutProblem(r RuleRollout, major, minor int) string {
+	if p := sinceProblem(r, major, minor); p != "" {
+		return p
+	}
+	return maturityProblem(r)
+}
+
+// enforcedCodes reads testdata/enforced-codes.txt.
+func enforcedCodes(t *testing.T) map[string]bool {
+	t.Helper()
+	f, err := os.Open(filepath.Join("testdata", "enforced-codes.txt"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer f.Close()
+	codes := map[string]bool{}
+	scanner := bufio.NewScanner(f)
+	for scanner.Scan() {
+		if line := strings.TrimSpace(scanner.Text()); line != "" && !strings.HasPrefix(line, "#") {
+			codes[line] = true
+		}
+	}
+	return codes
+}
+
+// A new rule starts in the rollout table: every code the engine emits is an
+// enforced code of testdata/enforced-codes.txt, a rule of engineRollouts or an
+// opt-in code, and every enforced code is still emitted. A rule enters the list
+// of enforced codes only when a release promotes it.
+// Mutation: dropping the lifecycle.poam_defers_undated row of engineRollouts fails this test.
+// TRLC-LINKS: REQ-EMG-225
+func TestEveryNewRuleStartsInRollout(t *testing.T) {
+	emitted, enforced := emittedCodes(t), enforcedCodes(t)
+	for _, code := range unrolledCodes(emitted, enforced) {
+		t.Errorf("new rule %s: add it to engineRollouts at warn with since the next minor release (docs/rule-rollout.md)", code)
+	}
+	for _, code := range missingCodes(enforced, emitted) {
+		t.Errorf("testdata/enforced-codes.txt lists %s, which the engine no longer emits", code)
+	}
+}
+
+// unrolledCodes are the emitted codes that are neither enforced, in rollout nor opt-in, sorted.
+func unrolledCodes(emitted, enforced map[string]bool) []string {
+	inRollout := map[string]bool{}
+	for _, r := range RuleRollouts() {
+		inRollout[r.Code] = true
+	}
+	var out []string
+	for code := range emitted {
+		if !enforced[code] && !inRollout[code] && optInCodes[code] == "" {
+			out = append(out, code)
+		}
+	}
+	sort.Strings(out)
+	return out
+}
+
+// missingCodes are the codes of want that got lacks, sorted.
+func missingCodes(want, got map[string]bool) []string {
+	var out []string
+	for code := range want {
+		if !got[code] {
+			out = append(out, code)
+		}
+	}
+	sort.Strings(out)
+	return out
+}

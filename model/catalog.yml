@@ -559,6 +559,11 @@ catalog:
     definition: The life-cycle tier of the project is product or operational, the two highest tiers, where the bar for code quality is highest and the findings of the code health scan are errors.
     aliases:
     - top two tiers
+  - id: MODE-RULE-ENFORCE-NEW
+    name: a rule is at maturity enforce-new
+    definition: The rollout stage of a rule in which a finding has its tier severity unless a POA&M defers entry names it, so only findings outside the deferred set are errors (ADR-EMG-095).
+    aliases:
+    - enforce on new findings
   - id: MODE-DRY-RUN
     name: dry run mode is active
     definition: Change-planning mode that computes and validates a candidate without writing canonical files.

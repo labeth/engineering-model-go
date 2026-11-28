@@ -54,17 +54,22 @@ package model
 	status?:          string
 	responsibleRole?: string
 	artifacts?: [...#POAMArtifact]
-	// defers binds the item to the diagnostics it covers: an open item with
-	// milestone "tier:<project tier>" defers each named code (at path, when
-	// given) to a warning with poamRef (ADR-EMG-033).
+	// defers binds the item to the findings it accepts: an open item with
+	// milestone "tier:<project tier>" and a dueDate not passed defers each
+	// named finding to a warning with poamRef (ADR-EMG-033, ADR-EMG-095).
 	defers?: [...#POAMDefer]
+	// reason says why the deferred findings are accepted until dueDate; an
+	// item with defers needs one (lifecycle.poam_defers_unreasoned).
+	reason?: string
 }
 
 #POAMDefer: {
+	// code is one exact diagnostic code; a pattern defers nothing.
 	code:  #NonEmpty
+	// path is the diagnostic path or its stable location (list positions
+	// replaced by item IDs, no line number); ref is the ID of an item on the
+	// stable location. An entry needs one of them (ADR-EMG-095).
 	path?: string
-	// ref limits the defer to one requirement by ID; the validator resolves
-	// it to the requirement's current path, so it survives reordering.
 	ref?: #NonEmpty
 }
 

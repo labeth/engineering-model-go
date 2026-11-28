@@ -174,6 +174,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -199,6 +200,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -228,6 +230,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -263,6 +266,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -283,6 +287,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -322,6 +327,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -340,6 +346,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -382,6 +389,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -419,6 +427,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -442,6 +451,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -465,6 +475,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -507,6 +518,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -531,6 +543,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -579,6 +592,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -636,6 +650,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -669,6 +684,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -694,6 +710,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The consistency checks of ADR-EMG-069 batch 1 were tested by hand mutations before RED checks were recorded per tree; recording one for each pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -740,6 +757,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The machine elements describe transient or absent states and edits by an author that no code site can name; the debt is open until the machines are remodelled or an exemption is decided.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -766,6 +784,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'No requirement describes these machine elements and a loose link was removed on review; the debt is open until a requirement that describes them is written.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -782,6 +801,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The controls have a partial verification because their requirements have no RED check recorded for this tree; recording one closes the review.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:

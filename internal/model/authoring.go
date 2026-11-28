@@ -22,8 +22,14 @@ import (
 // codeCoverage.exempt, the requirements list of machine states, transitions
 // and events, the non-deferrable gate codes, the POA&M ref and overdue date,
 // the removed-field errors and the lock, check template and engine pin errors,
-// and removes the compatibility field. v9 (ADR-EMG-212) replaces the path of
-// each document by its files: a document may be split over several files.
+// and removes the compatibility field. v9 (ADR-EMG-212, ADR-EMG-218,
+// ADR-EMG-095) replaces the path of each document by its files (a document may
+// be split over several files), refuses the removed decode-only fields, and
+// adds rules.ruleRollouts (the maturity of the rules in rollout), the maturity
+// and location of a diagnostic in rollout, the stable-location path and
+// any-entity ref of a POA&M defers entry (exact code and a location, no
+// pattern), the POA&M reason, and lifecycle.poam_defers_undated and
+// lifecycle.poam_defers_unreasoned.
 const AuthoringContractVersion = "engineering-model.authoring.v9"
 
 // AuthoringContract is compact machine context for editing the canonical YAML set.

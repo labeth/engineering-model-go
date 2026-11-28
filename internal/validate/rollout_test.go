@@ -1,0 +1,202 @@
+// ENGMODEL-OWNER-UNIT: FU-VALIDATION-ENGINE
+package validate
+
+import (
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/labeth/engineering-model-go/internal/model"
+)
+
+// rolloutAsOf is the date the rollout tests run at.
+var rolloutAsOf = time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC)
+
+// rolloutRules is a table with one rule at each maturity.
+var rolloutRules = []RuleRollout{
+	{Code: "x.off", Maturity: MaturityOff, Since: "v0.13"},
+	{Code: "x.warn", Maturity: MaturityWarn, Since: "v0.13"},
+	{Code: "x.new", Maturity: MaturityEnforceNew, Since: "v0.13"},
+	{Code: "x.enforced", Maturity: MaturityEnforce, Since: "v0.13"},
+}
+
+// rolloutBundle is a model at the tier whose requirements are REQ-A and REQ-B,
+// with one POA&M item of that tier, due on the date, that defers the entries.
+func rolloutBundle(tier, due string, defers ...model.POAMDefer) model.Bundle {
+	b := tierBundle(tier)
+	b.Requirements.Requirements = []model.Requirement{{ID: "REQ-A", Text: "x"}, {ID: "REQ-B", Text: "y"}}
+	b.Architecture.AuthoredArchitecture.Risks = []model.Risk{{ID: "RISK-A", Title: "existing findings"}}
+	b.Architecture.AuthoredArchitecture.POAMItems = []model.POAMItem{{ID: "POAM-A", RiskRef: "RISK-A",
+		Milestone: "tier:" + tier, DueDate: due, Status: "planned", Reason: "existing findings", Defers: defers}}
+	return b
+}
+
+// rolloutOpts are the date and the rules of the rollout tests.
+var rolloutOpts = policyOptions{asOf: rolloutAsOf, extra: rolloutRules}
+
+// errAt is an error of the code at the path.
+func errAt(code, path string) Diagnostic {
+	return probe(code, path, SeverityError)
+}
+
+// rolled applies the policy with rolloutRules to one diagnostic.
+func rolled(t *testing.T, b model.Bundle, in Diagnostic) []Diagnostic {
+	t.Helper()
+	return applyTierPolicy(b, []Diagnostic{in}, rolloutOpts)
+}
+
+// one returns the single diagnostic of a list.
+func one(t *testing.T, diags []Diagnostic) Diagnostic {
+	t.Helper()
+	if len(diags) != 1 {
+		t.Fatalf("got %d diagnostics, want 1: %+v", len(diags), diags)
+	}
+	return diags[0]
+}
+
+// maturityCase is the expected result of one maturity.
+type maturityCase struct {
+	code     string
+	severity Severity
+	maturity string
+}
+
+// A rule that is off reports nothing, a rule at warn reports a warning, and
+// enforce-new and enforce keep the error; a finding in rollout carries its
+// maturity and stable location.
+// Mutation: dropping the off check of tierPolicyRun.apply or the warn cap of applyMaturity fails this test.
+// TRLC-LINKS: REQ-EMG-220
+func TestRolloutMaturities(t *testing.T) {
+	b := rolloutBundle(model.TierProduct, "2027-01-31")
+	if got := rolled(t, b, errAt("x.off", "requirements[0]")); len(got) != 0 {
+		t.Fatalf("off: %+v, want nothing", got)
+	}
+	for _, c := range []maturityCase{
+		{"x.warn", SeverityWarning, "warn"},
+		{"x.new", SeverityError, "enforce-new"},
+		{"x.enforced", SeverityError, ""},
+		{"x.unlisted", SeverityError, ""},
+	} {
+		d := one(t, rolled(t, b, errAt(c.code, "requirements[0]")))
+		if d.Severity != c.severity || d.Maturity != c.maturity {
+			t.Errorf("%s: severity %s maturity %q, want %s %q", c.code, d.Severity, d.Maturity, c.severity, c.maturity)
+		}
+	}
+	if d := one(t, rolled(t, b, errAt("x.warn", "requirements[0]"))); d.Location != "requirements[REQ-A]" {
+		t.Errorf("warn location %q, want requirements[REQ-A]", d.Location)
+	}
+}
+
+// lifecycle.raise makes a rule at warn an error again: the project opts in early.
+// Mutation: dropping the raised check of applyMaturity fails this test.
+// TRLC-LINKS: REQ-EMG-220
+func TestRolloutWarnHonoursRaise(t *testing.T) {
+	b := rolloutBundle(model.TierProduct, "2027-01-31")
+	b.Manifest.Lifecycle.Raise = []string{"x.*"}
+	if d := one(t, rolled(t, b, errAt("x.warn", "requirements[0]"))); d.Severity != SeverityError {
+		t.Fatalf("raised warn rule: %s, want error", d.Severity)
+	}
+}
+
+// ApplyTierPolicy applies the engine rollout table after the tier rows, and
+// the effective severity is the lower of the two: a tier-keyed rule at warn is
+// a warning at the tier where its row is an error and stays deferred where its
+// row defers it.
+// Mutation: dropping applyMaturity from tierPolicyRun.apply fails this test.
+// TRLC-LINKS: REQ-EMG-220
+func TestApplyTierPolicyAppliesTheEngineRollouts(t *testing.T) {
+	const code = "requirement.orphan"
+	if d := severityAt(t, tierBundle(model.TierProduct), probe(code, "p", SeverityWarning)); d.Severity != SeverityError {
+		t.Fatalf("enforced %s at product: %s, want error", code, d.Severity)
+	}
+	saved := engineRollouts
+	t.Cleanup(func() { engineRollouts = saved })
+	engineRollouts = []RuleRollout{{Code: code, Maturity: MaturityWarn, Since: "v0.13"}}
+	if d := severityAt(t, tierBundle(model.TierProduct), probe(code, "p", SeverityWarning)); d.Severity != SeverityWarning || d.Maturity != "warn" {
+		t.Fatalf("%s at warn at product: %+v, want a warning with maturity warn", code, d)
+	}
+	if d := severityAt(t, tierBundle(model.TierPoC), probe(code, "p", SeverityWarning)); !d.Deferred {
+		t.Fatalf("%s at warn at poc: %+v, want the deferred row kept", code, d)
+	}
+	if got := RuleRollouts(); len(got) != 1 || got[0].Code != code {
+		t.Fatalf("RuleRollouts() = %+v", got)
+	}
+}
+
+// coverCase is one finding of a rule in rollout and whether the deferred set covers it.
+type coverCase struct {
+	name, code, path, due string
+	defer_                model.POAMDefer
+	covered               bool
+}
+
+// coverCases are findings of the untiered rule x.new at enforce-new, and of
+// the enforced untiered rule x.enforced.
+var coverCases = []coverCase{
+	{"exact path, stable", "x.new", "requirements[0].status", "2027-01-31", model.POAMDefer{Code: "x.new", Path: "requirements[REQ-A].status"}, true},
+	{"exact path, as written", "x.new", "requirements[0].status", "2026-12-01", model.POAMDefer{Code: "x.new", Path: "requirements[0].status"}, true},
+	{"exact ref", "x.new", "requirements[1].status", "2027-01-31", model.POAMDefer{Code: "x.new", Ref: "REQ-B"}, true},
+	{"new finding", "x.new", "requirements[1].status", "2027-01-31", model.POAMDefer{Code: "x.new", Ref: "REQ-A"}, false},
+	{"overdue item", "x.new", "requirements[0].status", "2026-11-30", model.POAMDefer{Code: "x.new", Ref: "REQ-A"}, false},
+	{"family pattern", "x.new", "requirements[0].status", "2027-01-31", model.POAMDefer{Code: "x.*", Ref: "REQ-A"}, false},
+	{"no location", "x.new", "requirements[0].status", "2027-01-31", model.POAMDefer{Code: "x.new"}, false},
+	{"enforced untiered", "x.enforced", "requirements[0].status", "2027-01-31", model.POAMDefer{Code: "x.enforced", Ref: "REQ-A"}, false},
+}
+
+// A finding of a rule at enforce-new is an error only outside the deferred
+// set: an honoured item's entry with its exact code and a path or ref that
+// names its location defers it, although the rule is an error at every tier.
+// Another location, an overdue item, a family pattern (of any rule) and an
+// entry without a location defer nothing, and an enforced untiered error is
+// never deferred.
+// Mutation: dropping the enforce-new case of applyDefer fails the exact rows;
+// dropping the scoped check of deferMatcher.matches fails the pattern and no-location rows.
+// TRLC-LINKS: REQ-EMG-221, REQ-EMG-222
+func TestEnforceNewDefersOnlyExactEntries(t *testing.T) {
+	for _, c := range coverCases {
+		d := one(t, rolled(t, rolloutBundle(model.TierPoC, c.due, c.defer_), errAt(c.code, c.path)))
+		deferred := d.Severity == SeverityWarning && d.Deferred && d.PoamRef == "POAM-A"
+		if deferred != c.covered {
+			t.Errorf("%s: %+v, want deferred = %v", c.name, d, c.covered)
+		}
+	}
+}
+
+// An uncovered error of a rule at enforce-new names in its remedy the defers
+// entry that would cover it, after the rule's own remedy; the policy is
+// idempotent.
+// Mutation: dropping the remedy of applyMaturity fails this test.
+// TRLC-LINKS: REQ-EMG-221
+func TestEnforceNewRemedyNamesTheLocation(t *testing.T) {
+	b := rolloutBundle(model.TierPoC, "2027-01-31")
+	first := one(t, rolled(t, b, errAt("x.new", "requirements[1].text")))
+	if !strings.Contains(first.Remedy, "{code: x.new, path: requirements[REQ-B].text}") {
+		t.Fatalf("remedy %q does not name the entry", first.Remedy)
+	}
+	again := one(t, applyTierPolicy(b, []Diagnostic{first}, rolloutOpts))
+	if again != first {
+		t.Fatalf("second application changed %+v to %+v", first, again)
+	}
+	if d := one(t, rolled(t, b, errAt("x.new", ""))); !strings.Contains(d.Remedy, "cannot be deferred") {
+		t.Fatalf("remedy without a location: %q", d.Remedy)
+	}
+	own := probe("x.new", "requirements[0]", SeverityError)
+	own.Remedy = "add the data"
+	if d := one(t, applyTierPolicy(b, []Diagnostic{own}, rolloutOpts)); !strings.HasPrefix(d.Remedy, "add the data; rule x.new") {
+		t.Fatalf("the rule's own remedy is not kept first: %q", d.Remedy)
+	}
+}
+
+// The authoring contract lists the engine rollout table, so an agent sees which
+// rules are below enforce before it edits.
+// Mutation: leaving RuleRollouts out of AuthoringRules fails this test.
+// TRLC-LINKS: REQ-EMG-220
+func TestAuthoringRulesListTheRollouts(t *testing.T) {
+	var codes []string
+	for _, r := range AuthoringRules().RuleRollouts {
+		codes = append(codes, r.Code+"="+string(r.Maturity))
+	}
+	if got := strings.Join(codes, ","); got != "lifecycle.poam_defers_undated=warn,lifecycle.poam_defers_unreasoned=warn" {
+		t.Fatalf("AuthoringRules().RuleRollouts = %s", got)
+	}
+}
