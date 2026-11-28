@@ -24,7 +24,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[1].acceptedBy"
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -115,7 +117,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[1].acceptedBy"
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -258,7 +262,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[1].acceptedBy"
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -302,7 +308,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[1].acceptedBy"
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -408,7 +416,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[1].acceptedBy"
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -507,7 +517,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[1].acceptedBy"
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -666,7 +678,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[1].acceptedBy"
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -712,7 +726,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[1].acceptedBy"
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -813,7 +829,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[2].acceptedBy"
+    "path": "decisions[2].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -923,7 +941,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[2].acceptedBy"
+    "path": "decisions[2].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -1140,7 +1160,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[1].acceptedBy"
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -1186,7 +1208,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[1].acceptedBy"
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -1285,7 +1309,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[1].acceptedBy"
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -1345,7 +1371,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[1].acceptedBy"
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -1660,7 +1688,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[1].acceptedBy"
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -2058,7 +2088,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[1].acceptedBy"
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -2249,7 +2281,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[1].acceptedBy"
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -2271,7 +2305,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[1].acceptedBy"
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -2571,7 +2607,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[1].acceptedBy"
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "link.claimed_only",
@@ -3011,7 +3049,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[1].acceptedBy"
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "link.claimed_only",
@@ -3224,7 +3264,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[0].acceptedBy"
+    "path": "decisions[0].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -3277,7 +3319,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[0].acceptedBy"
+    "path": "decisions[0].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -3341,7 +3385,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[0].acceptedBy"
+    "path": "decisions[0].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -3394,7 +3440,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[0].acceptedBy"
+    "path": "decisions[0].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -3458,7 +3506,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[0].acceptedBy"
+    "path": "decisions[0].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -3511,7 +3561,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[0].acceptedBy"
+    "path": "decisions[0].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -3601,7 +3653,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[0].acceptedBy"
+    "path": "decisions[0].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -3687,7 +3741,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[0].acceptedBy"
+    "path": "decisions[0].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -4008,7 +4064,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[1].acceptedBy"
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -4390,7 +4448,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[1].acceptedBy"
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -4615,7 +4675,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[0].acceptedBy"
+    "path": "decisions[0].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -4661,7 +4723,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[0].acceptedBy"
+    "path": "decisions[0].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -4774,7 +4838,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[0].acceptedBy"
+    "path": "decisions[0].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -4796,7 +4862,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[0].acceptedBy"
+    "path": "decisions[0].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -4843,7 +4911,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[0].acceptedBy"
+    "path": "decisions[0].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -4887,7 +4957,9 @@
     "code": "decision.acceptance_unrecorded",
     "severity": "warning",
     "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author, same-model, other-model or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
-    "path": "decisions[0].acceptedBy"
+    "path": "decisions[0].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",

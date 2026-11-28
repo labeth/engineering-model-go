@@ -64,5 +64,23 @@
   "find": "{Code: \"lifecycle.poam_defers_unreasoned\", Maturity: MaturityWarn, Since: \"v0.13\",",
   "replace": "{Code: \"lifecycle.poam_defers_unreasoned_gone\", Maturity: MaturityWarn, Since: \"v0.13\",",
   "req": ["REQ-EMG-225"]
+ },
+ {
+  "file": "internal/validate/rollout.go",
+  "find": "{Code: \"decision.acceptance_unrecorded\", Maturity: MaturityWarn, Since: \"v0.13\",",
+  "replace": "{Code: \"decision.acceptance_unrecorded_gone\", Maturity: MaturityWarn, Since: \"v0.13\",",
+  "req": ["REQ-EMG-225"]
+ },
+ {
+  "file": "internal/validate/rollout_convention_test.go",
+  "find": "\"acceptance.actor_not_person\": \"an acceptance by an AI model, bot or agent",
+  "replace": "\"acceptance.actor_not_person_gone\": \"an acceptance by an AI model, bot or agent",
+  "req": ["REQ-EMG-225"]
+ },
+ {
+  "file": "internal/validate/tier_policy_test.go",
+  "find": "regexp.MustCompile(`\\.(yml|cue)$`)",
+  "replace": "regexp.MustCompile(`^$`)",
+  "req": ["REQ-EMG-225"]
  }
 ]

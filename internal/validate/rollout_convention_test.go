@@ -151,12 +151,18 @@ func unrolledCodes(emitted, enforced map[string]bool) []string {
 	}
 	var out []string
 	for code := range emitted {
-		if !enforced[code] && !inRollout[code] && optInCodes[code] == "" && enforcedFromStart[code] == "" {
+		if !enforced[code] && !inRollout[code] && !exemptFromRollout(code) {
 			out = append(out, code)
 		}
 	}
 	sort.Strings(out)
 	return out
+}
+
+// exemptFromRollout reports whether a new code needs no rollout row: it is an
+// opt-in code or a rank-0 code enforced from the start.
+func exemptFromRollout(code string) bool {
+	return optInCodes[code] != "" || enforcedFromStart[code] != ""
 }
 
 // missingCodes are the codes of want that got lacks, sorted.
