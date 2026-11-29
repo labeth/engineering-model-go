@@ -31,6 +31,18 @@ func LoadCanonicalBundle(manifestPath string) (CanonicalBundle, error) {
 	return NewCanonicalBundle(bundle)
 }
 
+// LoadPublishedCanonicalBundle is LoadCanonicalBundle for the model of a
+// published dependency (LoadPublishedBundle).
+// TRLC-LINKS: REQ-EMG-243
+// ENGMODEL-LINKS: FU-MODEL-LOADER, FU-SYSTEM-COMPOSITION
+func LoadPublishedCanonicalBundle(manifestPath string) (CanonicalBundle, error) {
+	bundle, err := LoadPublishedBundle(manifestPath)
+	if err != nil {
+		return CanonicalBundle{}, err
+	}
+	return NewCanonicalBundle(bundle)
+}
+
 // NewCanonicalBundle constructs the one normalized semantic graph used by
 // compatibility exporters. Projection errors are never hidden by falling back
 // to the decoded YAML DTOs.

@@ -10,6 +10,7 @@ package composition
 import (
 	"archive/zip"
 	"bytes"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -26,8 +27,9 @@ import (
 // inferenceHints runtime source and each inferenceHints exclude glob (which
 // must stay relative to the module). It reads only engmod.yml
 // (never a referenced file), so no diagnostic can carry the content of a
-// file outside the module.
-// TRLC-LINKS: REQ-EMG-049, REQ-EMG-017
+// file outside the module; a one-path documents entry of a published
+// manifest is read as a list, as the loader reads it (REQ-EMG-243).
+// TRLC-LINKS: REQ-EMG-049, REQ-EMG-017, REQ-EMG-243
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, CTRL-MCP-PATH-BOUNDARY, DEP-LOCAL-WORKSPACE, REF-CUE-OCI-MODULE-REGISTRY
 func dependencyPathEscapes(alias, moduleRoot, manifestPath string) []validate.Diagnostic {
 	c := &escapeCheck{alias: alias, moduleRoot: moduleRoot, manifestPath: manifestPath}
@@ -37,6 +39,9 @@ func dependencyPathEscapes(alias, moduleRoot, manifestPath string) []validate.Di
 	}
 	data, err := os.ReadFile(manifestPath)
 	if err != nil {
+		return nil // reported by the loader
+	}
+	if data, err = model.DocumentListManifest(data); err != nil {
 		return nil // reported by the loader
 	}
 	var manifest model.ManifestDocument
@@ -118,15 +123,20 @@ func (c *escapeCheck) checkDocuments(d model.DocumentReferences) {
 	}
 }
 
-// checkDocumentPattern checks one documents entry and the files it matches.
-// TRLC-LINKS: REQ-EMG-049, REQ-EMG-017, REQ-EMG-212
+// checkDocumentPattern checks one documents entry and the files it matches;
+// an entry whose match the matcher refuses as outside the module escapes.
+// TRLC-LINKS: REQ-EMG-049, REQ-EMG-017, REQ-EMG-212, REQ-EMG-245
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, CTRL-MCP-PATH-BOUNDARY
 func (c *escapeCheck) checkDocumentPattern(field, pattern string) {
 	if excludeEscapes(pattern) {
 		c.escape(field, pattern)
 		return
 	}
-	files, _ := model.DirMatcher(c.moduleRoot)(filepath.ToSlash(filepath.Clean(pattern)))
+	files, err := model.DirMatcher(c.moduleRoot)(filepath.ToSlash(filepath.Clean(pattern)))
+	if errors.Is(err, model.ErrDocumentOutsideModel) {
+		c.escape(field, pattern)
+		return
+	}
 	for _, file := range files {
 		c.check(field, file)
 	}

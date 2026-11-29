@@ -312,3 +312,34 @@ func TestDocumentListManifestReadsOnePathAsAList(t *testing.T) {
 		t.Fatalf("a manifest of lists changed (%v):\n%s", err, same)
 	}
 }
+
+// A model reads only its own files: a document file that is a symlink to a
+// file outside the model directory fails the load naming the file, also
+// through a glob, while a symlink to a file inside the model directory
+// loads.
+// Mutation: dropping the confinedRel check in DirMatcher loads the outside
+// file.
+// TRLC-LINKS: REQ-EMG-245
+// ENGMODEL-LINKS: FU-MODEL-LOADER, CTRL-MCP-PATH-BOUNDARY
+func TestDocumentFilesAreReadOnlyInsideTheModel(t *testing.T) {
+	dir := writeSplitFixture(t)
+	inside := filepath.Join(dir, "model", "requirements", "b.yml")
+	kept := filepath.Join(dir, "model", "b-kept.yml")
+	if err := os.Rename(inside, kept); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(kept, inside); err != nil {
+		t.Fatal(err)
+	}
+	loadFixture(t, dir)
+	outside := filepath.Join(t.TempDir(), "b.yml")
+	writeTestFile(t, outside, readTestFile(t, kept))
+	if err := os.Remove(inside); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(outside, inside); err != nil {
+		t.Fatal(err)
+	}
+	_, err := LoadBundle(filepath.Join(dir, "engmod.yml"))
+	requireErrorHas(t, err, []string{"model/requirements/b.yml", "resolves outside the model root through a symlink"})
+}

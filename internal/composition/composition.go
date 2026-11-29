@@ -555,14 +555,21 @@ func (r *compositionResolver) resolveSystem(ref systemRef, ancestry map[string]b
 }
 
 // loadBundle loads the model of a system: the root system is the given bundle
-// when the resolver has one; a failure is the load_failed diagnostic.
-// TRLC-LINKS: REQ-EMG-016, REQ-EMG-018, REQ-EMG-035, REQ-EMG-036, REQ-EMG-047, REQ-EMG-048, REQ-EMG-049, REQ-EMG-051, REQ-EMG-067
+// when the resolver has one; a dependency is a published model, read with
+// LoadPublishedCanonicalBundle (a released manifest is immutable, so one
+// written before documents were lists still loads); a failure is the
+// load_failed diagnostic.
+// TRLC-LINKS: REQ-EMG-016, REQ-EMG-018, REQ-EMG-035, REQ-EMG-036, REQ-EMG-047, REQ-EMG-048, REQ-EMG-049, REQ-EMG-051, REQ-EMG-067, REQ-EMG-243
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, CTRL-MCP-PATH-BOUNDARY, DEP-LOCAL-WORKSPACE
 func (r *compositionResolver) loadBundle(manifestPath string, root bool) (model.Bundle, []validate.Diagnostic) {
 	if root && r.rootBundle != nil {
 		return *r.rootBundle, nil
 	}
-	canonical, err := model.LoadCanonicalBundle(manifestPath)
+	load := model.LoadCanonicalBundle
+	if !root {
+		load = model.LoadPublishedCanonicalBundle
+	}
+	canonical, err := load(manifestPath)
 	if err != nil {
 		return model.Bundle{}, []validate.Diagnostic{{
 			Code: "composition.load_failed", Severity: validate.SeverityError,

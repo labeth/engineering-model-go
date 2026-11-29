@@ -62,7 +62,26 @@ func EffectiveSchemaVersion(version int) (int, error) {
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL, IF-GO-PKG-MODEL, FLOW-ENGINE-INTEGRATIONS
 // TRLC-LINKS: REQ-EMG-001, REQ-EMG-044, REQ-EMG-046, REQ-EMG-049, REQ-EMG-051, REQ-EMG-053, REQ-EMG-054, REQ-EMG-094, REQ-EMG-132, REQ-EMG-212, REQ-EMG-213
 func LoadBundle(manifestPath string) (Bundle, error) {
-	manifestPath, manifest, err := loadManifest(manifestPath)
+	return loadBundle(manifestPath, false)
+}
+
+// LoadPublishedBundle is LoadBundle for the model of a published dependency
+// (a module cache entry or a workspace checkout a composition resolves): a
+// published version is immutable, so a manifest released before documents
+// were lists, with one path per kind, reads as a list of that path
+// (DocumentListManifest), permanently. The project's own manifest is read by
+// LoadBundle, which refuses that form.
+// ENGMODEL-LINKS: FU-MODEL-LOADER, FU-SYSTEM-COMPOSITION
+// TRLC-LINKS: REQ-EMG-212, REQ-EMG-243
+func LoadPublishedBundle(manifestPath string) (Bundle, error) {
+	return loadBundle(manifestPath, true)
+}
+
+// loadBundle loads a model; published reads a one-path documents entry as a
+// list.
+// TRLC-LINKS: REQ-EMG-212, REQ-EMG-213, REQ-EMG-243
+func loadBundle(manifestPath string, published bool) (Bundle, error) {
+	manifestPath, manifest, err := loadManifest(manifestPath, published)
 	if err != nil {
 		return Bundle{}, err
 	}
@@ -89,9 +108,10 @@ func LoadBundle(manifestPath string) (Bundle, error) {
 }
 
 // loadManifest resolves the manifest path and decodes the manifest at the
-// current schema version.
-// TRLC-LINKS: REQ-EMG-001, REQ-EMG-044, REQ-EMG-046, REQ-EMG-212
-func loadManifest(manifestPath string) (string, ManifestDocument, error) {
+// current schema version; a published manifest is read through
+// DocumentListManifest first.
+// TRLC-LINKS: REQ-EMG-001, REQ-EMG-044, REQ-EMG-046, REQ-EMG-212, REQ-EMG-243
+func loadManifest(manifestPath string, published bool) (string, ManifestDocument, error) {
 	if filepath.Base(filepath.Clean(manifestPath)) != "engmod.yml" {
 		return "", ManifestDocument{}, fmt.Errorf("engmod.yml is the only supported model entry point")
 	}
@@ -99,9 +119,9 @@ func loadManifest(manifestPath string) (string, ManifestDocument, error) {
 	if err != nil {
 		return "", ManifestDocument{}, fmt.Errorf("resolve manifest path: %w", err)
 	}
-	data, err := os.ReadFile(manifestPath)
+	data, err := readManifest(manifestPath, published)
 	if err != nil {
-		return "", ManifestDocument{}, fmt.Errorf("decode manifest file: read %s: %w", manifestPath, err)
+		return "", ManifestDocument{}, err
 	}
 	if err := checkDocumentLists(manifestPath, data); err != nil {
 		return "", ManifestDocument{}, fmt.Errorf("decode manifest file: %w", err)
@@ -115,6 +135,23 @@ func loadManifest(manifestPath string) (string, ManifestDocument, error) {
 		return "", ManifestDocument{}, fmt.Errorf("manifest schema: %w", err)
 	}
 	return manifestPath, manifest, nil
+}
+
+// readManifest reads the manifest file; a published one is read through
+// DocumentListManifest.
+// TRLC-LINKS: REQ-EMG-001, REQ-EMG-243
+func readManifest(manifestPath string, published bool) ([]byte, error) {
+	data, err := os.ReadFile(manifestPath)
+	if err != nil {
+		return nil, fmt.Errorf("decode manifest file: read %s: %w", manifestPath, err)
+	}
+	if !published {
+		return data, nil
+	}
+	if data, err = DocumentListManifest(data); err != nil {
+		return nil, fmt.Errorf("decode manifest file: %s: %w", manifestPath, err)
+	}
+	return data, nil
 }
 
 // documentLoader decodes the documents of a manifest from their files,

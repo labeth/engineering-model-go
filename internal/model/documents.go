@@ -138,8 +138,11 @@ type DocumentFiles map[string][]string
 // manifest directory, possibly with * ? [ ] wildcards) matches, sorted.
 type Matcher func(pattern string) ([]string, error)
 
-// DirMatcher matches patterns against the regular files below dir.
-// TRLC-LINKS: REQ-EMG-212
+// DirMatcher matches patterns against the regular files below dir. A match
+// that resolves, through a symlink, to a file outside dir is an error: a
+// model reads only its own files, as model.patch writes only them
+// (REQ-EMG-245).
+// TRLC-LINKS: REQ-EMG-212, REQ-EMG-245
 func DirMatcher(dir string) Matcher {
 	return func(pattern string) ([]string, error) {
 		matches, err := filepath.Glob(filepath.Join(dir, filepath.FromSlash(pattern)))
@@ -151,14 +154,40 @@ func DirMatcher(dir string) Matcher {
 			if info, err := os.Stat(match); err != nil || !info.Mode().IsRegular() {
 				continue
 			}
-			rel, err := filepath.Rel(dir, match)
+			rel, err := confinedRel(dir, match)
 			if err != nil {
 				return nil, err
 			}
-			out = append(out, filepath.ToSlash(rel))
+			out = append(out, rel)
 		}
 		return out, nil
 	}
+}
+
+// ErrDocumentOutsideModel is the error of a document file that resolves
+// outside the model directory.
+var ErrDocumentOutsideModel = errors.New("resolves outside the model root")
+
+// confinedRel returns the slash path of match relative to dir, or an error
+// when match resolves after symlinks to a file outside dir.
+// TRLC-LINKS: REQ-EMG-245
+func confinedRel(dir, match string) (string, error) {
+	rel, err := filepath.Rel(dir, match)
+	if err != nil {
+		return "", err
+	}
+	realDir, err := filepath.EvalSymlinks(dir)
+	if err != nil {
+		return "", err
+	}
+	resolved, err := filepath.EvalSymlinks(match)
+	if err != nil {
+		return "", err
+	}
+	if inside, err := filepath.Rel(realDir, resolved); err != nil || !filepath.IsLocal(inside) {
+		return "", fmt.Errorf("document file %s %w through a symlink; a model reads only files below its engmod.yml", filepath.ToSlash(rel), ErrDocumentOutsideModel)
+	}
+	return filepath.ToSlash(rel), nil
 }
 
 // ListMatcher matches patterns against a list of slash paths, such as the
