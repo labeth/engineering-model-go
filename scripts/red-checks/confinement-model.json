@@ -1,0 +1,10 @@
+[
+ {
+  "file": "internal/model/documents.go",
+  "find": "rel, err := confinedRel(dir, match)",
+  "replace": "rel, err := filepath.Rel(dir, match)",
+  "req": [
+   "REQ-EMG-245"
+  ]
+ }
+]

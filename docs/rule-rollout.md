@@ -26,8 +26,9 @@ convention a release follows.
    the field.
 5. **A new rank-0 code whose warning would let what it forbids pass a gate** ships enforced. List it in
    `enforcedFromStart` of `internal/validate/rollout_convention_test.go` with the reason. The only one is
-   `acceptance.actor_not_person` (ADR-EMG-230): an acceptance by an AI model, bot or agent never counts, and
-   a warning would let a PR gate honour its `acceptsFindings`.
+   `acceptance.actor_not_person` (ADR-EMG-230): an acceptance by an AI model, bot or agent is never a person's
+   decision, and a warning would leave it recorded in the model as one. `acceptsFindings` is no gate input: it
+   records, after the merge, an acceptance the owner gave where the block was raised (README, Validation).
 
 `off` is for a rule that is merged but not ready to report; it has the same one-minor limit as `warn`.
 
@@ -67,7 +68,15 @@ convention a release follows.
   `lifecycle.poam_defers_unused` and an expired item is `lifecycle.poam_overdue`, both errors: the set only
   shrinks. An item with defers and no `dueDate` or no `reason` is `lifecycle.poam_defers_undated` or
   `lifecycle.poam_defers_unreasoned` (at `warn` in v0.13, errors from v0.14).
-- The rules at `warn` in v0.13 are `lifecycle.poam_defers_undated`, `lifecycle.poam_defers_unreasoned` and
+- The rules at `warn` in v0.13 are `lifecycle.poam_defers_undated`, `lifecycle.poam_defers_unreasoned`,
   `decision.acceptance_unrecorded` (an accepted `DEC-TIER-*` or `DEC-INFO-CLASS` decision without a complete
-  `acceptedBy`; `enforce-new` from v0.14). The load errors of the split documents (ADR-EMG-212, ADR-EMG-218)
-  have no rollout: a model that does not load has no findings to stage.
+  `acceptedBy`; `enforce-new` from v0.14) and `acceptance.independence_missing` (an accepted risk or threat
+  scenario whose `acceptedBy` has no `independence`; `enforce-new` from v0.14). A requirement that tightens an
+  existing rank-0 code is a new code in rollout instead (`acceptance.independence_missing` beside
+  `risk.acceptance_unrecorded`, ADR-EMG-230): a rank-0 code cannot be staged or deferred.
+- The value checks of a field that is new in the release (the `independence` and `revision` of `acceptedBy`, an
+  actor's `kind`) need no rollout: no released model writes the field.
+- The load errors of the split documents (ADR-EMG-212, ADR-EMG-218) have no rollout for the project's own
+  manifest: a model that does not load has no findings to stage, and the fix is one edit per kind. A published
+  dependency is immutable, so a dependency manifest that names one path per kind is read as a list of that path
+  permanently (composition, the module cache, git revisions; REQ-EMG-243).

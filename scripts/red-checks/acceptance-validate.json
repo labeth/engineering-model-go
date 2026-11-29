@@ -9,8 +9,8 @@
  },
  {
   "file": "internal/validate/acceptance.go",
-  "find": "{\"independence\", blank(rec.Independence)},",
-  "replace": "{\"independence\", false},",
+  "find": "if rec == nil || blank(rec.Independence) {",
+  "replace": "if rec == nil {",
   "req": [
    "REQ-EMG-231"
   ]
@@ -41,15 +41,15 @@
  },
  {
   "file": "internal/validate/acceptance.go",
-  "find": "if reason := ActorNotPerson(rec.Actor); reason != \"\" {",
-  "replace": "if reason := ActorNotPerson(rec.Actor); false && reason != \"\" {",
+  "find": "if reason := r.NotPerson(rec.Actor); reason != \"\" {",
+  "replace": "if reason := r.NotPerson(rec.Actor); false && reason != \"\" {",
   "req": [
    "REQ-EMG-233"
   ]
  },
  {
   "file": "internal/validate/acceptance.go",
-  "find": " && ActorNotPerson(rec.Actor) == \"\"",
+  "find": " || r.NotPerson(rec.Actor) != \"\"",
   "replace": "",
   "req": [
    "REQ-EMG-233"

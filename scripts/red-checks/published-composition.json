@@ -1,0 +1,34 @@
+[
+ {
+  "file": "internal/composition/composition.go",
+  "find": "load = model.LoadPublishedCanonicalBundle",
+  "replace": "load = model.LoadCanonicalBundle",
+  "req": [
+   "REQ-EMG-243"
+  ]
+ },
+ {
+  "file": "internal/composition/composition_confinement.go",
+  "find": "if data, err = model.DocumentListManifest(data); err != nil {",
+  "replace": "if false {",
+  "req": [
+   "REQ-EMG-243"
+  ]
+ },
+ {
+  "file": "internal/model/load.go",
+  "find": "\tif !published {\n\t\treturn data, nil\n\t}",
+  "replace": "\tif true {\n\t\treturn data, nil\n\t}",
+  "req": [
+   "REQ-EMG-243"
+  ]
+ },
+ {
+  "file": "internal/composition/composition_confinement.go",
+  "find": "if errors.Is(err, model.ErrDocumentOutsideModel) {",
+  "replace": "if false && errors.Is(err, model.ErrDocumentOutsideModel) {",
+  "req": [
+   "REQ-EMG-245"
+  ]
+ }
+]

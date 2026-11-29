@@ -1,0 +1,90 @@
+[
+ {
+  "file": "internal/validate/acceptance.go",
+  "find": "\tdiags = append(diags, a.independenceDiagnostics()...)\n",
+  "replace": "",
+  "req": [
+   "REQ-EMG-238"
+  ]
+ },
+ {
+  "file": "internal/validate/rollout.go",
+  "find": "{Code: \"acceptance.independence_missing\", Maturity: MaturityWarn,",
+  "replace": "{Code: \"acceptance.independence_missing\", Maturity: MaturityEnforceNew,",
+  "req": [
+   "REQ-EMG-238"
+  ]
+ },
+ {
+  "file": "internal/model/types.go",
+  "find": "var Independences = []string{IndependenceAuthor, IndependenceOtherPerson}",
+  "replace": "var Independences = []string{IndependenceAuthor, IndependenceOtherPerson, \"same-model\", \"other-model\"}",
+  "req": [
+   "REQ-EMG-239"
+  ]
+ },
+ {
+  "file": "internal/validate/decision_acceptance.go",
+  "find": "login := strings.TrimPrefix(lower, \"@\")",
+  "replace": "login := lower",
+  "req": [
+   "REQ-EMG-240"
+  ]
+ },
+ {
+  "file": "internal/validate/decision_acceptance.go",
+  "find": "\tcase strings.HasPrefix(actor, \"@\"):\n\t\treturn \"a bot or agent account\"",
+  "replace": "\tcase false:\n\t\treturn \"a bot or agent account\"",
+  "req": [
+   "REQ-EMG-240"
+  ]
+ },
+ {
+  "file": "internal/validate/acceptance.go",
+  "find": "kind == model.ActorKindAgent || kind == model.ActorKindSystem {",
+  "replace": "false {",
+  "req": [
+   "REQ-EMG-240"
+  ]
+ },
+ {
+  "file": "internal/validate/decision_acceptance.go",
+  "find": "(isCompound(actor, words) && hasCompoundModelWord(words))",
+  "replace": "hasCompoundModelWord(words)",
+  "req": [
+   "REQ-EMG-240"
+  ]
+ },
+ {
+  "file": "internal/validate/decision_acceptance.go",
+  "find": "\"qwen\", \"cursor\",",
+  "replace": "\"cursor\",",
+  "req": [
+   "REQ-EMG-240"
+  ]
+ },
+ {
+  "file": "internal/validate/acceptance.go",
+  "find": "if len(risk.AcceptsFindings) > 0 && blank(rec.Revision) {",
+  "replace": "if false {",
+  "req": [
+   "REQ-EMG-241"
+  ]
+ },
+ {
+  "file": "internal/validate/acceptance.go",
+  "find": "return owner == \"\" || owner == strings.TrimSpace(rec.Actor)",
+  "replace": "return len(owner) >= 0",
+  "req": [
+   "REQ-EMG-241"
+  ]
+ },
+ {
+  "file": "internal/validate/acceptance.go",
+  "find": "return r.recordResolves(r.decisions[ref].AcceptedBy, seen)",
+  "replace": "return len(seen) > 0",
+  "req": [
+   "REQ-EMG-241"
+  ]
+ }
+]

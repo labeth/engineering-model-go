@@ -626,6 +626,12 @@ package 'engineering-model-go' {
     attribute 'ADR-EMG-230';
 
     @EngineeringElement {
+        sourceId = "ADR-EMG-238";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-238';
+
+    @EngineeringElement {
         sourceId = "AV-COMPOSED-MODEL-CONTENT";
         conceptKind = "engineering_extension";
     }
@@ -2222,6 +2228,12 @@ package 'engineering-model-go' {
     attribute 'DEC-HEALTH-BASELINE';
 
     @EngineeringElement {
+        sourceId = "DEC-HEALTH-HUMAN-REVIEW-2026-11-27";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'DEC-HEALTH-HUMAN-REVIEW-2026-11-27';
+
+    @EngineeringElement {
         sourceId = "DEC-TIER-OPERATIONAL";
         conceptKind = "engineering_extension";
     }
@@ -2565,10 +2577,10 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-03758739C61FBDFA";
+        sourceId = "EVIDENCE-057FC85F7E0D3804";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-03758739C61FBDFA';
+    attribute 'EVIDENCE-057FC85F7E0D3804';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-139EC30ED19D5D0E";
@@ -2577,40 +2589,70 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-139EC30ED19D5D0E';
 
     @EngineeringElement {
+        sourceId = "EVIDENCE-1ECB422463375BDE";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-1ECB422463375BDE';
+
+    @EngineeringElement {
         sourceId = "EVIDENCE-1F759AEA9CF11C3A";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-1F759AEA9CF11C3A';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-40EB3F8D004E3DF8";
+        sourceId = "EVIDENCE-295E49F9B4C23ECE";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-40EB3F8D004E3DF8';
+    attribute 'EVIDENCE-295E49F9B4C23ECE';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-43B6184BF8DE5E9F";
+        sourceId = "EVIDENCE-29FE12AF014B340B";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-43B6184BF8DE5E9F';
+    attribute 'EVIDENCE-29FE12AF014B340B';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-5EE38555C003B5C1";
+        sourceId = "EVIDENCE-3F590321E506801C";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-5EE38555C003B5C1';
+    attribute 'EVIDENCE-3F590321E506801C';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-703C9B14599B7165";
+        sourceId = "EVIDENCE-421A90CB58BA84AE";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-703C9B14599B7165';
+    attribute 'EVIDENCE-421A90CB58BA84AE';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-725B15125C07AEF5";
+        sourceId = "EVIDENCE-5279F4A0B56008BC";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-725B15125C07AEF5';
+    attribute 'EVIDENCE-5279F4A0B56008BC';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-5737A7EFE782046F";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-5737A7EFE782046F';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-5B74C1DE316ACC4D";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-5B74C1DE316ACC4D';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-5D8FC0D996867254";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-5D8FC0D996867254';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-719F0CB8F18FAD1C";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-719F0CB8F18FAD1C';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-73A27A3950E0B1C9";
@@ -2619,58 +2661,40 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-73A27A3950E0B1C9';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-780029A25582C103";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-780029A25582C103';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-785435EA6C3FA885";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-785435EA6C3FA885';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-7B359CE0EBBAA845";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-7B359CE0EBBAA845';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-7BCB58B049112FF6";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-7BCB58B049112FF6';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-86534EAF0B866FF8";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-86534EAF0B866FF8';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-94C1E990F59187C8";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-94C1E990F59187C8';
-
-    @EngineeringElement {
         sourceId = "EVIDENCE-95186CA263D4A74D";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-95186CA263D4A74D';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-A755D795A790DDDB";
+        sourceId = "EVIDENCE-A6CC7B09017D5F00";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-A755D795A790DDDB';
+    attribute 'EVIDENCE-A6CC7B09017D5F00';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-BB4E54DC3575C2A8";
+        sourceId = "EVIDENCE-AEC56545F5B16D41";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-BB4E54DC3575C2A8';
+    attribute 'EVIDENCE-AEC56545F5B16D41';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-B15E586AE5DD590F";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-B15E586AE5DD590F';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-B8F6700A5D8716A9";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-B8F6700A5D8716A9';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-CAAE3859A6754F27";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-CAAE3859A6754F27';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-D1A0C0EF613B1206";
@@ -2679,22 +2703,10 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-D1A0C0EF613B1206';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-D356ACB215A4C41E";
+        sourceId = "EVIDENCE-D410F64456AD8933";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-D356ACB215A4C41E';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-DE7611E218EDC3FB";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-DE7611E218EDC3FB';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-DF786B86FD0C4795";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-DF786B86FD0C4795';
+    attribute 'EVIDENCE-D410F64456AD8933';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-E4E9DF285AEBDD56";
@@ -2703,10 +2715,10 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-E4E9DF285AEBDD56';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-E7E572C202CD7329";
+        sourceId = "EVIDENCE-ED069ABB5E05021B";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-E7E572C202CD7329';
+    attribute 'EVIDENCE-ED069ABB5E05021B';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-EF5710F27BBD8EC7";
@@ -2715,16 +2727,22 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-EF5710F27BBD8EC7';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-FA3941B5C5E1E07C";
+        sourceId = "EVIDENCE-F1C61836C9CDBF55";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-FA3941B5C5E1E07C';
+    attribute 'EVIDENCE-F1C61836C9CDBF55';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-FB2594F142C7A666";
+        sourceId = "EVIDENCE-F86FBFEE11733C8A";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-FB2594F142C7A666';
+    attribute 'EVIDENCE-F86FBFEE11733C8A';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-FD92B925F95CA03A";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-FD92B925F95CA03A';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-FEACEF702B8F0028";
@@ -3831,6 +3849,12 @@ package 'engineering-model-go' {
         conceptKind = "engineering_extension";
     }
     attribute 'POAM-CONSISTENCY-MODEL-ONLY';
+
+    @EngineeringElement {
+        sourceId = "POAM-HUMAN-REVIEW-2026-11-27";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'POAM-HUMAN-REVIEW-2026-11-27';
 
     @EngineeringElement {
         sourceId = "POAM-MCP-PATH-FUZZING";
@@ -5953,7 +5977,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-230' {
         attribute 'text' : 'String' = "The engineering model go shall accept an acceptance record with actor, date, statement, decision reference, role, revision and independence on every decision, risk and threat scenario.";
-        attribute 'notes' : 'String' = "ADR-EMG-230. One record type, model.AcceptanceRecord (CUE #AcceptanceRecord in common.cue), is the acceptedBy of a decision (new), a risk and a threat scenario. actor is the person who accepted: an ACT-* actor of the model, an @login or a name, never an AI model or agent (REQ-EMG-233). role is the RAPID or life-cycle role the acceptance was given in (free text, for example decide or owner) and revision the full git commit or tree SHA it applies to; both are optional, revision is required by REQ-EMG-234. independence is required (REQ-EMG-231). The authoring contract lists decision acceptedBy as an object of acceptanceRecord, risk acceptsFindings as list<string>, the role, revision and independence fields and the enum acceptanceRecord.independence. MCP model.entity (REQ-EMG-235) and the AsciiDoc documents (REQ-EMG-236) show the record. The owner: \"yes do 1 2 and 3\" (1: approval records tied to a revision).";
+        attribute 'notes' : 'String' = "ADR-EMG-230. One record type, model.AcceptanceRecord (CUE #AcceptanceRecord in common.cue), is the acceptedBy of a decision (new), a risk and a threat scenario. actor is the person who accepted: an ACT-* actor of the model, an @login or a name, never an AI model or agent (REQ-EMG-233). role is the RAPID or life-cycle role the acceptance was given in (free text, for example decide or owner) and revision the full git commit or tree SHA it applies to; both are optional, revision is required by REQ-EMG-234. independence is required (REQ-EMG-231, REQ-EMG-238) and is author or other-person (REQ-EMG-239). The authoring contract lists decision acceptedBy as an object of acceptanceRecord, risk acceptsFindings as list<string>, the role, revision and independence fields and the enum acceptanceRecord.independence. MCP model.entity (REQ-EMG-235) and the AsciiDoc documents (REQ-EMG-236) show the record. The owner: \"yes do 1 2 and 3\" (1: approval records tied to a revision).";
     }
 
     @EngineeringElement {
@@ -5962,7 +5986,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-231' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each acceptance record without a valid independence or with a revision that is no full git object name.";
-        attribute 'notes' : 'String' = "ADR-EMG-230. independence says how far the acceptance is from the author of what it accepts: author (the accepting person wrote it), same-model (an AI model wrote it and only that model checked it), other-model (another model checked it), other-person (a person other than its author accepts it); the values are those of the engineering-flow approval line. It is required: a record without it is incomplete, so an accepted risk or threat scenario is risk.acceptance_unrecorded naming independence and an accepted DEC-TIER-* or DEC-INFO-CLASS decision decision.acceptance_unrecorded (REQ-EMG-232). Another value, and a revision that is not 40 or 64 lowercase hexadecimal digits (an abbreviated SHA can become ambiguous and a policy compares it exactly), is model.invalid_acceptance (error) at the field; AcceptanceRefs.Resolves is false for such a record, so the Gemara policy does not list the risk as accepted.";
+        attribute 'notes' : 'String' = "ADR-EMG-230, ADR-EMG-238. independence says how far the accepting person is from the author of what they accept: author (the accepting person wrote it) or other-person (a person other than its author accepts it). same-model and other-model, the review values of an approval line, describe a check by an AI model and are no acceptance (REQ-EMG-239). It is required: a record without it is incomplete, so an accepted risk or threat scenario is acceptance.independence_missing (REQ-EMG-238, in rollout) and an accepted DEC-TIER-* or DEC-INFO-CLASS decision decision.acceptance_unrecorded (REQ-EMG-232). Another value, and a revision that is not 40 or 64 lowercase hexadecimal digits (an abbreviated SHA can become ambiguous and a policy compares it exactly), is model.invalid_acceptance (error) at the field; AcceptanceRefs.Resolves is false for such a record, so the Gemara policy does not list the risk as accepted.";
     }
 
     @EngineeringElement {
@@ -5971,7 +5995,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-232' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall warn at each accepted tier or information class decision that lacks a complete acceptance record.";
-        attribute 'notes' : 'String' = "ADR-EMG-230. decision.acceptance_unrecorded (warning) at decisions[i].acceptedBy of a decision with status accepted whose ID is DEC-TIER-* or DEC-INFO-CLASS (or DEC-INFO-CLASS-*) and whose acceptedBy is missing or lacks actor, date, statement or decisionRef, or independence; the message names the missing parts and says the actor is a person. Other decisions are not asked, but the fields of any decision acceptedBy are checked as for risks (model.invalid_acceptance, acceptance.actor_not_person). It is a warning for now: the rule maturity that makes a new rule an error at the tiers that need it lands on another branch, and lifecycle.raise can raise it today. engineering-flow init writes the record of the tier decision with actor the --owner answer and statement \"tier answered at init\".";
+        attribute 'notes' : 'String' = "ADR-EMG-230. decision.acceptance_unrecorded (warning) at decisions[i].acceptedBy of a decision with status accepted whose ID is DEC-TIER-* or DEC-INFO-CLASS (or DEC-INFO-CLASS-*) and whose acceptedBy is missing or lacks actor, date, statement or decisionRef, or independence; the message names the missing parts and says the actor is a person. Other decisions are not asked, but the fields of any decision acceptedBy are checked as for risks (model.invalid_acceptance, acceptance.actor_not_person). It is a warning in v0.13: the rule is at warn in the rollout table (ADR-EMG-095) and goes to enforce-new in v0.14; lifecycle.raise can raise it today. A consumer that creates a project may record the tier decision with the acceptance of the person who answered the tier question (their @login, the date and their words); the engine checks the record, it does not write it, and no tool may write it for the person (REQ-EMG-242).";
     }
 
     @EngineeringElement {
@@ -5989,7 +6013,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-234' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each accepted risk that accepts blocking findings without the revision it accepts them for.";
-        attribute 'notes' : 'String' = "ADR-EMG-230. The owner: \"i shall be able to take risk decisions around blocks like review for things\". A risk lists in acceptsFindings the blocking findings it accepts, by code (an engine diagnostic code or an engineering-flow policy code such as a missing human review or a pull request over its size limit); its acceptedBy.revision is then required, because the acceptance holds for that one revision only (the PR policy of engineering-flow reads acceptsFindings, acceptedBy.revision, acceptedBy.independence and acceptedBy.actor and clears a block only for a matching code at the head or tree SHA). An accepted risk with acceptsFindings and no revision is risk.acceptance_unrecorded naming revision (error). The engine does not check the codes: they belong to the policy that reads them. The existing risk acceptance (status accepted or response accept, complete acceptedBy, owner) covered who and when but not which block nor which revision; acceptsFindings and revision are the smallest addition.";
+        attribute 'notes' : 'String' = "ADR-EMG-230. The owner: \"i shall be able to take risk decisions around blocks like review for things\". A risk lists in acceptsFindings the blocking findings it accepts, by code (an engine diagnostic code or an engineering-flow policy code such as a missing human review or a pull request over its size limit); its acceptedBy.revision is then required, because the acceptance holds for that one revision only. acceptsFindings is a record written after the fact: the owner accepted the block where it was raised (for example in the pull request), revision is the head they accepted and the review of the change that adds the record is the evidence. It is not an input that a gate reads to clear a block on the revision it evaluates, which cannot name itself (ADR-EMG-238). An accepted risk with acceptsFindings and no revision is risk.acceptance_unrecorded naming revision (error). The engine does not check the codes: they belong to the policy that reads them. The existing risk acceptance (status accepted or response accept, complete acceptedBy, owner) covered who and when but not which block nor which revision; acceptsFindings and revision are the smallest addition.";
     }
 
     @EngineeringElement {
@@ -6017,6 +6041,78 @@ package 'engineering-model-go' {
     requirement def 'REQ-EMG-237' {
         attribute 'text' : 'String' = "The engineering model go shall provide no compatibility path for a removed model form.";
         attribute 'notes' : 'String' = "ADR-EMG-230. The owner: \"do not make things backwards compatible\". A compatibility path is a name, a warning or a code path kept only for a removed form. Removed with this requirement: the State alias of MachineState in internal/model and in the root package (behavior.states was removed in v0.11.0, ADR-EMG-038; use MachineState), the engws bump warning for a consumer whose check pins an engine below v0.10.0 (every supported engine reads lifecycle; engine.pin_outdated already asks for the current pin) and the comments that still described a deprecated contract ref as read for one release. The loader rejections of removed fields (load.go, removed_fields.go) stay: they are errors that name the new form, not compatibility.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-238";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-238' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each accepted risk or threat scenario whose acceptance record has no independence.";
+        attribute 'notes' : 'String' = "ADR-EMG-230, ADR-EMG-095, ADR-EMG-238. acceptance.independence_missing (an error, in rollout at warn since v0.13, enforce-new from v0.14) at acceptedBy.independence of a risk with status accepted or response accept, or a threat scenario with status accepted, whose acceptedBy is set and has no independence. It replaces the tightening of risk.acceptance_unrecorded: that code is rank 0 (an error at every tier that no POA&M item defers), so asking it for independence would have turned every accepted risk of an existing model red at the engine bump, against the release convention of ADR-EMG-095 (a new rule that can fire on an existing model ships at warn for one minor release). The owner approved the staged rollout; it is rollout, not compatibility (\"do not make things backwards compatible\"). risk.acceptance_unrecorded keeps actor, date, statement or decisionRef, and revision for acceptsFindings. A record without independence does not resolve (REQ-EMG-241), so the Gemara policy and the accepted scopes do not count it meanwhile. decision.acceptance_unrecorded keeps independence among its missing parts (it is at warn itself).";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-239";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-239' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall reject each acceptance record whose independence is not the independence of a person.";
+        attribute 'notes' : 'String' = "ADR-EMG-238. An acceptance is a person's, so acceptedBy.independence is author (the accepting person wrote what they accept) or other-person (a person other than its author accepts it). same-model and other-model are values of a review line: they describe a check by an AI model and are model.invalid_acceptance at acceptedBy.independence, with a message that says so, at every tier (rank 0, model.invalid_*). The field is new in v0.13, so no released model writes it and the check needs no rollout. model.Independences and the authoring contract enum acceptanceRecord.independence are author and other-person.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-240";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-240' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall reject each acceptance record whose actor is an actor of kind agent or system.";
+        attribute 'notes' : 'String' = "ADR-EMG-238, extends REQ-EMG-233. An architecture actor takes an optional kind: person (a person or a role people hold), agent (an AI model, agent or bot) or system (a pipeline, service or other automation). acceptance.actor_not_person is reported for an ACT-* actor of kind agent or system and for an ACT-* actor whose name names an agent or automation (AI Agent, CI Pipeline); a kind of person cannot clear an ID or a name that names an agent. ActorNotPerson also strips @ before the lookup of the engineering-flow agent names (@ef-implementer), names an @login or ACT-* ID with the word bot, agent, ai, llm, assistant, automation or pipeline (@ci-bot, @deploy-agent), the model and assistant names qwen, cursor, windsurf, aider and openhands, and the o-series ids o1 to o9; devin, kimi and assistant, which are also people's names or common words, name a model only in a compound written without spaces (devin-ai, kimi-k2), never as a name (Devin Miller) or a plain login (@devin). Homoglyphs are not normalised (no Unicode normalisation dependency); an impersonating spelling stays the reviewer's finding.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-241";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-241' {
+        attribute 'text' : 'String' = "The engineering model go shall count a risk as accepted only when its owner accepted it with a complete acceptance record that resolves.";
+        attribute 'notes' : 'String' = "ADR-EMG-238. AcceptanceRefs.Resolves takes the risk: its acceptedBy is complete (independence included), every field resolves and the actor is a person (REQ-EMG-240); a risk with acceptsFindings has a revision; a risk with an owner was accepted by that owner (the actor is the owner); and a decisionRef counts only when that decision has its own acceptedBy that resolves the same way, followed through further decisionRefs, a cycle resolving nothing. The Gemara policy (risks.accepted), the accepted scopes and the accepted dependencies of the tier policy (AcceptedRiskScopes, AcceptedRiskDependencies) read it, so they count no acceptance validation would not. risk.acceptance_not_owner stays a warning: a risk accepted by another actor is reported but does not count.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-242";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-242' {
+        attribute 'text' : 'String' = "While mcp server is enabled, when mcp tool call is received, the engineering model go shall refuse each model entity edit that records an acceptance.";
+        attribute 'notes' : 'String' = "ADR-EMG-238. A person records an acceptance; a tool never writes one for them. model.patch refuses, as a tool error and also as a dry run, a set, append or remove under acceptedBy (a nested field or the whole record), a value that carries an acceptedBy key at any depth, and setting status to accepted or response to accept on a risk, threat scenario or decision of the loaded model (compared trimmed and case-insensitively). unset of acceptedBy is allowed: it withdraws a claim. The README example that set acceptedBy.statement is removed, and the tool description no longer suggests it.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-243";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-243' {
+        attribute 'text' : 'String' = "Where system composition is enabled, when generation run is requested, the engineering model go shall read each dependency manifest that names one path per document as a list of that path.";
+        attribute 'notes' : 'String' = "ADR-EMG-212. A published version is immutable: a dependency released before documents were lists names one path per kind and cannot be republished. The composition loads every dependency (module cache entry, OCI fetch or workspace replacement) with LoadPublishedCanonicalBundle, which reads the manifest through DocumentListManifest, permanently, like the git revision reads of REQ-EMG-216; the dependency confinement reads it the same way, so a one-path entry is confined like a list entry. The project's own manifest is still refused in that form with the fix (no backwards compatibility: \"do not make things backwards compatible\").";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-244";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-244' {
+        attribute 'text' : 'String' = "The engineering model go shall run each git call that reads a model at a git revision in a hardened environment.";
+        attribute 'notes' : 'String' = "Security review M6 of the integration of 2026-11-27. internal/gitmodel (contract-diff, model-diff, normalize --ref, release-check, LoadBundleAtRef, CheckoutAtRef) gets the hardening of the health git reader (REQ-EMG-156, internal/health/git.go, which gitmodel cannot import by the layering rules): no shell; an environment of PATH, HOME, LANG, LC_ALL and TMPDIR (and SYSTEMROOT, COMSPEC, TEMP, TMP on Windows) with GIT_OPTIONAL_LOCKS=0, GIT_CONFIG_GLOBAL=/dev/null and GIT_CONFIG_NOSYSTEM=1, so no token or GIT_* override of the caller and no user or system configuration reaches git; -c core.hooksPath=/dev/null, core.fsmonitor=false and log.showsignature=false on every call; a 30 second bound for a call that returns output and 5 minutes for git archive; stdout bounded at 64 MiB and the stderr kept for a message at 64 KiB.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-245";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-245' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall refuse each document file that resolves outside the model root.";
+        attribute 'notes' : 'String' = "Security review M7 of the integration of 2026-11-27. DirMatcher, which matches the documents entries against the files below the manifest directory, resolves the symlinks of each match and refuses a file that resolves outside that directory (ErrDocumentOutsideModel, resolves outside the model root), as model.patch already refuses to write one (REQ-EMG-113). A pattern that leaves the directory lexically was already refused (REQ-EMG-212); a symlink to a file inside the model loads. The composition reports such a dependency file as composition.dependency_path_escape (REQ-EMG-049).";
     }
 
     @EngineeringElement {

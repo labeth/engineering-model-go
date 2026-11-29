@@ -1,0 +1,26 @@
+[
+ {
+  "file": "internal/mcp/patch.go",
+  "find": "if err := s.acceptanceWriteProblem(req); err != nil {",
+  "replace": "if err := s.acceptanceWriteProblem(req); false && err != nil {",
+  "req": [
+   "REQ-EMG-242"
+  ]
+ },
+ {
+  "file": "internal/mcp/patch_acceptance.go",
+  "find": "if kind != \"\" && setsAccepted(op) {",
+  "replace": "if kind != \"\" && false && setsAccepted(op) {",
+  "req": [
+   "REQ-EMG-242"
+  ]
+ },
+ {
+  "file": "internal/mcp/patch_acceptance.go",
+  "find": "return strings.EqualFold(op.path[0], acceptanceField) || carriesAcceptance(op.value)",
+  "replace": "return strings.EqualFold(op.path[0], acceptanceField)",
+  "req": [
+   "REQ-EMG-242"
+  ]
+ }
+]

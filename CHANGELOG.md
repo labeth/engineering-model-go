@@ -24,21 +24,44 @@ semantic versioning.
 - **`lifecycle.poam_defers_undated` and `lifecycle.poam_defers_unreasoned`** (new, in rollout at `warn` in this release,
   errors at every tier from v0.14): an open POA&M item with defers and no `dueDate`, or no `reason`. A POA&M item has a new
   field `reason`: why the deferred findings are accepted until the `dueDate`. Set both.
+- **`acceptance.independence_missing`** (new, in rollout at `warn` in this release, `enforce-new` from v0.14): the
+  `acceptedBy` of an accepted risk or threat scenario has no `independence`. Add `independence: author` (the person who
+  accepted wrote what they accept) or `independence: other-person`, or defer an existing finding with a POA&M item before
+  v0.14. The rank-0 `risk.acceptance_unrecorded` does not ask for it, so an existing accepted risk is not an error at once.
+- **An architecture actor takes an optional `kind`**: `person`, `agent` or `system`. An acceptance by an `ACT-*` actor of kind
+  `agent` or `system` is `acceptance.actor_not_person`.
+- **Published dependency manifests are read as published** (REQ-EMG-243). The composition reads every dependency (OCI fetch,
+  module cache, workspace replacement) with `LoadPublishedBundle` / `LoadPublishedCanonicalBundle`: a dependency released
+  before documents were lists names one path per kind and still composes, permanently, because a published version is
+  immutable. The dependency confinement reads such an entry the same way. Only a project's own `engmod.yml` must write lists.
 
 ### Changed
 
-- **Breaking: acceptance records name a person, an independence and a revision (ADR-EMG-230, REQ-EMG-230 to 236).** `acceptedBy`
-  (`AcceptanceRecord`) gains `independence` (required: `author`, `same-model`, `other-model` or `other-person`, the values of the
-  engineering-flow approval line), `role` and `revision` (a full 40 or 64 hexadecimal git commit or tree SHA). Every accepted risk
-  and threat scenario must add `independence`, or it is `risk.acceptance_unrecorded`. An invalid `independence` or `revision` is
-  `model.invalid_acceptance`. `actor` is the person who accepted (an `ACT-*` actor, an `@login` or a name): an AI model id, a
-  provider/model form, a bot account or an agent is the new rank-0 error `acceptance.actor_not_person`. It is enforced from this
-  release, with no `warn` stage: an acceptance by an AI model or agent never counts, and a warning would let it pass a PR gate.
+- **Breaking: acceptance records name a person, an independence and a revision (ADR-EMG-230, ADR-EMG-238, REQ-EMG-230 to 245).**
+  `acceptedBy` (`AcceptanceRecord`) gains `independence` (required: `author` or `other-person`, the values of a person on an
+  approval line; the review values `same-model` and `other-model` are `model.invalid_acceptance` in an acceptance), `role` and
+  `revision` (a full 40 or 64 hexadecimal git commit or tree SHA). Every accepted risk and threat scenario must add
+  `independence` (`acceptance.independence_missing`, at `warn` in this release). An invalid `independence` or `revision` is
+  `model.invalid_acceptance`. `actor` is the person who accepted (an `ACT-*` actor, an `@login` or a name): an AI model id
+  (also `qwen*`, `cursor`, `o3`, `devin-ai`, `kimi-k2`), a provider/model form, a bot account or an `@login` with a bot or agent
+  word (`@ci-bot`), an engineering-flow agent (also written `@ef-implementer`), an agent actor ID or an `ACT-*` actor of kind
+  `agent` or `system` is the new rank-0 error `acceptance.actor_not_person`. It is enforced from this release, with no `warn`
+  stage: an acceptance by an AI model, bot or agent is never a person's decision, and a warning would leave it recorded as one.
+- **Breaking: an acceptance counts only when it can be relied on.** `AcceptanceRefs.Resolves` takes the risk: a risk with an
+  `owner` counts only when the owner accepted it, a risk with `acceptsFindings` only with a `revision`, and a `decisionRef` only
+  through a decision whose own `acceptedBy` resolves. The Gemara policy (`risks.accepted`) and the accepted scopes and
+  dependencies of the tier policy read it.
+- **`model.patch` never records an acceptance**: it refuses a `set`, `append` or `remove` under `acceptedBy`, a value that
+  carries one, and `status: accepted` or `response: accept` on a risk, threat scenario or decision (a person records an
+  acceptance themselves). `unset` of `acceptedBy` is allowed.
 - **Decisions take `acceptedBy`.** An accepted `DEC-TIER-*` or `DEC-INFO-CLASS` decision without a complete record is the new
   warning `decision.acceptance_unrecorded`, in rollout at `warn` in this release (ADR-EMG-095, `RuleRollouts()`) and at
-  `enforce-new` from v0.14; `lifecycle.raise` can raise it now. engineering-flow init writes it for the tier decision.
-- **A risk can accept blocking findings.** `acceptsFindings` lists the codes of the blocks the owner accepts as the risk (for
-  example a missing human review); the acceptance holds for `acceptedBy.revision` only, which is then required.
+  `enforce-new` from v0.14; `lifecycle.raise` can raise it now. A tool that creates a project may record the acceptance of
+  the person who answered the tier question; the engine checks the record and writes none.
+- **A risk can record an accepted block.** `acceptsFindings` lists the codes of the blocks the owner accepted as the risk (for
+  example a missing human review); the acceptance holds for `acceptedBy.revision` only, which is then required. It is a record
+  written after the merge of an acceptance the owner gave where the block was raised (the revision is the head they accepted,
+  the review of the change that adds it is the evidence), not an input a gate reads: a revision cannot name itself.
 - MCP `model.entity` returns decisions by ID with their record; `DECISIONS.adoc` shows `Accepted by` and `Acceptance statement`, and
   the architecture document a `Risk Acceptance` table.
 - **Breaking: removed compatibility shims (REQ-EMG-237).** The `State` alias of `MachineState` is gone from `internal/model` and the root
@@ -84,8 +107,15 @@ semantic versioning.
   `rules.ruleRollouts`, the `maturity` and `location` of a diagnostic in rollout, the stable-location `path` and any-entity
   `ref` of a POA&M defers entry (exact code and a location, no pattern), the POA&M `reason`, and
   `lifecycle.poam_defers_undated` and `lifecycle.poam_defers_unreasoned` (ADR-EMG-095); and adds `independence`, `role` and
-  `revision` of `acceptedBy`, `acceptedBy` of a decision, `acceptsFindings` of a risk, `decision.acceptance_unrecorded` and
-  `acceptance.actor_not_person` (ADR-EMG-230). The `State` alias is gone.
+  `revision` of `acceptedBy` (`independence`: `author` or `other-person`), `acceptedBy` of a decision, `acceptsFindings` of a
+  risk, `decision.acceptance_unrecorded`, `acceptance.independence_missing` and `acceptance.actor_not_person` (ADR-EMG-230), and
+  the `kind` of an actor (ADR-EMG-238). The `State` alias is gone.
+
+- **A document file must stay inside the model root**: a document file that resolves outside the directory of `engmod.yml`
+  through a symlink is a load error (`resolves outside the model root`), as `model.patch` already refused to write one.
+- **The git reads of a model at a revision are hardened** like the health git reader (`contract-diff`, `model-diff`,
+  `normalize --ref`, `release-check`): an allow-listed environment with the user and system git configuration off, the
+  repository's hooks, fsmonitor and signature display off, a time bound and an output bound.
 
 - **The CUE schema has one file per model document** (`internal/model/schema/`): `manifest.cue` (engmod.yml), `workspace.cue`
   (engmod.work.yml), `catalog.cue`, `requirements.cue`, `architecture.cue`, `behavior.cue`, `assurance.cue`, `compliance.cue`,

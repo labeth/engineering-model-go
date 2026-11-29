@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Red checks of the Go API requirements REQ-EMG-189 to REQ-EMG-206 (the facade of ADR-EMG-079 to 081), of REQ-EMG-211
 # (every file of this repository scores 10.0), of REQ-EMG-212 to REQ-EMG-218 (documents split over files), of
-# REQ-EMG-220 to REQ-EMG-225 (rule rollout, ADR-EMG-095) and of the acceptance records REQ-EMG-230 to REQ-EMG-237
-# (ADR-EMG-230).
+# REQ-EMG-220 to REQ-EMG-225 (rule rollout, ADR-EMG-095), of the acceptance records REQ-EMG-230 to REQ-EMG-237
+# (ADR-EMG-230) and of the integration fixes REQ-EMG-238 to REQ-EMG-245 (ADR-EMG-238, ADR-EMG-212).
 #
 # Every file here is a list of mutations of the engine's own source for red-check.mjs of engineering-flow: the
 # requirement the mutation is evidence for, the file, the text to find and the text to put in its place. A mutation is
@@ -48,4 +48,11 @@ check acceptance-validate.json ./internal/validate -run 'TestAuthoringContractSh
 check acceptance-mcp.json ./internal/mcp -run 'TestModelEntityShowsAcceptanceRecords'
 check acceptance-asciidoc.json ./internal/asciidoc -run 'TestDecisionRecordsShowAcceptedBy|TestGemaraChapterShowsRiskAcceptance|TestArchitectureDocumentShowsRiskAcceptance'
 check acceptance-model.json ./internal/model -run 'TestNoStateAliasRemains'
+# REQ-EMG-238 to REQ-EMG-245: the staged independence rule, a person's independence and actor, the acceptances that count, no
+# tool writes an acceptance, published dependency manifests, hardened git reads and document files inside the model root.
+check acceptance-fixes-validate.json ./internal/validate -run 'TestAcceptanceRecordNeedsIndependenceAndAFullRevision|TestAcceptanceIndependenceIsAPersons|TestActorNotPersonNamesAgentLoginsAndNewerModels|TestActorKindDecidesWhetherAnActorIsAPerson|TestRiskAcceptanceCountsOnlyWhenItCanBeReliedOn|TestAuthoringRulesListTheRollouts'
+check acceptance-fixes-mcp.json ./internal/mcp -run 'TestModelPatchNeverRecordsAnAcceptance'
+check published-composition.json ./internal/composition -run 'TestPublished|TestWorkspaceReplacementSymlinkedDocumentIsConfined'
+check confinement-model.json ./internal/model -run 'TestDocumentFilesAreReadOnlyInsideTheModel'
+check gitmodel-hardening.json ./internal/gitmodel -run 'TestGitCallsAreHardened'
 exit $status
