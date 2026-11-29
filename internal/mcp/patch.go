@@ -9,7 +9,8 @@ package mcp
 // result is valid, the document is one the manifest lists and it resolves
 // inside the model root (decision ADR-EMG-029). It is the MCP server's one
 // writing tool; the requirement link file is not one of its documents (its
-// write path is engws review-links, D14).
+// write path is engws review-links, D14). It never writes an acceptance
+// record or an accepted status (patch_acceptance.go, ADR-EMG-238).
 
 import (
 	"bytes"
@@ -47,7 +48,7 @@ func patchInputSchema() map[string]any {
 		"properties": map[string]any{
 			"document": map[string]any{"type": "string", "description": "manifest document key (catalog, requirements, architecture, behavior, assurance, compliance, views, decisions, aviation, reqLinks) or its path"},
 			"id":       map[string]any{"type": "string", "description": "stable ID of the entity to edit (any list item with that id in the document, nested ones such as flow steps included)"},
-			"set":      fieldMap("field path (dotted for nested fields, e.g. acceptedBy.statement) to its new value: string, boolean, number, list or object; a missing field or mapping is added", map[string]any{"type": []string{"string", "boolean", "number", "array", "object"}}),
+			"set":      fieldMap("field path (dotted for nested fields, e.g. owner or evidence.path) to its new value; acceptedBy and an accepted status of a risk, threat scenario or decision are refused (a person records an acceptance): string, boolean, number, list or object; a missing field or mapping is added", map[string]any{"type": []string{"string", "boolean", "number", "array", "object"}}),
 			"unset":    map[string]any{"type": "array", "description": "field paths to remove", "items": field},
 			"append":   fieldMap("list field path to one item or a list of items to append; a missing list is created", map[string]any{"type": []string{"string", "boolean", "number", "array", "object"}}),
 			"remove":   fieldMap("list field path to one value or a list of values to remove: a scalar item, or an object item by its id", map[string]any{"type": []string{"string", "boolean", "number", "array"}}),
@@ -118,7 +119,7 @@ func patchFieldPath(op, field string) ([]string, error) {
 	segments := strings.Split(field, ".")
 	for _, s := range segments {
 		if !patchFieldSegment.MatchString(s) {
-			return nil, fmt.Errorf("model.patch %s field %q is not a dotted field path (letters, digits and _, e.g. acceptedBy.statement)", op, field)
+			return nil, fmt.Errorf("model.patch %s field %q is not a dotted field path (letters, digits and _, e.g. evidence.path)", op, field)
 		}
 	}
 	if segments[0] == "id" && (op == "set" || op == "unset") {
@@ -335,13 +336,17 @@ func patchDocumentRel(documents modelDocuments, at patchDocument) (string, error
 }
 
 // modelPatch edits one entity, validates the result like model.diagnose and,
-// with write, writes a valid result atomically.
-// TRLC-LINKS: REQ-EMG-113
+// with write, writes a valid result atomically. It never records an
+// acceptance (acceptanceWriteProblem).
+// TRLC-LINKS: REQ-EMG-113, REQ-EMG-242
 // ENGMODEL-LINKS: FU-MCP-SERVER, DO-MCP-TOOL-RESULT, CTRL-MCP-PATH-BOUNDARY, CTRL-REPO-LOCAL-WRITES, FU-VALIDATION-ENGINE
 // ENGMODEL-LINKS: TR-MCP-MODEL-FILE-CHANGES
 func (s *Server) modelPatch(args map[string]any) (map[string]any, error) {
 	req, err := parsePatchRequest(args)
 	if err != nil {
+		return nil, err
+	}
+	if err := s.acceptanceWriteProblem(req); err != nil {
 		return nil, err
 	}
 	target, err := s.loadPatchTarget(req.document, req.id)

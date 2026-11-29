@@ -2,6 +2,7 @@
 package mcp
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -213,4 +214,41 @@ func firstID(t *testing.T, doc, marker string) string {
 	}
 	id, _, _ := strings.Cut(rest[j+4:], "\n")
 	return strings.TrimSpace(id)
+}
+
+// model.patch never records an acceptance: a set, append or remove under
+// acceptedBy (nested or whole, of a risk or a decision), a value that
+// carries an acceptedBy, and setting status accepted or response accept on a
+// risk, a threat scenario or a decision are tool errors that write nothing,
+// also as a dry run. Unsetting acceptedBy and another status are allowed.
+// Mutation: not calling acceptanceWriteProblem in modelPatch lets every case
+// through; not checking the accepting value lets status accepted through.
+// TRLC-LINKS: REQ-EMG-242
+// ENGMODEL-LINKS: FU-MCP-SERVER, CTRL-ACCEPTANCE-RECORD-CHECK
+func TestModelPatchNeverRecordsAnAcceptance(t *testing.T) {
+	f := newPatchFixture(t)
+	record := map[string]any{"actor": "@owner", "date": "2026-11-29", "statement": "I accept it.", "independence": "author"}
+	for name, args := range map[string]map[string]any{
+		"set a record field":      {"document": "assurance", "id": f.riskID, "write": true, "set": map[string]any{"acceptedBy.statement": "I accept it."}},
+		"set the record":          {"document": "assurance", "id": f.riskID, "set": map[string]any{"acceptedBy": record}},
+		"set the record of a dec": {"document": "decisions", "id": "DEC-TIER-MVP", "write": true, "set": map[string]any{"acceptedBy": record}},
+		"append a carried record": {"document": "assurance", "id": f.riskID, "append": map[string]any{"evidence": map[string]any{"path": "x", "acceptedBy": record}}},
+		"remove under the record": {"document": "assurance", "id": f.riskID, "remove": map[string]any{"acceptedBy.actor": "@owner"}},
+		"status of a risk":        {"document": "assurance", "id": f.riskID, "write": true, "set": map[string]any{"status": "Accepted"}},
+		"response of a risk":      {"document": "assurance", "id": f.riskID, "set": map[string]any{"response": " accept"}},
+		"status of a threat":      {"document": "assurance", "id": "TS-PAYMENTS-CHECKOUT-SPOOFING", "set": map[string]any{"status": "accepted"}},
+		"status of a decision":    {"document": "decisions", "id": "DEC-TIER-MVP", "set": map[string]any{"status": "accepted"}},
+	} {
+		payload, isErr := f.s.callToolRaw(t, "model.patch", args)
+		if !isErr || !strings.Contains(toString(payload["error"].(map[string]any)["message"]), "a person records an acceptance") {
+			t.Errorf("%s must be refused because a person records an acceptance: %+v", name, payload)
+		}
+	}
+	if f.read(t) != f.current {
+		t.Fatal("a refused acceptance was written")
+	}
+	f.s.callToolPayload(t, "model.patch", map[string]any{"document": "assurance", "id": f.riskID, "set": map[string]any{"status": "open"}})
+	if payload, _ := f.s.callToolRaw(t, "model.patch", map[string]any{"document": "assurance", "id": f.riskID, "unset": []any{"acceptedBy"}}); strings.Contains(fmt.Sprint(payload), "a person records an acceptance") {
+		t.Fatalf("unsetting acceptedBy withdraws a claim and is not refused as an acceptance: %+v", payload)
+	}
 }
