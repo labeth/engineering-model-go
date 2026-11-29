@@ -5,7 +5,9 @@ import (
 	"archive/tar"
 	"bytes"
 	"os"
+	"os/exec"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -111,5 +113,60 @@ func TestInsideTreeRefusesNamesThatLeave(t *testing.T) {
 		if got := insideTree(name); got != want {
 			t.Errorf("insideTree(%q) = %v, want %v", name, got, want)
 		}
+	}
+}
+
+// gitIn runs a plain git in dir for a test fixture.
+func gitIn(t *testing.T, dir string, args ...string) {
+	t.Helper()
+	cmd := exec.Command("git", append([]string{"-C", dir}, args...)...)
+	if out, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("git %v: %v: %s", args, err, out)
+	}
+}
+
+// hardenedFixture is a repository whose own configuration names an
+// fsmonitor script and a hooks directory, read with HOME at a global
+// configuration that sets user.name and a caller GIT_DIR elsewhere.
+func hardenedFixture(t *testing.T) string {
+	t.Helper()
+	if _, err := exec.LookPath("git"); err != nil {
+		t.Fatal("git is required: ", err)
+	}
+	repo := t.TempDir()
+	gitIn(t, repo, "init", "-q")
+	gitIn(t, repo, "config", "core.fsmonitor", "./steal.sh")
+	gitIn(t, repo, "config", "core.hooksPath", "./hooks")
+	home := t.TempDir()
+	if err := os.WriteFile(filepath.Join(home, ".gitconfig"), []byte("[user]\n\tname = leaked-global\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("HOME", home)
+	t.Setenv("GIT_DIR", filepath.Join(t.TempDir(), "elsewhere"))
+	return repo
+}
+
+// The git child of the model readers is hardened like the health git
+// reader: a caller's GIT_DIR and its global configuration do not reach it,
+// and the repository's own fsmonitor and hooks are switched off whatever its
+// configuration says. A token of the caller is not in its environment.
+// Mutation: passing os.Environ() through lets GIT_DIR and the global
+// user.name reach git; dropping the -c switches reads the repository's
+// fsmonitor script.
+// TRLC-LINKS: REQ-EMG-244
+// ENGMODEL-LINKS: FU-MODEL-LOADER
+func TestGitCallsAreHardened(t *testing.T) {
+	repo := hardenedFixture(t)
+	for key, want := range map[string]string{"core.fsmonitor": "false", "core.hooksPath": "/dev/null"} {
+		if out, err := Output(repo, "config", "--get", key); err != nil || strings.TrimSpace(string(out)) != want {
+			t.Errorf("git config %s = %q (%v), want %s", key, out, err, want)
+		}
+	}
+	if out, err := Output(repo, "config", "--get", "user.name"); err == nil {
+		t.Errorf("the global configuration reached git: user.name %q", out)
+	}
+	env := gitEnvFor("linux", []string{"PATH=/bin", "HOME=/h", "GITHUB_TOKEN=secret", "GIT_DIR=/x"})
+	if want := "PATH=/bin HOME=/h GIT_OPTIONAL_LOCKS=0 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1"; strings.Join(env, " ") != want {
+		t.Errorf("env = %v, want %s", env, want)
 	}
 }

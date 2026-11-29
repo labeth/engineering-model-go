@@ -3,11 +3,10 @@ package gitmodel
 
 import (
 	"archive/tar"
-	"bytes"
+	"context"
 	"fmt"
 	"io"
 	"os"
-	"os/exec"
 	"path"
 	"path/filepath"
 	"regexp"
@@ -16,19 +15,6 @@ import (
 	"github.com/labeth/engineering-model-go/internal/model"
 	"gopkg.in/yaml.v3"
 )
-
-// Output runs git in dir and returns its stdout.
-// TRLC-LINKS: REQ-EMG-102, REQ-EMG-103, REQ-EMG-190
-func Output(dir string, args ...string) ([]byte, error) {
-	cmd := exec.Command("git", append([]string{"-C", dir}, args...)...)
-	var stderr bytes.Buffer
-	cmd.Stderr = &stderr
-	out, err := cmd.Output()
-	if err != nil {
-		return nil, fmt.Errorf("git %s: %v: %s", strings.Join(args, " "), err, strings.TrimSpace(stderr.String()))
-	}
-	return out, nil
-}
 
 // CheckRef refuses a ref that git would read as an option and one that names no commit.
 // TRLC-LINKS: REQ-EMG-102, REQ-EMG-190
@@ -220,12 +206,15 @@ func CheckoutAtRef(repo, ref string) (dir string, cleanup func(), err error) {
 	return tmp, cleanup, nil
 }
 
-// archiveInto streams git archive of ref into dest.
-// TRLC-LINKS: REQ-EMG-190
+// archiveInto streams git archive of ref into dest, with the hardened git of
+// gitCommand under archiveTimeout.
+// TRLC-LINKS: REQ-EMG-190, REQ-EMG-244
 func archiveInto(repo, ref, dest string) error {
-	cmd := exec.Command("git", "-C", repo, "archive", "--format=tar", ref)
-	var stderr bytes.Buffer
-	cmd.Stderr = &stderr
+	ctx, cancel := context.WithTimeout(context.Background(), archiveTimeout)
+	defer cancel()
+	cmd := gitCommand(ctx, repo, []string{"archive", "--format=tar", ref})
+	stderr := &cappedBuffer{limit: maxGitStderr}
+	cmd.Stderr = stderr
 	pipe, err := cmd.StdoutPipe()
 	if err != nil {
 		return err
@@ -239,7 +228,7 @@ func archiveInto(repo, ref, dest string) error {
 		return fmt.Errorf("git archive %s: %w", ref, err)
 	}
 	if err := cmd.Wait(); err != nil {
-		return fmt.Errorf("git archive %s: %v: %s", ref, err, strings.TrimSpace(stderr.String()))
+		return fmt.Errorf("git archive %s: %v: %s", ref, err, strings.TrimSpace(stderr.buf.String()))
 	}
 	return nil
 }
