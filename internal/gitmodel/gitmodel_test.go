@@ -146,13 +146,26 @@ func hardenedFixture(t *testing.T) string {
 	return repo
 }
 
+// requireOwnGitDir fails unless git reads the repository's own .git, not
+// the GIT_DIR of the caller's environment.
+func requireOwnGitDir(t *testing.T, repo string) {
+	t.Helper()
+	want, err := filepath.EvalSymlinks(filepath.Join(repo, ".git"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	out, err := Output(repo, "rev-parse", "--absolute-git-dir")
+	if got, _ := filepath.EvalSymlinks(strings.TrimSpace(string(out))); err != nil || got != want {
+		t.Errorf("git dir = %q (%v), want %s: the caller's GIT_DIR reached git", out, err, want)
+	}
+}
+
 // The git child of the model readers is hardened like the health git
 // reader: a caller's GIT_DIR and its global configuration do not reach it,
 // and the repository's own fsmonitor and hooks are switched off whatever its
 // configuration says. A token of the caller is not in its environment.
-// Mutation: passing os.Environ() through lets GIT_DIR and the global
-// user.name reach git; dropping the -c switches reads the repository's
-// fsmonitor script.
+// Mutation: passing os.Environ() through lets the caller's GIT_DIR reach
+// git; dropping the -c switches reads the repository's fsmonitor script.
 // TRLC-LINKS: REQ-EMG-244
 // ENGMODEL-LINKS: FU-MODEL-LOADER
 func TestGitCallsAreHardened(t *testing.T) {
@@ -165,6 +178,7 @@ func TestGitCallsAreHardened(t *testing.T) {
 	if out, err := Output(repo, "config", "--get", "user.name"); err == nil {
 		t.Errorf("the global configuration reached git: user.name %q", out)
 	}
+	requireOwnGitDir(t, repo)
 	env := gitEnvFor("linux", []string{"PATH=/bin", "HOME=/h", "GITHUB_TOKEN=secret", "GIT_DIR=/x"})
 	if want := "PATH=/bin HOME=/h GIT_OPTIONAL_LOCKS=0 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1"; strings.Join(env, " ") != want {
 		t.Errorf("env = %v, want %s", env, want)
