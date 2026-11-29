@@ -338,12 +338,28 @@ type FunctionalUnit struct {
 	Prose string   `yaml:"prose"`
 }
 
+// Actor is an actor of the architecture. Kind, optional, says what it is:
+// person (a person or a role people hold), agent (an AI model, agent or bot)
+// or system (a pipeline, service or other automation); an acceptance by an
+// actor of kind agent or system never counts (REQ-EMG-240).
+// TRLC-LINKS: REQ-EMG-240
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type Actor struct {
 	ID          string `yaml:"id"`
 	Name        string `yaml:"name"`
 	Description string `yaml:"description"`
+	Kind        string `yaml:"kind,omitempty" json:",omitempty"`
 }
+
+// The kinds of an actor (Actor.Kind).
+const (
+	ActorKindPerson = "person"
+	ActorKindAgent  = "agent"
+	ActorKindSystem = "system"
+)
+
+// ActorKinds are the values of Actor.Kind.
+var ActorKinds = []string{ActorKindPerson, ActorKindAgent, ActorKindSystem}
 
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL, FU-THREAT-EXPORTER
 type AttackVector struct {
@@ -496,11 +512,11 @@ type Risk struct {
 // or a threat scenario: who (an ACT-* actor, an @login or a name, never an AI
 // model or agent), when (YYYY-MM-DD), the person's own words (statement) or a
 // decision whose context quotes them (decisionRef), how independent the
-// acceptance is of the author of what it accepts (independence: author,
-// same-model, other-model or other-person) and, optionally, the RAPID or
+// accepting person is of the author of what it accepts (independence: author
+// or other-person) and, optionally, the RAPID or
 // life-cycle role it was given in and the git tree or commit SHA it applies
 // to (revision; required when the record accepts blocking findings).
-// TRLC-LINKS: REQ-EMG-230, REQ-EMG-231
+// TRLC-LINKS: REQ-EMG-230, REQ-EMG-231, REQ-EMG-239
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL, FU-THREAT-EXPORTER
 type AcceptanceRecord struct {
 	Actor        string `yaml:"actor"`
@@ -512,24 +528,21 @@ type AcceptanceRecord struct {
 	Independence string `yaml:"independence,omitempty" json:",omitempty"`
 }
 
-// The independence values of an acceptance record: how far the acceptance is
-// from the author of what it accepts (REQ-EMG-231).
+// The independence values of an acceptance record: how far the accepting
+// person is from the author of what they accept (REQ-EMG-231, REQ-EMG-239).
+// An acceptance is a person's, so only the two values of a person apply; the
+// values same-model and other-model of a review line describe a check by an
+// AI model and are no acceptance.
 const (
 	// IndependenceAuthor: the accepting person wrote it.
 	IndependenceAuthor = "author"
-	// IndependenceSameModel: an AI model wrote it and only that model checked
-	// it before the person accepted.
-	IndependenceSameModel = "same-model"
-	// IndependenceOtherModel: an AI model wrote it and another model checked
-	// it before the person accepted.
-	IndependenceOtherModel = "other-model"
 	// IndependenceOtherPerson: a person other than its author accepted it.
 	IndependenceOtherPerson = "other-person"
 )
 
 // Independences are the independence values of an acceptance record, from
 // the least to the most independent.
-var Independences = []string{IndependenceAuthor, IndependenceSameModel, IndependenceOtherModel, IndependenceOtherPerson}
+var Independences = []string{IndependenceAuthor, IndependenceOtherPerson}
 
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type POAMArtifact struct {

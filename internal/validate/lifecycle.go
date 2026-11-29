@@ -517,7 +517,7 @@ func acceptedRiskValues(b model.Bundle, field func(model.Risk) []string) map[str
 	refs := NewAcceptanceRefs(b)
 	out := map[string]bool{}
 	for _, r := range b.Architecture.AuthoredArchitecture.Risks {
-		if strings.Contains(r.ID, "::") || !riskRecordedAccepted(r) || !refs.Resolves(r.AcceptedBy) {
+		if strings.Contains(r.ID, "::") || !riskRecordedAccepted(r) || !refs.Resolves(r) {
 			continue
 		}
 		for _, v := range field(r) {

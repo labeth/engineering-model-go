@@ -99,10 +99,18 @@ package model
 	description?:          string
 }
 
+// #ArchitectureActor is an actor of the architecture; kind says whether it is a
+// person (or a role people hold), an AI agent or bot, or a system such as a
+// pipeline (REQ-EMG-240).
+#ArchitectureActor: {
+	#Actor
+	kind?: "person" | "agent" | "system"
+}
+
 #AuthoredArchitecture: {
 	functionalGroups?: [...#FunctionalGroup]
 	functionalUnits?: [...#FunctionalUnit]
-	actors?: [...#Actor]
+	actors?: [...#ArchitectureActor]
 	attackVectors?: [...#AttackVector]
 	referencedElements?: [...#ReferencedElement]
 	interfaces?: [...#Interface]
@@ -216,7 +224,7 @@ package model
 #ArchitectureInput: {
 	functionalGroups?:   [...#FunctionalGroup]
 	functionalUnits?:    [...#FunctionalUnit]
-	actors?:             [...#Actor]
+	actors?:             [...#ArchitectureActor]
 	referencedElements?: [...#ReferencedElement]
 	interfaces?:         [...#Interface]
 	dataObjects?:        [...#DataObject]

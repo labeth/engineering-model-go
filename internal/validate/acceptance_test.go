@@ -62,7 +62,7 @@ func assertUnrecordedAcceptances(t *testing.T, b model.Bundle) {
 	t.Helper()
 	got := behaviorDiags(b, "risk.acceptance_unrecorded")
 	for _, d := range got {
-		if d.Severity != SeverityError || !strings.Contains(d.Message, "add acceptedBy with actor, date, statement or decisionRef, independence (") {
+		if d.Severity != SeverityError || !strings.Contains(d.Message, "add acceptedBy with actor, date, statement or decisionRef (") {
 			t.Fatalf("diagnostic must be an error naming the missing actor, date, statement or decisionRef: %+v", d)
 		}
 	}
@@ -93,7 +93,7 @@ func TestAcceptanceRecordFieldsResolve(t *testing.T) {
 			{ID: "RISK-PARTIAL", Title: "p", Statement: "p", Status: "accepted", AcceptedBy: &model.AcceptanceRecord{Actor: "ACT-OWNER"}},
 			{ID: "RISK-BAD", Title: "b", Statement: "b", Status: "accepted", AcceptedBy: &model.AcceptanceRecord{Actor: "ACT-NOBODY", Date: "1 Nov", DecisionRef: "DEC-NONE", Independence: "other-person"}},
 		}, nil)
-	expect(t, behaviorDiags(b, "risk.acceptance_unrecorded")).one(SeverityError, "authoredArchitecture.risks[0].acceptedBy", "add acceptedBy with date, statement or decisionRef, independence (")
+	expect(t, behaviorDiags(b, "risk.acceptance_unrecorded")).one(SeverityError, "authoredArchitecture.risks[0].acceptedBy", "add acceptedBy with date, statement or decisionRef (")
 	assertAcceptanceMissing(t)
 	invalid := behaviorDiags(b, "model.invalid_acceptance")
 	for _, d := range invalid {
@@ -107,19 +107,24 @@ func TestAcceptanceRecordFieldsResolve(t *testing.T) {
 	}
 }
 
-// assertAcceptanceMissing checks the parts AcceptanceMissing names for partial, actorless and nil records.
+// assertAcceptanceMissing checks the parts AcceptanceMissing and
+// AcceptanceIncomplete name for partial, actorless and nil records:
+// independence only in AcceptanceIncomplete.
 func assertAcceptanceMissing(t *testing.T) {
 	t.Helper()
 	for _, c := range []struct {
-		rec  *model.AcceptanceRecord
-		want string
+		rec              *model.AcceptanceRecord
+		want, incomplete string
 	}{
-		{&model.AcceptanceRecord{Actor: "ACT-OWNER"}, "date|statement or decisionRef|independence"},
-		{&model.AcceptanceRecord{Date: "2026-11-01", DecisionRef: "DEC-ACCEPT", Independence: "other-person"}, "actor"},
-		{nil, "actor|date|statement or decisionRef|independence"},
+		{&model.AcceptanceRecord{Actor: "ACT-OWNER"}, "date|statement or decisionRef", "date|statement or decisionRef|independence"},
+		{&model.AcceptanceRecord{Date: "2026-11-01", DecisionRef: "DEC-ACCEPT", Independence: "other-person"}, "actor", "actor"},
+		{nil, "actor|date|statement or decisionRef", "actor|date|statement or decisionRef|independence"},
 	} {
 		if got := AcceptanceMissing(c.rec); strings.Join(got, "|") != c.want {
 			t.Fatalf("AcceptanceMissing(%+v) = %v, want %s", c.rec, got, c.want)
+		}
+		if got := AcceptanceIncomplete(c.rec); strings.Join(got, "|") != c.incomplete {
+			t.Fatalf("AcceptanceIncomplete(%+v) = %v, want %s", c.rec, got, c.incomplete)
 		}
 	}
 }
@@ -128,7 +133,9 @@ func assertAcceptanceMissing(t *testing.T) {
 // not), and a decisionRef names a decision with status accepted; a proposed
 // decision is model.invalid_acceptance. A risk accepted by another actor than
 // its owner is the warning risk.acceptance_not_owner at the actor; a risk
-// without an owner, or accepted by its owner, is not. Resolves agrees.
+// without an owner, or accepted by its owner, is not. Resolves agrees: only
+// the owner's acceptance of a risk with an owner counts, and a decisionRef to
+// a decision without its own acceptedBy does not (REQ-EMG-241).
 // Mutation: matching the date with the YYYY-MM-DD pattern instead of
 // time.Parse accepts 2026-13-45; not checking the decision status accepts
 // DEC-PROPOSED; dropping the owner comparison reports no
@@ -156,12 +163,12 @@ func TestAcceptanceRecordNeedsCalendarDateAcceptedDecisionAndOwner(t *testing.T)
 	refs := NewAcceptanceRefs(b)
 	var resolving []string
 	for _, r := range a.Risks {
-		if refs.Resolves(r.AcceptedBy) {
+		if refs.Resolves(r) {
 			resolving = append(resolving, r.ID)
 		}
 	}
-	if strings.Join(resolving, ",") != "RISK-OTHER,RISK-NO-OWNER" {
-		t.Fatalf("Resolves = %v, want RISK-OTHER,RISK-NO-OWNER", resolving)
+	if len(resolving) != 0 {
+		t.Fatalf("Resolves = %v, want none: RISK-OTHER is not accepted by its owner and DEC-ACCEPT records no acceptance", resolving)
 	}
 }
 

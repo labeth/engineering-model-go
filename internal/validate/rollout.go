@@ -48,6 +48,8 @@ var engineRollouts = []RuleRollout{
 		Note: "a POA&M item with defers and no dueDate; an error at every tier from v0.14 (warn goes to enforce: a gate code is never deferred)"},
 	{Code: "lifecycle.poam_defers_unreasoned", Maturity: MaturityWarn, Since: "v0.13",
 		Note: "a POA&M item with defers and no reason; an error at every tier from v0.14 (warn goes to enforce: a gate code is never deferred)"},
+	{Code: "acceptance.independence_missing", Maturity: MaturityWarn, Since: "v0.13",
+		Note: "an accepted risk or threat scenario whose acceptedBy has no independence (ADR-EMG-230, REQ-EMG-238); emitted as a warning in v0.13, an error at enforce-new from v0.14"},
 	{Code: "decision.acceptance_unrecorded", Maturity: MaturityWarn, Since: "v0.13",
 		Note: "an accepted DEC-TIER-* or DEC-INFO-CLASS decision without a complete acceptedBy (ADR-EMG-230); emitted as a warning in v0.13, an error at enforce-new from v0.14"},
 }

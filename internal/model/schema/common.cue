@@ -25,8 +25,8 @@ package model
 #ExactVersion: #NonEmpty & =~"^v(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$"
 
 // #AcceptanceRecord is the evidence that a person accepted a decision, a risk
-// or a threat scenario (REQ-EMG-230). independence is author, same-model,
-// other-model or other-person; revision is the full git tree or commit SHA
+// or a threat scenario (REQ-EMG-230). independence is author or other-person
+// (REQ-EMG-239); revision is the full git tree or commit SHA
 // the acceptance applies to. The validator checks the values.
 #AcceptanceRecord: {
 	actor?:        string

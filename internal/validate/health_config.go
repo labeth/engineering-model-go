@@ -269,7 +269,7 @@ func (s *diagSink) baselineReadable(manifestPath string, base *model.HealthBasel
 // decisionRef).
 // TRLC-LINKS: REQ-EMG-154
 func waiverDecisionProblem(refs AcceptanceRefs, decision string) string {
-	status, ok := refs.decisions[decision]
+	status, ok := refs.decisionStatus(decision)
 	switch {
 	case !ok:
 		return "does not exist"

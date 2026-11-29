@@ -13,6 +13,11 @@ import (
 // allowedAcceptanceIndependence is the vocabulary of acceptedBy.independence.
 var allowedAcceptanceIndependence = setOf(model.Independences)
 
+// reviewIndependences are the independence values of a review line that
+// describe a check by an AI model; they are no independence of a person's
+// acceptance (REQ-EMG-239).
+var reviewIndependences = setOf([]string{"same-model", "other-model"})
+
 // fullGitSHA is a full SHA-1 or SHA-256 git object name, lowercase: an
 // abbreviated one can become ambiguous, and a policy compares it exactly.
 var fullGitSHA = regexp.MustCompile(`^(?:[0-9a-f]{40}|[0-9a-f]{64})$`)
@@ -21,25 +26,40 @@ var fullGitSHA = regexp.MustCompile(`^(?:[0-9a-f]{40}|[0-9a-f]{64})$`)
 // anthropic/claude-opus or openai/gpt-5; an @org/team handle is not one.
 var providerModel = regexp.MustCompile(`(?i)^[a-z0-9][a-z0-9._-]*/[a-z0-9][a-z0-9._:-]*$`)
 
+// oSeriesModel is a word that is an o-series model id (o1, o3, o4).
+var oSeriesModel = regexp.MustCompile(`^o[1-9]$`)
+
 // modelFamilies are words that name AI model families or coding assistants;
 // an actor with one of them as a word is a model id, not a person.
 var modelFamilies = setOf([]string{
 	"claude", "opus", "sonnet", "haiku", "gpt", "chatgpt", "codex", "copilot", "gemini", "llama", "mistral", "deepseek", "grok",
+	"qwen", "cursor", "windsurf", "aider", "openhands",
 })
 
-// idAgentWords are words that mark an ACT-* actor ID as an AI agent (for
-// example ACT-AI-AGENT); they are checked only in ID form, since Ai is also a
+// compoundModelWords are words that name an AI model or assistant but are
+// also people's names or common words (Devin, Kimi): they mark a model id
+// only inside a compound written without spaces, such as devin-ai or kimi-k2,
+// never in a name written with spaces or as the whole actor.
+var compoundModelWords = setOf([]string{"devin", "kimi", "assistant"})
+
+// idAgentWords are words that mark an ACT-* actor (its ID or name) or an
+// @login as an AI agent, a bot or automation (for example ACT-AI-AGENT,
+// @ci-bot); they are not checked in a person's name, since Ai is also a
 // person's name.
-var idAgentWords = setOf([]string{"ai", "llm", "agent", "bot"})
+var idAgentWords = setOf([]string{"ai", "llm", "agent", "agents", "bot", "bots", "assistant", "automation", "pipeline"})
 
 // independenceProblem is the problem of a set independence that is not one
-// of the values.
-// TRLC-LINKS: REQ-EMG-231
+// of the values of a person's acceptance: a review value (same-model,
+// other-model) gets its own message.
+// TRLC-LINKS: REQ-EMG-231, REQ-EMG-239
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func independenceProblem(rec *model.AcceptanceRecord) *AcceptanceProblem {
 	value := strings.TrimSpace(rec.Independence)
-	if value == "" || allowedAcceptanceIndependence[value] {
+	switch {
+	case value == "" || allowedAcceptanceIndependence[value]:
 		return nil
+	case reviewIndependences[value]:
+		return &AcceptanceProblem{"independence", fmt.Sprintf("acceptedBy independence %q describes a review by an AI model, not a person's acceptance; a person who accepts is %s (record the model's check as a review)", value, strings.Join(model.Independences, " or "))}
 	}
 	return &AcceptanceProblem{"independence", fmt.Sprintf("acceptedBy independence %q must be one of %s", value, strings.Join(model.Independences, ", "))}
 }
@@ -55,20 +75,22 @@ func revisionProblem(rec *model.AcceptanceRecord) *AcceptanceProblem {
 	return &AcceptanceProblem{"revision", fmt.Sprintf("acceptedBy revision %q is not a full git commit or tree SHA (40 or 64 lowercase hexadecimal digits)", value)}
 }
 
-// ActorNotPerson returns why an acceptance actor is not a person (an AI
-// model id, a bot account or an engineering-flow agent), or "" for an ACT-*
-// actor, an @login or a name. Words are compared case-insensitively.
-// TRLC-LINKS: REQ-EMG-233
+// ActorNotPerson returns why an acceptance actor, read without a model, is
+// not a person (an AI model id, a bot account or agent login, or an
+// engineering-flow agent), or "" for an ACT-* actor, an @login or a name that
+// names none. Words are compared case-insensitively.
+// TRLC-LINKS: REQ-EMG-233, REQ-EMG-240
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func ActorNotPerson(actor string) string {
 	actor = strings.TrimSpace(actor)
 	lower := strings.ToLower(actor)
+	login := strings.TrimPrefix(lower, "@")
 	switch {
 	case actor == "":
 		return ""
 	case strings.HasSuffix(lower, "[bot]"):
 		return "a bot account"
-	case setOf(aiAgentNames)[lower]:
+	case setOf(aiAgentNames)[login]:
 		return "an engineering-flow agent"
 	case !strings.HasPrefix(actor, "@") && providerModel.MatchString(actor):
 		return "a provider/model id"
@@ -76,21 +98,81 @@ func ActorNotPerson(actor string) string {
 	return modelWordReason(actor)
 }
 
-// modelWordReason returns why the words of an actor name an AI model or
-// agent, or "".
-// TRLC-LINKS: REQ-EMG-233
+// modelWordReason returns why the words of an actor name an AI model, an
+// agent or a bot, or "".
+// TRLC-LINKS: REQ-EMG-233, REQ-EMG-240
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func modelWordReason(actor string) string {
-	isID := strings.HasPrefix(actor, "ACT-")
-	for _, word := range strings.FieldsFunc(strings.ToLower(actor), notAlphanumeric) {
-		if modelFamilies[word] || strings.HasPrefix(word, "gpt") {
-			return "an AI model id"
-		}
-		if isID && idAgentWords[word] {
-			return "an AI agent actor"
-		}
+	words := strings.FieldsFunc(strings.ToLower(actor), notAlphanumeric)
+	if hasModelWord(words) || (isCompound(actor, words) && hasCompoundModelWord(words)) {
+		return "an AI model id"
+	}
+	if !hasAgentWord(words) {
+		return ""
+	}
+	return agentFormReason(actor)
+}
+
+// agentFormReason is the reason of an actor with an agent word: an ACT-*
+// actor ID or an @login names an agent; a name with one is a person's
+// (Ai Tanaka).
+// TRLC-LINKS: REQ-EMG-233, REQ-EMG-240
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func agentFormReason(actor string) string {
+	switch {
+	case strings.HasPrefix(actor, "ACT-"):
+		return "an agent or automation actor"
+	case strings.HasPrefix(actor, "@"):
+		return "a bot or agent account"
 	}
 	return ""
+}
+
+// isCompound reports whether an actor of several words is written without
+// spaces, as an id or login is (devin-ai), not as a person's name.
+// TRLC-LINKS: REQ-EMG-240
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func isCompound(actor string, words []string) bool {
+	return len(words) > 1 && !strings.ContainsFunc(actor, unicode.IsSpace)
+}
+
+// hasModelWord reports whether one of the words names an AI model family or
+// coding assistant, a gpt* model or an o-series model.
+// TRLC-LINKS: REQ-EMG-233, REQ-EMG-240
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func hasModelWord(words []string) bool {
+	for _, word := range words {
+		if modelFamilies[word] || strings.HasPrefix(word, "gpt") || oSeriesModel.MatchString(word) {
+			return true
+		}
+	}
+	return false
+}
+
+// hasCompoundModelWord reports whether one of the words is a model word that
+// is also a person's name or a common word (compoundModelWords).
+// TRLC-LINKS: REQ-EMG-240
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func hasCompoundModelWord(words []string) bool {
+	for _, word := range words {
+		if compoundModelWords[word] {
+			return true
+		}
+	}
+	return false
+}
+
+// hasAgentWord reports whether one of the words marks an AI agent, a bot or
+// automation.
+// TRLC-LINKS: REQ-EMG-233, REQ-EMG-240
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func hasAgentWord(words []string) bool {
+	for _, word := range words {
+		if idAgentWords[word] {
+			return true
+		}
+	}
+	return false
 }
 
 // notAlphanumeric reports whether a rune separates the words of an actor.
@@ -126,7 +208,7 @@ func decisionAcceptanceDiagnostics(refs AcceptanceRefs, decisions []model.Decisi
 	var diags []Diagnostic
 	for i, d := range decisions {
 		path := indexedPath("decisions", i) + ".acceptedBy"
-		if missing := AcceptanceMissing(d.AcceptedBy); acceptanceExpected(d) && len(missing) > 0 {
+		if missing := AcceptanceIncomplete(d.AcceptedBy); acceptanceExpected(d) && len(missing) > 0 {
 			diags = append(diags, Diagnostic{Code: "decision.acceptance_unrecorded", Severity: SeverityWarning, Path: path,
 				Message: fmt.Sprintf("decision %s is accepted without a record of who accepted it; add acceptedBy with %s (%s)", strings.TrimSpace(d.ID), strings.Join(missing, ", "), acceptanceFieldHelp)})
 		}

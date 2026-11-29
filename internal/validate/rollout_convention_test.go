@@ -28,7 +28,7 @@ var optInCodes = map[string]string{}
 // stage, because a warning would let what they forbid pass a gate: code to the
 // reason. TestEveryNewRuleStartsInRollout accepts them.
 var enforcedFromStart = map[string]string{
-	"acceptance.actor_not_person": "an acceptance by an AI model, bot or agent; a warning would let a PR gate honour it (ADR-EMG-230)",
+	"acceptance.actor_not_person": "an acceptance by an AI model, bot or agent is never a person's decision; a warning would leave it recorded in the model as one (ADR-EMG-230)",
 }
 
 // releasedMinor returns the major and minor version of the latest release in
