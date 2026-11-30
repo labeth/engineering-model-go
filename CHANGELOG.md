@@ -6,6 +6,10 @@ semantic versioning.
 
 ## [Unreleased]
 
+## [0.13.0] — 2026-11-30: Split model documents, staged rule rollout and acceptance records
+
+A minor release below v1 (a minor bump allows a contract change). **Breaking for every model and Go consumer:** `documents.<kind>` in `engmod.yml` must be a list (`requirements: [model/requirements.yml]`); the `Bundle.*Path` fields are replaced by `Bundle.Sources`; the authoring contract is `engineering-model.authoring.v9`. Published dependencies that still name one path per document keep loading. New rules start at `warn` in this release (see `docs/rule-rollout.md`); `acceptance.actor_not_person` is enforced from this release. Move every engine pin to `v0.13.0` together with the manifest change.
+
 ### Added
 
 - **New rules roll out in stages (ADR-EMG-095, REQ-EMG-220 to REQ-EMG-225).** Each rule has a maturity: `off`, `warn`,
