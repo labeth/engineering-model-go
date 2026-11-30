@@ -2765,7 +2765,7 @@ decisions:
   - 'This repository marks ACT-AI-AGENT kind agent, ACT-CI-PIPELINE and ACT-GO-CONSUMER kind system and its engineers kind person.'
 - id: DEC-HEALTH-HUMAN-REVIEW-2026-11-27
   title: The requirements of the integration of 2026-11-27 stay implemented, deferred by one POA&M item, until a person reviews them
-  status: proposed
+  status: accepted
   date: 2026-11-29
   context: |-
     REQ-EMG-212 to REQ-EMG-218, REQ-EMG-220 to REQ-EMG-225 and REQ-EMG-230 to REQ-EMG-237 had been set verified by AI agents, and
@@ -2780,5 +2780,6 @@ decisions:
     lifecycle.requirement_unverified until a person reviews the change and records verified. When the owner accepts this decision,
     health.policyDecision of engmod.yml names it, which records the growth of the deferred set for enghealth check.
   consequences:
+  - 'The owner accepted this decision on 2026-11-30, verbatim: "1) accept" (in answer to: accept the two health decisions, DEC-HEALTH-HUMAN-REVIEW-2026-11-27 and DEC-HEALTH-STIG-INIT-ASSISTANT-JOURNEYS-DEFERRALS).'
   - 'Until the owner accepts this decision and engmod.yml names it in health.policyDecision, enghealth check against a base without the item fails with health.policy_weakened (the model check itself passes); an agent does not accept it.'
   - 'Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.'
