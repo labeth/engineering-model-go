@@ -100,7 +100,43 @@ func TestPublishedOnePathDocumentIsConfined(t *testing.T) {
 		t.Fatal(err)
 	}
 	assertNoSecret(t, res.Diagnostics)
-	if got := escapeDiagnostics(res.Diagnostics); len(got) != 1 || !strings.Contains(got[0].Message, "documents.catalog") {
+	if got := escapeDiagnostics(res.Diagnostics); len(got) != 1 || !strings.Contains(got[0].Message, "documents.catalog") || !strings.Contains(got[0].Message, "resolves outside the dependency module") {
 		t.Fatalf("want one documents.catalog escape of the one-path entry, got %+v", res.Diagnostics)
+	}
+}
+
+// A dependency that a workspace replacement provides is a local checkout,
+// not a published version: its manifest is read strictly like the project's
+// own, so one that names one path per document fails the composition with
+// the fix, while the same module from the registry composes
+// (TestPublishedDependencyWithOnePathDocumentsComposes).
+// Mutation: loading a replaced dependency with LoadPublishedCanonicalBundle
+// composes it and fails this test.
+// TRLC-LINKS: REQ-EMG-248
+// ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, FU-MODEL-LOADER, DEP-LOCAL-WORKSPACE
+func TestWorkspaceReplacementIsLoadedStrictly(t *testing.T) {
+	t.Setenv(model.WorkspaceEnv, "")
+	t.Setenv(LockEnv, "")
+	root := t.TempDir()
+	moduleDir := filepath.Join(root, "repos", "shared-edge")
+	testutil.WriteOCIModuleFixture(t, moduleDir, testutil.OCIModule{Path: "models.atlas.example/shared-edge@v0", ModelID: "SHARED-EDGE", CapabilityID: "CAP-SHARED-EDGE", RequirementID: "REQ-SHARED-001"})
+	testutil.WriteFile(t, filepath.Join(root, model.WorkspaceFileName), "schemaVersion: 3\nreplacements:\n  - module: models.atlas.example/shared-edge@v0\n    path: ./repos/shared-edge\n")
+	product := filepath.Join(root, "repos", "product")
+	testutil.WriteParentWithOCIModule(t, product, testutil.OCIParent{Path: "models.atlas.example/shared-edge@v0", Version: "v0.1.0"})
+	res, err := GenerateCompositionFromFile(filepath.Join(product, "engmod.yml"))
+	requireEqual(t, err, nil)
+	requireOneChild(t, res)
+
+	writeReleasedManifest(t, moduleDir)
+	res, err = GenerateCompositionFromFile(filepath.Join(product, "engmod.yml"))
+	requireEqual(t, err, nil)
+	var failed []string
+	for _, d := range res.Diagnostics {
+		if d.Code == "composition.load_failed" && strings.Contains(d.Message, "fix: write catalog: [model/catalog.yml]") {
+			failed = append(failed, d.Message)
+		}
+	}
+	if len(failed) != 1 || (res.Root != nil && len(res.Root.Children) != 0) {
+		t.Fatalf("a replaced one-path manifest must fail the load with the fix: %+v", res.Diagnostics)
 	}
 }

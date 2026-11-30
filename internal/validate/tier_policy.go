@@ -199,7 +199,7 @@ func CoreCodes() []string {
 var nonDeferrable = []string{
 	"health.policy_weakened", "health.regression", "health.baseline_stale", "health.waiver_unused", "health.file_below_floor",
 	"verification.failed", "lifecycle.poam_overdue", "lifecycle.poam_defers_unused", "lifecycle.poam_defers_undated",
-	"lifecycle.poam_defers_unreasoned",
+	"lifecycle.poam_defers_unreasoned", "lifecycle.poam_defers_pattern",
 }
 
 // NonDeferrableCodes returns the codes no POA&M item can defer although the
@@ -473,7 +473,9 @@ type policyOptions struct {
 //     defers entry that names the finding defers it to a warning with
 //     PoamRef. An entry names a finding by its exact code and its path or
 //     stable location, or the ID of an item on that location (ref); a code
-//     pattern or an entry without a location names none. It defers a
+//     pattern or an entry without a location names none, except that it
+//     defers as ADR-EMG-033 did (the pattern as a code prefix) while
+//     lifecycle.poam_defers_pattern is staged at warn. It defers a
 //     tier-keyed code or a warning; an untiered error and a non-deferrable
 //     code are never deferred.
 //   - Raise: lifecycle.raise makes a code an error.
@@ -517,7 +519,8 @@ type tierPolicyRun struct {
 // newTierPolicyRun prepares the run of a bundle with the options.
 // TRLC-LINKS: REQ-EMG-125, REQ-EMG-220
 func newTierPolicyRun(b model.Bundle, opts policyOptions) *tierPolicyRun {
-	run := &tierPolicyRun{b: b, match: newDeferMatcher(b), rules: rolloutIndex(opts.extra)}
+	rules := rolloutIndex(opts.extra)
+	run := &tierPolicyRun{b: b, match: newDeferMatcher(b, rules), rules: rules}
 	tier, rank, ok := EffectiveTier(b)
 	if !ok {
 		return run
@@ -585,14 +588,17 @@ func (row tierRow) line(safety bool) string {
 // covers tier-keyed codes and warnings; an untiered error keeps its severity
 // (the engine never lowers it outside the table), and a non-deferrable code
 // keeps its tier severity. A finding of a rule at enforce-new is deferred
-// whatever its severity: its deferred set is the entries that name it.
-// TRLC-LINKS: REQ-EMG-129, REQ-EMG-221
+// whatever its severity: its deferred set is the exact entries that name it
+// (an entry that names a rule, honoured while lifecycle.poam_defers_pattern is
+// staged, defers only what ADR-EMG-033 deferred).
+// TRLC-LINKS: REQ-EMG-129, REQ-EMG-221, REQ-EMG-246
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func (r *tierPolicyRun) applyDefer(d *Diagnostic, rule RuleRollout) {
-	if rule.Maturity != MaturityEnforceNew && !deferrable(d) {
+	ordinary := deferrable(d)
+	if rule.Maturity != MaturityEnforceNew && !ordinary {
 		return
 	}
-	if ref := r.defers.find(*d); ref != "" {
+	if ref := r.defers.find(*d, !ordinary); ref != "" {
 		d.Severity, d.Deferred, d.PoamRef = SeverityWarning, true, ref
 	}
 }

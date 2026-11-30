@@ -371,7 +371,7 @@ func Bundle(b model.Bundle) []Diagnostic {
 	// the merged list.
 	v.diags = append(v.diags, unusedDefers(b, v.diags, deferScope{asOf: asOf, inScope: func(pattern string) bool { return strings.HasPrefix(pattern, "lifecycle.") }})...)
 
-	return SortDiagnostics(withRemedies(v.diags))
+	return SortDiagnostics(withRolloutMaturity(b, withRemedies(v.diags)))
 }
 
 // appendPackageDiagnostics adds the diagnostics of the checks that live in their own files: NAF

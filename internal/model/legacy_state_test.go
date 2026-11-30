@@ -174,8 +174,8 @@ func TestStripLegacyStateVocabularyLeavesMachineDocumentsUntouched(t *testing.T)
 
 // The former State alias of MachineState is gone from the model package and
 // from the engmodel facade: no compatibility name for the removed free state
-// list remains (ADR-EMG-038, ADR-EMG-230; the owner: "do not make things
-// backwards compatible").
+// list remains (ADR-EMG-038, ADR-EMG-230; no backwards compatibility, owner
+// decision, 2026-11-27).
 // Mutation: adding type State = MachineState back to types.go fails it.
 // TRLC-LINKS: REQ-EMG-237
 // ENGMODEL-LINKS: FU-MODEL-LOADER

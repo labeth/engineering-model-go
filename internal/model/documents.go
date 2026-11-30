@@ -25,6 +25,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"io/fs"
 	"os"
 	"path"
 	"path/filepath"
@@ -141,7 +142,10 @@ type Matcher func(pattern string) ([]string, error)
 // DirMatcher matches patterns against the regular files below dir. A match
 // that resolves, through a symlink, to a file outside dir is an error: a
 // model reads only its own files, as model.patch writes only them
-// (REQ-EMG-245).
+// (REQ-EMG-245). A match that does not exist (a dangling symlink) and one
+// that is no regular file are skipped; a match that cannot be read (Stat
+// fails otherwise, for example permission denied) is an error, never a file
+// silently left out of the document (REQ-EMG-245).
 // TRLC-LINKS: REQ-EMG-212, REQ-EMG-245
 func DirMatcher(dir string) Matcher {
 	return func(pattern string) ([]string, error) {
@@ -151,17 +155,33 @@ func DirMatcher(dir string) Matcher {
 		}
 		var out []string
 		for _, match := range matches {
-			if info, err := os.Stat(match); err != nil || !info.Mode().IsRegular() {
-				continue
-			}
-			rel, err := confinedRel(dir, match)
+			rel, ok, err := dirMatch(dir, match)
 			if err != nil {
 				return nil, err
 			}
-			out = append(out, rel)
+			if ok {
+				out = append(out, rel)
+			}
 		}
 		return out, nil
 	}
+}
+
+// dirMatch returns the slash path of one glob match relative to dir and
+// whether it is a document file: a regular file, after symlinks, inside dir.
+// TRLC-LINKS: REQ-EMG-245
+func dirMatch(dir, match string) (string, bool, error) {
+	info, err := os.Stat(match)
+	switch {
+	case errors.Is(err, fs.ErrNotExist):
+		return "", false, nil
+	case err != nil:
+		return "", false, err
+	case !info.Mode().IsRegular():
+		return "", false, nil
+	}
+	rel, err := confinedRel(dir, match)
+	return rel, err == nil, err
 }
 
 // ErrDocumentOutsideModel is the error of a document file that resolves

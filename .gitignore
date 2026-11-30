@@ -33,7 +33,6 @@ tmp/
 .github/instructions/
 .github/mcp.json
 .github/skills/
-openspec/
 
 # local multi-repo state (engmod.work.yml replacements, engws)
 engmod.lock.local.yml
@@ -46,6 +45,10 @@ engmod.lock.local.yml
 /engdragon
 /enggemara
 /enghealth
+# built tool binaries next to their main package (go build in cmd/<tool>)
+/cmd/*/eng*
+!/cmd/*/eng*.go
+/cmd/sysmlmetamodel/sysmlmetamodel
 /englobster
 /engmcp
 /engnaf

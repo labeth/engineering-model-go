@@ -30,10 +30,12 @@ semantic versioning.
   v0.14. The rank-0 `risk.acceptance_unrecorded` does not ask for it, so an existing accepted risk is not an error at once.
 - **An architecture actor takes an optional `kind`**: `person`, `agent` or `system`. An acceptance by an `ACT-*` actor of kind
   `agent` or `system` is `acceptance.actor_not_person`.
-- **Published dependency manifests are read as published** (REQ-EMG-243). The composition reads every dependency (OCI fetch,
-  module cache, workspace replacement) with `LoadPublishedBundle` / `LoadPublishedCanonicalBundle`: a dependency released
-  before documents were lists names one path per kind and still composes, permanently, because a published version is
-  immutable. The dependency confinement reads such an entry the same way. Only a project's own `engmod.yml` must write lists.
+- **Published dependency manifests are read as published** (REQ-EMG-243). The composition reads every published dependency
+  (OCI fetch, module cache) with `LoadPublishedBundle` / `LoadPublishedCanonicalBundle`: a dependency released before documents
+  were lists names one path per kind and still composes, permanently, because a published version is immutable. The dependency
+  confinement reads such an entry the same way. A project's own `engmod.yml` and a dependency checkout that a workspace
+  replacement provides must write lists (REQ-EMG-248: a local checkout is not a published version). Upgrade order: an engine
+  before this release cannot read a dependency release that writes lists, so a consumer moves its engine pin first (ADR-EMG-212).
 
 ### Changed
 
@@ -52,10 +54,10 @@ semantic versioning.
   through a decision whose own `acceptedBy` resolves. The Gemara policy (`risks.accepted`) and the accepted scopes and
   dependencies of the tier policy read it.
 - **`model.patch` never records an acceptance**: it refuses a `set`, `append` or `remove` under `acceptedBy`, a value that
-  carries one, and `status: accepted` or `response: accept` on a risk, threat scenario or decision (a person records an
-  acceptance themselves). `unset` of `acceptedBy` is allowed.
+  carries one, and `status: accepted` or `response: accept` at any depth of a field path or a value, on any entity (a person
+  records an acceptance themselves). `unset` of `acceptedBy` is allowed.
 - **Decisions take `acceptedBy`.** An accepted `DEC-TIER-*` or `DEC-INFO-CLASS` decision without a complete record is the new
-  warning `decision.acceptance_unrecorded`, in rollout at `warn` in this release (ADR-EMG-095, `RuleRollouts()`) and at
+  rule `decision.acceptance_unrecorded` (an error, reported as a warning while in rollout) at `warn` in this release (ADR-EMG-095, `RuleRollouts()`) and at
   `enforce-new` from v0.14; `lifecycle.raise` can raise it now. A tool that creates a project may record the acceptance of
   the person who answered the tier question; the engine checks the record and writes none.
 - **A risk can record an accepted block.** `acceptsFindings` lists the codes of the blocks the owner accepted as the risk (for
@@ -93,10 +95,13 @@ semantic versioning.
   lose `RequirementsPath`, `GenerateAsciiDocFromFiles(AsciiDocFiles{...}, o)` becomes `GenerateAsciiDocFromFile(manifest, o)`,
   `GenerateTRLCRequirementsFromFile` takes the manifest (default package `requirements`), and `LoadRequirements` and `LoadDesign`
   are removed. A second path to the same document could only ever name one file of it.
-- **Breaking: a defers entry names findings, never a rule.** An entry needs the exact code and a `path` or `ref`; a code
-  pattern (`family.*`) or an entry without a location defers nothing and is `lifecycle.poam_defers_unused` (error, every
-  tier). Replace a pattern or code-wide entry with one entry per finding (`path` is the `location` of the finding). A pattern
-  naming a core or gate code is now reported as unused, not as `lifecycle.poam_defers_core`.
+- **A defers entry names findings, never a rule, staged.** An entry needs the exact code and a `path` or `ref`. A code
+  pattern (`family.*`) or an entry without a location is the new gate code `lifecycle.poam_defers_pattern`, in rollout at
+  `warn` in this release: it still defers what it deferred before (the pattern as a code prefix, tier-keyed codes and
+  warnings only, never the findings of a rule at `enforce-new`) and is reported as a warning. From v0.14 it is enforced: such
+  an entry defers nothing and is an error at every tier. Replace a pattern or code-wide entry with one entry per finding
+  (`path` is the `location` of the finding) before v0.14, or list the code in `lifecycle.raise` to enforce it now. A pattern
+  naming a core or gate code is reported as `lifecycle.poam_defers_pattern`, not as `lifecycle.poam_defers_core`.
 - **Breaking: stale and expired defers are errors at every tier.** `lifecycle.poam_defers_unused` (a defers entry that
   matches no finding) was a warning below operational; `lifecycle.poam_overdue` of an item with defers was a warning below
   product. Both have been warnings at the lower tiers since v0.10, so their warn stage has run. An overdue item without
@@ -106,16 +111,23 @@ semantic versioning.
   the `files` of each document instead of one path (ADR-EMG-212); refuses the removed decode-only fields (ADR-EMG-218); and adds
   `rules.ruleRollouts`, the `maturity` and `location` of a diagnostic in rollout, the stable-location `path` and any-entity
   `ref` of a POA&M defers entry (exact code and a location, no pattern), the POA&M `reason`, and
-  `lifecycle.poam_defers_undated` and `lifecycle.poam_defers_unreasoned` (ADR-EMG-095); and adds `independence`, `role` and
+  `lifecycle.poam_defers_undated`, `lifecycle.poam_defers_unreasoned` and `lifecycle.poam_defers_pattern` (ADR-EMG-095); and adds `independence`, `role` and
   `revision` of `acceptedBy` (`independence`: `author` or `other-person`), `acceptedBy` of a decision, `acceptsFindings` of a
   risk, `decision.acceptance_unrecorded`, `acceptance.independence_missing` and `acceptance.actor_not_person` (ADR-EMG-230), and
   the `kind` of an actor (ADR-EMG-238). The `State` alias is gone.
 
 - **A document file must stay inside the model root**: a document file that resolves outside the directory of `engmod.yml`
-  through a symlink is a load error (`resolves outside the model root`), as `model.patch` already refused to write one.
+  through a symlink is a load error (`resolves outside the model root`), as `model.patch` already refused to write one. A
+  documents match that cannot be read (permission denied) is a load error, not a file left out, and the dependency
+  confinement reports an entry it cannot check as `composition.dependency_path_escape` and does not load the dependency.
+- **Every validation result shows a rule in rollout at its maturity** (REQ-EMG-249): `Bundle` applies the engine rollout table
+  itself, so an exporter or generator that gates on it (NAF, SysML, OSCAL, Structurizr, Threat Dragon, the view generator)
+  does not fail on a rule at `warn`. Each rule is emitted at its own severity; the table alone stages it.
 - **The git reads of a model at a revision are hardened** like the health git reader (`contract-diff`, `model-diff`,
   `normalize --ref`, `release-check`): an allow-listed environment with the user and system git configuration off, the
-  repository's hooks, fsmonitor and signature display off, a time bound and an output bound.
+  repository's hooks, fsmonitor and signature display off, a time bound and an output bound. The model files are read with
+  `git cat-file blob` (no textconv driver), and a checkout at a revision writes no path with a `.git` segment (any case,
+  trailing dots or spaces).
 
 - **The CUE schema has one file per model document** (`internal/model/schema/`): `manifest.cue` (engmod.yml), `workspace.cue`
   (engmod.work.yml), `catalog.cue`, `requirements.cue`, `architecture.cue`, `behavior.cue`, `assurance.cue`, `compliance.cue`,

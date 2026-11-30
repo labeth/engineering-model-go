@@ -22,5 +22,45 @@
   "req": [
    "REQ-EMG-244"
   ]
+ },
+ {
+  "file": "internal/gitmodel/gitmodel.go",
+  "find": "if !insideTree(name) || hasGitSegment(name) {",
+  "replace": "if !insideTree(name) {",
+  "req": [
+   "REQ-EMG-247"
+  ]
+ },
+ {
+  "file": "internal/gitmodel/gitmodel.go",
+  "find": "if strings.EqualFold(strings.TrimRight(segment, \". \"), \".git\") {",
+  "replace": "if strings.TrimRight(segment, \". \") == \".git\" {",
+  "req": [
+   "REQ-EMG-247"
+  ]
+ },
+ {
+  "file": "internal/gitmodel/gitmodel.go",
+  "find": "if strings.EqualFold(strings.TrimRight(segment, \". \"), \".git\") {",
+  "replace": "if strings.EqualFold(segment, \".git\") {",
+  "req": [
+   "REQ-EMG-247"
+  ]
+ },
+ {
+  "file": "internal/gitmodel/gitmodel.go",
+  "find": "manifest, err := Output(repo, \"cat-file\", \"blob\", ref+\":./engmod.yml\")",
+  "replace": "manifest, err := Output(repo, \"show\", \"--textconv\", ref+\":./engmod.yml\")",
+  "req": [
+   "REQ-EMG-247"
+  ]
+ },
+ {
+  "file": "internal/gitmodel/gitmodel.go",
+  "find": "data, err := Output(v.repo, \"cat-file\", \"blob\", v.ref+\":./\"+clean)",
+  "replace": "data, err := Output(v.repo, \"show\", \"--textconv\", v.ref+\":./\"+clean)",
+  "req": [
+   "REQ-EMG-247"
+  ]
  }
 ]

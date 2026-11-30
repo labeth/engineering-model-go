@@ -48,6 +48,8 @@ var engineRollouts = []RuleRollout{
 		Note: "a POA&M item with defers and no dueDate; an error at every tier from v0.14 (warn goes to enforce: a gate code is never deferred)"},
 	{Code: "lifecycle.poam_defers_unreasoned", Maturity: MaturityWarn, Since: "v0.13",
 		Note: "a POA&M item with defers and no reason; an error at every tier from v0.14 (warn goes to enforce: a gate code is never deferred)"},
+	{Code: "lifecycle.poam_defers_pattern", Maturity: MaturityWarn, Since: "v0.13",
+		Note: "a defers entry with a code pattern (family.*) or without a path or ref (ADR-EMG-033); honoured as before while at warn in v0.13, from v0.14 enforced: it defers nothing and is an error at every tier (a gate code is never deferred)"},
 	{Code: "acceptance.independence_missing", Maturity: MaturityWarn, Since: "v0.13",
 		Note: "an accepted risk or threat scenario whose acceptedBy has no independence (ADR-EMG-230, REQ-EMG-238); emitted as a warning in v0.13, an error at enforce-new from v0.14"},
 	{Code: "decision.acceptance_unrecorded", Maturity: MaturityWarn, Since: "v0.13",
@@ -74,6 +76,30 @@ func rolloutIndex(extra []RuleRollout) map[string]RuleRollout {
 		}
 	}
 	return index
+}
+
+// withRolloutMaturity applies the maturity of the engine rules in rollout to
+// the diagnostics of Bundle: a rule that is off reports nothing and an error
+// of a rule at warn is a warning unless lifecycle.raise names it, so every
+// entry point that gates on Bundle (an exporter, a generator) sees a rule in
+// rollout as ApplyTierPolicy shows it; each rule is emitted at its own
+// severity and the table alone stages it (REQ-EMG-249). ApplyTierPolicy
+// applies the same maturity again, which changes nothing.
+// TRLC-LINKS: REQ-EMG-220, REQ-EMG-249
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func withRolloutMaturity(b model.Bundle, diags []Diagnostic) []Diagnostic {
+	rules := rolloutIndex(nil)
+	run := &tierPolicyRun{b: b, match: newDeferMatcher(b, rules), rules: rules}
+	out := make([]Diagnostic, 0, len(diags))
+	for _, d := range diags {
+		rule := rules[d.Code]
+		if rule.Maturity == MaturityOff {
+			continue
+		}
+		run.applyMaturity(&d, rule)
+		out = append(out, d)
+	}
+	return out
 }
 
 // applyMaturity caps the severity of a finding of a rule at warn and annotates

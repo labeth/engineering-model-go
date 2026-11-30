@@ -124,7 +124,9 @@ func (c *escapeCheck) checkDocuments(d model.DocumentReferences) {
 }
 
 // checkDocumentPattern checks one documents entry and the files it matches;
-// an entry whose match the matcher refuses as outside the module escapes.
+// an entry whose match the matcher refuses as outside the module escapes, and
+// an entry the matcher cannot check (a malformed pattern, a file it cannot
+// stat) is reported and not loaded: the check fails closed (REQ-EMG-245).
 // TRLC-LINKS: REQ-EMG-049, REQ-EMG-017, REQ-EMG-212, REQ-EMG-245
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, CTRL-MCP-PATH-BOUNDARY
 func (c *escapeCheck) checkDocumentPattern(field, pattern string) {
@@ -133,13 +135,27 @@ func (c *escapeCheck) checkDocumentPattern(field, pattern string) {
 		return
 	}
 	files, err := model.DirMatcher(c.moduleRoot)(filepath.ToSlash(filepath.Clean(pattern)))
-	if errors.Is(err, model.ErrDocumentOutsideModel) {
+	switch {
+	case errors.Is(err, model.ErrDocumentOutsideModel):
 		c.escape(field, pattern)
+		return
+	case err != nil:
+		c.unchecked(field, pattern, err)
 		return
 	}
 	for _, file := range files {
 		c.check(field, file)
 	}
+}
+
+// unchecked reports a field whose files the confinement could not check: it
+// is not loaded, as an escape is not. The message names the field and the
+// kind of failure, never the content of a file.
+// TRLC-LINKS: REQ-EMG-049, REQ-EMG-245
+// ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, CTRL-MCP-PATH-BOUNDARY
+func (c *escapeCheck) unchecked(field, ref string, err error) {
+	c.diags = append(c.diags, errDiag("composition.dependency_path_escape",
+		fmt.Sprintf("dependency %q field %s (%q) cannot be checked to stay inside the dependency module (%v); it is not loaded", c.alias, field, ref, err), c.manifestPath))
 }
 
 // excludeEscapes reports whether an exclude glob is absolute or not local to

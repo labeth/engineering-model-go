@@ -42,6 +42,9 @@ var modelFamilies = setOf([]string{
 // never in a name written with spaces or as the whole actor.
 var compoundModelWords = setOf([]string{"devin", "kimi", "assistant"})
 
+// aiAgentNameSet is aiAgentNames as a set, built once.
+var aiAgentNameSet = setOf(aiAgentNames)
+
 // idAgentWords are words that mark an ACT-* actor (its ID or name) or an
 // @login as an AI agent, a bot or automation (for example ACT-AI-AGENT,
 // @ci-bot); they are not checked in a person's name, since Ai is also a
@@ -90,7 +93,7 @@ func ActorNotPerson(actor string) string {
 		return ""
 	case strings.HasSuffix(lower, "[bot]"):
 		return "a bot account"
-	case setOf(aiAgentNames)[login]:
+	case aiAgentNameSet[login]:
 		return "an engineering-flow agent"
 	case !strings.HasPrefix(actor, "@") && providerModel.MatchString(actor):
 		return "a provider/model id"
@@ -194,11 +197,12 @@ func acceptanceExpected(d model.Decision) bool {
 
 // decisionAcceptanceDiagnostics checks the acceptance records of decisions:
 //
-//   - decision.acceptance_unrecorded (warning) at acceptedBy of an accepted
-//     DEC-TIER-* or DEC-INFO-CLASS decision whose acceptedBy is missing or
-//     lacks actor, date, statement or decisionRef, or independence. It is a
-//     warning while its rule is at warn in the rollout table (v0.13,
-//     ADR-EMG-095); lifecycle.raise raises it to an error today.
+//   - decision.acceptance_unrecorded (an error, the severity of the rule) at
+//     acceptedBy of an accepted DEC-TIER-* or DEC-INFO-CLASS decision whose
+//     acceptedBy is missing or lacks actor, date, statement or decisionRef, or
+//     independence. The rollout caps it: a warning while its rule is at warn
+//     in the rollout table (v0.13, ADR-EMG-095), as for
+//     acceptance.independence_missing; lifecycle.raise keeps it an error.
 //   - model.invalid_acceptance and acceptance.actor_not_person (errors) at
 //     the fields of the acceptedBy of any decision, as for risks.
 //
@@ -209,7 +213,7 @@ func decisionAcceptanceDiagnostics(refs AcceptanceRefs, decisions []model.Decisi
 	for i, d := range decisions {
 		path := indexedPath("decisions", i) + ".acceptedBy"
 		if missing := AcceptanceIncomplete(d.AcceptedBy); acceptanceExpected(d) && len(missing) > 0 {
-			diags = append(diags, Diagnostic{Code: "decision.acceptance_unrecorded", Severity: SeverityWarning, Path: path,
+			diags = append(diags, Diagnostic{Code: "decision.acceptance_unrecorded", Severity: SeverityError, Path: path,
 				Message: fmt.Sprintf("decision %s is accepted without a record of who accepted it; add acceptedBy with %s (%s)", strings.TrimSpace(d.ID), strings.Join(missing, ", "), acceptanceFieldHelp)})
 		}
 		diags = append(diags, refs.fieldDiagnostics(path, d.AcceptedBy)...)

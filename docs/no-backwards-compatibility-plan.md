@@ -67,7 +67,7 @@ load with the schema error `field not allowed`, and the loader's own message for
 
 ## Proposed decisions and the OWNER items
 
-- `engflow upgrade` is the single upgrade command; `stig project upgrade` stays the route for STIG projects.
+- `engflow upgrade` is the single upgrade command; a hosting platform's own project upgrade stays the route for the projects it creates.
 - Phase 1 comes before phase 2: a remedy that names a command that does not exist is a lie. The engine part of phase 2
   ran first, so its remedies name only the manual fix (`set schemaVersion: 2`) and the skills; `engflow upgrade` is named
   only after phase 1 of the flow part ships.
@@ -81,4 +81,4 @@ load with the schema error `field not allowed`, and the loader's own message for
 About 109 test files build `engmod.yml` fixtures and 25 mention lifecycle, so the shared fixtures in
 `internal/testutil/fixtures.go` get a lifecycle first. About 40 flow tests use `tierProject(t, root, "", "")` or
 `tierRulesEnabled=false` and are rewritten to build an accepted tier. Generated artifacts of all examples change with the
-golden. Edit skills only in `prompts/` and run `node init/refresh.mjs`; the STIG golden is regenerated.
+golden. Edit skills only in `prompts/` and run `node init/refresh.mjs`; the golden of the platform template is regenerated.

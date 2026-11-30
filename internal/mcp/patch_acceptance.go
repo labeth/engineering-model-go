@@ -12,8 +12,6 @@ import (
 	"fmt"
 	"slices"
 	"strings"
-
-	"github.com/labeth/engineering-model-go/internal/model"
 )
 
 // acceptanceField is the field of an acceptance record.
@@ -24,35 +22,35 @@ const acceptanceField = "acceptedBy"
 var acceptingValues = map[string]string{"status": "accepted", "response": "accept"}
 
 // acceptanceWriteProblem returns why a model.patch request would record an
-// acceptance for the entity id, or nil: a set, append or remove under
-// acceptedBy, a value that carries an acceptedBy, and a set of status to
-// accepted or response to accept on a risk, threat scenario or decision of the
-// loaded model.
+// acceptance, or nil: a set, append or remove under acceptedBy, a value that
+// carries an acceptedBy, a set of a status field to accepted or of a response
+// field to accept at any depth, and a value that carries such a field. It
+// does not depend on the kind of the entity: the loaded model may predate the
+// document on disk, and a value may hold a nested item, so no entity is exempt.
 // TRLC-LINKS: REQ-EMG-242
 // ENGMODEL-LINKS: FU-MCP-SERVER, CTRL-ACCEPTANCE-RECORD-CHECK, CTRL-STRICT-MCP-INPUT-SCHEMA
-func (s *Server) acceptanceWriteProblem(req patchRequest) error {
-	kind := s.acceptableKind(req.id)
+func acceptanceWriteProblem(req patchRequest) error {
 	for _, op := range req.ops {
-		if err := opAcceptanceProblem(op, kind, req.id); err != nil {
+		if err := opAcceptanceProblem(op, req.id); err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
-// opAcceptanceProblem returns why one operation records an acceptance of the
-// entity id of kind ("" for an entity that takes none), or nil.
+// opAcceptanceProblem returns why one operation on the entity id records an
+// acceptance, or nil.
 // TRLC-LINKS: REQ-EMG-242
 // ENGMODEL-LINKS: FU-MCP-SERVER, CTRL-ACCEPTANCE-RECORD-CHECK
-func opAcceptanceProblem(op patchOp, kind, id string) error {
-	if op.kind == "unset" {
+func opAcceptanceProblem(op patchOp, id string) error {
+	if op.kind == "unset" || len(op.path) == 0 {
 		return nil
 	}
 	if writesRecord(op) {
 		return fmt.Errorf("model.patch does not %s %s of %s: a person records an acceptance (acceptedBy) in the model themselves and the review of that change shows it; a tool never writes one", op.kind, strings.Join(op.path, "."), id)
 	}
-	if kind != "" && setsAccepted(op) {
-		return fmt.Errorf("model.patch does not set %s of %s %s to %v: a person records an acceptance, with their acceptedBy, in the model themselves; a tool never accepts on their behalf", op.path[0], kind, id, op.value)
+	if setsAccepted(op) || carriesAcceptingValue(op.value) {
+		return fmt.Errorf("model.patch does not %s %s of %s to an accepted status or response (%v): a person records an acceptance, with their acceptedBy, in the model themselves; a tool never accepts on their behalf", op.kind, strings.Join(op.path, "."), id, op.value)
 	}
 	return nil
 }
@@ -62,47 +60,21 @@ func opAcceptanceProblem(op patchOp, kind, id string) error {
 // TRLC-LINKS: REQ-EMG-242
 // ENGMODEL-LINKS: FU-MCP-SERVER, CTRL-ACCEPTANCE-RECORD-CHECK
 func writesRecord(op patchOp) bool {
-	return strings.EqualFold(op.path[0], acceptanceField) || carriesAcceptance(op.value)
+	return slices.ContainsFunc(op.path, isAcceptanceField) || carriesAcceptance(op.value)
 }
 
-// setsAccepted reports whether an operation sets status to accepted or
-// response to accept.
+// isAcceptanceField reports whether a field path segment is acceptedBy.
+// TRLC-LINKS: REQ-EMG-242
+func isAcceptanceField(segment string) bool {
+	return strings.EqualFold(segment, acceptanceField)
+}
+
+// setsAccepted reports whether an operation sets a status field to accepted
+// or a response field to accept, at any depth of its path.
 // TRLC-LINKS: REQ-EMG-242
 // ENGMODEL-LINKS: FU-MCP-SERVER, CTRL-ACCEPTANCE-RECORD-CHECK
 func setsAccepted(op patchOp) bool {
-	return op.kind == "set" && len(op.path) == 1 && isAcceptingValue(op.path[0], op.value)
-}
-
-// acceptableKind returns the kind of the entity id of the loaded model that
-// takes an acceptance (risk, threat scenario or decision), or "".
-// TRLC-LINKS: REQ-EMG-242
-// ENGMODEL-LINKS: FU-MCP-SERVER, CTRL-ACCEPTANCE-RECORD-CHECK
-func (s *Server) acceptableKind(id string) string {
-	if s.bundle == nil {
-		return ""
-	}
-	a := s.bundle.Architecture.AuthoredArchitecture
-	ids := map[string][]string{
-		"risk":            idsOf(a.Risks, func(r model.Risk) string { return r.ID }),
-		"threat scenario": idsOf(a.ThreatScenarios, func(ts model.ThreatScenario) string { return ts.ID }),
-		"decision":        idsOf(s.bundle.Architecture.Decisions, func(d model.Decision) string { return d.ID }),
-	}
-	for _, kind := range []string{"risk", "threat scenario", "decision"} {
-		if slices.Contains(ids[kind], id) {
-			return kind
-		}
-	}
-	return ""
-}
-
-// idsOf returns the trimmed IDs of items.
-// TRLC-LINKS: REQ-EMG-242
-func idsOf[T any](items []T, id func(T) string) []string {
-	out := make([]string, 0, len(items))
-	for _, item := range items {
-		out = append(out, strings.TrimSpace(id(item)))
-	}
-	return out
+	return op.kind == "set" && isAcceptingValue(op.path[len(op.path)-1], op.value)
 }
 
 // isAcceptingValue reports whether setting field to value records an
@@ -121,21 +93,37 @@ func isAcceptingValue(field string, value any) bool {
 // TRLC-LINKS: REQ-EMG-242
 // ENGMODEL-LINKS: FU-MCP-SERVER, CTRL-ACCEPTANCE-RECORD-CHECK
 func carriesAcceptance(value any) bool {
+	return anyEntry(value, func(key string, _ any) bool { return isAcceptanceField(key) })
+}
+
+// carriesAcceptingValue reports whether a value holds, at any depth, a status
+// accepted or a response accept: an object that would record an item as
+// accepted.
+// TRLC-LINKS: REQ-EMG-242
+// ENGMODEL-LINKS: FU-MCP-SERVER, CTRL-ACCEPTANCE-RECORD-CHECK
+func carriesAcceptingValue(value any) bool {
+	return anyEntry(value, isAcceptingValue)
+}
+
+// anyEntry reports whether an object in value, at any depth (in objects and
+// lists), has an entry for which match holds.
+// TRLC-LINKS: REQ-EMG-242
+func anyEntry(value any, match func(key string, item any) bool) bool {
 	switch v := value.(type) {
 	case map[string]any:
-		return mapCarriesAcceptance(v)
+		return mapHasEntry(v, match)
 	case []any:
-		return slices.ContainsFunc(v, carriesAcceptance)
+		return slices.ContainsFunc(v, func(item any) bool { return anyEntry(item, match) })
 	}
 	return false
 }
 
-// mapCarriesAcceptance reports whether an object has an acceptedBy key or a
-// value that carries one.
+// mapHasEntry reports whether an object has an entry for which match holds,
+// or a value that has one at any depth.
 // TRLC-LINKS: REQ-EMG-242
-func mapCarriesAcceptance(v map[string]any) bool {
+func mapHasEntry(v map[string]any, match func(key string, item any) bool) bool {
 	for key, item := range v {
-		if strings.EqualFold(key, acceptanceField) || carriesAcceptance(item) {
+		if match(key, item) || anyEntry(item, match) {
 			return true
 		}
 	}

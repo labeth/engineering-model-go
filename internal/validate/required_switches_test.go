@@ -161,6 +161,7 @@ var notRequiredSwitches = map[string]bool{
 	"lifecycle.requirement_unapproved": true, "lifecycle.requirement_unverified": true,
 	"lifecycle.aviation_profile_missing": true, "lifecycle.software_level_missing": true,
 	"lifecycle.poam_defers_core": true, "lifecycle.poam_overdue": true, "lifecycle.poam_defers_unused": true, "lifecycle.poam_defers_undated": true, "lifecycle.poam_defers_unreasoned": true,
+	"lifecycle.poam_defers_pattern": true,
 }
 
 // emittedBy parses a Go source file of this package and returns the

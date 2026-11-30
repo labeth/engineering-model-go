@@ -995,8 +995,8 @@ The effective severity is the lower of the tier result and the maturity. A findi
 defers entry that would cover it. A new engine rule that can fire on an existing model ships at `warn` for one
 minor release, then moves to `enforce-new` or `enforce` (`TestEngineRolloutsFollowTheReleaseConvention`,
 `TestEveryNewRuleStartsInRollout`); a core or gate code goes from `warn` to `enforce`. In v0.13 the table holds
-`lifecycle.poam_defers_undated`, `lifecycle.poam_defers_unreasoned`, `decision.acceptance_unrecorded` and
-`acceptance.independence_missing` at `warn`; `acceptance.actor_not_person` is rank 0 and enforced from its first
+`lifecycle.poam_defers_undated`, `lifecycle.poam_defers_unreasoned`, `lifecycle.poam_defers_pattern`,
+`decision.acceptance_unrecorded` and `acceptance.independence_missing` at `warn`; `acceptance.actor_not_person` is rank 0 and enforced from its first
 release (docs/rule-rollout.md). A wrapper with rules of its own (the check tool of engineering-flow)
 passes them to `ApplyTierPolicyWith(bundle, diags, rules)`.
 
@@ -1011,8 +1011,10 @@ never a rule, by:
 - `ref`: the ID of an item on the stable location: a requirement, a unit, an interface or any other entity the
   finding is at or below.
 
-An entry needs the code and a `path` or `ref`; an entry with a code pattern or without a location names no
-finding and is `lifecycle.poam_defers_unused`. Nothing defers a core or gate code. The set is hard:
+An entry needs the code and a `path` or `ref`; an entry with a code pattern or without a location names a
+rule, not findings, and is `lifecycle.poam_defers_pattern` (in rollout at `warn` in v0.13: until then it defers as
+before, a pattern as a code prefix, the tier-keyed codes and warnings it covers; from v0.14 it defers nothing and is
+an error at every tier). Nothing defers a core or gate code. The set is hard:
 
 - an open item with defers needs a `reason` (why the findings are accepted), a `dueDate` (the expiry) and,
   as every item, a `riskRef`: without a `dueDate` it is `lifecycle.poam_defers_undated`, without a `reason`

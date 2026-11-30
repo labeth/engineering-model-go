@@ -252,3 +252,50 @@ func TestModelPatchNeverRecordsAnAcceptance(t *testing.T) {
 		t.Fatalf("unsetting acceptedBy withdraws a claim and is not refused as an acceptance: %+v", payload)
 	}
 }
+
+// model.patch refuses an accepting value whatever the entity: a risk written
+// to the document after the server loaded the model (its kind unknown to the
+// loaded bundle), a control, a nested status field, and an appended item that
+// carries status accepted or response accept. It cannot create an entity: an
+// item with a new risk's ID appended below an existing risk is not a risk,
+// the result is invalid and nothing is written.
+// Mutation: making setsAccepted depend on the loaded kind of the entity
+// again, or dropping carriesAcceptingValue, lets a case through.
+// TRLC-LINKS: REQ-EMG-242
+// ENGMODEL-LINKS: FU-MCP-SERVER, CTRL-ACCEPTANCE-RECORD-CHECK
+func TestModelPatchRefusesAcceptingValuesOnAnyEntity(t *testing.T) {
+	f := newPatchFixture(t)
+	later := strings.Replace(f.current, "  risks:\n", "  risks:\n  - id: RISK-ADDED-LATER\n    title: Added after the server loaded the model\n    status: open\n", 1)
+	if err := os.WriteFile(f.path, []byte(later), 0o640); err != nil {
+		t.Fatal(err)
+	}
+	f.requireRefused(t, map[string]map[string]any{
+		"status of a later risk":   {"document": "assurance", "id": "RISK-ADDED-LATER", "write": true, "set": map[string]any{"status": "accepted"}},
+		"response of a later risk": {"document": "assurance", "id": "RISK-ADDED-LATER", "set": map[string]any{"response": "Accept"}},
+		"status of a control":      {"document": "assurance", "id": "CTRL-PAYMENTS-SSO-MFA", "set": map[string]any{"status": "accepted"}},
+		"nested status":            {"document": "assurance", "id": f.riskID, "set": map[string]any{"review.status": "accepted"}},
+		"appended accepted item":   {"document": "assurance", "id": f.riskID, "append": map[string]any{"evidence": map[string]any{"path": "x", "status": "accepted"}}},
+		"set list of accept":       {"document": "assurance", "id": f.riskID, "set": map[string]any{"items": []any{map[string]any{"response": "accept"}}}},
+	})
+	if f.read(t) != later {
+		t.Fatal("a refused acceptance was written")
+	}
+	out := f.s.callToolPayload(t, "model.patch", map[string]any{"document": "assurance", "id": f.riskID, "write": true,
+		"append": map[string]any{"evidence": map[string]any{"id": "RISK-NEW", "title": "a new risk", "statement": "s"}}})
+	if out["written"] != false || strings.Contains(f.read(t), "RISK-NEW") {
+		t.Fatalf("an item below a risk must not become a risk: %+v", out)
+	}
+}
+
+// requireRefused checks that each call is a tool error that says a person
+// records an acceptance.
+// ENGMODEL-LINKS: FU-MCP-SERVER, CTRL-ACCEPTANCE-RECORD-CHECK
+func (f *patchFixture) requireRefused(t *testing.T, calls map[string]map[string]any) {
+	t.Helper()
+	for name, args := range calls {
+		payload, isErr := f.s.callToolRaw(t, "model.patch", args)
+		if !isErr || !strings.Contains(toString(payload["error"].(map[string]any)["message"]), "a person records an acceptance") {
+			t.Errorf("%s must be refused because a person records an acceptance: %+v", name, payload)
+		}
+	}
+}

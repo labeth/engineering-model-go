@@ -2,6 +2,7 @@
 package validate
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/labeth/engineering-model-go/internal/model"
@@ -47,21 +48,42 @@ func TestDefersNameFindingsByStableLocation(t *testing.T) {
 	}
 }
 
-// An entry names findings, never a rule (ADR-EMG-095): a code pattern or an
-// entry without a path or ref defers no finding of a tier-keyed code, even
-// one it would cover, and Bundle reports it as lifecycle.poam_defers_unused
-// at every tier, once (unusedDefers leaves it to Bundle).
-// Mutation: dropping the scoped check of deferMatcher.matches defers the
+// unscopedEntries are defers entries that name a rule instead of findings:
+// a code pattern, or no path or ref.
+var unscopedEntries = []model.POAMDefer{
+	{Code: "code.*", Ref: "FU-A"},
+	{Code: "code.unit_*", Path: "authoredArchitecture.functionalUnits[FU-A]"},
+	{Code: "code.unit_unlinked"},
+	{Code: "code.unit_unlinked", Path: " ", Ref: " "},
+}
+
+// withoutRollout runs the test with the engine rollout table less the row
+// of code: the rule as it is once promoted to enforce.
+func withoutRollout(t *testing.T, code string) {
+	t.Helper()
+	saved := engineRollouts
+	t.Cleanup(func() { engineRollouts = saved })
+	var kept []RuleRollout
+	for _, r := range saved {
+		if r.Code != code {
+			kept = append(kept, r)
+		}
+	}
+	engineRollouts = kept
+}
+
+// Once lifecycle.poam_defers_pattern is enforced (v0.14), an entry names
+// findings, never a rule (ADR-EMG-095): a code pattern or an entry without a
+// path or ref defers no finding of a tier-keyed code, even one it would
+// cover, and Bundle reports it as one lifecycle.poam_defers_pattern error at
+// every tier; it is not also lifecycle.poam_defers_unused.
+// Mutation: dropping the scoped check of deferMatcher.codeMatches defers the
 // findings; dropping the unscoped report of poamDeferEntryDiagnostic leaves
 // the entries unreported.
-// TRLC-LINKS: REQ-EMG-222, REQ-EMG-223
+// TRLC-LINKS: REQ-EMG-222, REQ-EMG-223, REQ-EMG-246
 func TestUnscopedDefersNameNoFinding(t *testing.T) {
-	for _, entry := range []model.POAMDefer{
-		{Code: "code.*", Ref: "FU-A"},
-		{Code: "code.unit_*", Path: "authoredArchitecture.functionalUnits[FU-A]"},
-		{Code: "code.unit_unlinked"},
-		{Code: "code.unit_unlinked", Path: " ", Ref: " "},
-	} {
+	withoutRollout(t, patternDefersCode)
+	for _, entry := range unscopedEntries {
 		for _, tier := range model.Tiers {
 			assertUnscopedAtTier(t, tier, entry)
 		}
@@ -69,19 +91,70 @@ func TestUnscopedDefersNameNoFinding(t *testing.T) {
 }
 
 // assertUnscopedAtTier checks that the entry defers no finding at the tier and
-// is one lifecycle.poam_defers_unused error at the entry.
-// TRLC-LINKS: REQ-EMG-222, REQ-EMG-223
+// is one lifecycle.poam_defers_pattern error at the entry.
+// TRLC-LINKS: REQ-EMG-222, REQ-EMG-223, REQ-EMG-246
 func assertUnscopedAtTier(t *testing.T, tier string, entry model.POAMDefer) {
 	t.Helper()
 	in := probe("code.unit_unlinked", "authoredArchitecture.functionalUnits[0]", SeverityWarning)
-	b := rolloutBundle(tier, "2027-01-31", entry)
-	b.Architecture.AuthoredArchitecture.FunctionalUnits = []model.FunctionalUnit{{ID: "FU-A"}}
+	b := unscopedBundle(tier, entry)
 	if d := one(t, ApplyTierPolicyAt(b, []Diagnostic{in}, rolloutAsOf)); d.PoamRef != "" {
 		t.Errorf("%s %+v deferred %+v", tier, entry, d)
 	}
-	got := codesOf(append(Bundle(b), UnusedDefers(b, []Diagnostic{in})...), "lifecycle.poam_defers_unused")
-	if len(got) != 1 || got[0].Severity != SeverityError || got[0].Path != "authoredArchitecture.poamItems[0].defers[0]" {
-		t.Errorf("%s %+v: unused = %+v, want one error at the entry", tier, entry, got)
+	all := ApplyTierPolicyAt(b, append(Bundle(b), UnusedDefers(b, []Diagnostic{in})...), rolloutAsOf)
+	if got := codesOf(all, patternDefersCode); !isEntryDiagnostic(got, SeverityError) {
+		t.Errorf("%s %+v: %s = %+v, want one error at the entry", tier, entry, patternDefersCode, got)
+	}
+	if got := codesOf(all, "lifecycle.poam_defers_unused"); len(got) != 0 {
+		t.Errorf("%s %+v: also unused: %+v", tier, entry, got)
+	}
+}
+
+// unscopedBundle is a model at the tier with one unit FU-A and an item whose
+// one entry is entry.
+func unscopedBundle(tier string, entry model.POAMDefer) model.Bundle {
+	b := rolloutBundle(tier, "2027-01-31", entry)
+	b.Architecture.AuthoredArchitecture.FunctionalUnits = []model.FunctionalUnit{{ID: "FU-A"}}
+	return b
+}
+
+// isEntryDiagnostic reports whether diags is one diagnostic of the severity at
+// the first entry of the first item.
+func isEntryDiagnostic(diags []Diagnostic, severity Severity) bool {
+	return len(diags) == 1 && diags[0].Severity == severity && diags[0].Path == "authoredArchitecture.poamItems[0].defers[0]"
+}
+
+// The break of the entries that name a rule is staged (ADR-EMG-095, amending
+// ADR-EMG-033): while lifecycle.poam_defers_pattern is at warn (v0.13) such an
+// entry defers what it deferred before, a tier-keyed finding whose code it
+// covers, and is reported as a warning in rollout that says how to rewrite
+// it; a project that raises the code gets the enforced behaviour at once.
+// Mutation: honouring the entries whatever the maturity in
+// honoursPatternDefers, or dropping the row from engineRollouts, fails this test.
+// TRLC-LINKS: REQ-EMG-246
+func TestPatternDefersAreStagedAtWarn(t *testing.T) {
+	for _, entry := range unscopedEntries {
+		assertPatternStaged(t, entry)
+	}
+}
+
+// assertPatternStaged checks one entry that names a rule at warn: it defers
+// the covered finding, is one warning in rollout at the entry and, raised,
+// defers nothing.
+// TRLC-LINKS: REQ-EMG-246
+func assertPatternStaged(t *testing.T, entry model.POAMDefer) {
+	t.Helper()
+	in := probe("code.unit_unlinked", "authoredArchitecture.functionalUnits[0]", SeverityWarning)
+	b := unscopedBundle(model.TierProduct, entry)
+	if d := one(t, ApplyTierPolicyAt(b, []Diagnostic{in}, rolloutAsOf)); !d.Deferred || d.PoamRef != "POAM-A" {
+		t.Errorf("%+v at warn: %+v, want deferred by POAM-A", entry, d)
+	}
+	got := codesOf(ApplyTierPolicyAt(b, Bundle(b), rolloutAsOf), patternDefersCode)
+	if !isEntryDiagnostic(got, SeverityWarning) || got[0].Maturity != "warn" || !strings.Contains(got[0].Message, "one entry per finding") {
+		t.Errorf("%+v at warn: %+v, want one warning in rollout at the entry", entry, got)
+	}
+	b.Manifest.Lifecycle.Raise = []string{patternDefersCode}
+	if d := one(t, ApplyTierPolicyAt(b, []Diagnostic{in}, rolloutAsOf)); d.PoamRef != "" {
+		t.Errorf("%+v raised: %+v, want nothing deferred", entry, d)
 	}
 }
 

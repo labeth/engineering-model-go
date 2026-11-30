@@ -27,11 +27,14 @@ func decision(id, status string, rec *model.AcceptanceRecord) model.Decision {
 }
 
 // An accepted DEC-TIER-* or DEC-INFO-CLASS decision without a complete
-// acceptedBy is the warning decision.acceptance_unrecorded at its acceptedBy,
-// naming the missing parts; a proposed tier decision, another accepted
-// decision and a tier decision with a complete record are not reported.
+// acceptedBy is decision.acceptance_unrecorded at its acceptedBy, naming the
+// missing parts: an error, the severity of the rule, which Bundle and the
+// tier policy cap at a warning while the rule is at warn (v0.13) and
+// lifecycle.raise keeps an error. A proposed tier decision, another accepted decision and a tier
+// decision with a complete record are not reported.
 // Mutation: dropping the DEC-INFO-CLASS case misses decisions[2]; dropping
-// the status check reports the proposed DEC-TIER-MVP.
+// the status check reports the proposed DEC-TIER-MVP; emitting it as a
+// warning again leaves it a warning once the rule is promoted.
 // TRLC-LINKS: REQ-EMG-232
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func TestAcceptedTierAndInformationClassDecisionsNeedAcceptedBy(t *testing.T) {
@@ -50,10 +53,12 @@ func TestAcceptedTierAndInformationClassDecisionsNeedAcceptedBy(t *testing.T) {
 		t.Fatalf("decision.acceptance_unrecorded paths = %v, want %s (%+v)", pathList(got), want, got)
 	}
 	for _, d := range got {
-		if d.Severity != SeverityWarning || !strings.Contains(d.Message, "never an AI model") {
-			t.Fatalf("must be a warning that says the actor is a person: %+v", d)
+		if d.Severity != SeverityWarning || d.Maturity != string(MaturityWarn) || !strings.Contains(d.Message, "never an AI model") {
+			t.Fatalf("must be a warning in rollout that says the actor is a person: %+v", d)
 		}
 	}
+	assertRolledOutAtWarn(t, got[0])
+	assertEnforcedAsAnError(t, b, "decision.acceptance_unrecorded")
 	assertMessageHas(t, got[0], "add acceptedBy with actor, date, statement or decisionRef, independence (")
 	assertMessageHas(t, got[2], "add acceptedBy with independence (")
 }
@@ -85,8 +90,9 @@ func TestAcceptanceRecordNeedsIndependenceAndAFullRevision(t *testing.T) {
 		t.Fatalf("a record without independence is not risk.acceptance_unrecorded: %+v", got)
 	}
 	missing := behaviorDiags(b, "acceptance.independence_missing")
-	expect(t, missing).one(SeverityError, "authoredArchitecture.risks[0].acceptedBy.independence", "RISK-NO-IND", "author", "other-person")
+	expect(t, missing).one(SeverityWarning, "authoredArchitecture.risks[0].acceptedBy.independence", "RISK-NO-IND", "author", "other-person")
 	assertRolledOutAtWarn(t, missing[0])
+	assertEnforcedAsAnError(t, b, "acceptance.independence_missing")
 	invalid := behaviorDiags(b, "model.invalid_acceptance")
 	if want := "authoredArchitecture.risks[1].acceptedBy.independence,authoredArchitecture.risks[1].acceptedBy.revision"; pathList(invalid) != want {
 		t.Fatalf("model.invalid_acceptance paths = %v, want %s (%+v)", pathList(invalid), want, invalid)
@@ -99,6 +105,24 @@ func TestAcceptanceRecordNeedsIndependenceAndAFullRevision(t *testing.T) {
 	}{{noIndependence, false}, {badValues, false}, {sha1, true}, {sha256, true}} {
 		if got := refs.Resolves(model.Risk{AcceptedBy: c.rec}); got != c.want {
 			t.Fatalf("Resolves(%+v) = %v, want %v", c.rec, got, c.want)
+		}
+	}
+}
+
+// assertEnforcedAsAnError checks that, with its row gone from the rollout
+// table (the rule promoted to enforce), Bundle reports every finding of the
+// code as an error: the rule is emitted at its own severity and only the
+// table stages it.
+func assertEnforcedAsAnError(t *testing.T, b model.Bundle, code string) {
+	t.Helper()
+	withoutRollout(t, code)
+	got := behaviorDiags(b, code)
+	if len(got) == 0 {
+		t.Fatalf("%s enforced: not reported", code)
+	}
+	for _, d := range got {
+		if d.Severity != SeverityError || d.Maturity != "" {
+			t.Fatalf("%s enforced must be an error: %+v", code, d)
 		}
 	}
 }

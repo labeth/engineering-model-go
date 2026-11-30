@@ -69,7 +69,7 @@ func (v revision) writeDocuments(dest, kind string, rels []string) error {
 // TRLC-LINKS: REQ-EMG-102, REQ-EMG-190, REQ-EMG-216
 // ENGMODEL-LINKS: FU-CLI-ORCHESTRATION, FU-MODEL-LOADER
 func documentsAtRef(repo, ref string) ([]byte, model.DocumentFiles, error) {
-	manifest, err := Output(repo, "show", ref+":./engmod.yml")
+	manifest, err := Output(repo, "cat-file", "blob", ref+":./engmod.yml")
 	if err != nil {
 		return nil, nil, fmt.Errorf("%s has no engmod.yml at %s: %w", repo, ref, err)
 	}
@@ -123,7 +123,7 @@ func (v revision) writeDocument(dest string, doc manifestDocument) error {
 	if !insideTree(clean) {
 		return fmt.Errorf("engmod.yml at %s: documents.%s %q leaves the model directory", v.ref, doc.key, doc.rel)
 	}
-	data, err := Output(v.repo, "show", v.ref+":./"+clean)
+	data, err := Output(v.repo, "cat-file", "blob", v.ref+":./"+clean)
 	if err != nil {
 		return fmt.Errorf("documents.%s at %s: %w", doc.key, v.ref, err)
 	}
@@ -140,6 +140,21 @@ func insideTree(clean string) bool {
 		return false
 	}
 	return !strings.HasPrefix(clean, "../")
+}
+
+// hasGitSegment reports whether a slash path has a segment that git or the file system reads as .git: compared
+// case-insensitively and without trailing dots and spaces, which Windows drops (.GIT, .git., .git ). A checkout
+// written with one would hand the repository's next git call a configuration, hooks or objects of the tree's
+// choosing.
+// TRLC-LINKS: REQ-EMG-247
+// ENGMODEL-LINKS: FU-MODEL-LOADER
+func hasGitSegment(name string) bool {
+	for _, segment := range strings.Split(name, "/") {
+		if strings.EqualFold(strings.TrimRight(segment, ". "), ".git") {
+			return true
+		}
+	}
+	return false
 }
 
 // writePrivate writes a file with its directories, readable by the owner only.
@@ -182,9 +197,10 @@ const (
 
 // CheckoutAtRef extracts the committed tree at ref into a private temporary directory (0700) and rewrites
 // its model files like WriteModelAtRef, so the model can be loaded and the code scanned as it was. Only
-// regular files and directories are written: a link, a device or a name that leaves the directory is skipped.
+// regular files and directories are written: a link, a device, a name that leaves the directory and a name
+// with a .git segment are skipped.
 // The caller removes the directory with the returned function.
-// TRLC-LINKS: REQ-EMG-190, REQ-EMG-191
+// TRLC-LINKS: REQ-EMG-190, REQ-EMG-191, REQ-EMG-247
 // ENGMODEL-LINKS: FU-MODEL-LOADER
 func CheckoutAtRef(repo, ref string) (dir string, cleanup func(), err error) {
 	if err := CheckRef(repo, ref); err != nil {
@@ -258,11 +274,12 @@ func extractTar(r io.Reader, dest string) error {
 	}
 }
 
-// extractEntry writes one tar entry if it is a directory or a regular file whose name stays below dest.
-// TRLC-LINKS: REQ-EMG-190
+// extractEntry writes one tar entry if it is a directory or a regular file whose name stays below dest and
+// has no .git segment.
+// TRLC-LINKS: REQ-EMG-190, REQ-EMG-247
 func extractEntry(tr *tar.Reader, h *tar.Header, dest string) error {
 	name := path.Clean(h.Name)
-	if !insideTree(name) {
+	if !insideTree(name) || hasGitSegment(name) {
 		return nil
 	}
 	target := filepath.Join(dest, filepath.FromSlash(name))

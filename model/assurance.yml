@@ -179,7 +179,7 @@ assurance:
     responsibleRole: ACT-ARCHITECTURE-AUTHOR
     artifacts:
     - path: model/requirements.yml
-      description: 'Human review debt of the integration of 2026-11-27 (split documents ADR-EMG-212 and ADR-EMG-218, rule rollout ADR-EMG-095, acceptance records ADR-EMG-230 and ADR-EMG-238): 29 requirements implemented with linked tests and RED checks of their mutations, reviewed by AI agents only. Requirements: REQ-EMG-212, REQ-EMG-213, REQ-EMG-214, REQ-EMG-215, REQ-EMG-216, REQ-EMG-217, REQ-EMG-218, REQ-EMG-220, REQ-EMG-221, REQ-EMG-222, REQ-EMG-223, REQ-EMG-224, REQ-EMG-225, REQ-EMG-230, REQ-EMG-231, REQ-EMG-232, REQ-EMG-233, REQ-EMG-234, REQ-EMG-235, REQ-EMG-236, REQ-EMG-237, REQ-EMG-238, REQ-EMG-239, REQ-EMG-240, REQ-EMG-241, REQ-EMG-242, REQ-EMG-243, REQ-EMG-244, REQ-EMG-245.'
+      description: 'Human review debt of the integration of 2026-11-27 (split documents ADR-EMG-212 and ADR-EMG-218, rule rollout ADR-EMG-095, acceptance records ADR-EMG-230 and ADR-EMG-238): 33 requirements implemented with linked tests and RED checks of their mutations, reviewed by AI agents only. Requirements: REQ-EMG-212, REQ-EMG-213, REQ-EMG-214, REQ-EMG-215, REQ-EMG-216, REQ-EMG-217, REQ-EMG-218, REQ-EMG-220, REQ-EMG-221, REQ-EMG-222, REQ-EMG-223, REQ-EMG-224, REQ-EMG-225, REQ-EMG-230, REQ-EMG-231, REQ-EMG-232, REQ-EMG-233, REQ-EMG-234, REQ-EMG-235, REQ-EMG-236, REQ-EMG-237, REQ-EMG-238, REQ-EMG-239, REQ-EMG-240, REQ-EMG-241, REQ-EMG-242, REQ-EMG-243, REQ-EMG-244, REQ-EMG-245, REQ-EMG-246, REQ-EMG-247, REQ-EMG-248, REQ-EMG-249.'
     defers:
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-212
@@ -239,6 +239,14 @@ assurance:
       ref: REQ-EMG-244
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-245
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-246
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-247
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-248
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-249
   - id: POAM-TIER-OPERATIONAL-01
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational

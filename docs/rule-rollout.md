@@ -64,11 +64,14 @@ convention a release follows.
   Each entry names findings, never a rule: the exact code (no `family.*`) and a `path` or `ref`. The
   `path` is the `location` the diagnostic prints in rollout; `ref` is the ID of an item on it. Adding the item is `health.policy_weakened`
   in `enghealth check` (with a health block) until an accepted `health.policyDecision` records it.
-- An entry that no longer matches a finding, or names none (a code pattern, no `path` or `ref`), is
-  `lifecycle.poam_defers_unused` and an expired item is `lifecycle.poam_overdue`, both errors: the set only
-  shrinks. An item with defers and no `dueDate` or no `reason` is `lifecycle.poam_defers_undated` or
+- An entry that no longer matches a finding is `lifecycle.poam_defers_unused` and an expired item is
+  `lifecycle.poam_overdue`, both errors: the set only shrinks. An entry that names a rule (a code pattern, no `path`
+  or `ref`) is `lifecycle.poam_defers_pattern`: at `warn` in v0.13 it still defers as before (tier-keyed codes and
+  warnings it covers) and is a warning; from v0.14 it defers nothing and is an error. An item with defers and no `dueDate` or no `reason` is `lifecycle.poam_defers_undated` or
   `lifecycle.poam_defers_unreasoned` (at `warn` in v0.13, errors from v0.14).
 - The rules at `warn` in v0.13 are `lifecycle.poam_defers_undated`, `lifecycle.poam_defers_unreasoned`,
+  `lifecycle.poam_defers_pattern` (a code pattern or code-wide defers entry of ADR-EMG-033; engineering-flow's
+  `tier.mjs debt` writes one for a group without paths and has to write one located entry per finding by v0.14),
   `decision.acceptance_unrecorded` (an accepted `DEC-TIER-*` or `DEC-INFO-CLASS` decision without a complete
   `acceptedBy`; `enforce-new` from v0.14) and `acceptance.independence_missing` (an accepted risk or threat
   scenario whose `acceptedBy` has no `independence`; `enforce-new` from v0.14). A requirement that tightens an
@@ -79,4 +82,7 @@ convention a release follows.
 - The load errors of the split documents (ADR-EMG-212, ADR-EMG-218) have no rollout for the project's own
   manifest: a model that does not load has no findings to stage, and the fix is one edit per kind. A published
   dependency is immutable, so a dependency manifest that names one path per kind is read as a list of that path
-  permanently (composition, the module cache, git revisions; REQ-EMG-243).
+  permanently (composition from a registry or the module cache, git revisions; REQ-EMG-243). A dependency checkout that a
+  workspace replacement provides is not published and must write lists (REQ-EMG-248).
+- Every validation result applies the table: `Bundle` reports a rule at `warn` as a warning, so an exporter that gates on
+  it does not fail on a rule in rollout (REQ-EMG-249).

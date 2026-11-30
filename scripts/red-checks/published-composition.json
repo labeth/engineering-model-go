@@ -25,8 +25,32 @@
  },
  {
   "file": "internal/composition/composition_confinement.go",
-  "find": "if errors.Is(err, model.ErrDocumentOutsideModel) {",
-  "replace": "if false && errors.Is(err, model.ErrDocumentOutsideModel) {",
+  "find": "case errors.Is(err, model.ErrDocumentOutsideModel):",
+  "replace": "case false && errors.Is(err, model.ErrDocumentOutsideModel):",
+  "req": [
+   "REQ-EMG-245"
+  ]
+ },
+ {
+  "file": "internal/composition/composition.go",
+  "find": "if !root && !ref.local {",
+  "replace": "if !root {",
+  "req": [
+   "REQ-EMG-248"
+  ]
+ },
+ {
+  "file": "internal/composition/composition.go",
+  "find": "manifestPath: located.manifest, local: s.resolver.replaced(located.dependency)}",
+  "replace": "manifestPath: located.manifest}",
+  "req": [
+   "REQ-EMG-248"
+  ]
+ },
+ {
+  "file": "internal/composition/composition_confinement.go",
+  "find": "c.unchecked(field, pattern, err)",
+  "replace": "_ = err",
   "req": [
    "REQ-EMG-245"
   ]

@@ -129,8 +129,8 @@
  },
  {
   "file": "internal/gitmodel/gitmodel.go",
-  "find": "data, err := Output(v.repo, \"show\", v.ref+\":./\"+clean)",
-  "replace": "data, err := Output(v.repo, \"show\", \"HEAD:./\"+clean)",
+  "find": "data, err := Output(v.repo, \"cat-file\", \"blob\", v.ref+\":./\"+clean)",
+  "replace": "data, err := Output(v.repo, \"cat-file\", \"blob\", \"HEAD:./\"+clean)",
   "req": [
    "REQ-EMG-190",
    "REQ-EMG-194",

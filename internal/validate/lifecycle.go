@@ -146,14 +146,16 @@ func closedRequirementStatus(status string) bool {
 // (ADR-EMG-095): each names exact findings, has a reason and expires. It
 // reports a defers entry that names a rank-0 or non-deferrable code
 // (lifecycle.poam_defers_core) and one with a code pattern or without a path
-// or ref, which names no finding (lifecycle.poam_defers_unused); an open item
+// or ref, which names a rule instead of findings (lifecycle.poam_defers_pattern,
+// in rollout: honoured as before while at warn, deferring nothing once
+// enforced); an open item
 // past its dueDate at asOf (lifecycle.poam_overdue: an error at every tier
 // when it defers findings, else an error at tier product and operational and
 // a warning below and without a tier); and an item with defers and no
 // dueDate (lifecycle.poam_defers_undated) or no reason
 // (lifecycle.poam_defers_unreasoned), both in rollout. An overdue item defers
 // nothing (ApplyTierPolicyAt). The zero asOf reports no overdue item.
-// TRLC-LINKS: REQ-EMG-129, REQ-EMG-223, REQ-EMG-224
+// TRLC-LINKS: REQ-EMG-129, REQ-EMG-223, REQ-EMG-224, REQ-EMG-246
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func poamDiagnostics(b model.Bundle, asOf time.Time) []Diagnostic {
 	var diags []Diagnostic
@@ -208,9 +210,9 @@ func poamIncompleteDiagnostics(item activePoamItem) []Diagnostic {
 }
 
 // poamDefersEntryDiagnostics reports each defers entry of an item that names a
-// protected code (lifecycle.poam_defers_core) or that names no finding: a code
-// pattern or no path or ref (lifecycle.poam_defers_unused).
-// TRLC-LINKS: REQ-EMG-129, REQ-EMG-223
+// protected code (lifecycle.poam_defers_core) or that names a rule instead of
+// findings: a code pattern or no path or ref (lifecycle.poam_defers_pattern).
+// TRLC-LINKS: REQ-EMG-129, REQ-EMG-223, REQ-EMG-246
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func poamDefersEntryDiagnostics(item activePoamItem) []Diagnostic {
 	var diags []Diagnostic
@@ -229,8 +231,8 @@ func poamDefersEntryDiagnostics(item activePoamItem) []Diagnostic {
 // poamDeferEntryDiagnostic is the diagnostic of the j-th defers entry of an
 // item, with the trimmed code, if any: a protected exact code is
 // lifecycle.poam_defers_core, a pattern or an entry without a location
-// lifecycle.poam_defers_unused.
-// TRLC-LINKS: REQ-EMG-129, REQ-EMG-223
+// lifecycle.poam_defers_pattern.
+// TRLC-LINKS: REQ-EMG-129, REQ-EMG-223, REQ-EMG-246
 func poamDeferEntryDiagnostic(item activePoamItem, j int, code string) (Diagnostic, bool) {
 	if covered := deferCoverage(code); covered != "" && !strings.Contains(code, "*") {
 		return Diagnostic{Code: "lifecycle.poam_defers_core", Severity: SeverityError,
@@ -238,20 +240,20 @@ func poamDeferEntryDiagnostic(item activePoamItem, j int, code string) (Diagnost
 			Message: fmt.Sprintf("POA&M item %q defers %q, which is %s that holds at every tier and cannot be deferred; fix the finding instead", item.item.ID, code, covered)}, true
 	}
 	if !scoped(item.item.Defers[j]) {
-		return unscopedDeferDiagnostic(item, j), true
+		return patternDeferDiagnostic(item, j), true
 	}
 	return Diagnostic{}, false
 }
 
-// unscopedDeferDiagnostic is the lifecycle.poam_defers_unused diagnostic of
+// patternDeferDiagnostic is the lifecycle.poam_defers_pattern diagnostic of
 // the j-th defers entry of an item when it has a code pattern or no location.
-// TRLC-LINKS: REQ-EMG-223
-func unscopedDeferDiagnostic(p activePoamItem, j int) Diagnostic {
+// TRLC-LINKS: REQ-EMG-223, REQ-EMG-246
+func patternDeferDiagnostic(p activePoamItem, j int) Diagnostic {
 	d := p.item.Defers[j]
-	return Diagnostic{Code: "lifecycle.poam_defers_unused", Severity: SeverityError,
+	return Diagnostic{Code: patternDefersCode, Severity: SeverityError,
 		Path: fmt.Sprintf("authoredArchitecture.poamItems[%d].defers[%d]", p.index, j),
-		Message: fmt.Sprintf("POA&M item %q defers %q%s, which names no finding: an entry needs the exact code and a path (the stable location) or a ref, one entry per finding; there is no code pattern and no code-wide entry",
-			p.item.ID, d.Code, deferTarget(d))}
+		Message: fmt.Sprintf("POA&M item %q defers %q%s, which names a rule, not findings: write one entry per finding with the exact code and a path (the stable location) or a ref; a code pattern or a code-wide entry defers as before only while %s is at warn (v0.13) and defers nothing once it is enforced (v0.14)",
+			p.item.ID, d.Code, deferTarget(d), patternDefersCode)}
 }
 
 // poamOverdueDiagnostic is the lifecycle.poam_overdue diagnostic of an item.
@@ -295,7 +297,7 @@ func unusedDefers(b model.Bundle, diags []Diagnostic, scope deferScope) []Diagno
 	if !ok {
 		return nil
 	}
-	run := unusedDeferRun{diags: diags, scope: scope, match: newDeferMatcher(b)}
+	run := unusedDeferRun{diags: diags, scope: scope, match: newDeferMatcher(b, rolloutIndex(nil))}
 	var out []Diagnostic
 	for _, p := range activePoamItems(b, tier, scope.asOf) {
 		out = append(out, run.item(p)...)

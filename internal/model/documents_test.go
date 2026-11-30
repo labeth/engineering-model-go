@@ -343,3 +343,33 @@ func TestDocumentFilesAreReadOnlyInsideTheModel(t *testing.T) {
 	_, err := LoadBundle(filepath.Join(dir, "engmod.yml"))
 	requireErrorHas(t, err, []string{"model/requirements/b.yml", "resolves outside the model root through a symlink"})
 }
+
+// A documents match that cannot be read is an error, never a file silently
+// left out of the document: a file in a directory that may be listed but not
+// searched (Stat fails with permission denied) fails the match naming it,
+// while a dangling symlink, which does not exist, is skipped.
+// Mutation: skipping every Stat error in dirMatch drops the unreadable file
+// and fails this test.
+// TRLC-LINKS: REQ-EMG-245
+// ENGMODEL-LINKS: FU-MODEL-LOADER
+func TestDirMatcherReportsUnreadableMatches(t *testing.T) {
+	dir := t.TempDir()
+	writeTestFile(t, filepath.Join(dir, "model", "a.yml"), "schemaVersion: 3\n")
+	if err := os.Symlink(filepath.Join(dir, "gone.yml"), filepath.Join(dir, "model", "dangling.yml")); err != nil {
+		t.Fatal(err)
+	}
+	if got, err := DirMatcher(dir)("model/*.yml"); err != nil || strings.Join(got, ",") != "model/a.yml" {
+		t.Fatalf("matches = %v, %v; want model/a.yml and the dangling symlink skipped", got, err)
+	}
+	locked := filepath.Join(dir, "locked")
+	writeTestFile(t, filepath.Join(locked, "b.yml"), "schemaVersion: 3\n")
+	if err := os.Chmod(locked, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.Chmod(locked, 0o700) })
+	if _, err := os.Stat(filepath.Join(locked, "b.yml")); err == nil {
+		t.Fatal("fixture: the file of a directory without search permission can be read (running as root?)")
+	}
+	_, err := DirMatcher(dir)("locked/*.yml")
+	requireErrorHas(t, err, []string{"locked/b.yml", "permission denied"})
+}

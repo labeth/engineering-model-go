@@ -2,6 +2,7 @@
 package validate
 
 import (
+	"reflect"
 	"strings"
 	"testing"
 	"time"
@@ -196,7 +197,56 @@ func TestAuthoringRulesListTheRollouts(t *testing.T) {
 	for _, r := range AuthoringRules().RuleRollouts {
 		codes = append(codes, r.Code+"="+string(r.Maturity))
 	}
-	if got := strings.Join(codes, ","); got != "acceptance.independence_missing=warn,decision.acceptance_unrecorded=warn,lifecycle.poam_defers_undated=warn,lifecycle.poam_defers_unreasoned=warn" {
+	if got := strings.Join(codes, ","); got != "acceptance.independence_missing=warn,decision.acceptance_unrecorded=warn,lifecycle.poam_defers_pattern=warn,lifecycle.poam_defers_undated=warn,lifecycle.poam_defers_unreasoned=warn" {
 		t.Fatalf("AuthoringRules().RuleRollouts = %s", got)
+	}
+}
+
+// stagedCodes are the rules a POA&M item with a code-wide entry, no dueDate
+// and no reason trips, all in rollout at warn in v0.13.
+var stagedCodes = []string{"lifecycle.poam_defers_undated", "lifecycle.poam_defers_unreasoned", patternDefersCode}
+
+// stagedBundle is a model with one open item that trips stagedCodes.
+func stagedBundle() model.Bundle {
+	b := rolloutBundle(model.TierProduct, "", model.POAMDefer{Code: "requirement.orphan"})
+	b.Architecture.AuthoredArchitecture.POAMItems[0].Reason = ""
+	return b
+}
+
+// Bundle itself reports a rule in rollout at its maturity, so an entry point
+// that gates on Bundle without the tier policy (an exporter, a generator)
+// does not fail on a rule at warn: each finding is a warning with maturity
+// warn; with the rule's row gone (enforced) it is an error, and a rule that
+// is off reports nothing.
+// Mutation: returning the diagnostics of Bundle without withRolloutMaturity
+// leaves the staged findings errors and fails this test.
+// TRLC-LINKS: REQ-EMG-249, REQ-EMG-220
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func TestBundleReportsRulesInRolloutAtTheirMaturity(t *testing.T) {
+	for _, code := range stagedCodes {
+		requireOneAt(t, codesOf(Bundle(stagedBundle()), code), Diagnostic{Code: code, Severity: SeverityWarning, Maturity: "warn"})
+	}
+	saved := engineRollouts
+	t.Cleanup(func() { engineRollouts = saved })
+	engineRollouts = []RuleRollout{{Code: stagedCodes[0], Maturity: MaturityOff, Since: "v0.13"}}
+	diags := Bundle(stagedBundle())
+	if got := codesOf(diags, stagedCodes[0]); len(got) != 0 {
+		t.Errorf("%s off: %+v, want nothing", stagedCodes[0], got)
+	}
+	for _, code := range stagedCodes[1:] {
+		requireOneAt(t, codesOf(diags, code), Diagnostic{Code: code, Severity: SeverityError})
+	}
+}
+
+// requireOneAt fails unless got is one finding with the code, severity and
+// maturity of want.
+func requireOneAt(t *testing.T, got []Diagnostic, want Diagnostic) {
+	t.Helper()
+	var shown []Diagnostic
+	for _, d := range got {
+		shown = append(shown, Diagnostic{Code: d.Code, Severity: d.Severity, Maturity: d.Maturity})
+	}
+	if !reflect.DeepEqual(shown, []Diagnostic{want}) {
+		t.Errorf("%s: %+v, want one %s with maturity %q", want.Code, got, want.Severity, want.Maturity)
 	}
 }

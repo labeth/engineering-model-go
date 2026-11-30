@@ -6,5 +6,13 @@
   "req": [
    "REQ-EMG-245"
   ]
+ },
+ {
+  "file": "internal/model/documents.go",
+  "find": "\tcase err != nil:\n\t\treturn \"\", false, err\n",
+  "replace": "\tcase err != nil:\n\t\treturn \"\", false, nil\n",
+  "req": [
+   "REQ-EMG-245"
+  ]
  }
 ]

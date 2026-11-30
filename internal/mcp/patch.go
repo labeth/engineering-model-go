@@ -337,7 +337,8 @@ func patchDocumentRel(documents modelDocuments, at patchDocument) (string, error
 
 // modelPatch edits one entity, validates the result like model.diagnose and,
 // with write, writes a valid result atomically. It never records an
-// acceptance (acceptanceWriteProblem).
+// acceptance (acceptanceWriteProblem); a document it does not edit (the
+// requirement link file) is refused first, with its own write path.
 // TRLC-LINKS: REQ-EMG-113, REQ-EMG-242
 // ENGMODEL-LINKS: FU-MCP-SERVER, DO-MCP-TOOL-RESULT, CTRL-MCP-PATH-BOUNDARY, CTRL-REPO-LOCAL-WRITES, FU-VALIDATION-ENGINE
 // ENGMODEL-LINKS: TR-MCP-MODEL-FILE-CHANGES
@@ -346,11 +347,11 @@ func (s *Server) modelPatch(args map[string]any) (map[string]any, error) {
 	if err != nil {
 		return nil, err
 	}
-	if err := s.acceptanceWriteProblem(req); err != nil {
-		return nil, err
-	}
 	target, err := s.loadPatchTarget(req.document, req.id)
 	if err != nil {
+		return nil, err
+	}
+	if err := acceptanceWriteProblem(req); err != nil {
 		return nil, err
 	}
 	after, err := applyPatch(target.before, req.id, req.ops)
