@@ -61,13 +61,11 @@ func main() {
 	}
 }
 
-const usageLine = "usage: engdoc --model <engmod.yml> --requirements <model/requirements.yml> --design <model/views.yml> [--code-root <dir>] [--view <id> ...] [--out <file>] [--decisions-out <file>] [--used-by]"
+const usageLine = "usage: engdoc --model <engmod.yml> [--code-root <dir>] [--view <id> ...] [--out <file>] [--decisions-out <file>] [--used-by]"
 
 // docArgs holds the parsed engdoc command line.
 type docArgs struct {
 	modelPath    string
-	reqPath      string
-	designPath   string
 	codeRoot     string
 	outPath      string
 	decisionsOut string
@@ -75,12 +73,12 @@ type docArgs struct {
 	views        viewFlags
 }
 
-// complete reports whether the three mandatory paths are set.
+// complete reports whether the manifest path is set and no stray argument is left.
 //
 // TRLC-LINKS: REQ-EMG-001, REQ-EMG-003, REQ-EMG-009, REQ-EMG-014, REQ-EMG-063, REQ-EMG-064
 // ENGMODEL-LINKS: IF-CLI-ENGDOC, FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS, FU-CLI-ORCHESTRATION, FU-ASCIIDOC-GENERATOR, FU-VIEW-PROJECTION, FU-VALIDATION-ENGINE, CTRL-TRACEABILITY-COVERAGE, STATE-MODEL-INVALID, EVT-VALIDATION-FAILED
 func (a *docArgs) complete() bool {
-	return strings.TrimSpace(a.modelPath) != "" && strings.TrimSpace(a.reqPath) != "" && strings.TrimSpace(a.designPath) != ""
+	return strings.TrimSpace(a.modelPath) != "" && flag.NArg() == 0
 }
 
 // TRLC-LINKS: REQ-EMG-001, REQ-EMG-003, REQ-EMG-009, REQ-EMG-014, REQ-EMG-063, REQ-EMG-064
@@ -88,8 +86,6 @@ func (a *docArgs) complete() bool {
 func parseArgs() *docArgs {
 	a := &docArgs{}
 	flag.StringVar(&a.modelPath, "model", "", "path to engmod.yml manifest")
-	flag.StringVar(&a.reqPath, "requirements", "", "path to requirements YAML")
-	flag.StringVar(&a.designPath, "design", "", "path to design mapping YAML")
 	flag.StringVar(&a.codeRoot, "code-root", "", "optional source tree root for TRACE-* code mapping")
 	flag.StringVar(&a.outPath, "out", "", "optional output .adoc path; defaults to stdout")
 	flag.StringVar(&a.decisionsOut, "decisions-out", "", "optional output path for generated architecture decision records .adoc")
@@ -108,7 +104,7 @@ func generate(a *docArgs) (engmodel.AsciiDocResult, error) {
 	if decisionsDocPath != "" {
 		decisionsDocPath = filepath.Base(decisionsDocPath)
 	}
-	return engmodel.GenerateAsciiDocFromFiles(engmodel.AsciiDocFiles{Architecture: a.modelPath, Requirements: a.reqPath, Design: a.designPath}, engmodel.AsciiDocOptions{
+	return engmodel.GenerateAsciiDocFromFile(a.modelPath, engmodel.AsciiDocOptions{
 		ViewIDs:          a.views,
 		CodeRoot:         strings.TrimSpace(a.codeRoot),
 		DecisionsDocPath: decisionsDocPath,

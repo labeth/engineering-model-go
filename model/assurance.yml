@@ -170,10 +170,88 @@ assurance:
     artifacts:
     - path: internal/codemap/scan.go
       description: Strict code-linking scanner backing the coverage gate. Renewed on 2026-11-13 from 2026-08-31 to 2027-03-31 by ADR-EMG-068; the work is not done.
+  - id: POAM-HUMAN-REVIEW-2026-11-27
+    riskRef: RISK-TRACEABILITY-DRIFT
+    milestone: tier:operational
+    dueDate: '2027-01-31'
+    reason: 'The requirements of the integration of 2026-11-27 are implemented and tested, but only AI agents reviewed them; a requirement is never verified without a person''s review (an AI review does not count as one), so they stay implemented until the owner or another person reviews the change and records verified (engws status-suggest).'
+    status: planned
+    responsibleRole: ACT-ARCHITECTURE-AUTHOR
+    artifacts:
+    - path: model/requirements.yml
+      description: 'Human review debt of the integration of 2026-11-27 (split documents ADR-EMG-212 and ADR-EMG-218, rule rollout ADR-EMG-095, acceptance records ADR-EMG-230 and ADR-EMG-238): 33 requirements implemented with linked tests and RED checks of their mutations, reviewed by AI agents only. Requirements: REQ-EMG-212, REQ-EMG-213, REQ-EMG-214, REQ-EMG-215, REQ-EMG-216, REQ-EMG-217, REQ-EMG-218, REQ-EMG-220, REQ-EMG-221, REQ-EMG-222, REQ-EMG-223, REQ-EMG-224, REQ-EMG-225, REQ-EMG-230, REQ-EMG-231, REQ-EMG-232, REQ-EMG-233, REQ-EMG-234, REQ-EMG-235, REQ-EMG-236, REQ-EMG-237, REQ-EMG-238, REQ-EMG-239, REQ-EMG-240, REQ-EMG-241, REQ-EMG-242, REQ-EMG-243, REQ-EMG-244, REQ-EMG-245, REQ-EMG-246, REQ-EMG-247, REQ-EMG-248, REQ-EMG-249.'
+    defers:
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-212
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-213
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-214
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-215
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-216
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-217
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-218
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-220
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-221
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-222
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-223
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-224
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-225
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-230
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-231
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-232
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-233
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-234
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-235
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-236
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-237
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-238
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-239
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-240
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-241
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-242
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-243
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-244
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-245
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-246
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-247
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-248
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-249
   - id: POAM-TIER-OPERATIONAL-01
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -199,6 +277,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -228,6 +307,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -263,6 +343,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -283,6 +364,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -322,6 +404,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -340,6 +423,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -382,6 +466,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -419,6 +504,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -442,6 +528,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -465,6 +552,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -507,6 +595,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -531,6 +620,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -579,6 +669,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -636,6 +727,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -669,6 +761,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The requirements were implemented and tested before the operational tier asked for a RED check recorded per tree; recording one for each (engws status-suggest) pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -694,11 +787,12 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The consistency checks of ADR-EMG-069 batch 1 were tested by hand mutations before RED checks were recorded per tree; recording one for each pays the debt.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
     - path: model/requirements.yml
-      description: 'Evidence debt of the consistency checks of ADR-EMG-069 batch 1 (CAP-EMG-TRACEABILITY, CAP-EMG-MODEL-VALIDATION, CAP-EMG-FORMAL-BEHAVIOR): Status verified needs a linked, ungated test and a RED check recorded for the tree (engws status-suggest, .engflow/red-checks.jsonl), none is recorded yet. 19 with linked test but no recorded RED check. The hand mutations of the implementation all failed a test, but they were not recorded as red checks. Requirements: REQ-EMG-170, REQ-EMG-171, REQ-EMG-172, REQ-EMG-173, REQ-EMG-174, REQ-EMG-175, REQ-EMG-176, REQ-EMG-177, REQ-EMG-178, REQ-EMG-179, REQ-EMG-180, REQ-EMG-181, REQ-EMG-182, REQ-EMG-183, REQ-EMG-184, REQ-EMG-185, REQ-EMG-186, REQ-EMG-187, REQ-EMG-188. The Go API of ADR-EMG-081 and the entity index, model diff and code lookup behind it (REQ-EMG-189 to REQ-EMG-206) are not debt: root-package facade tests call each function, and the mutations of scripts/red-checks (run.sh) were each RED with a failed assertion, so those requirements have status verified (engws status-suggest). REQ-EMG-207 and REQ-EMG-208 (ADR-EMG-085 and ADR-EMG-086, the dependency and interface data checks) are not debt: their linked tests call the validator on a model, and 27 mutations of the rules, their tier rows, the schema relaxations and the remedy registration were run with red-check.mjs against the tree of the release, every one RED with a failed assertion, so both requirements have status verified (engws status-suggest).'
+      description: 'Evidence debt of the consistency checks of ADR-EMG-069 batch 1 (CAP-EMG-TRACEABILITY, CAP-EMG-MODEL-VALIDATION, CAP-EMG-FORMAL-BEHAVIOR): Status verified needs a linked, ungated test and a RED check recorded for the tree (engws status-suggest, .engflow/red-checks.jsonl), none is recorded yet. 18 with linked test but no recorded RED check. The hand mutations of the implementation all failed a test, but they were not recorded as red checks. Requirements: REQ-EMG-170, REQ-EMG-171, REQ-EMG-172, REQ-EMG-173, REQ-EMG-174, REQ-EMG-175, REQ-EMG-176, REQ-EMG-177, REQ-EMG-178, REQ-EMG-179, REQ-EMG-180, REQ-EMG-181, REQ-EMG-182, REQ-EMG-183, REQ-EMG-185, REQ-EMG-186, REQ-EMG-187, REQ-EMG-188. The Go API of ADR-EMG-081 and the entity index, model diff and code lookup behind it (REQ-EMG-189 to REQ-EMG-206) are not debt: root-package facade tests call each function, and the mutations of scripts/red-checks (run.sh) were each RED with a failed assertion, so those requirements have status verified (engws status-suggest). REQ-EMG-207 and REQ-EMG-208 (ADR-EMG-085 and ADR-EMG-086, the dependency and interface data checks) are not debt: their linked tests call the validator on a model, and 27 mutations of the rules, their tier rows, the schema relaxations and the remedy registration were run with red-check.mjs against the tree of the release, every one RED with a failed assertion, so both requirements have status verified (engws status-suggest).'
     defers:
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-170
@@ -729,8 +823,6 @@ assurance:
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-183
     - code: lifecycle.requirement_unverified
-      ref: REQ-EMG-184
-    - code: lifecycle.requirement_unverified
       ref: REQ-EMG-185
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-186
@@ -742,6 +834,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The machine elements describe transient or absent states and edits by an author that no code site can name; the debt is open until the machines are remodelled or an exemption is decided.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -768,6 +861,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'No requirement describes these machine elements and a loose link was removed on review; the debt is open until a requirement that describes them is written.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:
@@ -784,6 +878,7 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-06-30'
+    reason: 'The controls have a partial verification because their requirements have no RED check recorded for this tree; recording one closes the review.'
     status: planned
     responsibleRole: ACT-COMPLIANCE-ENGINEER
     artifacts:

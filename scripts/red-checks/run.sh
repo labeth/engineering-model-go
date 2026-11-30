@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Red checks of the Go API requirements REQ-EMG-189 to REQ-EMG-206 (the facade of ADR-EMG-079 to 081) and of REQ-EMG-211
-# (every file of this repository scores 10.0).
+# Red checks of the Go API requirements REQ-EMG-189 to REQ-EMG-206 (the facade of ADR-EMG-079 to 081), of REQ-EMG-211
+# (every file of this repository scores 10.0), of REQ-EMG-212 to REQ-EMG-218 (documents split over files), of
+# REQ-EMG-220 to REQ-EMG-225 (rule rollout, ADR-EMG-095), of the acceptance records REQ-EMG-230 to REQ-EMG-237
+# (ADR-EMG-230) and of the integration fixes REQ-EMG-238 to REQ-EMG-249 (ADR-EMG-238, ADR-EMG-212, ADR-EMG-095).
 #
 # Every file here is a list of mutations of the engine's own source for red-check.mjs of engineering-flow: the
 # requirement the mutation is evidence for, the file, the text to find and the text to put in its place. A mutation is
@@ -30,6 +32,29 @@ check internal-trace.json ./internal/trace -run 'TestDeltaOf'
 check internal-reqlint.json ./internal/reqlint -run 'TestCatalogUsage'
 check internal-codemap.json ./internal/codemap
 check internal-engws.json ./internal/engws -run 'TestModelDiff'
+# REQ-EMG-212 to REQ-EMG-218: documents split over files, write-back, revisions, normalize and removed fields.
+check split-model.json ./internal/model -run 'TestSplit|TestDocuments|TestRemovedFields|TestNewEntity|TestCanonical|TestDocumentList|TestLoadBundleRejectsRemoved'
+check split-reqdelta.json ./internal/reqdelta -run 'TestApplyRequirementsDeltaWritesTheFile|TestRequirementsDeltaFileNames'
+check split-mcp.json ./internal/mcp -run 'TestModelDiagnoseAttributes|TestModelPatchWritesTheFile'
+check split-engws.json ./internal/engws -run 'TestNormalize|TestLoadBundleAtRefReadsSplit'
+check split-health.json ./internal/health -run 'TestParseModelPolicyReadsSplitDocuments'
+# REQ-EMG-220 to REQ-EMG-225: rule rollout and the POA&M deferred set (ADR-EMG-095).
+check internal-validate-rollout.json ./internal/validate -run 'TestRolloutMaturities|TestApplyTierPolicyAppliesTheEngineRollouts|TestEnforceNewDefersOnlyExactEntries|TestDefersNameFindingsByStableLocation|TestUnscopedDefersNameNoFinding|TestOverduePoamItemDefersNothingAndIsReported|TestIncompleteDefersAreRolledOut|TestEngineRolloutsFollowTheReleaseConvention|TestEveryNewRuleStartsInRollout'
+check internal-engws-defers.json ./internal/engws -run 'TestCheckFailsOnAnUnusedDefer'
 # REQ-EMG-211: a branchy function in a source file, in a test file, in a main package file, and a baseline entry.
 check repository-floor.json ./cmd/enghealth -run 'TestEveryRepositoryFileScoresTen'
+# REQ-EMG-230 to REQ-EMG-237: acceptance records of decisions, risks and threat scenarios, and the removed State alias.
+check acceptance-validate.json ./internal/validate -run 'TestAuthoringContractShowsAcceptanceRecords|TestAcceptanceRecordNeedsIndependenceAndAFullRevision|TestAcceptedTierAndInformationClassDecisionsNeedAcceptedBy|TestActorNotPersonNamesModelsBotsAndAgents|TestAcceptanceActorMustBeAPerson|TestBlockAcceptanceNeedsARevision'
+check acceptance-mcp.json ./internal/mcp -run 'TestModelEntityShowsAcceptanceRecords'
+check acceptance-asciidoc.json ./internal/asciidoc -run 'TestDecisionRecordsShowAcceptedBy|TestGemaraChapterShowsRiskAcceptance|TestArchitectureDocumentShowsRiskAcceptance'
+check acceptance-model.json ./internal/model -run 'TestNoStateAliasRemains'
+# REQ-EMG-238 to REQ-EMG-245 (and REQ-EMG-247, REQ-EMG-248): the staged independence rule, a person's independence and actor, the acceptances that count, no
+# tool writes an acceptance, published dependency manifests, hardened git reads and document files inside the model root.
+check acceptance-fixes-validate.json ./internal/validate -run 'TestAcceptanceRecordNeedsIndependenceAndAFullRevision|TestAcceptanceIndependenceIsAPersons|TestActorNotPersonNamesAgentLoginsAndNewerModels|TestActorKindDecidesWhetherAnActorIsAPerson|TestRiskAcceptanceCountsOnlyWhenItCanBeReliedOn|TestAuthoringRulesListTheRollouts'
+check acceptance-fixes-mcp.json ./internal/mcp -run 'TestModelPatchNeverRecordsAnAcceptance|TestModelPatchRefusesAcceptingValuesOnAnyEntity'
+check published-composition.json ./internal/composition -run 'TestPublished|TestWorkspaceReplacementSymlinkedDocumentIsConfined|TestWorkspaceReplacementIsLoadedStrictly|TestDependencyDocumentThatCannotBeCheckedIsNotLoaded'
+check confinement-model.json ./internal/model -run 'TestDocumentFilesAreReadOnlyInsideTheModel|TestDirMatcherReportsUnreadableMatches'
+check gitmodel-hardening.json ./internal/gitmodel -run 'TestGitCallsAreHardened|TestExtractTarSkipsGitSegments|TestModelAtRefReadsCommittedBlobs'
+# REQ-EMG-246 and REQ-EMG-249: the entries that name a rule are staged, and Bundle reports a rule in rollout at its maturity.
+check staged-defers.json ./internal/validate -run 'TestUnscopedDefersNameNoFinding|TestPatternDefersAreStagedAtWarn|TestExactDefersOfDeferrableCodesAreAccepted|TestEnforceNewDefersOnlyExactEntries|TestBundleReportsRulesInRolloutAtTheirMaturity|TestAcceptedTierAndInformationClassDecisionsNeedAcceptedBy|TestEngineRolloutsFollowTheReleaseConvention'
 exit $status

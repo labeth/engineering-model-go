@@ -47,9 +47,9 @@ func CapabilityLinkParents(b model.Bundle) map[string]bool {
 }
 
 // TracesUpward reports whether a requirement satisfies the upward-trace
-// rule (D22), given the contract items it realizes (realizes and a
-// deprecated ref, valid or not: an invalid target is reported as
-// requirement.realizes_unknown instead) and the capability link parents:
+// rule (D22), given the contract items it realizes (realizes, valid or
+// not: an invalid target is reported as requirement.realizes_unknown
+// instead) and the capability link parents:
 // (a) it realizes a local capability or assumption of use, (b) it is the
 // parent of a link to a dependency capability, or (c) it is derived with a
 // derivedRationale. Stakeholder sourceRefs do not count.
@@ -153,8 +153,7 @@ func requirementLinkDiagnostics(b model.Bundle, validID func(string) bool) []Dia
 		c.checkRequirement(indexedPath("requirements", i), r)
 	}
 	c.checkUnrealized()
-	diags := append(c.diags, reqLinkFileDiagnostics(b, c.requirements, validID)...)
-	return append(diags, RemovedFieldDiagnostics(b)...)
+	return append(c.diags, reqLinkFileDiagnostics(b, c.requirements, validID)...)
 }
 
 // requirementIDSet is the set of the trimmed requirement ids.

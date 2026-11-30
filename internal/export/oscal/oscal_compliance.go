@@ -359,7 +359,7 @@ func resolveOSCALPath(bundle model.Bundle, href, baseDir string) (string, bool) 
 	if baseDir != "" {
 		return filepath.Clean(filepath.Join(baseDir, href)), true
 	}
-	if bundle.ManifestPath != "" || bundle.ArchitecturePath != "" {
+	if bundle.ManifestPath != "" {
 		return filepath.Clean(filepath.Join(codescan.ModelRootDir(bundle), href)), true
 	}
 	return filepath.Clean(href), true

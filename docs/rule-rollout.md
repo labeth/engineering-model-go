@@ -1,0 +1,88 @@
+# Rule rollout: the release convention
+
+A rule that is new in a release, or an existing rule whose severity a release raises, must not turn
+every existing project red at once (ADR-EMG-095). The engine rolls such a rule out through the
+maturities `off`, `warn`, `enforce-new` and `enforce`, and existing findings are accepted with POA&M
+defers, the one baseline of the model. The behaviour is described in the README section
+[Rule rollout and the deferred set](../README.md#rule-rollout-and-the-deferred-set); this page is the
+convention a release follows.
+
+## The convention
+
+1. **A new rule ships at `warn` for one minor release.** Add the code to `engineRollouts` in
+   `internal/validate/rollout.go` with `Maturity: MaturityWarn` and `Since: "v<major>.<next minor>"`.
+   The CHANGELOG entry names the code, the release that promotes it and how to fix or defer a finding.
+   During that release every finding is at most a warning; a project that wants it early lists the
+   code in `lifecycle.raise`.
+2. **The next minor release promotes it.** A rule that a POA&M item may defer moves to `enforce-new`:
+   every finding is an error at its tier severity unless a defers entry (the exact code and a `path`
+   or `ref`) of an open item with a `reason` and a `dueDate` defers it. A core or gate code (an error at every
+   tier, `CoreCodes()` and `NonDeferrableCodes()`) goes from `warn` to `enforce`: nothing may defer it.
+3. **A later minor release enforces it.** The code leaves `engineRollouts` and is added to
+   `internal/validate/testdata/enforced-codes.txt`. From then on the POA&M defers of every rule apply
+   (tier-keyed codes and warnings only); a defer of an untiered error defers nothing more.
+4. **A rule that fires only on a new field a model has to opt into** cannot turn an existing model red.
+   It needs no rollout: list it in `optInCodes` of `internal/validate/rollout_convention_test.go` with
+   the field.
+5. **A new rank-0 code whose warning would let what it forbids pass a gate** ships enforced. List it in
+   `enforcedFromStart` of `internal/validate/rollout_convention_test.go` with the reason. The only one is
+   `acceptance.actor_not_person` (ADR-EMG-230): an acceptance by an AI model, bot or agent is never a person's
+   decision, and a warning would leave it recorded in the model as one. `acceptsFindings` is no gate input: it
+   records, after the merge, an acceptance the owner gave where the block was raised (README, Validation).
+
+`off` is for a rule that is merged but not ready to report; it has the same one-minor limit as `warn`.
+
+## What the tests hold
+
+- `TestEngineRolloutsFollowTheReleaseConvention`: every row of `engineRollouts` is at `off`, `warn` or
+  `enforce-new`, its `Since` is the latest release in `CHANGELOG.md` or the next minor, and no core or gate
+  code is at `enforce-new`. When the release after `Since` adds its heading to the CHANGELOG, the row fails
+  until it is promoted.
+- `TestEveryNewRuleStartsInRollout`: every diagnostic code literal of the engine source (the families the
+  tier policy tests scan; a literal that is a `.yml` or `.cue` file name is not a code) is an enforced code, a
+  rule of `engineRollouts`, an opt-in code or a code enforced from the start; every enforced code is still
+  emitted. A new code that skips the table fails the build.
+
+## What a project does
+
+- Read the CHANGELOG of the engine release it moves to: the rules at `warn` are the ones that become errors
+  in the release after.
+- Before the promotion, fix the findings, or accept the ones that existed before the rule with a POA&M item:
+
+  ```yaml
+  poamItems:
+    - id: POAM-ROLLOUT-UNDATED
+      riskRef: RISK-EXISTING-FINDINGS      # the accepted risk
+      milestone: tier:product              # the project tier
+      dueDate: '2027-03-31'                # the expiry: past it the item defers nothing and fails
+      reason: 'The legacy interfaces predate the rule; their data objects are modelled by the due date.'
+      status: planned
+      defers:
+        - {code: architecture.interface_without_data, path: 'authoredArchitecture.interfaces[IF-LEGACY]'}
+  ```
+
+  Each entry names findings, never a rule: the exact code (no `family.*`) and a `path` or `ref`. The
+  `path` is the `location` the diagnostic prints in rollout; `ref` is the ID of an item on it. Adding the item is `health.policy_weakened`
+  in `enghealth check` (with a health block) until an accepted `health.policyDecision` records it.
+- An entry that no longer matches a finding is `lifecycle.poam_defers_unused` and an expired item is
+  `lifecycle.poam_overdue`, both errors: the set only shrinks. An entry that names a rule (a code pattern, no `path`
+  or `ref`) is `lifecycle.poam_defers_pattern`: at `warn` in v0.13 it still defers as before (tier-keyed codes and
+  warnings it covers) and is a warning; from v0.14 it defers nothing and is an error. An item with defers and no `dueDate` or no `reason` is `lifecycle.poam_defers_undated` or
+  `lifecycle.poam_defers_unreasoned` (at `warn` in v0.13, errors from v0.14).
+- The rules at `warn` in v0.13 are `lifecycle.poam_defers_undated`, `lifecycle.poam_defers_unreasoned`,
+  `lifecycle.poam_defers_pattern` (a code pattern or code-wide defers entry of ADR-EMG-033; engineering-flow's
+  `tier.mjs debt` writes one for a group without paths and has to write one located entry per finding by v0.14),
+  `decision.acceptance_unrecorded` (an accepted `DEC-TIER-*` or `DEC-INFO-CLASS` decision without a complete
+  `acceptedBy`; `enforce-new` from v0.14) and `acceptance.independence_missing` (an accepted risk or threat
+  scenario whose `acceptedBy` has no `independence`; `enforce-new` from v0.14). A requirement that tightens an
+  existing rank-0 code is a new code in rollout instead (`acceptance.independence_missing` beside
+  `risk.acceptance_unrecorded`, ADR-EMG-230): a rank-0 code cannot be staged or deferred.
+- The value checks of a field that is new in the release (the `independence` and `revision` of `acceptedBy`, an
+  actor's `kind`) need no rollout: no released model writes the field.
+- The load errors of the split documents (ADR-EMG-212, ADR-EMG-218) have no rollout for the project's own
+  manifest: a model that does not load has no findings to stage, and the fix is one edit per kind. A published
+  dependency is immutable, so a dependency manifest that names one path per kind is read as a list of that path
+  permanently (composition from a registry or the module cache, git revisions; REQ-EMG-243). A dependency checkout that a
+  workspace replacement provides is not published and must write lists (REQ-EMG-248).
+- Every validation result applies the table: `Bundle` reports a rule at `warn` as a warning, so an exporter that gates on
+  it does not fail on a rule in rollout (REQ-EMG-249).

@@ -21,14 +21,6 @@ import (
 	"github.com/labeth/engineering-model-go/internal/view"
 )
 
-// FilePaths are the model files GenerateFromFiles loads.
-// ENGMODEL-LINKS: FU-ASCIIDOC-GENERATOR, FU-CODEMAP-INFERENCE, CTRL-TRACEABILITY-COVERAGE, DEP-LOCAL-WORKSPACE
-type FilePaths struct {
-	Architecture string
-	Requirements string
-	Design       string
-}
-
 // Inputs are the loaded model documents Generate renders.
 // ENGMODEL-LINKS: FU-ASCIIDOC-GENERATOR, FU-CODEMAP-INFERENCE, CTRL-TRACEABILITY-COVERAGE, DEP-LOCAL-WORKSPACE
 type Inputs struct {
@@ -64,24 +56,16 @@ type Result struct {
 
 // ENGMODEL-LINKS: FU-ASCIIDOC-GENERATOR, FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
 // TRLC-LINKS: REQ-EMG-001, REQ-EMG-003, REQ-EMG-014
-func GenerateFromFiles(paths FilePaths, options Options) (Result, error) {
-	bundle, err := codescan.LoadBundle(paths.Architecture)
-	if err != nil {
-		return Result{}, err
-	}
-	requirements, err := model.LoadRequirements(paths.Requirements)
-	if err != nil {
-		return Result{}, err
-	}
-	design, err := model.LoadDesign(paths.Design)
+func GenerateFromFile(manifestPath string, options Options) (Result, error) {
+	bundle, err := codescan.LoadBundle(manifestPath)
 	if err != nil {
 		return Result{}, err
 	}
 	if strings.TrimSpace(options.CodeRoot) != "" && !filepath.IsAbs(options.CodeRoot) {
-		baseDir := filepath.Dir(paths.Architecture)
+		baseDir := filepath.Dir(manifestPath)
 		options.CodeRoot = filepath.Join(baseDir, options.CodeRoot)
 	}
-	return Generate(Inputs{Bundle: bundle, Requirements: requirements, Design: design}, options)
+	return Generate(Inputs{Bundle: bundle, Requirements: bundle.Requirements, Design: bundle.Design}, options)
 }
 
 // traceFindingCodes are the requirement link trace findings that strict

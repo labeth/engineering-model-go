@@ -21,6 +21,14 @@
     "remedy": "name the data type sent over the interface: declare the data object (DO-*) in architecture dataObjects and list it in dataRefs, dataIn or dataOut of a flow step whose interfaceRef is the interface (run the ef-behavior skill (engineering-flow) to model the flow); an interface nothing is sent over is removed"
    },
    {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
+   },
+   {
     "code": "lifecycle.requirement_unverified",
     "severity": "warning",
     "message": "requirement \"REQ-AEG-001\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
@@ -104,6 +112,14 @@
     "path": "authoredArchitecture.interfaces[0]",
     "requiredFrom": "product",
     "remedy": "run the ef-code-linking skill (engineering-flow) to name the element in an ENGMODEL-LINKS marker above the declaration that realizes it, or in the ENGMODEL-OWNER-UNIT marker of its file; when it is deliberately not implemented here, run the ef-tier-up skill (engineering-flow) to record an accepted decision and list the element in codeCoverage.exempt of engmod.yml"
+   },
+   {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -243,6 +259,14 @@
   ],
   "validate": [
    {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
+   },
+   {
     "code": "lifecycle.requirement_unverified",
     "severity": "warning",
     "message": "requirement \"REQ-PORT-001\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
@@ -279,6 +303,14 @@
     "severity": "warning",
     "message": "workspace replacements active; the committed engmod.lock.yml is checked only with ENGMOD_WORK=off",
     "path": "\u003croot\u003e/examples/atlas-industries/repos/company-portfolio/engmod.lock.yml"
+   },
+   {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -381,6 +413,14 @@
     "remedy": "name the data type sent over the interface: declare the data object (DO-*) in architecture dataObjects and list it in dataRefs, dataIn or dataOut of a flow step whose interfaceRef is the interface (run the ef-behavior skill (engineering-flow) to model the flow); an interface nothing is sent over is removed"
    },
    {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
+   },
+   {
     "code": "lifecycle.requirement_unverified",
     "severity": "warning",
     "message": "requirement \"REQ-ORI-001\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
@@ -472,6 +512,14 @@
     "path": "authoredArchitecture.interfaces[0]",
     "requiredFrom": "product",
     "remedy": "run the ef-code-linking skill (engineering-flow) to name the element in an ENGMODEL-LINKS marker above the declaration that realizes it, or in the ENGMODEL-OWNER-UNIT marker of its file; when it is deliberately not implemented here, run the ef-tier-up skill (engineering-flow) to record an accepted decision and list the element in codeCoverage.exempt of engmod.yml"
+   },
+   {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -627,6 +675,14 @@
     "remedy": "name the data type sent over the interface: declare the data object (DO-*) in architecture dataObjects and list it in dataRefs, dataIn or dataOut of a flow step whose interfaceRef is the interface (run the ef-behavior skill (engineering-flow) to model the flow); an interface nothing is sent over is removed"
    },
    {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
+   },
+   {
     "code": "lifecycle.requirement_unverified",
     "severity": "warning",
     "message": "requirement \"REQ-CLOUD-001\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
@@ -665,6 +721,14 @@
     "path": "authoredArchitecture.interfaces[0]",
     "requiredFrom": "product",
     "remedy": "name the data type sent over the interface: declare the data object (DO-*) in architecture dataObjects and list it in dataRefs, dataIn or dataOut of a flow step whose interfaceRef is the interface (run the ef-behavior skill (engineering-flow) to model the flow); an interface nothing is sent over is removed"
+   },
+   {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -760,6 +824,14 @@
     "path": "authoredArchitecture.controls[4]",
     "deferred": true,
     "requiredFrom": "operational"
+   },
+   {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[2].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -864,6 +936,14 @@
     "path": "authoredArchitecture.controls[4]",
     "deferred": true,
     "requiredFrom": "operational"
+   },
+   {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[2].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -1077,6 +1157,14 @@
     "remedy": "name the data type sent over the interface: declare the data object (DO-*) in architecture dataObjects and list it in dataRefs, dataIn or dataOut of a flow step whose interfaceRef is the interface (run the ef-behavior skill (engineering-flow) to model the flow); an interface nothing is sent over is removed"
    },
    {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
+   },
+   {
     "code": "lifecycle.requirement_unverified",
     "severity": "warning",
     "message": "requirement \"REQ-EDGE-001\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
@@ -1115,6 +1203,14 @@
     "path": "authoredArchitecture.interfaces[0]",
     "requiredFrom": "product",
     "remedy": "name the data type sent over the interface: declare the data object (DO-*) in architecture dataObjects and list it in dataRefs, dataIn or dataOut of a flow step whose interfaceRef is the interface (run the ef-behavior skill (engineering-flow) to model the flow); an interface nothing is sent over is removed"
+   },
+   {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -1210,6 +1306,14 @@
     "remedy": "name the data type sent over the interface: declare the data object (DO-*) in architecture dataObjects and list it in dataRefs, dataIn or dataOut of a flow step whose interfaceRef is the interface (run the ef-behavior skill (engineering-flow) to model the flow); an interface nothing is sent over is removed"
    },
    {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
+   },
+   {
     "code": "lifecycle.requirement_unverified",
     "severity": "warning",
     "message": "requirement \"REQ-SEC-001\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
@@ -1262,6 +1366,14 @@
     "path": "authoredArchitecture.interfaces[0]",
     "requiredFrom": "product",
     "remedy": "name the data type sent over the interface: declare the data object (DO-*) in architecture dataObjects and list it in dataRefs, dataIn or dataOut of a flow step whose interfaceRef is the interface (run the ef-behavior skill (engineering-flow) to model the flow); an interface nothing is sent over is removed"
+   },
+   {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -1573,6 +1685,14 @@
     "remedy": "name the interface the dependency goes through: declare it in architecture interfaces with its owner (a functional unit, or a referenced element for an external one) and point the relationship at that interface (IF-*, or alias::IF-* of a composed dependency's publication) instead of at the element itself"
    },
    {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
+   },
+   {
     "code": "lifecycle.requirement_unverified",
     "severity": "warning",
     "message": "requirement \"REQ-PRR-001\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
@@ -1965,6 +2085,14 @@
     "remedy": "name the interface the dependency goes through: declare it in architecture interfaces with its owner (a functional unit, or a referenced element for an external one) and point the relationship at that interface (IF-*, or alias::IF-* of a composed dependency's publication) instead of at the element itself"
    },
    {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
+   },
+   {
     "code": "lifecycle.requirement_unverified",
     "severity": "warning",
     "message": "requirement \"REQ-PRR-001\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
@@ -2150,6 +2278,14 @@
   ],
   "validate": [
    {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
+   },
+   {
     "code": "lifecycle.requirement_unverified",
     "severity": "warning",
     "message": "requirement \"REQ-COFFEE-001\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
@@ -2164,6 +2300,14 @@
     "severity": "warning",
     "message": "no verification artifacts found under inferred tests/ or test-results/ directories",
     "path": "\u003croot\u003e/examples/coffee-appliance-six-view"
+   },
+   {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -2460,6 +2604,14 @@
     "remedy": "name the interface the dependency goes through: declare it in architecture interfaces with its owner (a functional unit, or a referenced element for an external one) and point the relationship at that interface (IF-*, or alias::IF-* of a composed dependency's publication) instead of at the element itself"
    },
    {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
+   },
+   {
     "code": "link.claimed_only",
     "severity": "warning",
     "message": "link LNK-COF-001-TELEMETRY is claimed, not yet reviewed; review it and set status accepted",
@@ -2894,6 +3046,14 @@
     "remedy": "name the interface the dependency goes through: declare it in architecture interfaces with its owner (a functional unit, or a referenced element for an external one) and point the relationship at that interface (IF-*, or alias::IF-* of a composed dependency's publication) instead of at the element itself"
    },
    {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
+   },
+   {
     "code": "link.claimed_only",
     "severity": "warning",
     "message": "link LNK-COF-001-TELEMETRY is claimed, not yet reviewed; review it and set status accepted",
@@ -3101,6 +3261,14 @@
     "remedy": "name the data type sent over the interface: declare the data object (DO-*) in architecture dataObjects and list it in dataRefs, dataIn or dataOut of a flow step whose interfaceRef is the interface (run the ef-behavior skill (engineering-flow) to model the flow); an interface nothing is sent over is removed"
    },
    {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[0].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
+   },
+   {
     "code": "lifecycle.requirement_unverified",
     "severity": "warning",
     "message": "requirement \"REQ-CLOUD-001\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
@@ -3146,6 +3314,14 @@
     "path": "authoredArchitecture.interfaces[0]",
     "requiredFrom": "product",
     "remedy": "name the data type sent over the interface: declare the data object (DO-*) in architecture dataObjects and list it in dataRefs, dataIn or dataOut of a flow step whose interfaceRef is the interface (run the ef-behavior skill (engineering-flow) to model the flow); an interface nothing is sent over is removed"
+   },
+   {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[0].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -3206,6 +3382,14 @@
     "remedy": "name the data type sent over the interface: declare the data object (DO-*) in architecture dataObjects and list it in dataRefs, dataIn or dataOut of a flow step whose interfaceRef is the interface (run the ef-behavior skill (engineering-flow) to model the flow); an interface nothing is sent over is removed"
    },
    {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[0].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
+   },
+   {
     "code": "lifecycle.requirement_unverified",
     "severity": "warning",
     "message": "requirement \"REQ-OTA-001\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
@@ -3251,6 +3435,14 @@
     "path": "authoredArchitecture.interfaces[0]",
     "requiredFrom": "product",
     "remedy": "name the data type sent over the interface: declare the data object (DO-*) in architecture dataObjects and list it in dataRefs, dataIn or dataOut of a flow step whose interfaceRef is the interface (run the ef-behavior skill (engineering-flow) to model the flow); an interface nothing is sent over is removed"
+   },
+   {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[0].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -3311,6 +3503,14 @@
     "remedy": "name the data type sent over the interface: declare the data object (DO-*) in architecture dataObjects and list it in dataRefs, dataIn or dataOut of a flow step whose interfaceRef is the interface (run the ef-behavior skill (engineering-flow) to model the flow); an interface nothing is sent over is removed"
    },
    {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[0].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
+   },
+   {
     "code": "lifecycle.requirement_unverified",
     "severity": "warning",
     "message": "requirement \"REQ-TELEM-001\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
@@ -3356,6 +3556,14 @@
     "path": "authoredArchitecture.interfaces[0]",
     "requiredFrom": "product",
     "remedy": "name the data type sent over the interface: declare the data object (DO-*) in architecture dataObjects and list it in dataRefs, dataIn or dataOut of a flow step whose interfaceRef is the interface (run the ef-behavior skill (engineering-flow) to model the flow); an interface nothing is sent over is removed"
+   },
+   {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[0].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -3442,6 +3650,14 @@
     "remedy": "run the ef-behavior skill (engineering-flow) to list the requirements the state, transition or event realizes in its requirements field, or to model the behavior the requirement asks for"
    },
    {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[0].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
+   },
+   {
     "code": "lifecycle.requirement_unverified",
     "severity": "warning",
     "message": "requirement \"REQ-YD-SYS-001\" has status \"approved\", not verified; record verified once its verification passed (engws status-suggest)",
@@ -3520,6 +3736,14 @@
     "path": "authoredArchitecture.machines[0].transitions[0].requirements",
     "requiredFrom": "operational",
     "remedy": "run the ef-behavior skill (engineering-flow) to list the requirements the state, transition or event realizes in its requirements field, or to model the behavior the requirement asks for"
+   },
+   {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[0].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -3837,6 +4061,14 @@
     "remedy": "name the interface the dependency goes through: declare it in architecture interfaces with its owner (a functional unit, or a referenced element for an external one) and point the relationship at that interface (IF-*, or alias::IF-* of a composed dependency's publication) instead of at the element itself"
    },
    {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
+   },
+   {
     "code": "lifecycle.requirement_unverified",
     "severity": "warning",
     "message": "requirement \"REQ-PAY-001\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
@@ -4213,6 +4445,14 @@
     "remedy": "name the interface the dependency goes through: declare it in architecture interfaces with its owner (a functional unit, or a referenced element for an external one) and point the relationship at that interface (IF-*, or alias::IF-* of a composed dependency's publication) instead of at the element itself"
    },
    {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[1].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
+   },
+   {
     "code": "lifecycle.requirement_unverified",
     "severity": "warning",
     "message": "requirement \"REQ-PAY-001\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
@@ -4432,6 +4672,14 @@
   ],
   "validate": [
    {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[0].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
+   },
+   {
     "code": "lifecycle.requirement_unverified",
     "severity": "warning",
     "message": "requirement \"REQ-A-001\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
@@ -4470,6 +4718,14 @@
     "severity": "warning",
     "message": "no verification artifacts found under inferred tests/ or test-results/ directories",
     "path": "\u003croot\u003e/examples/requirement-links/repos/child-a"
+   },
+   {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[0].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -4579,6 +4835,14 @@
   ],
   "validate": [
    {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[0].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
+   },
+   {
     "code": "lifecycle.requirement_unverified",
     "severity": "warning",
     "message": "requirement \"REQ-B-001\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
@@ -4593,6 +4857,14 @@
     "severity": "warning",
     "message": "no verification artifacts found under inferred tests/ or test-results/ directories",
     "path": "\u003croot\u003e/examples/requirement-links/repos/child-b"
+   },
+   {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[0].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",
@@ -4636,6 +4908,14 @@
   ],
   "validate": [
    {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[0].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
+   },
+   {
     "code": "lifecycle.requirement_unverified",
     "severity": "warning",
     "message": "requirement \"REQ-SYS-001\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
@@ -4672,6 +4952,14 @@
     "severity": "warning",
     "message": "workspace replacements active; the committed engmod.lock.yml is checked only with ENGMOD_WORK=off",
     "path": "\u003croot\u003e/examples/requirement-links/repos/system/engmod.lock.yml"
+   },
+   {
+    "code": "decision.acceptance_unrecorded",
+    "severity": "warning",
+    "message": "decision DEC-TIER-MVP is accepted without a record of who accepted it; add acceptedBy with actor, date, statement or decisionRef, independence (actor: the person who accepted, an ACT-* actor, @login or name, never an AI model; date: YYYY-MM-DD; statement: their own words, or decisionRef: an accepted decision quoting them; independence: author or other-person; revision: the full git commit or tree SHA the acceptance applies to)",
+    "path": "decisions[0].acceptedBy",
+    "maturity": "warn",
+    "location": "decisions[DEC-TIER-MVP].acceptedBy"
    },
    {
     "code": "lifecycle.requirement_unverified",

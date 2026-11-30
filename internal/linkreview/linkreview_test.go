@@ -17,7 +17,6 @@ reqLinks:
   child: dep::CAP-A
   pinned:
     version: v0.1.0
-    fingerprint: sha256:v1:aaaa
   status: claimed
 - id: LNK-B
   parent: REQ-A
@@ -33,21 +32,20 @@ reqLinks:
 // acceptContext is a model with actor ACT-OWNER and the given statuses.
 func acceptContext(statuses ...reqlinks.LinkStatus) Context {
 	var b model.Bundle
-	b.ReqLinksPath = "/m/model/req-links.yml"
+	b.Sources = model.DocumentSources{"reqLinks": {Files: []string{"/m/model/req-links.yml"}}}
 	b.Architecture.AuthoredArchitecture.Actors = []model.Actor{{ID: "ACT-OWNER"}}
 	return Context{Manifest: "/m/engmod.yml", Bundle: b, Statuses: statuses}
 }
 
-// Accept moves pinned.version to the dependency pin, leaves a pinned.fingerprint
-// as it is (it is removed, ADR-EMG-075, and validation reports it) and writes
+// Accept moves pinned.version to the dependency pin and writes
 // status accepted, the rationale, reviewedBy and reviewedOn into exactly the lines of the link (adding the missing keys
 // after its last key), keeping every other byte; it refuses an unknown
 // actor, an unknown link, a broken link, one whose item is not resolved and
 // a model without a link file, each without a result.
-// Mutation: writing the old pin, removing the fingerprint again, skipping the
+// Mutation: writing the old pin, skipping the
 // actor check, accepting a broken link or rewriting other lines fails this
 // test.
-// TRLC-LINKS: REQ-EMG-101, REQ-EMG-106, REQ-EMG-184
+// TRLC-LINKS: REQ-EMG-101, REQ-EMG-106
 // ENGMODEL-LINKS: FU-ALLOCATION-TRACE
 func TestAccept(t *testing.T) {
 	item := &reqlinks.Item{ID: "CAP-A", Kind: reqlinks.KindCapability}
@@ -78,10 +76,8 @@ func checkAcceptClaimed(t *testing.T, mismatch reqlinks.LinkStatus) {
 	t.Helper()
 	got, err := AcceptReview(acceptContext(mismatch), []byte(acceptLinks), AcceptRequest{ID: "LNK-A", By: "ACT-OWNER", Rationale: " Still  fine. ", Date: "2026-11-03"})
 	want := strings.Replace(acceptLinks, `    version: v0.1.0
-    fingerprint: sha256:v1:aaaa
   status: claimed
 `, `    version: v0.2.0
-    fingerprint: sha256:v1:aaaa
   status: accepted
   rationale: Still fine.
   reviewedBy: ACT-OWNER
@@ -93,7 +89,7 @@ func checkAcceptClaimed(t *testing.T, mismatch reqlinks.LinkStatus) {
 	if string(got.Before) != acceptLinks || got.Path != "/m/model/req-links.yml" {
 		t.Fatalf("Accept: %v\n%s\nwant\n%s", err, got.After, want)
 	}
-	if patch := got.Patch("model/req-links.yml"); patch != "--- a/model/req-links.yml\n+++ b/model/req-links.yml\n-    version: v0.1.0\n+    version: v0.2.0\n-  status: claimed\n+  status: accepted\n+  rationale: Still fine.\n+  reviewedBy: ACT-OWNER\n+  reviewedOn: \"2026-11-03\"\n" {
+	if patch := got.Patch("model/req-links.yml"); patch != "--- a/model/req-links.yml\n+++ b/model/req-links.yml\n-    version: v0.1.0\n-  status: claimed\n+    version: v0.2.0\n+  status: accepted\n+  rationale: Still fine.\n+  reviewedBy: ACT-OWNER\n+  reviewedOn: \"2026-11-03\"\n" {
 		t.Fatalf("Patch:\n%s", patch)
 	}
 }
@@ -104,10 +100,10 @@ func checkAcceptRefusals(t *testing.T, mismatch reqlinks.LinkStatus) {
 	broken := reqlinks.LinkStatus{ID: "LNK-A", Child: "dep::CAP-A", State: reqlinks.StateBroken, Version: "v0.2.0"}
 	unresolved := reqlinks.LinkStatus{ID: "LNK-A", Child: "dep::CAP-A", State: reqlinks.StateUnresolved, Detail: "dependency \"dep\" was not resolved"}
 	noFile := acceptContext(mismatch)
-	noFile.Bundle.ReqLinksPath = ""
+	noFile.Bundle.Sources = nil
 	for name, tc := range map[string]acceptRefusal{
 		"unknown actor": {acceptContext(mismatch), "LNK-A", "ACT-NOBODY", "--by ACT-NOBODY is not an actor of the model", true},
-		"unknown link":  {acceptContext(mismatch), "LNK-NONE", "ACT-OWNER", "no requirement link LNK-NONE in req-links.yml", true},
+		"unknown link":  {acceptContext(mismatch), "LNK-NONE", "ACT-OWNER", "no requirement link LNK-NONE in documents.reqLinks", true},
 		"broken":        {acceptContext(broken), "LNK-A", "ACT-OWNER", "link LNK-A is broken: dep::CAP-A does not exist at v0.2.0", false},
 		"unresolved":    {acceptContext(unresolved), "LNK-A", "ACT-OWNER", "link LNK-A cannot be accepted: unresolved (dependency \"dep\" was not resolved)", false},
 		"no link file":  {noFile, "LNK-A", "ACT-OWNER", "engmod.yml names no documents.reqLinks", true},

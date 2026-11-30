@@ -2,6 +2,9 @@
 package model
 
 import (
+	"go/ast"
+	"go/parser"
+	"go/token"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -21,45 +24,31 @@ const legacyMachinesBlock = `  machines:
 `
 
 // A behavior document with a states list, a transitions_to relationship or a
-// triggered_by relationship fails to load with one message that names the
-// field and machines:, not with a strict-decode unknown-field error.
-// Mutation: dropping the pre-check yields a CUE or unknown-field error that
-// lacks the removal message.
-// TRLC-LINKS: REQ-EMG-139
+// triggered_by relationship fails to load with the schema error of any field
+// or value the schema does not allow, at the file and line of the field: the
+// retired vocabulary has no message of its own (REQ-EMG-218).
+// Mutation: putting a states list back into #BehaviorModel loads the first
+// two cases.
+// TRLC-LINKS: REQ-EMG-139, REQ-EMG-218
 // ENGMODEL-LINKS: FU-MODEL-LOADER
-func TestLoadBundleRejectsRemovedStateVocabularyWithAPreciseMessage(t *testing.T) {
+func TestLoadBundleRejectsRemovedStateVocabularyAsNotAllowed(t *testing.T) {
 	cases := map[string]struct {
 		behavior string
 		want     string
 	}{
-		"states list": {
-			legacyBehaviorHead + "  states:\n    - {id: STATE-A, name: A}\n" + legacyMachinesBlock,
-			"behavior.states was removed in v0.11.0: model state behavior with behavior.machines (see ADR-EMG-038)",
-		},
-		"empty states list": {
-			legacyBehaviorHead + "  states: []\n",
-			"behavior.states was removed in v0.11.0: model state behavior with behavior.machines (see ADR-EMG-038)",
-		},
-		"transitions_to": {
-			legacyBehaviorHead + legacyMachinesBlock + "  relationships:\n    - {type: writes, from: FU-A, to: DO-A}\n    - {type: transitions_to, from: STATE-A, to: STATE-B}\n",
-			"behavior.relationships[1].type (transitions_to) was removed in v0.11.0: model state behavior with behavior.machines (see ADR-EMG-038)",
-		},
-		"triggered_by": {
-			legacyBehaviorHead + legacyMachinesBlock + "  relationships:\n    - {type: triggered_by, from: STATE-A, to: EVT-A}\n",
-			"behavior.relationships[0].type (triggered_by) was removed in v0.11.0: model state behavior with behavior.machines (see ADR-EMG-038)",
-		},
+		"states list":       {legacyBehaviorHead + "  states:\n    - {id: STATE-A, name: A}\n" + legacyMachinesBlock, "behavior.states: field not allowed"},
+		"empty states list": {legacyBehaviorHead + "  states: []\n", "behavior.states: field not allowed"},
+		"transitions_to":    {legacyBehaviorHead + legacyMachinesBlock + "  relationships:\n    - {type: writes, from: FU-A, to: DO-A}\n    - {type: transitions_to, from: STATE-A, to: STATE-B}\n", "behavior.relationships.1.type"},
+		"triggered_by":      {legacyBehaviorHead + legacyMachinesBlock + "  relationships:\n    - {type: triggered_by, from: STATE-A, to: EVT-A}\n", "behavior.relationships.0.type"},
 	}
 	for name, c := range cases {
 		t.Run(name, func(t *testing.T) {
 			_, err := loadMachineFixture(t, c.behavior)
-			if err == nil || !strings.Contains(err.Error(), c.want) {
-				t.Fatalf("want an error containing %q, got %v", c.want, err)
+			if err == nil || !strings.Contains(err.Error(), c.want) || !strings.Contains(err.Error(), "model/behavior.yml:") {
+				t.Fatalf("want a schema error containing %q at model/behavior.yml:<line>, got %v", c.want, err)
 			}
-			if !strings.Contains(err.Error(), "model/behavior.yml") {
-				t.Fatalf("the error must name the file, got %v", err)
-			}
-			if strings.Contains(err.Error(), "CUE schema validation") || strings.Contains(err.Error(), "not found in type") {
-				t.Fatalf("the removal message must replace the schema error, got %v", err)
+			if strings.Contains(err.Error(), "v0.11.0") {
+				t.Fatalf("the retired vocabulary has no message of its own, got %v", err)
 			}
 		})
 	}
@@ -99,7 +88,7 @@ func TestSchemaDoesNotListRemovedStateVocabulary(t *testing.T) {
 	} {
 		writeTestFile(t, path, source)
 		var document BehaviorDocument
-		err := validateCanonicalYAML(path, []byte(source), &document)
+		err := validateCanonicalParts([]DocumentPart{{Path: path, Data: []byte(source)}}, &document)
 		if err == nil || !strings.Contains(err.Error(), "CUE schema validation failed") {
 			t.Fatalf("the schema must reject %q, got %v", source, err)
 		}
@@ -180,5 +169,27 @@ func TestStripLegacyStateVocabularyLeavesMachineDocumentsUntouched(t *testing.T)
 	out, err := StripLegacyStateVocabulary(source)
 	if err != nil || string(out) != string(source) {
 		t.Fatalf("got %q, %v", out, err)
+	}
+}
+
+// The former State alias of MachineState is gone from the model package and
+// from the engmodel facade: no compatibility name for the removed free state
+// list remains (ADR-EMG-038, ADR-EMG-230; no backwards compatibility, owner
+// decision, 2026-11-27).
+// Mutation: adding type State = MachineState back to types.go fails it.
+// TRLC-LINKS: REQ-EMG-237
+// ENGMODEL-LINKS: FU-MODEL-LOADER
+func TestNoStateAliasRemains(t *testing.T) {
+	for _, path := range []string{"types.go", filepath.Join("..", "..", "model_api.go")} {
+		file, err := parser.ParseFile(token.NewFileSet(), path, nil, parser.SkipObjectResolution)
+		if err != nil {
+			t.Fatal(err)
+		}
+		ast.Inspect(file, func(n ast.Node) bool {
+			if spec, ok := n.(*ast.TypeSpec); ok && spec.Name.Name == "State" {
+				t.Errorf("%s declares the removed alias State", path)
+			}
+			return true
+		})
 	}
 }

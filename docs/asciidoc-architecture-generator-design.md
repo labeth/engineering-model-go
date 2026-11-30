@@ -105,13 +105,13 @@ The generated document includes:
 `cmd/engdoc`:
 
 ```bash
-engdoc --model engmod.yml --requirements model/requirements.yml --design model/views.yml [--view VIEW-ID ...] [--out architecture.adoc] [--decisions-out decisions.adoc]
+engdoc --model engmod.yml [--view VIEW-ID ...] [--out architecture.adoc] [--decisions-out decisions.adoc]
 ```
 
 With source evidence inference:
 
 ```bash
-engdoc --model engmod.yml --requirements model/requirements.yml --design model/views.yml --code-root ./src --out architecture.adoc --decisions-out decisions.adoc
+engdoc --model engmod.yml --code-root ./src --out architecture.adoc --decisions-out decisions.adoc
 ```
 
 Render PDF with `proven-docs`:

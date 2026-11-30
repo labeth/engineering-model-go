@@ -148,7 +148,7 @@ func (r goldenRecorder) record(manifest string) goldenModel {
 		t.Fatalf("generate %s: %v", manifest, gerr)
 	}
 	g.Generate, g.Document, g.Decisions = r.raw(doc.Diagnostics), r.hash(doc.Document), r.hash(doc.DecisionsDocument)
-	matrix, diags, terr := engmodel.BuildTraceMatrixFromFiles(manifest, bundle.RequirementsPath, filepath.Dir(manifest))
+	matrix, diags, terr := engmodel.BuildTraceMatrixFromFiles(manifest, filepath.Dir(manifest))
 	if terr != nil {
 		t.Fatalf("trace %s: %v", manifest, terr)
 	}

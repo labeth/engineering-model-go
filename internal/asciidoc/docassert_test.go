@@ -144,15 +144,7 @@ func loadSample(t *testing.T, dir string) sampleModel {
 	if err != nil {
 		t.Fatalf("load bundle failed: %v", err)
 	}
-	requirements, err := model.LoadRequirements(filepath.Join(dir, "model", "requirements.yml"))
-	if err != nil {
-		t.Fatalf("load requirements failed: %v", err)
-	}
-	design, err := model.LoadDesign(filepath.Join(dir, "model", "views.yml"))
-	if err != nil {
-		t.Fatalf("load design failed: %v", err)
-	}
-	return sampleModel{bundle: bundle, requirements: requirements, design: design}
+	return sampleModel{bundle: bundle, requirements: bundle.Requirements, design: bundle.Design}
 }
 
 // generate renders the sample as schema v2 documents.

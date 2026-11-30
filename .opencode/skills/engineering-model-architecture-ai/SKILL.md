@@ -111,8 +111,6 @@ When useful for stable symbol-level mapping:
 ```bash
 go run ./cmd/engdoc \
   --model <example>/engmod.yml \
-  --requirements <example>/model/requirements.yml \
-  --design <example>/model/views.yml \
   --code-root <absolute path to example>/src \
   --out <example>/generated/ARCHITECTURE.adoc \
   --decisions-out <example>/generated/DECISIONS.adoc

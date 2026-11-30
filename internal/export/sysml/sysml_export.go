@@ -169,7 +169,7 @@ func publishedSysMLKeyword(entity composition.PublishedProjectionEntity) string 
 // TRLC-LINKS: REQ-EMG-050, REQ-EMG-051
 func behaviorSysMLKeyword(value any) string {
 	switch value.(type) {
-	case model.State:
+	case model.MachineState:
 		return "state def"
 	case model.Event, model.Flow:
 		return "action def"

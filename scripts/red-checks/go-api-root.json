@@ -9,48 +9,48 @@
  },
  {
   "file": "internal/model/load.go",
-  "find": "return Bundle{}, fmt.Errorf(\"decode architecture file: %w\", err)",
-  "replace": "return Bundle{Requirements: requirements}, fmt.Errorf(\"decode architecture file: %w\", err)",
+  "find": "architectureInput, err := loader.loadCore(&bundle)\n\tif err != nil {\n\t\treturn Bundle{}, err",
+  "replace": "architectureInput, err := loader.loadCore(&bundle)\n\tif err != nil {\n\t\treturn bundle, err",
+  "req": [
+   "REQ-EMG-206"
+  ]
+ },
+ {
+  "file": "internal/model/documents.go",
+  "find": "if len(files) == 0 {\n\t\treturn nil, fmt.Errorf(\"documents.%s entry %q matches no file\", kind, pattern)",
+  "replace": "if len(files) == 0 && kind != \"catalog\" {\n\t\treturn nil, fmt.Errorf(\"documents.%s entry %q matches no file\", kind, pattern)",
   "req": [
    "REQ-EMG-206"
   ]
  },
  {
   "file": "internal/model/load.go",
-  "find": "if err := decodeYAMLFile(catalogPath, &catalog); err != nil {",
-  "replace": "if err := decodeYAMLFile(catalogPath, &catalog); false && err != nil {",
+  "find": "source, err := DecodeDocument(slot.kind, parts, slot.out)\n\tif err != nil {",
+  "replace": "source, err := DecodeDocument(slot.kind, parts, slot.out)\n\tif err != nil && slot.kind != \"requirements\" {",
   "req": [
    "REQ-EMG-206"
   ]
  },
  {
-  "file": "internal/model/load.go",
-  "find": "if err := decodeYAMLFile(requirementsPath, &requirements); err != nil {",
-  "replace": "if err := decodeYAMLFile(requirementsPath, &requirements); false && err != nil {",
-  "req": [
-   "REQ-EMG-206"
-  ]
- },
- {
-  "file": "internal/validate/validate.go",
-  "find": "Code: \"requirement.invalid_applies_to\", Severity: SeverityError,",
-  "replace": "Code: \"requirement.invalid_applies_to_id\", Severity: SeverityError,",
+  "file": "internal/validate/bundle_requirements.go",
+  "find": "v.fail(\"requirement.invalid_applies_to\",",
+  "replace": "v.fail(\"requirement.invalid_applies_to_id\",",
   "req": [
    "REQ-EMG-195"
   ]
  },
  {
-  "file": "internal/validate/validate.go",
-  "find": "Code: \"requirement.invalid_applies_to\", Severity: SeverityError,",
-  "replace": "Code: \"requirement.invalid_applies_to\", Severity: SeverityWarning,",
+  "file": "internal/validate/bundle_requirements.go",
+  "find": "v.fail(\"requirement.invalid_applies_to\",",
+  "replace": "v.warn(\"requirement.invalid_applies_to\",",
   "req": [
    "REQ-EMG-195"
   ]
  },
  {
-  "file": "internal/validate/validate.go",
-  "find": "if target == \"\" || !(validID(target) || appliesToTargets[target]) {",
-  "replace": "if target == \"\" || (validID(target) || appliesToTargets[target]) {",
+  "file": "internal/validate/bundle_requirements.go",
+  "find": "if target == \"\" || !(v.validID(target) || v.appliesToTargets[target]) {",
+  "replace": "if target == \"\" || (v.validID(target) || v.appliesToTargets[target]) {",
   "req": [
    "REQ-EMG-195"
   ]
@@ -129,8 +129,8 @@
  },
  {
   "file": "internal/gitmodel/gitmodel.go",
-  "find": "data, err := Output(v.repo, \"show\", v.ref+\":./\"+clean)",
-  "replace": "data, err := Output(v.repo, \"show\", \"HEAD:./\"+clean)",
+  "find": "data, err := Output(v.repo, \"cat-file\", \"blob\", v.ref+\":./\"+clean)",
+  "replace": "data, err := Output(v.repo, \"cat-file\", \"blob\", \"HEAD:./\"+clean)",
   "req": [
    "REQ-EMG-190",
    "REQ-EMG-194",
@@ -393,8 +393,8 @@
  },
  {
   "file": "internal/reqlint/ears_preflight.go",
-  "find": "if !isWord(start-1) && !isWord(end) {",
-  "replace": "if !isWord(start-1) && end > 0 {",
+  "find": "if !isWordByteAt(text, start-1) && !isWordByteAt(text, end) {",
+  "replace": "if !isWordByteAt(text, start-1) && end > 0 {",
   "req": [
    "REQ-EMG-193",
    "REQ-EMG-201"
@@ -510,8 +510,8 @@
  },
  {
   "file": "internal/codescan/code_scope.go",
-  "find": "return !isDir && visible != nil && !visible[rel]",
-  "replace": "return !isDir && visible != nil && false",
+  "find": "return !isDir && c.visible != nil && !c.visible[rel]",
+  "replace": "return !isDir && c.visible != nil && false",
   "req": [
    "REQ-EMG-192",
    "REQ-EMG-199"
@@ -519,8 +519,8 @@
  },
  {
   "file": "internal/codescan/code_scope.go",
-  "find": "if isDir && p != manifestDir && isRegularFile(filepath.Join(p, \"engmod.yml\")) {\n\t\t\treturn true",
-  "replace": "if isDir && p != manifestDir && isRegularFile(filepath.Join(p, \"engmod.yml\")) {\n\t\t\treturn false",
+  "find": "if isDir && c.isNestedModule(p) {\n\t\treturn true",
+  "replace": "if isDir && c.isNestedModule(p) {\n\t\treturn false",
   "req": [
    "REQ-EMG-192",
    "REQ-EMG-199"
@@ -528,8 +528,8 @@
  },
  {
   "file": "internal/codescan/code_scope.go",
-  "find": "if excludedPath(rel, patterns) {\n\t\t\treturn true",
-  "replace": "if excludedPath(rel, patterns) {\n\t\t\treturn false",
+  "find": "if excludedPath(rel, c.patterns) {\n\t\treturn true",
+  "replace": "if excludedPath(rel, c.patterns) {\n\t\treturn false",
   "req": [
    "REQ-EMG-192",
    "REQ-EMG-199"
@@ -561,16 +561,16 @@
  },
  {
   "file": "internal/reqlinks/reqlinks.go",
-  "find": "\t\t\t\titem.Realizers = append(item.Realizers, realizer)",
-  "replace": "\t\t\t\titem.Realizers = []Realizer{realizer}",
+  "find": "\t\t\titem.Realizers = append(item.Realizers, realizer)",
+  "replace": "\t\t\titem.Realizers = []Realizer{realizer}",
   "req": [
    "REQ-EMG-203"
   ]
  },
  {
   "file": "internal/reqlinks/reqlinks.go",
-  "find": "\t\t\t\titem.Realizers = append(item.Realizers, realizer)",
-  "replace": "\t\t\t\titem.Realizers = append([]Realizer{realizer}, item.Realizers...)",
+  "find": "\t\t\titem.Realizers = append(item.Realizers, realizer)",
+  "replace": "\t\t\titem.Realizers = append([]Realizer{realizer}, item.Realizers...)",
   "req": [
    "REQ-EMG-203"
   ]
@@ -593,15 +593,15 @@
  },
  {
   "file": "internal/reqlinks/evaluate.go",
-  "find": "if status.Pinned != pin || (dep.Version != \"\" && status.Pinned != dep.Version) {",
-  "replace": "if status.Pinned != pin {",
+  "find": "if status.Pinned != status.Version || (dep.Version != \"\" && status.Pinned != dep.Version) {",
+  "replace": "if status.Pinned != status.Version {",
   "req": [
    "REQ-EMG-204"
   ]
  },
  {
   "file": "internal/reqlinks/evaluate.go",
-  "find": "if status.Pinned != pin || (dep.Version != \"\" && status.Pinned != dep.Version) {",
+  "find": "if status.Pinned != status.Version || (dep.Version != \"\" && status.Pinned != dep.Version) {",
   "replace": "if dep.Version != \"\" && status.Pinned != dep.Version {",
   "req": [
    "REQ-EMG-204"
@@ -649,8 +649,8 @@
  },
  {
   "file": "internal/reqlinks/evaluate.go",
-  "find": "out = append(out, status)",
-  "replace": "out = append([]LinkStatus{status}, out...)",
+  "find": "out = append(out, ev.evaluate(link))",
+  "replace": "out = append([]LinkStatus{ev.evaluate(link)}, out...)",
   "req": [
    "REQ-EMG-204"
   ]
@@ -665,7 +665,7 @@
  },
  {
   "file": "internal/trace/trace_matrix.go",
-  "find": "row.Verifications = textutil.UniqueSorted(verByReq[id])",
+  "find": "row.Verifications = textutil.UniqueSorted(s.verifications[id])",
   "replace": "row.Verifications = nil",
   "req": [
    "REQ-EMG-198"
@@ -673,16 +673,16 @@
  },
  {
   "file": "internal/trace/trace_matrix.go",
-  "find": "case len(row.Code) > 0:\n\t\t\trow.Status = \"implemented\"",
-  "replace": "case len(row.Code) > 0:\n\t\t\trow.Status = \"verified\"",
+  "find": "case len(row.Code) > 0:\n\t\trow.Status = \"implemented\"",
+  "replace": "case len(row.Code) > 0:\n\t\trow.Status = \"verified\"",
   "req": [
    "REQ-EMG-198"
   ]
  },
  {
   "file": "internal/trace/trace_matrix.go",
-  "find": "matrix.Orphans = append(matrix.Orphans, id)",
-  "replace": "_ = id",
+  "find": "matrix.Orphans = append(matrix.Orphans, row.ID)",
+  "replace": "_ = row.ID",
   "req": [
    "REQ-EMG-198"
   ]
@@ -697,8 +697,8 @@
  },
  {
   "file": "internal/trace/trace_matrix.go",
-  "find": "if !codescan.IsVerificationCodeItem(it) {",
-  "replace": "if true {",
+  "find": "if codescan.IsVerificationCodeItem(it) {\n\t\treturn\n\t}\n\tpath, line := codescan.SplitSourceLine(it.Source)",
+  "replace": "if false {\n\t\treturn\n\t}\n\tpath, line := codescan.SplitSourceLine(it.Source)",
   "req": [
    "REQ-EMG-198"
   ]
@@ -713,24 +713,24 @@
  },
  {
   "file": "internal/composition/composition.go",
-  "find": "case options.lockMode() == LockModeCheck:\n\t\tif !replaced {",
-  "replace": "case options.lockMode() == \"never\":\n\t\tif !replaced {",
+  "find": "if mode == LockModeCheck {\n\t\tres.Diagnostics = append(res.Diagnostics, lockCheckDiagnostics(",
+  "replace": "if mode == \"never\" {\n\t\tres.Diagnostics = append(res.Diagnostics, lockCheckDiagnostics(",
   "req": [
    "REQ-EMG-202"
   ]
  },
  {
   "file": "internal/composition/composition.go",
-  "find": "Lock:        CompositionLockDocument{SchemaVersion: CompositionLockSchemaVersion, Dependencies: locks},",
-  "replace": "Lock:        CompositionLockDocument{SchemaVersion: CompositionLockSchemaVersion, Dependencies: locks[:0]},",
+  "find": "Lock:        CompositionLockDocument{SchemaVersion: CompositionLockSchemaVersion, Dependencies: resolved.locks},",
+  "replace": "Lock:        CompositionLockDocument{SchemaVersion: CompositionLockSchemaVersion, Dependencies: resolved.locks[:0]},",
   "req": [
    "REQ-EMG-202"
   ]
  },
  {
   "file": "internal/composition/composition.go",
-  "find": "Diagnostics: diags,\n",
-  "replace": "Diagnostics: diags[:0],\n",
+  "find": "Diagnostics: resolved.diags,",
+  "replace": "Diagnostics: resolved.diags[:0],",
   "req": [
    "REQ-EMG-202"
   ]
@@ -745,7 +745,7 @@
  },
  {
   "file": "internal/composition/composition.go",
-  "find": "replaced := len(workspaceDocument.Replacements) > 0",
+  "find": "replaced := len(resolver.workspaceDocument.Replacements) > 0",
   "replace": "replaced := false",
   "req": [
    "REQ-EMG-202"
@@ -753,7 +753,7 @@
  },
  {
   "file": "internal/composition/composition.go",
-  "find": "child.Local = r.replaced(dependency)",
+  "find": "child.Local = s.resolver.replaced(dependency)",
   "replace": "child.Local = false",
   "req": [
    "REQ-EMG-202"
@@ -761,16 +761,16 @@
  },
  {
   "file": "internal/composition/composition.go",
-  "find": "sys.Children = append(sys.Children, child)",
-  "replace": "sys.Children = append([]*ComposedSystem{child}, sys.Children...)",
+  "find": "s.out.system.Children = append(s.out.system.Children, child)",
+  "replace": "s.out.system.Children = append([]*ComposedSystem{child}, s.out.system.Children...)",
   "req": [
    "REQ-EMG-202"
   ]
  },
  {
   "file": "internal/composition/workspace_users.go",
-  "find": "if _, ok := items[id]; !ok {",
-  "replace": "if false {",
+  "find": "if _, ok := items[id]; err != nil || !aliases[alias] || !ok {",
+  "replace": "if _, ok := items[id]; err != nil || !aliases[alias] || (!ok && false) {",
   "req": [
    "REQ-EMG-205"
   ]

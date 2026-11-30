@@ -326,36 +326,3 @@ func TestEvaluateLinksOfLocalDependency(t *testing.T) {
 		t.Fatalf("local statuses: %+v", got)
 	}
 }
-
-// A contract.provides ref is read by nothing (ADR-EMG-075): a requirement
-// that a capability names in ref is no realizer of it and traces to nothing,
-// while a requirement that lists the capability in realizes is its realizer.
-// Mutation: crediting a ref in ItemsFromBundle or RealizedItems fails a row.
-// TRLC-LINKS: REQ-EMG-184
-// ENGMODEL-LINKS: FU-ALLOCATION-TRACE
-func TestProvidesRefIsIgnored(t *testing.T) {
-	cases := []struct {
-		name         string
-		ref          string
-		realizes     []string
-		wantRealizer string
-		wantRealized string
-	}{
-		{"ref only", "REQ-X", nil, "", ""},
-		{"realizes only", "", []string{"CAP-X"}, "REQ-X", "CAP-X"},
-		{"ref and realizes", "REQ-X", []string{"CAP-X"}, "REQ-X", "CAP-X"},
-	}
-	for _, c := range cases {
-		t.Run(c.name, func(t *testing.T) {
-			var b model.Bundle
-			b.Architecture.Contract.Provides = []model.ContractEntry{{ID: "CAP-X", Kind: "capability", Ref: c.ref}}
-			b.Requirements.Requirements = []model.Requirement{{ID: "REQ-X", Text: "The unit shall x.", Realizes: c.realizes}}
-			if got := realizerIDs(ItemsFromBundle(b)["CAP-X"]); got != c.wantRealizer {
-				t.Errorf("realizers %q, want %q", got, c.wantRealizer)
-			}
-			if got := strings.Join(RealizedItems(b.Requirements.Requirements[0]), ","); got != c.wantRealized {
-				t.Errorf("realized items %q, want %q", got, c.wantRealized)
-			}
-		})
-	}
-}

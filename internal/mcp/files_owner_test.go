@@ -20,9 +20,8 @@ func paymentsServerWithRepoRoot(t *testing.T, repoRoot string) *Server {
 		"method":  "initialize",
 		"params": map[string]any{
 			"initializationOptions": map[string]any{
-				"modelPath":        filepath.Join("..", "..", "examples", "payments-engineering-sample", "engmod.yml"),
-				"requirementsPath": filepath.Join("..", "..", "examples", "payments-engineering-sample", "model", "requirements.yml"),
-				"repoRoot":         repoRoot,
+				"modelPath": filepath.Join("..", "..", "examples", "payments-engineering-sample", "engmod.yml"),
+				"repoRoot":  repoRoot,
 			},
 		},
 	})

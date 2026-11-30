@@ -104,8 +104,8 @@ commands:
                              record the review in the requirement link file:
                              pinned.version set to the dependency pin,
                              reviewedBy, reviewedOn (today), rationale and
-                             status accepted; only those lines change (a
-                             pinned.fingerprint is left in place); refuse an
+                             status accepted; only those lines change, in
+                             the link file that defines it; refuse an
                              actor the model does not define, a broken link
                              and a dependency that does not resolve with the
                              workspace off; then evaluate the link again and
@@ -131,6 +131,20 @@ commands:
                              gained or lost code or tests, new and resolved
                              orphans), which scans the code of each state; exit
                              2 on a git, IO or model error
+  normalize [--repo DIR] [--ref REF | --against <engmod.yml>] [--merged-out DIR]
+                             prove that splitting the documents of the model
+                             in DIR over files loses nothing: print its
+                             canonical form (the manifest without documents
+                             and every document merged from its files, as
+                             plain data, schemaVersion dropped, the lists the
+                             files share sorted by id); with --ref compare it
+                             with the model as committed at REF (the revision
+                             before the split), with --against with the model
+                             of another manifest, and print the unified diff
+                             when they differ; --merged-out writes the merged
+                             model, engmod.yml and model/<kind>.yml, into a
+                             new directory; exit 1 when the forms differ, 2
+                             on a usage, git, IO or model error
   contract-diff <from-ref> <to-ref> [--repo DIR] [--json]
                              compare the published contract items (capabilities
                              and assumptions of use, with their realizing
@@ -205,9 +219,11 @@ published content differs (for example a different commit).
 
 exit codes: 0 ok, 1 skew, findings or failure (bump: a link needs review,
 unless --allow-review; review-links: a link needs review or an accept was
-refused or does not pass; link add: refused; release-check: findings), 2
+refused or does not pass; link add: refused; release-check: findings;
+normalize: the canonical forms differ), 2
 usage (and,
-for contract-diff and release-check, a git, IO or model error)
+for contract-diff, release-check, model-diff and normalize, a git, IO or
+model error)
 `
 
 // parseGlobalFlags reads the flags before the command and splits off the command. It reports done with the exit
@@ -302,6 +318,13 @@ var cliHandlers = map[string]func(*cliCall) int{
 	"stage":          cliRooted((*cliCall).runStage),
 }
 
+// ownFlagCommands are the commands that parse their own flags and print no
+// workspace root: they read one model, not the workspace.
+var ownFlagCommands = map[string]func(args []string, stdout, stderr io.Writer) int{
+	"model-diff": runModelDiffCommand,
+	"normalize":  runNormalizeCommand,
+}
+
 // CLI is what engws runs against: the output streams and the registry that
 // says which module versions are published.
 type CLI struct {
@@ -317,8 +340,8 @@ func Main(ctx context.Context, args []string, cli CLI) int {
 	if done {
 		return exit
 	}
-	if command == "model-diff" {
-		return runModelDiffCommand(rest, cli.Stdout, cli.Stderr)
+	if run, ok := ownFlagCommands[command]; ok {
+		return run(rest, cli.Stdout, cli.Stderr)
 	}
 	call := &cliCall{ctx: ctx, registry: cli.Registry, stdout: cli.Stdout, stderr: cli.Stderr, name: command}
 	call.flags.root = rootArg
@@ -743,9 +766,6 @@ func (c *cliCall) printBumpResult(repo, alias string, result BumpResult) {
 	}
 	if result.LockWritten {
 		fmt.Fprintf(w, "engws: %s %s regenerated (workspace off)\n", repo, "engmod.lock.yml")
-	}
-	for _, warning := range result.Warnings {
-		fmt.Fprintf(w, "engws: warning: %s\n", warning)
 	}
 	for _, l := range result.Links {
 		printBumpLink(w, l, c.flags.show)

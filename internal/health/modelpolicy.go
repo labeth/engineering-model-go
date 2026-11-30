@@ -86,30 +86,46 @@ type ModelPolicy struct {
 	Accepted map[string]bool
 }
 
-// PolicyReader reads a file of a revision by a path relative to the manifest
-// directory. A file that is not there is an error wrapping ErrNotInRev (or
-// os.ErrNotExist for the working tree).
-type PolicyReader func(rel string) ([]byte, error)
+// PolicyReader reads the files of a revision. Read takes a path relative to
+// the manifest directory; a file that is not there is an error wrapping
+// ErrNotInRev (or os.ErrNotExist for the working tree). Match lists the files
+// a documents glob matches.
+type PolicyReader struct {
+	Read  func(rel string) ([]byte, error)
+	Match model.Matcher
+}
 
 // GitPolicyReader reads the files of one revision with git, never touching the
 // working tree.
 //
-// TRLC-LINKS: REQ-EMG-155, REQ-EMG-156
+// TRLC-LINKS: REQ-EMG-155, REQ-EMG-156, REQ-EMG-216
 func GitPolicyReader(repo GitRepo, rev string) PolicyReader {
-	return func(rel string) ([]byte, error) { return repo.ShowFile(rev, rel) }
+	return PolicyReader{
+		Read: func(rel string) ([]byte, error) { return repo.ShowFile(rev, rel) },
+		Match: func(pattern string) ([]string, error) {
+			files, err := repo.TreeFiles(rev)
+			if err != nil {
+				return nil, err
+			}
+			return model.ListMatcher(files)(pattern)
+		},
+	}
 }
 
 // WorkTreePolicyReader reads regular files below dir, bounded in size. A path
 // that leaves dir is refused.
 //
-// TRLC-LINKS: REQ-EMG-155
+// TRLC-LINKS: REQ-EMG-155, REQ-EMG-216
 func WorkTreePolicyReader(dir string) PolicyReader {
-	return func(rel string) ([]byte, error) {
-		clean, err := normalizeRepoPath(rel)
-		if err != nil {
-			return nil, err
-		}
-		return readBounded(filepath.Join(dir, filepath.FromSlash(clean)))
+	return PolicyReader{
+		Read: func(rel string) ([]byte, error) {
+			clean, err := normalizeRepoPath(rel)
+			if err != nil {
+				return nil, err
+			}
+			return readBounded(filepath.Join(dir, filepath.FromSlash(clean)))
+		},
+		Match: model.DirMatcher(dir),
 	}
 }
 
@@ -147,9 +163,9 @@ func readBounded(full string) ([]byte, error) {
 // policyManifest is the part of a manifest read here.
 type policyManifest struct {
 	Documents struct {
-		Requirements string `yaml:"requirements"`
-		Assurance    string `yaml:"assurance"`
-		Decisions    string `yaml:"decisions"`
+		Requirements []string `yaml:"requirements"`
+		Assurance    []string `yaml:"assurance"`
+		Decisions    []string `yaml:"decisions"`
 	} `yaml:"documents"`
 	RequirementLinks string                   `yaml:"requirementLinks"`
 	Lifecycle        *model.ManifestLifecycle `yaml:"lifecycle"`
@@ -185,6 +201,10 @@ type policyDecisions struct {
 // TRLC-LINKS: REQ-EMG-155
 func ParseModelPolicy(manifest []byte, read PolicyReader) (ModelPolicy, error) {
 	var m policyManifest
+	manifest, err := model.DocumentListManifest(manifest)
+	if err != nil {
+		return ModelPolicy{}, fmt.Errorf("read the manifest: %w", err)
+	}
 	if err := yaml.Unmarshal(manifest, &m); err != nil {
 		return ModelPolicy{}, fmt.Errorf("read the manifest: %w", err)
 	}
@@ -227,29 +247,50 @@ func baselineFileOf(h *model.ManifestHealth) string {
 
 // readDocuments reads the lint mode from the requirements document, the POA&M
 // items from the assurance document and the accepted tier and health
-// decisions from the decisions document.
+// decisions from the decisions document, each from every file of the
+// document.
 //
-// TRLC-LINKS: REQ-EMG-155
+// TRLC-LINKS: REQ-EMG-155, REQ-EMG-216
 func (p *ModelPolicy) readDocuments(m policyManifest, read PolicyReader) error {
-	var req policyRequirements
-	if err := readPolicyDoc(read, m.Documents.Requirements, &req); err != nil {
-		return err
-	}
-	p.LintMode = strings.ToLower(strings.TrimSpace(req.LintRun.Mode))
-	var as policyAssurance
-	if err := readPolicyDoc(read, m.Documents.Assurance, &as); err != nil {
-		return err
-	}
 	p.Poam = map[string]model.POAMItem{}
-	for _, item := range as.Assurance.PoamItems {
-		p.Poam[strings.TrimSpace(item.ID)] = item
-	}
 	var dec policyDecisions
-	if err := readPolicyDoc(read, m.Documents.Decisions, &dec); err != nil {
-		return err
+	for _, doc := range []policyDocument{
+		{m.Documents.Requirements, func() any { return &policyRequirements{} }, func(v any) { p.addLintMode(v.(*policyRequirements)) }},
+		{m.Documents.Assurance, func() any { return &policyAssurance{} }, func(v any) { p.addPoam(v.(*policyAssurance)) }},
+		{m.Documents.Decisions, func() any { return &policyDecisions{} }, func(v any) { dec.Decisions = append(dec.Decisions, v.(*policyDecisions).Decisions...) }},
+	} {
+		if err := readPolicyDoc(read, doc); err != nil {
+			return err
+		}
 	}
 	p.Accepted = acceptedPolicyDecisions(dec)
 	return nil
+}
+
+// policyDocument is one document read for the policy: its documents entry,
+// a new value to decode one file into and what to take from it.
+type policyDocument struct {
+	patterns []string
+	decoded  func() any
+	take     func(any)
+}
+
+// addLintMode takes the lint mode of a requirements file that sets one.
+//
+// TRLC-LINKS: REQ-EMG-155
+func (p *ModelPolicy) addLintMode(req *policyRequirements) {
+	if mode := strings.ToLower(strings.TrimSpace(req.LintRun.Mode)); mode != "" {
+		p.LintMode = mode
+	}
+}
+
+// addPoam adds the POA&M items of an assurance file.
+//
+// TRLC-LINKS: REQ-EMG-155
+func (p *ModelPolicy) addPoam(as *policyAssurance) {
+	for _, item := range as.Assurance.PoamItems {
+		p.Poam[strings.TrimSpace(item.ID)] = item
+	}
 }
 
 // acceptedPolicyDecisions returns the IDs of the accepted DEC-TIER* and
@@ -275,7 +316,7 @@ func (p *ModelPolicy) readBaseline(read PolicyReader) {
 	if !p.BaselineConfigured || model.HealthBaselinePathProblem(p.BaselineFile) != "" {
 		return
 	}
-	data, err := read(p.BaselineFile)
+	data, err := read.Read(p.BaselineFile)
 	if err != nil {
 		return
 	}
@@ -290,26 +331,50 @@ func (p *ModelPolicy) readBaseline(read PolicyReader) {
 	}
 }
 
-// readPolicyDoc decodes the document at rel into out; an empty path, one that
-// is not clean or a file that is not there leaves out empty.
+// readPolicyDoc decodes every file of a document and hands each to
+// doc.take. A pattern that is empty, absolute or leaves the manifest
+// directory, and a file that is not there, contribute nothing; a file that is
+// not YAML is an error.
 //
-// TRLC-LINKS: REQ-EMG-155
-func readPolicyDoc(read PolicyReader, rel string, out any) error {
-	rel = strings.TrimSpace(rel)
-	if rel == "" || model.HealthBaselinePathProblem(rel) != "" {
-		return nil
-	}
-	data, err := read(rel)
-	if isAbsentFile(err) {
-		return nil
-	}
-	if err != nil {
-		return fmt.Errorf("read %s: %w", rel, err)
-	}
-	if err := yaml.Unmarshal(data, out); err != nil {
-		return fmt.Errorf("read %s: %w", rel, err)
+// TRLC-LINKS: REQ-EMG-155, REQ-EMG-216
+func readPolicyDoc(read PolicyReader, doc policyDocument) error {
+	for _, rel := range policyDocumentFiles(read, doc.patterns) {
+		data, err := read.Read(rel)
+		if isAbsentFile(err) {
+			continue
+		}
+		if err != nil {
+			return fmt.Errorf("read %s: %w", rel, err)
+		}
+		out := doc.decoded()
+		if err := yaml.Unmarshal(data, out); err != nil {
+			return fmt.Errorf("read %s: %w", rel, err)
+		}
+		doc.take(out)
 	}
 	return nil
+}
+
+// policyDocumentFiles returns the files of documents entries: a plain path as it is,
+// a glob as the files it matches; an unusable entry names none.
+//
+// TRLC-LINKS: REQ-EMG-155, REQ-EMG-216
+func policyDocumentFiles(read PolicyReader, patterns []string) []string {
+	var files []string
+	for _, pattern := range patterns {
+		clean, err := model.CleanDocumentPattern("", pattern)
+		if err != nil || model.HealthBaselinePathProblem(clean) != "" {
+			continue
+		}
+		if !strings.ContainsAny(clean, "*?[") {
+			files = append(files, clean)
+			continue
+		}
+		if matched, err := read.Match(clean); err == nil {
+			files = append(files, matched...)
+		}
+	}
+	return files
 }
 
 // isAbsentFile reports whether a read failed because the file is not there (or

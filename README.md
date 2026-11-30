@@ -38,15 +38,15 @@ module:
   introduction: Example schema-v2 model.
   kind: system
 documents:
-  catalog: model/catalog.yml
-  requirements: model/requirements.yml
-  architecture: model/architecture.yml
-  behavior: model/behavior.yml
-  assurance: model/assurance.yml
-  compliance: model/compliance.yml
-  views: model/views.yml
-  decisions: model/decisions.yml
-  # aviation: model/aviation.yml
+  catalog: [model/catalog.yml]
+  requirements: [model/requirements.yml]
+  architecture: [model/architecture.yml]
+  behavior: [model/behavior.yml]
+  assurance: [model/assurance.yml]
+  compliance: [model/compliance.yml]
+  views: [model/views.yml]
+  decisions: [model/decisions.yml]
+  # aviation: [model/aviation.yml]
 dependencies: []
 publications:
   - id: public
@@ -66,7 +66,47 @@ product it also needs a `health` block.
 
 `engmod.yml` is the only model entry point. Every manifest and domain document
 uses `schemaVersion: 3`; paths are explicit and no companion filename is
-inferred. AI agents should call the no-argument MCP tool
+inferred.
+
+### Documents split over files
+
+Each `documents` entry is a list of paths or globs relative to the manifest
+directory; a document in one file is a list of one path, the only shape (a single
+path is refused with the fix `write <kind>: [<path>]`). A document may be split over
+several files, for example one file per unit, and is read as one document
+(ADR-EMG-212):
+
+```yaml
+documents:
+  requirements: [model/requirements/*.yml]        # model/requirements/<unit>.yml
+  architecture: [model/architecture.yml, model/architecture-hw.yml]
+```
+
+- A glob uses `*`, `?` and `[...]` within one path segment; `**` is refused. The files
+  are read in list order, sorted within one glob. An entry that is absolute, leaves the
+  model directory or matches no file, and a file that two entries list, are load errors.
+- Every file declares `schemaVersion`. The top-level mappings of the files merge key by
+  key and their lists concatenate. A key whose value is not a mapping or a list in both
+  files (`lintRun.mode`) is set in one file only, and an `id` is defined in one file only:
+  both are load errors that name `file:line:column` of both places. The merged document
+  is validated against the CUE schema once, and a schema error names the file and line.
+- `Bundle.Sources` holds the files of each document and the file and line of every
+  stable ID, key and list item. `model.diagnose` takes the path of one file of a split
+  document (its kind names no single file) and reports the diagnostics that file writes;
+  the authoring contract lists the files of each document.
+- An edit goes to the file that defines the stable ID (`model.patch`, `engchange`,
+  `engws review-links`, `engws bump`). A new requirement goes into the file a delta names
+  in `file:`, else into the first file that has a requirement of its first `appliesTo`
+  unit; a new link goes into the file of the unit of its parent requirement; a document
+  of one file takes it there. A split document with no entity of the unit asks for the
+  file.
+- `engws normalize --ref <revision before the split>` proves the split lost nothing: it
+  compares the canonical form (the manifest without `documents` and every document
+  merged, as plain data, the lists sorted by id) of the working tree with that of the
+  revision, and prints the difference with exit 1. `--against <engmod.yml>` compares
+  with another model and `--merged-out DIR` writes the model with one file per document.
+
+AI agents should call the no-argument MCP tool
 `model.authoringContract` first; it returns the resolved
 document set, schema files, top-level YAML fields, stable-ID conventions,
 dependency/source rules, and recommended editing order without requiring a broad
@@ -155,7 +195,7 @@ Model: `LoadBundle`, `LoadCanonicalBundle`, `NewCanonicalBundle`,
 Primary entry points:
 - `GenerateFromFile(architecturePath, viewID)`
 - `Generate(bundle, viewID)`
-- `GenerateAsciiDocFromFiles(AsciiDocFiles{Architecture, Requirements, Design}, options)`
+- `GenerateAsciiDocFromFile(manifestPath, options)`
 - `GenerateStructurizrDSLFromFile(architecturePath)`
 - `ProjectSemanticModel(bundle)`
 - `GenerateSysMLV2FromFile(architecturePath)`
@@ -176,9 +216,9 @@ customer-supplied opaque objective references. See
 - `GenerateSysMLV2Projection(semanticModel)`
 - `SysMLV2Coverage()`
 - `GenerateThreatModelExportFromFile(architecturePath, options)`
-- `GenerateTRLCRequirementsFromFile(requirementsPath, options)`
+- `GenerateTRLCRequirementsFromFile(manifestPath, options)`
 - `GenerateLobsterActivityTraceFromDir(testsDir, options)`
-- `BuildTraceMatrixFromFiles(architecturePath, requirementsPath, options)`
+- `BuildTraceMatrixFromFiles(manifestPath, codeRoot)`
 
 Example:
 
@@ -314,7 +354,7 @@ Verification metadata is inferred from test artifacts:
 - functional ownership in verification tables is shown as derived context from requirement ownership
 - strict EARS lint also reports (a warning below product, an error from product) when catalog terms (systems, actors, events, states, features, modes, conditions, data terms) are referenced nowhere in the model (`catalog.term_unreferenced`): a term counts as referenced when its id is used by a model document or its name or an alias appears in requirement text, notes, verification criteria or rationale, another catalog entry's name or definition, or any architecture, behavior, assurance, compliance, views or decisions text
 - `lint.multiple_responses` is not reported for one response verb whose conjunctions all sit in a trailing `with`, `including` or `of` field list (`shall publish one world state message with UTC time, latitude, longitude and altitude`); a conjunction before the list, a second `shall`, a `then` in the list, or a list item that reads as a verb with its object (`… with the timestamp and notify the operator`) is still reported
-- a risk with `status: accepted` or `response: accept`, and a threat scenario with `status: accepted`, carries the owner's acceptance record `acceptedBy: {actor: ACT-…, date: YYYY-MM-DD, statement: "<the owner's words>"}` (or `decisionRef: DEC-…` naming an accepted decision whose context quotes the owner; without `statement` that is the warning `risk.acceptance_by_decision_only`); without it `risk.acceptance_unrecorded` is an error at `acceptedBy`, and an actor, date or decisionRef that does not resolve is `model.invalid_acceptance`. The Gemara policy lists a risk under `risks.accepted` only with a complete, resolving record and status `accepted`, or response `accept` with a status other than `open`. The record is a claim in the model: the review of the change that adds it is what shows the owner gave it. Authored risk and threat scenario IDs must not contain `::`, which is reserved for imported `alias::ID` entities
+- a risk with `status: accepted` or `response: accept`, and a threat scenario with `status: accepted`, carries the owner's acceptance record `acceptedBy: {actor: <ACT-…, @login or name>, date: YYYY-MM-DD, statement: "<the owner's words>", independence: <author | other-person>}` with optional `role` (the RAPID or life-cycle role) and `revision` (the full git commit or tree SHA it applies to) (or `decisionRef: DEC-…` naming an accepted decision whose context quotes the owner; without `statement` that is the warning `risk.acceptance_by_decision_only`); without actor, date, or statement and decisionRef `risk.acceptance_unrecorded` is an error at `acceptedBy`; without `independence` it is `acceptance.independence_missing` at `acceptedBy.independence` (in rollout: a warning in v0.13, `enforce-new` from v0.14); and an ACT-* actor, date, decisionRef, independence or revision that does not resolve is `model.invalid_acceptance`. `independence` is the person's: `author` (they wrote what they accept) or `other-person`; `same-model` and `other-model` describe a review by an AI model and are `model.invalid_acceptance` in an acceptance. The actor is a person: an AI model id, a provider/model form, a bot account or agent login (`*[bot]`, `@ci-bot`, `@deploy-agent`), an engineering-flow agent (also as `@login`) or an `ACT-*` actor of `kind: agent` or `kind: system` (actors take an optional `kind`: `person`, `agent` or `system`) is `acceptance.actor_not_person` (error at every tier; an agent never accepts on the owner's behalf). No tool records an acceptance for a person: `model.patch` refuses to write `acceptedBy` and to set `status: accepted` or `response: accept` on a risk, threat scenario or decision. A decision takes the same `acceptedBy`; an accepted `DEC-TIER-*` or `DEC-INFO-CLASS` decision without a complete one is the warning `decision.acceptance_unrecorded`. A risk that accepts blocking findings lists their codes in `acceptsFindings` (for example a missing human review) and holds for `acceptedBy.revision` only, which is then required (ADR-EMG-230). `acceptsFindings` is the record, written after the fact, of an owner's acceptance that was given where the block was raised: `revision` is the head the owner accepted and the review of the change that adds the record is the evidence; it is not an input a gate reads to clear a block on the revision it evaluates (that revision cannot name itself). The Gemara policy, and the scopes and dependencies an accepted risk covers, count a risk as accepted only with a complete, resolving record (by the risk's `owner` when it has one, with `revision` when it has `acceptsFindings`, and through a `decisionRef` only when that decision has its own resolving `acceptedBy`) and status `accepted`, or response `accept` with a status other than `open`. The record is a claim in the model: the review of the change that adds it is what shows the owner gave it. Authored risk and threat scenario IDs must not contain `::`, which is reserved for imported `alias::ID` entities
 - a control verification names its tests in `verificationRefs`: inferred `CODE-<PATH>--<NAME>` IDs of test declarations or `REQ-*` IDs whose linked tests verify it. `verification.status_stale` warns at the `status` of a control verification that is unset or `not-run`, and of a threat mitigation that is unset or `planned`, while those tests exist in the code; the status stays authored
 
 ### Model link and acceptance diagnostics
@@ -365,8 +405,11 @@ but not wired. Warnings do not fail `engdoc`; the rows marked (error) do:
 | `code.exemption_unused` | `codeCoverage.exempt[i]` | a valid exemption that matches no unlinked element, so it can be removed (only when non-test source was scanned). Remedy: the `ef-tier-up` skill |
 | `model.invalid_code_exemption` (error) | `codeCoverage.exempt[i].id`, `.reason` | an exemption whose `id` is no model element (a requirement or catalog term is none) or whose `reason` has fewer than 20 characters. Remedy: the `ef-tier-up` skill |
 | `verification.unlinked` | `…controlVerifications[i].verificationRefs` | a `method: test` verification with status `pass` or `partial` and no `verificationRefs`, so no test or requirement evidences it |
-| `risk.acceptance_unrecorded` (error) | `…risks[i].acceptedBy`, `…threatScenarios[i].acceptedBy` | an accepted risk or threat scenario without a complete `acceptedBy` record (the message lists the missing parts) |
-| `model.invalid_acceptance` (error) | `…acceptedBy.actor`, `.date`, `.decisionRef` | the actor is no actor, the date is not a YYYY-MM-DD calendar date, or the decisionRef is no decision or a decision whose status is not `accepted` |
+| `risk.acceptance_unrecorded` (error) | `…risks[i].acceptedBy`, `…threatScenarios[i].acceptedBy` | an accepted risk or threat scenario whose `acceptedBy` is missing or lacks actor, date, or statement and decisionRef, or a risk with `acceptsFindings` whose record has no `revision` (the message lists the missing parts) |
+| `acceptance.independence_missing` | `…risks[i].acceptedBy.independence`, `…threatScenarios[i].acceptedBy.independence` | the `acceptedBy` of an accepted risk or threat scenario has no `independence` (in rollout: a warning in v0.13, an error at `enforce-new` from v0.14; `lifecycle.raise` makes it an error now) |
+| `model.invalid_acceptance` (error) | `…acceptedBy.actor`, `.date`, `.decisionRef`, `.independence`, `.revision` | an ACT-* actor is no actor, the date is not a YYYY-MM-DD calendar date, the decisionRef is no decision or a decision whose status is not `accepted`, the independence is not `author` or `other-person` (`same-model` and `other-model` are review values, never a person's acceptance), or the revision is no full 40 or 64 hexadecimal git SHA |
+| `acceptance.actor_not_person` (error, every tier) | `…acceptedBy.actor` of a decision, risk or threat scenario | the actor is an AI model id (`claude-*`, `gpt-*`, `opus`, `qwen*`, `o3`, `devin-ai`, …), a provider/model form (`anthropic/claude-opus`), a bot account (`*[bot]`) or an `@login` with a bot or agent word (`@ci-bot`), an engineering-flow agent (also as `@login`), an AI agent actor (`ACT-AI-*`, `ACT-CI-PIPELINE`) or an `ACT-*` actor of `kind: agent` or `kind: system`: name the person who accepted |
+| `decision.acceptance_unrecorded` | `decisions[i].acceptedBy` | an accepted `DEC-TIER-*` or `DEC-INFO-CLASS` decision without a complete `acceptedBy` (a warning: in rollout at `warn` in v0.13, `enforce-new` from v0.14; `lifecycle.raise` makes it an error) |
 | `risk.acceptance_not_owner` | `…risks[i].acceptedBy.actor` | the accepting actor is not the risk's `owner` (only when an owner is set) |
 | `risk.acceptance_by_decision_only` | `…risks[i].acceptedBy.statement`, `…threatScenarios[i].acceptedBy.statement` | the record names a `decisionRef` but has no `statement`: add the owner's own words accepting this risk (a decision can bundle the acceptance with other choices) |
 | `risk.accept_while_open` | `…risks[i].status` | `response: accept` with `status: open`: the risk still waits for a decision, so the Gemara policy does not list it as accepted |
@@ -505,8 +548,6 @@ Generate architecture AsciiDoc:
 ```bash
 go run ./cmd/engdoc \
   --model examples/payments-engineering-sample/engmod.yml \
-  --requirements examples/payments-engineering-sample/model/requirements.yml \
-  --design examples/payments-engineering-sample/model/views.yml \
   --code-root ./src \
   --view VIEW-ARCHITECTURE-INTENT \
   --view VIEW-TRACEABILITY \
@@ -533,7 +574,6 @@ Generate the machine-readable traceability matrix:
 ```bash
 go run ./cmd/engtrace \
   --model examples/payments-engineering-sample/engmod.yml \
-  --requirements examples/payments-engineering-sample/model/requirements.yml \
   --code-root examples/payments-engineering-sample/src \
   --format json \
   --out examples/payments-engineering-sample/generated/TRACE-MATRIX.json
@@ -707,7 +747,7 @@ projection.
 Generate TRLC requirements package:
 
 ```bash
-go run ./cmd/engtrlc --model examples/payments-engineering-sample/engmod.yml --requirements examples/payments-engineering-sample/model/requirements.yml --out-dir examples/payments-engineering-sample/generated/trlc --package PaymentsRequirements
+go run ./cmd/engtrlc --model examples/payments-engineering-sample/engmod.yml --out-dir examples/payments-engineering-sample/generated/trlc --package PaymentsRequirements
 ```
 
 Generate LOBSTER activity trace from tests:
@@ -779,8 +819,8 @@ It exposes 60+ tools grouped into families, including:
 - `threats.*`: threat coverage, per-requirement threats, and unmitigated threats
 - `flows.*`: interaction-flow projections and diffs per requirement
 - `graph.*`: model graph search, neighborhood, and edge explanations
-- `model.*`: model entity lookup, listings, implementations, the authoring contract, `model.complete`, `model.diagnose` (validate one document's edited content in memory) and `model.patch` (below)
-- `model.patch` (REQ-EMG-113, ADR-EMG-029), the one MCP tool that writes: `{document, id, set?: {field: value}, unset?: [field], append?: {listField: item or [items]}, remove?: {listField: value or [values]}, write?: bool}`. It finds the one list item with that `id` in the document (nested flow steps included), applies the operations with line-preserving edits (dotted paths such as `acceptedBy.statement`; a missing field or mapping is added; comments and untouched lines are kept; an object item is removed by its `id`), validates the whole model like `model.diagnose` and returns `valid`, `diagnostics`, `patch` (unified diff) and `written`. It writes only with `write: true`, only a valid result, only a manifest document (never `engmod.yml` or the requirement link file) that resolves inside the model root, atomically and keeping the file mode. Example: `{"document": "assurance", "id": "RISK-X", "set": {"acceptedBy.statement": "I accept this risk until 2027-01."}, "write": true}`.
+- `model.*`: model entity lookup (an architecture entity or a decision by ID; decisions and risks with their `acceptedBy` record and a risk's `acceptsFindings`), listings, implementations, the authoring contract, `model.complete`, `model.diagnose` (validate one document's edited content in memory) and `model.patch` (below)
+- `model.patch` (REQ-EMG-113, ADR-EMG-029), the one MCP tool that writes: `{document, id, set?: {field: value}, unset?: [field], append?: {listField: item or [items]}, remove?: {listField: value or [values]}, write?: bool}`. It finds the one list item with that `id` in the document (nested flow steps included), applies the operations with line-preserving edits (dotted paths such as `acceptedBy.statement`; a missing field or mapping is added; comments and untouched lines are kept; an object item is removed by its `id`), validates the whole model like `model.diagnose` and returns `valid`, `diagnostics`, `patch` (unified diff) and `written`. It writes only with `write: true`, only a valid result, only a manifest document (never `engmod.yml` or the requirement link file) that resolves inside the model root, atomically and keeping the file mode. It never records an acceptance: `set`, `append` or `remove` under `acceptedBy` (or of a value that carries one), and `status: accepted` or `response: accept` on a risk, threat scenario or decision, are refused (a person records their acceptance in the model themselves; `unset` of `acceptedBy` is allowed). Example: `{"document": "assurance", "id": "RISK-X", "set": {"rationale": "The SSO policy is checked nightly."}, "write": true}`.
 - `interfaces.*`: software and HW/SW interface resolution and code matching
 - `composition.resolve`: the system-of-systems — subsystems, contracts, provenance, the lock and composition diagnostics
 - `trace.matrix`: summary (`requirements`, `implemented`, `tested`/`testLinked`, `passed`, `delegated`, `orphan`, `dangling`, `gatedOnly` and `gatedOnlyRequirements`: test-linked requirements whose every linked Go test skips depending on an environment variable or `testing.Short` (see Code trace markers), with rows `gated` and `gates`; `linksNeedReview`, `linksVersionMismatch`, `linksBroken`, `linksClaimed` and `unparented` for requirement links), per-requirement status, `parents` (the contract items a requirement realizes, or its stakeholder `sourceRefs`), `children` (for a system requirement: each linked `alias::CAP-…` and its realizing `alias::REQ-…`), `links` with their state, `satisfiedBy: links` (a system requirement implemented or test linked through its linked child items), code references, and dangling code trace links; `summaryOnly: true` returns only the summary and diagnostics
@@ -886,24 +926,19 @@ The tier decision named by `lifecycle.tierDecision` must be accepted and carry a
 
 ### Removed fields
 
-Three fields that were deprecated are removed (ADR-EMG-075, ADR-EMG-078). They still decode, so that the
-error names the field; each is an untiered error (no tier or POA&M item changes it) at the field, with its
-remedy. Nothing in the engine reads or writes them: `engws review-links` leaves a fingerprint in place.
+A removed field is a field the schema does not define (ADR-EMG-218): a model that still writes one fails
+the load with the schema error `field not allowed` at its file and line, like any unknown field. There
+are no codes of their own any more. The fields and what to write instead:
 
-| Error code | Remedy |
+| Field | Write instead |
 |---|---|
-| `model.pinned_fingerprint_removed` | delete pinned.fingerprint; pin the dependency version only |
-| `model.provides_ref_removed` | name the realizing requirement with realizes, not ref |
-| `model.allocations_removed` | write requirement links (reqLinks) instead of composition.allocations |
+| `pinned.fingerprint` of a requirement link | nothing; pin the dependency version only |
+| `ref` of a `contract.provides` or `contract.requires` entry | name the realizing requirement with `realizes` |
+| `composition.allocations` | requirement links (`reqLinks`) |
+| `behavior.states`, relationship types `transitions_to` and `triggered_by` | `behavior.machines` |
 
-`model.pinned_fingerprint_removed` replaces the warning `link.fingerprint_deprecated` and applies to a
-requirement link that carries `pinned.fingerprint`. `model.provides_ref_removed` replaces the warning
-`contract.ref_deprecated` and applies to a `contract.provides` entry that carries `ref`; the `ref` of a
-`contract.requires` entry is read by nothing and was deleted from the examples.
-`model.allocations_removed` replaces the warning `composition.allocation_deprecated`: it applies to a manifest
-that carries `composition.allocations` and is reported once, at `composition.allocations`. A requirement is
-traced to a requirement of another model only with requirement links; `engws migrate-links` is removed and
-is rejected as an unknown command.
+A requirement is traced to a requirement of another model only with requirement links; `engws
+migrate-links` is removed and is rejected as an unknown command.
 
 ## Life-cycle tier
 
@@ -928,19 +963,70 @@ entry (`ValidateBundle`, `GenerateAsciiDoc`, the trace builders, `engws check`, 
 - a tier-keyed code gets the severity of its row at the project tier. **D** (deferred) is a
   warning with `deferred: true`: evidence debt that is reported and counted but never fails a check;
   every tier-keyed diagnostic carries `requiredFrom`, the tier from which it is an error;
-- an open POA&M item with `milestone: "tier:<project tier>"` and `defers: [{code, path?}]` defers the
+- an open POA&M item with `milestone: "tier:<project tier>"`, a `reason`, a `dueDate` and `defers: [{code, path?, ref?}]` defers the
   diagnostics it names (warning, `deferred`, `poamRef`); naming a rank-0 code is
-  `lifecycle.poam_defers_core` (error);
+  `lifecycle.poam_defers_core` (error). The defers are the one baseline of accepted existing findings,
+  see [Rule rollout and the deferred set](#rule-rollout-and-the-deferred-set);
 - `lifecycle.raise` makes the named codes (or `family.*`) errors;
 - rank-0 core codes (`CoreCodes()`: `model.duplicate_id`, `model.broken_reference`, `model.invalid_*`,
   `model.missing_*`, `code.dangling_*`, `composition.cycle`, `composition.lock_*`, the link integrity
-  codes, `risk.acceptance_unrecorded`, the structural `lifecycle.*` codes, the required-switch codes
+  codes, `risk.acceptance_unrecorded`, `acceptance.actor_not_person`, the structural `lifecycle.*` codes, the required-switch codes
   the AI-credit and authority-evidence aviation codes and `composition.dependency_tier_unknown`) are errors at every tier and never deferred, and every code the
   table does not key keeps its severity;
 - requirement links are strict from mvp whatever `requirementLinks` says; `requirementLinks: guided`
   at mvp or above is `lifecycle.requirement_links_conflict` (error);
 - only rank-0 and other untiered errors stop the AsciiDoc render; an error the tier policy sets fails
   the check, but the document is still produced for reviewers (D15 extended, ADR-EMG-032).
+
+### Rule rollout and the deferred set
+
+A new rule reaches existing models in stages (ADR-EMG-095, [docs/rule-rollout.md](docs/rule-rollout.md)).
+Each rule has a **maturity**; a rule that the rollout table (`RuleRollouts()`) does not list is enforced:
+
+| Maturity | Effect on a finding of the rule |
+|---|---|
+| `off` | not reported |
+| `warn` | at most a warning: an error of the tier row becomes a warning, a deferred row stays deferred; `lifecycle.raise` lifts the cap |
+| `enforce-new` | the tier severity, except that a defers entry (below) defers it, even when the rule is an error at every tier: a finding is an error only outside the deferred set |
+| `enforce` | the tier severity and the POA&M defers of every rule (tier-keyed codes and warnings only) |
+
+The effective severity is the lower of the tier result and the maturity. A finding of a rule at `warn` or
+`enforce-new` carries `maturity` and `location`, and an uncovered error at `enforce-new` names in its remedy the
+defers entry that would cover it. A new engine rule that can fire on an existing model ships at `warn` for one
+minor release, then moves to `enforce-new` or `enforce` (`TestEngineRolloutsFollowTheReleaseConvention`,
+`TestEveryNewRuleStartsInRollout`); a core or gate code goes from `warn` to `enforce`. In v0.13 the table holds
+`lifecycle.poam_defers_undated`, `lifecycle.poam_defers_unreasoned`, `lifecycle.poam_defers_pattern`,
+`decision.acceptance_unrecorded` and `acceptance.independence_missing` at `warn`; `acceptance.actor_not_person` is rank 0 and enforced from its first
+release (docs/rule-rollout.md). A wrapper with rules of its own (the check tool of engineering-flow)
+passes them to `ApplyTierPolicyWith(bundle, diags, rules)`.
+
+The deferred set is the POA&M `defers` entries; there is no second baseline format. An entry names findings,
+never a rule, by:
+
+- `code`: the exact code; there is no code pattern (`family.*`);
+- `path`: the diagnostic path as written or its **stable location**, the path with every list position replaced
+  by the ID of the item and without a line number (`requirements[3].status` is
+  `requirements[REQ-A-007].status`, `internal/a.go:12` is `internal/a.go`), the `location` a diagnostic in rollout
+  prints;
+- `ref`: the ID of an item on the stable location: a requirement, a unit, an interface or any other entity the
+  finding is at or below.
+
+An entry needs the code and a `path` or `ref`; an entry with a code pattern or without a location names a
+rule, not findings, and is `lifecycle.poam_defers_pattern` (in rollout at `warn` in v0.13: until then it defers as
+before, a pattern as a code prefix, the tier-keyed codes and warnings it covers; from v0.14 it defers nothing and is
+an error at every tier). Nothing defers a core or gate code. The set is hard:
+
+- an open item with defers needs a `reason` (why the findings are accepted), a `dueDate` (the expiry) and,
+  as every item, a `riskRef`: without a `dueDate` it is `lifecycle.poam_defers_undated`, without a `reason`
+  `lifecycle.poam_defers_unreasoned` (both in rollout at `warn`, errors from v0.14);
+- an item past its `dueDate` defers nothing, and with defers it is `lifecycle.poam_overdue`, an error at every tier
+  (without defers, an error from product);
+- an entry that matches no diagnostic of the complete check is `lifecycle.poam_defers_unused`, an error at every
+  tier. Bundle judges the `lifecycle.*` entries; `engws check` judges every entry against its merged list
+  (validation, lint, composition, code scan, trace) with `UnusedDefers(bundle, merged)`;
+- `enghealth check` reports a new defers entry, a later `dueDate`, a changed milestone and a reopened item against
+  the base revision as `health.policy_weakened`, so the set can only shrink unless an accepted
+  `health.policyDecision` records the growth.
 
 New codes with `lifecycle`: `lifecycle.tier_decision_mismatch`, `lifecycle.requirement_links_conflict`,
 `lifecycle.poam_defers_core`, `lifecycle.invalid_tier`, `lifecycle.invalid_bundle` (errors),
@@ -965,7 +1051,7 @@ risks:
   status: accepted
   owner: ACT-SYSTEM-OWNER
   dependencies: [encoder]
-  acceptedBy: {actor: ACT-SYSTEM-OWNER, date: "2026-11-05", statement: I accept the prototype encoder until v1.}
+  acceptedBy: {actor: ACT-SYSTEM-OWNER, date: "2026-11-05", statement: I accept the prototype encoder until v1., independence: other-person}
 ```
 `engtrace --tier-gap <tier>` and the MCP tool `tier.gap` list what a target tier would require.
 
@@ -1169,7 +1255,7 @@ weakening is reviewable. A `policyDecision` that does not exist or is not accept
 
 The scores come from this project's own heuristics over the scanned source (cyclomatic complexity, lines,
 nesting depth and similar); they are not CodeScene's Code Health and make no claim to match it. The
-authoring contract (`engineering-model.authoring.v8`) documents the block in its `health` section and the
+authoring contract (`engineering-model.authoring.v9`) documents the block in its `health` section and the
 field sets `health` (with `policyDecision`), `healthThreshold`, `healthOverride`, `healthWaiver` and
 `healthBaseline`.
 
@@ -1542,10 +1628,8 @@ when it still does not pass. An accepted link without a model actor in `reviewed
 calendar date in `reviewedOn` is `link.review_unrecorded`; only accepted links at the
 dependency pin count toward the trace roll-up of the system requirement.
 
-`pinned.fingerprint` is removed: a link that carries it is the error
-`model.pinned_fingerprint_removed` at that field (untiered; remedy: delete
-`pinned.fingerprint` and pin the dependency version only). Nothing reads or writes it;
-`engws review-links` leaves it in place.
+`pinned.fingerprint` is removed: a link that carries it fails the load with the schema
+error `field not allowed` (see [Removed fields](#removed-fields)).
 
 **`engws status-suggest [--repo DIR] [--tree HASH] [--json]`** prints the status each
 requirement and control verification earns from this tree's evidence, and writes nothing:
@@ -1648,7 +1732,6 @@ Full chain:
 ```bash
 go run ./cmd/engoscal \
   --model examples/payments-engineering-sample/engmod.yml \
-  --requirements examples/payments-engineering-sample/model/requirements.yml \
   --code-root examples/payments-engineering-sample/src \
   --profile examples/payments-engineering-sample/oscal/profile-nist-800-53-low.json \
   --catalog examples/payments-engineering-sample/oscal/catalog-nist-800-53-rev5-subset.json \
@@ -1693,7 +1776,6 @@ Generate the catalogs and logs:
 ```bash
 go run ./cmd/enggemara \
   --model examples/payments-engineering-sample/engmod.yml \
-  --requirements examples/payments-engineering-sample/model/requirements.yml \
   --out-dir examples/payments-engineering-sample/generated/gemara \
   --version 1.0.0 --date 2026-06-26T00:00:00Z
 ```
@@ -1702,7 +1784,7 @@ Optionally emit OSCAL via the Gemara SDK bridge (additive; the hand-written OSCA
 SSP/AR/POA&M under `engoscal` are retained):
 
 ```bash
-go run ./cmd/enggemara --model <engmod.yml> --requirements <model/requirements.yml> \
+go run ./cmd/enggemara --model <engmod.yml> \
   --out-dir <dir> \
   --oscal-catalog-out <dir>/oscal-catalog.json \
   --oscal-ar-out <dir>/oscal-ar.json

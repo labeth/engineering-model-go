@@ -1,0 +1,42 @@
+[
+ {
+  "file": "internal/mcp/patch.go",
+  "find": "if err := acceptanceWriteProblem(req); err != nil {",
+  "replace": "if err := acceptanceWriteProblem(req); false && err != nil {",
+  "req": [
+   "REQ-EMG-242"
+  ]
+ },
+ {
+  "file": "internal/mcp/patch_acceptance.go",
+  "find": "if setsAccepted(op) || carriesAcceptingValue(op.value) {",
+  "replace": "if carriesAcceptingValue(op.value) {",
+  "req": [
+   "REQ-EMG-242"
+  ]
+ },
+ {
+  "file": "internal/mcp/patch_acceptance.go",
+  "find": "return slices.ContainsFunc(op.path, isAcceptanceField) || carriesAcceptance(op.value)",
+  "replace": "return slices.ContainsFunc(op.path, isAcceptanceField)",
+  "req": [
+   "REQ-EMG-242"
+  ]
+ },
+ {
+  "file": "internal/mcp/patch_acceptance.go",
+  "find": "if setsAccepted(op) || carriesAcceptingValue(op.value) {",
+  "replace": "if setsAccepted(op) {",
+  "req": [
+   "REQ-EMG-242"
+  ]
+ },
+ {
+  "file": "internal/mcp/patch_acceptance.go",
+  "find": "return op.kind == \"set\" && isAcceptingValue(op.path[len(op.path)-1], op.value)",
+  "replace": "return op.kind == \"set\" && len(op.path) == 1 && isAcceptingValue(op.path[0], op.value)",
+  "req": [
+   "REQ-EMG-242"
+  ]
+ }
+]

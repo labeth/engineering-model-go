@@ -401,11 +401,22 @@ func (s *Server) modelEntity(id string) (string, any, bool) {
 	if s.bundle == nil {
 		return "", nil, false
 	}
+	return s.authoredEntity(id)
+}
+
+// authoredEntity finds an authored architecture entity or a decision by ID;
+// a decision carries its acceptedBy record (REQ-EMG-235).
+// TRLC-LINKS: REQ-EMG-007, REQ-EMG-235
+// ENGMODEL-LINKS: FU-MCP-SERVER, DO-MCP-TOOL-RESULT
+func (s *Server) authoredEntity(id string) (string, any, bool) {
 	a := s.bundle.Architecture.AuthoredArchitecture
 	for _, k := range authoredKinds {
 		if entity, ok := entityByID(k.items(a), id); ok {
 			return k.kind, entity, true
 		}
+	}
+	if entity, ok := entityByID(s.bundle.Architecture.Decisions, id); ok {
+		return "decision", entity, true
 	}
 	return "", nil, false
 }

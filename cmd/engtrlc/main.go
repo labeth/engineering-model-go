@@ -28,16 +28,15 @@ func main() {
 func run(args []string, stdout, stderr io.Writer) int {
 	flags := flag.NewFlagSet("engtrlc", flag.ContinueOnError)
 	flags.SetOutput(stderr)
-	modelPath := flags.String("model", "", "path to engmod.yml manifest of the model the requirements belong to")
-	requirementsPath := flags.String("requirements", "", "path to requirements YAML")
+	modelPath := flags.String("model", "", "path to engmod.yml manifest; its documents.requirements are exported")
 	outDir := flags.String("out-dir", "", "output directory for model.rsl and requirements.trlc")
 	packageName := flags.String("package", "", "optional TRLC package name")
 	if err := flags.Parse(args); err != nil {
 		return 2
 	}
 
-	if anyBlank(*modelPath, *requirementsPath, *outDir) {
-		fmt.Fprintln(stderr, "usage: engtrlc --model <engmod.yml> --requirements <model/requirements.yml> --out-dir <dir> [--package <Name>]")
+	if anyBlank(*modelPath, *outDir) || flags.NArg() != 0 {
+		fmt.Fprintln(stderr, "usage: engtrlc --model <engmod.yml> --out-dir <dir> [--package <Name>]")
 		return 2
 	}
 
@@ -45,7 +44,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return code
 	}
 
-	res, err := engmodel.GenerateTRLCRequirementsFromFile(*requirementsPath, engmodel.TRLCExportOptions{PackageName: strings.TrimSpace(*packageName)})
+	res, err := engmodel.GenerateTRLCRequirementsFromFile(*modelPath, engmodel.TRLCExportOptions{PackageName: strings.TrimSpace(*packageName)})
 	if err != nil {
 		fmt.Fprintln(stderr, "error:", err)
 		return 1

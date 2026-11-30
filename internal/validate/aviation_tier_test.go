@@ -36,7 +36,7 @@ func aviationTierBundle(f aviationFixture) model.Bundle {
 		Independence:  []model.IndependenceRecord{{ID: "INDEP-1", Producer: "Engineer A", Verifier: "Reviewer B", State: "reviewed"}},
 		Coverage:      []model.StructuralCoverage{{ID: "COV-1", Metric: metric, Status: "executed"}},
 	}}
-	b.Manifest.Documents.Aviation = "model/aviation.yml"
+	b.Manifest.Documents.Aviation = []string{"model/aviation.yml"}
 	return b
 }
 

@@ -3,33 +3,18 @@ package gitmodel
 
 import (
 	"archive/tar"
-	"bytes"
+	"context"
 	"fmt"
 	"io"
 	"os"
-	"os/exec"
 	"path"
 	"path/filepath"
 	"regexp"
-	"sort"
 	"strings"
 
 	"github.com/labeth/engineering-model-go/internal/model"
 	"gopkg.in/yaml.v3"
 )
-
-// Output runs git in dir and returns its stdout.
-// TRLC-LINKS: REQ-EMG-102, REQ-EMG-103, REQ-EMG-190
-func Output(dir string, args ...string) ([]byte, error) {
-	cmd := exec.Command("git", append([]string{"-C", dir}, args...)...)
-	var stderr bytes.Buffer
-	cmd.Stderr = &stderr
-	out, err := cmd.Output()
-	if err != nil {
-		return nil, fmt.Errorf("git %s: %v: %s", strings.Join(args, " "), err, strings.TrimSpace(stderr.String()))
-	}
-	return out, nil
-}
 
 // CheckRef refuses a ref that git would read as an option and one that names no commit.
 // TRLC-LINKS: REQ-EMG-102, REQ-EMG-190
@@ -43,49 +28,102 @@ func CheckRef(repo, ref string) error {
 	return nil
 }
 
-// WriteModelAtRef writes engmod.yml and every document the manifest names, as committed at ref, into dest
-// (directories 0700, files 0600), each stamped with the current schemaVersion and with the retired state
-// vocabulary stripped. It is the single place where a model of an older schema version is accepted
-// (ADR-EMG-077): the model at a ref is only ever read, never validated as a user's model.
-// TRLC-LINKS: REQ-EMG-102, REQ-EMG-103, REQ-EMG-186, REQ-EMG-190
+// WriteModelAtRef writes engmod.yml and every file of every document the manifest names, as committed at ref,
+// into dest (directories 0700, files 0600), each stamped with the current schemaVersion and with the retired state
+// vocabulary stripped. The documents entries, paths or globs, are matched against the files of the tree at ref; a
+// manifest of a revision that named one path per document reads as a list of that path. It is the single place
+// where a model of an older schema version is accepted (ADR-EMG-077): the model at a ref is only ever read, never
+// validated as a user's model.
+// TRLC-LINKS: REQ-EMG-102, REQ-EMG-103, REQ-EMG-186, REQ-EMG-190, REQ-EMG-216
 // ENGMODEL-LINKS: FU-CLI-ORCHESTRATION, FU-MODEL-LOADER
 func WriteModelAtRef(repo, ref, dest string) error {
-	manifest, err := Output(repo, "show", ref+":./engmod.yml")
+	manifest, files, err := documentsAtRef(repo, ref)
 	if err != nil {
-		return fmt.Errorf("%s has no engmod.yml at %s: %w", repo, ref, err)
-	}
-	var meta struct {
-		Documents map[string]string `yaml:"documents"`
-	}
-	if err := yaml.Unmarshal(manifest, &meta); err != nil {
-		return fmt.Errorf("engmod.yml at %s: %w", ref, err)
+		return err
 	}
 	if err := writePrivate(filepath.Join(dest, "engmod.yml"), StampCurrentVersion(manifest)); err != nil {
 		return err
 	}
 	rev := revision{repo: repo, ref: ref}
-	for _, key := range sortedKeys(meta.Documents) {
-		if err := rev.writeDocument(dest, manifestDocument{key: key, rel: meta.Documents[key]}); err != nil {
+	for _, kind := range model.DocumentKinds {
+		if err := rev.writeDocuments(dest, kind, files[kind]); err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
+// writeDocuments copies the files of one document kind.
+// TRLC-LINKS: REQ-EMG-102, REQ-EMG-216
+func (v revision) writeDocuments(dest, kind string, rels []string) error {
+	for _, rel := range rels {
+		if err := v.writeDocument(dest, manifestDocument{key: kind, rel: rel}); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// documentsAtRef reads engmod.yml at ref, with every documents entry a list, and the files of its documents in the
+// tree at ref.
+// TRLC-LINKS: REQ-EMG-102, REQ-EMG-190, REQ-EMG-216
+// ENGMODEL-LINKS: FU-CLI-ORCHESTRATION, FU-MODEL-LOADER
+func documentsAtRef(repo, ref string) ([]byte, model.DocumentFiles, error) {
+	manifest, err := Output(repo, "cat-file", "blob", ref+":./engmod.yml")
+	if err != nil {
+		return nil, nil, fmt.Errorf("%s has no engmod.yml at %s: %w", repo, ref, err)
+	}
+	if manifest, err = model.DocumentListManifest(manifest); err != nil {
+		return nil, nil, fmt.Errorf("engmod.yml at %s: %w", ref, err)
+	}
+	var meta struct {
+		Documents model.DocumentReferences `yaml:"documents"`
+	}
+	if err := yaml.Unmarshal(manifest, &meta); err != nil {
+		return nil, nil, fmt.Errorf("engmod.yml at %s: %w", ref, err)
+	}
+	tree, err := TreeFiles(repo, ref)
+	if err != nil {
+		return nil, nil, err
+	}
+	files, err := model.ResolveDocumentFiles(meta.Documents, model.ListMatcher(tree))
+	if err != nil {
+		return nil, nil, fmt.Errorf("engmod.yml at %s: %w", ref, err)
+	}
+	return manifest, files, nil
+}
+
+// TreeFiles lists the files of the tree at ref below repo, as slash paths relative to repo.
+// TRLC-LINKS: REQ-EMG-216
+// ENGMODEL-LINKS: FU-MODEL-LOADER
+func TreeFiles(repo, ref string) ([]string, error) {
+	out, err := Output(repo, "ls-tree", "-r", "-z", "--name-only", ref, "--", ".")
+	if err != nil {
+		return nil, err
+	}
+	var files []string
+	for _, name := range strings.Split(string(out), "\x00") {
+		if name != "" {
+			files = append(files, name)
+		}
+	}
+	return files, nil
+}
+
 // revision is a repository at a ref.
 type revision struct{ repo, ref string }
 
-// manifestDocument is one entry of the manifest's documents map.
+// manifestDocument is one file of a document of the manifest: its kind and its path.
 type manifestDocument struct{ key, rel string }
 
-// writeDocument copies the document the manifest names, refusing a path that leaves the model directory.
-// TRLC-LINKS: REQ-EMG-102, REQ-EMG-103, REQ-EMG-186, REQ-EMG-190
+// writeDocument copies one document file, refusing a path that leaves the model directory.
+// TRLC-LINKS: REQ-EMG-102, REQ-EMG-103, REQ-EMG-186, REQ-EMG-190, REQ-EMG-216
 func (v revision) writeDocument(dest string, doc manifestDocument) error {
 	clean := path.Clean(filepath.ToSlash(strings.TrimSpace(doc.rel)))
 	if !insideTree(clean) {
 		return fmt.Errorf("engmod.yml at %s: documents.%s %q leaves the model directory", v.ref, doc.key, doc.rel)
 	}
-	data, err := Output(v.repo, "show", v.ref+":./"+clean)
+	data, err := Output(v.repo, "cat-file", "blob", v.ref+":./"+clean)
 	if err != nil {
 		return fmt.Errorf("documents.%s at %s: %w", doc.key, v.ref, err)
 	}
@@ -104,6 +142,21 @@ func insideTree(clean string) bool {
 	return !strings.HasPrefix(clean, "../")
 }
 
+// hasGitSegment reports whether a slash path has a segment that git or the file system reads as .git: compared
+// case-insensitively and without trailing dots and spaces, which Windows drops (.GIT, .git., .git ). A checkout
+// written with one would hand the repository's next git call a configuration, hooks or objects of the tree's
+// choosing.
+// TRLC-LINKS: REQ-EMG-247
+// ENGMODEL-LINKS: FU-MODEL-LOADER
+func hasGitSegment(name string) bool {
+	for _, segment := range strings.Split(name, "/") {
+		if strings.EqualFold(strings.TrimRight(segment, ". "), ".git") {
+			return true
+		}
+	}
+	return false
+}
+
 // writePrivate writes a file with its directories, readable by the owner only.
 // TRLC-LINKS: REQ-EMG-190
 func writePrivate(name string, data []byte) error {
@@ -111,16 +164,6 @@ func writePrivate(name string, data []byte) error {
 		return err
 	}
 	return os.WriteFile(name, data, 0o600)
-}
-
-// TRLC-LINKS: REQ-EMG-190
-func sortedKeys(m map[string]string) []string {
-	keys := make([]string, 0, len(m))
-	for key := range m {
-		keys = append(keys, key)
-	}
-	sort.Strings(keys)
-	return keys
 }
 
 // LoadBundleAtRef loads the model in repo as committed at a git ref, from a private temporary copy that is
@@ -154,9 +197,10 @@ const (
 
 // CheckoutAtRef extracts the committed tree at ref into a private temporary directory (0700) and rewrites
 // its model files like WriteModelAtRef, so the model can be loaded and the code scanned as it was. Only
-// regular files and directories are written: a link, a device or a name that leaves the directory is skipped.
+// regular files and directories are written: a link, a device, a name that leaves the directory and a name
+// with a .git segment are skipped.
 // The caller removes the directory with the returned function.
-// TRLC-LINKS: REQ-EMG-190, REQ-EMG-191
+// TRLC-LINKS: REQ-EMG-190, REQ-EMG-191, REQ-EMG-247
 // ENGMODEL-LINKS: FU-MODEL-LOADER
 func CheckoutAtRef(repo, ref string) (dir string, cleanup func(), err error) {
 	if err := CheckRef(repo, ref); err != nil {
@@ -178,12 +222,15 @@ func CheckoutAtRef(repo, ref string) (dir string, cleanup func(), err error) {
 	return tmp, cleanup, nil
 }
 
-// archiveInto streams git archive of ref into dest.
-// TRLC-LINKS: REQ-EMG-190
+// archiveInto streams git archive of ref into dest, with the hardened git of
+// gitCommand under archiveTimeout.
+// TRLC-LINKS: REQ-EMG-190, REQ-EMG-244
 func archiveInto(repo, ref, dest string) error {
-	cmd := exec.Command("git", "-C", repo, "archive", "--format=tar", ref)
-	var stderr bytes.Buffer
-	cmd.Stderr = &stderr
+	ctx, cancel := context.WithTimeout(context.Background(), archiveTimeout)
+	defer cancel()
+	cmd := gitCommand(ctx, repo, []string{"archive", "--format=tar", ref})
+	stderr := &cappedBuffer{limit: maxGitStderr}
+	cmd.Stderr = stderr
 	pipe, err := cmd.StdoutPipe()
 	if err != nil {
 		return err
@@ -197,7 +244,7 @@ func archiveInto(repo, ref, dest string) error {
 		return fmt.Errorf("git archive %s: %w", ref, err)
 	}
 	if err := cmd.Wait(); err != nil {
-		return fmt.Errorf("git archive %s: %v: %s", ref, err, strings.TrimSpace(stderr.String()))
+		return fmt.Errorf("git archive %s: %v: %s", ref, err, strings.TrimSpace(stderr.buf.String()))
 	}
 	return nil
 }
@@ -227,11 +274,12 @@ func extractTar(r io.Reader, dest string) error {
 	}
 }
 
-// extractEntry writes one tar entry if it is a directory or a regular file whose name stays below dest.
-// TRLC-LINKS: REQ-EMG-190
+// extractEntry writes one tar entry if it is a directory or a regular file whose name stays below dest and
+// has no .git segment.
+// TRLC-LINKS: REQ-EMG-190, REQ-EMG-247
 func extractEntry(tr *tar.Reader, h *tar.Header, dest string) error {
 	name := path.Clean(h.Name)
-	if !insideTree(name) {
+	if !insideTree(name) || hasGitSegment(name) {
 		return nil
 	}
 	target := filepath.Join(dest, filepath.FromSlash(name))

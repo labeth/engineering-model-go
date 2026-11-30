@@ -21,7 +21,7 @@ import (
 func main() {
 	args := parseArgs()
 	if strings.TrimSpace(args.modelPath) == "" || strings.TrimSpace(args.outDir) == "" {
-		fmt.Fprintln(os.Stderr, "usage: enggemara --model <engmod.yml> --out-dir <dir> [--requirements <model/requirements.yml>] [--code-root <dir>] [--author <name>] [--version <v>]")
+		fmt.Fprintln(os.Stderr, "usage: enggemara --model <engmod.yml> --out-dir <dir> [--code-root <dir>] [--author <name>] [--version <v>]")
 		os.Exit(2)
 	}
 	if err := run(args); err != nil {
@@ -33,7 +33,6 @@ func main() {
 // gemaraArgs holds the parsed enggemara command line.
 type gemaraArgs struct {
 	modelPath       string
-	requirements    string
 	codeRoot        string
 	outDir          string
 	author          string
@@ -50,7 +49,6 @@ type gemaraArgs struct {
 func parseArgs() *gemaraArgs {
 	a := &gemaraArgs{}
 	flag.StringVar(&a.modelPath, "model", "", "path to engmod.yml manifest")
-	flag.StringVar(&a.requirements, "requirements", "", "path to requirements YAML (for the evaluation log)")
 	flag.StringVar(&a.codeRoot, "code-root", "", "code root for inferred verification (for the evaluation log)")
 	flag.StringVar(&a.outDir, "out-dir", "", "output directory for Gemara YAML documents")
 	flag.StringVar(&a.author, "author", "", "metadata.author.name")
@@ -87,7 +85,7 @@ func run(a *gemaraArgs) error {
 		return fmt.Errorf("error: %w", err)
 	}
 
-	// Evaluation log is optional and requires requirements + code root.
+	// The evaluation log reads the model's requirements and the code root.
 	evalYAML, err := evaluationLog(a, opts)
 	if err != nil {
 		return err
@@ -133,10 +131,7 @@ func writeArtifacts(dir string, files map[string]string) error {
 // TRLC-LINKS: REQ-EMG-015, REQ-EMG-063, REQ-EMG-064
 // ENGMODEL-LINKS: FU-CLI-ORCHESTRATION, FU-GEMARA-EXPORTER, IF-CLI-ENGGEMARA, FLOW-ARTIFACT-EXPORT
 func evaluationLog(a *gemaraArgs, opts engmodel.GemaraExportOptions) (string, error) {
-	if strings.TrimSpace(a.requirements) == "" {
-		return "", nil
-	}
-	evalRes, err := engmodel.GenerateGemaraEvaluationLogFromFiles(engmodel.GemaraFiles{ArchitecturePath: a.modelPath, RequirementsPath: a.requirements, CodeRoot: strings.TrimSpace(a.codeRoot)}, opts)
+	evalRes, err := engmodel.GenerateGemaraEvaluationLogFromFiles(engmodel.GemaraFiles{ArchitecturePath: a.modelPath, CodeRoot: strings.TrimSpace(a.codeRoot)}, opts)
 	if err != nil {
 		return "", fmt.Errorf("error generating evaluation log: %w", err)
 	}
@@ -170,7 +165,7 @@ func writeOSCALOutputs(a *gemaraArgs, opts engmodel.GemaraExportOptions) error {
 	if out == "" {
 		return nil
 	}
-	js, err := engmodel.GenerateGemaraOSCALAssessmentResultsFromFiles(engmodel.GemaraFiles{ArchitecturePath: a.modelPath, RequirementsPath: strings.TrimSpace(a.requirements), CodeRoot: strings.TrimSpace(a.codeRoot)}, opts)
+	js, err := engmodel.GenerateGemaraOSCALAssessmentResultsFromFiles(engmodel.GemaraFiles{ArchitecturePath: a.modelPath, CodeRoot: strings.TrimSpace(a.codeRoot)}, opts)
 	if err != nil {
 		return fmt.Errorf("error generating OSCAL assessment results: %w", err)
 	}

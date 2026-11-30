@@ -120,21 +120,27 @@ architecture:
   - id: ACT-ARCHITECTURE-AUTHOR
     name: Architecture Author
     description: Maintains modeled structure, mappings, and architecture intent.
+    kind: person
   - id: ACT-IMPLEMENTATION-ENGINEER
     name: Implementation Engineer
     description: Implements code and tests guided by requirement support paths.
+    kind: person
   - id: ACT-COMPLIANCE-ENGINEER
     name: Compliance Engineer
     description: Uses control/risk and traceability outputs for assurance workflows.
+    kind: person
   - id: ACT-AI-AGENT
     name: AI Agent
     description: Uses MCP tools to plan and execute scoped implementation work.
+    kind: agent
   - id: ACT-CI-PIPELINE
     name: CI Pipeline
     description: Executes regression tests, validation checks, and artifact generation.
+    kind: system
   - id: ACT-GO-CONSUMER
     name: Go Consumer
     description: A program outside this repository, such as the engineering tool, that imports the root Go package and calls its functions.
+    kind: system
   referencedElements:
   - id: REF-GO-TOOLCHAIN
     kind: platform_service

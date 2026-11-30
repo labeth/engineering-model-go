@@ -112,11 +112,7 @@ func (d disclosure) assertGemara(t *testing.T, r fixtureRepo) {
 func (d disclosure) assertMCP(t *testing.T, r fixtureRepo) {
 	t.Helper()
 	dir := filepath.Join(r.root, "repos", r.name)
-	server := mcpModel{
-		architecture: filepath.Join(dir, "engmod.yml"),
-		requirements: filepath.Join(dir, "model", "requirements.yml"),
-		design:       filepath.Join(dir, "model", "views.yml"),
-	}
+	server := mcpModel{architecture: filepath.Join(dir, "engmod.yml")}
 	for _, call := range []struct {
 		tool string
 		args map[string]any
@@ -226,7 +222,7 @@ func addEscapingSibling(t *testing.T, root, system string) {
 	escaping := filepath.Join(root, "repos", "escaping")
 	copyDir(t, system, escaping)
 	editFile(t, filepath.Join(escaping, "engmod.yml"), textEdit{from: "modelId: REQLINKS-SYSTEM", to: "modelId: ESCAPING-SYSTEM"})
-	editFile(t, filepath.Join(escaping, "engmod.yml"), textEdit{from: "reqLinks: model/req-links.yml", to: "reqLinks: ../../escaped-links.yml"})
+	editFile(t, filepath.Join(escaping, "engmod.yml"), textEdit{from: "reqLinks: [model/req-links.yml]", to: "reqLinks: [../../escaped-links.yml]"})
 	data, err := os.ReadFile(filepath.Join(system, "model", "req-links.yml"))
 	if err != nil {
 		t.Fatal(err)

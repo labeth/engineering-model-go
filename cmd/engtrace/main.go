@@ -19,7 +19,6 @@ import (
 // ENGMODEL-LINKS: FU-ALLOCATION-TRACE, FU-CODEMAP-INFERENCE, CTRL-TRACEABILITY-COVERAGE, FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS, FU-CLI-ORCHESTRATION, IF-CLI-ENGTRACE, FLOW-ARTIFACT-EXPORT
 func main() {
 	modelPath := flag.String("model", "", "path to engmod.yml manifest")
-	requirementsPath := flag.String("requirements", "", "path to requirements YAML")
 	codeRoot := flag.String("code-root", "", "code root to scan for trace links")
 	out := flag.String("out", "", "output file (default stdout)")
 	format := flag.String("format", "json", "output format: json|csv")
@@ -28,17 +27,16 @@ func main() {
 	flag.Parse()
 	modelEnv.MustApply()
 
-	if strings.TrimSpace(*modelPath) == "" || strings.TrimSpace(*requirementsPath) == "" {
-		fmt.Fprintln(os.Stderr, "usage: engtrace --model <engmod.yml> --requirements <model/requirements.yml> [--code-root <dir>] [--format json|csv] [--out <file>] [--tier-gap <tier>]")
+	if strings.TrimSpace(*modelPath) == "" || flag.NArg() != 0 {
+		fmt.Fprintln(os.Stderr, "usage: engtrace --model <engmod.yml> [--code-root <dir>] [--format json|csv] [--out <file>] [--tier-gap <tier>]")
 		os.Exit(2)
 	}
 	if target := strings.TrimSpace(*tierGap); target != "" {
 		os.Exit(printTierGap(tierGapArgs{
-			modelPath:        *modelPath,
-			requirementsPath: *requirementsPath,
-			codeRoot:         *codeRoot,
-			target:           target,
-			out:              *out,
+			modelPath: *modelPath,
+			codeRoot:  *codeRoot,
+			target:    target,
+			out:       *out,
 		}))
 	}
 
@@ -46,7 +44,7 @@ func main() {
 	// refuses a model with errors (a missing lifecycle among them) first.
 	exitOnFailure(gateModel(*modelPath))
 
-	matrix, diags, err := engmodel.BuildTraceMatrixFromFiles(*modelPath, *requirementsPath, *codeRoot)
+	matrix, diags, err := engmodel.BuildTraceMatrixFromFiles(*modelPath, *codeRoot)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "error:", err)
 		os.Exit(1)
@@ -144,11 +142,10 @@ func emitMatrix(data []byte, matrix engmodel.TraceMatrix, out string) int {
 
 // tierGapArgs are the inputs of the --tier-gap report.
 type tierGapArgs struct {
-	modelPath        string
-	requirementsPath string
-	codeRoot         string
-	target           string
-	out              string
+	modelPath string
+	codeRoot  string
+	target    string
+	out       string
 }
 
 // printTierGap writes the tier gap report as JSON to a.out (default stdout);
@@ -160,7 +157,7 @@ func printTierGap(a tierGapArgs) int {
 		fmt.Fprintf(os.Stderr, "unknown tier %q: want poc, prototype, mvp, product or operational\n", a.target)
 		return 2
 	}
-	report, err := engmodel.TierGapFromFiles(engmodel.TraceFiles{ModelPath: a.modelPath, RequirementsPath: a.requirementsPath, CodeRoot: a.codeRoot}, a.target)
+	report, err := engmodel.TierGapFromFiles(engmodel.TraceFiles{ModelPath: a.modelPath, CodeRoot: a.codeRoot}, a.target)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "error:", err)
 		return 1

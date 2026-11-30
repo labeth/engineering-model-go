@@ -1,0 +1,114 @@
+[
+ {
+  "file": "internal/validate/rollout.go",
+  "find": "} else if !raised(r.b, d.Code) {",
+  "replace": "} else if false && !raised(r.b, d.Code) {",
+  "req": [
+   "REQ-EMG-220"
+  ]
+ },
+ {
+  "file": "internal/validate/tier_policy.go",
+  "find": "if rule.Maturity == MaturityOff {\n\t\treturn false",
+  "replace": "if rule.Maturity == MaturityOff {\n\t\treturn true",
+  "req": [
+   "REQ-EMG-220"
+  ]
+ },
+ {
+  "file": "internal/validate/tier_policy.go",
+  "find": "if rule.Maturity != MaturityEnforceNew && !ordinary {",
+  "replace": "if !ordinary {",
+  "req": [
+   "REQ-EMG-221"
+  ]
+ },
+ {
+  "file": "internal/validate/defer_match.go",
+  "find": "return m.patterns && matchCodePattern(d.Code, code)",
+  "replace": "return matchCodePattern(d.Code, code)",
+  "req": [
+   "REQ-EMG-222"
+  ]
+ },
+ {
+  "file": "internal/validate/defer_match.go",
+  "find": "return ref == \"\" || strings.Contains(m.stable(path), \"[\"+ref+\"]\")",
+  "replace": "return ref == \"\" || strings.Contains(path, \"[\"+ref+\"]\")",
+  "req": [
+   "REQ-EMG-222"
+  ]
+ },
+ {
+  "file": "internal/validate/lifecycle.go",
+  "find": "if len(p.Defers) > 0 {\n\t\treturn SeverityError",
+  "replace": "if len(p.Defers) < 0 {\n\t\treturn SeverityError",
+  "req": [
+   "REQ-EMG-223"
+  ]
+ },
+ {
+  "file": "internal/validate/lifecycle.go",
+  "find": "return patternDeferDiagnostic(item, j), true",
+  "replace": "return Diagnostic{}, false",
+  "req": [
+   "REQ-EMG-223"
+  ]
+ },
+ {
+  "file": "internal/validate/lifecycle.go",
+  "find": "if strings.TrimSpace(item.item.Reason) == \"\" {",
+  "replace": "if false {",
+  "req": [
+   "REQ-EMG-224"
+  ]
+ },
+ {
+  "file": "internal/validate/lifecycle.go",
+  "find": "if strings.TrimSpace(item.item.DueDate) == \"\" {",
+  "replace": "if false {",
+  "req": [
+   "REQ-EMG-224"
+  ]
+ },
+ {
+  "file": "internal/validate/rollout.go",
+  "find": "{Code: \"lifecycle.poam_defers_undated\", Maturity: MaturityWarn, Since: \"v0.13\",",
+  "replace": "{Code: \"lifecycle.poam_defers_undated\", Maturity: MaturityWarn, Since: \"v0.11\",",
+  "req": [
+   "REQ-EMG-225"
+  ]
+ },
+ {
+  "file": "internal/validate/rollout.go",
+  "find": "{Code: \"lifecycle.poam_defers_unreasoned\", Maturity: MaturityWarn, Since: \"v0.13\",",
+  "replace": "{Code: \"lifecycle.poam_defers_unreasoned_gone\", Maturity: MaturityWarn, Since: \"v0.13\",",
+  "req": [
+   "REQ-EMG-225"
+  ]
+ },
+ {
+  "file": "internal/validate/rollout.go",
+  "find": "{Code: \"decision.acceptance_unrecorded\", Maturity: MaturityWarn, Since: \"v0.13\",",
+  "replace": "{Code: \"decision.acceptance_unrecorded_gone\", Maturity: MaturityWarn, Since: \"v0.13\",",
+  "req": [
+   "REQ-EMG-225"
+  ]
+ },
+ {
+  "file": "internal/validate/rollout_convention_test.go",
+  "find": "\"acceptance.actor_not_person\": \"an acceptance by an AI model, bot or agent",
+  "replace": "\"acceptance.actor_not_person_gone\": \"an acceptance by an AI model, bot or agent",
+  "req": [
+   "REQ-EMG-225"
+  ]
+ },
+ {
+  "file": "internal/validate/tier_policy_test.go",
+  "find": "regexp.MustCompile(`\\.(yml|cue)$`)",
+  "replace": "regexp.MustCompile(`^$`)",
+  "req": [
+   "REQ-EMG-225"
+  ]
+ }
+]

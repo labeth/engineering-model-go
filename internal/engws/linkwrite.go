@@ -38,41 +38,63 @@ func newLinkFiles(manifest string) *linkFiles {
 	return f
 }
 
-// appendLinks adds links to the requirement link file of b in the collected
-// edits: appended to the existing file, line-preserving, or a new
-// model/req-links.yml with documents.reqLinks added to engmod.yml.
-// TRLC-LINKS: REQ-EMG-119
+// appendLinks adds links to the requirement link files of b in the collected
+// edits: each appended, line-preserving, to the file of its owning unit
+// (model.Bundle.NewEntityFile), or to a new model/req-links.yml with
+// documents.reqLinks added to engmod.yml when b has no link file.
+// TRLC-LINKS: REQ-EMG-119, REQ-EMG-215
 // ENGMODEL-LINKS: FU-CLI-ORCHESTRATION
 func (f *linkFiles) appendLinks(b model.Bundle, links []model.ReqLink) error {
-	rel, err := f.linksDocument(b)
+	blocks, order, err := f.blocksByFile(b, links)
 	if err != nil {
 		return err
 	}
-	blocks := make([]string, 0, len(links))
-	for _, l := range links {
-		blocks = append(blocks, linkBlock(l))
+	for _, path := range order {
+		if err := f.appendBlocks(path, blocks[path]); err != nil {
+			return err
+		}
 	}
-	return f.appendBlocks(filepath.Join(filepath.Dir(f.manifest), filepath.FromSlash(rel)), blocks)
+	return nil
 }
 
-// linksDocument returns the link file path of b relative to the manifest,
-// adding documents.reqLinks to the manifest edit when b names none.
-// TRLC-LINKS: REQ-EMG-119
+// blocksByFile groups the blocks of the links by the file each goes into,
+// with the files in the order of their first link.
+// TRLC-LINKS: REQ-EMG-119, REQ-EMG-215
 // ENGMODEL-LINKS: FU-CLI-ORCHESTRATION
-func (f *linkFiles) linksDocument(b model.Bundle) (string, error) {
-	if rel := strings.TrimSpace(b.Manifest.Documents.ReqLinks); rel != "" {
-		return rel, nil
+func (f *linkFiles) blocksByFile(b model.Bundle, links []model.ReqLink) (map[string][]string, []string, error) {
+	blocks := map[string][]string{}
+	var order []string
+	for _, l := range links {
+		path, err := f.linkFile(b, l)
+		if err != nil {
+			return nil, nil, err
+		}
+		if _, seen := blocks[path]; !seen {
+			order = append(order, path)
+		}
+		blocks[path] = append(blocks[path], linkBlock(l))
+	}
+	return blocks, order, nil
+}
+
+// linkFile returns the absolute path of the link file a new link goes into,
+// adding documents.reqLinks to the manifest edit when b names none.
+// TRLC-LINKS: REQ-EMG-119, REQ-EMG-215
+// ENGMODEL-LINKS: FU-CLI-ORCHESTRATION
+func (f *linkFiles) linkFile(b model.Bundle, l model.ReqLink) (string, error) {
+	if b.Sources.Has("reqLinks") {
+		return b.NewEntityFile("reqLinks", b.LinkUnit(l))
 	}
 	manifest, err := f.read(f.manifest)
 	if err != nil {
 		return "", err
 	}
-	manifest, err = yamledit.SetKey(manifest, yamledit.KeyAt{Find: yamledit.FindPath("documents"), Key: "reqLinks"}, yamledit.Scalar(defaultReqLinksPath))
+	manifest, err = yamledit.SetKey(manifest, yamledit.KeyAt{Find: yamledit.FindPath("documents"), Key: "reqLinks"}, "["+defaultReqLinksPath+"]")
 	if err != nil {
 		return "", fmt.Errorf("%s: %w", f.manifest, err)
 	}
 	f.writes[f.manifest] = manifest
-	return defaultReqLinksPath, nil
+	return filepath.Join(filepath.Dir(f.manifest), filepath.FromSlash(defaultReqLinksPath)), nil
 }
 
 // appendBlocks appends the link blocks to the file at path, or creates the

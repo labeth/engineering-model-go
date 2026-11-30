@@ -315,15 +315,17 @@ func policyRisks(a model.AuthoredArchitecture, refs validate.AcceptanceRefs) (ge
 
 // riskAccepted reports whether the policy may list the risk as accepted: it
 // has an owner acceptance record (acceptedBy) that is complete and resolves
-// (validate.AcceptanceRefs.Resolves: the actor exists, the date is a calendar
-// date, a decisionRef names an accepted decision) and its status is accepted,
+// (validate.AcceptanceRefs.Resolves: the actor is a person and the owner when
+// the risk has one, the date is a calendar date, a decisionRef names an
+// accepted decision with its own resolving record, a risk with
+// acceptsFindings has a revision) and its status is accepted,
 // or its response is accept and its status is not open. Validation reports
 // the other accepted risks (risk.acceptance_unrecorded,
 // model.invalid_acceptance, risk.accept_while_open).
 // ENGMODEL-LINKS: FU-GEMARA-EXPORTER, CTRL-TRACEABILITY-COVERAGE
 // TRLC-LINKS: REQ-EMG-015, REQ-EMG-062, REQ-EMG-085
 func riskAccepted(r model.Risk, refs validate.AcceptanceRefs) bool {
-	if !refs.Resolves(r.AcceptedBy) {
+	if !refs.Resolves(r) {
 		return false
 	}
 	status := strings.TrimSpace(r.Status)

@@ -308,12 +308,12 @@ func schemaVersions(b model.Bundle) []documentVersion {
 		documentVersion
 	}{
 		{b.ManifestPath != "", documentVersion{"manifest.schemaVersion", b.Manifest.SchemaVersion}},
-		{b.BehaviorPath != "", documentVersion{"behavior.schemaVersion", b.Behavior.SchemaVersion}},
-		{b.AssurancePath != "", documentVersion{"assurance.schemaVersion", b.Assurance.SchemaVersion}},
-		{b.CompliancePath != "", documentVersion{"compliance.schemaVersion", b.Compliance.SchemaVersion}},
-		{b.ViewsPath != "", documentVersion{"views.schemaVersion", b.Views.SchemaVersion}},
+		{b.Sources.Has("behavior"), documentVersion{"behavior.schemaVersion", b.Behavior.SchemaVersion}},
+		{b.Sources.Has("assurance"), documentVersion{"assurance.schemaVersion", b.Assurance.SchemaVersion}},
+		{b.Sources.Has("compliance"), documentVersion{"compliance.schemaVersion", b.Compliance.SchemaVersion}},
+		{b.Sources.Has("views"), documentVersion{"views.schemaVersion", b.Views.SchemaVersion}},
 		{b.Aviation != nil, documentVersion{"aviation.schemaVersion", aviationSchemaVersion(b)}},
-		{b.ReqLinksPath != "", documentVersion{"reqLinks.schemaVersion", b.ReqLinks.SchemaVersion}},
+		{b.Sources.Has("reqLinks"), documentVersion{"reqLinks.schemaVersion", b.ReqLinks.SchemaVersion}},
 	}
 	for _, o := range optional {
 		if o.held {
@@ -371,7 +371,7 @@ func Bundle(b model.Bundle) []Diagnostic {
 	// the merged list.
 	v.diags = append(v.diags, unusedDefers(b, v.diags, deferScope{asOf: asOf, inScope: func(pattern string) bool { return strings.HasPrefix(pattern, "lifecycle.") }})...)
 
-	return SortDiagnostics(withRemedies(v.diags))
+	return SortDiagnostics(withRolloutMaturity(b, withRemedies(v.diags)))
 }
 
 // appendPackageDiagnostics adds the diagnostics of the checks that live in their own files: NAF

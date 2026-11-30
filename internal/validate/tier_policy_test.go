@@ -211,7 +211,7 @@ func assertSafetyNotLower(t *testing.T, r TierRule) {
 }
 
 // codeLiteral finds diagnostic code literals in Go source.
-var codeLiteral = regexp.MustCompile(`"((?:model|code|composition|link|risk|requirement|verification|threat|behavior|contract|lifecycle|aviation|health|lint|gemara|catalog|architecture)\.[a-z_.]+)"`)
+var codeLiteral = regexp.MustCompile(`"((?:model|code|composition|link|risk|acceptance|decision|requirement|verification|threat|behavior|contract|lifecycle|aviation|health|lint|gemara|catalog|architecture)\.[a-z_.]+)"`)
 
 // emittedCodes returns every code literal in the module's non-test Go
 // source.
@@ -251,10 +251,16 @@ func addCodeLiterals(codes map[string]bool, path string) error {
 		return err
 	}
 	for _, m := range codeLiteral.FindAllStringSubmatch(string(data), -1) {
-		codes[m[1]] = true
+		if !documentFileName.MatchString(m[1]) {
+			codes[m[1]] = true
+		}
 	}
 	return nil
 }
+
+// documentFileName matches a literal of the code form that is a model or schema
+// file name (catalog.yml, catalog.cue), not a diagnostic code.
+var documentFileName = regexp.MustCompile(`\.(yml|cue)$`)
 
 // The rank-0 core codes are a closed list: exactly these patterns, each
 // matching at least one code the engine emits, none keyed by tier, and a
@@ -316,7 +322,7 @@ func wantCoreCodes() []string {
 		"code.dangling_*", "composition.cycle", "composition.lock_*",
 		"link.version_mismatch", "link.broken", "link.parent_unknown", "link.parent_missing", "link.child_unpublished",
 		"link.review_unrecorded", "link.invalid_status", "contract.realizer_unpublished", "requirement.realizes_unknown",
-		"risk.acceptance_unrecorded",
+		"risk.acceptance_unrecorded", "acceptance.actor_not_person",
 		"lifecycle.invalid_tier", "lifecycle.invalid_bundle", "lifecycle.tier_decision_mismatch",
 		"lifecycle.requirement_links_conflict", "lifecycle.poam_defers_core",
 		"lifecycle.missing", "lifecycle.bundles_missing", "lifecycle.tier_decision_missing",

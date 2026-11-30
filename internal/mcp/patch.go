@@ -9,7 +9,8 @@ package mcp
 // result is valid, the document is one the manifest lists and it resolves
 // inside the model root (decision ADR-EMG-029). It is the MCP server's one
 // writing tool; the requirement link file is not one of its documents (its
-// write path is engws review-links, D14).
+// write path is engws review-links, D14). It never writes an acceptance
+// record or an accepted status (patch_acceptance.go, ADR-EMG-238).
 
 import (
 	"bytes"
@@ -20,7 +21,6 @@ import (
 	"sort"
 	"strings"
 
-	goyaml "github.com/goccy/go-yaml"
 	yaml "gopkg.in/yaml.v3"
 
 	"github.com/labeth/engineering-model-go/internal/model"
@@ -48,7 +48,7 @@ func patchInputSchema() map[string]any {
 		"properties": map[string]any{
 			"document": map[string]any{"type": "string", "description": "manifest document key (catalog, requirements, architecture, behavior, assurance, compliance, views, decisions, aviation, reqLinks) or its path"},
 			"id":       map[string]any{"type": "string", "description": "stable ID of the entity to edit (any list item with that id in the document, nested ones such as flow steps included)"},
-			"set":      fieldMap("field path (dotted for nested fields, e.g. acceptedBy.statement) to its new value: string, boolean, number, list or object; a missing field or mapping is added", map[string]any{"type": []string{"string", "boolean", "number", "array", "object"}}),
+			"set":      fieldMap("field path (dotted for nested fields, e.g. owner or evidence.path) to its new value; acceptedBy and an accepted status of a risk, threat scenario or decision are refused (a person records an acceptance): string, boolean, number, list or object; a missing field or mapping is added", map[string]any{"type": []string{"string", "boolean", "number", "array", "object"}}),
 			"unset":    map[string]any{"type": "array", "description": "field paths to remove", "items": field},
 			"append":   fieldMap("list field path to one item or a list of items to append; a missing list is created", map[string]any{"type": []string{"string", "boolean", "number", "array", "object"}}),
 			"remove":   fieldMap("list field path to one value or a list of values to remove: a scalar item, or an object item by its id", map[string]any{"type": []string{"string", "boolean", "number", "array"}}),
@@ -119,7 +119,7 @@ func patchFieldPath(op, field string) ([]string, error) {
 	segments := strings.Split(field, ".")
 	for _, s := range segments {
 		if !patchFieldSegment.MatchString(s) {
-			return nil, fmt.Errorf("model.patch %s field %q is not a dotted field path (letters, digits and _, e.g. acceptedBy.statement)", op, field)
+			return nil, fmt.Errorf("model.patch %s field %q is not a dotted field path (letters, digits and _, e.g. evidence.path)", op, field)
 		}
 	}
 	if segments[0] == "id" && (op == "set" || op == "unset") {
@@ -270,20 +270,22 @@ type patchTarget struct {
 	before []byte
 }
 
-// loadPatchTarget resolves document to a manifest document inside the model
-// root and reads it.
-// TRLC-LINKS: REQ-EMG-113
+// loadPatchTarget resolves document to the manifest document file inside
+// the model root that model.patch edits for the entity id, and reads it: a
+// file the argument names, the only file of the document kind it names, or
+// the file of that kind that defines id.
+// TRLC-LINKS: REQ-EMG-113, REQ-EMG-215
 // ENGMODEL-LINKS: FU-MCP-SERVER, CTRL-MCP-PATH-BOUNDARY, CTRL-REPO-LOCAL-WRITES
-func (s *Server) loadPatchTarget(document string) (patchTarget, error) {
+func (s *Server) loadPatchTarget(document, id string) (patchTarget, error) {
 	if s.bundle == nil || strings.TrimSpace(s.bundle.ManifestPath) == "" {
 		return patchTarget{}, fmt.Errorf("model.patch requires a model loaded from engmod.yml")
 	}
 	root := filepath.Dir(s.bundle.ManifestPath)
-	documents, err := readPatchManifestDocuments(s.bundle.ManifestPath)
+	_, documents, err := readManifestDocuments(s.bundle.ManifestPath)
 	if err != nil {
 		return patchTarget{}, err
 	}
-	rel, err := patchDocumentRel(documents, document)
+	rel, err := patchDocumentRel(documents, patchDocument{document: document, id: id, root: root, sources: s.bundle.Sources})
 	if err != nil {
 		return patchTarget{}, err
 	}
@@ -309,27 +311,19 @@ func readPatchTarget(root, rel string) (patchTarget, error) {
 	return patchTarget{rel: rel, path: target, before: before}, nil
 }
 
-// readPatchManifestDocuments reads the documents the manifest lists, by key.
-// TRLC-LINKS: REQ-EMG-113
-// ENGMODEL-LINKS: FU-MCP-SERVER, CTRL-MCP-PATH-BOUNDARY, CTRL-REPO-LOCAL-WRITES
-func readPatchManifestDocuments(manifestPath string) (map[string]string, error) {
-	manifestBytes, err := os.ReadFile(manifestPath)
-	if err != nil {
-		return nil, fmt.Errorf("read manifest: %w", err)
-	}
-	var manifest model.ManifestDocument
-	if err := goyaml.Unmarshal(manifestBytes, &manifest); err != nil {
-		return nil, fmt.Errorf("decode manifest: %w", err)
-	}
-	return manifestDocuments(manifest.Documents), nil
+// patchDocument is the document argument of a model.patch call with the
+// entity and the model it is resolved in.
+type patchDocument struct {
+	document, id, root string
+	sources            model.DocumentSources
 }
 
-// patchDocumentRel resolves document to the model relative path of a
-// manifest document model.patch may edit.
-// TRLC-LINKS: REQ-EMG-113
+// patchDocumentRel resolves the document argument to the model relative path
+// of a manifest document file model.patch may edit.
+// TRLC-LINKS: REQ-EMG-113, REQ-EMG-215
 // ENGMODEL-LINKS: FU-MCP-SERVER, CTRL-MCP-PATH-BOUNDARY, CTRL-REPO-LOCAL-WRITES
-func patchDocumentRel(documents map[string]string, document string) (string, error) {
-	key, rel, err := resolveDiagnoseDocument(documents, document)
+func patchDocumentRel(documents modelDocuments, at patchDocument) (string, error) {
+	key, rel, err := documents.resolveEntity(at)
 	if err != nil {
 		return "", fmt.Errorf("%s", strings.Replace(err.Error(), "model.diagnose", "model.patch", 1))
 	}
@@ -342,8 +336,10 @@ func patchDocumentRel(documents map[string]string, document string) (string, err
 }
 
 // modelPatch edits one entity, validates the result like model.diagnose and,
-// with write, writes a valid result atomically.
-// TRLC-LINKS: REQ-EMG-113
+// with write, writes a valid result atomically. It never records an
+// acceptance (acceptanceWriteProblem); a document it does not edit (the
+// requirement link file) is refused first, with its own write path.
+// TRLC-LINKS: REQ-EMG-113, REQ-EMG-242
 // ENGMODEL-LINKS: FU-MCP-SERVER, DO-MCP-TOOL-RESULT, CTRL-MCP-PATH-BOUNDARY, CTRL-REPO-LOCAL-WRITES, FU-VALIDATION-ENGINE
 // ENGMODEL-LINKS: TR-MCP-MODEL-FILE-CHANGES
 func (s *Server) modelPatch(args map[string]any) (map[string]any, error) {
@@ -351,8 +347,11 @@ func (s *Server) modelPatch(args map[string]any) (map[string]any, error) {
 	if err != nil {
 		return nil, err
 	}
-	target, err := s.loadPatchTarget(req.document)
+	target, err := s.loadPatchTarget(req.document, req.id)
 	if err != nil {
+		return nil, err
+	}
+	if err := acceptanceWriteProblem(req); err != nil {
 		return nil, err
 	}
 	after, err := applyPatch(target.before, req.id, req.ops)

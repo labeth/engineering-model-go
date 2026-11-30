@@ -207,7 +207,7 @@ func assertOrphansDeferredAtPoc(t *testing.T, dir string) {
 	if err != nil {
 		t.Fatalf("render at poc: %v", err)
 	}
-	_, traceDiags, err := engmodel.BuildTraceMatrixFromFiles(manifest, bundle.RequirementsPath, dir)
+	_, traceDiags, err := engmodel.BuildTraceMatrixFromFiles(manifest, dir)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -368,7 +368,7 @@ type systemRisk struct{ status, field, list string }
 func writeSystemRisk(t *testing.T, system string, risk systemRisk) {
 	t.Helper()
 	assurance := "schemaVersion: 3\nassurance:\n  risks:\n  - id: RISK-ENCODER-TIER\n    title: Encoder below tier\n    statement: The encoder is a prototype.\n    status: " + risk.status + "\n    owner: ACT-SYSTEM-OWNER\n    " + risk.field + ": " + risk.list + "\n" +
-		"    acceptedBy: {actor: ACT-SYSTEM-OWNER, date: \"2026-11-05\", statement: I accept the prototype encoder until v1.}\n"
+		"    acceptedBy: {actor: ACT-SYSTEM-OWNER, date: \"2026-11-05\", statement: I accept the prototype encoder until v1., independence: other-person}\n"
 	if err := os.WriteFile(filepath.Join(system, "model", "assurance.yml"), []byte(assurance), 0o644); err != nil {
 		t.Fatal(err)
 	}

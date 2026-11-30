@@ -6,7 +6,7 @@ package engmodel
 
 import "github.com/labeth/engineering-model-go/internal/reqdelta"
 
-// RequirementsDelta describes stable-ID operations against requirements.yml.
+// RequirementsDelta describes stable-ID operations against the requirements document.
 // Updates replace the complete requirement entity.
 // ENGMODEL-LINKS: FU-MODEL-CHANGE, DO-REQUIREMENTS-DELTA, DO-REQUIREMENTS-DOCUMENT
 type RequirementsDelta = reqdelta.RequirementsDelta
@@ -19,8 +19,12 @@ type RequirementsDeltaOperations = reqdelta.RequirementsDeltaOperations
 // ENGMODEL-LINKS: FU-MODEL-CHANGE, FU-VALIDATION-ENGINE, DO-REQUIREMENTS-DELTA, DO-REQUIREMENTS-DOCUMENT
 type RequirementsDeltaResult = reqdelta.RequirementsDeltaResult
 
+// RequirementsFile is one requirements file a delta changes, with its new content.
+// ENGMODEL-LINKS: FU-MODEL-CHANGE, DO-REQUIREMENTS-DOCUMENT
+type RequirementsFile = reqdelta.RequirementsFile
+
 // PlanRequirementsDelta loads a delta, applies it in memory, and validates the complete candidate.
-// It never modifies requirements.yml.
+// It never modifies a requirements file.
 // TRLC-LINKS: REQ-EMG-031, REQ-EMG-032
 // ENGMODEL-LINKS: FU-MODEL-CHANGE, FU-MODEL-LOADER, FU-VALIDATION-ENGINE, DO-REQUIREMENTS-DELTA, DO-REQUIREMENTS-DOCUMENT
 func PlanRequirementsDelta(root, deltaPath string) (RequirementsDeltaResult, error) {

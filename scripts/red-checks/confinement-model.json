@@ -1,0 +1,18 @@
+[
+ {
+  "file": "internal/model/documents.go",
+  "find": "rel, err := confinedRel(dir, match)",
+  "replace": "rel, err := filepath.Rel(dir, match)",
+  "req": [
+   "REQ-EMG-245"
+  ]
+ },
+ {
+  "file": "internal/model/documents.go",
+  "find": "\tcase err != nil:\n\t\treturn \"\", false, err\n",
+  "replace": "\tcase err != nil:\n\t\treturn \"\", false, nil\n",
+  "req": [
+   "REQ-EMG-245"
+  ]
+ }
+]

@@ -32,12 +32,12 @@ func pinAsOf(t *testing.T, s string) {
 // (due 2027-06-30) carrying the defers entries.
 func poamBundle(tier string, defers ...model.POAMDefer) model.Bundle {
 	b := tierBundle(tier)
-	b.Architecture.AuthoredArchitecture.POAMItems = []model.POAMItem{{ID: "POAM-T", Milestone: "tier:" + tier, Status: "planned", DueDate: "2027-06-30", Defers: defers}}
+	b.Architecture.AuthoredArchitecture.POAMItems = []model.POAMItem{{ID: "POAM-T", Milestone: "tier:" + tier, Status: "planned", DueDate: "2027-06-30", Reason: "accepted for the test", Defers: defers}}
 	return b
 }
 
-// A defer never lowers a non-deferrable code (exact, with a path or through a
-// family pattern) at any tier, and the entry is lifecycle.poam_defers_core.
+// A defer never lowers a non-deferrable code at any tier, and the entry is
+// lifecycle.poam_defers_core.
 // Mutation: dropping the !IsNonDeferrable(d.Code) guard of ApplyTierPolicyAt
 // lets the item defer health.policy_weakened.
 // TRLC-LINKS: REQ-EMG-129
@@ -67,16 +67,13 @@ type nonDeferrableEntry struct {
 }
 
 var nonDeferrableEntries = []nonDeferrableEntry{
-	{"exact", "health.policy_weakened", "health", model.POAMDefer{Code: "health.policy_weakened"}},
-	{"exact with path", "health.policy_weakened", "health.thresholds", model.POAMDefer{Code: "health.policy_weakened", Path: "health.thresholds"}},
-	{"family", "health.policy_weakened", "health", model.POAMDefer{Code: "health.p*"}},
-	{"regression family", "health.regression", "x.go", model.POAMDefer{Code: "health.r*"}},
-	{"baseline stale", "health.baseline_stale", "b", model.POAMDefer{Code: "health.baseline_stale"}},
-	{"waiver unused", "health.waiver_unused", "w", model.POAMDefer{Code: "health.waiver_unused"}},
-	{"file below floor", "health.file_below_floor", "f.go", model.POAMDefer{Code: "health.file_below_floor"}},
-	{"file below floor family", "health.file_below_floor", "f.go", model.POAMDefer{Code: "health.file_b*"}},
-	{"verification failed", "verification.failed", "v", model.POAMDefer{Code: "verification.failed"}},
-	{"verification family", "verification.failed", "v", model.POAMDefer{Code: "verification.*"}},
+	{"policy weakened", "health.policy_weakened", "health.thresholds", model.POAMDefer{Code: "health.policy_weakened", Path: "health.thresholds"}},
+	{"regression", "health.regression", "x.go", model.POAMDefer{Code: "health.regression", Path: "x.go"}},
+	{"baseline stale", "health.baseline_stale", "b", model.POAMDefer{Code: "health.baseline_stale", Path: "b"}},
+	{"waiver unused", "health.waiver_unused", "w", model.POAMDefer{Code: "health.waiver_unused", Path: "w"}},
+	{"file below floor", "health.file_below_floor", "f.go", model.POAMDefer{Code: "health.file_below_floor", Path: "f.go"}},
+	{"verification failed", "verification.failed", "v", model.POAMDefer{Code: "verification.failed", Ref: "v"}},
+	{"without a location", "health.policy_weakened", "health", model.POAMDefer{Code: "health.policy_weakened"}},
 }
 
 // assertNonDeferrableKinds checks that every non-deferrable code is a
@@ -99,7 +96,7 @@ func assertNonDeferrableKinds(t *testing.T) {
 // TRLC-LINKS: REQ-EMG-129
 func assertNonDeferrableListIsClosed(t *testing.T) {
 	t.Helper()
-	const want = "health.policy_weakened,health.regression,health.baseline_stale,health.waiver_unused,health.file_below_floor,verification.failed,lifecycle.poam_overdue,lifecycle.poam_defers_unused"
+	const want = "health.policy_weakened,health.regression,health.baseline_stale,health.waiver_unused,health.file_below_floor,verification.failed,lifecycle.poam_overdue,lifecycle.poam_defers_unused,lifecycle.poam_defers_undated,lifecycle.poam_defers_unreasoned,lifecycle.poam_defers_pattern"
 	if got := strings.Join(NonDeferrableCodes(), ","); got != want {
 		t.Fatalf("NonDeferrableCodes() = %s: the list is closed", got)
 	}
@@ -129,25 +126,25 @@ func assertDefersCoreReported(t *testing.T, tier string, e nonDeferrableEntry) {
 	}
 }
 
-// The legitimately deferrable codes stay deferrable by an exact entry; a
-// family wildcard that would cover a core code is rejected and the message
-// says which one.
+// The legitimately deferrable codes stay deferrable by an exact entry with a
+// location. A code pattern names no finding once lifecycle.poam_defers_pattern
+// is enforced (ADR-EMG-095): it defers nothing, even of a deferrable code, and
+// is lifecycle.poam_defers_pattern. While the rule is at warn the pattern
+// defers a deferrable code it covers as before, never a core or gate code.
 // Mutation: adding health.complex_method or lifecycle.requirement_unverified
 // to the protected lists makes the exact entries fail here.
-// TRLC-LINKS: REQ-EMG-129
+// TRLC-LINKS: REQ-EMG-129, REQ-EMG-246
 func TestExactDefersOfDeferrableCodesAreAccepted(t *testing.T) {
 	pinAsOf(t, "2026-11-13")
 	for _, code := range []string{"lifecycle.requirement_unverified", "health.complex_method", "lifecycle.requirement_unapproved"} {
 		t.Run("exact "+code, func(t *testing.T) { assertExactDeferAccepted(t, code) })
 	}
-	for _, c := range []struct{ pattern, covers string }{
-		{"health.*", "health.block_missing"},
-		{"health.r*", "health.regression"},
-		{"lifecycle.*", "lifecycle.invalid_tier"},
-		{"model.*", "model.duplicate_id"},
-		{"verification.f*", "verification.failed"},
-	} {
-		t.Run("wildcard "+c.pattern, func(t *testing.T) { assertWildcardRejected(t, c.pattern, c.covers) })
+	for _, c := range wildcardCases {
+		t.Run("staged "+c.pattern, func(t *testing.T) { assertWildcardStaged(t, c) })
+	}
+	withoutRollout(t, patternDefersCode)
+	for _, c := range wildcardCases {
+		t.Run("wildcard "+c.pattern, func(t *testing.T) { assertWildcardNamesNothing(t, c.pattern, c.covers) })
 	}
 }
 
@@ -156,7 +153,7 @@ func TestExactDefersOfDeferrableCodesAreAccepted(t *testing.T) {
 // TRLC-LINKS: REQ-EMG-129
 func assertExactDeferAccepted(t *testing.T, code string) {
 	t.Helper()
-	b := poamBundle("product", model.POAMDefer{Code: code})
+	b := poamBundle("product", model.POAMDefer{Code: code, Path: "p"})
 	if got := codesOf(Bundle(b), "lifecycle.poam_defers_core"); len(got) != 0 {
 		t.Errorf("exact defer of %s rejected: %+v", code, got)
 	}
@@ -165,26 +162,75 @@ func assertExactDeferAccepted(t *testing.T, code string) {
 	}
 }
 
-// assertWildcardRejected checks that a wildcard entry is one
-// lifecycle.poam_defers_core naming the pattern and the code it covers.
-// TRLC-LINKS: REQ-EMG-129
-func assertWildcardRejected(t *testing.T, pattern, covers string) {
+// wildcardCase is a code pattern, a code it covers and whether a staged
+// pattern defers that code (it never defers a core or gate code).
+type wildcardCase struct {
+	pattern, covers string
+	staged          bool
+}
+
+var wildcardCases = []wildcardCase{
+	{"health.*", "health.complex_method", true},
+	{"lifecycle.requirement_*", "lifecycle.requirement_unverified", true},
+	{"*", "lifecycle.requirement_unapproved", true},
+	{"model.*", "model.duplicate_id", false},
+	{"verification.f*", "verification.failed", false},
+}
+
+// assertWildcardStaged checks that, with lifecycle.poam_defers_pattern at
+// warn, a pattern entry defers the covered finding exactly when the code is
+// deferrable and is one lifecycle.poam_defers_pattern warning in rollout.
+// TRLC-LINKS: REQ-EMG-246
+func assertWildcardStaged(t *testing.T, c wildcardCase) {
 	t.Helper()
-	b := poamBundle("product", model.POAMDefer{Code: pattern})
-	got := codesOf(Bundle(b), "lifecycle.poam_defers_core")
-	if len(got) != 1 || !strings.Contains(got[0].Message, covers) || !strings.Contains(got[0].Message, pattern) {
-		t.Errorf("%s: poam_defers_core = %+v, want a message naming %s", pattern, got, covers)
+	b := poamBundle("product", model.POAMDefer{Code: c.pattern, Path: "p"})
+	if got := severityAt(t, b, probe(c.covers, "p", SeverityWarning)); (got.PoamRef == "POAM-T") != c.staged {
+		t.Errorf("%s staged on %s: %+v, want deferred = %v", c.pattern, c.covers, got, c.staged)
+	}
+	got := codesOf(ApplyTierPolicy(b, Bundle(b)), patternDefersCode)
+	if len(got) != 1 || got[0].Severity != SeverityWarning || got[0].Maturity != "warn" {
+		t.Errorf("%s staged: %s = %+v, want one warning in rollout", c.pattern, patternDefersCode, got)
 	}
 }
 
+// assertWildcardNamesNothing checks that a pattern entry with a path defers
+// no finding it would cover and is one lifecycle.poam_defers_pattern error
+// that names the pattern, not lifecycle.poam_defers_core.
+// TRLC-LINKS: REQ-EMG-222, REQ-EMG-223, REQ-EMG-246
+func assertWildcardNamesNothing(t *testing.T, pattern, covers string) {
+	t.Helper()
+	b := poamBundle("product", model.POAMDefer{Code: pattern, Path: "p"})
+	if got := severityAt(t, b, probe(covers, "p", SeverityWarning)); got.PoamRef != "" {
+		t.Errorf("%s deferred %s: %+v", pattern, covers, got)
+	}
+	if got := codesOf(ApplyTierPolicy(b, Bundle(b)), patternDefersCode); !isUnscopedError(got, pattern) {
+		t.Errorf("%s: %s = %+v, want one error naming the pattern", pattern, patternDefersCode, got)
+	}
+	if got := codesOf(Bundle(b), "lifecycle.poam_defers_core"); len(got) != 0 {
+		t.Errorf("%s: a pattern names a rule, it is not core: %+v", pattern, got)
+	}
+}
+
+// isUnscopedError reports whether diags is one error that names the code of
+// an entry without a scope.
+// TRLC-LINKS: REQ-EMG-223, REQ-EMG-246
+func isUnscopedError(diags []Diagnostic, code string) bool {
+	if len(diags) != 1 || diags[0].Severity != SeverityError {
+		return false
+	}
+	return strings.Contains(diags[0].Message, code) && strings.Contains(diags[0].Message, "names a rule, not findings")
+}
+
 // An item past its dueDate at asOf is not honoured: the diagnostic keeps its
-// tier severity and lifecycle.poam_overdue names the item (an error from
-// product, a warning below). The due day itself is still in time, a completed
+// tier severity and lifecycle.poam_overdue names the item: an error at every
+// tier for an item with defers (an expired baseline entry, ADR-EMG-095), and
+// for one without an error from product and a warning below. The due day itself is still in time, a completed
 // item never expires, and the zero asOf (a library caller that passes no
 // date) disables expiry.
 // Mutation: dropping the !poamOverdue(p, asOf) test of activePoamItems keeps
 // the overdue item's defer.
-// TRLC-LINKS: REQ-EMG-129
+// Mutation: poamOverdueSeverity ignoring the defers of the item fails the severity rows.
+// TRLC-LINKS: REQ-EMG-129, REQ-EMG-223
 func TestOverduePoamItemDefersNothingAndIsReported(t *testing.T) {
 	for _, c := range overdueCases {
 		t.Run(c.name, func(t *testing.T) { assertOverdueCase(t, c) })
@@ -259,7 +305,7 @@ func assertOverdueCase(t *testing.T, c overdueCase) {
 	if got := out[0].PoamRef == "POAM-T"; got != c.honored {
 		t.Errorf("%s: honoured=%v, want %v (%+v)", c.name, got, c.honored, out[0])
 	}
-	overdue := len(poamDiagnostics(b, asOf))
+	overdue := len(codesOf(poamDiagnostics(b, asOf), "lifecycle.poam_overdue"))
 	if (overdue == 1) == c.honored {
 		t.Errorf("%s: %d overdue diagnostics, honoured=%v", c.name, overdue, c.honored)
 	}
@@ -273,11 +319,13 @@ func assertOverdueSeverityByTier(t *testing.T) {
 	if IsCoreCode("lifecycle.poam_overdue") || !IsNonDeferrable("lifecycle.poam_overdue") {
 		t.Fatal("lifecycle.poam_overdue must be non-deferrable and not core")
 	}
-	want := map[string]Severity{"poc": SeverityWarning, "prototype": SeverityWarning, "mvp": SeverityWarning, "product": SeverityError, "operational": SeverityError}
-	for tier, severity := range want {
+	without := map[string]Severity{"poc": SeverityWarning, "prototype": SeverityWarning, "mvp": SeverityWarning, "product": SeverityError, "operational": SeverityError}
+	for tier, severity := range without {
 		t.Run(tier, func(t *testing.T) {
-			got := codesOf(Bundle(overdueBundle(tier, "2026-01-01", "planned")), "lifecycle.poam_overdue")
-			assertOverdueDiagnostic(t, got, severity)
+			b := overdueBundle(tier, "2026-01-01", "planned")
+			assertOverdueDiagnostic(t, codesOf(Bundle(b), "lifecycle.poam_overdue"), SeverityError)
+			b.Architecture.AuthoredArchitecture.POAMItems[0].Defers = nil
+			assertOverdueDiagnostic(t, codesOf(Bundle(b), "lifecycle.poam_overdue"), severity)
 		})
 	}
 }
@@ -377,15 +425,15 @@ func TestDeferByRefFollowsTheRequirement(t *testing.T) {
 }
 
 // A defers entry that matches no emitted diagnostic is
-// lifecycle.poam_defers_unused: a warning at every tier below operational and
-// an error at operational. A positional path that still matches, an overdue
-// item and an item of another tier are not reported.
+// lifecycle.poam_defers_unused, an error at every tier (ADR-EMG-095: the
+// deferred set can only shrink). A positional path that still matches, an
+// overdue item and an item of another tier are not reported.
 // Mutation: reporting every entry, or none, fails the used and the unused
-// rows.
-// TRLC-LINKS: REQ-EMG-129
+// rows; a warning below operational fails the severity.
+// TRLC-LINKS: REQ-EMG-129, REQ-EMG-223
 func TestUnusedDefersAreReported(t *testing.T) {
 	pinAsOf(t, "2026-11-13")
-	for tier, severity := range map[string]Severity{"poc": SeverityWarning, "mvp": SeverityWarning, "product": SeverityWarning, "operational": SeverityError} {
+	for tier, severity := range map[string]Severity{"poc": SeverityError, "mvp": SeverityError, "product": SeverityError, "operational": SeverityError} {
 		t.Run(tier, func(t *testing.T) { assertUnusedAtTier(t, tier, severity) })
 	}
 	t.Run("merged list", assertUnusedOnMergedList)
@@ -416,7 +464,7 @@ func unusedDefersBundle(tier string) model.Bundle {
 		model.POAMDefer{Code: "lifecycle.requirement_unverified", Path: "requirements[0].status"},
 		model.POAMDefer{Code: "lifecycle.requirement_unverified", Path: "requirements[7].status"},
 		model.POAMDefer{Code: "lifecycle.requirement_unverified", Ref: "REQ-GONE"},
-		model.POAMDefer{Code: "health.complex_method"},
+		model.POAMDefer{Code: "health.complex_method", Path: "a.go"},
 	)
 	b.Requirements.Requirements = []model.Requirement{{ID: "REQ-A", Status: "approved"}}
 	return b

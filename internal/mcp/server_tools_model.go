@@ -140,7 +140,7 @@ func (s *Server) toolGenerationPlan(toolCall) (map[string]any, error) {
 // TRLC-LINKS: REQ-EMG-007, REQ-EMG-045, REQ-EMG-069, REQ-EMG-106, REQ-EMG-148
 // ENGMODEL-LINKS: FU-MCP-SERVER, DO-MCP-TOOL-RESULT, CTRL-MCP-PATH-BOUNDARY, CTRL-STRICT-MCP-INPUT-SCHEMA, EVT-MCP-TOOL-CALL-RECEIVED, FU-THREAT-EXPORTER, CTRL-TRACEABILITY-COVERAGE, DEP-LOCAL-WORKSPACE, DEP-CI-PIPELINE, FU-VIEW-PROJECTION, FU-CODEMAP-INFERENCE
 func (s *Server) toolGenerationStatus(toolCall) (map[string]any, error) {
-	return map[string]any{"modelPath": s.modelPath, "requirementsPath": s.requirementsPath, "designPath": s.designPath, "artifacts": s.generationArtifactStatus()}, nil
+	return map[string]any{"modelPath": s.modelPath, "artifacts": s.generationArtifactStatus()}, nil
 }
 
 // toolCompositionResolve is composition.resolve.

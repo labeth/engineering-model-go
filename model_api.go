@@ -14,7 +14,6 @@ type (
 	AirborneReview              = model.AirborneReview
 	AirborneTool                = model.AirborneTool
 	AirborneVerificationCase    = model.AirborneVerificationCase
-	Allocation                  = model.Allocation
 	ArchitectureDocument        = model.ArchitectureDocument
 	AssuranceDocument           = model.AssuranceDocument
 	AssuranceModel              = model.AssuranceModel
@@ -62,6 +61,8 @@ type (
 	DocumentDefinition          = model.DocumentDefinition
 	DocumentReferences          = model.DocumentReferences
 	DocumentSection             = model.DocumentSection
+	DocumentSource              = model.DocumentSource
+	DocumentSources             = model.DocumentSources
 	Event                       = model.Event
 	EvidenceReference           = model.EvidenceReference
 	Expected                    = model.Expected
@@ -95,6 +96,7 @@ type (
 	POAMArtifact                = model.POAMArtifact
 	POAMItem                    = model.POAMItem
 	POAMDefer                   = model.POAMDefer
+	Position                    = model.Position
 	ProblemReport               = model.ProblemReport
 	ReferencedElement           = model.ReferencedElement
 	ReqLink                     = model.ReqLink
@@ -124,7 +126,6 @@ type (
 	SemanticValue               = model.SemanticValue
 	SQAAudit                    = model.SQAAudit
 	StableIdentifierGuide       = model.StableIdentifierGuide
-	State                       = model.State
 	StructuralCoverage          = model.StructuralCoverage
 	Subsystem                   = model.Subsystem
 	ThreatAssumption            = model.ThreatAssumption
@@ -204,18 +205,24 @@ func LoadBundle(manifestPath string) (Bundle, error) {
 	return model.LoadBundle(manifestPath)
 }
 
-// LoadRequirements reads a single requirements document.
-// ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
-// TRLC-LINKS: REQ-EMG-001, REQ-EMG-044, REQ-EMG-046
-func LoadRequirements(path string) (RequirementsDocument, error) {
-	return model.LoadRequirements(path)
+// CanonicalModel returns the canonical form of the model of the manifest: the
+// manifest without its documents entry and every document merged from its
+// files, as plain YAML data with the lists the files share sorted by id. Two
+// models hold the same content exactly when their canonical forms are equal,
+// whatever files their documents are split over (engws normalize).
+// ENGMODEL-LINKS: FU-MODEL-LOADER, IF-GO-MODEL-LOADING
+// TRLC-LINKS: REQ-EMG-217
+func CanonicalModel(manifestPath string) ([]byte, error) {
+	return model.CanonicalModel(manifestPath)
 }
 
-// LoadDesign reads a single design document.
-// ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
-// TRLC-LINKS: REQ-EMG-001, REQ-EMG-044, REQ-EMG-046
-func LoadDesign(path string) (DesignDocument, error) {
-	return model.LoadDesign(path)
+// WriteMergedModel writes the model of the manifest into dir with one file
+// per document: engmod.yml naming model/<kind>.yml, each document merged
+// from its files in load order.
+// ENGMODEL-LINKS: FU-MODEL-LOADER, IF-GO-MODEL-LOADING
+// TRLC-LINKS: REQ-EMG-217
+func WriteMergedModel(manifestPath, dir string) error {
+	return model.WriteMergedModel(manifestPath, dir)
 }
 
 // LoadCanonicalBundle loads the manifest at manifestPath and projects it into

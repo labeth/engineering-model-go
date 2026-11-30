@@ -2856,6 +2856,249 @@ BuildTraceMatrixFromFilesWith(m, r, c, o) -> (TraceFiles{ModelPath: m, Requireme
 - The four api files, the callers in this repository and facade_test.go score 10.0; the baseline entries of the eleven functions in model/health-baseline.json no longer match a finding; the baseline was written again (enghealth baseline write) and has no entry.
 - The facade is no longer positional for these eleven functions while BuildTraceMatrixFromFiles and ReopenSysMLV2Project still are; a later change can give them the same structs for consistency, at the price of another break.
 
+[[ADR-EMG-095]]
+== ADR-EMG-095: New rules roll out in stages, and the POA&M defers are the one baseline of accepted existing findings
+
+Status:: proposed
+Date:: 2026-11-27
+
+=== Context
+
+Amends: ADR-EMG-033 (patterns, code-only entries, untiered at enforce-new, overdue at every tier) — needs the owner's
+acceptance. ADR-EMG-033 is accepted; this decision changes what its defers entries name and when they expire.
+A new engine rule hits every existing project at once and turns its CI red, as the RAPID and tier rules did on PR #1 and PR #2 of
+the engineering tool (workflow study, finding F29). The study asks for a staged mode (off, warn, enforce on new work, enforce), a
+baseline of accepted existing findings that fails on new findings, on expired entries and on stale entries, and a release
+convention that a new rule is a warning for one minor version. The engine already has a suppression mechanism: POA&M items with
+milestone tier:<tier>, a dueDate and defers {code, path, ref} that defer the findings they name (ADR-EMG-033), whose growth enghealth
+check reports as health.policy_weakened (REQ-EMG-155). Its gaps for a baseline: a ref names only a requirement and a path is
+positional; an entry may name a code pattern or a whole code, so it covers future findings; an item has no reason of its own; an
+unused entry is a warning below operational and is judged only for lifecycle.* codes; an overdue item is a warning below product;
+an item may defer without a dueDate; and an untiered error cannot be deferred, so a new rule that is an error at
+every tier has no stage between warning and error. The coordinator required one suppression mechanism, not a second baseline:
+format, and a hard baseline: each entry with a reason and an expiry, no wildcard. No backwards compatibility
+(owner decision, 2026-11-27). Recommended by the implementing agent, to be accepted by the owner.
+
+=== Decision
+
+(1) Each rule has a maturity: off, warn, enforce-new or enforce. The engine table engineRollouts (RuleRollouts()) lists the rules
+below enforce with the minor release that set the maturity; every other rule is enforced. A wrapper passes rules of its own to
+ApplyTierPolicyWith. (2) The effective severity is the lower of the tier result (row, POA&M defer, lifecycle.raise) and the
+maturity: off reports nothing; warn caps an error at a warning (a deferred row stays deferred) unless lifecycle.raise names the
+code; enforce-new keeps the tier result, and its deferred set is its defers entries, which defer a finding even when the rule is an
+error at every tier, so a finding is an error only outside the deferred set; enforce is the
+rule as before. A finding in rollout carries maturity and location, and an uncovered error at enforce-new names the entry that would
+defer it. (3) There is no baseline: field. The baseline is the POA&M defers. An entry names findings, never a rule: the exact code and
+the stable location (the path with list positions replaced by item IDs and no line number), by path or by ref, where ref is now the
+ID of any item on the location. A code pattern or an entry without a location names a rule, not findings, and is
+lifecycle.poam_defers_pattern (amended on 2026-11-30, REQ-EMG-246): the break is staged like any new rule, so the code is at
+warn in v0.13, when such an entry still defers what ADR-EMG-033 let it defer (the pattern as a code prefix, tier-keyed codes and
+warnings only, never a finding of a rule at enforce-new), and it is enforced from v0.14, when the entry defers nothing and is an
+error at every tier; a project that lists the code in lifecycle.raise gets the enforced form at once. Staging is rollout, not
+compatibility: the old form ends at a set release. The location replaces a fingerprint: it is stable under insertions
+and readable in review. (4) The set is hard: an open item with defers
+needs a dueDate (lifecycle.poam_defers_undated, new) and a reason, a new item field that says why its findings are accepted
+(lifecycle.poam_defers_unreasoned, new), besides the riskRef every item has; the reason sits on the item, not on each entry,
+because an item groups the entries of one accepted debt; an overdue item
+with defers is lifecycle.poam_overdue at every tier; an entry that matches no finding is lifecycle.poam_defers_unused at every tier,
+judged by Bundle for lifecycle.* and by engws check (UnusedDefers, now exported) against the merged list of the complete check;
+and growth stays health.policy_weakened.
+(5) A baseline may not cover a core code or a gate code at any tier (lifecycle.poam_defers_core, as before): integrity and the gates
+that measure the baseline itself are never relaxed. It may cover an untiered error only of a rule at enforce-new, which is what
+lets such a rule roll out. A core or gate rule goes from warn to enforce. (6) Release convention (docs/rule-rollout.md): a new rule
+that can fire on an existing model ships at warn for one minor release, the next minor promotes it to enforce-new (enforce for a core
+or gate code), and a later minor enforces it and moves it to testdata/enforced-codes.txt. TestEngineRolloutsFollowTheReleaseConvention
+holds the table to the CHANGELOG, and TestEveryNewRuleStartsInRollout holds every code literal to the enforced list, the table or
+an opt-in list (a rule that fires only on a field a model opts into needs no rollout). (7) lifecycle.poam_defers_undated,
+lifecycle.poam_defers_unreasoned and lifecycle.poam_defers_pattern are the first rows: warn since v0.13, enforce from v0.14. The raised severities of lifecycle.poam_defers_unused and lifecycle.poam_overdue apply at
+once: both have been warnings at the lower tiers since v0.10, so their warn stage has run.
+
+=== Consequences
+
+- BREAKING for a model below operational with a POA&M entry that matches nothing or an overdue item that defers: both are errors at every tier. engws check now also judges the entries of non-lifecycle codes, so a stale defer of a trace or code finding fails there.
+- A defers ref that named a requirement keeps matching (a requirement ID is on the stable location of its paths); a ref can now name any entity, and a path can be written as the stable location.
+- Staged for a model with a defers entry that has a code pattern or no path and ref (amended on 2026-11-30): in v0.13 it defers as before and is the warning lifecycle.poam_defers_pattern; from v0.14 it defers nothing and is an error, so the findings it covered return at their tier severity. tier.mjs debt of engineering-flow writes {code} alone for a group without paths and has to write one located entry per finding before its engine pin reaches v0.14.
+- An item with defers and no reason is a warning in v0.13 and an error from v0.14; every POA&M item of this repository with defers has a reason.
+- The check tool of engineering-flow (cicd/engmod-check) has to call UnusedDefers on its merged list, pass its own rules (ci.*, docs.*, openspec.*) to ApplyTierPolicyWith with a rollout table of its own, and write a dueDate, a reason and one located entry per finding on every item tier.mjs debt proposes; its pin has to move to the release that carries this.
+- A new rule now costs a row in engineRollouts and a CHANGELOG note, and a release after it costs a promotion; the CHANGELOG heading of a release makes the convention test fail until the rows of the previous minor are promoted.
+- The code scan of TestEveryNewRuleStartsInRollout reads the code families of the tier policy tests; a code of another family or one built at run time is not seen.
+- Integration of 2026-11-27 (with ADR-EMG-212, ADR-EMG-218 and ADR-EMG-230, proposed): decision.acceptance_unrecorded enters engineRollouts at warn since v0.13 (enforce-new from v0.14); acceptance.actor_not_person is a rank-0 code enforced from its first release, listed in enforcedFromStart of the convention test, because an acceptance by an AI model, bot or agent is never a person's decision and a warning would leave it recorded in the model as one; the load errors of the split documents have no rollout (a model that does not load has no findings to stage). The scan skips literals that are .yml or .cue file names, and the codes ADR-EMG-218 removed leave testdata/enforced-codes.txt.
+- Amended on 2026-11-30 (proposed): validate.Bundle applies the maturity of the engine table to its own diagnostics, so an exporter or generator that gates on Bundle without the tier policy does not fail on a rule at warn, and every rule is emitted at its own severity, so a promotion changes the table only (REQ-EMG-249). The entries that name a rule are staged by lifecycle.poam_defers_pattern (REQ-EMG-246) instead of failing at once.
+- Integration fixes of 2026-11-29 (proposed, the owner approved a staged rollout, which is rollout and not compatibility): a requirement that tightens a rank-0 code ships as a new code in rollout instead. acceptance.independence_missing enters engineRollouts at warn since v0.13 (enforce-new from v0.14) rather than risk.acceptance_unrecorded asking for independence at once; a value check of a field that is new in the release (acceptedBy independence and revision, actor kind) needs no rollout, since no released model writes the field.
+
+[[ADR-EMG-212]]
+== ADR-EMG-212: A model document may be split over files, listed as paths or globs and read as one document
+
+Status:: proposed
+Date:: 2026-11-27
+
+=== Context
+
+Parallel agents append to the same few model files, and line merges of those files corrupted the model four times (retro A1/A2;
+a workflow study recommends that "the model is sharded into one file per unit or service, loaded as one document,
+with a normalize check that proves a split loses nothing"). documents.<kind> of engmod.yml named one file per document, and a
+second path to a document (--requirements, --design, requirementsPath, designPath, removed by the first commit of this change)
+could only ever name one file of it. Owner decision, 2026-11-27: no backwards compatibility; work autonomously without questions and record
+open points for later. Recommended by the implementing agent, to be accepted by the owner.
+
+=== Decision
+
+(1) documents.<kind> is a list of paths or globs relative to the manifest directory, the one shape: a document in one file is a
+list of one path, and a manifest that writes a single path is refused with the fix "write <kind>: [<path>]". A glob uses * ? [ ]
+within one path segment; ** is refused, so a glob never reaches into an unrelated tree. An entry that is absolute, leaves the
+directory or matches no file, and a file that two entries list, are load errors. (2) The files are read in list order, sorted within
+one glob. Every file declares schemaVersion. Their top-level mappings merge key by key and their lists concatenate; a key whose value
+is not a mapping or a list in both files is set in one file only, and an id is defined in one file only in a list the files share;
+both are errors naming file:line:column of both places. The merged document is validated against the CUE schema once, each file
+keeping its own positions, and decoded strictly. (3) One representation in code: Bundle.Sources (DocumentSources) records the files
+of each document and the file, line and local YAML path of every stable ID, key and list item; the Bundle path fields of the
+documents are removed, not kept beside it. (4) Diagnostics and tools name the file: CUE errors carry the file, model.diagnose takes
+a file path and attributes each diagnostic by stable ID or merged path, link diagnostics name the link file, and the authoring
+contract (v9) lists the files of each document. (5) Write-back: an edit goes to the file that defines the stable ID. A new entity
+goes into the file the change names (file: of a requirements delta, a file path as a tool's document), else into the first file that
+defines an entity of its owning unit (the first appliesTo of a requirement; the owning unit of a link's parent requirement), and a
+document of one file takes it there. A split document with no entity of the unit asks for the file: the tool never guesses where a
+new unit goes. (6) A model read at a git revision matches the entries against the tree of the revision; a revision committed before
+the lists names one path per document and is read as a list of that path, only there and for a published dependency (as the
+retired state vocabulary is stripped only there, ADR-EMG-077; amended on 2026-11-29: a published dependency is immutable too). (7) engws normalize proves a split lossless: the canonical form is the manifest without documents and
+every document merged, as plain data with schemaVersion dropped and the lists the files share sorted by id; --ref REF compares it
+with the revision before the split, --against with another manifest, and --merged-out writes the merged model. A split --by unit
+command is not provided (not cheap to make correct for every kind; moving items by hand and normalize --ref is the proof).
+
+=== Consequences
+
+- BREAKING for every model: documents.<kind>: model/x.yml becomes documents.<kind>: [model/x.yml]. Every example and fixture of this repository is converted; engineering-flow and engineering-tool convert their manifests, templates and check tool when they move their engine pin.
+- BREAKING Go API: Bundle.ArchitecturePath, RequirementsPath, DesignPath, ReqLinksPath and the other document path fields are gone; callers use Bundle.Sources.Files(kind) and Bundle.Sources.EntityFile(kind, id). DocumentReferences fields are []string. RequirementsDeltaResult.YAML is replaced by Files, one entry per changed requirements file, and the change lock is .requirements.engchange.lock in the model root.
+- A team can split a document by unit (model/requirements/<unit>.yml) when it wants; parallel streams then append to different files, so their merges no longer interleave in one list.
+- REQ-EMG-212 to REQ-EMG-217 are the rule; REQ-EMG-219 is left unused.
+- Integration fixes of 2026-11-29 (proposed): a published dependency manifest is immutable data, so the composition (module cache, OCI fetch) reads every published dependency with LoadPublishedBundle through DocumentListManifest, permanently, and confines its one-path entries like list entries (REQ-EMG-243); only the project's own manifest is refused in the one-path form. A document file that resolves outside the model root through a symlink is a load error (REQ-EMG-245).
+- Amended on 2026-11-30 (proposed): a dependency that a workspace replacement provides is a local checkout under development, not a published version, so it is loaded strictly like the project's own model and a one-path manifest there fails with the fix (REQ-EMG-248); the confinement still reads every dependency manifest in both forms, so it checks a one-path entry before the loader refuses it.
+- Upgrade order (2026-11-30): an engine before this change reads only the one-path form, so it cannot read a dependency release whose manifest writes lists. A consumer moves its engine pin to the release that carries this change before, or together with, its move to a dependency release published in list form; a dependency that converts its manifest publishes that release only for consumers on the new engine, or keeps the release that its old consumers pin. A consumer on the old engine that moves to such a release fails to load the dependency.
+
+[[ADR-EMG-218]]
+== ADR-EMG-218: Removed fields are only fields the schema does not define
+
+Status:: proposed
+Date:: 2026-11-27
+
+=== Context
+
+pinned.fingerprint, contract ref, composition.allocations (ADR-EMG-075, ADR-EMG-078) still decoded only so that validation could
+report model.pinned_fingerprint_removed, model.provides_ref_removed and model.allocations_removed with a remedy, and the loader
+turned behavior.states, transitions_to and triggered_by into a message of its own (ADR-EMG-038). The owner approved deleting these
+shims (no backwards compatibility, owner decision, 2026-11-27); the models of engineering-model-go, engineering-flow and engineering-tool use
+none of the fields. Recommended by the implementing agent, to be accepted by the owner.
+
+=== Decision
+
+(1) The fields leave the CUE schema and the Go types (ReqLinkPin.Fingerprint, ContractEntry.Ref, InputComposition.Allocations,
+CompositionModel.Allocations, the Allocation type and its facade alias), with removed_fields.go, its three codes and their remedies.
+A model that writes one fails the load with the schema error of any unknown field, field not allowed at the file and line. (2) The
+reject path of the retired state vocabulary goes: the schema refuses it like any other field or value, and an authored mapping of a
+retired type is model.unknown_mapping_type. (3) StripLegacyStateVocabulary stays: the contract of a model committed before v0.11.0 is
+still read at a git revision (release-check, contract-diff, model-diff, normalize --ref). (4) The State alias and the semantic
+projections of the old vocabulary are not touched here (another change).
+
+=== Consequences
+
+- REQ-EMG-184 is retired and REQ-EMG-218 replaces it; REQ-EMG-139, REQ-EMG-187 and REQ-EMG-093 name the schema error instead of the removed codes.
+- A model that still writes a removed field gets a plain schema error with no remedy line; the README migration table keeps the old fix for one release note.
+
+[[ADR-EMG-230]]
+== ADR-EMG-230: Decisions, risks and threat scenarios share one acceptance record tied to a person, an independence and a revision
+
+Status:: proposed
+Date:: 2026-11-28
+
+=== Context
+
+The owner approved a proposal whose first item is approval records tied to a revision, and decided that the owner
+takes the risk decisions on blocking findings, such as a missing review (owner decision, 2026-11-27). Until now only risks and threat scenarios had acceptedBy
+(actor, date, statement, decisionRef: REQ-EMG-085, REQ-EMG-116); an accepted tier or information class decision recorded no one,
+nothing said how independent the acceptance was of the author, nothing tied it to the revision it was given for, and an AI model
+id could be written as the actor. engineering-flow writes approval lines in the form `Approval: <scope> · role <role> · by <@login
+| model id> · on <tree hash | head SHA> · evidence <…> · independence <author | same-model | other-model | other-person>`, where a
+model id may be by only for a review scope, never for merge, risk or acceptance. Owner decision, 2026-11-27, also: no
+backwards compatibility; work autonomously without questions and record open points for later. Recommended by the implementing agent, to
+be accepted by the owner.
+
+=== Decision
+
+(1) model.AcceptanceRecord is the one record type of every acceptance: the acceptedBy of a decision (new), a risk and a threat
+scenario (REQ-EMG-230). It gains role (the RAPID or life-cycle role, optional), revision (the full 40 or 64 hexadecimal git commit
+or tree SHA it applies to, optional except for a block acceptance) and independence (REQ-EMG-231).
+(2) independence is required and takes the values of a person on the approval line: author or other-person (amended by
+ADR-EMG-238: the review values same-model and other-model describe a check by an AI model and are no acceptance). Required,
+because a reader of the record judges it by its independence and a record without it cannot be judged; no default, because a
+default would claim an independence nobody stated. Every existing accepted record has to add it (no backwards compatibility);
+a missing one is acceptance.independence_missing, in rollout at warn in v0.13 and enforce-new from v0.14 (ADR-EMG-095).
+(3) An accepted DEC-TIER-* or DEC-INFO-CLASS decision without a complete record is decision.acceptance_unrecorded, a warning in
+v0.13 (REQ-EMG-232): the rule is at warn in the rollout table and at enforce-new from v0.14; lifecycle.raise can raise it today.
+(4) The actor is a person: an ACT-* actor of the model, an @login or a name. An actor that names an AI model, a provider/model
+form, a bot account, an engineering-flow agent or an AI agent actor is acceptance.actor_not_person, a rank-0 error at every tier
+(REQ-EMG-233): an agent never accepts on the owner's behalf, and a model's check is recorded as a review.
+(5) A risk accepts blocking findings with acceptsFindings (codes) for the one revision in acceptedBy.revision, then required
+(REQ-EMG-234). The existing risk acceptance said who and when but neither which block nor which revision, so this is the smallest
+addition; the engine does not interpret the codes. acceptsFindings is a record after the fact (amended by ADR-EMG-238): the owner
+accepted the block where it was raised, revision is the head they accepted and the review of the change that adds the record is the
+evidence. It is not an input a gate reads to clear a block on the revision it evaluates.
+(6) MCP model.entity returns decisions with their record (REQ-EMG-235); the decision records and the architecture document show
+the records (REQ-EMG-236).
+(7) With this change the remaining compatibility shims named in the plan are removed (REQ-EMG-237): the State alias, the engws bump
+warning for an engine pinned below v0.10.0 and the comments about a deprecated contract ref.
+
+=== Consequences
+
+- Breaking for every model with an accepted risk or threat scenario: its acceptedBy needs independence (acceptance.independence_missing, a warning in v0.13 and an error at enforce-new from v0.14; amended by the integration fixes of 2026-11-29, which kept the rank-0 risk.acceptance_unrecorded at actor, date, statement or decisionRef). Callers of engmodel.State use engmodel.MachineState; BumpResult has no Warnings field.
+- A consumer may record the acceptance of a tier decision when a person answers the tier question (their @login, the date, their own words, independence author), and may record after the merge an owner's acceptance of a block as an accepted risk with acceptsFindings and the accepted head as revision. The engine checks such records; it writes none, and its model.patch refuses to write one (ADR-EMG-238).
+- This repository's own DEC-TIER-OPERATIONAL has no acceptedBy, so its model check reports decision.acceptance_unrecorded until the owner records their acceptance; an agent does not write it for them.
+- The independence of an acceptance is the person values of the approval line (author, other-person); a change to the person values of one is a change to both, and the review values (same-model, other-model) are refused in an acceptance (ADR-EMG-238).
+- The authoring contract is engineering-model.authoring.v9: the integration of 2026-11-27 bumps it once from v8 for ADR-EMG-212, ADR-EMG-218, ADR-EMG-095 and this decision (independence becomes required), and AuthoringContractVersion and the CHANGELOG list every change of v9.
+
+[[ADR-EMG-238]]
+== ADR-EMG-238: An acceptance is a person's own record, which no tool writes and which counts only when it can be relied on
+
+Status:: proposed
+Date:: 2026-11-29
+
+=== Context
+
+The reviews of the integration of 2026-11-27 found that the acceptance records of ADR-EMG-230 could be written or counted in ways
+no person gave: model.patch, the writing MCP tool, could set acceptedBy or an accepted status (its README example set
+acceptedBy.statement); a person's record could carry the review values same-model and other-model; the agent check missed an
+agent login written with @, bot and agent logins, newer model names and ACT-* actors that are agents by what the model says of
+them; Resolves counted a record whose decisionRef named any accepted decision, one with acceptsFindings and no revision and one
+by another actor than the risk owner; and the engine texts described acceptsFindings as an input of a pull request gate, which
+can never name the head it is evaluated on. Owner decision, 2026-11-27: the owner takes the risk decisions on blocking
+findings, such as a missing review; no backwards compatibility; work autonomously without questions and record open points
+for later. Recommended by the implementing agent, to be accepted by the owner.
+
+=== Decision
+
+(1) No tool records an acceptance: model.patch refuses a set, append or remove under acceptedBy, a value that carries an
+acceptedBy, and status accepted or response accept at any depth of a field path or a value, on any entity (amended on
+2026-11-30: the loaded model may predate the document on disk, so the check does not ask the kind of the entity; REQ-EMG-242);
+unset stays allowed.
+(2) The independence of an acceptance is a person's: author or other-person; same-model and other-model are
+model.invalid_acceptance in an acceptance (REQ-EMG-239).
+(3) An actor is judged by its form and by the model: @ is stripped before the agent-name lookup, an @login or ACT-* ID with a bot
+or agent word, newer model and assistant names and o-series ids are no person, and an architecture actor takes an optional kind
+(person, agent, system) of which agent and system never accept; a kind can only make an actor less a person (REQ-EMG-240).
+Names that are also people's names (Devin, Kimi) count only in a compound written without spaces.
+(4) Resolves takes the risk: the record is complete and resolves, a risk with acceptsFindings has a revision, a risk with an owner
+was accepted by the owner, and a decisionRef counts only through a decision whose own acceptedBy resolves, a cycle resolving
+nothing (REQ-EMG-241).
+(5) acceptsFindings is only the record, written after the merge, of an owner's acceptance given where the block was raised: the
+revision is the accepted head and the review of the change that adds it is the evidence. No engine text describes it as a gate
+input, and the engine names no consumer that writes or reads it.
+
+=== Consequences
+
+- A tool or agent that wants an acceptance asks the person, who writes it in the model; the review of that change is the evidence. Removing a record stays possible through model.patch.
+- Breaking for a model whose accepted risk names an owner but was accepted by another actor, or accepts through a decisionRef to a decision without its own acceptedBy: the Gemara policy, the accepted scopes and the accepted dependencies no longer count it (risk.acceptance_not_owner stays a warning). Record the owner's acceptance, or the decision's acceptedBy.
+- Homoglyphs and other impersonating spellings are not normalised: that needs a Unicode normalisation dependency, which is for the owner to decide; the reviewer of the change that adds the record remains the control.
+- This repository marks ACT-AI-AGENT kind agent, ACT-CI-PIPELINE and ACT-GO-CONSUMER kind system and its engineers kind person.
+
 [[DEC-CODE-EXEMPT-MODEL-ONLY]]
 == DEC-CODE-EXEMPT-MODEL-ONLY: Eight machine elements are model-only and have no code site, so they are exempt from element to code coverage
 
@@ -2912,6 +3155,34 @@ is excluded from the scan, not baselined.
 
 - Baselined findings are neither errors nor counted by the gate but still count toward the score.
 - Paying the debt down is done by fixing the code and rewriting the baseline; reversing the decision makes every listed finding an error again.
+
+[[DEC-HEALTH-HUMAN-REVIEW-2026-11-27]]
+== DEC-HEALTH-HUMAN-REVIEW-2026-11-27: The requirements of the integration of 2026-11-27 stay implemented, deferred by one POA&M item, until a person reviews them
+
+Status:: accepted
+Date:: 2026-11-29
+
+=== Context
+
+REQ-EMG-212 to REQ-EMG-218, REQ-EMG-220 to REQ-EMG-225 and REQ-EMG-230 to REQ-EMG-237 had been set verified by AI agents, and
+REQ-EMG-238 to REQ-EMG-249 are new. A requirement is never verified without a person's review; an AI review does not count as
+one. At the operational tier a requirement that is not verified is lifecycle.requirement_unverified, an error, so the model check
+fails unless a POA&M item defers it. The new item POAM-HUMAN-REVIEW-2026-11-27 grows the deferred set against the base revision,
+which enghealth check reports as health.policy_weakened until health.policyDecision names an accepted decision that records it.
+Owner decision, 2026-11-27: work autonomously without questions and record open points for later; the owner takes the
+risk decisions on blocking findings, such as a missing review. Recommended by the implementing agent, to be accepted by the owner.
+
+=== Decision
+
+The 33 requirements stay implemented and POAM-HUMAN-REVIEW-2026-11-27 (due 2027-01-31, with a reason) defers their
+lifecycle.requirement_unverified until a person reviews the change and records verified. When the owner accepts this decision,
+health.policyDecision of engmod.yml names it, which records the growth of the deferred set for enghealth check.
+
+=== Consequences
+
+- The owner accepted this decision on 2026-11-30, verbatim: "1) accept" (in answer to: accept the two health decisions, DEC-HEALTH-HUMAN-REVIEW-2026-11-27 and DEC-HEALTH-STIG-INIT-ASSISTANT-JOURNEYS-DEFERRALS).
+- Until the owner accepts this decision and engmod.yml names it in health.policyDecision, enghealth check against a base without the item fails with health.policy_weakened (the model check itself passes); an agent does not accept it.
+- Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.
 
 [[DEC-TIER-OPERATIONAL]]
 == DEC-TIER-OPERATIONAL: engineering-model-go runs at the operational tier with the foundation bundle

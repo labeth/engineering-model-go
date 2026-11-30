@@ -142,62 +142,122 @@ func closedRequirementStatus(status string) bool {
 }
 
 // poamDiagnostics checks the POA&M items independently of the lifecycle
-// block: a defers entry that names a rank-0 or non-deferrable code, or a
-// family pattern that would cover one (lifecycle.poam_defers_core, an
-// error), and an open item past its dueDate at asOf (lifecycle.poam_overdue:
-// an error at tier product and operational, a warning below and without a
-// tier). An overdue item defers nothing (ApplyTierPolicyAt). The zero asOf
-// reports no overdue item.
-// TRLC-LINKS: REQ-EMG-129
+// block. The defers entries are the baseline of accepted existing findings
+// (ADR-EMG-095): each names exact findings, has a reason and expires. It
+// reports a defers entry that names a rank-0 or non-deferrable code
+// (lifecycle.poam_defers_core) and one with a code pattern or without a path
+// or ref, which names a rule instead of findings (lifecycle.poam_defers_pattern,
+// in rollout: honoured as before while at warn, deferring nothing once
+// enforced); an open item
+// past its dueDate at asOf (lifecycle.poam_overdue: an error at every tier
+// when it defers findings, else an error at tier product and operational and
+// a warning below and without a tier); and an item with defers and no
+// dueDate (lifecycle.poam_defers_undated) or no reason
+// (lifecycle.poam_defers_unreasoned), both in rollout. An overdue item defers
+// nothing (ApplyTierPolicyAt). The zero asOf reports no overdue item.
+// TRLC-LINKS: REQ-EMG-129, REQ-EMG-223, REQ-EMG-224, REQ-EMG-246
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func poamDiagnostics(b model.Bundle, asOf time.Time) []Diagnostic {
 	var diags []Diagnostic
-	overdue := poamOverdueSeverity(b)
 	for i, p := range b.Architecture.AuthoredArchitecture.POAMItems {
 		item := activePoamItem{index: i, item: p}
-		diags = append(diags, poamDefersCoreDiagnostics(item)...)
+		diags = append(diags, poamDefersEntryDiagnostics(item)...)
 		if poamOverdue(p, asOf) {
-			diags = append(diags, poamOverdueDiagnostic(item, overdue, asOf))
+			diags = append(diags, poamOverdueDiagnostic(item, poamOverdueSeverity(b, p), asOf))
 		}
+		diags = append(diags, poamIncompleteDiagnostics(item)...)
 	}
 	return diags
 }
 
-// poamOverdueSeverity is the severity of lifecycle.poam_overdue: an error at
-// tier product and operational, a warning below and without a tier.
-// TRLC-LINKS: REQ-EMG-129
+// poamOverdueSeverity is the severity of lifecycle.poam_overdue for an item: an
+// error at every tier when it defers findings (an expired baseline entry), else
+// an error at tier product and operational and a warning below and without a
+// tier.
+// TRLC-LINKS: REQ-EMG-129, REQ-EMG-223
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
-func poamOverdueSeverity(b model.Bundle) Severity {
+func poamOverdueSeverity(b model.Bundle, p model.POAMItem) Severity {
+	if len(p.Defers) > 0 {
+		return SeverityError
+	}
 	if _, rank, ok := EffectiveTier(b); ok && rank >= model.TierRank(model.TierProduct) {
 		return SeverityError
 	}
 	return SeverityWarning
 }
 
-// poamDefersCoreDiagnostics reports each defers entry of an item that names
-// or would cover a protected code (lifecycle.poam_defers_core).
-// TRLC-LINKS: REQ-EMG-129
+// poamIncompleteDiagnostics reports an open item with defers that has no dueDate
+// (lifecycle.poam_defers_undated: its defers would never expire) or no reason
+// (lifecycle.poam_defers_unreasoned: nothing says why the findings are
+// accepted).
+// TRLC-LINKS: REQ-EMG-224
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
-func poamDefersCoreDiagnostics(item activePoamItem) []Diagnostic {
+func poamIncompleteDiagnostics(item activePoamItem) []Diagnostic {
+	if len(item.item.Defers) == 0 || poamCompleted(item.item) {
+		return nil
+	}
+	var diags []Diagnostic
+	path := fmt.Sprintf("authoredArchitecture.poamItems[%d]", item.index)
+	if strings.TrimSpace(item.item.DueDate) == "" {
+		diags = append(diags, Diagnostic{Code: "lifecycle.poam_defers_undated", Severity: SeverityError, Path: path + ".dueDate",
+			Message: fmt.Sprintf("POA&M item %q defers findings but has no dueDate, so its defers never expire: set the date by which the deferred findings are fixed", item.item.ID)})
+	}
+	if strings.TrimSpace(item.item.Reason) == "" {
+		diags = append(diags, Diagnostic{Code: "lifecycle.poam_defers_unreasoned", Severity: SeverityError, Path: path + ".reason",
+			Message: fmt.Sprintf("POA&M item %q defers findings but has no reason: say why the deferred findings are accepted until the dueDate", item.item.ID)})
+	}
+	return diags
+}
+
+// poamDefersEntryDiagnostics reports each defers entry of an item that names a
+// protected code (lifecycle.poam_defers_core) or that names a rule instead of
+// findings: a code pattern or no path or ref (lifecycle.poam_defers_pattern).
+// TRLC-LINKS: REQ-EMG-129, REQ-EMG-223, REQ-EMG-246
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func poamDefersEntryDiagnostics(item activePoamItem) []Diagnostic {
 	var diags []Diagnostic
 	for j, d := range item.item.Defers {
 		code := strings.TrimSpace(d.Code)
 		if code == "" {
 			continue
 		}
-		covered := deferCoverage(code)
-		if covered == "" {
-			continue
+		if diag, ok := poamDeferEntryDiagnostic(item, j, code); ok {
+			diags = append(diags, diag)
 		}
-		diags = append(diags, Diagnostic{Code: "lifecycle.poam_defers_core", Severity: SeverityError,
-			Path:    fmt.Sprintf("authoredArchitecture.poamItems[%d].defers[%d].code", item.index, j),
-			Message: fmt.Sprintf("POA&M item %q defers %q, which covers %s that holds at every tier and cannot be deferred; fix the finding instead", item.item.ID, code, covered)})
 	}
 	return diags
 }
 
+// poamDeferEntryDiagnostic is the diagnostic of the j-th defers entry of an
+// item, with the trimmed code, if any: a protected exact code is
+// lifecycle.poam_defers_core, a pattern or an entry without a location
+// lifecycle.poam_defers_pattern.
+// TRLC-LINKS: REQ-EMG-129, REQ-EMG-223, REQ-EMG-246
+func poamDeferEntryDiagnostic(item activePoamItem, j int, code string) (Diagnostic, bool) {
+	if covered := deferCoverage(code); covered != "" && !strings.Contains(code, "*") {
+		return Diagnostic{Code: "lifecycle.poam_defers_core", Severity: SeverityError,
+			Path:    fmt.Sprintf("authoredArchitecture.poamItems[%d].defers[%d].code", item.index, j),
+			Message: fmt.Sprintf("POA&M item %q defers %q, which is %s that holds at every tier and cannot be deferred; fix the finding instead", item.item.ID, code, covered)}, true
+	}
+	if !scoped(item.item.Defers[j]) {
+		return patternDeferDiagnostic(item, j), true
+	}
+	return Diagnostic{}, false
+}
+
+// patternDeferDiagnostic is the lifecycle.poam_defers_pattern diagnostic of
+// the j-th defers entry of an item when it has a code pattern or no location.
+// TRLC-LINKS: REQ-EMG-223, REQ-EMG-246
+func patternDeferDiagnostic(p activePoamItem, j int) Diagnostic {
+	d := p.item.Defers[j]
+	return Diagnostic{Code: patternDefersCode, Severity: SeverityError,
+		Path: fmt.Sprintf("authoredArchitecture.poamItems[%d].defers[%d]", p.index, j),
+		Message: fmt.Sprintf("POA&M item %q defers %q%s, which names a rule, not findings: write one entry per finding with the exact code and a path (the stable location) or a ref; a code pattern or a code-wide entry defers as before only while %s is at warn (v0.13) and defers nothing once it is enforced (v0.14)",
+			p.item.ID, d.Code, deferTarget(d), patternDefersCode)}
+}
+
 // poamOverdueDiagnostic is the lifecycle.poam_overdue diagnostic of an item.
-// TRLC-LINKS: REQ-EMG-129
+// TRLC-LINKS: REQ-EMG-129, REQ-EMG-223
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func poamOverdueDiagnostic(item activePoamItem, severity Severity, asOf time.Time) Diagnostic {
 	return Diagnostic{Code: "lifecycle.poam_overdue", Severity: severity,
@@ -208,14 +268,16 @@ func poamOverdueDiagnostic(item activePoamItem, severity Severity, asOf time.Tim
 
 // UnusedDefers returns lifecycle.poam_defers_unused for each defers entry of
 // an honoured POA&M item (open, milestone tier:<project tier>, not overdue)
-// that matches none of diags: a stale positional path, a ref to a requirement
-// that does not exist, or a finding that was fixed. It is a warning at every
-// tier and an error at operational, where an entry that covers nothing is a
-// defer waiting to hide the next finding at that path. Pass the merged list
-// of every diagnostic source (Bundle, trace, health, verification): an entry
-// is unused only against the complete list. Bundle itself reports the
-// lifecycle.* entries, whose diagnostics it alone emits.
-// TRLC-LINKS: REQ-EMG-129
+// that matches none of diags: a path or ref that names no finding any more, or
+// a finding that was fixed. It is an error at every tier: the defers entries
+// are the baseline of accepted existing findings, and an entry that covers
+// nothing has to be removed, so the deferred set can only shrink
+// (ADR-EMG-095). Pass the merged list of every diagnostic source of a
+// complete check (Bundle, lint, composition, code scan and trace, as engws
+// check and the check tool of engineering-flow gather it): an entry is unused
+// only against the complete list. Bundle itself reports the lifecycle.*
+// entries, whose diagnostics it alone emits.
+// TRLC-LINKS: REQ-EMG-129, REQ-EMG-223
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func UnusedDefers(b model.Bundle, diags []Diagnostic) []Diagnostic {
 	return unusedDefers(b, diags, deferScope{asOf: AsOf(), inScope: func(string) bool { return true }})
@@ -229,16 +291,13 @@ type deferScope struct {
 
 // unusedDefers is UnusedDefers at a date, limited to the entries whose code
 // pattern in scope accepts.
-// TRLC-LINKS: REQ-EMG-129
+// TRLC-LINKS: REQ-EMG-129, REQ-EMG-223
 func unusedDefers(b model.Bundle, diags []Diagnostic, scope deferScope) []Diagnostic {
-	tier, rank, ok := EffectiveTier(b)
+	tier, _, ok := EffectiveTier(b)
 	if !ok {
 		return nil
 	}
-	run := unusedDeferRun{b: b, diags: diags, scope: scope, severity: SeverityWarning}
-	if rank == model.TierRank(model.TierOperational) {
-		run.severity = SeverityError
-	}
+	run := unusedDeferRun{diags: diags, scope: scope, match: newDeferMatcher(b, rolloutIndex(nil))}
 	var out []Diagnostic
 	for _, p := range activePoamItems(b, tier, scope.asOf) {
 		out = append(out, run.item(p)...)
@@ -248,30 +307,29 @@ func unusedDefers(b model.Bundle, diags []Diagnostic, scope deferScope) []Diagno
 
 // unusedDeferRun is the context unusedDefers applies to each honoured item.
 type unusedDeferRun struct {
-	b        model.Bundle
-	diags    []Diagnostic
-	scope    deferScope
-	severity Severity
+	diags []Diagnostic
+	scope deferScope
+	match *deferMatcher
 }
 
 // item reports the in-scope defers entries of an item that match no
-// diagnostic.
-// TRLC-LINKS: REQ-EMG-129
+// diagnostic; poamDiagnostics reports an entry that is not scoped.
+// TRLC-LINKS: REQ-EMG-129, REQ-EMG-223
 func (r unusedDeferRun) item(p activePoamItem) []Diagnostic {
 	var out []Diagnostic
 	for j, d := range p.item.Defers {
-		if r.scope.inScope(strings.TrimSpace(d.Code)) && !r.used(d) {
-			out = append(out, unusedDeferDiagnostic(p, j, r.severity))
+		if scoped(d) && r.scope.inScope(strings.TrimSpace(d.Code)) && !r.used(d) {
+			out = append(out, unusedDeferDiagnostic(p, j))
 		}
 	}
 	return out
 }
 
 // used reports whether a defers entry matches some diagnostic.
-// TRLC-LINKS: REQ-EMG-129
+// TRLC-LINKS: REQ-EMG-129, REQ-EMG-223
 func (r unusedDeferRun) used(d model.POAMDefer) bool {
 	for _, x := range r.diags {
-		if deferMatches(r.b, d, x) {
+		if r.match.matches(d, x) {
 			return true
 		}
 	}
@@ -281,11 +339,11 @@ func (r unusedDeferRun) used(d model.POAMDefer) bool {
 // unusedDeferDiagnostic is the lifecycle.poam_defers_unused diagnostic of
 // the j-th defers entry of an item.
 // TRLC-LINKS: REQ-EMG-129
-func unusedDeferDiagnostic(p activePoamItem, j int, severity Severity) Diagnostic {
+func unusedDeferDiagnostic(p activePoamItem, j int) Diagnostic {
 	d := p.item.Defers[j]
-	return Diagnostic{Code: "lifecycle.poam_defers_unused", Severity: severity,
+	return Diagnostic{Code: "lifecycle.poam_defers_unused", Severity: SeverityError,
 		Path: fmt.Sprintf("authoredArchitecture.poamItems[%d].defers[%d]", p.index, j),
-		Message: fmt.Sprintf("POA&M item %q defers %q%s but no diagnostic matches it: remove the entry, or name the finding by ref: <requirement ID> instead of a positional path",
+		Message: fmt.Sprintf("POA&M item %q defers %q%s but no diagnostic matches it: remove the entry, or name the finding by its stable location (path) or by ref: <ID> of the requirement or other item it is at",
 			p.item.ID, d.Code, deferTarget(d))}
 }
 
@@ -302,39 +360,19 @@ func deferTarget(d model.POAMDefer) string {
 	return parts
 }
 
-// deferCoverage says which protected code a defers code (exact or family.*)
-// names or would cover: a rank-0 core pattern or a non-deferrable code. It
-// returns "" for a code a POA&M item may defer, such as the exact
-// health.complex_method or lifecycle.requirement_unverified. A wildcard is
-// rejected when any protected code starts with its prefix.
+// deferCoverage says which protected code an exact defers code is: one that
+// a rank-0 core pattern matches or a non-deferrable code. It returns "" for a
+// code a POA&M item may defer, such as health.complex_method or
+// lifecycle.requirement_unverified.
 // TRLC-LINKS: REQ-EMG-129
 func deferCoverage(code string) string {
-	if covered := coreCoverage(code); covered != "" {
-		return covered
-	}
-	return nonDeferrableCoverage(code)
-}
-
-// coreCoverage names the rank-0 core pattern a defers code names or covers.
-// TRLC-LINKS: REQ-EMG-129
-func coreCoverage(code string) string {
-	prefix, wildcard := strings.CutSuffix(code, "*")
 	for _, p := range coreCodes {
-		if matchCodePattern(p, code) || (wildcard && strings.HasPrefix(strings.TrimSuffix(p, "*"), prefix)) {
+		if matchCodePattern(p, code) {
 			return fmt.Sprintf("the core code %s", p)
 		}
 	}
-	return ""
-}
-
-// nonDeferrableCoverage names the non-deferrable code a defers code names or
-// covers.
-// TRLC-LINKS: REQ-EMG-129
-func nonDeferrableCoverage(code string) string {
-	for _, c := range nonDeferrable {
-		if matchCodePattern(code, c) {
-			return fmt.Sprintf("the non-deferrable code %s", c)
-		}
+	if IsNonDeferrable(code) {
+		return fmt.Sprintf("the non-deferrable code %s", code)
 	}
 	return ""
 }
@@ -481,7 +519,7 @@ func acceptedRiskValues(b model.Bundle, field func(model.Risk) []string) map[str
 	refs := NewAcceptanceRefs(b)
 	out := map[string]bool{}
 	for _, r := range b.Architecture.AuthoredArchitecture.Risks {
-		if strings.Contains(r.ID, "::") || !riskRecordedAccepted(r) || !refs.Resolves(r.AcceptedBy) {
+		if strings.Contains(r.ID, "::") || !riskRecordedAccepted(r) || !refs.Resolves(r) {
 			continue
 		}
 		for _, v := range field(r) {

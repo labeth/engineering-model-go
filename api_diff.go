@@ -174,15 +174,9 @@ func traceAtRef(repo, ref string) (TraceMatrix, error) {
 	return traceOfDir(dir)
 }
 
-// traceOfDir is the trace matrix of the module checked out in dir, the requirements document being the one the
-// manifest names.
+// traceOfDir is the trace matrix of the module checked out in dir.
 // TRLC-LINKS: REQ-EMG-190
 func traceOfDir(dir string) (TraceMatrix, error) {
-	manifest := filepath.Join(dir, "engmod.yml")
-	b, err := LoadBundle(manifest)
-	if err != nil {
-		return TraceMatrix{}, err
-	}
-	m, _, err := BuildTraceMatrixFromFiles(manifest, b.RequirementsPath, dir)
+	m, _, err := BuildTraceMatrixFromFiles(filepath.Join(dir, "engmod.yml"), dir)
 	return m, err
 }

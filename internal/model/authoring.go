@@ -22,8 +22,17 @@ import (
 // codeCoverage.exempt, the requirements list of machine states, transitions
 // and events, the non-deferrable gate codes, the POA&M ref and overdue date,
 // the removed-field errors and the lock, check template and engine pin errors,
-// and removes the compatibility field.
-const AuthoringContractVersion = "engineering-model.authoring.v8"
+// and removes the compatibility field. v9 (ADR-EMG-212, ADR-EMG-218,
+// ADR-EMG-095) replaces the path of each document by its files (a document may
+// be split over several files), refuses the removed decode-only fields, and
+// adds rules.ruleRollouts (the maturity of the rules in rollout), the maturity
+// and location of a diagnostic in rollout, the stable-location path and
+// any-entity ref of a POA&M defers entry (exact code and a location, no
+// pattern), the POA&M reason, and lifecycle.poam_defers_undated and
+// lifecycle.poam_defers_unreasoned; and (ADR-EMG-230) adds the independence,
+// role and revision of acceptedBy, acceptedBy of a decision, acceptsFindings
+// of a risk, decision.acceptance_unrecorded and acceptance.actor_not_person.
+const AuthoringContractVersion = "engineering-model.authoring.v9"
 
 // AuthoringContract is compact machine context for editing the canonical YAML set.
 type AuthoringContract struct {
@@ -40,8 +49,10 @@ type AuthoringContract struct {
 }
 
 type AuthoringDocument struct {
-	Kind           string   `json:"kind"`
-	Path           string   `json:"path"`
+	Kind string `json:"kind"`
+	// Files are the files the document is read from, merged in this order
+	// (one file for the manifest).
+	Files          []string `json:"files"`
 	SchemaVersion  int      `json:"schemaVersion"`
 	SchemaPath     string   `json:"schemaPath"`
 	Required       bool     `json:"required"`
@@ -111,36 +122,59 @@ type DependencyGuide struct {
 	Rules                []string `json:"rules"`
 }
 
-// authoringDocuments lists the documents of the loaded bundle: the required
-// ones, then the optional aviation and reqLinks documents when present.
-// TRLC-LINKS: REQ-EMG-044, REQ-EMG-045, REQ-EMG-047, REQ-EMG-048, REQ-EMG-049, REQ-EMG-053, REQ-EMG-094, REQ-EMG-148
+// documentContract is the CUE schema file and the Go document type of a
+// document kind.
+type documentContract struct {
+	schema string
+	doc    any
+}
+
+// documentContracts are the contracts of the manifest and its document kinds.
+var documentContracts = map[string]documentContract{
+	"manifest": {"manifest.cue", ManifestDocument{}}, "catalog": {"catalog.cue", CatalogDocument{}},
+	"requirements": {"requirements.cue", RequirementsDocument{}}, "architecture": {"architecture.cue", ArchitectureInputDocument{}},
+	"behavior": {"behavior.cue", BehaviorDocument{}}, "assurance": {"assurance.cue", AssuranceDocument{}},
+	"compliance": {"compliance.cue", ComplianceDocument{}}, "views": {"views.cue", ViewsDocument{}},
+	"decisions": {"decisions.cue", DecisionsDocument{}}, "aviation": {"aviation.cue", AviationDocument{}},
+	"reqLinks": {"reqlinks.cue", ReqLinksDocument{}},
+}
+
+// authoringDocuments lists the manifest and the documents of the loaded
+// bundle in manifest order, each with the files it is read from.
+// TRLC-LINKS: REQ-EMG-044, REQ-EMG-045, REQ-EMG-047, REQ-EMG-048, REQ-EMG-049, REQ-EMG-053, REQ-EMG-094, REQ-EMG-148, REQ-EMG-214
 // ENGMODEL-LINKS: FU-MODEL-LOADER, FU-MCP-SERVER, DO-MODEL-AUTHORING-CONTRACT
 func authoringDocuments(bundle Bundle) []AuthoringDocument {
 	baseDir := filepath.Dir(bundle.ManifestPath)
-	relative := func(path string) string {
-		if rel, err := filepath.Rel(baseDir, path); err == nil {
-			return filepath.ToSlash(rel)
+	documents := []AuthoringDocument{authoringDocument("manifest", relativeFiles(baseDir, []string{bundle.ManifestPath}), bundle.Manifest.SchemaVersion)}
+	for _, kind := range DocumentKinds {
+		if bundle.Sources.Has(kind) {
+			documents = append(documents, authoringDocument(kind, relativeFiles(baseDir, bundle.Sources.Files(kind)), CurrentSchemaVersion))
 		}
-		return filepath.ToSlash(path)
-	}
-	documents := []AuthoringDocument{
-		{Kind: "manifest", Path: relative(bundle.ManifestPath), SchemaVersion: contractSchemaVersion(bundle.Manifest.SchemaVersion), SchemaPath: "internal/model/schema/manifest.cue", Required: true, TopLevelFields: yamlTopLevelFields(ManifestDocument{})},
-		{Kind: "catalog", Path: relative(bundle.CatalogPath), SchemaVersion: contractSchemaVersion(bundle.Catalog.SchemaVersion), SchemaPath: "internal/model/schema/catalog.cue", Required: true, TopLevelFields: yamlTopLevelFields(CatalogDocument{})},
-		{Kind: "requirements", Path: relative(bundle.RequirementsPath), SchemaVersion: contractSchemaVersion(bundle.Requirements.SchemaVersion), SchemaPath: "internal/model/schema/requirements.cue", Required: true, TopLevelFields: yamlTopLevelFields(RequirementsDocument{})},
-		{Kind: "architecture", Path: relative(bundle.ArchitecturePath), SchemaVersion: contractSchemaVersion(bundle.Architecture.SchemaVersion), SchemaPath: "internal/model/schema/architecture.cue", Required: true, TopLevelFields: yamlTopLevelFields(ArchitectureInputDocument{})},
-		{Kind: "behavior", Path: relative(bundle.BehaviorPath), SchemaVersion: contractSchemaVersion(bundle.Behavior.SchemaVersion), SchemaPath: "internal/model/schema/behavior.cue", Required: true, TopLevelFields: yamlTopLevelFields(BehaviorDocument{})},
-		{Kind: "assurance", Path: relative(bundle.AssurancePath), SchemaVersion: contractSchemaVersion(bundle.Assurance.SchemaVersion), SchemaPath: "internal/model/schema/assurance.cue", Required: true, TopLevelFields: yamlTopLevelFields(AssuranceDocument{})},
-		{Kind: "compliance", Path: relative(bundle.CompliancePath), SchemaVersion: contractSchemaVersion(bundle.Compliance.SchemaVersion), SchemaPath: "internal/model/schema/compliance.cue", Required: true, TopLevelFields: yamlTopLevelFields(ComplianceDocument{})},
-		{Kind: "views", Path: relative(bundle.ViewsPath), SchemaVersion: contractSchemaVersion(bundle.Views.SchemaVersion), SchemaPath: "internal/model/schema/views.cue", Required: true, TopLevelFields: yamlTopLevelFields(ViewsDocument{})},
-		{Kind: "decisions", Path: relative(bundle.DecisionsPath), SchemaVersion: contractSchemaVersion(bundle.Decisions.SchemaVersion), SchemaPath: "internal/model/schema/decisions.cue", Required: true, TopLevelFields: yamlTopLevelFields(DecisionsDocument{})},
-	}
-	if bundle.Aviation != nil {
-		documents = append(documents, AuthoringDocument{Kind: "aviation", Path: relative(bundle.AviationPath), SchemaVersion: contractSchemaVersion(bundle.Aviation.SchemaVersion), SchemaPath: "internal/model/schema/aviation.cue", Required: false, TopLevelFields: yamlTopLevelFields(AviationDocument{})})
-	}
-	if bundle.ReqLinksPath != "" {
-		documents = append(documents, AuthoringDocument{Kind: "reqLinks", Path: relative(bundle.ReqLinksPath), SchemaVersion: contractSchemaVersion(bundle.ReqLinks.SchemaVersion), SchemaPath: "internal/model/schema/reqlinks.cue", Required: false, TopLevelFields: yamlTopLevelFields(ReqLinksDocument{})})
 	}
 	return documents
+}
+
+// authoringDocument is the contract entry of one document kind.
+// TRLC-LINKS: REQ-EMG-044, REQ-EMG-045, REQ-EMG-214
+// ENGMODEL-LINKS: FU-MODEL-LOADER, DO-MODEL-AUTHORING-CONTRACT
+func authoringDocument(kind string, files []string, version int) AuthoringDocument {
+	contract := documentContracts[kind]
+	return AuthoringDocument{Kind: kind, Files: files, SchemaVersion: contractSchemaVersion(version),
+		SchemaPath: "internal/model/schema/" + contract.schema, Required: !optionalDocumentKinds[kind],
+		TopLevelFields: yamlTopLevelFields(contract.doc)}
+}
+
+// relativeFiles returns files as slash paths relative to baseDir.
+// TRLC-LINKS: REQ-EMG-214
+func relativeFiles(baseDir string, files []string) []string {
+	out := make([]string, 0, len(files))
+	for _, file := range files {
+		if rel, err := filepath.Rel(baseDir, file); err == nil {
+			file = rel
+		}
+		out = append(out, filepath.ToSlash(file))
+	}
+	return out
 }
 
 // BuildAuthoringContract describes the loaded input model without copying its domain graph.

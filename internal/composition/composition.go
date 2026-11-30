@@ -502,6 +502,9 @@ type systemRef struct {
 	dependency   string
 	publication  string
 	manifestPath string
+	// local is set for a dependency a workspace replacement provides: a
+	// checkout under development, read like the project's own model.
+	local bool
 }
 
 // resolvedSystem is a resolved system with the provenance, locks and
@@ -528,7 +531,7 @@ func (r *compositionResolver) resolveSystem(ref systemRef, ancestry map[string]b
 	ancestry[ref.manifestPath] = true
 	defer delete(ancestry, ref.manifestPath)
 
-	bundle, loadDiags := r.loadBundle(ref.manifestPath, root)
+	bundle, loadDiags := r.loadBundle(ref, root)
 	if loadDiags != nil {
 		return resolvedSystem{diags: loadDiags}
 	}
@@ -555,18 +558,27 @@ func (r *compositionResolver) resolveSystem(ref systemRef, ancestry map[string]b
 }
 
 // loadBundle loads the model of a system: the root system is the given bundle
-// when the resolver has one; a failure is the load_failed diagnostic.
-// TRLC-LINKS: REQ-EMG-016, REQ-EMG-018, REQ-EMG-035, REQ-EMG-036, REQ-EMG-047, REQ-EMG-048, REQ-EMG-049, REQ-EMG-051, REQ-EMG-067
+// when the resolver has one; a dependency from the module cache or a registry
+// is a published model, read with LoadPublishedCanonicalBundle (a released
+// manifest is immutable, so one written before documents were lists still
+// loads); a dependency a workspace replacement provides is a local checkout,
+// read strictly like the project's own model (REQ-EMG-248); a failure is the
+// load_failed diagnostic.
+// TRLC-LINKS: REQ-EMG-016, REQ-EMG-018, REQ-EMG-035, REQ-EMG-036, REQ-EMG-047, REQ-EMG-048, REQ-EMG-049, REQ-EMG-051, REQ-EMG-067, REQ-EMG-243, REQ-EMG-248
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, CTRL-MCP-PATH-BOUNDARY, DEP-LOCAL-WORKSPACE
-func (r *compositionResolver) loadBundle(manifestPath string, root bool) (model.Bundle, []validate.Diagnostic) {
+func (r *compositionResolver) loadBundle(ref systemRef, root bool) (model.Bundle, []validate.Diagnostic) {
 	if root && r.rootBundle != nil {
 		return *r.rootBundle, nil
 	}
-	canonical, err := model.LoadCanonicalBundle(manifestPath)
+	load := model.LoadCanonicalBundle
+	if !root && !ref.local {
+		load = model.LoadPublishedCanonicalBundle
+	}
+	canonical, err := load(ref.manifestPath)
 	if err != nil {
 		return model.Bundle{}, []validate.Diagnostic{{
 			Code: "composition.load_failed", Severity: validate.SeverityError,
-			Message: err.Error(), Path: manifestPath,
+			Message: err.Error(), Path: ref.manifestPath,
 		}}
 	}
 	return canonical.Documents(), nil
@@ -601,14 +613,15 @@ func (s *systemResolution) fail(code, message string) {
 
 // resolveSubsystem resolves the dependency a subsystem selects and adopts it
 // as a child of the system.
-// TRLC-LINKS: REQ-EMG-016, REQ-EMG-018, REQ-EMG-035, REQ-EMG-036, REQ-EMG-047, REQ-EMG-048, REQ-EMG-049, REQ-EMG-051, REQ-EMG-067
+// TRLC-LINKS: REQ-EMG-016, REQ-EMG-018, REQ-EMG-035, REQ-EMG-036, REQ-EMG-047, REQ-EMG-048, REQ-EMG-049, REQ-EMG-051, REQ-EMG-067, REQ-EMG-248
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, CTRL-MCP-PATH-BOUNDARY, DEP-LOCAL-WORKSPACE
 func (s *systemResolution) resolveSubsystem(sub model.Subsystem) {
 	located, ok := s.locate(sub)
 	if !ok {
 		return
 	}
-	child := s.resolver.resolveSystem(systemRef{subsystemID: sub.ID, dependency: sub.Dependency, publication: sub.Publication, manifestPath: located.manifest}, s.ancestry, false)
+	child := s.resolver.resolveSystem(systemRef{subsystemID: sub.ID, dependency: sub.Dependency, publication: sub.Publication,
+		manifestPath: located.manifest, local: s.resolver.replaced(located.dependency)}, s.ancestry, false)
 	s.out.diags = append(s.out.diags, child.diags...)
 	if child.system != nil {
 		s.adopt(sub, located, child)

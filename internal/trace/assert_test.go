@@ -63,7 +63,7 @@ func newTraceFixture(t *testing.T, files map[string]string) *traceFixture {
 	for name, text := range files {
 		testutil.WriteFile(t, filepath.Join(root, filepath.FromSlash(name)), text)
 	}
-	return &traceFixture{t: t, root: root, bundle: model.Bundle{ArchitecturePath: filepath.Join(root, "engmod.yml")}}
+	return &traceFixture{t: t, root: root, bundle: model.Bundle{ManifestPath: filepath.Join(root, "engmod.yml"), Manifest: model.ManifestDocument{SchemaVersion: model.CurrentSchemaVersion}}}
 }
 
 // infer infers the code and verification checks for requirements with the

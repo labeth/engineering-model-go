@@ -32,11 +32,11 @@ func LoadBundle(manifestPath string) (model.Bundle, error) {
 
 // WithCodeIndex attaches the lazily built CODE identifier index unless the bundle has one,
 // so bundles loaded by callers with model.LoadBundle resolve CODE references too. An
-// in-memory bundle without a manifest or architecture path has no module root and gets none.
+// in-memory bundle without a manifest path has no module root and gets none.
 // TRLC-LINKS: REQ-EMG-059
 // ENGMODEL-LINKS: FU-MODEL-LOADER, FU-CODEMAP-INFERENCE
 func WithCodeIndex(bundle model.Bundle) model.Bundle {
-	if bundle.CodeIndex != nil || (bundle.ManifestPath == "" && bundle.ArchitecturePath == "") {
+	if bundle.CodeIndex != nil || bundle.ManifestPath == "" {
 		return bundle
 	}
 	var once sync.Once

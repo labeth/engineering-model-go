@@ -51,14 +51,11 @@ type ReqLink struct {
 }
 
 // ReqLinkPin is what a link relies on: the dependency version it was
-// reviewed at. Fingerprint is removed (ADR-EMG-075): it still decodes only so
-// that validation reports model.pinned_fingerprint_removed with its remedy;
-// no other code reads or writes it.
-// TRLC-LINKS: REQ-EMG-094, REQ-EMG-118, REQ-EMG-184
+// reviewed at.
+// TRLC-LINKS: REQ-EMG-094, REQ-EMG-118
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type ReqLinkPin struct {
-	Version     string `yaml:"version"`
-	Fingerprint string `yaml:"fingerprint,omitempty"`
+	Version string `yaml:"version"`
 }
 
 // RequirementLinkMode returns the effective requirement link strictness of a

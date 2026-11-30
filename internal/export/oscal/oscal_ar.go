@@ -18,7 +18,6 @@ import (
 // ENGMODEL-LINKS: FU-OSCAL-EXPORTER, CTRL-TRACEABILITY-COVERAGE
 type AROptions struct {
 	AssessmentPlanHref string
-	RequirementsPath   string
 	CodeRoot           string
 	ProfileHref        string
 	CatalogHref        string
@@ -111,19 +110,11 @@ func GenerateAssessmentResultsFromFile(architecturePath string, options AROption
 	if err != nil {
 		return ARResult{}, err
 	}
-	var req model.RequirementsDocument
-	if strings.TrimSpace(options.RequirementsPath) != "" {
-		req, err = model.LoadRequirements(options.RequirementsPath)
-		if err != nil {
-			return ARResult{}, err
-		}
-		bundle.Requirements = req
-	}
 	bundle, err = composition.EnrichBundleFromComposition(bundle, "architecture", "assurance", "compliance", "requirements")
 	if err != nil {
 		return ARResult{}, err
 	}
-	req = bundle.Requirements
+	req := bundle.Requirements
 	if strings.TrimSpace(options.CodeRoot) != "" && !filepath.IsAbs(options.CodeRoot) {
 		baseDir := filepath.Dir(architecturePath)
 		options.CodeRoot = filepath.Join(baseDir, options.CodeRoot)

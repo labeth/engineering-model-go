@@ -101,7 +101,7 @@ func (s *Server) linksReview(id, by, rationale string) (map[string]any, error) {
 	if err != nil {
 		return nil, err
 	}
-	data, err := readReqLinksFile(ctx.Bundle.ReqLinksPath)
+	data, err := readReqLinksFile(linkreview.LinkFile(ctx.Bundle, id))
 	if err != nil {
 		return nil, err
 	}
@@ -178,7 +178,7 @@ func (s *Server) requirementTrace(r model.Requirement) (realizes []string, paren
 	realizes = nonNilStrings(reqlinks.RealizedItems(r))
 	parents = append([]string{}, realizes...)
 	links, children = []map[string]any{}, []string{}
-	if s.bundle.ReqLinksPath == "" {
+	if !s.bundle.Sources.Has("reqLinks") {
 		return realizes, parents, links, children, nil
 	}
 	ctx, err := s.linkContext()

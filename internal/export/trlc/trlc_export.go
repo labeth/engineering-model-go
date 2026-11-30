@@ -5,7 +5,6 @@ import (
 	"bytes"
 	_ "embed"
 	"fmt"
-	"path/filepath"
 	"sort"
 	"strings"
 	"text/template"
@@ -53,22 +52,24 @@ type trlcRequirementRecord struct {
 	AppliesTo  []string
 }
 
+// defaultPackageName is the TRLC package of a model's requirements when the
+// caller names none: the document kind.
+const defaultPackageName = "requirements"
+
+// GenerateRequirementsFromFile exports the requirements document of the model
+// of the engmod.yml manifest.
 // TRLC-LINKS: REQ-EMG-006
 // ENGMODEL-LINKS: FU-TRLC-EXPORTER, CTRL-TRACEABILITY-COVERAGE, FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
-func GenerateRequirementsFromFile(requirementsPath string, options Options) (Result, error) {
-	reqDoc, err := model.LoadRequirements(requirementsPath)
+func GenerateRequirementsFromFile(manifestPath string, options Options) (Result, error) {
+	bundle, err := model.LoadBundle(manifestPath)
 	if err != nil {
 		return Result{}, err
 	}
 	pkg := strings.TrimSpace(options.PackageName)
 	if pkg == "" {
-		base := strings.TrimSuffix(filepath.Base(requirementsPath), filepath.Ext(requirementsPath))
-		pkg = SanitizeIdentifier(base)
-		if pkg == "" {
-			pkg = "Requirements"
-		}
+		pkg = defaultPackageName
 	}
-	return GenerateRequirements(reqDoc, Options{PackageName: pkg})
+	return GenerateRequirements(bundle.Requirements, Options{PackageName: pkg})
 }
 
 // TRLC-LINKS: REQ-EMG-006, REQ-EMG-035, REQ-EMG-036

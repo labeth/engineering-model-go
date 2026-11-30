@@ -41,7 +41,7 @@ func TestInferVerificationChecks_UsesDescriptionMarkerFromTestSource(t *testing.
 	}
 
 	bundle := model.Bundle{
-		ArchitecturePath: filepath.Join(root, "engmod.yml"),
+		ManifestPath: filepath.Join(root, "engmod.yml"),
 		Architecture: model.ArchitectureDocument{
 			InferenceHints: model.InferenceHints{},
 		},
@@ -73,7 +73,7 @@ func TestInferVerificationChecks_UsesRootGoTestFilesFromCodeRoot(t *testing.T) {
 		t.Fatalf("write test fixture: %v", err)
 	}
 
-	bundle := model.Bundle{ArchitecturePath: filepath.Join(root, "engmod.yml")}
+	bundle := model.Bundle{ManifestPath: filepath.Join(root, "engmod.yml"), Manifest: model.ManifestDocument{SchemaVersion: model.CurrentSchemaVersion}}
 	requirements := model.RequirementsDocument{
 		Requirements: []model.Requirement{{ID: "REQ-ROOT-001", AppliesTo: []string{"FU-ROOT"}}},
 	}
@@ -108,7 +108,7 @@ func TestInferVerificationChecks_UsesTestFunctionCodeElement(t *testing.T) {
 		t.Fatalf("write test fixture: %v", err)
 	}
 
-	bundle := model.Bundle{ArchitecturePath: filepath.Join(root, "engmod.yml")}
+	bundle := model.Bundle{ManifestPath: filepath.Join(root, "engmod.yml"), Manifest: model.ManifestDocument{SchemaVersion: model.CurrentSchemaVersion}}
 	requirements := model.RequirementsDocument{
 		Requirements: []model.Requirement{{ID: "REQ-FEATURE-001", AppliesTo: []string{"FU-FEATURE"}}},
 	}
@@ -135,7 +135,7 @@ func TestInferVerificationChecks_MatchesResultArtifactToTestFileByNormalizedIden
 		"test-results/validation.json":   `{"results":[{"requirement":"REQ-PRR-004","status":"pass"}]}`,
 	})
 
-	bundle := model.Bundle{ArchitecturePath: filepath.Join(root, "engmod.yml")}
+	bundle := model.Bundle{ManifestPath: filepath.Join(root, "engmod.yml"), Manifest: model.ManifestDocument{SchemaVersion: model.CurrentSchemaVersion}}
 	requirements := model.RequirementsDocument{
 		Requirements: []model.Requirement{{ID: "REQ-PRR-004", AppliesTo: []string{"FU-POLICY-CHECKS"}}},
 	}

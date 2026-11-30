@@ -559,6 +559,11 @@ catalog:
     definition: The life-cycle tier of the project is product or operational, the two highest tiers, where the bar for code quality is highest and the findings of the code health scan are errors.
     aliases:
     - top two tiers
+  - id: MODE-RULE-ENFORCE-NEW
+    name: a rule is at maturity enforce-new
+    definition: The rollout stage of a rule in which a finding has its tier severity unless a POA&M defers entry names it, so only findings outside the deferred set are errors (ADR-EMG-095).
+    aliases:
+    - enforce on new findings
   - id: MODE-DRY-RUN
     name: dry run mode is active
     definition: Change-planning mode that computes and validates a candidate without writing canonical files.
@@ -606,7 +611,10 @@ catalog:
     definition: A behavior state is authored outside the machines block.
   - id: COND-REMOVED-FIELD-AUTHORED
     name: model declares a removed field
-    definition: A model document authors a field that the engine removed (pinned fingerprint, provides reference or allocations).
+    definition: A model document authors a field that the schema of its document does not define, such as one the engine removed (pinned fingerprint, provides reference, allocations or a free behavior state list).
+  - id: COND-SPLIT-DOCUMENT-CONFLICT
+    name: split document files conflict
+    definition: Two files of one document that is split over files define the same stable ID in a list they share, or set the same key whose value is not a mapping or a list.
   - id: COND-TIER-ONLY-ERRORS
     name: errors are raised only by the life-cycle tier
     definition: Every error of the model check is one that only the project life-cycle tier makes an error.

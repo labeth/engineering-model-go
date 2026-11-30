@@ -99,10 +99,18 @@ package model
 	description?:          string
 }
 
+// #ArchitectureActor is an actor of the architecture; kind says whether it is a
+// person (or a role people hold), an AI agent or bot, or a system such as a
+// pipeline (REQ-EMG-240).
+#ArchitectureActor: {
+	#Actor
+	kind?: "person" | "agent" | "system"
+}
+
 #AuthoredArchitecture: {
 	functionalGroups?: [...#FunctionalGroup]
 	functionalUnits?: [...#FunctionalUnit]
-	actors?: [...#Actor]
+	actors?: [...#ArchitectureActor]
 	attackVectors?: [...#AttackVector]
 	referencedElements?: [...#ReferencedElement]
 	interfaces?: [...#Interface]
@@ -127,9 +135,6 @@ package model
 #ContractEntry: {
 	id?:   string
 	kind?: string
-	// On a provides entry ref is removed (ADR-EMG-075): decoded only so
-	// validation reports model.provides_ref_removed with its remedy.
-	ref?:  string
 	note?: string
 }
 
@@ -180,15 +185,6 @@ package model
 	directory?: string
 }
 
-// #Allocation is removed (ADR-EMG-078): it decodes only so validation reports
-// model.allocations_removed with its remedy.
-#Allocation: {
-	requirement?: string
-	to?:          string
-	target?:      string
-	rationale?:   string
-}
-
 #Satisfaction: {
 	need?: string
 	by?:   string
@@ -196,7 +192,6 @@ package model
 
 #CompositionModel: {
 	subsystems?: [...#Subsystem]
-	allocations?: [...#Allocation]
 	satisfactions?: [...#Satisfaction]
 }
 
@@ -223,14 +218,13 @@ package model
 
 #InputComposition: {
 	subsystems?:    [...#InputSubsystem]
-	allocations?:   [...#Allocation]
 	satisfactions?: [...#Satisfaction]
 }
 
 #ArchitectureInput: {
 	functionalGroups?:   [...#FunctionalGroup]
 	functionalUnits?:    [...#FunctionalUnit]
-	actors?:             [...#Actor]
+	actors?:             [...#ArchitectureActor]
 	referencedElements?: [...#ReferencedElement]
 	interfaces?:         [...#Interface]
 	dataObjects?:        [...#DataObject]

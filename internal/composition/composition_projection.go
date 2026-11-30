@@ -526,7 +526,7 @@ func (e enrichment) addHardwareInterface(value model.HardwareInterface) {
 // the contract, by where its source model lists it.
 // TRLC-LINKS: REQ-EMG-050, REQ-EMG-051, REQ-EMG-065, REQ-EMG-091
 func (e enrichment) addContractEntry(value model.ContractEntry) {
-	value.ID, value.Ref = e.entity.QualifiedID, ""
+	value.ID = e.entity.QualifiedID
 	if projectionContractRequires(e.entity) {
 		e.bundle.Architecture.Contract.Requires = append(e.bundle.Architecture.Contract.Requires, value)
 	} else {

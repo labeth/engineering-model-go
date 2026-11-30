@@ -10,6 +10,7 @@ package composition
 import (
 	"archive/zip"
 	"bytes"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -26,8 +27,9 @@ import (
 // inferenceHints runtime source and each inferenceHints exclude glob (which
 // must stay relative to the module). It reads only engmod.yml
 // (never a referenced file), so no diagnostic can carry the content of a
-// file outside the module.
-// TRLC-LINKS: REQ-EMG-049, REQ-EMG-017
+// file outside the module; a one-path documents entry of a published
+// manifest is read as a list, as the loader reads it (REQ-EMG-243).
+// TRLC-LINKS: REQ-EMG-049, REQ-EMG-017, REQ-EMG-243
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, CTRL-MCP-PATH-BOUNDARY, DEP-LOCAL-WORKSPACE, REF-CUE-OCI-MODULE-REGISTRY
 func dependencyPathEscapes(alias, moduleRoot, manifestPath string) []validate.Diagnostic {
 	c := &escapeCheck{alias: alias, moduleRoot: moduleRoot, manifestPath: manifestPath}
@@ -37,6 +39,9 @@ func dependencyPathEscapes(alias, moduleRoot, manifestPath string) []validate.Di
 	}
 	data, err := os.ReadFile(manifestPath)
 	if err != nil {
+		return nil // reported by the loader
+	}
+	if data, err = model.DocumentListManifest(data); err != nil {
 		return nil // reported by the loader
 	}
 	var manifest model.ManifestDocument
@@ -105,19 +110,52 @@ func (c *escapeCheck) check(field, ref string) {
 	}
 }
 
-// checkDocuments checks each document reference of the manifest.
-// TRLC-LINKS: REQ-EMG-049, REQ-EMG-017
+// checkDocuments checks each documents entry of the manifest: a pattern that
+// is absolute or leaves the module escapes, and so does each file it matches
+// that resolves outside the module through a symlink.
+// TRLC-LINKS: REQ-EMG-049, REQ-EMG-017, REQ-EMG-212
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, CTRL-MCP-PATH-BOUNDARY, DEP-LOCAL-WORKSPACE, REF-CUE-OCI-MODULE-REGISTRY
 func (c *escapeCheck) checkDocuments(d model.DocumentReferences) {
-	for _, ref := range []struct{ field, value string }{
-		{"documents.catalog", d.Catalog}, {"documents.requirements", d.Requirements},
-		{"documents.architecture", d.Architecture}, {"documents.behavior", d.Behavior},
-		{"documents.assurance", d.Assurance}, {"documents.compliance", d.Compliance},
-		{"documents.views", d.Views}, {"documents.decisions", d.Decisions},
-		{"documents.aviation", d.Aviation}, {"documents.reqLinks", d.ReqLinks},
-	} {
-		c.check(ref.field, ref.value)
+	for _, kind := range model.DocumentKinds {
+		for i, pattern := range d.Patterns(kind) {
+			c.checkDocumentPattern(fmt.Sprintf("documents.%s[%d]", kind, i), strings.TrimSpace(pattern))
+		}
 	}
+}
+
+// checkDocumentPattern checks one documents entry and the files it matches;
+// an entry whose match the matcher refuses as outside the module escapes, and
+// an entry the matcher cannot check (a malformed pattern, a file it cannot
+// stat) is reported and not loaded: the check fails closed (REQ-EMG-245).
+// TRLC-LINKS: REQ-EMG-049, REQ-EMG-017, REQ-EMG-212, REQ-EMG-245
+// ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, CTRL-MCP-PATH-BOUNDARY
+func (c *escapeCheck) checkDocumentPattern(field, pattern string) {
+	if excludeEscapes(pattern) {
+		c.escape(field, pattern)
+		return
+	}
+	files, err := model.DirMatcher(c.moduleRoot)(filepath.ToSlash(filepath.Clean(pattern)))
+	switch {
+	case errors.Is(err, model.ErrDocumentOutsideModel):
+		c.escape(field, pattern)
+		return
+	case err != nil:
+		c.unchecked(field, pattern, err)
+		return
+	}
+	for _, file := range files {
+		c.check(field, file)
+	}
+}
+
+// unchecked reports a field whose files the confinement could not check: it
+// is not loaded, as an escape is not. The message names the field and the
+// kind of failure, never the content of a file.
+// TRLC-LINKS: REQ-EMG-049, REQ-EMG-245
+// ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, CTRL-MCP-PATH-BOUNDARY
+func (c *escapeCheck) unchecked(field, ref string, err error) {
+	c.diags = append(c.diags, errDiag("composition.dependency_path_escape",
+		fmt.Sprintf("dependency %q field %s (%q) cannot be checked to stay inside the dependency module (%v); it is not loaded", c.alias, field, ref, err), c.manifestPath))
 }
 
 // excludeEscapes reports whether an exclude glob is absolute or not local to

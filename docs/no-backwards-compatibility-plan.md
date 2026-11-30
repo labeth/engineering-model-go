@@ -56,14 +56,18 @@ Each phase is one reviewable change set with its own tests; the tier-up effort (
 | **3. Alias and dead code** | MCP argument aliases and duplicate tools, `Summary.Verified`, `LinksSuspect`, `BaseCatalogRef`, `Compatibility`, `CodeSources`, `--allow-suspect`, `engoscal --out` | old skill-directory fallbacks, `previousHookScripts`, `.engflow/approved-usage.md`, the sync-spec fallback |
 | **4. Deprecated features** | delete `composition.allocations` and delegation code, `contract.provides[].ref` (migrate the two Atlas examples), `pinned.fingerprint`, `engws migrate-links` | PR-policy legacy rules and `--require-agree` |
 | **5. Warnings to errors** | `dependency_tier_unknown`, aviation profile, `catalog.term_unreferenced` where strict | the floor rules (`ci.*`, `spec.scenario_drift`, `openspec.substage_missing`), `ci.language_job_missing`, a local `ci.ai_path_record_missing` |
-| **6. Tombstones** | `model.State`, `legacy_state.go`, `StripLegacyStateVocabulary` | migration text in the README |
+| **6. Tombstones** | `model.State` (removed with REQ-EMG-237, ADR-EMG-230, as is the `engws bump` warning for an engine below v0.10.0), `legacy_state.go`, `StripLegacyStateVocabulary` | migration text in the README |
 | **7. Docs and contract** | rewrite README sections, REQ and ADR notes, bump `AuthoringContractVersion` | one "upgrade" section replaces the migration guides |
 
 Phase 6 waits for the first tag after v0.11.0, because `release-check` still reads the v0.10.0 tag with the stripper.
 
+Phase 4 is finished by ADR-EMG-218: the removed fields no longer decode at all, so a model that writes one fails the
+load with the schema error `field not allowed`, and the loader's own message for the retired state vocabulary is gone.
+`StripLegacyStateVocabulary` stays for the revisions that are read (phase 6).
+
 ## Proposed decisions and the OWNER items
 
-- `engflow upgrade` is the single upgrade command; `stig project upgrade` stays the route for STIG projects.
+- `engflow upgrade` is the single upgrade command; a hosting platform's own project upgrade stays the route for the projects it creates.
 - Phase 1 comes before phase 2: a remedy that names a command that does not exist is a lie. The engine part of phase 2
   ran first, so its remedies name only the manual fix (`set schemaVersion: 2`) and the skills; `engflow upgrade` is named
   only after phase 1 of the flow part ships.
@@ -77,4 +81,4 @@ Phase 6 waits for the first tag after v0.11.0, because `release-check` still rea
 About 109 test files build `engmod.yml` fixtures and 25 mention lifecycle, so the shared fixtures in
 `internal/testutil/fixtures.go` get a lifecycle first. About 40 flow tests use `tierProject(t, root, "", "")` or
 `tierRulesEnabled=false` and are rewritten to build an accepted tier. Generated artifacts of all examples change with the
-golden. Edit skills only in `prompts/` and run `node init/refresh.mjs`; the STIG golden is regenerated.
+golden. Edit skills only in `prompts/` and run `node init/refresh.mjs`; the golden of the platform template is regenerated.

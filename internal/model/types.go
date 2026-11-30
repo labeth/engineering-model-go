@@ -126,21 +126,24 @@ type DesignDocument struct {
 	Design        DesignModel `yaml:"design"`
 }
 
-// DocumentReferences makes the complete schema-v2 domain document set explicit.
-// TRLC-LINKS: REQ-EMG-044, REQ-EMG-046
+// DocumentReferences names the files of each domain document: for every
+// kind a list of paths or globs relative to the manifest directory, whose
+// files are read as one document (documents.go). A document in one file is a
+// list of one path.
+// TRLC-LINKS: REQ-EMG-044, REQ-EMG-046, REQ-EMG-212
 type DocumentReferences struct {
-	Catalog      string `yaml:"catalog"`
-	Requirements string `yaml:"requirements"`
-	Architecture string `yaml:"architecture"`
-	Behavior     string `yaml:"behavior"`
-	Assurance    string `yaml:"assurance"`
-	Compliance   string `yaml:"compliance"`
-	Views        string `yaml:"views"`
-	Decisions    string `yaml:"decisions"`
-	Aviation     string `yaml:"aviation,omitempty"`
-	// ReqLinks is the optional requirement link file (model/req-links.yml):
+	Catalog      []string `yaml:"catalog"`
+	Requirements []string `yaml:"requirements"`
+	Architecture []string `yaml:"architecture"`
+	Behavior     []string `yaml:"behavior"`
+	Assurance    []string `yaml:"assurance"`
+	Compliance   []string `yaml:"compliance"`
+	Views        []string `yaml:"views"`
+	Decisions    []string `yaml:"decisions"`
+	Aviation     []string `yaml:"aviation,omitempty"`
+	// ReqLinks is the optional requirement link document (model/req-links.yml):
 	// links from this model's requirements to dependency contract items.
-	ReqLinks string `yaml:"reqLinks,omitempty"`
+	ReqLinks []string `yaml:"reqLinks,omitempty"`
 }
 
 // ModuleIdentity is the published identity and human-facing metadata of a model.
@@ -310,6 +313,11 @@ type Decision struct {
 	Context      string   `yaml:"context"`
 	Decision     string   `yaml:"decision"`
 	Consequences []string `yaml:"consequences"`
+	// AcceptedBy records the person who accepted the decision (REQ-EMG-230):
+	// expected on an accepted DEC-TIER-* or DEC-INFO-CLASS decision
+	// (decision.acceptance_unrecorded). The json omitempty keeps the semantic
+	// metadata of a decision without it unchanged.
+	AcceptedBy *AcceptanceRecord `yaml:"acceptedBy" json:",omitempty"`
 }
 
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
@@ -330,12 +338,28 @@ type FunctionalUnit struct {
 	Prose string   `yaml:"prose"`
 }
 
+// Actor is an actor of the architecture. Kind, optional, says what it is:
+// person (a person or a role people hold), agent (an AI model, agent or bot)
+// or system (a pipeline, service or other automation); an acceptance by an
+// actor of kind agent or system never counts (REQ-EMG-240).
+// TRLC-LINKS: REQ-EMG-240
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type Actor struct {
 	ID          string `yaml:"id"`
 	Name        string `yaml:"name"`
 	Description string `yaml:"description"`
+	Kind        string `yaml:"kind,omitempty" json:",omitempty"`
 }
+
+// The kinds of an actor (Actor.Kind).
+const (
+	ActorKindPerson = "person"
+	ActorKindAgent  = "agent"
+	ActorKindSystem = "system"
+)
+
+// ActorKinds are the values of Actor.Kind.
+var ActorKinds = []string{ActorKindPerson, ActorKindAgent, ActorKindSystem}
 
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL, FU-THREAT-EXPORTER
 type AttackVector struct {
@@ -476,18 +500,49 @@ type Risk struct {
 	// AcceptedBy records the owner's acceptance; required when the risk is
 	// accepted (status accepted or response accept).
 	AcceptedBy *AcceptanceRecord `yaml:"acceptedBy"`
+	// AcceptsFindings names the blocking findings (engine diagnostic codes or
+	// engineering-flow policy codes, for example a missing human review or a
+	// pull request over its size limit) the owner accepted as this risk for
+	// the one revision in acceptedBy.revision, which is then required
+	// (REQ-EMG-234).
+	AcceptsFindings []string `yaml:"acceptsFindings,omitempty" json:",omitempty"`
 }
 
-// AcceptanceRecord is the evidence that an owner accepted a risk or threat
-// scenario: who (an ACT-* actor), when (YYYY-MM-DD) and the owner's own words
-// (statement) or a decision whose context quotes the owner (decisionRef).
+// AcceptanceRecord is the evidence that a person accepted a decision, a risk
+// or a threat scenario: who (an ACT-* actor, an @login or a name, never an AI
+// model or agent), when (YYYY-MM-DD), the person's own words (statement) or a
+// decision whose context quotes them (decisionRef), how independent the
+// accepting person is of the author of what it accepts (independence: author
+// or other-person) and, optionally, the RAPID or
+// life-cycle role it was given in and the git tree or commit SHA it applies
+// to (revision; required when the record accepts blocking findings).
+// TRLC-LINKS: REQ-EMG-230, REQ-EMG-231, REQ-EMG-239
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL, FU-THREAT-EXPORTER
 type AcceptanceRecord struct {
-	Actor       string `yaml:"actor"`
-	Date        string `yaml:"date"`
-	Statement   string `yaml:"statement"`
-	DecisionRef string `yaml:"decisionRef"`
+	Actor        string `yaml:"actor"`
+	Date         string `yaml:"date"`
+	Statement    string `yaml:"statement"`
+	DecisionRef  string `yaml:"decisionRef"`
+	Role         string `yaml:"role,omitempty" json:",omitempty"`
+	Revision     string `yaml:"revision,omitempty" json:",omitempty"`
+	Independence string `yaml:"independence,omitempty" json:",omitempty"`
 }
+
+// The independence values of an acceptance record: how far the accepting
+// person is from the author of what they accept (REQ-EMG-231, REQ-EMG-239).
+// An acceptance is a person's, so only the two values of a person apply; the
+// values same-model and other-model of a review line describe a check by an
+// AI model and are no acceptance.
+const (
+	// IndependenceAuthor: the accepting person wrote it.
+	IndependenceAuthor = "author"
+	// IndependenceOtherPerson: a person other than its author accepted it.
+	IndependenceOtherPerson = "other-person"
+)
+
+// Independences are the independence values of an acceptance record, from
+// the least to the most independent.
+var Independences = []string{IndependenceAuthor, IndependenceOtherPerson}
 
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type POAMArtifact struct {
@@ -504,16 +559,21 @@ type POAMItem struct {
 	Status          string         `yaml:"status"`
 	ResponsibleRole string         `yaml:"responsibleRole"`
 	Artifacts       []POAMArtifact `yaml:"artifacts"`
-	// Defers names the diagnostics the item covers as evidence debt: while
-	// the item is open and its milestone is tier:<project tier>, each named
-	// code (at Path when set) is reported as a deferred warning.
+	// Defers names the findings the item accepts as existing (ADR-EMG-095):
+	// while the item is open, its milestone is tier:<project tier> and its
+	// DueDate has not passed, each named finding is reported as a deferred
+	// warning.
 	Defers []POAMDefer `yaml:"defers,omitempty"`
+	// Reason says why the findings of Defers are accepted until DueDate
+	// (ADR-EMG-095); an item with defers needs one
+	// (lifecycle.poam_defers_unreasoned).
+	Reason string `yaml:"reason,omitempty"`
 }
 
-// POAMDefer is one diagnostic a POA&M item defers: its code and, when set,
-// the diagnostic path it is limited to (positional, so it goes stale when
-// requirements are inserted) or the ID of the requirement it is limited to
-// (Ref, resolved to the requirement's current path by the validator).
+// POAMDefer is one finding set a POA&M item defers: the exact code and the
+// location, by Path (the diagnostic path or its stable location) or by Ref
+// (the ID of an item on the stable location). There is no code pattern and
+// no code-wide entry (ADR-EMG-095).
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type POAMDefer struct {
 	Code string `yaml:"code"`
@@ -530,13 +590,6 @@ type TrustBoundary struct {
 	ParentRef    string   `yaml:"parentRef"`
 	Members      []string `yaml:"members"`
 }
-
-// State is the former name of MachineState. behavior.states was removed in
-// v0.11.0 (ADR-EMG-038): every state belongs to exactly one machine.
-//
-// Deprecated: use MachineState; the alias only keeps older callers compiling.
-// TRLC-LINKS: REQ-EMG-139
-type State = MachineState
 
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL, EVT-MODEL-UPDATED, EVT-GENERATION-RUN-REQUESTED, EVT-VALIDATION-FAILED, EVT-ARTIFACT-GENERATED
 type Event struct {
@@ -764,7 +817,6 @@ type ArchitectureInput struct {
 // InputComposition references manifest dependencies and their selected publications.
 type InputComposition struct {
 	Subsystems    []InputSubsystem `yaml:"subsystems"`
-	Allocations   []Allocation     `yaml:"allocations"` // removed (model.allocations_removed): decoded only to report it
 	Satisfactions []Satisfaction   `yaml:"satisfactions"`
 }
 
@@ -1090,17 +1142,14 @@ type ContractAssumption struct {
 type ContractEntry struct {
 	ID   string `yaml:"id"`
 	Kind string `yaml:"kind"` // interface|capability|assumption
-	Ref  string `yaml:"ref"`  // removed on provides (model.provides_ref_removed): decoded only to report it
 	Note string `yaml:"note"`
 }
 
 // CompositionModel holds parent-only composition data: referenced subsystems and satisfactions.
-// Absent in a leaf system. Allocations is decoded only so that validation can report
-// model.allocations_removed; nothing reads it (ADR-EMG-078).
+// Absent in a leaf system.
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type CompositionModel struct {
 	Subsystems    []Subsystem    `yaml:"subsystems"`
-	Allocations   []Allocation   `yaml:"allocations"`
 	Satisfactions []Satisfaction `yaml:"satisfactions"`
 }
 
@@ -1131,18 +1180,6 @@ type WorkspaceReplacement struct {
 	Path   string `yaml:"path"`
 }
 
-// Allocation is the removed binding of a parent requirement onto an alias-qualified
-// identifier of a subsystem. It still decodes so that the error
-// model.allocations_removed can carry its remedy (ADR-EMG-078).
-// TRLC-LINKS: REQ-EMG-049, REQ-EMG-051, REQ-EMG-187
-// ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
-type Allocation struct {
-	Requirement string `yaml:"requirement"` // this system's requirement id
-	To          string `yaml:"to"`          // subsystem id or hardware item id
-	Target      string `yaml:"target"`      // alias::ID selected by the subsystem publication
-	Rationale   string `yaml:"rationale"`
-}
-
 // Satisfaction records how a published subsystem need is satisfied by a
 // publication-qualified provider or a local hardware item.
 // TRLC-LINKS: REQ-EMG-049, REQ-EMG-051
@@ -1154,18 +1191,10 @@ type Satisfaction struct {
 
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type Bundle struct {
-	ManifestPath     string
-	ArchitecturePath string
-	BehaviorPath     string
-	AssurancePath    string
-	CompliancePath   string
-	ViewsPath        string
-	CatalogPath      string
-	DecisionsPath    string
-	RequirementsPath string
-	DesignPath       string
-	AviationPath     string
-	ReqLinksPath     string
+	ManifestPath string
+	// Sources are, per document kind, the files the document was read from
+	// and the file and line of each of its stable IDs, keys and list items.
+	Sources DocumentSources
 
 	Manifest     ManifestDocument
 	Architecture ArchitectureDocument

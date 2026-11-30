@@ -348,7 +348,7 @@ func TestValidateIntegrityReportsStateCandidates(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	bundle := model.Bundle{ArchitecturePath: filepath.Join(root, "engmod.yml")}
+	bundle := model.Bundle{ManifestPath: filepath.Join(root, "engmod.yml"), Manifest: model.ManifestDocument{SchemaVersion: model.CurrentSchemaVersion}}
 	bundle.Architecture.InferenceHints.Exclude = []string{"skip/**"}
 	code, diags := codescan.InferCodeItems(bundle, "")
 	if len(diags) != 0 {

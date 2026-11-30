@@ -15,7 +15,7 @@ import (
 const (
 	ssoRiskID       = "ACC-RISK-PAYMENTS-SSO-MFA-GAP"
 	ssoRiskBlock    = "    status: mitigating\n    likelihood: medium\n    impact: high\n    response: mitigate\n    owner: ACT-PLATFORM-OPERATOR\n"
-	ssoRiskAccepted = "    status: accepted\n    acceptedBy:\n      actor: ACT-PLATFORM-OPERATOR\n      date: 2026-11-02\n      statement: I accept the SSO gap until the cleanup ends.\n    likelihood: medium\n    impact: high\n    response: accept\n    owner: ACT-PLATFORM-OPERATOR\n"
+	ssoRiskAccepted = "    status: accepted\n    acceptedBy:\n      actor: ACT-PLATFORM-OPERATOR\n      date: 2026-11-02\n      statement: I accept the SSO gap until the cleanup ends.\n      independence: other-person\n    likelihood: medium\n    impact: high\n    response: accept\n    owner: ACT-PLATFORM-OPERATOR\n"
 )
 
 // copyPaymentsTree copies the whole payments sample into a temp directory.
