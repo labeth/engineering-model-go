@@ -64,6 +64,34 @@ func TestPlanUntaggedCommitIsLocal(t *testing.T) {
 	}
 }
 
+// A checkout whose HEAD carries a release tag other than v<module.version>
+// (the model version and the release or Go module tag differ) is local, and
+// its reason names the tag it is at and the fix; one at no other release tag
+// keeps the plain reason.
+// Mutation: dropping the hint, or naming a tag that is no release tag, fails
+// this test.
+// TRLC-LINKS: REQ-EMG-261
+// ENGMODEL-LINKS: FU-CLI-ORCHESTRATION
+func TestPlanNamesAReleaseTagThatIsNotTheModelVersion(t *testing.T) {
+	root := t.TempDir()
+	dir := checkout(t, repoSpec{Root: root, Name: "if-a"})
+	runGit(t, dir, "tag", "-d", "v0.1.0")
+	runGit(t, dir, "tag", "v0.13.0")
+	runGit(t, dir, "tag", "nightly")
+	plan, err := BuildPlan(context.Background(), PlanRequest{Root: root, Registry: allPublished("if-a")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	e := entry(t, plan, "if-a")
+	want := "untagged: HEAD is not at tag v0.1.0 (module.version 0.1.0) but at v0.13.0: the model version in engmod.yml and the release tag differ, so a consumer that pins v0.13.0 composes the published module, not this checkout; set module.version to the released version or tag the release v0.1.0"
+	if !e.Local || len(e.Reasons) != 1 || e.Reasons[0] != want {
+		t.Fatalf("reasons %q, want %q", e.Reasons, want)
+	}
+	if got := otherReleaseTags("nightly\nv0.1.0\n", "v0.1.0"); got != "" {
+		t.Fatalf("no other release tag: %q", got)
+	}
+}
+
 // The tag is v<version> whether or not module.version has a leading v.
 // Mutation: comparing the tag with the raw manifest version fails this test.
 // TRLC-LINKS: REQ-EMG-068

@@ -25,8 +25,9 @@ above the current one, below $HOME, holding engmod.work.yml or .engws.yml
 directory are used only when given with --root. Every command prints the
 root first. The root's direct children with engmod.yml are the checkouts. A
 checkout is local when it is pinned or changed: no own git repository, dirty
-tree, HEAD not at tag v<module.version>, or that version missing from the
-registry configured by CUE_REGISTRY. A version that cannot be checked (no
+tree, HEAD not at tag v<module.version> (when HEAD carries another release
+tag, the reason names it: the model version and the release tag differ), or
+that version missing from the registry configured by CUE_REGISTRY. A version that cannot be checked (no
 CUE_REGISTRY, a route to none, a failing registry) counts as published;
 status and sync name those checkouts in one note with the fix (sync --all,
 pin <repo>, or a reachable CUE_REGISTRY). sync, pin and unpin write only at the

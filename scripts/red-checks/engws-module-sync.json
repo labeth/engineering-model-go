@@ -28,5 +28,17 @@
   "find": "names[i] = fmt.Sprintf(\"%s (%s %s)\", e.Name, e.Manifest.Module.Path, tagFor(e.Manifest.Module.Version))",
   "replace": "names[i] = e.Name",
   "req": "REQ-EMG-251"
+ },
+ {
+  "file": "internal/engws/plan.go",
+  "find": "reasons = append(reasons, StateUntagged+\": HEAD is not at tag \"+tag+otherReleaseTags(out, tag))",
+  "replace": "reasons = append(reasons, StateUntagged+\": HEAD is not at tag \"+tag)",
+  "req": "REQ-EMG-261"
+ },
+ {
+  "file": "internal/engws/plan.go",
+  "find": "if t := strings.TrimSpace(line); t != tag && releaseTagRe.MatchString(t) {",
+  "replace": "if t := strings.TrimSpace(line); t != tag {",
+  "req": "REQ-EMG-261"
  }
 ]
