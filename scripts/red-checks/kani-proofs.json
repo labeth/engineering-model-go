@@ -97,8 +97,8 @@
  },
  {
   "file": "internal/codescan/proof_rules.go",
-  "find": "if !needsProof(req, covered) || !rust.realizes(id, req.AppliesTo) {",
-  "replace": "if !needsProof(req, covered) {",
+  "find": "return slices.ContainsFunc(appliesTo, func(unit string) bool { return c.units[strings.TrimSpace(unit)] })",
+  "replace": "return true",
   "req": "REQ-EMG-256"
  },
  {

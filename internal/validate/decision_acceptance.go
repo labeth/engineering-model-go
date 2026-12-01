@@ -201,7 +201,7 @@ func acceptanceExpected(d model.Decision) bool {
 //     acceptedBy of an accepted DEC-TIER-* or DEC-INFO-CLASS decision whose
 //     acceptedBy is missing or lacks actor, date, statement or decisionRef, or
 //     independence. The rollout caps it: a warning while its rule is at warn
-//     in the rollout table (v0.13, ADR-EMG-095), as for
+//     in the rollout table (v0.13 and v0.14, ADR-EMG-095, ADR-EMG-261), as for
 //     acceptance.independence_missing; lifecycle.raise keeps it an error.
 //   - model.invalid_acceptance and acceptance.actor_not_person (errors) at
 //     the fields of the acceptedBy of any decision, as for risks.

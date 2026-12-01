@@ -281,7 +281,7 @@ warning `verification.helper_link` at `path:line`; move the link onto the test.
 | Language | Test entry point | Test-only code (never production implementation) |
 | --- | --- | --- |
 | Go | `func TestX`, `BenchmarkX`, `FuzzX`, `ExampleX` in `*_test.go` (not `TestMain`, not methods) | every declaration in `*_test.go` |
-| Rust | a function with `#[test]`, `#[rstest]`, `#[test_case(..)]`, `#[wasm_bindgen_test]` or `#[<path>::test]` such as `#[tokio::test]`, in any `.rs` file | items under a `#[cfg(test)]` item (typically `mod tests`), files with `#![cfg(test)]`, and `.rs` files under `tests/` |
+| Rust | a function with `#[test]`, `#[rstest]`, `#[test_case(..)]`, `#[wasm_bindgen_test]` or `#[<path>::test]` such as `#[tokio::test]`, in any `.rs` file; a Kani harness with `#[kani::proof]` or `#[kani::proof_for_contract(..)]` verifies as a proof ([kani-proofs.md](kani-proofs.md)) | items under a `#[cfg(test)]` or `#[cfg(kani)]` item (typically `mod tests`, `mod verification`), files with `#![cfg(test)]` or `#![cfg(kani)]`, and `.rs` files under `tests/` |
 | Python | module-level `test*` functions and `test*` methods of a class, in `test_*.py` / `*_test.py` | every declaration in a test-path file, including `conftest.py` and modules under `tests/` |
 | JavaScript, TypeScript, YAML, Verilog, Java | no detection yet: any `TRLC-LINKS` in a test-path file verifies (file level) | the whole test-path file |
 

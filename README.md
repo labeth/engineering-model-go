@@ -354,7 +354,7 @@ Verification metadata is inferred from test artifacts:
 - functional ownership in verification tables is shown as derived context from requirement ownership
 - strict EARS lint also reports (a warning below product, an error from product) when catalog terms (systems, actors, events, states, features, modes, conditions, data terms) are referenced nowhere in the model (`catalog.term_unreferenced`): a term counts as referenced when its id is used by a model document or its name or an alias appears in requirement text, notes, verification criteria or rationale, another catalog entry's name or definition, or any architecture, behavior, assurance, compliance, views or decisions text
 - `lint.multiple_responses` is not reported for one response verb whose conjunctions all sit in a trailing `with`, `including` or `of` field list (`shall publish one world state message with UTC time, latitude, longitude and altitude`); a conjunction before the list, a second `shall`, a `then` in the list, or a list item that reads as a verb with its object (`… with the timestamp and notify the operator`) is still reported
-- a risk with `status: accepted` or `response: accept`, and a threat scenario with `status: accepted`, carries the owner's acceptance record `acceptedBy: {actor: <ACT-…, @login or name>, date: YYYY-MM-DD, statement: "<the owner's words>", independence: <author | other-person>}` with optional `role` (the RAPID or life-cycle role) and `revision` (the full git commit or tree SHA it applies to) (or `decisionRef: DEC-…` naming an accepted decision whose context quotes the owner; without `statement` that is the warning `risk.acceptance_by_decision_only`); without actor, date, or statement and decisionRef `risk.acceptance_unrecorded` is an error at `acceptedBy`; without `independence` it is `acceptance.independence_missing` at `acceptedBy.independence` (in rollout: a warning in v0.13, `enforce-new` from v0.14); and an ACT-* actor, date, decisionRef, independence or revision that does not resolve is `model.invalid_acceptance`. `independence` is the person's: `author` (they wrote what they accept) or `other-person`; `same-model` and `other-model` describe a review by an AI model and are `model.invalid_acceptance` in an acceptance. The actor is a person: an AI model id, a provider/model form, a bot account or agent login (`*[bot]`, `@ci-bot`, `@deploy-agent`), an engineering-flow agent (also as `@login`) or an `ACT-*` actor of `kind: agent` or `kind: system` (actors take an optional `kind`: `person`, `agent` or `system`) is `acceptance.actor_not_person` (error at every tier; an agent never accepts on the owner's behalf). No tool records an acceptance for a person: `model.patch` refuses to write `acceptedBy` and to set `status: accepted` or `response: accept` on a risk, threat scenario or decision. A decision takes the same `acceptedBy`; an accepted `DEC-TIER-*` or `DEC-INFO-CLASS` decision without a complete one is the warning `decision.acceptance_unrecorded`. A risk that accepts blocking findings lists their codes in `acceptsFindings` (for example a missing human review) and holds for `acceptedBy.revision` only, which is then required (ADR-EMG-230). `acceptsFindings` is the record, written after the fact, of an owner's acceptance that was given where the block was raised: `revision` is the head the owner accepted and the review of the change that adds the record is the evidence; it is not an input a gate reads to clear a block on the revision it evaluates (that revision cannot name itself). The Gemara policy, and the scopes and dependencies an accepted risk covers, count a risk as accepted only with a complete, resolving record (by the risk's `owner` when it has one, with `revision` when it has `acceptsFindings`, and through a `decisionRef` only when that decision has its own resolving `acceptedBy`) and status `accepted`, or response `accept` with a status other than `open`. The record is a claim in the model: the review of the change that adds it is what shows the owner gave it. Authored risk and threat scenario IDs must not contain `::`, which is reserved for imported `alias::ID` entities
+- a risk with `status: accepted` or `response: accept`, and a threat scenario with `status: accepted`, carries the owner's acceptance record `acceptedBy: {actor: <ACT-…, @login or name>, date: YYYY-MM-DD, statement: "<the owner's words>", independence: <author | other-person>}` with optional `role` (the RAPID or life-cycle role) and `revision` (the full git commit or tree SHA it applies to) (or `decisionRef: DEC-…` naming an accepted decision whose context quotes the owner; without `statement` that is the warning `risk.acceptance_by_decision_only`); without actor, date, or statement and decisionRef `risk.acceptance_unrecorded` is an error at `acceptedBy`; without `independence` it is `acceptance.independence_missing` at `acceptedBy.independence` (in rollout: a warning in v0.13 and v0.14, `enforce-new` planned for v0.15); and an ACT-* actor, date, decisionRef, independence or revision that does not resolve is `model.invalid_acceptance`. `independence` is the person's: `author` (they wrote what they accept) or `other-person`; `same-model` and `other-model` describe a review by an AI model and are `model.invalid_acceptance` in an acceptance. The actor is a person: an AI model id, a provider/model form, a bot account or agent login (`*[bot]`, `@ci-bot`, `@deploy-agent`), an engineering-flow agent (also as `@login`) or an `ACT-*` actor of `kind: agent` or `kind: system` (actors take an optional `kind`: `person`, `agent` or `system`) is `acceptance.actor_not_person` (error at every tier; an agent never accepts on the owner's behalf). No tool records an acceptance for a person: `model.patch` refuses to write `acceptedBy` and to set `status: accepted` or `response: accept` on a risk, threat scenario or decision. A decision takes the same `acceptedBy`; an accepted `DEC-TIER-*` or `DEC-INFO-CLASS` decision without a complete one is the warning `decision.acceptance_unrecorded`. A risk that accepts blocking findings lists their codes in `acceptsFindings` (for example a missing human review) and holds for `acceptedBy.revision` only, which is then required (ADR-EMG-230). `acceptsFindings` is the record, written after the fact, of an owner's acceptance that was given where the block was raised: `revision` is the head the owner accepted and the review of the change that adds the record is the evidence; it is not an input a gate reads to clear a block on the revision it evaluates (that revision cannot name itself). The Gemara policy, and the scopes and dependencies an accepted risk covers, count a risk as accepted only with a complete, resolving record (by the risk's `owner` when it has one, with `revision` when it has `acceptsFindings`, and through a `decisionRef` only when that decision has its own resolving `acceptedBy`) and status `accepted`, or response `accept` with a status other than `open`. The record is a claim in the model: the review of the change that adds it is what shows the owner gave it. Authored risk and threat scenario IDs must not contain `::`, which is reserved for imported `alias::ID` entities
 - a control verification names its tests in `verificationRefs`: inferred `CODE-<PATH>--<NAME>` IDs of test declarations or `REQ-*` IDs whose linked tests verify it. `verification.status_stale` warns at the `status` of a control verification that is unset or `not-run`, and of a threat mitigation that is unset or `planned`, while those tests exist in the code; the status stays authored
 
 ### Model link and acceptance diagnostics
@@ -406,10 +406,10 @@ but not wired. Warnings do not fail `engdoc`; the rows marked (error) do:
 | `model.invalid_code_exemption` (error) | `codeCoverage.exempt[i].id`, `.reason` | an exemption whose `id` is no model element (a requirement or catalog term is none) or whose `reason` has fewer than 20 characters. Remedy: the `ef-tier-up` skill |
 | `verification.unlinked` | `…controlVerifications[i].verificationRefs` | a `method: test` verification with status `pass` or `partial` and no `verificationRefs`, so no test or requirement evidences it |
 | `risk.acceptance_unrecorded` (error) | `…risks[i].acceptedBy`, `…threatScenarios[i].acceptedBy` | an accepted risk or threat scenario whose `acceptedBy` is missing or lacks actor, date, or statement and decisionRef, or a risk with `acceptsFindings` whose record has no `revision` (the message lists the missing parts) |
-| `acceptance.independence_missing` | `…risks[i].acceptedBy.independence`, `…threatScenarios[i].acceptedBy.independence` | the `acceptedBy` of an accepted risk or threat scenario has no `independence` (in rollout: a warning in v0.13, an error at `enforce-new` from v0.14; `lifecycle.raise` makes it an error now) |
+| `acceptance.independence_missing` | `…risks[i].acceptedBy.independence`, `…threatScenarios[i].acceptedBy.independence` | the `acceptedBy` of an accepted risk or threat scenario has no `independence` (in rollout: a warning in v0.13 and v0.14, an error at `enforce-new` planned for v0.15; `lifecycle.raise` makes it an error now) |
 | `model.invalid_acceptance` (error) | `…acceptedBy.actor`, `.date`, `.decisionRef`, `.independence`, `.revision` | an ACT-* actor is no actor, the date is not a YYYY-MM-DD calendar date, the decisionRef is no decision or a decision whose status is not `accepted`, the independence is not `author` or `other-person` (`same-model` and `other-model` are review values, never a person's acceptance), or the revision is no full 40 or 64 hexadecimal git SHA |
 | `acceptance.actor_not_person` (error, every tier) | `…acceptedBy.actor` of a decision, risk or threat scenario | the actor is an AI model id (`claude-*`, `gpt-*`, `opus`, `qwen*`, `o3`, `devin-ai`, …), a provider/model form (`anthropic/claude-opus`), a bot account (`*[bot]`) or an `@login` with a bot or agent word (`@ci-bot`), an engineering-flow agent (also as `@login`), an AI agent actor (`ACT-AI-*`, `ACT-CI-PIPELINE`) or an `ACT-*` actor of `kind: agent` or `kind: system`: name the person who accepted |
-| `decision.acceptance_unrecorded` | `decisions[i].acceptedBy` | an accepted `DEC-TIER-*` or `DEC-INFO-CLASS` decision without a complete `acceptedBy` (a warning: in rollout at `warn` in v0.13, `enforce-new` from v0.14; `lifecycle.raise` makes it an error) |
+| `decision.acceptance_unrecorded` | `decisions[i].acceptedBy` | an accepted `DEC-TIER-*` or `DEC-INFO-CLASS` decision without a complete `acceptedBy` (a warning: in rollout at `warn` in v0.13 and v0.14, `enforce-new` planned for v0.15; `lifecycle.raise` makes it an error) |
 | `risk.acceptance_not_owner` | `…risks[i].acceptedBy.actor` | the accepting actor is not the risk's `owner` (only when an owner is set) |
 | `risk.acceptance_by_decision_only` | `…risks[i].acceptedBy.statement`, `…threatScenarios[i].acceptedBy.statement` | the record names a `decisionRef` but has no `statement`: add the owner's own words accepting this risk (a decision can bundle the acceptance with other choices) |
 | `risk.accept_while_open` | `…risks[i].status` | `response: accept` with `status: open`: the risk still waits for a decision, so the Gemara policy does not list it as accepted |
@@ -888,6 +888,34 @@ counterexample as the ordered transitions, for example
   runs `generate` and `check --mode both` for every model that has machines (set
   `ENGMOD_QUINT_SKIP_EXTERNAL=1` to skip the check locally; CI installs the pinned tools).
 
+## Kani proof evidence (engkani)
+
+A Rust function with `#[kani::proof]` or `#[kani::proof_for_contract(f)]` is a Kani harness: the code scan reads it as
+verification of kind proof, never as implementation, and items under `#[cfg(kani)]` as test-only code (ADR-EMG-252). A
+requirement a harness links with `TRLC-LINKS` is **proof-linked**; it is **proved** (analysis evidence) only by a row
+of `generated/kani/results.json` whose sha256 of the crate sources is current and whose verdict is successful.
+
+```bash
+(cd crates/pay && cargo kani --default-unwind 8) 2>&1 | tee kani.log
+go run ./cmd/engkani record --model engmod.yml --crate crates/pay --log kani.log --default-unwind 8
+```
+
+- `engkani record` parses the output of one `cargo kani` run of one crate and writes one row per harness: crate, harness
+  path, file and line, verdict, check, failed and unreachable counts, covers, failed descriptions, vacuous checks, the
+  unwind bound and the sha256 of the crate sources. It never runs Kani; exit 1 when a harness failed (still recorded),
+  2 for a usage error or a cut log.
+- The trace matrix lists the harnesses of a row under `proofs` with their result (`pass`, `failed`, `stale`,
+  `unrecorded`) and sets `proofLinked` and `proved`; the summary counts both. `tests.forRequirement` lists the
+  harnesses under `proofs`.
+- New codes, all in rollout at `warn` in v0.14 (`enforce-new` planned for v0.15): `verification.proof_unrecorded`,
+  `verification.proof_stale`, `verification.proof_failed`, `verification.proof_missing`, and the proof quality rules
+  `verification.proof_vacuous`, `verification.proof_unbounded`, `verification.proof_stub_unreasoned`,
+  `verification.proof_unsafe_unproved` and `verification.proof_contract_unchecked`.
+
+How to write a harness the trace counts (`TRLC-LINKS` on the harness, `assert!` for the property, `kani::cover!`
+against vacuity, `#[kani::unwind]` for loops, a reason on each stub), the record format and the rules are in
+[docs/kani-proofs.md](docs/kani-proofs.md).
+
 ## Required model switches
 
 Everything the system needs in order to function is an error when it is absent, and the error says how to
@@ -994,9 +1022,10 @@ The effective severity is the lower of the tier result and the maturity. A findi
 `enforce-new` carries `maturity` and `location`, and an uncovered error at `enforce-new` names in its remedy the
 defers entry that would cover it. A new engine rule that can fire on an existing model ships at `warn` for one
 minor release, then moves to `enforce-new` or `enforce` (`TestEngineRolloutsFollowTheReleaseConvention`,
-`TestEveryNewRuleStartsInRollout`); a core or gate code goes from `warn` to `enforce`. In v0.13 the table holds
+`TestEveryNewRuleStartsInRollout`); a core or gate code goes from `warn` to `enforce`. In v0.14 the table holds
 `lifecycle.poam_defers_undated`, `lifecycle.poam_defers_unreasoned`, `lifecycle.poam_defers_pattern`,
-`decision.acceptance_unrecorded` and `acceptance.independence_missing` at `warn`; `acceptance.actor_not_person` is rank 0 and enforced from its first
+`decision.acceptance_unrecorded` and `acceptance.independence_missing` at `warn` (since v0.13, extended through v0.14 by ADR-EMG-261)
+and the nine Kani proof rules `verification.proof_*` at `warn` (new in v0.14); `acceptance.actor_not_person` is rank 0 and enforced from its first
 release (docs/rule-rollout.md). A wrapper with rules of its own (the check tool of engineering-flow)
 passes them to `ApplyTierPolicyWith(bundle, diags, rules)`.
 
@@ -1012,13 +1041,13 @@ never a rule, by:
   finding is at or below.
 
 An entry needs the code and a `path` or `ref`; an entry with a code pattern or without a location names a
-rule, not findings, and is `lifecycle.poam_defers_pattern` (in rollout at `warn` in v0.13: until then it defers as
-before, a pattern as a code prefix, the tier-keyed codes and warnings it covers; from v0.14 it defers nothing and is
+rule, not findings, and is `lifecycle.poam_defers_pattern` (in rollout at `warn` in v0.13 and v0.14: until then it defers as
+before, a pattern as a code prefix, the tier-keyed codes and warnings it covers; planned for v0.15 it defers nothing and is
 an error at every tier). Nothing defers a core or gate code. The set is hard:
 
 - an open item with defers needs a `reason` (why the findings are accepted), a `dueDate` (the expiry) and,
   as every item, a `riskRef`: without a `dueDate` it is `lifecycle.poam_defers_undated`, without a `reason`
-  `lifecycle.poam_defers_unreasoned` (both in rollout at `warn`, errors from v0.14);
+  `lifecycle.poam_defers_unreasoned` (both in rollout at `warn`, errors planned for v0.15);
 - an item past its `dueDate` defers nothing, and with defers it is `lifecycle.poam_overdue`, an error at every tier
   (without defers, an error from product);
 - an entry that matches no diagnostic of the complete check is `lifecycle.poam_defers_unused`, an error at every
@@ -1532,7 +1561,10 @@ replacements:
 whose version cannot be checked (no `CUE_REGISTRY`, a route to `none`, a failing registry) counts as published and resolves
 from the registry; `engws status` and `engws sync` name those checkouts in one note. For a home of clones that sit on
 the tags their consumers pin, without a registry, run `engws sync --all` (every checkout local) or `engws pin <repo>` for
-one, or set `CUE_REGISTRY` to a registry engws can reach.
+one, or set `CUE_REGISTRY` to a registry engws can reach. When HEAD carries a release tag other than
+`v<module.version>` (the model version in `engmod.yml` lags the release or Go module tag), the checkout is local and its
+reason names the tag it is at: a consumer that pins that tag composes the published module, not the checkout, so set
+`module.version` to the released version or tag `v<module.version>`.
 
 Replacement paths must remain inside the workspace and their
 `cue.mod/module.cue` identity must match. Composition rejects floating or
@@ -1856,7 +1888,8 @@ Core files:
 ├── layering_test.go            the package import direction below holds
 ├── cmd/                        command-line tools (engdoc, engview, engtrace, engchange, engspec,
 │                               enggemara, engoscal, engsysml, engstruct, engdragon, engnaf,
-│                               engtrlc, englobster, engair, engquint, enghealth, engmcp, engws, sysmlmetamodel)
+│                               engtrlc, englobster, engair, engquint, engkani, enghealth, engmcp, engws,
+│                               sysmlmetamodel)
 ├── internal/
 │   ├── model/                  model types, loader, canonical bundle, embedded CUE schema (schema/)
 │   ├── validate/               diagnostics and bundle validation rules
@@ -1864,6 +1897,7 @@ Core files:
 │   ├── view/                   view projection of the architecture
 │   ├── render/                 diagramstyle, mermaid and svg renderers of a projected view
 │   ├── composition/            system-of-systems composition (CUE modules, workspace, lock)
+│   ├── kani/                   cargo kani output parser, the Kani run record and the crate hash
 │   ├── codescan/               code, runtime and verification evidence inference
 │   ├── health/                 code health: report, scoring, roll-ups, delta check, baseline, cache, git
 │   │   ├── engine/treesitter/  the tree-sitter engine (functions, metrics, smells)
@@ -1891,8 +1925,8 @@ Core files:
 
 Package layering: imports point down only. `textutil` and `model` import nothing in the
 module; `validate` builds on `model`; `codemap` and `view` on those; `render/*` on `view`;
-`composition` on `model`, `validate` and `textutil`; `codescan` on `composition` and
-`codemap`; `health` on `validate`, `codescan` and `codemap` (it never imports an engine);
+`composition` on `model`, `validate` and `textutil`; `kani` on nothing in the module; `codescan` on `composition`,
+`codemap` and `kani`; `health` on `validate`, `codescan` and `codemap` (it never imports an engine);
 `health/engine/treesitter` on `health` and `codemap`; `health/scan` on `health`, the engine and
 `codescan`; `trace` on `codescan`; `reqlint` on `model` and `validate`; `reqdelta` on
 `reqlint` and `trace`; `generate` on `view`, `render/*` and `codescan`; `export/*` on the

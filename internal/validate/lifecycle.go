@@ -252,7 +252,7 @@ func patternDeferDiagnostic(p activePoamItem, j int) Diagnostic {
 	d := p.item.Defers[j]
 	return Diagnostic{Code: patternDefersCode, Severity: SeverityError,
 		Path: fmt.Sprintf("authoredArchitecture.poamItems[%d].defers[%d]", p.index, j),
-		Message: fmt.Sprintf("POA&M item %q defers %q%s, which names a rule, not findings: write one entry per finding with the exact code and a path (the stable location) or a ref; a code pattern or a code-wide entry defers as before only while %s is at warn (v0.13) and defers nothing once it is enforced (v0.14)",
+		Message: fmt.Sprintf("POA&M item %q defers %q%s, which names a rule, not findings: write one entry per finding with the exact code and a path (the stable location) or a ref; a code pattern or a code-wide entry defers as before only while %s is at warn (v0.13 and v0.14) and defers nothing once it is enforced (planned for v0.15)",
 			p.item.ID, d.Code, deferTarget(d), patternDefersCode)}
 }
 
