@@ -6,6 +6,36 @@ semantic versioning.
 
 ## [Unreleased]
 
+## [0.13.1] — 2026-12-01: The engine's CUE module stages, and sync names what it assumed published
+
+A patch release. No contract change: the authoring contract stays `engineering-model.authoring.v9` and the Go API is unchanged
+apart from the new `Plan.Unchecked` of the internal workspace package. Move an engine pin to `v0.13.1` when a workspace stages a
+checkout of the engine.
+
+### Fixed
+
+- **A checkout of the engine can be staged (REQ-EMG-250).** The repository's own `cue.mod/module.cue` had no `source` field, so
+  `engws stage` refused a workspace with a checkout of the engine (`cue.mod/module.cue has no source field`), as `cue mod publish`
+  does. It now declares `source: kind: "git"`, and a test holds that the file passes the stage precondition. The README module
+  example shows the field. The engine writes no module file for a project; a project's own module file still needs the field
+  (`cue mod edit --source git`).
+- **`engws sync` and `engws status` name the checkouts they assumed published (REQ-EMG-251).** A clean checkout at its tag whose
+  version the registry cannot answer (no `CUE_REGISTRY`, a route to `none`, a failing registry) still counts as published, so an
+  offline developer is not forced into local mode; before, sync then printed only `0 local` and the registry note. Now one line
+  names each such checkout with its module path and tag and the fix: `note: publication not checked, assumed published and not
+  local: <repo> (<module> <tag>), …; run engws sync --all to use the local checkouts (engws pin <repo> for one), or set
+  CUE_REGISTRY to a registry engws can reach`. A local checkout is never named; with `--all`, or a registry that answers, there is
+  no such line. The behaviour is otherwise unchanged. The help and the README section on `engmod.work.yml` describe `sync --all`,
+  `pin` and `unpin`.
+
+### Model
+
+- REQ-EMG-250 and REQ-EMG-251 are new, implemented with linked tests and RED checks of their mutations
+  (`scripts/red-checks/engws-module-sync.json`). They stay implemented until a person reviews them: POA&M item
+  POAM-HUMAN-REVIEW-2026-12-01 defers their `lifecycle.requirement_unverified`, and the proposed DEC-HEALTH-HUMAN-REVIEW-2026-12-01
+  records the growth of the deferred set. Until the owner accepts it and `health.policyDecision` names it, `enghealth check`
+  against v0.13.0 reports `health.policy_weakened`; the model check passes.
+
 ## [0.13.0] — 2026-11-30: Split model documents, staged rule rollout and acceptance records
 
 A minor release below v1 (a minor bump allows a contract change). **Breaking for every model and Go consumer:** `documents.<kind>` in `engmod.yml` must be a list (`requirements: [model/requirements.yml]`); the `Bundle.*Path` fields are replaced by `Bundle.Sources`; the authoring contract is `engineering-model.authoring.v9`. Published dependencies that still name one path per document keep loading. New rules start at `warn` in this release (see `docs/rule-rollout.md`); `acceptance.actor_not_person` is enforced from this release. Move every engine pin to `v0.13.0` together with the manifest change.

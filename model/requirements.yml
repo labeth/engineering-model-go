@@ -2553,3 +2553,25 @@ requirements:
       - EVT-MODEL-CHECK-REQUESTED
       - FLOW-MODEL-CHECK
     realizes: [CAP-EMG-LIFECYCLE-POLICY]
+  - id: REQ-EMG-250
+    status: implemented
+    text: When workspace staging is requested, the engineering model go shall stage a checkout of its own repository as a CUE module with source kind git.
+    notes: 'End-to-end finding of 2026-12-01 (v0.13.1). engws stage refuses a checkout whose cue.mod/module.cue has no source field, as cue mod publish does (REQ-EMG-080), and the engine''s own module file had none, so a workspace with a checkout of the engine could not be staged. The repository''s cue.mod/module.cue declares source: kind: "git"; the README module example shows the field. The engine writes no module file for a project (no init template); the test fixtures that are never staged keep theirs as they are.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the stage precondition reads the repository''s own cue.mod/module.cue against its engmod.yml, then it passes with source kind git; when the same file without its source line is read, then it is refused with no source field (cue mod edit --source git).'
+    appliesTo:
+      - FU-CLI-ORCHESTRATION
+      - EVT-WORKSPACE-STAGING-REQUESTED
+      - FLOW-WORKSPACE-SYNC
+    realizes: [CAP-EMG-SYSTEM-COMPOSITION]
+  - id: REQ-EMG-251
+    status: implemented
+    text: When workspace sync is requested, the engineering model go shall name each checkout that it counts as published without a registry check in one line with the fix.
+    notes: 'End-to-end finding of 2026-12-01 (v0.13.1). A clean checkout at tag v<module.version> whose publication the registry cannot answer (CUE_REGISTRY unset, a route to none, a failing registry) still counts as published, so an offline developer is not forced into local mode (REQ-EMG-068), and sync left it out of engmod.work.yml with only "0 local" and the registry note. Plan.Unchecked returns those checkouts, and engws status and engws sync (and pin and unpin, which sync) print one note: publication not checked, assumed published and not local, each checkout with its module path and tag, then run engws sync --all to use the local checkouts (engws pin <repo> for one), or set CUE_REGISTRY to a registry engws can reach. A local checkout (changed, pinned or --all) is never named, and with --all or a registry that answers there is no such line. The README section on engmod.work.yml names sync --all, pin and unpin.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a workspace has two clean checkouts at tag v0.1.0 and one untagged checkout and the registry cannot be asked, then engws sync and engws status print one line naming the two tagged checkouts with module path and v0.1.0 and the fix engws sync --all, engws pin <repo> or CUE_REGISTRY, sync reports 1 local of 3, and engws sync --all (3 local of 3) or a registry that answers prints no such line.'
+    appliesTo:
+      - FU-CLI-ORCHESTRATION
+      - EVT-WORKSPACE-SYNC-REQUESTED
+      - FLOW-WORKSPACE-SYNC
+    realizes: [CAP-EMG-SYSTEM-COMPOSITION]

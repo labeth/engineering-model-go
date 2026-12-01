@@ -1501,7 +1501,11 @@ Dependencies are standard CUE modules fetched from the OCI registry selected by
 ```cue
 module: "models.example.com/company/security@v0"
 language: version: "v0.17.0"
+source: kind: "git"
 ```
+
+`cue mod publish` and `engws stage` refuse a module file without `source` (`cue mod edit --source git` adds it); this
+repository's own `cue.mod/module.cue` declares it, so a workspace with a checkout of the engine stages.
 
 Publish with the standard CUE workflow:
 
@@ -1521,6 +1525,14 @@ replacements:
   - module: models.example.com/company/security@v0
     path: ./repos/security
 ```
+
+`engws sync` writes this file for the checkouts under the root that are local: pinned with `engws pin <repo>`
+(`.engws.yml`; `engws unpin <repo>` drops it), or changed (no own git repository, a dirty tree, HEAD not at tag
+`v<module.version>`, or that version missing from the registry `CUE_REGISTRY` configures). A clean checkout at its tag
+whose version cannot be checked (no `CUE_REGISTRY`, a route to `none`, a failing registry) counts as published and resolves
+from the registry; `engws status` and `engws sync` name those checkouts in one note. For a home of clones that sit on
+the tags their consumers pin, without a registry, run `engws sync --all` (every checkout local) or `engws pin <repo>` for
+one, or set `CUE_REGISTRY` to a registry engws can reach.
 
 Replacement paths must remain inside the workspace and their
 `cue.mod/module.cue` identity must match. Composition rejects floating or

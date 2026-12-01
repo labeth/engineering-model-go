@@ -2234,6 +2234,12 @@ package 'engineering-model-go' {
     attribute 'DEC-HEALTH-HUMAN-REVIEW-2026-11-27';
 
     @EngineeringElement {
+        sourceId = "DEC-HEALTH-HUMAN-REVIEW-2026-12-01";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'DEC-HEALTH-HUMAN-REVIEW-2026-12-01';
+
+    @EngineeringElement {
         sourceId = "DEC-TIER-OPERATIONAL";
         conceptKind = "engineering_extension";
     }
@@ -2577,10 +2583,16 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-057FC85F7E0D3804";
+        sourceId = "EVIDENCE-003366DF3C359BF7";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-057FC85F7E0D3804';
+    attribute 'EVIDENCE-003366DF3C359BF7';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-11296933AB1D3CBD";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-11296933AB1D3CBD';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-139EC30ED19D5D0E";
@@ -2589,10 +2601,16 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-139EC30ED19D5D0E';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-1ECB422463375BDE";
+        sourceId = "EVIDENCE-172D3335D47B0770";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-1ECB422463375BDE';
+    attribute 'EVIDENCE-172D3335D47B0770';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-1E569772ADEADB05";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-1E569772ADEADB05';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-1F759AEA9CF11C3A";
@@ -2601,34 +2619,16 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-1F759AEA9CF11C3A';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-295E49F9B4C23ECE";
+        sourceId = "EVIDENCE-22B39173982A8495";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-295E49F9B4C23ECE';
+    attribute 'EVIDENCE-22B39173982A8495';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-29FE12AF014B340B";
+        sourceId = "EVIDENCE-494893FEDFF26BA2";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-29FE12AF014B340B';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-3F590321E506801C";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-3F590321E506801C';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-421A90CB58BA84AE";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-421A90CB58BA84AE';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-5279F4A0B56008BC";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-5279F4A0B56008BC';
+    attribute 'EVIDENCE-494893FEDFF26BA2';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-5737A7EFE782046F";
@@ -2637,22 +2637,16 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-5737A7EFE782046F';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-5B74C1DE316ACC4D";
+        sourceId = "EVIDENCE-6928AC0C3411FE08";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-5B74C1DE316ACC4D';
+    attribute 'EVIDENCE-6928AC0C3411FE08';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-5D8FC0D996867254";
+        sourceId = "EVIDENCE-6C759C9EE1A8874A";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-5D8FC0D996867254';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-719F0CB8F18FAD1C";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-719F0CB8F18FAD1C';
+    attribute 'EVIDENCE-6C759C9EE1A8874A';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-73A27A3950E0B1C9";
@@ -2661,40 +2655,58 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-73A27A3950E0B1C9';
 
     @EngineeringElement {
+        sourceId = "EVIDENCE-73F7A26B95012C5B";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-73F7A26B95012C5B';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-74C0BF2371969F40";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-74C0BF2371969F40';
+
+    @EngineeringElement {
         sourceId = "EVIDENCE-95186CA263D4A74D";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-95186CA263D4A74D';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-A6CC7B09017D5F00";
+        sourceId = "EVIDENCE-9828E7A35D15B637";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-A6CC7B09017D5F00';
+    attribute 'EVIDENCE-9828E7A35D15B637';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-AEC56545F5B16D41";
+        sourceId = "EVIDENCE-9E6682AA9EB2514F";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-AEC56545F5B16D41';
+    attribute 'EVIDENCE-9E6682AA9EB2514F';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-B15E586AE5DD590F";
+        sourceId = "EVIDENCE-A7C0FF2E7CF42401";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-B15E586AE5DD590F';
+    attribute 'EVIDENCE-A7C0FF2E7CF42401';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-B8F6700A5D8716A9";
+        sourceId = "EVIDENCE-B7F989FB4D860373";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-B8F6700A5D8716A9';
+    attribute 'EVIDENCE-B7F989FB4D860373';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-CAAE3859A6754F27";
+        sourceId = "EVIDENCE-C36957BC0395511B";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-CAAE3859A6754F27';
+    attribute 'EVIDENCE-C36957BC0395511B';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-CF8B2CE8196F193A";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-CF8B2CE8196F193A';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-D1A0C0EF613B1206";
@@ -2703,10 +2715,10 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-D1A0C0EF613B1206';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-D410F64456AD8933";
+        sourceId = "EVIDENCE-DD6D571AF3E4E476";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-D410F64456AD8933';
+    attribute 'EVIDENCE-DD6D571AF3E4E476';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-E4E9DF285AEBDD56";
@@ -2715,10 +2727,10 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-E4E9DF285AEBDD56';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-ED069ABB5E05021B";
+        sourceId = "EVIDENCE-EAB5AE51CDE50B66";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-ED069ABB5E05021B';
+    attribute 'EVIDENCE-EAB5AE51CDE50B66';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-EF5710F27BBD8EC7";
@@ -2727,28 +2739,28 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-EF5710F27BBD8EC7';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-F1C61836C9CDBF55";
+        sourceId = "EVIDENCE-F594F3C4BF7B4AB3";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-F1C61836C9CDBF55';
+    attribute 'EVIDENCE-F594F3C4BF7B4AB3';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-F86FBFEE11733C8A";
+        sourceId = "EVIDENCE-FE48A833799F43E0";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-F86FBFEE11733C8A';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-FD92B925F95CA03A";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-FD92B925F95CA03A';
+    attribute 'EVIDENCE-FE48A833799F43E0';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-FEACEF702B8F0028";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-FEACEF702B8F0028';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-FFC032908FCA32FD";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-FFC032908FCA32FD';
 
     @EngineeringElement {
         sourceId = "EVT-ARTIFACT-GENERATED";
@@ -3855,6 +3867,12 @@ package 'engineering-model-go' {
         conceptKind = "engineering_extension";
     }
     attribute 'POAM-HUMAN-REVIEW-2026-11-27';
+
+    @EngineeringElement {
+        sourceId = "POAM-HUMAN-REVIEW-2026-12-01";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'POAM-HUMAN-REVIEW-2026-12-01';
 
     @EngineeringElement {
         sourceId = "POAM-MCP-PATH-FUZZING";
@@ -6149,6 +6167,24 @@ package 'engineering-model-go' {
     requirement def 'REQ-EMG-249' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each finding of an engine rule in rollout at the maturity of the rule in every validation result.";
         attribute 'notes' : 'String' = "ADR-EMG-095 (amended on 2026-11-30), quality review of the integration of 2026-11-27. validate.Bundle applies the maturity of the engine rollout table to its own diagnostics before it returns them: a rule that is off reports nothing, an error of a rule at warn is a warning with maturity warn unless lifecycle.raise names the code, and a finding of a rule at enforce-new carries its maturity, location and remedy. The exporters and generators that gate on Bundle without the tier policy (NAF, SysML, OSCAL, Structurizr, Threat Dragon, the view generator, the requirements delta, the link review) therefore never fail on a rule at warn; ApplyTierPolicy applies the same maturity again, which changes nothing. Each rule is emitted at its own severity (lifecycle.poam_defers_undated, lifecycle.poam_defers_unreasoned, lifecycle.poam_defers_pattern, acceptance.independence_missing and decision.acceptance_unrecorded are errors), so its promotion is a change of the table only.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-250";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-250' {
+        attribute 'text' : 'String' = "When workspace staging is requested, the engineering model go shall stage a checkout of its own repository as a CUE module with source kind git.";
+        attribute 'notes' : 'String' = "End-to-end finding of 2026-12-01 (v0.13.1). engws stage refuses a checkout whose cue.mod/module.cue has no source field, as cue mod publish does (REQ-EMG-080), and the engine's own module file had none, so a workspace with a checkout of the engine could not be staged. The repository's cue.mod/module.cue declares source: kind: \"git\"; the README module example shows the field. The engine writes no module file for a project (no init template); the test fixtures that are never staged keep theirs as they are.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-251";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-251' {
+        attribute 'text' : 'String' = "When workspace sync is requested, the engineering model go shall name each checkout that it counts as published without a registry check in one line with the fix.";
+        attribute 'notes' : 'String' = "End-to-end finding of 2026-12-01 (v0.13.1). A clean checkout at tag v<module.version> whose publication the registry cannot answer (CUE_REGISTRY unset, a route to none, a failing registry) still counts as published, so an offline developer is not forced into local mode (REQ-EMG-068), and sync left it out of engmod.work.yml with only \"0 local\" and the registry note. Plan.Unchecked returns those checkouts, and engws status and engws sync (and pin and unpin, which sync) print one note: publication not checked, assumed published and not local, each checkout with its module path and tag, then run engws sync --all to use the local checkouts (engws pin <repo> for one), or set CUE_REGISTRY to a registry engws can reach. A local checkout (changed, pinned or --all) is never named, and with --all or a registry that answers there is no such line. The README section on engmod.work.yml names sync --all, pin and unpin.";
     }
 
     @EngineeringElement {

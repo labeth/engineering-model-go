@@ -407,3 +407,34 @@ func TestSyncRejectsGoModPathsWithLineBreaks(t *testing.T) {
 	assertAllIn(t, labeledText{What: "go.work", Body: goWork}, "\t./svc-b\n")
 	assertAllIn(t, labeledText{What: "warnings", Body: out + errOut}, "warning: if-a: go.mod module path", "warning: svc-b: go.mod require")
 }
+
+// When the registry cannot be asked, sync keeps the clean checkouts at their
+// tag out of engmod.work.yml as published and says so in one line: the
+// checkouts it assumed published and the fix. An untagged checkout is local
+// and not named; with --all, or when the registry answers, there is no line.
+// Mutation: dropping the line, naming a local checkout in it, or printing it
+// with --all fails this test.
+// TRLC-LINKS: REQ-EMG-251
+// ENGMODEL-LINKS: FU-CLI-ORCHESTRATION
+func TestSyncNamesCheckoutsAssumedPublished(t *testing.T) {
+	root := t.TempDir()
+	checkout(t, repoSpec{Root: root, Name: "if-a"})
+	checkout(t, repoSpec{Root: root, Name: "if-b"})
+	c := checkout(t, repoSpec{Root: root, Name: "svc-c"})
+	runGit(t, c, "tag", "-d", "v0.1.0")
+	offline := syncTarget{Registry: fakeRegistry{unknown: true}, Root: root}
+	out, _ := syncOK(t, offline)
+	want := "note: publication not checked, assumed published and not local: if-a (" + modulePathOf("if-a") + " v0.1.0), if-b (" +
+		modulePathOf("if-b") + " v0.1.0); run engws sync --all to use the local checkouts (engws pin <repo> for one), or set CUE_REGISTRY to a registry engws can reach\n"
+	assertAllIn(t, labeledText{What: "sync output", Body: out}, want, "1 local of 3")
+	if strings.Count(out, "publication not checked, assumed published") != 1 {
+		t.Fatalf("want one line:\n%s", out)
+	}
+	_, status, _ := runMain(t, offline.Registry, "--root", root, "status")
+	assertAllIn(t, labeledText{What: "status output", Body: status}, want)
+	all, _ := syncOK(t, offline, "--all")
+	assertAllIn(t, labeledText{What: "sync --all output", Body: all}, "3 local of 3")
+	assertNoneIn(t, labeledText{What: "sync --all output", Body: all}, "assumed published")
+	published, _ := syncOK(t, syncTarget{Registry: allPublished("if-a", "if-b", "svc-c"), Root: root})
+	assertNoneIn(t, labeledText{What: "sync output with a registry", Body: published}, "assumed published")
+}

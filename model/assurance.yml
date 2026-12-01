@@ -247,6 +247,21 @@ assurance:
       ref: REQ-EMG-248
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-249
+  - id: POAM-HUMAN-REVIEW-2026-12-01
+    riskRef: RISK-TRACEABILITY-DRIFT
+    milestone: tier:operational
+    dueDate: '2027-01-31'
+    reason: 'The requirements of the v0.13.1 fixes are implemented and tested, but only AI agents reviewed them; a requirement is never verified without a person''s review (an AI review does not count as one), so they stay implemented until the owner or another person reviews the change and records verified (engws status-suggest).'
+    status: planned
+    responsibleRole: ACT-ARCHITECTURE-AUTHOR
+    artifacts:
+    - path: model/requirements.yml
+      description: 'Human review debt of the v0.13.1 fixes (the engine''s own CUE module source, the sync note for checkouts assumed published): 2 requirements implemented with linked tests and RED checks of their mutations, reviewed by AI agents only. Requirements: REQ-EMG-250, REQ-EMG-251.'
+    defers:
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-250
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-251
   - id: POAM-TIER-OPERATIONAL-01
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational

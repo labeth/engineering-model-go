@@ -301,7 +301,7 @@ func (c *stageCandidate) checkTree(versionFrom string) error {
 
 // readModule reads the module version and checks cue.mod/module.cue
 // against the manifest.
-// TRLC-LINKS: REQ-EMG-080
+// TRLC-LINKS: REQ-EMG-080, REQ-EMG-250
 func (c *stageCandidate) readModule() error {
 	mv, err := cuemodule.NewVersion(c.checkout.Manifest.Module.Path, c.version)
 	if err != nil {

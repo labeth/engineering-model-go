@@ -28715,152 +28715,157 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--ANNOUNCEROOT",
           "path": "internal/engws/cli.go",
-          "line": 489
+          "line": 492
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--BIND",
           "path": "internal/engws/cli.go",
-          "line": 263
+          "line": 266
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--BUILDPLAN",
           "path": "internal/engws/cli.go",
-          "line": 500
+          "line": 503
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--CLIROOTED",
           "path": "internal/engws/cli.go",
-          "line": 454
+          "line": 457
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--CONTRACTDIFF",
           "path": "internal/engws/cli.go",
-          "line": 445
+          "line": 448
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--FAILED",
           "path": "internal/engws/cli.go",
-          "line": 386
+          "line": 389
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--LINKADD",
           "path": "internal/engws/cli.go",
-          "line": 412
+          "line": 415
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--MAIN",
           "path": "internal/engws/cli.go",
-          "line": 338
+          "line": 341
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PARSE",
           "path": "internal/engws/cli.go",
-          "line": 358
+          "line": 361
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PARSEGLOBALFLAGS",
           "path": "internal/engws/cli.go",
-          "line": 233
+          "line": 236
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PARSEINTERSPERSED",
           "path": "internal/engws/cli.go",
-          "line": 507
+          "line": 510
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PINNABLE",
           "path": "internal/engws/cli.go",
-          "line": 647
+          "line": 678
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTBUMPERRORS",
           "path": "internal/engws/cli.go",
-          "line": 747
+          "line": 778
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTBUMPRESULT",
           "path": "internal/engws/cli.go",
-          "line": 761
+          "line": 792
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTCHECKLINES",
           "path": "internal/engws/cli.go",
-          "line": 715
+          "line": 746
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTCHECKS",
           "path": "internal/engws/cli.go",
-          "line": 699
+          "line": 730
+        },
+        {
+          "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTPLANNOTES",
+          "path": "internal/engws/cli.go",
+          "line": 567
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTSKEWS",
           "path": "internal/engws/cli.go",
-          "line": 568
+          "line": 599
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTTABLE",
           "path": "internal/engws/cli.go",
-          "line": 538
+          "line": 541
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--RELEASECHECK",
           "path": "internal/engws/cli.go",
-          "line": 437
+          "line": 440
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--RESOLVEROOT",
           "path": "internal/engws/cli.go",
-          "line": 472
+          "line": 475
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--REVIEWLINKS",
           "path": "internal/engws/cli.go",
-          "line": 396
+          "line": 399
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--RUNBUMP",
           "path": "internal/engws/cli.go",
-          "line": 727
+          "line": 758
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--RUNCHECK",
           "path": "internal/engws/cli.go",
-          "line": 670
+          "line": 701
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--RUNPIN",
           "path": "internal/engws/cli.go",
-          "line": 622
+          "line": 653
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--RUNSKEW",
           "path": "internal/engws/cli.go",
-          "line": 657
+          "line": 688
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--RUNSTATUS",
           "path": "internal/engws/cli.go",
-          "line": 524
+          "line": 527
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--RUNSYNC",
           "path": "internal/engws/cli.go",
-          "line": 578
+          "line": 609
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--STATUSSUGGEST",
           "path": "internal/engws/cli.go",
-          "line": 429
+          "line": 432
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--SYNCEDFILES",
           "path": "internal/engws/cli.go",
-          "line": 609
+          "line": 640
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--SYNCROOT",
           "path": "internal/engws/cli.go",
-          "line": 584
+          "line": 615
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-ENGINECHECK-GO--PINNEDEXEC",
@@ -28890,17 +28895,17 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-PLAN-GO--DEPENDENCYSKEWS",
           "path": "internal/engws/plan.go",
-          "line": 257
+          "line": 272
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-PLAN-GO--ENTRYDEPENDENCYSKEWS",
           "path": "internal/engws/plan.go",
-          "line": 273
+          "line": 288
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-PLAN-GO--ENTRYGOREQUIRESKEWS",
           "path": "internal/engws/plan.go",
-          "line": 309
+          "line": 324
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-PLAN-GO--GIT",
@@ -28915,7 +28920,7 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-PLAN-GO--GOREQUIRESKEWS",
           "path": "internal/engws/plan.go",
-          "line": 292
+          "line": 307
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-PLAN-GO--LOCAL",
@@ -28940,12 +28945,12 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-PLAN-GO--SKEWS",
           "path": "internal/engws/plan.go",
-          "line": 249
+          "line": 264
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-PLAN-GO--STRING",
           "path": "internal/engws/plan.go",
-          "line": 234
+          "line": 249
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-REGISTRY-GO--MODULEVERSIONS",
@@ -30787,27 +30792,27 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTSTAGEDMODULES",
           "path": "internal/engws/cli.go",
-          "line": 864
+          "line": 895
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTSTAGEENV",
           "path": "internal/engws/cli.go",
-          "line": 880
+          "line": 911
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTSTAGEFAILURES",
           "path": "internal/engws/cli.go",
-          "line": 843
+          "line": 874
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--RUNSTAGE",
           "path": "internal/engws/cli.go",
-          "line": 809
+          "line": 840
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--STAGECURRENTENV",
           "path": "internal/engws/cli.go",
-          "line": 853
+          "line": 884
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--BLOB",
@@ -33385,17 +33390,17 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--RUNSYNC",
           "path": "internal/engws/cli.go",
-          "line": 578
+          "line": 609
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--SYNCEDFILES",
           "path": "internal/engws/cli.go",
-          "line": 609
+          "line": 640
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--SYNCROOT",
           "path": "internal/engws/cli.go",
-          "line": 584
+          "line": 615
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-SYNC-GO--ADD",
@@ -36111,32 +36116,32 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PARSEINTERSPERSED",
           "path": "internal/engws/cli.go",
-          "line": 507
+          "line": 510
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTBUMPERRORS",
           "path": "internal/engws/cli.go",
-          "line": 747
+          "line": 778
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTBUMPLINK",
           "path": "internal/engws/cli.go",
-          "line": 779
+          "line": 810
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTBUMPLINKDIFF",
           "path": "internal/engws/cli.go",
-          "line": 795
+          "line": 826
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTBUMPRESULT",
           "path": "internal/engws/cli.go",
-          "line": 761
+          "line": 792
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--RUNBUMP",
           "path": "internal/engws/cli.go",
-          "line": 727
+          "line": 758
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-REPIN-GO--REPINFILE",
@@ -41334,7 +41339,7 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--RUNBUMP",
           "path": "internal/engws/cli.go",
-          "line": 727
+          "line": 758
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
@@ -59243,6 +59248,64 @@
       "parents": [
         "CAP-EMG-LIFECYCLE-POLICY"
       ]
+    },
+    {
+      "id": "REQ-EMG-250",
+      "text": "When workspace staging is requested, the engineering model go shall stage a checkout of its own repository as a CUE module with source kind git.",
+      "units": [
+        "EVT-WORKSPACE-STAGING-REQUESTED",
+        "FLOW-WORKSPACE-SYNC",
+        "FU-CLI-ORCHESTRATION"
+      ],
+      "code": [
+        {
+          "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--READMODULE",
+          "path": "internal/engws/stage.go",
+          "line": 305
+        }
+      ],
+      "verifications": [
+        "VER-INF-TEST-STAGE_MODULE_TEST-7CADFA"
+      ],
+      "result": "not-run",
+      "status": "implemented",
+      "parents": [
+        "CAP-EMG-SYSTEM-COMPOSITION"
+      ]
+    },
+    {
+      "id": "REQ-EMG-251",
+      "text": "When workspace sync is requested, the engineering model go shall name each checkout that it counts as published without a registry check in one line with the fix.",
+      "units": [
+        "EVT-WORKSPACE-SYNC-REQUESTED",
+        "FLOW-WORKSPACE-SYNC",
+        "FU-CLI-ORCHESTRATION"
+      ],
+      "code": [
+        {
+          "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTPLANNOTES",
+          "path": "internal/engws/cli.go",
+          "line": 567
+        },
+        {
+          "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--UNCHECKEDNOTE",
+          "path": "internal/engws/cli.go",
+          "line": 584
+        },
+        {
+          "symbol": "CODE-INTERNAL-ENGWS-PLAN-GO--UNCHECKED",
+          "path": "internal/engws/plan.go",
+          "line": 231
+        }
+      ],
+      "verifications": [
+        "VER-INF-TEST-SYNC_TEST-864483"
+      ],
+      "result": "not-run",
+      "status": "implemented",
+      "parents": [
+        "CAP-EMG-SYSTEM-COMPOSITION"
+      ]
     }
   ],
   "danglingLinks": null,
@@ -59252,10 +59315,10 @@
     "REQ-EMG-184"
   ],
   "summary": {
-    "requirements": 237,
-    "implemented": 228,
-    "tested": 221,
-    "testLinked": 221,
+    "requirements": 239,
+    "implemented": 230,
+    "tested": 223,
+    "testLinked": 223,
     "passed": 13,
     "delegated": 0,
     "orphan": 3,

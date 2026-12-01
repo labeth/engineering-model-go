@@ -1,0 +1,32 @@
+[
+ {
+  "file": "cue.mod/module.cue",
+  "find": "source: kind: \"git\"\n",
+  "replace": "",
+  "req": "REQ-EMG-250"
+ },
+ {
+  "file": "internal/engws/stage.go",
+  "find": "if mf.Source == nil {",
+  "replace": "if mf.Source == nil && false {",
+  "req": "REQ-EMG-250"
+ },
+ {
+  "file": "internal/engws/cli.go",
+  "find": "if line := uncheckedNote(plan); line != \"\" {",
+  "replace": "if line := uncheckedNote(plan); line != \"\" && false {",
+  "req": "REQ-EMG-251"
+ },
+ {
+  "file": "internal/engws/plan.go",
+  "find": "if !entry.Local && entry.State == StateUnknown {",
+  "replace": "if entry.Local || entry.State == StateUnknown {",
+  "req": "REQ-EMG-251"
+ },
+ {
+  "file": "internal/engws/cli.go",
+  "find": "names[i] = fmt.Sprintf(\"%s (%s %s)\", e.Name, e.Manifest.Module.Path, tagFor(e.Manifest.Module.Version))",
+  "replace": "names[i] = e.Name",
+  "req": "REQ-EMG-251"
+ }
+]

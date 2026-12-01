@@ -3184,6 +3184,33 @@ health.policyDecision of engmod.yml names it, which records the growth of the de
 - Until the owner accepts this decision and engmod.yml names it in health.policyDecision, enghealth check against a base without the item fails with health.policy_weakened (the model check itself passes); an agent does not accept it.
 - Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.
 
+[[DEC-HEALTH-HUMAN-REVIEW-2026-12-01]]
+== DEC-HEALTH-HUMAN-REVIEW-2026-12-01: The requirements of the v0.13.1 fixes stay implemented, deferred by one POA&M item, until a person reviews them
+
+Status:: proposed
+Date:: 2026-12-01
+
+=== Context
+
+REQ-EMG-250 (the engine's own cue.mod/module.cue declares source kind git, so engws stage accepts a checkout of the engine) and
+REQ-EMG-251 (engws sync names the checkouts it counts as published without a registry check, with the fix) are new in v0.13.1.
+A requirement is never verified without a person's review; an AI review does not count as one. At the operational tier a
+requirement that is not verified is lifecycle.requirement_unverified, an error, so the model check fails unless a POA&M item
+defers it. The new item POAM-HUMAN-REVIEW-2026-12-01 grows the deferred set against the base revision, which enghealth check
+reports as health.policy_weakened until health.policyDecision names an accepted decision that records it. Recommended by the
+implementing agent, to be accepted by the owner.
+
+=== Decision
+
+The 2 requirements stay implemented and POAM-HUMAN-REVIEW-2026-12-01 (due 2027-01-31, with a reason) defers their
+lifecycle.requirement_unverified until a person reviews the change and records verified. When the owner accepts this decision,
+health.policyDecision of engmod.yml names it, which records the growth of the deferred set for enghealth check.
+
+=== Consequences
+
+- Until the owner accepts this decision and engmod.yml names it in health.policyDecision, enghealth check against a base without the item fails with health.policy_weakened (the model check itself passes); an agent does not accept it.
+- Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.
+
 [[DEC-TIER-OPERATIONAL]]
 == DEC-TIER-OPERATIONAL: engineering-model-go runs at the operational tier with the foundation bundle
 

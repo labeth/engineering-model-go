@@ -223,6 +223,21 @@ func (p Plan) Local() []Entry {
 	return out
 }
 
+// Unchecked returns the entries that are not local only because their
+// publication could not be checked: clean, at their tag and not pinned, with
+// no registry answer, so they count as published.
+// TRLC-LINKS: REQ-EMG-251
+// ENGMODEL-LINKS: FU-CLI-ORCHESTRATION
+func (p Plan) Unchecked() []Entry {
+	var out []Entry
+	for _, entry := range p.Entries {
+		if !entry.Local && entry.State == StateUnknown {
+			out = append(out, entry)
+		}
+	}
+	return out
+}
+
 // Skew is a consumer pin that a local replacement overrides with another version.
 type Skew struct {
 	Consumer, Alias, Module, Pinned, LocalCheckout, LocalVersion string

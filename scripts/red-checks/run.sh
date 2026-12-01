@@ -2,7 +2,8 @@
 # Red checks of the Go API requirements REQ-EMG-189 to REQ-EMG-206 (the facade of ADR-EMG-079 to 081), of REQ-EMG-211
 # (every file of this repository scores 10.0), of REQ-EMG-212 to REQ-EMG-218 (documents split over files), of
 # REQ-EMG-220 to REQ-EMG-225 (rule rollout, ADR-EMG-095), of the acceptance records REQ-EMG-230 to REQ-EMG-237
-# (ADR-EMG-230) and of the integration fixes REQ-EMG-238 to REQ-EMG-249 (ADR-EMG-238, ADR-EMG-212, ADR-EMG-095).
+# (ADR-EMG-230), of the integration fixes REQ-EMG-238 to REQ-EMG-249 (ADR-EMG-238, ADR-EMG-212, ADR-EMG-095) and of the
+# v0.13.1 fixes REQ-EMG-250 and REQ-EMG-251 (the engine's own CUE module source, the sync note).
 #
 # Every file here is a list of mutations of the engine's own source for red-check.mjs of engineering-flow: the
 # requirement the mutation is evidence for, the file, the text to find and the text to put in its place. A mutation is
@@ -57,4 +58,7 @@ check confinement-model.json ./internal/model -run 'TestDocumentFilesAreReadOnly
 check gitmodel-hardening.json ./internal/gitmodel -run 'TestGitCallsAreHardened|TestExtractTarSkipsGitSegments|TestModelAtRefReadsCommittedBlobs'
 # REQ-EMG-246 and REQ-EMG-249: the entries that name a rule are staged, and Bundle reports a rule in rollout at its maturity.
 check staged-defers.json ./internal/validate -run 'TestUnscopedDefersNameNoFinding|TestPatternDefersAreStagedAtWarn|TestExactDefersOfDeferrableCodesAreAccepted|TestEnforceNewDefersOnlyExactEntries|TestBundleReportsRulesInRolloutAtTheirMaturity|TestAcceptedTierAndInformationClassDecisionsNeedAcceptedBy|TestEngineRolloutsFollowTheReleaseConvention'
+# REQ-EMG-250 and REQ-EMG-251: the engine's own cue.mod/module.cue passes the stage precondition, and sync names the
+# checkouts it counts as published without a registry check.
+check engws-module-sync.json ./internal/engws -run 'TestOwnModuleFilePassesTheStagePrecondition|TestSyncNamesCheckoutsAssumedPublished'
 exit $status
