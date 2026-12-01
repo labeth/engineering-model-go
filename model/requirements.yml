@@ -2575,3 +2575,105 @@ requirements:
       - EVT-WORKSPACE-SYNC-REQUESTED
       - FLOW-WORKSPACE-SYNC
     realizes: [CAP-EMG-SYSTEM-COMPOSITION]
+  - id: REQ-EMG-252
+    status: implemented
+    text: When model check is requested, the engineering model go shall classify as verification code all Kani proof code including harnesses, contract harnesses and items compiled only for Kani.
+    notes: 'ADR-EMG-252. The code scanner (internal/codemap/kani.go) marks a function with #[kani::proof] or #[kani::proof_for_contract(f)], also written as #[cfg_attr(kani, kani::proof)], as a test entry point of kind proof (Symbol.IsTest and Symbol.Proof), and every item under #[cfg(kani)] or cfg(all(kani, ..)) on it or an enclosing item, or in a file or module with #![cfg(kani)], as test-only code: a helper there needs no TRLC-LINKS and a link on it is verification.helper_link. A production function keeps #[kani::requires], #[kani::ensures] and #[kani::modifies] (also through cfg_attr(kani, ..)) as its contracts (Symbol.Contracts, Declaration.Contracts) and stays production code. Code health counts a harness and a #![cfg(kani)] file as test code. KaniFactsOf reads the facts the proof rules use: each harness with its kind, contract target, unwind bound, assertions, covers, loops, calls and stubs, and every other function with unsafe, loops, calls, contracts and test-only.'
+    verificationMethods: [test]
+    verificationCriteria: When a Rust file holds a #[kani::proof], a #[kani::proof_for_contract(div)] and a #[cfg_attr(kani, kani::proof)] harness in a #[cfg(kani)] module, a helper in that module, a #[test] and production functions with cfg_attr(kani, kani::requires(..)), kani::ensures and kani::modifies, then the three harnesses are test entry points with Proof, the helper is test-only without a missing link, the production functions are not test-only and carry their contracts in source order, and a function of a #![cfg(kani)] file is test-only.
+    appliesTo:
+      - FU-CODEMAP-INFERENCE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-TRACEABILITY]
+  - id: REQ-EMG-253
+    status: implemented
+    text: When model check is requested, the engineering model go shall report each requirement that a Kani harness links with its proof-linked state, its harness results and a proved state that only a current passing recorded run sets.
+    notes: 'ADR-EMG-252. The verification inference makes one check of Kind proof and Method analysis per Rust file whose harnesses link requirements (VerificationCheck.Proofs, ID VER-INF-PROOF-*), separate from the test check of the file. A trace row lists each linking harness in proofs (harness path, file, line, kind, crate, the result pass, failed, stale or unrecorded with its reason, and the verdict, check counts, covers and unwind bound of the recorded run), sets proofLinked, and sets proved and adds analysis to evidenceMethods only for a harness with a current passing run. The summary counts proofLinked and proved (omitted when zero). A dependency requirement verified only by harnesses has the delegated status proof-linked. MCP trace.matrix returns the row fields and the counts; tests.forRequirement returns the linked harnesses in proofs, apart from the tests. The facade exposes TraceProofRef and TraceProofCovers.'
+    verificationMethods: [test]
+    verificationCriteria: When the demo crate of a real Kani run and its current record are traced, then REQ-DEMO-001 is implemented, proof-linked and proved with analysis evidence and its harness is not among its code, REQ-DEMO-003 lists its three harnesses with one failed and has the result failed, and the summary counts 4 proof-linked and 4 proved; without a record or after a change of the crate no requirement is proved and the rows keep their harnesses; a row verified only by VER-INF-PROOF checks has the delegated status proof-linked.
+    appliesTo:
+      - FU-ALLOCATION-TRACE
+      - FU-CODEMAP-INFERENCE
+      - FU-MCP-SERVER
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-TRACEABILITY]
+  - id: REQ-EMG-254
+    status: implemented
+    text: When generation run is requested, the engineering model go shall record each harness of one cargo kani run of a crate with its verdict, check counts, covers, unwind bound and the sha256 of the crate sources.
+    notes: 'ADR-EMG-252. engkani record --model engmod.yml --crate <dir> [--log <file>|-] [--default-unwind N] [--results <path>] parses the regular or terse output of cargo kani (Kani 0.68: Checking harness, the RESULTS check list, the SUMMARY counts, VERIFICATION:- SUCCESSFUL or FAILED, the final Complete line) and writes generated/kani/results.json (schema engmod-kani-results/1): per harness the crate name and directory, the harness path, the file and line where the record finds it, the verdict (successful, failed, or error without a verdict line), checks, failedChecks, unreachableChecks, covers (total, satisfied, unsatisfiable, unreachable), the failed descriptions, the vacuous checks, the unwind bound (the harness attribute, else --default-unwind) and the sha256 of the crate sources (Cargo.toml, Cargo.lock and every .rs file below the crate without target/, dot-directories and nested crates). A second record of the crate replaces its rows. A cut output (the Complete line names more harnesses than it holds) or output without a harness is refused with exit 2; a failed harness is recorded and exits 1. engkani never runs Kani.'
+    verificationMethods: [test]
+    verificationCriteria: When the output of a real cargo kani run of the six-harness demo crate is recorded with --default-unwind 8, then the record holds six rows with the crate, its directory, file and line, the crate hash, unwind 5 from the attribute and 8 from the default, the failed row with one failed check, and engkani exits 1; a passing run on stdin exits 0; a cut log and output without a harness are refused; a change of a .rs file of the crate changes the hash and target/ does not.
+    appliesTo:
+      - FU-CODEMAP-INFERENCE
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-ARTIFACT-EXPORT
+    realizes: [CAP-EMG-TRACEABILITY]
+  - id: REQ-EMG-255
+    status: implemented
+    text: When model check is requested, the engineering model go shall warn at each Kani harness with a recorded run that is missing, stale or failed.
+    notes: 'ADR-EMG-252. The verification inference finds the row of each harness in generated/kani/results.json by crate directory and harness path (a unique name as fallback) and compares its sha256 with the current crate sources. verification.proof_unrecorded: no row, or no readable record. verification.proof_stale: the crate changed since the run, so the row is no evidence. verification.proof_failed: the current run failed; the requirement then also fails like a failing test (verification.failed, which names the harness). All three are in rollout at warn in v0.14 (enforce-new planned for v0.15). The record is unsigned: CI has to run cargo kani and engkani record again and compare.'
+    verificationMethods: [test]
+    verificationCriteria: When the demo crate is traced with the record of its real run, then only half_is_wrong is verification.proof_failed; without a record all six harnesses are verification.proof_unrecorded; after a change of the crate all six are verification.proof_stale and none is failed or vacuous.
+    appliesTo:
+      - FU-CODEMAP-INFERENCE
+      - FU-ALLOCATION-TRACE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-TRACEABILITY]
+  - id: REQ-EMG-256
+    status: implemented
+    text: When model check is requested, the engineering model go shall warn at each requirement with analysis among its verification methods that is realized in Rust and that no Kani harness links.
+    notes: 'ADR-EMG-252. verification.proof_missing at requirements[i]: the requirement has analysis in verificationMethods, is neither retired nor rejected, Rust production code links it or a unit it applies to owns Rust production code, no harness links it and no machine invariant lists it (Quint evidence covers it). In rollout at warn in v0.14, enforce-new planned for v0.15. It replaces the kani.proof_missing of the engineering-flow check tool.'
+    verificationMethods: [test]
+    verificationCriteria: When requirements with analysis are linked by Rust code without a harness, linked by a harness, applied to a unit owning Rust code, applied to another unit, retired, or verified by test only, then only the first and the third are verification.proof_missing.
+    appliesTo:
+      - FU-CODEMAP-INFERENCE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-TRACEABILITY]
+  - id: REQ-EMG-257
+    status: implemented
+    text: When model check is requested, the engineering model go shall warn at each Kani harness that states no property or whose recorded run shows it vacuous.
+    notes: 'ADR-EMG-252. verification.proof_vacuous: a #[kani::proof] harness with no assert!, assert_eq!, assert_ne!, debug_assert*, kani::assert or kani::cover! (a proof_for_contract harness checks the contract instead), or a current recorded run with vacuous checks: an unsatisfiable cover, or an unreachable assertion or cover of the harness itself (its assumptions exclude every input). An unreachable check of the code under proof is normal and not reported. In rollout at warn in v0.14.'
+    verificationMethods: [test]
+    verificationCriteria: When a crate has a harness without assertion or cover, one with a cover, one with kani::assert and a proof_for_contract harness, then only the first is verification.proof_vacuous; when the real run reports contradicting assumptions and an unsatisfiable cover, then those two harnesses are verification.proof_vacuous and the passing ones with unreachable library checks are not.
+    appliesTo:
+      - FU-CODEMAP-INFERENCE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-TRACEABILITY]
+  - id: REQ-EMG-258
+    status: implemented
+    text: When model check is requested, the engineering model go shall warn at each Kani harness that runs a loop without a stated unwind bound.
+    notes: 'ADR-EMG-252. verification.proof_unbounded: the harness body loops, or it reaches by name (transitively, within its crate) a function whose body loops, and it has no #[kani::unwind(N)] and its recorded row no unwind bound (engkani record --default-unwind). The message names the looping function. In rollout at warn in v0.14.'
+    verificationMethods: [test]
+    verificationCriteria: When one harness calls a function that calls a looping function, one loops itself and one has #[kani::unwind(4)], then the first two are verification.proof_unbounded and the message of the first names the looping function; with a record that gives the first a default unwind bound only the second is.
+    appliesTo:
+      - FU-CODEMAP-INFERENCE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-TRACEABILITY]
+  - id: REQ-EMG-259
+    status: implemented
+    text: When model check is requested, the engineering model go shall warn at each Kani stub that gives no reason why it is sound.
+    notes: 'ADR-EMG-252. verification.proof_stub_unreasoned at the attribute line: a #[kani::stub(original, replacement)] of a harness without a // comment after it on its line or a // comment line directly above it that is no trace marker. An unsound stub proves the harness for code that never runs. In rollout at warn in v0.14.'
+    verificationMethods: [test]
+    verificationCriteria: When a harness has a stub without a comment, a stub with a trailing comment and a stub with a comment line above it, then only the first is verification.proof_stub_unreasoned.
+    appliesTo:
+      - FU-CODEMAP-INFERENCE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-TRACEABILITY]
+  - id: REQ-EMG-260
+    status: implemented
+    text: When model check is requested, the engineering model go shall warn at each function that no proof checks of a crate with harnesses, including unsafe functions and functions with Kani contracts.
+    notes: 'ADR-EMG-252. verification.proof_unsafe_unproved: a production unsafe fn of a crate that has a harness, which no harness of the crate reaches through calls by name and no #[kani::proof_for_contract] names. verification.proof_contract_unchecked: a production function with kani::requires, ensures or modifies that no proof_for_contract harness names; an unchecked contract is only an assumption for every proof that relies on it. A crate without a harness is not judged (the model cannot mark crates that require proofs; engineering-flow decides that by tier). Both in rollout at warn in v0.14.'
+    verificationMethods: [test]
+    verificationCriteria: When a crate with harnesses has an unsafe fn a harness reaches through a safe wrapper, one no harness reaches, one with a proof_for_contract and a safe function with an ensures contract and no contract harness, and another crate without harnesses has an unsafe fn, then only the unreached unsafe fn is verification.proof_unsafe_unproved and only the safe function is verification.proof_contract_unchecked.
+    appliesTo:
+      - FU-CODEMAP-INFERENCE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-TRACEABILITY]

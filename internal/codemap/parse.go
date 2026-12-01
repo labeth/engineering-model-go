@@ -162,6 +162,17 @@ func IsPythonTestFunction(n *sitter.Node, src []byte) bool { return pythonTestFu
 // TRLC-LINKS: REQ-EMG-150
 func IsRustTestFunction(n *sitter.Node, src []byte) bool { return rustTestFunction(n, src) }
 
+// IsRustProofHarness reports whether a function_item is a Kani proof harness
+// (#[kani::proof] or #[kani::proof_for_contract(..)]).
+// TRLC-LINKS: REQ-EMG-252
+func IsRustProofHarness(n *sitter.Node, src []byte) bool { return rustProofKind(n, src) != "" }
+
+// IsRustInKaniScope reports whether an item is compiled only for Kani: it or
+// an enclosing item carries #[cfg(kani)], or an enclosing file or module has
+// #![cfg(kani)].
+// TRLC-LINKS: REQ-EMG-252
+func IsRustInKaniScope(n *sitter.Node, src []byte) bool { return rustInKaniScope(n, src) }
+
 // IsRustInTestScope reports whether an item is compiled only for tests: it or an
 // enclosing item carries #[cfg(test)], or an enclosing file or module has
 // #![cfg(test)].

@@ -215,6 +215,12 @@ architecture:
     endpoint: cmd/engquint
     schemaRef: internal/export/quint/quint_export.go
     owner: FU-QUINT-EXPORTER
+  - id: IF-CLI-ENGKANI
+    name: engkani CLI
+    protocol: cli
+    endpoint: cmd/engkani
+    schemaRef: internal/kani/results.go
+    owner: FU-CODEMAP-INFERENCE
   - id: IF-CLI-ENGHEALTH
     name: enghealth CLI
     protocol: cli
@@ -699,6 +705,16 @@ architecture:
     name: Quint Specification
     termRef: DATA-QUINT-SPECIFICATION
     schemaRef: internal/export/quint/quint_export.go
+    sensitivity: internal
+    classification: exchange-artifact
+    retention: build-artifact
+    confidentiality: medium
+    integrity: high
+    availability: medium
+  - id: DO-KANI-RUN-RECORD
+    name: Kani Run Record
+    termRef: DATA-KANI-RUN-RECORD
+    schemaRef: internal/kani/results.go
     sensitivity: internal
     classification: exchange-artifact
     retention: build-artifact

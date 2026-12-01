@@ -2,8 +2,9 @@
 package codemap
 
 // Test entry-point detection. A declaration is a test (Symbol.IsTest) only when
-// the language's test runner would execute it; helpers, fakes and fixtures in
-// test files are test-only code (Symbol.TestOnly) but not tests. JavaScript and
+// the language's test runner would execute it (a Kani proof harness counts,
+// with Symbol.Proof; see kani.go); helpers, fakes and fixtures in test files
+// are test-only code (Symbol.TestOnly) but not tests. JavaScript and
 // TypeScript have no detection yet: their callers keep treating every linked
 // declaration in a test file as verification.
 
@@ -154,24 +155,14 @@ func rustInTestScope(n *sitter.Node, src []byte) bool {
 // rustItemCfgTest reports whether an item carries an outer `#[cfg(test)]`.
 // TRLC-LINKS: REQ-EMG-010, REQ-EMG-061
 func rustItemCfgTest(item *sitter.Node, src []byte) bool {
-	if !strings.HasSuffix(item.Kind(), "_item") || item.Kind() == "attribute_item" {
-		return false
-	}
-	return slices.ContainsFunc(rustOuterAttributes(item), func(attr *sitter.Node) bool {
-		return rustCfgTest(attr, src)
-	})
+	return rustItemCfg(item, src, "test")
 }
 
 // rustScopeCfgTest reports whether a file or module body carries an inner
 // `#![cfg(test)]`.
 // TRLC-LINKS: REQ-EMG-010, REQ-EMG-061
 func rustScopeCfgTest(scope *sitter.Node, src []byte) bool {
-	if scope.Kind() != "source_file" && scope.Kind() != "declaration_list" {
-		return false
-	}
-	return slices.ContainsFunc(namedChildren(scope), func(child *sitter.Node) bool {
-		return child.Kind() == "inner_attribute_item" && rustCfgTest(child, src)
-	})
+	return rustScopeCfg(scope, src, "test")
 }
 
 // rustOuterAttributes returns the attribute_item siblings directly preceding an item,
@@ -199,34 +190,6 @@ func rustAttributePath(item *sitter.Node, src []byte) string {
 		return ""
 	}
 	return strings.Join(strings.Fields(attr.NamedChild(0).Utf8Text(src)), "")
-}
-
-// rustCfgTest reports whether an attribute item is `cfg(test)` or `cfg(all(test, ..))`.
-// TRLC-LINKS: REQ-EMG-010, REQ-EMG-061
-func rustCfgTest(item *sitter.Node, src []byte) bool {
-	attr := rustAttribute(item)
-	if attr == nil || rustAttributePath(item, src) != "cfg" {
-		return false
-	}
-	args := attr.ChildByFieldName("arguments")
-	if args == nil {
-		return false
-	}
-	return cfgArgumentsTest(strings.Join(strings.Fields(args.Utf8Text(src)), ""))
-}
-
-// cfgArgumentsTest reports whether the white-space-free arguments of a cfg
-// attribute are `(test)` or `(all(..))` naming test.
-// TRLC-LINKS: REQ-EMG-010, REQ-EMG-061
-func cfgArgumentsTest(text string) bool {
-	if text == "(test)" {
-		return true
-	}
-	if !strings.HasPrefix(text, "(all(") {
-		return false
-	}
-	parts := strings.FieldsFunc(strings.TrimSuffix(strings.TrimPrefix(text, "(all("), "))"), func(r rune) bool { return r == ',' })
-	return slices.Contains(parts, "test")
 }
 
 // TRLC-LINKS: REQ-EMG-010, REQ-EMG-061

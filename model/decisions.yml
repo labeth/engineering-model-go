@@ -2763,6 +2763,46 @@ decisions:
   - 'Breaking for a model whose accepted risk names an owner but was accepted by another actor, or accepts through a decisionRef to a decision without its own acceptedBy: the Gemara policy, the accepted scopes and the accepted dependencies no longer count it (risk.acceptance_not_owner stays a warning). Record the owner''s acceptance, or the decision''s acceptedBy.'
   - 'Homoglyphs and other impersonating spellings are not normalised: that needs a Unicode normalisation dependency, which is for the owner to decide; the reviewer of the change that adds the record remains the control.'
   - 'This repository marks ACT-AI-AGENT kind agent, ACT-CI-PIPELINE and ACT-GO-CONSUMER kind system and its engineers kind person.'
+- id: ADR-EMG-252
+  title: Kani proof harnesses are verification of kind proof, and a proof counts only as a current passing recorded run
+  status: proposed
+  date: 2026-12-01
+  context: |-
+    The engine knew Rust tests but not Kani. A function with #[kani::proof] or #[kani::proof_for_contract] and the items under
+    #[cfg(kani)] were production code, so the TRLC-LINKS of a harness counted as implementation and a requirement proved by Kani
+    showed as implemented, not verified. engineering-flow requires Kani proofs at its higher tiers with its own check rules
+    (ci.rust_kani_missing, kani.harness_missing, kani.proof_missing); the engine had no record of a Kani run and no way to tell a
+    proof that proves something from one that proves nothing. Quint is integrated as evidence that counts only while a sha256
+    matches (ADR-EMG-042); new rules roll out through the maturities of ADR-EMG-095. Recommended by the implementing agent, to be
+    accepted by the owner.
+  decision: |-
+    (1) The code scanner classifies a harness (#[kani::proof], #[kani::proof_for_contract], also through cfg_attr(kani, ..)) as a
+    test entry point of kind proof and every item under #[cfg(kani)] or in a #![cfg(kani)] scope as test-only code; contract
+    attributes (kani::requires, ensures, modifies) of a production function stay production code and are recorded as its contracts
+    (REQ-EMG-252).
+    (2) The harnesses of a Rust file verify through one check of kind proof and method analysis. A requirement a harness links is
+    proof-linked (and verified); it is proved, with analysis evidence, only when a linked harness has a recorded run that passed on
+    the current crate sources; a failed current run fails it (REQ-EMG-253).
+    (3) The run record is generated/kani/results.json, written by a new command, engkani record, from the output of one cargo kani
+    run of one crate: one row per harness with crate, harness path, verdict, checks, failed and unreachable checks, covers, the
+    unwind bound and the sha256 of the crate sources (Cargo.toml, Cargo.lock and the .rs files of the crate). engkani is its own
+    command, as engquint is for Quint: it is no exporter of the model and no option of a read-only report, and it never runs Kani,
+    so the record names exactly the run CI made (REQ-EMG-254).
+    (4) The record is judged at check time: no row is verification.proof_unrecorded, another hash verification.proof_stale (no
+    evidence), a failed verdict verification.proof_failed (REQ-EMG-255). A requirement with analysis realized in Rust that no
+    harness links and no machine invariant lists is verification.proof_missing (REQ-EMG-256).
+    (5) Proof quality rules, deterministic from the syntax tree and the record: verification.proof_vacuous (no assertion or cover,
+    or an unsatisfiable cover or unreachable own assertion in the run), verification.proof_unbounded (a loop without
+    #[kani::unwind] or a recorded bound), verification.proof_stub_unreasoned (a #[kani::stub] without a soundness comment),
+    verification.proof_unsafe_unproved (an unsafe fn of a crate with harnesses that no harness reaches) and
+    verification.proof_contract_unchecked (contracts no proof_for_contract checks) (REQ-EMG-257 to REQ-EMG-260). A harness without
+    TRLC-LINKS is already code.missing_trlc_link, so there is no separate orphan-harness rule.
+    (6) Every new code is in rollout at warn in v0.14; enforce-new is planned for v0.15.
+  consequences:
+  - 'A requirement that only a harness linked was implemented before and is now verified (proof-linked); its harness no longer counts as code of the requirement. A #[cfg(kani)] helper needs no TRLC-LINKS any more, and a link on it is verification.helper_link.'
+  - 'A project with harnesses sees verification.proof_unrecorded until CI records a run: cargo kani in each crate, then engkani record --model engmod.yml --crate <dir> --log <output>, and the record is committed. The record is unsigned like the Quint evidence: CI must record again and compare.'
+  - 'The hash covers the crate only; a change in another workspace crate it depends on does not make its rows stale.'
+  - 'engineering-flow can drop its kani.proof_missing in favour of verification.proof_missing, read proof-linked and proved in readiness, and add a CI step that records the run; engineering-tool can show the proofs of a requirement from the trace.'
 - id: DEC-HEALTH-HUMAN-REVIEW-2026-11-27
   title: The requirements of the integration of 2026-11-27 stay implemented, deferred by one POA&M item, until a person reviews them
   status: accepted
@@ -2784,19 +2824,20 @@ decisions:
   - 'Until the owner accepts this decision and engmod.yml names it in health.policyDecision, enghealth check against a base without the item fails with health.policy_weakened (the model check itself passes); an agent does not accept it.'
   - 'Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.'
 - id: DEC-HEALTH-HUMAN-REVIEW-2026-12-01
-  title: The requirements of the v0.13.1 fixes stay implemented, deferred by one POA&M item, until a person reviews them
+  title: The requirements of the v0.14.0 release stay implemented, deferred by one POA&M item, until a person reviews them
   status: proposed
   date: 2026-12-01
   context: |-
-    REQ-EMG-250 (the engine's own cue.mod/module.cue declares source kind git, so engws stage accepts a checkout of the engine) and
-    REQ-EMG-251 (engws sync names the checkouts it counts as published without a registry check, with the fix) are new in v0.13.1.
-    A requirement is never verified without a person's review; an AI review does not count as one. At the operational tier a
-    requirement that is not verified is lifecycle.requirement_unverified, an error, so the model check fails unless a POA&M item
-    defers it. The new item POAM-HUMAN-REVIEW-2026-12-01 grows the deferred set against the base revision, which enghealth check
-    reports as health.policy_weakened until health.policyDecision names an accepted decision that records it. Recommended by the
-    implementing agent, to be accepted by the owner.
+    REQ-EMG-250 (the engine's own cue.mod/module.cue declares source kind git, so engws stage accepts a checkout of the engine),
+    REQ-EMG-251 (engws sync names the checkouts it counts as published without a registry check, with the fix) and REQ-EMG-252 to
+    REQ-EMG-260 (Kani proof harnesses as proof evidence, the run record of engkani record and the proof rules, ADR-EMG-252) are new
+    in v0.14.0. A requirement is never verified without a person's review; an AI review does not count as one. At the operational
+    tier a requirement that is not verified is lifecycle.requirement_unverified, an error, so the model check fails unless a POA&M
+    item defers it. The new item POAM-HUMAN-REVIEW-2026-12-01 grows the deferred set against the base revision, which enghealth
+    check reports as health.policy_weakened until health.policyDecision names an accepted decision that records it. Recommended by
+    the implementing agent, to be accepted by the owner.
   decision: |-
-    The 2 requirements stay implemented and POAM-HUMAN-REVIEW-2026-12-01 (due 2027-01-31, with a reason) defers their
+    The 11 requirements stay implemented and POAM-HUMAN-REVIEW-2026-12-01 (due 2027-01-31, with a reason) defers their
     lifecycle.requirement_unverified until a person reviews the change and records verified. When the owner accepts this decision,
     health.policyDecision of engmod.yml names it, which records the growth of the deferred set for enghealth check.
   consequences:

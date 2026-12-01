@@ -196,9 +196,10 @@ func (s *Server) toolTestsForRequirement(c toolCall) (map[string]any, error) {
 	if err := c.needReqID(); err != nil {
 		return nil, err
 	}
-	tests, diagnostics := s.testsForRequirement(c.reqID)
+	tests, proofs, diagnostics := s.testsAndProofsForRequirement(c.reqID)
 	tests = limitRows(tests, maxArg(c.args, 0))
-	return map[string]any{"requirementId": c.reqID, "tests": tests, "files": groupImplementationsByFile(tests), "diagnostics": diagnostics}, nil
+	proofs = limitRows(proofs, maxArg(c.args, 0))
+	return map[string]any{"requirementId": c.reqID, "tests": tests, "proofs": proofs, "files": groupImplementationsByFile(tests), "diagnostics": diagnostics}, nil
 }
 
 // toolTestsForEntity is tests.forEntity.

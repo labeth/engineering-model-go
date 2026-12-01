@@ -34,6 +34,17 @@ type TraceDelegatedStatus = trace.DelegatedStatus
 // ENGMODEL-LINKS: FU-CODEMAP-INFERENCE
 type TraceCodeRef = trace.CodeRef
 
+// TraceProofRef is a Kani proof harness that links a requirement, with the
+// result of its recorded run (pass, failed, stale or unrecorded).
+// TRLC-LINKS: REQ-EMG-253
+// ENGMODEL-LINKS: FU-ALLOCATION-TRACE
+type TraceProofRef = trace.ProofRef
+
+// TraceProofCovers is the cover summary of a recorded Kani harness run.
+// TRLC-LINKS: REQ-EMG-253
+// ENGMODEL-LINKS: FU-ALLOCATION-TRACE
+type TraceProofCovers = trace.ProofCovers
+
 // DanglingLink is a code trace link that resolves to nothing in the model.
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE, CTRL-TRACEABILITY-COVERAGE
 type DanglingLink = trace.DanglingLink

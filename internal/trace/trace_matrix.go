@@ -59,6 +59,14 @@ type Row struct {
 	// of the module; omitted without formal evidence. A stale entry is
 	// listed but links no verification.
 	Formal []formalResult `json:"formal,omitempty"`
+	// Proofs lists every Kani harness that links the requirement, with the
+	// result of its run record (pass, failed, stale or unrecorded);
+	// ProofLinked is true when there is one and Proved when one of them has a
+	// current passing recorded run (proof_evidence.go). A proved requirement
+	// lists "analysis" in EvidenceMethods.
+	Proofs      []ProofRef `json:"proofs,omitempty"`
+	ProofLinked bool       `json:"proofLinked,omitempty"`
+	Proved      bool       `json:"proved,omitempty"`
 	// DelegatedStatus is the linked (or imported) requirement's own trace
 	// status in its target repository at the resolved version.
 	DelegatedStatus *DelegatedStatus `json:"delegatedStatus,omitempty"`
@@ -130,6 +138,9 @@ type DelegatedStatus struct {
 	Status      string `json:"status"`
 	Implemented bool   `json:"implemented"`
 	TestLinked  bool   `json:"testLinked"`
+	// ProofLinked is true when a Kani harness links it there; Status is
+	// "proof-linked" when harnesses are its only linked verification.
+	ProofLinked bool   `json:"proofLinked,omitempty"`
 	Result      string `json:"result,omitempty"`
 }
 
@@ -174,6 +185,11 @@ type Summary struct {
 	// They are still counted in TestLinked.
 	GatedOnly             int      `json:"gatedOnly"`
 	GatedOnlyRequirements []string `json:"gatedOnlyRequirements,omitempty"`
+	// ProofLinked counts the requirements a Kani harness links and Proved
+	// those with a harness whose recorded run is current and successful
+	// (Row.ProofLinked, Row.Proved); omitted when zero.
+	ProofLinked int `json:"proofLinked,omitempty"`
+	Proved      int `json:"proved,omitempty"`
 	// LinksNeedReview counts the requirement links that need a person
 	// (decision D23): pinned to another version than the dependency
 	// (LinksVersionMismatch), broken (LinksBroken: the item does not exist
@@ -418,7 +434,7 @@ func ValidateIntegrity(bundle model.Bundle, evidence Evidence) []validate.Diagno
 // requirement like a failing test (formal_evidence.go): the message then
 // names the machine and invariant; the message for a requirement without a
 // formal failure is unchanged.
-// TRLC-LINKS: REQ-EMG-128, REQ-EMG-146
+// TRLC-LINKS: REQ-EMG-128, REQ-EMG-146, REQ-EMG-255
 // ENGMODEL-LINKS: FU-ALLOCATION-TRACE, FU-VALIDATION-ENGINE
 func tierVerificationDiagnostics(bundle model.Bundle, requirements model.RequirementsDocument, verification []codescan.VerificationCheck) []validate.Diagnostic {
 	if _, _, ok := validate.EffectiveTier(bundle); !ok {
@@ -426,20 +442,14 @@ func tierVerificationDiagnostics(bundle model.Bundle, requirements model.Require
 	}
 	baseDir := codescan.ModelRootDir(bundle)
 	verification = effectiveVerification(baseDir, verification)
-	results := requirementResults(verification)
-	formalFailures := formalFailureReasons(baseDir, verification)
-	testResults := results
-	if len(formalFailures) > 0 {
-		testResults = requirementResults(testChecksOf(verification))
-	}
+	failed := newFailedResults(baseDir, verification)
 	gated, ungated := splitVerified(verification, func(v codescan.VerificationCheck, req string) bool { return len(v.Gates[req]) > 0 })
 	var diags []validate.Diagnostic
 	for i, r := range requirements.Requirements {
 		id := strings.TrimSpace(r.ID)
 		path := fmt.Sprintf("requirements[%d]", i)
-		if results[id] == "failed" {
-			message := failedVerificationMessage(id, formalFailures[id], testResults[id] == "failed")
-			diags = append(diags, validate.Diagnostic{Code: "verification.failed", Severity: validate.SeverityWarning, Path: path, Message: message})
+		if f, ok := failed.of(id); ok {
+			diags = append(diags, validate.Diagnostic{Code: "verification.failed", Severity: validate.SeverityWarning, Path: path, Message: failedMessage(id, f)})
 		}
 		if gated[id] && !ungated[id] {
 			diags = append(diags, validate.Diagnostic{Code: "verification.gated_only", Severity: validate.SeverityWarning, Path: path,
@@ -447,6 +457,34 @@ func tierVerificationDiagnostics(bundle model.Bundle, requirements model.Require
 		}
 	}
 	return diags
+}
+
+// failedResults are the rolled-up results of the requirements with what
+// failed: the test results apart and the failing formal results and Kani
+// harnesses by requirement.
+type failedResults struct {
+	results, testResults map[string]string
+	formal, proofs       map[string][]string
+}
+
+// newFailedResults indexes the failures of the effective verification.
+// TRLC-LINKS: REQ-EMG-128, REQ-EMG-146, REQ-EMG-255
+func newFailedResults(baseDir string, verification []codescan.VerificationCheck) failedResults {
+	f := failedResults{results: requirementResults(verification), formal: formalFailureReasons(baseDir, verification), proofs: proofFailureReasons(verification)}
+	f.testResults = f.results
+	if len(f.formal) > 0 || len(f.proofs) > 0 {
+		f.testResults = requirementResults(testChecksOf(verification))
+	}
+	return f
+}
+
+// of is what failed for a requirement; ok is false when it did not fail.
+// TRLC-LINKS: REQ-EMG-128, REQ-EMG-146, REQ-EMG-255
+func (f failedResults) of(id string) (failure, bool) {
+	if f.results[id] != "failed" {
+		return failure{}, false
+	}
+	return failure{formal: f.formal[id], testFailed: f.testResults[id] == "failed", harnesses: f.proofs[id]}, true
 }
 
 // formalFailureReasons names, by requirement, the invariant and machine of
@@ -732,7 +770,7 @@ func buildTraceMatrix(bundle model.Bundle, evidence Evidence) Matrix {
 // Row.EvidenceMethods and takes part in Row.Result like a test result. Status
 // inference is unchanged: code gives implemented, any
 // linked verification (formal included) verified, else orphan.
-// TRLC-LINKS: REQ-EMG-030, REQ-EMG-065, REQ-EMG-088, REQ-EMG-105, REQ-EMG-121, REQ-EMG-146
+// TRLC-LINKS: REQ-EMG-030, REQ-EMG-065, REQ-EMG-088, REQ-EMG-105, REQ-EMG-121, REQ-EMG-146, REQ-EMG-253
 // ENGMODEL-LINKS: FU-ALLOCATION-TRACE, FU-CODEMAP-INFERENCE, CTRL-TRACEABILITY-COVERAGE
 func buildTraceMatrixWithIDs(bundle model.Bundle, modelIDs map[string]bool, evidence Evidence) Matrix {
 	baseDir := codescan.ModelRootDir(bundle)
@@ -781,17 +819,20 @@ type rowSources struct {
 	benchOnly     map[string]bool
 	results       map[string]string
 	formal        map[string][]formalResult
+	proofLinked   map[string]bool
+	proofs        map[string][]ProofRef
 }
 
 // newRowSources indexes the verification checks and the formal results by
 // requirement.
-// TRLC-LINKS: REQ-EMG-030, REQ-EMG-065, REQ-EMG-088, REQ-EMG-105, REQ-EMG-121, REQ-EMG-146
+// TRLC-LINKS: REQ-EMG-030, REQ-EMG-065, REQ-EMG-088, REQ-EMG-105, REQ-EMG-121, REQ-EMG-146, REQ-EMG-253
 // ENGMODEL-LINKS: FU-ALLOCATION-TRACE, FU-CODEMAP-INFERENCE, CTRL-TRACEABILITY-COVERAGE
 func newRowSources(verification []codescan.VerificationCheck, formal map[string][]formalResult) rowSources {
 	s := rowSources{
 		code: map[string][]CodeRef{}, verifications: map[string][]string{}, gates: map[string][]string{},
 		ungated: map[string]bool{}, analysis: map[string]bool{}, test: map[string]bool{},
 		benchOnly: benchmarkOnlyRequirements(verification), results: requirementResults(verification), formal: formal,
+		proofLinked: map[string]bool{}, proofs: proofRefsByRequirement(verification),
 	}
 	for _, v := range verification {
 		for _, r := range v.Verifies {
@@ -802,13 +843,16 @@ func newRowSources(verification []codescan.VerificationCheck, formal map[string]
 }
 
 // addVerification records that a check verifies requirement r.
-// TRLC-LINKS: REQ-EMG-030, REQ-EMG-065, REQ-EMG-088, REQ-EMG-105, REQ-EMG-121, REQ-EMG-146
+// TRLC-LINKS: REQ-EMG-030, REQ-EMG-065, REQ-EMG-088, REQ-EMG-105, REQ-EMG-121, REQ-EMG-146, REQ-EMG-253
 // ENGMODEL-LINKS: FU-ALLOCATION-TRACE, FU-CODEMAP-INFERENCE, CTRL-TRACEABILITY-COVERAGE
 func (s rowSources) addVerification(v codescan.VerificationCheck, r string) {
 	id := strings.TrimSpace(r)
-	if v.Method == "analysis" {
+	switch {
+	case v.Kind == codescan.ProofCheckKind:
+		s.proofLinked[id] = true
+	case v.Method == "analysis":
 		s.analysis[id] = true
-	} else {
+	default:
 		s.test[id] = true
 	}
 	s.verifications[id] = append(s.verifications[id], strings.TrimSpace(v.ID))
@@ -821,7 +865,7 @@ func (s rowSources) addVerification(v codescan.VerificationCheck, r string) {
 
 // addCode records the production code a code item links to requirements of
 // the model.
-// TRLC-LINKS: REQ-EMG-030, REQ-EMG-065, REQ-EMG-088, REQ-EMG-105, REQ-EMG-121, REQ-EMG-146
+// TRLC-LINKS: REQ-EMG-030, REQ-EMG-065, REQ-EMG-088, REQ-EMG-105, REQ-EMG-121, REQ-EMG-146, REQ-EMG-253
 // ENGMODEL-LINKS: FU-ALLOCATION-TRACE, FU-CODEMAP-INFERENCE, CTRL-TRACEABILITY-COVERAGE
 func (s rowSources) addCode(it codescan.CodeItem, reqIDs map[string]bool) {
 	if codescan.IsVerificationCodeItem(it) {
@@ -836,7 +880,7 @@ func (s rowSources) addCode(it codescan.CodeItem, reqIDs map[string]bool) {
 }
 
 // row is the matrix row of a requirement.
-// TRLC-LINKS: REQ-EMG-030, REQ-EMG-065, REQ-EMG-088, REQ-EMG-105, REQ-EMG-121, REQ-EMG-146
+// TRLC-LINKS: REQ-EMG-030, REQ-EMG-065, REQ-EMG-088, REQ-EMG-105, REQ-EMG-121, REQ-EMG-146, REQ-EMG-253
 // ENGMODEL-LINKS: FU-ALLOCATION-TRACE, FU-CODEMAP-INFERENCE, CTRL-TRACEABILITY-COVERAGE
 func (s rowSources) row(r model.Requirement) Row {
 	id := strings.TrimSpace(r.ID)
@@ -850,10 +894,7 @@ func (s rowSources) row(r model.Requirement) Row {
 		}
 		row.BenchmarkOnly = s.benchOnly[id]
 	}
-	if len(s.formal[id]) > 0 {
-		row.Formal = s.formal[id]
-		row.EvidenceMethods = s.evidenceMethods(id)
-	}
+	s.addAnalysis(&row, id)
 	switch {
 	case len(row.Code) > 0:
 		row.Status = "implemented"
@@ -865,12 +906,28 @@ func (s rowSources) row(r model.Requirement) Row {
 	return row
 }
 
+// addAnalysis adds the formal results and the Kani harnesses of a
+// requirement to its row, with the evidence methods when there is analysis
+// evidence.
+// TRLC-LINKS: REQ-EMG-146, REQ-EMG-253
+// ENGMODEL-LINKS: FU-ALLOCATION-TRACE
+func (s rowSources) addAnalysis(row *Row, id string) {
+	row.Proofs = s.proofs[id]
+	row.ProofLinked = s.proofLinked[id]
+	row.Proved = proved(row.Proofs)
+	if len(s.formal[id]) > 0 || row.Proved {
+		row.Formal = s.formal[id]
+		row.EvidenceMethods = s.evidenceMethods(id, row.Proved)
+	}
+}
+
 // evidenceMethods lists "analysis" and, when a test links the requirement
-// too, "test"; none without analysis evidence.
-// TRLC-LINKS: REQ-EMG-030, REQ-EMG-065, REQ-EMG-088, REQ-EMG-105, REQ-EMG-121, REQ-EMG-146
+// too, "test"; none without analysis evidence: a current formal result or a
+// proved Kani harness.
+// TRLC-LINKS: REQ-EMG-030, REQ-EMG-065, REQ-EMG-088, REQ-EMG-105, REQ-EMG-121, REQ-EMG-146, REQ-EMG-253
 // ENGMODEL-LINKS: FU-ALLOCATION-TRACE, FU-CODEMAP-INFERENCE, CTRL-TRACEABILITY-COVERAGE
-func (s rowSources) evidenceMethods(id string) []string {
-	if !s.analysis[id] {
+func (s rowSources) evidenceMethods(id string, proved bool) []string {
+	if !s.analysis[id] && !proved {
 		return nil
 	}
 	if s.test[id] {
@@ -880,7 +937,7 @@ func (s rowSources) evidenceMethods(id string) []string {
 }
 
 // count adds one row to the headline roll-up.
-// TRLC-LINKS: REQ-EMG-030, REQ-EMG-065, REQ-EMG-088, REQ-EMG-105, REQ-EMG-121, REQ-EMG-146
+// TRLC-LINKS: REQ-EMG-030, REQ-EMG-065, REQ-EMG-088, REQ-EMG-105, REQ-EMG-121, REQ-EMG-146, REQ-EMG-253
 // ENGMODEL-LINKS: FU-ALLOCATION-TRACE, FU-CODEMAP-INFERENCE, CTRL-TRACEABILITY-COVERAGE
 func (s *Summary) count(row Row) {
 	s.Requirements++
@@ -897,8 +954,21 @@ func (s *Summary) count(row Row) {
 	if row.Result == "passed" {
 		s.Passed++
 	}
+	s.countProofs(row)
 	if row.Status == "orphan" {
 		s.Orphan++
+	}
+}
+
+// countProofs adds a row's Kani proof state to the roll-up.
+// TRLC-LINKS: REQ-EMG-253
+// ENGMODEL-LINKS: FU-ALLOCATION-TRACE
+func (s *Summary) countProofs(row Row) {
+	if row.ProofLinked {
+		s.ProofLinked++
+	}
+	if row.Proved {
+		s.Proved++
 	}
 }
 
@@ -1133,7 +1203,7 @@ type cachedTrace struct {
 
 // status returns the trace status of requirement in child, computing the
 // child's trace at most once.
-// TRLC-LINKS: REQ-EMG-067, REQ-EMG-105
+// TRLC-LINKS: REQ-EMG-067, REQ-EMG-105, REQ-EMG-253
 // ENGMODEL-LINKS: FU-ALLOCATION-TRACE, FU-SYSTEM-COMPOSITION
 func (cache dependencyTraces) status(child *composition.ComposedSystem, requirement string) *DelegatedStatus {
 	if child == nil || requirement == "" {
@@ -1155,9 +1225,10 @@ func (cache dependencyTraces) status(child *composition.ComposedSystem, requirem
 		return out
 	}
 	out.Implemented, out.TestLinked, out.Result = len(row.Code) > 0, len(row.Verifications) > 0, row.Result
+	out.ProofLinked = row.ProofLinked
 	out.Status = row.Status
 	if out.Status == "verified" {
-		out.Status = "test-linked"
+		out.Status = linkedStatus(row)
 	}
 	return out
 }

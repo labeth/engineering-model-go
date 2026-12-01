@@ -1511,6 +1511,7 @@ behavior:
     - DO-STRUCTURIZR-DSL
     - DO-SYSML-V2-MODEL
     - DO-QUINT-SPECIFICATION
+    - DO-KANI-RUN-RECORD
     - DO-HEALTH-REPORT
     - DO-NAF-V4-ARCHITECTURE
     - DO-TRLC-REQUIREMENTS
@@ -1527,6 +1528,7 @@ behavior:
     - export-structurizr
     - export-sysml
     - generate-quint
+    - record-kani
     - scan-health
     - export-naf
     - export-trlc
@@ -1542,6 +1544,7 @@ behavior:
     - export-structurizr
     - export-sysml
     - generate-quint
+    - record-kani
     - scan-health
     - export-naf
     - export-trlc
@@ -1648,6 +1651,16 @@ behavior:
       dataRefs:
       - DO-ARCHITECTURE-MODEL
       - DO-QUINT-SPECIFICATION
+    - id: record-kani
+      kind: integration_call
+      ref: FU-CODEMAP-INFERENCE
+      sourceRef: ACT-IMPLEMENTATION-ENGINEER
+      destinationRef: FU-CODEMAP-INFERENCE
+      interfaceRef: IF-CLI-ENGKANI
+      action: 'engkani record reads the output of one cargo kani run of a crate and writes a row per harness, with the sha256 of the crate sources, into the Kani run record.'
+      dataRefs:
+      - DO-ARCHITECTURE-MODEL
+      - DO-KANI-RUN-RECORD
     - id: scan-health
       kind: integration_call
       ref: FU-CODE-HEALTH
@@ -2090,6 +2103,9 @@ behavior:
   - type: contains
     from: FU-QUINT-EXPORTER
     to: IF-CLI-ENGQUINT
+  - type: contains
+    from: FU-CODEMAP-INFERENCE
+    to: IF-CLI-ENGKANI
   - type: contains
     from: FU-CODE-HEALTH
     to: IF-CLI-ENGHEALTH

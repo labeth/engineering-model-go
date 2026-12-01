@@ -130,6 +130,10 @@ func facadePackages2() []implPackage {
 			"FormalEntry", "FormalEvidenceFile", "FormalEvidenceFiles", "FormalFailed",
 			"FormalGeneratedHeader", "FormalNotRun", "FormalPass", "FormalStale",
 			"FormalStaleReason", "ReadFormalEvidence", "VerificationResultRoots",
+			// the Kani harnesses of the verification inference, read by
+			// internal/trace (REQ-EMG-253, REQ-EMG-255); the public form is
+			// TraceProofRef.
+			"ProofCheckKind", "ProofHarness", "ProofPass", "ProofFailed", "ProofStale", "ProofUnrecorded",
 			// codescan.LoadBundle attaches the code index; the root LoadBundle is
 			// model.LoadBundle, a different function.
 			"LoadBundle",
@@ -138,7 +142,8 @@ func facadePackages2() []implPackage {
 			"Matrix": "TraceMatrix", "Row": "TraceRow", "Provenance": "TraceProvenance",
 			"DelegatedStatus": "TraceDelegatedStatus", "CodeRef": "TraceCodeRef",
 			"Summary": "TraceSummary", "Options": "TraceOptions",
-			"LinkRef":        "TraceLinkRef",
+			"LinkRef":  "TraceLinkRef",
+			"ProofRef": "TraceProofRef", "ProofCovers": "TraceProofCovers",
 			"BuildFromFiles": "BuildTraceMatrixFromFiles", "BuildFromFilesWith": "BuildTraceMatrixFromFilesWith",
 			"Delta": "TraceDelta", "DeltaOf": "DiffTraceMatrices", "StatusChange": "TraceStatusChange",
 			"TierGapFromFiles": "TierGapFromFilesWith",

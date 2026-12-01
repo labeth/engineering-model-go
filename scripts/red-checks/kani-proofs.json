@@ -1,0 +1,164 @@
+[
+ {
+  "file": "internal/codemap/declarations.go",
+  "find": "d.Proof = rustProofKind(n, r.src) != \"\"",
+  "replace": "d.Proof = false",
+  "req": "REQ-EMG-252"
+ },
+ {
+  "file": "internal/codemap/kani.go",
+  "find": "if rustItemCfg(cur, src, \"kani\") || rustScopeCfg(cur, src, \"kani\") {",
+  "replace": "if false {",
+  "req": "REQ-EMG-252"
+ },
+ {
+  "file": "internal/codemap/kani.go",
+  "find": "if name, ok := kaniContractAttrs[attrs[i].path]; ok {",
+  "replace": "if name, ok := kaniContractAttrs[attrs[i].path]; ok && false {",
+  "req": "REQ-EMG-252"
+ },
+ {
+  "file": "internal/codescan/inferred_verification.go",
+  "find": "\tcase s.Proof:",
+  "replace": "\tcase s.Proof && false:",
+  "req": "REQ-EMG-253"
+ },
+ {
+  "file": "internal/trace/trace_matrix.go",
+  "find": "\t\ts.proofLinked[id] = true",
+  "replace": "\t\ts.test[id] = true",
+  "req": "REQ-EMG-253"
+ },
+ {
+  "file": "internal/trace/proof_evidence.go",
+  "find": "if p.Result == codescan.ProofPass {",
+  "replace": "if p.Result != \"\" {",
+  "req": "REQ-EMG-253"
+ },
+ {
+  "file": "internal/trace/proof_evidence.go",
+  "find": "return \"proof-linked\"",
+  "replace": "return \"test-linked\"",
+  "req": "REQ-EMG-253"
+ },
+ {
+  "file": "internal/mcp/server.go",
+  "find": "return sym.Proof && containsString(sym.Implements, reqID)",
+  "replace": "return false",
+  "req": "REQ-EMG-253"
+ },
+ {
+  "file": "internal/mcp/composition.go",
+  "find": "\"proofLinked\": matrix.Summary.ProofLinked,",
+  "replace": "\"proofLinked\": 0,",
+  "req": "REQ-EMG-253"
+ },
+ {
+  "file": "internal/kani/output.go",
+  "find": "c.status == \"UNSATISFIABLE\"",
+  "replace": "c.status == \"UNSAT\"",
+  "req": "REQ-EMG-254"
+ },
+ {
+  "file": "internal/kani/output.go",
+  "find": "case p.total >= 0 && p.total != len(p.run.Harnesses):",
+  "replace": "case false:",
+  "req": "REQ-EMG-254"
+ },
+ {
+  "file": "internal/kani/crate.go",
+  "find": "return name == \"Cargo.toml\" || name == \"Cargo.lock\" || strings.HasSuffix(name, \".rs\")",
+  "replace": "return name == \"Cargo.toml\"",
+  "req": "REQ-EMG-254"
+ },
+ {
+  "file": "cmd/engkani/main.go",
+  "find": "if row.Unwind == 0 && r.args.defaultUnwind > 0 {",
+  "replace": "if false {",
+  "req": "REQ-EMG-254"
+ },
+ {
+  "file": "internal/codescan/proofs.go",
+  "find": "case row.SourceSha256 != c.sha:",
+  "replace": "case false:",
+  "req": "REQ-EMG-255"
+ },
+ {
+  "file": "internal/codescan/proof_rules.go",
+  "find": "\tcase ProofFailed:",
+  "replace": "\tcase \"no-failure\":",
+  "req": "REQ-EMG-255"
+ },
+ {
+  "file": "internal/codescan/proof_rules.go",
+  "find": "\tcase ProofUnrecorded:",
+  "replace": "\tcase \"no-record\":",
+  "req": "REQ-EMG-255"
+ },
+ {
+  "file": "internal/codescan/proof_rules.go",
+  "find": "if !needsProof(req, covered) || !rust.realizes(id, req.AppliesTo) {",
+  "replace": "if !needsProof(req, covered) {",
+  "req": "REQ-EMG-256"
+ },
+ {
+  "file": "internal/codescan/proof_rules.go",
+  "find": "addTrimmed(covered, invariantRequirements(r.scan)...)",
+  "replace": "addTrimmed(covered)",
+  "req": "REQ-EMG-256"
+ },
+ {
+  "file": "internal/codescan/proof_rules.go",
+  "find": "return p.Kind == codemap.KaniProof && !p.facts.Asserts && !p.facts.Covers",
+  "replace": "return false",
+  "req": "REQ-EMG-257"
+ },
+ {
+  "file": "internal/codescan/proof_rules.go",
+  "find": "return p.row.VacuousChecks",
+  "replace": "return nil",
+  "req": "REQ-EMG-257"
+ },
+ {
+  "file": "internal/kani/output.go",
+  "find": "if c.status != \"UNREACHABLE\" || !strings.HasPrefix(c.name, harness+\".\") {",
+  "replace": "if true {",
+  "req": "REQ-EMG-257"
+ },
+ {
+  "file": "internal/codescan/proof_rules.go",
+  "find": "return p.facts.Unwind > 0 || p.row != nil && p.row.Unwind > 0",
+  "replace": "return p.facts.Unwind > 0",
+  "req": "REQ-EMG-258"
+ },
+ {
+  "file": "internal/codescan/proof_rules.go",
+  "find": "} else if fn := calls.firstLooping(p.facts.Calls); fn != \"\" {",
+  "replace": "} else if fn := \"\"; fn != \"\" {",
+  "req": "REQ-EMG-258"
+ },
+ {
+  "file": "internal/codescan/proof_rules.go",
+  "find": "\t\tif s.Reason != \"\" {",
+  "replace": "\t\tif s.Reason == \"\" {",
+  "req": "REQ-EMG-259"
+ },
+ {
+  "file": "internal/codemap/kani.go",
+  "find": "\treturn reasonLine(lines[line-2])",
+  "replace": "\treturn \"\"",
+  "req": "REQ-EMG-259"
+ },
+ {
+  "file": "internal/codescan/proof_rules.go",
+  "find": "return fn.Unsafe && !set.reached[fn.Name] && !set.contracted[fn.Name]",
+  "replace": "return fn.Unsafe && !set.contracted[fn.Name]",
+  "req": "REQ-EMG-260"
+ },
+ {
+  "file": "internal/codescan/proof_rules.go",
+  "find": "if len(fn.Contracts) > 0 && !set.contracted[fn.Name] {",
+  "replace": "if len(fn.Contracts) > 0 {",
+  "req": "REQ-EMG-260"
+ }
+]

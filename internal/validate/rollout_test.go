@@ -197,7 +197,7 @@ func TestAuthoringRulesListTheRollouts(t *testing.T) {
 	for _, r := range AuthoringRules().RuleRollouts {
 		codes = append(codes, r.Code+"="+string(r.Maturity))
 	}
-	if got := strings.Join(codes, ","); got != "acceptance.independence_missing=warn,decision.acceptance_unrecorded=warn,lifecycle.poam_defers_pattern=warn,lifecycle.poam_defers_undated=warn,lifecycle.poam_defers_unreasoned=warn" {
+	if got := strings.Join(codes, ","); got != "acceptance.independence_missing=warn,decision.acceptance_unrecorded=warn,lifecycle.poam_defers_pattern=warn,lifecycle.poam_defers_undated=warn,lifecycle.poam_defers_unreasoned=warn,verification.proof_contract_unchecked=warn,verification.proof_failed=warn,verification.proof_missing=warn,verification.proof_stale=warn,verification.proof_stub_unreasoned=warn,verification.proof_unbounded=warn,verification.proof_unrecorded=warn,verification.proof_unsafe_unproved=warn,verification.proof_vacuous=warn" {
 		t.Fatalf("AuthoringRules().RuleRollouts = %s", got)
 	}
 }

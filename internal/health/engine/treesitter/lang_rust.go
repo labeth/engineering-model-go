@@ -40,7 +40,7 @@ var rustLanguage = &language{
 	containers:  map[string]bool{"block": true},
 	assertion:   rustAssertion,
 	fileIsTest: func(c *fileCtx, root *sitter.Node) bool {
-		return pathHasDir(c.path, "tests") || codemap.IsRustInTestScope(root, c.src)
+		return pathHasDir(c.path, "tests") || codemap.IsRustInTestScope(root, c.src) || codemap.IsRustInKaniScope(root, c.src)
 	},
 	primitives: primitiveSupported,
 }
@@ -54,7 +54,14 @@ func rustUnit(c *fileCtx, n *sitter.Node) (unitInfo, bool) {
 	if n.Kind() == "closure_expression" {
 		return rustClosureUnit(c, n, body)
 	}
-	return unitInfo{name: text(n.ChildByFieldName("name"), c.src), kind: rustFunctionKind(n), body: body, test: codemap.IsRustTestFunction(n, c.src)}, true
+	return unitInfo{name: text(n.ChildByFieldName("name"), c.src), kind: rustFunctionKind(n), body: body, test: rustTestOrProof(n, c.src)}, true
+}
+
+// rustTestOrProof reports whether a function is a test entry point or a Kani
+// proof harness: both are verification code, never production code.
+// TRLC-LINKS: REQ-EMG-150, REQ-EMG-252
+func rustTestOrProof(n *sitter.Node, src []byte) bool {
+	return codemap.IsRustTestFunction(n, src) || codemap.IsRustProofHarness(n, src)
 }
 
 // rustClosureUnit names a closure that is bound by a let declaration; any
