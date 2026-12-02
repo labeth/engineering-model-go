@@ -2789,7 +2789,7 @@ decisions:
     (REQ-EMG-252).
     (2) The harnesses of a Rust file verify through one check of kind proof and method analysis. A requirement a harness links is
     proof-linked (and verified); it is proved, with analysis evidence, only when a linked harness has a recorded run that passed on
-    the current crate sources; a failed current run fails it (REQ-EMG-253).
+    the current crate sources and is not vacuous; a failed current run fails it (REQ-EMG-253, REQ-EMG-257).
     (3) The run record is generated/kani/results.json, written by a new command, engkani record, from the output of one cargo kani
     run of one crate: one row per harness with crate, harness path, verdict, checks, failed and unreachable checks, covers, the
     unwind bound and the sha256 of the crate sources (Cargo.toml, Cargo.lock and the .rs files of the crate). engkani is its own
@@ -2797,7 +2797,8 @@ decisions:
     so the record names exactly the run CI made (REQ-EMG-254).
     (4) The record is judged at check time: no row is verification.proof_unrecorded, another hash verification.proof_stale (no
     evidence), a failed verdict verification.proof_failed (REQ-EMG-255). A requirement with analysis realized in Rust that no
-    harness links and no machine invariant lists is verification.proof_missing (REQ-EMG-256).
+    harness links is verification.proof_missing, whether or not a machine invariant lists it: Quint proves the model, not the
+    Rust code (REQ-EMG-256).
     (5) Proof quality rules, deterministic from the syntax tree and the record: verification.proof_vacuous (no assertion or cover,
     or an unsatisfiable cover or unreachable own assertion in the run), verification.proof_unbounded (a loop without
     #[kani::unwind] or a recorded bound), verification.proof_stub_unreasoned (a #[kani::stub] without a soundness comment),

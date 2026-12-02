@@ -116,21 +116,22 @@ func harnessCode(row Row) []string {
 // With a current record of the real run, each requirement a harness links is
 // proof-linked and verified, not implemented by its harness; it is proved
 // (analysis evidence) when a linked harness passed, and failed when one
-// failed; the summary counts both.
-// TRLC-LINKS: REQ-EMG-253, REQ-EMG-255
+// failed; a successful but vacuous run proves nothing, so REQ-DEMO-003, whose
+// other two harnesses are vacuous, is not proved; the summary counts both.
+// TRLC-LINKS: REQ-EMG-253, REQ-EMG-255, REQ-EMG-257
 func TestTraceShowsProofLinkedAndProvedRequirements(t *testing.T) {
 	m, diags := demoTrace(t, kaniDemoModel(t, true))
 	rows := rowsByID(m)
 	one, three := rows["REQ-DEMO-001"], rows["REQ-DEMO-003"]
 	requireEqual(t, []string{proofState(one), proofState(three)}, []string{
 		"status=implemented linked=true proved=true result=passed methods=analysis",
-		"status=implemented linked=true proved=true result=failed methods=analysis",
+		"status=implemented linked=true proved=false result=failed methods=",
 	})
 	requireEqual(t, len(harnessCode(one))+len(harnessCode(three)), 0)
 	requireEqual(t, proofResults(one), []string{"clamp_add_never_wraps=pass"})
 	requireEqual(t, *one.Proofs[0].Covers, ProofCovers{Total: 1, Satisfied: 1})
-	requireEqual(t, proofResults(three), []string{"half_is_wrong=failed", "half_vacuous=pass", "half_cover_unsatisfied=pass"})
-	requireEqual(t, []int{m.Summary.ProofLinked, m.Summary.Proved}, []int{4, 4})
+	requireEqual(t, proofResults(three), []string{"half_is_wrong=failed", "half_vacuous=vacuous", "half_cover_unsatisfied=vacuous"})
+	requireEqual(t, []int{m.Summary.ProofLinked, m.Summary.Proved}, []int{4, 3})
 	requireEqual(t, proofFindings(diags), []string{
 		"verification.proof_failed@crate/src/lib.rs:52",
 		"verification.proof_vacuous@crate/src/lib.rs:59",

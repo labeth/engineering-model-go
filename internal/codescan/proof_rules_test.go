@@ -93,6 +93,37 @@ func TestProofVacuousStatic(t *testing.T) {
 	requireCodes(t, diags, "verification.proof_vacuous@src/lib.rs:8")
 }
 
+// A successful current run proves nothing when the harness states no property
+// or the run is vacuous: the harness result is vacuous, not pass, so it is no
+// evidence that its requirement is proved.
+// TRLC-LINKS: REQ-EMG-253, REQ-EMG-257
+func TestProofVacuousRunIsNoPass(t *testing.T) {
+	root := t.TempDir()
+	writeFiles(t, root, map[string]string{"Cargo.toml": cargoToml, "src/lib.rs": "" +
+		"// TRLC-" + "LINKS: REQ-D-001\npub fn f(x: u8) -> u8 { x }\n" +
+		"#[cfg(kani)]\nmod proofs {\n" +
+		"    // TRLC-" + "LINKS: REQ-D-001\n    #[kani::proof]\n    fn nothing() { let _ = super::f(kani::any()); }\n" +
+		"    // TRLC-" + "LINKS: REQ-D-001\n    #[kani::proof]\n    fn excluded() { let x: u8 = kani::any(); kani::assume(x > 5 && x < 2); assert!(super::f(x) == x); }\n" +
+		"    // TRLC-" + "LINKS: REQ-D-001\n    #[kani::proof]\n    fn holds() { let x: u8 = kani::any(); assert!(super::f(x) == x); }\n" +
+		"}\n"})
+	ok := kani.Row{Verdict: kani.VerdictSuccessful, Checks: 1}
+	excluded := ok
+	excluded.VacuousChecks = []string{"proofs::excluded.assertion.1"}
+	writeRecord(t, demoRecord{root: root, crateDir: ".", rows: map[string]kani.Row{"proofs::nothing": ok, "proofs::excluded": excluded, "proofs::holds": ok}})
+	checks, _, _ := inferAt(t, root, model.Requirement{ID: "REQ-D-001", VerificationMethods: []string{"analysis"}})
+	var got []string
+	for _, c := range checks {
+		for _, p := range c.Proofs {
+			got = append(got, p.Harness+"="+p.Result)
+		}
+	}
+	sort.Strings(got)
+	want := []string{"proofs::excluded=vacuous", "proofs::holds=pass", "proofs::nothing=vacuous"}
+	if !slices.Equal(got, want) {
+		t.Fatalf("harness results:\n got %v\nwant %v", got, want)
+	}
+}
+
 // A harness that loops, or reaches a crate function that loops, needs a stated
 // bound: #[kani::unwind(N)] or a recorded --default-unwind.
 // TRLC-LINKS: REQ-EMG-258
@@ -150,9 +181,8 @@ func TestProofUnsafeAndContractsUnchecked(t *testing.T) {
 }
 
 // A requirement with analysis realized in Rust (Rust code links it, or a unit
-// it applies to owns Rust code) needs a linked harness, unless a machine
-// invariant lists it; a test-only requirement, a linked one and a retired one
-// are not reported.
+// it applies to owns Rust code) needs a linked harness; a test-only
+// requirement, a linked one and a retired one are not reported.
 // TRLC-LINKS: REQ-EMG-256
 func TestProofMissing(t *testing.T) {
 	lib := "// ENGMODEL-OWNER-UNIT: FU-DEMO\n// TRLC-" + "LINKS: REQ-D-001\npub fn a() -> u8 { 1 }\n" +
@@ -197,10 +227,10 @@ func writeRecord(t *testing.T, rec demoRecord) {
 	}
 }
 
-// A requirement a machine invariant lists has Quint evidence and needs no
-// harness.
+// A requirement a machine invariant lists still needs a harness when Rust
+// code realizes it: Quint proves the modeled machine, not the code.
 // TRLC-LINKS: REQ-EMG-256
-func TestProofMissingSkipsInvariantRequirements(t *testing.T) {
+func TestProofMissingCountsInvariantRequirements(t *testing.T) {
 	root := t.TempDir()
 	writeFiles(t, root, map[string]string{"Cargo.toml": cargoToml, "src/lib.rs": "// TRLC-" + "LINKS: REQ-D-001\npub fn a() -> u8 { 1 }\n"})
 	bundle := model.Bundle{ManifestPath: filepath.Join(root, "engmod.yml")}
@@ -208,8 +238,5 @@ func TestProofMissingSkipsInvariantRequirements(t *testing.T) {
 	reqs := model.RequirementsDocument{Requirements: []model.Requirement{{ID: "REQ-D-001", VerificationMethods: []string{"analysis"}}}}
 	code, _ := InferCodeItems(bundle, root)
 	_, diags := InferVerificationChecks(VerificationScan{Bundle: bundle, Requirements: reqs, InferredCode: code, CodeRoot: root})
-	requireCodes(t, diags)
-	bundle.Architecture.AuthoredArchitecture.Machines = nil
-	_, diags = InferVerificationChecks(VerificationScan{Bundle: bundle, Requirements: reqs, InferredCode: code, CodeRoot: root})
 	requireCodes(t, diags, "verification.proof_missing@requirements[0]")
 }

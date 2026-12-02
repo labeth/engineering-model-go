@@ -59464,32 +59464,32 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--CRATESOFRUST",
           "path": "internal/codescan/proofs.go",
-          "line": 155
+          "line": 160
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--HASHARNESS",
           "path": "internal/codescan/proofs.go",
-          "line": 173
+          "line": 178
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--INFERPROOFS",
           "path": "internal/codescan/proofs.go",
-          "line": 124
+          "line": 129
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--LOADCRATE",
           "path": "internal/codescan/proofs.go",
-          "line": 184
+          "line": 189
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--NOTERUSTSOURCE",
           "path": "internal/codescan/proofs.go",
-          "line": 84
+          "line": 89
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--READCRATES",
           "path": "internal/codescan/proofs.go",
-          "line": 141
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-ENGINE-TREESITTER-LANG-RUST-GO--RUSTTESTORPROOF",
@@ -59508,7 +59508,7 @@
     },
     {
       "id": "REQ-EMG-253",
-      "text": "When model check is requested, the engineering model go shall report each requirement that a Kani harness links with its proof-linked state, its harness results and a proved state that only a current passing recorded run sets.",
+      "text": "When model check is requested, the engineering model go shall report each requirement that a Kani harness links with its proof-linked state, its harness results and a proved state that only a current passing recorded run that is not vacuous sets.",
       "units": [
         "EVT-MODEL-CHECK-REQUESTED",
         "FLOW-MODEL-CHECK",
@@ -59530,42 +59530,42 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--ADDCHECKS",
           "path": "internal/codescan/proofs.go",
-          "line": 287
+          "line": 307
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--ADDPROOFCHECK",
           "path": "internal/codescan/proofs.go",
-          "line": 306
+          "line": 326
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--EVALUATE",
           "path": "internal/codescan/proofs.go",
-          "line": 211
+          "line": 216
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--HARNESSREQUIREMENTS",
           "path": "internal/codescan/proofs.go",
-          "line": 227
+          "line": 232
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--INFERPROOFS",
           "path": "internal/codescan/proofs.go",
-          "line": 124
+          "line": 129
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--NOTERUSTSOURCE",
           "path": "internal/codescan/proofs.go",
-          "line": 84
+          "line": 89
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--PROOFCHECKID",
           "path": "internal/codescan/proofs.go",
-          "line": 350
+          "line": 370
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--STRONGERPROOFSTATUS",
           "path": "internal/codescan/proofs.go",
-          "line": 333
+          "line": 353
         },
         {
           "symbol": "CODE-INTERNAL-MCP-COMPOSITION-GO--ADDOPTIONALTRACEFIELDS",
@@ -59670,7 +59670,8 @@
       ],
       "verifications": [
         "VER-INF-TEST-PROOFS_TEST-A2F8B7",
-        "VER-INF-TEST-PROOF_EVIDENCE_TEST-FEEC5B"
+        "VER-INF-TEST-PROOF_EVIDENCE_TEST-FEEC5B",
+        "VER-INF-TEST-PROOF_RULES_TEST-54CED2"
       ],
       "result": "not-run",
       "status": "implemented",
@@ -59896,97 +59897,102 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--AT",
           "path": "internal/codescan/proof_rules.go",
-          "line": 51
+          "line": 52
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--CRATEFINDINGS",
           "path": "internal/codescan/proof_rules.go",
-          "line": 67
+          "line": 68
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--DIAGNOSTICS",
           "path": "internal/codescan/proof_rules.go",
-          "line": 56
+          "line": 57
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--FAILURELIST",
           "path": "internal/codescan/proof_rules.go",
-          "line": 114
+          "line": 115
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--HARNESSESOF",
           "path": "internal/codescan/proof_rules.go",
-          "line": 85
+          "line": 86
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--PROOFWARNING",
           "path": "internal/codescan/proof_rules.go",
-          "line": 45
+          "line": 46
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--RECORDFINDINGS",
           "path": "internal/codescan/proof_rules.go",
-          "line": 97
+          "line": 98
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--ADDCHECKS",
           "path": "internal/codescan/proofs.go",
-          "line": 287
+          "line": 307
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--ADDPROOFCHECK",
           "path": "internal/codescan/proofs.go",
-          "line": 306
+          "line": 326
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--CRATESOFRUST",
           "path": "internal/codescan/proofs.go",
-          "line": 155
+          "line": 160
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--CURRENTRESULT",
+          "path": "internal/codescan/proofs.go",
+          "line": 273
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--EVALUATE",
           "path": "internal/codescan/proofs.go",
-          "line": 211
+          "line": 216
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--INFERPROOFS",
           "path": "internal/codescan/proofs.go",
-          "line": 124
+          "line": 129
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--JUDGE",
           "path": "internal/codescan/proofs.go",
-          "line": 240
+          "line": 246
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--LOADCRATE",
           "path": "internal/codescan/proofs.go",
-          "line": 184
+          "line": 189
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--READCRATES",
           "path": "internal/codescan/proofs.go",
-          "line": 141
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--RECORDPROBLEM",
           "path": "internal/codescan/proofs.go",
-          "line": 267
+          "line": 287
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--RELTOMODEL",
           "path": "internal/codescan/proofs.go",
-          "line": 201
+          "line": 206
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--SHORTSHA",
           "path": "internal/codescan/proofs.go",
-          "line": 276
+          "line": 296
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--STRONGERPROOFSTATUS",
           "path": "internal/codescan/proofs.go",
-          "line": 333
+          "line": 353
         },
         {
           "symbol": "CODE-INTERNAL-KANI-CRATE-GO--CRATEDIR",
@@ -60111,47 +60117,42 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--ADDTRIMMED",
           "path": "internal/codescan/proof_rules.go",
-          "line": 353
-        },
-        {
-          "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--INVARIANTREQUIREMENTS",
-          "path": "internal/codescan/proof_rules.go",
-          "line": 373
+          "line": 355
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--MISSINGPROOFS",
           "path": "internal/codescan/proof_rules.go",
-          "line": 325
+          "line": 328
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--NEEDSPROOF",
           "path": "internal/codescan/proof_rules.go",
-          "line": 344
+          "line": 346
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--PROOFLINKED",
           "path": "internal/codescan/proof_rules.go",
-          "line": 361
+          "line": 363
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--REALIZES",
           "path": "internal/codescan/proof_rules.go",
-          "line": 414
+          "line": 404
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--RETIREDORREJECTED",
           "path": "internal/codescan/proof_rules.go",
-          "line": 385
+          "line": 375
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--RUSTREALIZED",
           "path": "internal/codescan/proof_rules.go",
-          "line": 398
+          "line": 388
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--INFERPROOFS",
           "path": "internal/codescan/proofs.go",
-          "line": 124
+          "line": 129
         }
       ],
       "verifications": [
@@ -60230,27 +60231,37 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--CRATEFINDINGS",
           "path": "internal/codescan/proof_rules.go",
-          "line": 67
+          "line": 68
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--DIAGNOSTICS",
           "path": "internal/codescan/proof_rules.go",
-          "line": 56
+          "line": 57
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--STATESNOTHING",
           "path": "internal/codescan/proof_rules.go",
-          "line": 140
+          "line": 141
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--VACUITYFINDINGS",
           "path": "internal/codescan/proof_rules.go",
-          "line": 125
+          "line": 126
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--VACUOUSCHECKS",
           "path": "internal/codescan/proof_rules.go",
-          "line": 146
+          "line": 147
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--CURRENTRESULT",
+          "path": "internal/codescan/proofs.go",
+          "line": 273
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--JUDGE",
+          "path": "internal/codescan/proofs.go",
+          "line": 246
         },
         {
           "symbol": "CODE-INTERNAL-KANI-OUTPUT-GO--FINISH",
@@ -60266,6 +60277,7 @@
       "verifications": [
         "VER-INF-TEST-KANI_TEST-474D89",
         "VER-INF-TEST-KANI_TEST-80D59A",
+        "VER-INF-TEST-PROOF_EVIDENCE_TEST-FEEC5B",
         "VER-INF-TEST-PROOF_RULES_TEST-54CED2"
       ],
       "result": "not-run",
@@ -60331,42 +60343,42 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--ADD",
           "path": "internal/codescan/proof_rules.go",
-          "line": 275
+          "line": 276
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--BOUNDED",
           "path": "internal/codescan/proof_rules.go",
-          "line": 174
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--BOUNDFINDINGS",
           "path": "internal/codescan/proof_rules.go",
-          "line": 155
+          "line": 156
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--CALLGRAPH",
           "path": "internal/codescan/proof_rules.go",
-          "line": 263
+          "line": 264
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--CRATEFINDINGS",
           "path": "internal/codescan/proof_rules.go",
-          "line": 67
+          "line": 68
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--DIAGNOSTICS",
           "path": "internal/codescan/proof_rules.go",
-          "line": 56
+          "line": 57
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--FIRSTLOOPING",
           "path": "internal/codescan/proof_rules.go",
-          "line": 305
+          "line": 306
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--REACH",
           "path": "internal/codescan/proof_rules.go",
-          "line": 287
+          "line": 288
         }
       ],
       "verifications": [
@@ -60426,17 +60438,17 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--CRATEFINDINGS",
           "path": "internal/codescan/proof_rules.go",
-          "line": 67
+          "line": 68
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--DIAGNOSTICS",
           "path": "internal/codescan/proof_rules.go",
-          "line": 56
+          "line": 57
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--STUBFINDINGS",
           "path": "internal/codescan/proof_rules.go",
-          "line": 180
+          "line": 181
         }
       ],
       "verifications": [
@@ -60506,47 +60518,47 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--ADD",
           "path": "internal/codescan/proof_rules.go",
-          "line": 275
+          "line": 276
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--CALLGRAPH",
           "path": "internal/codescan/proof_rules.go",
-          "line": 263
+          "line": 264
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--CRATEFINDINGS",
           "path": "internal/codescan/proof_rules.go",
-          "line": 67
+          "line": 68
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--DIAGNOSTICS",
           "path": "internal/codescan/proof_rules.go",
-          "line": 56
+          "line": 57
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--FINDINGS",
           "path": "internal/codescan/proof_rules.go",
-          "line": 217
+          "line": 218
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--LABEL",
           "path": "internal/codescan/proof_rules.go",
-          "line": 244
+          "line": 245
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--PROVENNAMES",
           "path": "internal/codescan/proof_rules.go",
-          "line": 200
+          "line": 201
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--REACH",
           "path": "internal/codescan/proof_rules.go",
-          "line": 287
+          "line": 288
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOF-RULES-GO--UNSAFEUNPROVED",
           "path": "internal/codescan/proof_rules.go",
-          "line": 238
+          "line": 239
         }
       ],
       "verifications": [

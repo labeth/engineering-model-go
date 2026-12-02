@@ -49,6 +49,7 @@ engmod.lock.local.yml
 /cmd/*/eng*
 !/cmd/*/eng*.go
 /cmd/sysmlmetamodel/sysmlmetamodel
+/engkani
 /englobster
 /engmcp
 /engnaf

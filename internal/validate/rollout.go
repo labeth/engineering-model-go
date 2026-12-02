@@ -55,7 +55,7 @@ var engineRollouts = []RuleRollout{
 	{Code: "decision.acceptance_unrecorded", Maturity: MaturityWarn, Since: "v0.14",
 		Note: "an accepted DEC-TIER-* or DEC-INFO-CLASS decision without a complete acceptedBy (ADR-EMG-230); a warning since v0.13, extended through v0.14 (ADR-EMG-261); an error at enforce-new planned for v0.15"},
 	{Code: "verification.proof_missing", Maturity: MaturityWarn, Since: "v0.14",
-		Note: "a requirement with analysis realized in Rust that no Kani harness links and no machine invariant lists (ADR-EMG-252); enforce-new planned for v0.15"},
+		Note: "a requirement with analysis realized in Rust that no Kani harness links, whether or not a machine invariant lists it (ADR-EMG-252); enforce-new planned for v0.15"},
 	{Code: "verification.proof_unrecorded", Maturity: MaturityWarn, Since: "v0.14",
 		Note: "a Kani harness without a row in generated/kani/results.json (ADR-EMG-252); enforce-new planned for v0.15"},
 	{Code: "verification.proof_stale", Maturity: MaturityWarn, Since: "v0.14",

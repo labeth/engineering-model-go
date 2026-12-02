@@ -60,7 +60,7 @@ type Row struct {
 	// listed but links no verification.
 	Formal []formalResult `json:"formal,omitempty"`
 	// Proofs lists every Kani harness that links the requirement, with the
-	// result of its run record (pass, failed, stale or unrecorded);
+	// result of its run record (pass, failed, vacuous, stale or unrecorded);
 	// ProofLinked is true when there is one and Proved when one of them has a
 	// current passing recorded run (proof_evidence.go). A proved requirement
 	// lists "analysis" in EvidenceMethods.
