@@ -644,6 +644,12 @@ package 'engineering-model-go' {
     attribute 'ADR-EMG-261';
 
     @EngineeringElement {
+        sourceId = "ADR-EMG-263";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-263';
+
+    @EngineeringElement {
         sourceId = "AV-COMPOSED-MODEL-CONTENT";
         conceptKind = "engineering_extension";
     }
@@ -5459,7 +5465,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-161' {
         attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall treat a finding listed in the committed health baseline as accepted debt.";
-        attribute 'notes' : 'String' = "ADR-EMG-059. The manifest health.baseline names a file and an accepted decision. A finding in the file, matched by path, qualified function name and code, is reported as baselined: it counts toward the score and is neither an error nor counted by --fail-on-error. A baseline entry that matches no finding is health.baseline_stale (a warning below operational, an error at operational), so the baseline can only shrink. health.baseline_unreadable is an untiered error for a missing or malformed file. A new or worsened high finding (health.regression) is never baselined. enghealth baseline write creates the file and --check verifies it.";
+        attribute 'notes' : 'String' = "ADR-EMG-059. The manifest health.baseline names a file and an accepted decision. A finding in the file, matched by path, qualified function name and code, is reported as baselined: it counts toward the score and is neither an error nor counted by --fail-on-error. A baseline entry that matches no finding is health.baseline_stale (a warning up to mvp, an error at product and operational, ADR-EMG-263), so the baseline can only shrink. health.baseline_unreadable is an untiered error for a missing or malformed file. A new or worsened high finding (health.regression) is never baselined. enghealth baseline write creates the file and --check verifies it.";
     }
 
     @EngineeringElement {
@@ -5594,7 +5600,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-176' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall accept a recorded exemption for a model element that is deliberately not implemented in this repository.";
-        attribute 'notes' : 'String' = "ADR-EMG-069. codeCoverage.exempt in engmod.yml is a list of an element identifier, a reason and an accepted decision, shaped like a health waiver. A missing or unaccepted decision is the untiered error code.exemption_unjustified, and an exemption that matches no unlinked element is code.exemption_unused (a warning, an error at operational).";
+        attribute 'notes' : 'String' = "ADR-EMG-069. codeCoverage.exempt in engmod.yml is a list of an element identifier, a reason and an accepted decision, shaped like a health waiver. A missing or unaccepted decision is the untiered error code.exemption_unjustified, and an exemption that matches no unlinked element is code.exemption_unused (a warning, an error at product and operational, ADR-EMG-263).";
     }
 
     @EngineeringElement {
@@ -5702,7 +5708,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-188' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report a Go state-like type that no machine models without a comment that explains it.";
-        attribute 'notes' : 'String' = "ADR-EMG-070. code.state_candidate_unlinked, row DDWWE with the error at operational only for the narrow rule. A candidate is a Go named type with three or more constants of that type, a struct field of that type and an assignment to that field in non-test code. Names ending in Kind, Severity, Format, Type, Reason, Mode and Option are never reported. A candidate is cleared by naming a machine or one of its states or transitions in a model link marker on or within three lines above the declaration, or by the comment ENGMODEL-NOT-A-STATE: followed by a reason of at least 20 characters that is not a placeholder. A suppression with no reason is the untiered error code.state_suppression_unreasoned and a suppression on a declaration that is not a candidate, or that is linked, is code.state_suppression_unused (row WWWWE). Go is the only language.";
+        attribute 'notes' : 'String' = "ADR-EMG-070. code.state_candidate_unlinked, row DDWWE with the error at operational only for the narrow rule. A candidate is a Go named type with three or more constants of that type, a struct field of that type and an assignment to that field in non-test code. Names ending in Kind, Severity, Format, Type, Reason, Mode and Option are never reported. A candidate is cleared by naming a machine or one of its states or transitions in a model link marker on or within three lines above the declaration, or by the comment ENGMODEL-NOT-A-STATE: followed by a reason of at least 20 characters that is not a placeholder. A suppression with no reason is the untiered error code.state_suppression_unreasoned and a suppression on a declaration that is not a candidate, or that is linked, is code.state_suppression_unused (row WWWEE, ADR-EMG-263). Go is the only language.";
     }
 
     @EngineeringElement {
@@ -6315,6 +6321,15 @@ package 'engineering-model-go' {
     requirement def 'REQ-EMG-261' {
         attribute 'text' : 'String' = "When workspace sync is requested, the engineering model go shall name the release tag at the HEAD of a checkout whose model version differs from it with the fix.";
         attribute 'notes' : 'String' = "End-to-end finding of the composed check of a family (2026-12-01). A checkout is local when HEAD is not at tag v<module.version>; a checkout whose HEAD carries another release tag (a model version in engmod.yml that lags the release or Go module tag, as the engine's own v0.1.0 does) was only reported as HEAD is not at tag v<module.version>, and a consumer that pins the release tag then composed the published module instead of the checkout without a word why. The untagged reason (engws status, sync, stage) now names the release tags at HEAD (vMAJOR.MINOR.PATCH with an optional suffix) and the fix: set module.version to the released version or tag v<module.version>. Text only: the classification is unchanged.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-262";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-262' {
+        attribute 'text' : 'String' = "When go api call is received, the engineering model go shall resolve each CODE reference of a bundle that LoadBundle returns against the files and declarations of the code scope of the model.";
+        attribute 'notes' : 'String' = "ADR-EMG-081. A consumer of the Go API (engineering-tool) loads a model with LoadBundle and validates it with ValidateBundle. The root LoadBundle was model.LoadBundle, which attaches no CODE identifier index, so ValidateBundle rejected every CODE-* reference (sourceRefs, mappings, control verifications) that the engine's own check accepts, and the consumer had to call GenerateFromFile(manifest, \"\") to get the engine's verdict. The root LoadBundle now is codescan.LoadBundle: it attaches the lazily built index of the model's code scope (the module root, git-ignored files, inferenceHints.exclude and nested modules left out), as every generator of the engine does. Chosen over exporting WithCodeIndex: one call gives the bundle the engine validates, a consumer cannot forget the second step, no public name is added, and the index is built only when a CODE-* reference is validated. A bundle of LoadBundleAtRef or one built in memory has no index, as before.";
     }
 
     @EngineeringElement {

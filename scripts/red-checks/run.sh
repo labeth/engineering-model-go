@@ -3,8 +3,9 @@
 # (every file of this repository scores 10.0), of REQ-EMG-212 to REQ-EMG-218 (documents split over files), of
 # REQ-EMG-220 to REQ-EMG-225 (rule rollout, ADR-EMG-095), of the acceptance records REQ-EMG-230 to REQ-EMG-237
 # (ADR-EMG-230), of the integration fixes REQ-EMG-238 to REQ-EMG-249 (ADR-EMG-238, ADR-EMG-212, ADR-EMG-095) and of the
-# v0.14.0 fixes REQ-EMG-250, REQ-EMG-251 and REQ-EMG-261 (the engine's own CUE module source, the sync notes) and of the Kani proof
-# evidence REQ-EMG-252 to REQ-EMG-260 (ADR-EMG-252).
+# v0.14.0 fixes REQ-EMG-250, REQ-EMG-251 and REQ-EMG-261 (the engine's own CUE module source, the sync notes), of the Kani proof
+# evidence REQ-EMG-252 to REQ-EMG-260 (ADR-EMG-252), of the code index of the facade LoadBundle (REQ-EMG-262) and of the
+# stale exception rows at product (REQ-EMG-161, REQ-EMG-176 and REQ-EMG-188, ADR-EMG-263).
 #
 # Every file here is a list of mutations of the engine's own source for red-check.mjs of engineering-flow: the
 # requirement the mutation is evidence for, the file, the text to find and the text to put in its place. A mutation is
@@ -66,4 +67,9 @@ check engws-module-sync.json ./internal/engws -run 'TestOwnModuleFilePassesTheSt
 # REQ-EMG-252 to REQ-EMG-260: Kani harnesses as proofs, proof-linked trace rows, the run record of engkani record, the
 # record checks and the proof quality rules (ADR-EMG-252).
 check kani-proofs.json ./internal/codemap ./internal/kani ./internal/codescan ./internal/trace ./cmd/engkani ./internal/mcp -run 'TestScan_ClassifiesKaniHarnessesAsProofs|TestScan_CfgKaniScopeIsTestOnly|TestKaniFacts|TestParseReadsARealCargoKaniRun|TestParseRefusesIncompleteOutput|TestParseReadsTerseOutput|TestSourceHashCoversTheCrateSources|TestCrateDirAndFileModule|TestResultsMergeAndFind|TestResultsRoundTrip|TestRecordWritesOneRowPerHarness|TestRecordInputsAndUsage|TestProof|TestTrace.*Proof|TestFailedProofNamesTheHarness|TestTestsForRequirementListsProofsApart|TestTraceMatrixShowsProofs'
+# REQ-EMG-262: the facade LoadBundle attaches the CODE identifier index, so ValidateBundle resolves CODE-* references.
+check facade-code-index.json . -run 'TestLoadBundleResolvesCodeReferencesAgainstTheModuleFiles'
+# REQ-EMG-161, REQ-EMG-176 and REQ-EMG-188: a stale baseline entry, exemption or state suppression is an error at product
+# as at operational (ADR-EMG-263).
+check tier-stale-entry.json ./internal/validate -run 'TestHealthTierRowsEndToEnd|TestApplyTierPolicySeverityByTier|TestStateDiscoveryCodesFollowTheirTierRows'
 exit $status

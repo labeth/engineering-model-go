@@ -429,6 +429,7 @@ publications:
   - REQ-EMG-259
   - REQ-EMG-260
   - REQ-EMG-261
+  - REQ-EMG-262
   views:
   - VIEW-ARCHITECTURE-INTENT
   - VIEW-TRACEABILITY

@@ -79,9 +79,10 @@ var tierSeverityCases = []tierSeverityCase{
 	{"code.event_unlinked", [5]string{"D", "D", "W", "W", "E"}, "operational", nil, SeverityWarning, SeverityWarning},
 	{"code.flow_unlinked", [5]string{"D", "D", "D", "W", "E"}, "operational", nil, SeverityWarning, SeverityWarning},
 	{"code.data_unlinked", [5]string{"D", "D", "D", "W", "E"}, "operational", nil, SeverityWarning, SeverityWarning},
-	{"code.exemption_unused", [5]string{"W", "W", "W", "W", "E"}, "operational", nil, SeverityWarning, SeverityWarning},
+	{"code.exemption_unused", [5]string{"W", "W", "W", "E", "E"}, "product", nil, SeverityWarning, SeverityWarning},
 	{"code.state_candidate_unlinked", [5]string{"D", "D", "W", "W", "E"}, "operational", nil, SeverityWarning, SeverityWarning},
-	{"code.state_suppression_unused", [5]string{"W", "W", "W", "W", "E"}, "operational", nil, SeverityWarning, SeverityWarning},
+	{"code.state_suppression_unused", [5]string{"W", "W", "W", "E", "E"}, "product", nil, SeverityWarning, SeverityWarning},
+	{"health.baseline_stale", [5]string{"W", "W", "W", "E", "E"}, "product", nil, SeverityWarning, SeverityWarning},
 	{"aviation.tool.incomplete_credit_assessment", [5]string{"D", "D", "E", "E", "E"}, "mvp", nil, SeverityWarning, SeverityWarning},
 	{"aviation.derived.incomplete_safety_feedback", [5]string{"D", "D", "E", "E", "E"}, "mvp", nil, SeverityWarning, SeverityWarning},
 	{"catalog.term_unreferenced", [5]string{"W", "W", "W", "E", "E"}, "product", nil, SeverityWarning, SeverityWarning},
@@ -592,7 +593,8 @@ func requireExemptionDecisionProblems(t *testing.T) {
 
 // The state-like code discovery (ADR-EMG-070): the candidate follows the
 // hygiene row (deferred below mvp, a warning at mvp and product, an error at
-// operational), the unused suppression the row WWWWE, and the unreasoned
+// operational), the unused suppression the row WWWEE (an error at product as
+// at operational, ADR-EMG-263), and the unreasoned
 // suppression is an untiered error that no tier lowers.
 // Mutation: keying code.state_suppression_unreasoned in the tier table, or
 // moving the candidate to rowDebtToProduct, fails a tier.
@@ -616,7 +618,7 @@ var stateDiscoveryRows = map[string]stateRow{
 		[5]bool{true, true, false, false, false},
 	},
 	"code.state_suppression_unused": {
-		[5]Severity{SeverityWarning, SeverityWarning, SeverityWarning, SeverityWarning, SeverityError},
+		[5]Severity{SeverityWarning, SeverityWarning, SeverityWarning, SeverityError, SeverityError},
 		[5]bool{},
 	},
 }

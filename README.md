@@ -1111,7 +1111,7 @@ with `requirementLinks: strict`):
 | `catalog.term_unreferenced` | W | W | W | E | E |
 | `code.data_unlinked` | D | D | D | W | E |
 | `code.event_unlinked` | D | D | W | W | E |
-| `code.exemption_unused` | W | W | W | W | E |
+| `code.exemption_unused` | W | W | W | E | E |
 | `code.flow_unlinked` | D | D | D | W | E |
 | `code.interface_unlinked` | D | D | W | E | E |
 | `code.invalid_trlc_link` | W | W | W | E | E |
@@ -1121,7 +1121,7 @@ with `requirementLinks: strict`):
 | `code.owner_unresolved` | W | W | W | E | E |
 | `code.scan_failed` | W | W | W | E | E |
 | `code.state_candidate_unlinked` | D | D | W | W | E |
-| `code.state_suppression_unused` | W | W | W | W | E |
+| `code.state_suppression_unused` | W | W | W | E | E |
 | `code.state_unlinked` | D | D | W | W | E |
 | `code.trace_unattached` | W | W | W | E | E |
 | `code.transition_unlinked` | D | D | W | W | E |
@@ -1129,7 +1129,7 @@ with `requirementLinks: strict`):
 | `composition.dependency_below_tier` | D | D | W | E | E |
 | `contract.unrealized` | D | D | W | W | E |
 | `gemara.control_needs_review` | D | D | D | W | E |
-| `health.baseline_stale` | W | W | W | W | E |
+| `health.baseline_stale` | W | W | W | E | E |
 | `health.brain_method` | W | W | W | E | E |
 | `health.brain_method` with safety | W | W | E | E | E |
 | `health.bumpy_road` | W | W | W | E | E |
@@ -1241,8 +1241,8 @@ cannot ratchet in silently; a finding that shrank stays baselined and `--check` 
 baseline whose decision is missing or not accepted suppresses nothing: the scan does not read the file
 and reports `health.waiver_unjustified` (an error at every tier, naming the baseline), which counts for
 `--fail-on-error`. An entry that
-matches no finding is `health.baseline_stale`, a warning at poc to product and an error at operational
-(row `WWWWE`), so the baseline can only shrink; a scan restricted to some paths does not report entries of
+matches no finding is `health.baseline_stale`, a warning at poc to mvp and an error at product and
+operational (row `WWWEE`; product and operational apply the same engineering rules), so the baseline can only shrink; a scan restricted to some paths does not report entries of
 files outside them. A regression is never baselined: the delta check compares the working tree with a base
 revision and does not read the baseline. The validation errors are `health.waiver_unjustified` (the
 decision of a baseline is missing or not accepted; untiered, as for a waiver), `health.baseline_unreadable`

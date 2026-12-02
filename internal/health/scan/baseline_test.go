@@ -54,8 +54,8 @@ func TestScanAppliesTheBaseline(t *testing.T) {
 	wantEqual(t, string(ignored), string(plain)) // ignoring the baseline gives the report of a model without one
 }
 
-// A baseline entry that matches no finding is a stale diagnostic, a warning at
-// product (an error at operational), and a scan restricted to some paths
+// A baseline entry that matches no finding is a stale diagnostic, an error at
+// product as at operational (a warning at mvp, ADR-EMG-263), and a scan restricted to some paths
 // reports stale only for entries inside them: the entry of big.go is not stale
 // when only clean.go is scanned, an entry of clean.go is.
 //
@@ -68,7 +68,11 @@ func TestScanReportsStaleEntriesOnlyInScope(t *testing.T) {
 	r := mustScan(t, Options{ManifestPath: manifest})
 	mustEqual(t, len(r.Diagnostics), 1)
 	d := r.Diagnostics[0]
-	wantEqual(t, [5]any{d.Code, d.Level, d.Path, r.Summary.Errors, r.Summary.Warnings}, [5]any{model.HealthBaselineStaleCode, health.LevelWarning, "pkg/clean.go", 0, 1})
+	wantEqual(t, [5]any{d.Code, d.Level, d.Path, r.Summary.Errors, r.Summary.Warnings}, [5]any{model.HealthBaselineStaleCode, health.LevelError, "pkg/clean.go", 1, 0})
+
+	mvp := mustScan(t, Options{ManifestPath: manifest, Tier: "mvp"})
+	mustEqual(t, len(mvp.Diagnostics), 1)
+	wantEqual(t, [3]any{mvp.Diagnostics[0].Level, mvp.Summary.Errors, mvp.Summary.Warnings}, [3]any{health.LevelWarning, 0, 1})
 
 	op := mustScan(t, Options{ManifestPath: manifest, Tier: "operational"})
 	mustEqual(t, len(op.Diagnostics), 1)

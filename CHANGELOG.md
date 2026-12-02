@@ -51,7 +51,21 @@ project turns red. The Go API adds `TraceProofRef`, `TraceProofCovers` and the p
 
 ### Changed
 
-- **The five rules of v0.13 stay at `warn` through v0.14 (ADR-EMG-261, proposed).** `lifecycle.poam_defers_undated`,
+- **Product and operational apply the same engineering rules: a stale exception entry is an error at product (ADR-EMG-263,
+  proposed).** `health.baseline_stale`, `code.exemption_unused` and `code.state_suppression_unused` (an entry of a health
+  baseline, of `codeCoverage.exempt` or an `ENGMODEL-NOT-A-STATE` comment that matches nothing) were a warning at product and
+  an error at operational; their row is now `WWWEE`, an error at product as at operational. Operational adds only deployment
+  and operation. **A product model with such an entry fails the check after the upgrade**; the fix is to remove the entry. The
+  other rows that are a warning at product and an error at operational are unchanged and listed in ADR-EMG-263 for a later
+  decision.
+- **The facade `LoadBundle` attaches the CODE identifier index (REQ-EMG-262).** The root `LoadBundle` read the documents
+  only, so `ValidateBundle` of its bundle rejected every `CODE-*` reference (`sourceRefs`, mappings, control verifications)
+  that the engine's own check accepts, and a consumer had to call `GenerateFromFile(manifest, "")` for the engine's verdict.
+  It now attaches the lazily built index of the model's code scope, as every generator of the engine does, so
+  `LoadBundle` and `ValidateBundle` give the engine's result. The index is built on the first `CODE-*` reference validated.
+  No public name is added (`WithCodeIndex` stays internal: one call gives the validated bundle, and a consumer cannot forget
+  a second step). A bundle of `LoadBundleAtRef` or one built in memory has no index, as before.
+- **The five rules of v0.13 stay at `warn` through v0.14 (ADR-EMG-261).** `lifecycle.poam_defers_undated`,
   `lifecycle.poam_defers_unreasoned`, `lifecycle.poam_defers_pattern`, `decision.acceptance_unrecorded` and
   `acceptance.independence_missing` were planned to be promoted in v0.14; their findings need acceptance records and
   located defers entries that only the owners can write, so the promotion moves to v0.15 (enforce for the three lifecycle
@@ -80,13 +94,14 @@ project turns red. The Go API adds `TraceProofRef`, `TraceProofCovers` and the p
 
 ### Model
 
-- REQ-EMG-250 to REQ-EMG-261 are new, implemented with linked tests and RED checks of their mutations
-  (`scripts/red-checks/engws-module-sync.json`, `scripts/red-checks/kani-proofs.json`). ADR-EMG-252 (Kani proof evidence)
-  and ADR-EMG-261 (the extended warn stage) are proposed. The interface `IF-CLI-ENGKANI` and the data object
-  `DO-KANI-RUN-RECORD` are new. The requirements stay implemented until a person reviews them: POA&M item
-  POAM-HUMAN-REVIEW-2026-12-01 defers their `lifecycle.requirement_unverified`, and the proposed
-  DEC-HEALTH-HUMAN-REVIEW-2026-12-01 records the growth of the deferred set. Until the owner accepts it and
-  `health.policyDecision` names it, `enghealth check` against v0.13.0 reports `health.policy_weakened`; the model check passes.
+- REQ-EMG-250 to REQ-EMG-262 are new, implemented with linked tests and RED checks of their mutations
+  (`scripts/red-checks/engws-module-sync.json`, `scripts/red-checks/kani-proofs.json`,
+  `scripts/red-checks/facade-code-index.json`). ADR-EMG-252 (Kani proof evidence) and ADR-EMG-261 (the extended warn stage)
+  are accepted by the owner; ADR-EMG-263 (the stale exception rows) is proposed. The interface `IF-CLI-ENGKANI` and the data
+  object `DO-KANI-RUN-RECORD` are new. The requirements stay implemented until a person reviews them: POA&M item
+  POAM-HUMAN-REVIEW-2026-12-01 defers their `lifecycle.requirement_unverified`, and the accepted
+  DEC-HEALTH-HUMAN-REVIEW-2026-12-01, which `health.policyDecision` names, records the growth of the deferred set for
+  `enghealth check`.
 
 ## [0.13.0] — 2026-11-30: Split model documents, staged rule rollout and acceptance records
 

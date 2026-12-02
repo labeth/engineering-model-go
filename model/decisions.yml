@@ -1711,6 +1711,7 @@ decisions:
   - Scores of version 1 and version 2 are not comparable; a report carries the version.
   - The second dogfood run (docs/code-health-dogfood.md) shows that the calibrated limits did almost all of the improvement (flagged production functions in this repository fell from 55 to 35 percent, bumpy_road findings from 889 to 261) and that the capped tail changed the band of no file; the cap stays because it removes the size bias, but it is not what makes the strict tier livable.
   - Covers REQ-EMG-151, REQ-EMG-155 and REQ-EMG-161.
+  - 'Amended by ADR-EMG-263 (proposed): health.baseline_stale has the row WWWEE, an error at product as at operational, because product and operational apply the same engineering rules.'
 
 - id: ADR-EMG-060
   title: Absence of a governance switch is an error; there is no legacy state
@@ -2882,3 +2883,24 @@ decisions:
   consequences:
   - 'Until the owner accepts this decision and engmod.yml names it in health.policyDecision, enghealth check against a base without the item fails with health.policy_weakened (the model check itself passes); an agent does not accept it.'
   - 'Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.'
+- id: ADR-EMG-263
+  title: A stale exception entry is an error at product as at operational, because product and operational apply the same engineering rules
+  status: proposed
+  date: 2026-12-02
+  context: |-
+    The owner's tier rule: product and operational apply the same engineering rules, and operational adds only deployment and
+    operation. Three rows of the engine tier policy were a warning at product and an error at operational although they are
+    purely engineering: health.baseline_stale (ADR-EMG-059), code.exemption_unused (ADR-EMG-069) and
+    code.state_suppression_unused (ADR-EMG-070), each an entry of an exception list (a health baseline entry, a
+    codeCoverage.exempt entry, an ENGMODEL-NOT-A-STATE comment) that matches nothing and can be removed. The other rows that
+    are a warning at product and an error at operational (lifecycle.requirement_unverified, verification.failed,
+    verification.gated_only, code.flow_unlinked, code.data_unlinked, gemara.control_needs_review on DDDWE; the behavior,
+    contract, verification.status_stale and code state, transition, event and state candidate rows on DDWWE) are not changed
+    here. Recommended by the implementing agent, to be accepted by the owner.
+  decision: |-
+    The three rows are WWWEE (rowStaleEntry): a warning at poc, prototype and mvp, an error at product and operational, with
+    and without the safety bundle. The rows of DDDWE and DDWWE are listed for a later decision of the owner.
+  consequences:
+  - 'A product model with a stale baseline entry, an unused exemption or an unused ENGMODEL-NOT-A-STATE comment fails the check after the upgrade to v0.14.0; the fix is to remove the entry. No POA&M item can defer health.baseline_stale (a gate code); the other two can be deferred like any tier-keyed code, but removing the entry is the smaller change.'
+  - 'This repository is at operational, where the three rows were errors already, so its own check does not change.'
+  - 'If the owner rejects this decision, the three rows go back to WWWWE and the tests that assert the product column.'

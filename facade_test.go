@@ -134,9 +134,6 @@ func facadePackages2() []implPackage {
 			// internal/trace (REQ-EMG-253, REQ-EMG-255); the public form is
 			// TraceProofRef.
 			"ProofCheckKind", "ProofHarness", "ProofPass", "ProofFailed", "ProofStale", "ProofUnrecorded",
-			// codescan.LoadBundle attaches the code index; the root LoadBundle is
-			// model.LoadBundle, a different function.
-			"LoadBundle",
 		}},
 		{dir: filepath.Join("internal", "trace"), rootName: map[string]string{
 			"Matrix": "TraceMatrix", "Row": "TraceRow", "Provenance": "TraceProvenance",
@@ -319,7 +316,7 @@ func (v facadeView) checkInternalOnly(t *testing.T) map[string]bool {
 		if !v.impl[name] {
 			t.Errorf("%s lists %s as internal-only but does not export it", v.pkg.dir, name)
 		}
-		if v.root[name] && name != "LoadBundle" {
+		if v.root[name] {
 			t.Errorf("%s is listed as internal-only but the root facade exports it", name)
 		}
 	}

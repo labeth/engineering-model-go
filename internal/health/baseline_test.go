@@ -86,15 +86,15 @@ func TestBaselinedFindingsCountTowardTheScoreButNotTheErrors(t *testing.T) {
 }
 
 // An entry that matches no finding is health.baseline_stale, at the level of
-// the tier row WWWWE: a warning at poc, prototype, mvp and product and an error
-// at operational, where it counts in the errors of the summary; a matching
-// entry raises none.
+// the tier row WWWEE: a warning at poc, prototype and mvp and an error at
+// product and operational (ADR-EMG-263), where it counts in the errors of the
+// summary; a matching entry raises none.
 //
 // Mutation: a different row, or no diagnostic, fails.
 //
 // TRLC-LINKS: REQ-EMG-155
 func TestStaleBaselineEntryFollowsTheTierRow(t *testing.T) {
-	want := map[string]string{"poc": LevelWarning, "prototype": LevelWarning, "mvp": LevelWarning, "product": LevelWarning, "operational": LevelError}
+	want := map[string]string{"poc": LevelWarning, "prototype": LevelWarning, "mvp": LevelWarning, "product": LevelError, "operational": LevelError}
 	stale := entry("pkg/b.go", "Gone", CodeLargeMethod)
 	for tier, level := range want {
 		o := baselineOptions(tier, entry("pkg/b.go", "Big", CodeComplexMethod), stale)

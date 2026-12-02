@@ -256,7 +256,7 @@ assurance:
     responsibleRole: ACT-ARCHITECTURE-AUTHOR
     artifacts:
     - path: model/requirements.yml
-      description: 'Human review debt of the v0.14.0 release (the engine''s own CUE module source, the sync note for checkouts assumed published, Kani proof evidence and its rules, the engws hint for a release tag that is not the model version): 12 requirements implemented with linked tests and RED checks of their mutations, reviewed by AI agents only. Requirements: REQ-EMG-250 to REQ-EMG-261.'
+      description: 'Human review debt of the v0.14.0 release (the engine''s own CUE module source, the sync note for checkouts assumed published, Kani proof evidence and its rules, the engws hint for a release tag that is not the model version, the code index of the facade LoadBundle): 13 requirements implemented with linked tests and RED checks of their mutations, reviewed by AI agents only. Requirements: REQ-EMG-250 to REQ-EMG-262.'
     defers:
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-250
@@ -282,6 +282,8 @@ assurance:
       ref: REQ-EMG-260
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-261
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-262
   - id: POAM-TIER-OPERATIONAL-01
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
