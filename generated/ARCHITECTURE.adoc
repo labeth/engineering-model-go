@@ -961,7 +961,7 @@ Architecture decision records are generated separately and linked here as a comp
 |2026-12-01
 |xref:DECISIONS.adoc#ADR-EMG-263[ADR-EMG-263]
 |A stale exception entry is an error at product as at operational, because product and operational apply the same engineering rules
-|proposed
+|accepted
 |2026-12-02
 |xref:DECISIONS.adoc#DEC-CODE-EXEMPT-MODEL-ONLY[DEC-CODE-EXEMPT-MODEL-ONLY]
 |Eight machine elements are model-only and have no code site, so they are exempt from element to code coverage

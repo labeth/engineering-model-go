@@ -2881,11 +2881,18 @@ decisions:
     lifecycle.requirement_unverified until a person reviews the change and records verified. When the owner accepts this decision,
     health.policyDecision of engmod.yml names it, which records the growth of the deferred set for enghealth check.
   consequences:
+  - 'Extended on 2026-12-02 to REQ-EMG-262 (the facade LoadBundle attaches the code index), which POAM-HUMAN-REVIEW-2026-12-01 also defers; confirmed by the repository owner.'
   - 'Until the owner accepts this decision and engmod.yml names it in health.policyDecision, enghealth check against a base without the item fails with health.policy_weakened (the model check itself passes); an agent does not accept it.'
   - 'Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.'
 - id: ADR-EMG-263
   title: A stale exception entry is an error at product as at operational, because product and operational apply the same engineering rules
-  status: proposed
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-02"
+    statement: Accepted by the repository owner.
+    role: owner
+    independence: author
   date: 2026-12-02
   context: |-
     The owner's tier rule: product and operational apply the same engineering rules, and operational adds only deployment and
