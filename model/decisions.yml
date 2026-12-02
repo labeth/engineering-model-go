@@ -2765,7 +2765,13 @@ decisions:
   - 'This repository marks ACT-AI-AGENT kind agent, ACT-CI-PIPELINE and ACT-GO-CONSUMER kind system and its engineers kind person.'
 - id: ADR-EMG-252
   title: Kani proof harnesses are verification of kind proof, and a proof counts only as a current passing recorded run
-  status: proposed
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-02"
+    statement: Accepted by the repository owner.
+    role: owner
+    independence: author
   date: 2026-12-01
   context: |-
     The engine knew Rust tests but not Kani. A function with #[kani::proof] or #[kani::proof_for_contract] and the items under
@@ -2805,7 +2811,13 @@ decisions:
   - 'engineering-flow can drop its kani.proof_missing in favour of verification.proof_missing, read proof-linked and proved in readiness, and add a CI step that records the run; engineering-tool can show the proofs of a requirement from the trace.'
 - id: ADR-EMG-261
   title: The five rules of v0.13 stay at warn through v0.14
-  status: proposed
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-02"
+    statement: Accepted by the repository owner.
+    role: owner
+    independence: author
   date: 2026-12-01
   context: |-
     ADR-EMG-095 rolls a new rule out at warn for one minor release, and the v0.13 notes planned to promote
@@ -2846,7 +2858,13 @@ decisions:
   - 'Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.'
 - id: DEC-HEALTH-HUMAN-REVIEW-2026-12-01
   title: The requirements of the v0.14.0 release stay implemented, deferred by one POA&M item, until a person reviews them
-  status: proposed
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-02"
+    statement: Accepted by the repository owner.
+    role: owner
+    independence: author
   date: 2026-12-01
   context: |-
     REQ-EMG-250 (the engine's own cue.mod/module.cue declares source kind git, so engws stage accepts a checkout of the engine),
