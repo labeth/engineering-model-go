@@ -1,7 +1,10 @@
 // ENGMODEL-OWNER-UNIT: FU-MODEL-LOADER
 package engmodel
 
-import "github.com/labeth/engineering-model-go/internal/model"
+import (
+	"github.com/labeth/engineering-model-go/internal/codescan"
+	"github.com/labeth/engineering-model-go/internal/model"
+)
 
 // Model types. Each is an alias of the internal model type, so values move
 // freely between the facade and every generator in this package. The set is
@@ -198,11 +201,16 @@ func RequirementLinkMode(manifest ManifestDocument) string {
 }
 
 // LoadBundle reads the engmod.yml manifest at manifestPath and every domain
-// document it names, validated against the canonical CUE schema.
+// document it names, validated against the canonical CUE schema, and attaches
+// the engine's CODE identifier index of the model's code scope, so
+// ValidateBundle resolves a CODE-* reference (sourceRefs, mappings, control
+// verifications) against the module's files and declarations exactly as the
+// engine's own check does. The index is built once, on the first CODE-*
+// reference validated; a caller that never validates one reads no file for it.
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL, IF-GO-MODEL-LOADING, DO-MODEL-BUNDLE, SM-GO-BUNDLE-SESSION, STATE-GO-BUNDLE-ABSENT, STATE-GO-BUNDLE-LOADED, TR-GO-BUNDLE-LOADS, TR-GO-BUNDLE-LOAD-FAILS, EVT-GO-BUNDLE-LOADED, EVT-GO-BUNDLE-LOAD-FAILED, FLOW-GO-READ-MODEL
-// TRLC-LINKS: REQ-EMG-001, REQ-EMG-044, REQ-EMG-046, REQ-EMG-049, REQ-EMG-051, REQ-EMG-053, REQ-EMG-054, REQ-EMG-194, REQ-EMG-206
+// TRLC-LINKS: REQ-EMG-001, REQ-EMG-044, REQ-EMG-046, REQ-EMG-049, REQ-EMG-051, REQ-EMG-053, REQ-EMG-054, REQ-EMG-194, REQ-EMG-206, REQ-EMG-262
 func LoadBundle(manifestPath string) (Bundle, error) {
-	return model.LoadBundle(manifestPath)
+	return codescan.LoadBundle(manifestPath)
 }
 
 // CanonicalModel returns the canonical form of the model of the manifest: the

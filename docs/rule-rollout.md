@@ -32,6 +32,12 @@ convention a release follows.
 
 `off` is for a rule that is merged but not ready to report; it has the same one-minor limit as `warn`.
 
+A release may keep a rule at its maturity for one more minor release only with a recorded decision that says why, and
+it sets `Since` to that release, so the next release still has to promote it. v0.14 does so for the five rules of v0.13
+(ADR-EMG-261, proposed): their findings need acceptance records that only the owners of the projects can write, and
+the projects that consume the engine (the engineering-flow check tool and engineering-tool) move to v0.14 with the Kani
+evidence first.
+
 ## What the tests hold
 
 - `TestEngineRolloutsFollowTheReleaseConvention`: every row of `engineRollouts` is at `off`, `warn` or
@@ -66,17 +72,22 @@ convention a release follows.
   in `enghealth check` (with a health block) until an accepted `health.policyDecision` records it.
 - An entry that no longer matches a finding is `lifecycle.poam_defers_unused` and an expired item is
   `lifecycle.poam_overdue`, both errors: the set only shrinks. An entry that names a rule (a code pattern, no `path`
-  or `ref`) is `lifecycle.poam_defers_pattern`: at `warn` in v0.13 it still defers as before (tier-keyed codes and
-  warnings it covers) and is a warning; from v0.14 it defers nothing and is an error. An item with defers and no `dueDate` or no `reason` is `lifecycle.poam_defers_undated` or
-  `lifecycle.poam_defers_unreasoned` (at `warn` in v0.13, errors from v0.14).
-- The rules at `warn` in v0.13 are `lifecycle.poam_defers_undated`, `lifecycle.poam_defers_unreasoned`,
+  or `ref`) is `lifecycle.poam_defers_pattern`: at `warn` in v0.13 and v0.14 it still defers as before (tier-keyed codes and
+  warnings it covers) and is a warning; planned for v0.15 it defers nothing and is an error. An item with defers and no `dueDate` or no `reason` is `lifecycle.poam_defers_undated` or
+  `lifecycle.poam_defers_unreasoned` (at `warn` in v0.13 and v0.14, errors planned for v0.15).
+- The rules at `warn` in v0.13, kept at `warn` through v0.14 (ADR-EMG-261), are `lifecycle.poam_defers_undated`, `lifecycle.poam_defers_unreasoned`,
   `lifecycle.poam_defers_pattern` (a code pattern or code-wide defers entry of ADR-EMG-033; engineering-flow's
-  `tier.mjs debt` writes one for a group without paths and has to write one located entry per finding by v0.14),
+  `tier.mjs debt` writes one for a group without paths and has to write one located entry per finding by v0.15),
   `decision.acceptance_unrecorded` (an accepted `DEC-TIER-*` or `DEC-INFO-CLASS` decision without a complete
-  `acceptedBy`; `enforce-new` from v0.14) and `acceptance.independence_missing` (an accepted risk or threat
-  scenario whose `acceptedBy` has no `independence`; `enforce-new` from v0.14). A requirement that tightens an
+  `acceptedBy`; `enforce-new` planned for v0.15) and `acceptance.independence_missing` (an accepted risk or threat
+  scenario whose `acceptedBy` has no `independence`; `enforce-new` planned for v0.15). A requirement that tightens an
   existing rank-0 code is a new code in rollout instead (`acceptance.independence_missing` beside
   `risk.acceptance_unrecorded`, ADR-EMG-230): a rank-0 code cannot be staged or deferred.
+- The rules new at `warn` in v0.14 are the nine Kani proof rules (ADR-EMG-252, docs/kani-proofs.md):
+  `verification.proof_unrecorded`, `verification.proof_stale`, `verification.proof_failed`, `verification.proof_missing`,
+  `verification.proof_vacuous`, `verification.proof_unbounded`, `verification.proof_stub_unreasoned`,
+  `verification.proof_unsafe_unproved` and `verification.proof_contract_unchecked`; `enforce-new` is planned for v0.15.
+  A finding that exists before the promotion is accepted with a located defers entry like any other.
 - The value checks of a field that is new in the release (the `independence` and `revision` of `acceptedBy`, an
   actor's `kind`) need no rollout: no released model writes the field.
 - The load errors of the split documents (ADR-EMG-212, ADR-EMG-218) have no rollout for the project's own

@@ -66,6 +66,13 @@ const (
 	// (ADR-EMG-022 amended): guided below mvp unless declared strict,
 	// strict from mvp.
 	rowLinksStrictFromMVP = "DDEEE"
+	// rowStaleEntry is a warning up to mvp and an error at product and
+	// operational: an entry of an exception list (a health baseline entry, a
+	// codeCoverage.exempt entry, an ENGMODEL-NOT-A-STATE comment) that matches
+	// nothing, so it can be removed and the list can only shrink. Product and
+	// operational apply the same engineering rules; operational adds only
+	// deployment and operation (ADR-EMG-263).
+	rowStaleEntry = "WWWEE"
 )
 
 // requirementLinkCodes are the strictness-dependent rules of ADR-EMG-022:
@@ -119,9 +126,9 @@ var tierTable = map[string]tierRow{
 	"code.event_unlinked":                         {base: rowHygiene, note: "an event that a transition of a machine owned by a local functional unit triggers on and that no scanned non-test source names in ENGMODEL-LINKS"},
 	"code.flow_unlinked":                          {base: rowDebtToOperational, note: "a flow that touches a software interface owned by a local functional unit and that no scanned non-test source names in ENGMODEL-LINKS"},
 	"code.data_unlinked":                          {base: rowDebtToOperational, note: "a data object that a flow touching a local software interface carries and that no scanned non-test source names in ENGMODEL-LINKS"},
-	"code.exemption_unused":                       {base: "WWWWE", note: "a codeCoverage.exempt entry that matches no unlinked element, so it can be removed (only with scanned source)"},
+	"code.exemption_unused":                       {base: rowStaleEntry, note: "a codeCoverage.exempt entry that matches no unlinked element, so it can be removed (only with scanned source)"},
 	"code.state_candidate_unlinked":               {base: rowHygiene, note: "a Go named type with three or more constants, a struct field of that type and an assignment to a field of that name in non-test source, linked to no machine and not marked ENGMODEL-NOT-A-STATE (ADR-EMG-070); names ending in Kind, Severity, Format, Type, Reason, Mode or Option are not asked; the error at operational is provisional and the narrow name rule (State, Status, Phase, Stage, Lifecycle) is not tiered separately"},
-	"code.state_suppression_unused":               {base: "WWWWE", note: "an ENGMODEL-NOT-A-STATE comment on a declaration that is not a state-like candidate or that already links a machine, so it can be removed (only with scanned Go source)"},
+	"code.state_suppression_unused":               {base: rowStaleEntry, note: "an ENGMODEL-NOT-A-STATE comment on a declaration that is not a state-like candidate or that already links a machine, so it can be removed (only with scanned Go source)"},
 	"gemara.control_needs_review":                 {base: rowDebtToOperational, note: "the Gemara evaluation log marks the control Needs Review"},
 	"lifecycle.aviation_profile_missing":          {base: rowSafetyFromMVP, bundle: model.BundleSafety},
 	"lifecycle.software_level_missing":            {base: rowSafetyFromMVP, bundle: model.BundleSafety},
@@ -147,10 +154,10 @@ var tierTable = map[string]tierRow{
 	"health.duplicated_assertion_block": {base: rowHealthDebt, safety: rowHealthDebtSafety, note: rowHealthDebtNote},
 	"health.waiver_unused":              {base: rowHealthDebt, safety: rowHealthDebtSafety, note: "a health waiver that matches no finding (only with a health block); a stale waiver hides debt, so it is an error where the debt is an error"},
 	// A stale baseline entry is a debt that was paid but not removed from the
-	// file: a warning at every tier below operational (the baseline can only
-	// shrink, ADR-EMG-059) and an error at operational, where the debt is zero
-	// or accepted.
-	"health.baseline_stale": {base: "WWWWE", note: "a health baseline entry that matches no finding, so it can be removed (only with a health baseline)"},
+	// file: a warning up to mvp and an error at product and operational, where
+	// the debt is zero or accepted (the baseline can only shrink, ADR-EMG-059,
+	// ADR-EMG-263).
+	"health.baseline_stale": {base: rowStaleEntry, note: "a health baseline entry that matches no finding, so it can be removed (only with a health baseline)"},
 	"health.regression":     {base: "WWWEE", safety: "WWEEE", note: "a new or worsened high health finding against the baseline (only with a health block)"},
 	// A source file whose score is below the floor (10.0) and that no baseline
 	// entry covers (ADR-EMG-087): the baseline is the explicit, shrinking list of

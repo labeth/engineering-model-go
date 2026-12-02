@@ -6,6 +6,103 @@ semantic versioning.
 
 ## [Unreleased]
 
+## [0.14.0] — 2026-12-01: Kani proofs as verification evidence, and the workspace fixes of the composed check
+
+A minor release below v1. No breaking change for a model: the authoring contract stays `engineering-model.authoring.v9`
+(no model field changes; the rules text and `ruleRollouts` grow). Every new rule is in rollout at `warn`, so no existing
+project turns red. The Go API adds `TraceProofRef`, `TraceProofCovers` and the proof fields of `TraceRow`, `TraceSummary` and
+`TraceDelegatedStatus`. It replaces the unreleased 0.13.1: its two fixes are part of this release. Move an engine pin to
+`v0.14.0` when a project has Kani harnesses or a workspace stages a checkout of the engine.
+
+### Added
+
+- **Kani harnesses are verification of kind proof (ADR-EMG-252, REQ-EMG-252).** A function with `#[kani::proof]` or
+  `#[kani::proof_for_contract(f)]` (also through `#[cfg_attr(kani, ..)]`) is a harness: a test entry point with
+  `Symbol.Proof`, never implementation. Items under `#[cfg(kani)]` (outer, or inner `#![cfg(kani)]`) are test-only.
+  `#[kani::requires]`, `#[kani::ensures]` and `#[kani::modifies]` of a production function stay production code and are
+  recorded as its contracts (`Symbol.Contracts`, `Declaration.Contracts`). Before, a harness counted as production code,
+  so a requirement it proved showed as implemented, not verified. Code health counts harnesses as test code.
+- **Proof-linked and proved in the trace (REQ-EMG-253).** The harnesses of a Rust file verify through one check of kind
+  `proof` (`VER-INF-PROOF-*`). A trace row lists its harnesses under `proofs` with their result (`pass`, `failed`, `stale`,
+  `unrecorded`), the verdict, check counts, covers and unwind bound of the run, and sets `proofLinked`; it is `proved`
+  (with `analysis` in `evidenceMethods`) only when a linked harness has a current passing recorded run. The summary counts
+  `proofLinked` and `proved` (left out when zero); a dependency requirement verified only by harnesses has the delegated
+  status `proof-linked`. MCP `trace.matrix` returns the fields; `tests.forRequirement` lists the harnesses under `proofs`,
+  apart from the tests.
+- **`engkani record` writes the Kani run record (REQ-EMG-254).** It parses the output of one `cargo kani` run of one crate
+  (Kani 0.68, regular and terse format) and writes `generated/kani/results.json` (schema `engmod-kani-results/1`): one row
+  per harness with crate, harness path, file and line, verdict, checks, failed and unreachable checks, covers, failed
+  descriptions, vacuous checks, the unwind bound (attribute or `--default-unwind`) and the sha256 of the crate sources. It
+  never runs Kani. Exit 1 when a harness failed (recorded), 2 for usage errors and cut logs. `engkani` is its own command,
+  as `engquint` is for Quint.
+- **Record checks (REQ-EMG-255) and `verification.proof_missing` (REQ-EMG-256).** `verification.proof_unrecorded` (no row),
+  `verification.proof_stale` (the crate changed since the run) and `verification.proof_failed` (the current run failed; the
+  requirement then also fails as `verification.failed`, which names the harness). `verification.proof_missing`: a
+  requirement with `analysis` realized in Rust that no harness links and no machine invariant lists; it replaces the
+  `kani.proof_missing` of the engineering-flow check tool.
+- **Proof quality rules (REQ-EMG-257 to REQ-EMG-260).** `verification.proof_vacuous` (no assertion or cover, or an
+  unsatisfiable cover or unreachable own assertion in the run), `verification.proof_unbounded` (a loop without
+  `#[kani::unwind]` or a recorded bound), `verification.proof_stub_unreasoned` (a `#[kani::stub]` without a soundness
+  comment), `verification.proof_unsafe_unproved` (an `unsafe fn` of a crate with harnesses that no harness reaches) and
+  `verification.proof_contract_unchecked` (contracts no `proof_for_contract` checks). How to write a harness that counts:
+  [docs/kani-proofs.md](docs/kani-proofs.md).
+- **All nine `verification.proof_*` codes are in rollout at `warn`** (`RuleRollouts()`); `enforce-new` is planned for v0.15.
+  A project fixes the findings or defers the existing ones with located POA&M defers entries before then.
+
+### Changed
+
+- **Product and operational apply the same engineering rules: a stale exception entry is an error at product (ADR-EMG-263,
+  proposed).** `health.baseline_stale`, `code.exemption_unused` and `code.state_suppression_unused` (an entry of a health
+  baseline, of `codeCoverage.exempt` or an `ENGMODEL-NOT-A-STATE` comment that matches nothing) were a warning at product and
+  an error at operational; their row is now `WWWEE`, an error at product as at operational. Operational adds only deployment
+  and operation. **A product model with such an entry fails the check after the upgrade**; the fix is to remove the entry. The
+  other rows that are a warning at product and an error at operational are unchanged and listed in ADR-EMG-263 for a later
+  decision.
+- **The facade `LoadBundle` attaches the CODE identifier index (REQ-EMG-262).** The root `LoadBundle` read the documents
+  only, so `ValidateBundle` of its bundle rejected every `CODE-*` reference (`sourceRefs`, mappings, control verifications)
+  that the engine's own check accepts, and a consumer had to call `GenerateFromFile(manifest, "")` for the engine's verdict.
+  It now attaches the lazily built index of the model's code scope, as every generator of the engine does, so
+  `LoadBundle` and `ValidateBundle` give the engine's result. The index is built on the first `CODE-*` reference validated.
+  No public name is added (`WithCodeIndex` stays internal: one call gives the validated bundle, and a consumer cannot forget
+  a second step). A bundle of `LoadBundleAtRef` or one built in memory has no index, as before.
+- **The five rules of v0.13 stay at `warn` through v0.14 (ADR-EMG-261).** `lifecycle.poam_defers_undated`,
+  `lifecycle.poam_defers_unreasoned`, `lifecycle.poam_defers_pattern`, `decision.acceptance_unrecorded` and
+  `acceptance.independence_missing` were planned to be promoted in v0.14; their findings need acceptance records and
+  located defers entries that only the owners can write, so the promotion moves to v0.15 (enforce for the three lifecycle
+  codes, enforce-new for the two acceptance codes). Their `since` is v0.14; docs/rule-rollout.md allows such an extension
+  only with a recorded decision.
+
+### Fixed
+
+- **A checkout of the engine can be staged (REQ-EMG-250).** The repository's own `cue.mod/module.cue` had no `source` field, so
+  `engws stage` refused a workspace with a checkout of the engine (`cue.mod/module.cue has no source field`), as `cue mod publish`
+  does. It now declares `source: kind: "git"`, and a test holds that the file passes the stage precondition. The README module
+  example shows the field. The engine writes no module file for a project; a project's own module file still needs the field
+  (`cue mod edit --source git`).
+- **`engws sync` and `engws status` name the checkouts they assumed published (REQ-EMG-251).** A clean checkout at its tag
+  whose version the registry cannot answer (no `CUE_REGISTRY`, a route to `none`, a failing registry) still counts as published,
+  so an offline developer is not forced into local mode; before, sync then printed only `0 local` and the registry note. Now one
+  line names each such checkout with its module path and tag and the fix: `note: publication not checked, assumed published and
+  not local: <repo> (<module> <tag>), …; run engws sync --all to use the local checkouts (engws pin <repo> for one), or set
+  CUE_REGISTRY to a registry engws can reach`. A local checkout is never named; with `--all`, or a registry that answers, there is
+  no such line. The help and the README section on `engmod.work.yml` describe `sync --all`, `pin` and `unpin`.
+- **The untagged reason names a release tag that is not the model version (REQ-EMG-261).** A checkout whose HEAD carries a
+  release tag other than `v<module.version>` (a model version that lags the release or Go module tag) is local, as before;
+  its reason now names the tag it is at and the fix (`set module.version to the released version or tag the release
+  v<module.version>`), so a consumer that pins the release tag knows why it composes the published module and not the
+  checkout. Text only.
+
+### Model
+
+- REQ-EMG-250 to REQ-EMG-262 are new, implemented with linked tests and RED checks of their mutations
+  (`scripts/red-checks/engws-module-sync.json`, `scripts/red-checks/kani-proofs.json`,
+  `scripts/red-checks/facade-code-index.json`). ADR-EMG-252 (Kani proof evidence) and ADR-EMG-261 (the extended warn stage)
+  are accepted by the owner; ADR-EMG-263 (the stale exception rows) is proposed. The interface `IF-CLI-ENGKANI` and the data
+  object `DO-KANI-RUN-RECORD` are new. The requirements stay implemented until a person reviews them: POA&M item
+  POAM-HUMAN-REVIEW-2026-12-01 defers their `lifecycle.requirement_unverified`, and the accepted
+  DEC-HEALTH-HUMAN-REVIEW-2026-12-01, which `health.policyDecision` names, records the growth of the deferred set for
+  `enghealth check`.
+
 ## [0.13.0] — 2026-11-30: Split model documents, staged rule rollout and acceptance records
 
 A minor release below v1 (a minor bump allows a contract change). **Breaking for every model and Go consumer:** `documents.<kind>` in `engmod.yml` must be a list (`requirements: [model/requirements.yml]`); the `Bundle.*Path` fields are replaced by `Bundle.Sources`; the authoring contract is `engineering-model.authoring.v9`. Published dependencies that still name one path per document keep loading. New rules start at `warn` in this release (see `docs/rule-rollout.md`); `acceptance.actor_not_person` is enforced from this release. Move every engine pin to `v0.13.0` together with the manifest change.

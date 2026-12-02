@@ -130,15 +130,17 @@ func facadePackages2() []implPackage {
 			"FormalEntry", "FormalEvidenceFile", "FormalEvidenceFiles", "FormalFailed",
 			"FormalGeneratedHeader", "FormalNotRun", "FormalPass", "FormalStale",
 			"FormalStaleReason", "ReadFormalEvidence", "VerificationResultRoots",
-			// codescan.LoadBundle attaches the code index; the root LoadBundle is
-			// model.LoadBundle, a different function.
-			"LoadBundle",
+			// the Kani harnesses of the verification inference, read by
+			// internal/trace (REQ-EMG-253, REQ-EMG-255); the public form is
+			// TraceProofRef.
+			"ProofCheckKind", "ProofHarness", "ProofPass", "ProofFailed", "ProofStale", "ProofUnrecorded",
 		}},
 		{dir: filepath.Join("internal", "trace"), rootName: map[string]string{
 			"Matrix": "TraceMatrix", "Row": "TraceRow", "Provenance": "TraceProvenance",
 			"DelegatedStatus": "TraceDelegatedStatus", "CodeRef": "TraceCodeRef",
 			"Summary": "TraceSummary", "Options": "TraceOptions",
-			"LinkRef":        "TraceLinkRef",
+			"LinkRef":  "TraceLinkRef",
+			"ProofRef": "TraceProofRef", "ProofCovers": "TraceProofCovers",
 			"BuildFromFiles": "BuildTraceMatrixFromFiles", "BuildFromFilesWith": "BuildTraceMatrixFromFilesWith",
 			"Delta": "TraceDelta", "DeltaOf": "DiffTraceMatrices", "StatusChange": "TraceStatusChange",
 			"TierGapFromFiles": "TierGapFromFilesWith",
@@ -314,7 +316,7 @@ func (v facadeView) checkInternalOnly(t *testing.T) map[string]bool {
 		if !v.impl[name] {
 			t.Errorf("%s lists %s as internal-only but does not export it", v.pkg.dir, name)
 		}
-		if v.root[name] && name != "LoadBundle" {
+		if v.root[name] {
 			t.Errorf("%s is listed as internal-only but the root facade exports it", name)
 		}
 	}

@@ -25,8 +25,12 @@ above the current one, below $HOME, holding engmod.work.yml or .engws.yml
 directory are used only when given with --root. Every command prints the
 root first. The root's direct children with engmod.yml are the checkouts. A
 checkout is local when it is pinned or changed: no own git repository, dirty
-tree, HEAD not at tag v<module.version>, or that version missing from the
-registry configured by CUE_REGISTRY. sync, pin and unpin write only at the
+tree, HEAD not at tag v<module.version> (when HEAD carries another release
+tag, the reason names it: the model version and the release tag differ), or
+that version missing from the registry configured by CUE_REGISTRY. A version that cannot be checked (no
+CUE_REGISTRY, a route to none, a failing registry) counts as published;
+status and sync name those checkouts in one note with the fix (sync --all,
+pin <repo>, or a reachable CUE_REGISTRY). sync, pin and unpin write only at the
 root (engmod.work.yml, go.work, .engws.yml); bump writes inside the consumer
 checkout (engmod.yml, go.mod, go.sum, engmod.lock.yml).
 
@@ -555,12 +559,40 @@ func printTable(w io.Writer, plan Plan) {
 		fmt.Fprintf(tw, "%s\t%s\t%s\t%s\t%s\t%s\n", e.Name, e.Manifest.Module.Path, e.Manifest.Module.Version, e.State, mode, reason)
 	}
 	tw.Flush()
+	printPlanNotes(w, plan)
+}
+
+// printPlanNotes prints the notes of the plan, the line naming the checkouts
+// assumed published, and the scan warnings.
+// TRLC-LINKS: REQ-EMG-068, REQ-EMG-251
+func printPlanNotes(w io.Writer, plan Plan) {
 	for _, note := range plan.Notes {
 		fmt.Fprintln(w, "note:", note)
+	}
+	if line := uncheckedNote(plan); line != "" {
+		fmt.Fprintln(w, "note:", line)
 	}
 	for _, warning := range plan.Warnings {
 		fmt.Fprintln(w, "warning:", warning)
 	}
+}
+
+// uncheckedNote is one line naming the checkouts counted as published
+// although their publication could not be checked, with the fix; empty when
+// there are none.
+// TRLC-LINKS: REQ-EMG-251
+// ENGMODEL-LINKS: FU-CLI-ORCHESTRATION
+func uncheckedNote(plan Plan) string {
+	unchecked := plan.Unchecked()
+	if len(unchecked) == 0 {
+		return ""
+	}
+	names := make([]string, len(unchecked))
+	for i, e := range unchecked {
+		names[i] = fmt.Sprintf("%s (%s %s)", e.Name, e.Manifest.Module.Path, tagFor(e.Manifest.Module.Version))
+	}
+	return "publication not checked, assumed published and not local: " + strings.Join(names, ", ") +
+		"; run engws sync --all to use the local checkouts (engws pin <repo> for one), or set CUE_REGISTRY to a registry engws can reach"
 }
 
 // printSkews prints one SKEW line per overridden pin.

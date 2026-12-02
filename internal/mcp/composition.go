@@ -167,7 +167,7 @@ func (s *Server) traceMatrix(summaryOnly bool) (map[string]any, error) {
 }
 
 // traceSummaryRow renders the summary counts of a trace matrix.
-// TRLC-LINKS: REQ-EMG-026, REQ-EMG-030, REQ-EMG-061, REQ-EMG-067, REQ-EMG-088, REQ-EMG-105, REQ-EMG-148
+// TRLC-LINKS: REQ-EMG-026, REQ-EMG-030, REQ-EMG-061, REQ-EMG-067, REQ-EMG-088, REQ-EMG-105, REQ-EMG-148, REQ-EMG-253
 // ENGMODEL-LINKS: FU-MCP-SERVER, FU-ALLOCATION-TRACE
 func traceSummaryRow(matrix engmodel.TraceMatrix) map[string]any {
 	return map[string]any{
@@ -183,6 +183,10 @@ func traceSummaryRow(matrix engmodel.TraceMatrix) map[string]any {
 		// environment gated (skips unless a variable is set).
 		"gatedOnly":             matrix.Summary.GatedOnly,
 		"gatedOnlyRequirements": nonNilStrings(matrix.Summary.GatedOnlyRequirements),
+		// Requirements a Kani harness links, and those with a harness
+		// whose recorded run is current and successful.
+		"proofLinked": matrix.Summary.ProofLinked,
+		"proved":      matrix.Summary.Proved,
 		// Requirement links: the links that need review (version
 		// mismatch, broken, claimed) and local requirements without an
 		// upward trace.
@@ -218,7 +222,7 @@ func traceRequirementRow(r engmodel.TraceRow) map[string]any {
 }
 
 // addOptionalTraceFields adds the row fields that appear only when set.
-// TRLC-LINKS: REQ-EMG-026, REQ-EMG-030, REQ-EMG-061, REQ-EMG-067, REQ-EMG-088, REQ-EMG-105, REQ-EMG-148
+// TRLC-LINKS: REQ-EMG-026, REQ-EMG-030, REQ-EMG-061, REQ-EMG-067, REQ-EMG-088, REQ-EMG-105, REQ-EMG-148, REQ-EMG-253
 // ENGMODEL-LINKS: FU-MCP-SERVER, FU-ALLOCATION-TRACE
 func addOptionalTraceFields(row map[string]any, r engmodel.TraceRow) {
 	if len(r.Links) > 0 {
@@ -229,6 +233,11 @@ func addOptionalTraceFields(row map[string]any, r engmodel.TraceRow) {
 	}
 	if len(r.EvidenceMethods) > 0 {
 		row["evidenceMethods"] = r.EvidenceMethods
+	}
+	if len(r.Proofs) > 0 {
+		row["proofs"] = r.Proofs
+		row["proofLinked"] = r.ProofLinked
+		row["proved"] = r.Proved
 	}
 	if r.SatisfiedBy != "" {
 		row["satisfiedBy"] = r.SatisfiedBy

@@ -247,6 +247,43 @@ assurance:
       ref: REQ-EMG-248
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-249
+  - id: POAM-HUMAN-REVIEW-2026-12-01
+    riskRef: RISK-TRACEABILITY-DRIFT
+    milestone: tier:operational
+    dueDate: '2027-01-31'
+    reason: 'The requirements of the v0.14.0 release are implemented and tested, but only AI agents reviewed them; a requirement is never verified without a person''s review (an AI review does not count as one), so they stay implemented until the owner or another person reviews the change and records verified (engws status-suggest).'
+    status: planned
+    responsibleRole: ACT-ARCHITECTURE-AUTHOR
+    artifacts:
+    - path: model/requirements.yml
+      description: 'Human review debt of the v0.14.0 release (the engine''s own CUE module source, the sync note for checkouts assumed published, Kani proof evidence and its rules, the engws hint for a release tag that is not the model version, the code index of the facade LoadBundle): 13 requirements implemented with linked tests and RED checks of their mutations, reviewed by AI agents only. Requirements: REQ-EMG-250 to REQ-EMG-262.'
+    defers:
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-250
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-251
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-252
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-253
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-254
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-255
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-256
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-257
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-258
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-259
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-260
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-261
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-262
   - id: POAM-TIER-OPERATIONAL-01
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational

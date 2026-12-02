@@ -1,0 +1,14 @@
+[
+ {
+  "file": "model_api.go",
+  "find": "\treturn codescan.LoadBundle(manifestPath)",
+  "replace": "\t_ = codescan.LoadBundle\n\treturn model.LoadBundle(manifestPath)",
+  "req": "REQ-EMG-262"
+ },
+ {
+  "file": "internal/codescan/code_scope.go",
+  "find": "\treturn WithCodeIndex(bundle), nil",
+  "replace": "\treturn bundle, nil",
+  "req": "REQ-EMG-262"
+ }
+]

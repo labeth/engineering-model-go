@@ -1647,7 +1647,7 @@ requirements:
   - id: REQ-EMG-161
     status: implemented
     text: When generation run is requested, the engineering model go shall treat a finding listed in the committed health baseline as accepted debt.
-    notes: 'ADR-EMG-059. The manifest health.baseline names a file and an accepted decision. A finding in the file, matched by path, qualified function name and code, is reported as baselined: it counts toward the score and is neither an error nor counted by --fail-on-error. A baseline entry that matches no finding is health.baseline_stale (a warning below operational, an error at operational), so the baseline can only shrink. health.baseline_unreadable is an untiered error for a missing or malformed file. A new or worsened high finding (health.regression) is never baselined. enghealth baseline write creates the file and --check verifies it.'
+    notes: 'ADR-EMG-059. The manifest health.baseline names a file and an accepted decision. A finding in the file, matched by path, qualified function name and code, is reported as baselined: it counts toward the score and is neither an error nor counted by --fail-on-error. A baseline entry that matches no finding is health.baseline_stale (a warning up to mvp, an error at product and operational, ADR-EMG-263), so the baseline can only shrink. health.baseline_unreadable is an untiered error for a missing or malformed file. A new or worsened high finding (health.regression) is never baselined. enghealth baseline write creates the file and --check verifies it.'
     verificationMethods: [test]
     verificationCriteria: When a finding is listed in the baseline, then it is reported as baselined, is not an error and exits 0 with --fail-on-error; when an entry matches no finding, then health.baseline_stale is reported at the level of the tier row; when the decision is missing or not accepted, then health.waiver_unjustified is an error; when baseline write runs twice, then the file is identical; baseline --check exits 1 when the file differs from the current debt.
     appliesTo:
@@ -1813,7 +1813,7 @@ requirements:
   - id: REQ-EMG-176
     status: implemented
     text: When model check is requested, the engineering model go shall accept a recorded exemption for a model element that is deliberately not implemented in this repository.
-    notes: 'ADR-EMG-069. codeCoverage.exempt in engmod.yml is a list of an element identifier, a reason and an accepted decision, shaped like a health waiver. A missing or unaccepted decision is the untiered error code.exemption_unjustified, and an exemption that matches no unlinked element is code.exemption_unused (a warning, an error at operational).'
+    notes: 'ADR-EMG-069. codeCoverage.exempt in engmod.yml is a list of an element identifier, a reason and an accepted decision, shaped like a health waiver. A missing or unaccepted decision is the untiered error code.exemption_unjustified, and an exemption that matches no unlinked element is code.exemption_unused (a warning, an error at product and operational, ADR-EMG-263).'
     verificationMethods: [test]
     verificationCriteria: When an exemption names an unlinked element and an accepted decision, then that element is not reported and the exemption is used; an exemption whose decision is missing or not accepted is code.exemption_unjustified; an exemption that names no unlinked element is code.exemption_unused; an unknown key or a missing reason fails loading.
     appliesTo:
@@ -1942,7 +1942,7 @@ requirements:
   - id: REQ-EMG-188
     status: implemented
     text: When model check is requested, the engineering model go shall report a Go state-like type that no machine models without a comment that explains it.
-    notes: 'ADR-EMG-070. code.state_candidate_unlinked, row DDWWE with the error at operational only for the narrow rule. A candidate is a Go named type with three or more constants of that type, a struct field of that type and an assignment to that field in non-test code. Names ending in Kind, Severity, Format, Type, Reason, Mode and Option are never reported. A candidate is cleared by naming a machine or one of its states or transitions in a model link marker on or within three lines above the declaration, or by the comment ENGMODEL-NOT-A-STATE: followed by a reason of at least 20 characters that is not a placeholder. A suppression with no reason is the untiered error code.state_suppression_unreasoned and a suppression on a declaration that is not a candidate, or that is linked, is code.state_suppression_unused (row WWWWE). Go is the only language.'
+    notes: 'ADR-EMG-070. code.state_candidate_unlinked, row DDWWE with the error at operational only for the narrow rule. A candidate is a Go named type with three or more constants of that type, a struct field of that type and an assignment to that field in non-test code. Names ending in Kind, Severity, Format, Type, Reason, Mode and Option are never reported. A candidate is cleared by naming a machine or one of its states or transitions in a model link marker on or within three lines above the declaration, or by the comment ENGMODEL-NOT-A-STATE: followed by a reason of at least 20 characters that is not a placeholder. A suppression with no reason is the untiered error code.state_suppression_unreasoned and a suppression on a declaration that is not a candidate, or that is linked, is code.state_suppression_unused (row WWWEE, ADR-EMG-263). Go is the only language.'
     verificationMethods: [test]
     verificationCriteria: When a Go type named like a state with three constants, a field of that type and an assignment in non-test code has no machine link and no suppression, then code.state_candidate_unlinked is reported at the declaration with a remedy and is an error at operational; a type named Kind or Severity, a type with two constants, a type with no field assignment, a type with a machine link and a type with a valid suppression are not reported; a suppression with a reason shorter than 20 characters or a placeholder is code.state_suppression_unreasoned; a suppression on a declaration that is not a candidate is code.state_suppression_unused.
     appliesTo:
@@ -2553,3 +2553,149 @@ requirements:
       - EVT-MODEL-CHECK-REQUESTED
       - FLOW-MODEL-CHECK
     realizes: [CAP-EMG-LIFECYCLE-POLICY]
+  - id: REQ-EMG-250
+    status: implemented
+    text: When workspace staging is requested, the engineering model go shall stage a checkout of its own repository as a CUE module with source kind git.
+    notes: 'End-to-end finding of 2026-12-01 (v0.14.0). engws stage refuses a checkout whose cue.mod/module.cue has no source field, as cue mod publish does (REQ-EMG-080), and the engine''s own module file had none, so a workspace with a checkout of the engine could not be staged. The repository''s cue.mod/module.cue declares source: kind: "git"; the README module example shows the field. The engine writes no module file for a project (no init template); the test fixtures that are never staged keep theirs as they are.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the stage precondition reads the repository''s own cue.mod/module.cue against its engmod.yml, then it passes with source kind git; when the same file without its source line is read, then it is refused with no source field (cue mod edit --source git).'
+    appliesTo:
+      - FU-CLI-ORCHESTRATION
+      - EVT-WORKSPACE-STAGING-REQUESTED
+      - FLOW-WORKSPACE-SYNC
+    realizes: [CAP-EMG-SYSTEM-COMPOSITION]
+  - id: REQ-EMG-251
+    status: implemented
+    text: When workspace sync is requested, the engineering model go shall name each checkout that it counts as published without a registry check in one line with the fix.
+    notes: 'End-to-end finding of 2026-12-01 (v0.14.0). A clean checkout at tag v<module.version> whose publication the registry cannot answer (CUE_REGISTRY unset, a route to none, a failing registry) still counts as published, so an offline developer is not forced into local mode (REQ-EMG-068), and sync left it out of engmod.work.yml with only "0 local" and the registry note. Plan.Unchecked returns those checkouts, and engws status and engws sync (and pin and unpin, which sync) print one note: publication not checked, assumed published and not local, each checkout with its module path and tag, then run engws sync --all to use the local checkouts (engws pin <repo> for one), or set CUE_REGISTRY to a registry engws can reach. A local checkout (changed, pinned or --all) is never named, and with --all or a registry that answers there is no such line. The README section on engmod.work.yml names sync --all, pin and unpin.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a workspace has two clean checkouts at tag v0.1.0 and one untagged checkout and the registry cannot be asked, then engws sync and engws status print one line naming the two tagged checkouts with module path and v0.1.0 and the fix engws sync --all, engws pin <repo> or CUE_REGISTRY, sync reports 1 local of 3, and engws sync --all (3 local of 3) or a registry that answers prints no such line.'
+    appliesTo:
+      - FU-CLI-ORCHESTRATION
+      - EVT-WORKSPACE-SYNC-REQUESTED
+      - FLOW-WORKSPACE-SYNC
+    realizes: [CAP-EMG-SYSTEM-COMPOSITION]
+  - id: REQ-EMG-252
+    status: implemented
+    text: When model check is requested, the engineering model go shall classify as verification code all Kani proof code including harnesses, contract harnesses and items compiled only for Kani.
+    notes: 'ADR-EMG-252. The code scanner (internal/codemap/kani.go) marks a function with #[kani::proof] or #[kani::proof_for_contract(f)], also written as #[cfg_attr(kani, kani::proof)], as a test entry point of kind proof (Symbol.IsTest and Symbol.Proof), and every item under #[cfg(kani)] or cfg(all(kani, ..)) on it or an enclosing item, or in a file or module with #![cfg(kani)], as test-only code: a helper there needs no TRLC-LINKS and a link on it is verification.helper_link. A production function keeps #[kani::requires], #[kani::ensures] and #[kani::modifies] (also through cfg_attr(kani, ..)) as its contracts (Symbol.Contracts, Declaration.Contracts) and stays production code. Code health counts a harness and a #![cfg(kani)] file as test code. KaniFactsOf reads the facts the proof rules use: each harness with its kind, contract target, unwind bound, assertions, covers, loops, calls and stubs, and every other function with unsafe, loops, calls, contracts and test-only.'
+    verificationMethods: [test]
+    verificationCriteria: When a Rust file holds a #[kani::proof], a #[kani::proof_for_contract(div)] and a #[cfg_attr(kani, kani::proof)] harness in a #[cfg(kani)] module, a helper in that module, a #[test] and production functions with cfg_attr(kani, kani::requires(..)), kani::ensures and kani::modifies, then the three harnesses are test entry points with Proof, the helper is test-only without a missing link, the production functions are not test-only and carry their contracts in source order, and a function of a #![cfg(kani)] file is test-only.
+    appliesTo:
+      - FU-CODEMAP-INFERENCE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-TRACEABILITY]
+  - id: REQ-EMG-253
+    status: implemented
+    text: When model check is requested, the engineering model go shall report each requirement that a Kani harness links with its proof-linked state, its harness results and a proved state that only a current passing recorded run sets.
+    notes: 'ADR-EMG-252. The verification inference makes one check of Kind proof and Method analysis per Rust file whose harnesses link requirements (VerificationCheck.Proofs, ID VER-INF-PROOF-*), separate from the test check of the file. A trace row lists each linking harness in proofs (harness path, file, line, kind, crate, the result pass, failed, stale or unrecorded with its reason, and the verdict, check counts, covers and unwind bound of the recorded run), sets proofLinked, and sets proved and adds analysis to evidenceMethods only for a harness with a current passing run. The summary counts proofLinked and proved (omitted when zero). A dependency requirement verified only by harnesses has the delegated status proof-linked. MCP trace.matrix returns the row fields and the counts; tests.forRequirement returns the linked harnesses in proofs, apart from the tests. The facade exposes TraceProofRef and TraceProofCovers.'
+    verificationMethods: [test]
+    verificationCriteria: When the demo crate of a real Kani run and its current record are traced, then REQ-DEMO-001 is implemented, proof-linked and proved with analysis evidence and its harness is not among its code, REQ-DEMO-003 lists its three harnesses with one failed and has the result failed, and the summary counts 4 proof-linked and 4 proved; without a record or after a change of the crate no requirement is proved and the rows keep their harnesses; a row verified only by VER-INF-PROOF checks has the delegated status proof-linked.
+    appliesTo:
+      - FU-ALLOCATION-TRACE
+      - FU-CODEMAP-INFERENCE
+      - FU-MCP-SERVER
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-TRACEABILITY]
+  - id: REQ-EMG-254
+    status: implemented
+    text: When generation run is requested, the engineering model go shall record each harness of one cargo kani run of a crate with its verdict, check counts, covers, unwind bound and the sha256 of the crate sources.
+    notes: 'ADR-EMG-252. engkani record --model engmod.yml --crate <dir> [--log <file>|-] [--default-unwind N] [--results <path>] parses the regular or terse output of cargo kani (Kani 0.68: Checking harness, the RESULTS check list, the SUMMARY counts, VERIFICATION:- SUCCESSFUL or FAILED, the final Complete line) and writes generated/kani/results.json (schema engmod-kani-results/1): per harness the crate name and directory, the harness path, the file and line where the record finds it, the verdict (successful, failed, or error without a verdict line), checks, failedChecks, unreachableChecks, covers (total, satisfied, unsatisfiable, unreachable), the failed descriptions, the vacuous checks, the unwind bound (the harness attribute, else --default-unwind) and the sha256 of the crate sources (Cargo.toml, Cargo.lock and every .rs file below the crate without target/, dot-directories and nested crates). A second record of the crate replaces its rows. A cut output (the Complete line names more harnesses than it holds) or output without a harness is refused with exit 2; a failed harness is recorded and exits 1. engkani never runs Kani.'
+    verificationMethods: [test]
+    verificationCriteria: When the output of a real cargo kani run of the six-harness demo crate is recorded with --default-unwind 8, then the record holds six rows with the crate, its directory, file and line, the crate hash, unwind 5 from the attribute and 8 from the default, the failed row with one failed check, and engkani exits 1; a passing run on stdin exits 0; a cut log and output without a harness are refused; a change of a .rs file of the crate changes the hash and target/ does not.
+    appliesTo:
+      - FU-CODEMAP-INFERENCE
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-ARTIFACT-EXPORT
+    realizes: [CAP-EMG-TRACEABILITY]
+  - id: REQ-EMG-255
+    status: implemented
+    text: When model check is requested, the engineering model go shall warn at each Kani harness with a recorded run that is missing, stale or failed.
+    notes: 'ADR-EMG-252. The verification inference finds the row of each harness in generated/kani/results.json by crate directory and harness path (a unique name as fallback) and compares its sha256 with the current crate sources. verification.proof_unrecorded: no row, or no readable record. verification.proof_stale: the crate changed since the run, so the row is no evidence. verification.proof_failed: the current run failed; the requirement then also fails like a failing test (verification.failed, which names the harness). All three are in rollout at warn in v0.14 (enforce-new planned for v0.15). The record is unsigned: CI has to run cargo kani and engkani record again and compare.'
+    verificationMethods: [test]
+    verificationCriteria: When the demo crate is traced with the record of its real run, then only half_is_wrong is verification.proof_failed; without a record all six harnesses are verification.proof_unrecorded; after a change of the crate all six are verification.proof_stale and none is failed or vacuous.
+    appliesTo:
+      - FU-CODEMAP-INFERENCE
+      - FU-ALLOCATION-TRACE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-TRACEABILITY]
+  - id: REQ-EMG-256
+    status: implemented
+    text: When model check is requested, the engineering model go shall warn at each requirement with analysis among its verification methods that is realized in Rust and that no Kani harness links.
+    notes: 'ADR-EMG-252. verification.proof_missing at requirements[i]: the requirement has analysis in verificationMethods, is neither retired nor rejected, Rust production code links it or a unit it applies to owns Rust production code, no harness links it and no machine invariant lists it (Quint evidence covers it). In rollout at warn in v0.14, enforce-new planned for v0.15. It replaces the kani.proof_missing of the engineering-flow check tool.'
+    verificationMethods: [test]
+    verificationCriteria: When requirements with analysis are linked by Rust code without a harness, linked by a harness, applied to a unit owning Rust code, applied to another unit, retired, or verified by test only, then only the first and the third are verification.proof_missing.
+    appliesTo:
+      - FU-CODEMAP-INFERENCE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-TRACEABILITY]
+  - id: REQ-EMG-257
+    status: implemented
+    text: When model check is requested, the engineering model go shall warn at each Kani harness that states no property or whose recorded run shows it vacuous.
+    notes: 'ADR-EMG-252. verification.proof_vacuous: a #[kani::proof] harness with no assert!, assert_eq!, assert_ne!, debug_assert*, kani::assert or kani::cover! (a proof_for_contract harness checks the contract instead), or a current recorded run with vacuous checks: an unsatisfiable cover, or an unreachable assertion or cover of the harness itself (its assumptions exclude every input). An unreachable check of the code under proof is normal and not reported. In rollout at warn in v0.14.'
+    verificationMethods: [test]
+    verificationCriteria: When a crate has a harness without assertion or cover, one with a cover, one with kani::assert and a proof_for_contract harness, then only the first is verification.proof_vacuous; when the real run reports contradicting assumptions and an unsatisfiable cover, then those two harnesses are verification.proof_vacuous and the passing ones with unreachable library checks are not.
+    appliesTo:
+      - FU-CODEMAP-INFERENCE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-TRACEABILITY]
+  - id: REQ-EMG-258
+    status: implemented
+    text: When model check is requested, the engineering model go shall warn at each Kani harness that runs a loop without a stated unwind bound.
+    notes: 'ADR-EMG-252. verification.proof_unbounded: the harness body loops, or it reaches by name (transitively, within its crate) a function whose body loops, and it has no #[kani::unwind(N)] and its recorded row no unwind bound (engkani record --default-unwind). The message names the looping function. In rollout at warn in v0.14.'
+    verificationMethods: [test]
+    verificationCriteria: When one harness calls a function that calls a looping function, one loops itself and one has #[kani::unwind(4)], then the first two are verification.proof_unbounded and the message of the first names the looping function; with a record that gives the first a default unwind bound only the second is.
+    appliesTo:
+      - FU-CODEMAP-INFERENCE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-TRACEABILITY]
+  - id: REQ-EMG-259
+    status: implemented
+    text: When model check is requested, the engineering model go shall warn at each Kani stub that gives no reason why it is sound.
+    notes: 'ADR-EMG-252. verification.proof_stub_unreasoned at the attribute line: a #[kani::stub(original, replacement)] of a harness without a // comment after it on its line or a // comment line directly above it that is no trace marker. An unsound stub proves the harness for code that never runs. In rollout at warn in v0.14.'
+    verificationMethods: [test]
+    verificationCriteria: When a harness has a stub without a comment, a stub with a trailing comment and a stub with a comment line above it, then only the first is verification.proof_stub_unreasoned.
+    appliesTo:
+      - FU-CODEMAP-INFERENCE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-TRACEABILITY]
+  - id: REQ-EMG-260
+    status: implemented
+    text: When model check is requested, the engineering model go shall warn at each function that no proof checks of a crate with harnesses, including unsafe functions and functions with Kani contracts.
+    notes: 'ADR-EMG-252. verification.proof_unsafe_unproved: a production unsafe fn of a crate that has a harness, which no harness of the crate reaches through calls by name and no #[kani::proof_for_contract] names. verification.proof_contract_unchecked: a production function with kani::requires, ensures or modifies that no proof_for_contract harness names; an unchecked contract is only an assumption for every proof that relies on it. A crate without a harness is not judged (the model cannot mark crates that require proofs; engineering-flow decides that by tier). Both in rollout at warn in v0.14.'
+    verificationMethods: [test]
+    verificationCriteria: When a crate with harnesses has an unsafe fn a harness reaches through a safe wrapper, one no harness reaches, one with a proof_for_contract and a safe function with an ensures contract and no contract harness, and another crate without harnesses has an unsafe fn, then only the unreached unsafe fn is verification.proof_unsafe_unproved and only the safe function is verification.proof_contract_unchecked.
+    appliesTo:
+      - FU-CODEMAP-INFERENCE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-TRACEABILITY]
+  - id: REQ-EMG-261
+    status: implemented
+    text: When workspace sync is requested, the engineering model go shall name the release tag at the HEAD of a checkout whose model version differs from it with the fix.
+    notes: 'End-to-end finding of the composed check of a family (2026-12-01). A checkout is local when HEAD is not at tag v<module.version>; a checkout whose HEAD carries another release tag (a model version in engmod.yml that lags the release or Go module tag, as the engine''s own v0.1.0 does) was only reported as HEAD is not at tag v<module.version>, and a consumer that pins the release tag then composed the published module instead of the checkout without a word why. The untagged reason (engws status, sync, stage) now names the release tags at HEAD (vMAJOR.MINOR.PATCH with an optional suffix) and the fix: set module.version to the released version or tag v<module.version>. Text only: the classification is unchanged.'
+    verificationMethods: [test]
+    verificationCriteria: When a clean checkout with module.version 0.1.0 has the tags v0.13.0 and nightly at HEAD and no v0.1.0, then it is local and its one reason names v0.13.0, the module version and the fix; a checkout at no other release tag keeps the plain reason.
+    appliesTo:
+      - FU-CLI-ORCHESTRATION
+      - EVT-WORKSPACE-SYNC-REQUESTED
+      - FLOW-WORKSPACE-SYNC
+    realizes: [CAP-EMG-SYSTEM-COMPOSITION]
+  - id: REQ-EMG-262
+    status: implemented
+    text: When go api call is received, the engineering model go shall resolve each CODE reference of a bundle that LoadBundle returns against the files and declarations of the code scope of the model.
+    notes: 'ADR-EMG-081. A consumer of the Go API (engineering-tool) loads a model with LoadBundle and validates it with ValidateBundle. The root LoadBundle was model.LoadBundle, which attaches no CODE identifier index, so ValidateBundle rejected every CODE-* reference (sourceRefs, mappings, control verifications) that the engine''s own check accepts, and the consumer had to call GenerateFromFile(manifest, "") to get the engine''s verdict. The root LoadBundle now is codescan.LoadBundle: it attaches the lazily built index of the model''s code scope (the module root, git-ignored files, inferenceHints.exclude and nested modules left out), as every generator of the engine does. Chosen over exporting WithCodeIndex: one call gives the bundle the engine validates, a consumer cannot forget the second step, no public name is added, and the index is built only when a CODE-* reference is validated. A bundle of LoadBundleAtRef or one built in memory has no index, as before.'
+    verificationMethods: [test]
+    verificationCriteria: When a copied model has a source file src/encoder.go with the function Publish and a requirement whose sourceRefs name CODE-SRC-ENCODER-GO, CODE-SRC-ENCODER-GO--PUBLISH and CODE-SRC-GONE-GO, then ValidateBundle of the bundle LoadBundle returns reports model.invalid_requirement_source_ref, an error, for the third reference only.
+    appliesTo:
+      - FU-MODEL-LOADER
+      - FU-VALIDATION-ENGINE
+      - FLOW-GO-READ-MODEL
+    realizes: [CAP-EMG-GO-API]

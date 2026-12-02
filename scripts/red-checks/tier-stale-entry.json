@@ -1,0 +1,20 @@
+[
+ {
+  "file": "internal/validate/tier_policy.go",
+  "find": "\"health.baseline_stale\": {base: rowStaleEntry,",
+  "replace": "\"health.baseline_stale\": {base: \"WWWWE\",",
+  "req": "REQ-EMG-161"
+ },
+ {
+  "file": "internal/validate/tier_policy.go",
+  "find": "\"code.exemption_unused\":                       {base: rowStaleEntry,",
+  "replace": "\"code.exemption_unused\":                       {base: \"WWWWE\",",
+  "req": "REQ-EMG-176"
+ },
+ {
+  "file": "internal/validate/tier_policy.go",
+  "find": "\"code.state_suppression_unused\":               {base: rowStaleEntry,",
+  "replace": "\"code.state_suppression_unused\":               {base: \"WWWWE\",",
+  "req": "REQ-EMG-188"
+ }
+]

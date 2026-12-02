@@ -24,6 +24,7 @@ const modulePath = "github.com/labeth/engineering-model-go"
 // publication; mcp and engws sit on top and may use the root facade.
 var layerRules = map[string][]string{
 	"internal/textutil":            {},
+	"internal/kani":                {},
 	"internal/model":               {},
 	"internal/sysmlmetamodel":      {},
 	"internal/render/diagramstyle": {},
@@ -37,7 +38,7 @@ var layerRules = map[string][]string{
 	"internal/yamledit":            {},
 	"internal/gitmodel":            {"internal/model"},
 	"internal/composition":         {"internal/model", "internal/validate", "internal/textutil", "internal/reqlinks"},
-	"internal/codescan":            {"internal/composition", "internal/codemap", "internal/model", "internal/validate", "internal/textutil"},
+	"internal/codescan":            {"internal/composition", "internal/codemap", "internal/kani", "internal/model", "internal/validate", "internal/textutil"},
 	"internal/trace":               {"internal/codescan", "internal/composition", "internal/reqlinks", "internal/codemap", "internal/model", "internal/validate", "internal/textutil"},
 	"internal/linkreview":          {"internal/composition", "internal/reqlinks", "internal/yamledit", "internal/model", "internal/validate"},
 	"internal/reqlint":             {"internal/model", "internal/validate", "internal/textutil"},

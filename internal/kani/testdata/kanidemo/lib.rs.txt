@@ -1,0 +1,83 @@
+// TRLC-LINKS: REQ-DEMO-001
+pub fn clamp_add(a: u8, b: u8) -> u8 {
+    a.saturating_add(b)
+}
+
+// TRLC-LINKS: REQ-DEMO-002
+pub fn sum(xs: &[u8]) -> u32 {
+    let mut total = 0u32;
+    for x in xs {
+        total += *x as u32;
+    }
+    total
+}
+
+// TRLC-LINKS: REQ-DEMO-003
+pub fn half(x: u32) -> u32 {
+    x / 2
+}
+
+// TRLC-LINKS: REQ-DEMO-004
+#[cfg_attr(kani, kani::requires(divisor != 0))]
+#[cfg_attr(kani, kani::ensures(|result: &u32| *result <= dividend))]
+pub fn div(dividend: u32, divisor: u32) -> u32 {
+    dividend / divisor
+}
+
+#[cfg(kani)]
+mod verification {
+    use super::*;
+
+    // TRLC-LINKS: REQ-DEMO-001
+    #[kani::proof]
+    fn clamp_add_never_wraps() {
+        let a: u8 = kani::any();
+        let b: u8 = kani::any();
+        let r = clamp_add(a, b);
+        assert!(r >= a);
+        kani::cover!(r == u8::MAX);
+    }
+
+    // TRLC-LINKS: REQ-DEMO-002
+    #[kani::proof]
+    #[kani::unwind(5)]
+    fn sum_is_bounded() {
+        let xs: [u8; 4] = kani::any();
+        let s = sum(&xs);
+        assert!(s <= 4 * 255);
+    }
+
+    // TRLC-LINKS: REQ-DEMO-003
+    #[kani::proof]
+    fn half_is_wrong() {
+        let x: u32 = kani::any();
+        assert!(half(x) * 2 == x);
+    }
+
+    // TRLC-LINKS: REQ-DEMO-003
+    #[kani::proof]
+    fn half_vacuous() {
+        let x: u32 = kani::any();
+        kani::assume(x < 2);
+        kani::assume(x > 5);
+        assert!(half(x) <= x);
+        kani::cover!(x == 3);
+    }
+
+    // TRLC-LINKS: REQ-DEMO-003
+    #[kani::proof]
+    fn half_cover_unsatisfied() {
+        let x: u32 = kani::any();
+        kani::assume(x < 5);
+        assert!(half(x) <= x);
+        kani::cover!(x > 10);
+    }
+
+    // TRLC-LINKS: REQ-DEMO-004
+    #[kani::proof_for_contract(div)]
+    fn div_contract() {
+        let a: u32 = kani::any();
+        let b: u32 = kani::any();
+        div(a, b);
+    }
+}

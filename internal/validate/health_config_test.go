@@ -258,7 +258,8 @@ func unjustifiedWaiver() model.HealthWaiver {
 // The health tier rows end to end through ApplyTierPolicy with lifecycle at
 // each tier: debt, unused waivers, regressions and policy weakenings are
 // W,W,W,E,E (warnings up to mvp, errors at product and operational), and
-// W,W,E,E,E with the safety bundle; a stale baseline entry is W,W,W,W,E;
+// W,W,E,E,E with the safety bundle; a stale baseline entry is W,W,W,E,E
+// (an error at product as at operational, ADR-EMG-263) with and without safety;
 // lifecycle.raise health.* makes debt an error; without lifecycle nothing is
 // keyed.
 // TRLC-LINKS: REQ-EMG-155
@@ -295,8 +296,8 @@ func healthTierRows(debt []string) []healthTierRow {
 		{"health.waiver_unused", []string{"safety"}, "WWEEE"},
 		// A stale baseline entry is a warning below operational and an error at
 		// operational, with or without the safety bundle (ADR-EMG-059).
-		{model.HealthBaselineStaleCode, nil, "WWWWE"},
-		{model.HealthBaselineStaleCode, []string{"safety"}, "WWWWE"},
+		{model.HealthBaselineStaleCode, nil, "WWWEE"},
+		{model.HealthBaselineStaleCode, []string{"safety"}, "WWWEE"},
 	}
 	for _, code := range debt {
 		rows = append(rows, healthTierRow{code, nil, "WWWEE"}, healthTierRow{code, []string{"safety"}, "WWEEE"})
@@ -398,7 +399,7 @@ func assertHealthRowsInTheTable(t *testing.T, md string) {
 		"| `health.waiver_unused` | W | W | W | E | E |",
 		"| `health.file_below_floor` | W | W | W | E | E |",
 		"| `health.file_below_floor` with safety | W | W | E | E | E |",
-		"| `health.baseline_stale` | W | W | W | W | E |",
+		"| `health.baseline_stale` | W | W | W | E | E |",
 	} {
 		if !strings.Contains(md, row) {
 			t.Errorf("table lacks %s", row)

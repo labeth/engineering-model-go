@@ -807,6 +807,11 @@ catalog:
     definition: The Quint specification that engquint generates from the machines of a model, with the invariants it checks.
     aliases:
     - quint spec
+  - id: DATA-KANI-RUN-RECORD
+    name: kani run record
+    definition: The record of Kani proof runs that engkani record writes from the output of cargo kani, one row per harness with its verdict, check counts, covers, unwind bound and the sha256 of its crate's sources.
+    aliases:
+    - kani results
   - id: DATA-HEALTH-REPORT
     name: code health report
     definition: The findings of the code health scan, as text, JSON or SARIF, in the form docs/health-report.schema.json describes.

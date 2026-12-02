@@ -29,6 +29,12 @@ type Declaration struct {
 	Signature string
 	// TestOnly marks code that is compiled or collected only for tests.
 	TestOnly bool
+	// Proof marks a Kani proof harness (#[kani::proof] or
+	// #[kani::proof_for_contract]); it is test-only code too.
+	Proof bool
+	// Contracts are the Kani contract attributes of a production Rust
+	// function: requires(..), ensures(..) or modifies(..).
+	Contracts []string
 }
 
 // ListDeclarations returns every named declaration under root, in path and line order. It reads files only and
@@ -134,6 +140,7 @@ func publicDeclarations(d declaration, language, path string) []Declaration {
 	base := Declaration{
 		Name: d.Name, Kind: friendlyKind(d.Kind), Language: language, Path: path, Line: d.Line, EndLine: d.EndLine,
 		Signature: strings.TrimSpace(d.Signature), TestOnly: d.TestOnly || d.IsTest,
+		Proof: d.Proof, Contracts: append([]string(nil), d.Contracts...),
 	}
 	out := []Declaration{base}
 	for _, f := range d.Further {
@@ -304,11 +311,23 @@ func (r declarationReader) named(n *sitter.Node) (declaration, bool) {
 	case ".go":
 		r.goFacts(&d, n)
 	case ".rs":
-		d.IsTest = rustTestFunction(n, r.src)
-		d.Benchmark = d.IsTest && rustBenchFunction(n, r.src)
-		d.TestOnly = d.IsTest || rustInTestScope(n, r.src)
+		r.rustFacts(&d, n)
 	}
 	return d, true
+}
+
+// rustFacts classifies a Rust declaration: a test or Kani harness entry point,
+// code compiled only for tests or Kani, and the contracts of a production
+// function (ADR-EMG-252).
+// TRLC-LINKS: REQ-EMG-010, REQ-EMG-252
+func (r declarationReader) rustFacts(d *declaration, n *sitter.Node) {
+	d.Proof = rustProofKind(n, r.src) != ""
+	d.IsTest = d.Proof || rustTestFunction(n, r.src)
+	d.Benchmark = d.IsTest && rustBenchFunction(n, r.src)
+	d.TestOnly = d.IsTest || rustInTestScope(n, r.src) || rustInKaniScope(n, r.src)
+	if !d.TestOnly {
+		d.Contracts = rustContracts(n, r.src)
+	}
 }
 
 // goFacts adds the other names of a grouped declaration and what a Go test file says about it.

@@ -70,3 +70,27 @@ func TestValidateBundleAcceptsKnownAndQualifiedIDs(t *testing.T) {
 		check{t}.equal(fmt.Sprintf("findings for %v", ids), len(unknownIDFindings(withAppliesTo(bundle, ids))), 0)
 	}
 }
+
+// LoadBundle attaches the engine's CODE identifier index, so ValidateBundle accepts a CODE-* reference to a file and a
+// declaration of the module, as the engine's own check does, and still rejects one that names no file.
+// Mutation: a root LoadBundle without the index (model.LoadBundle) rejects the existing file and declaration too.
+// TRLC-LINKS: REQ-EMG-262
+func TestLoadBundleResolvesCodeReferencesAgainstTheModuleFiles(t *testing.T) {
+	isolatedModel(t)
+	dir := filepath.Join(t.TempDir(), "child-a")
+	copyModel(t, childA, dir)
+	writeFile(t, filepath.Join(dir, "src", "encoder.go"), "// ENGMODEL-OWNER-UNIT: FU-ENCODER\npackage src\n\n// TRLC-LINKS: REQ-A-001\nfunc Publish() {}\n")
+	inFile(filepath.Join(dir, "model", "requirements.yml")).replace(t, "  realizes: [CAP-A-1]\n",
+		"  realizes: [CAP-A-1]\n  sourceRefs: [CODE-SRC-ENCODER-GO, CODE-SRC-ENCODER-GO--PUBLISH, CODE-SRC-GONE-GO]\n")
+	bundle, err := engmodel.LoadBundle(filepath.Join(dir, "engmod.yml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var unknown []string
+	for _, d := range engmodel.SortDiagnostics(engmodel.ValidateBundle(bundle)) {
+		if d.Code == "model.invalid_requirement_source_ref" {
+			unknown = append(unknown, d.Path+" "+string(d.Severity))
+		}
+	}
+	check{t}.equal("unknown source references", unknown, []string{"requirements[0].sourceRefs[2] error"})
+}

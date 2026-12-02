@@ -72,6 +72,7 @@ publications:
   - IF-CLI-ENGSTRUCT
   - IF-CLI-ENGSYSML
   - IF-CLI-ENGQUINT
+  - IF-CLI-ENGKANI
   - IF-CLI-ENGHEALTH
   - IF-CLI-ENGNAF
   - IF-CLI-ENGTRLC
@@ -416,6 +417,19 @@ publications:
   - REQ-EMG-247
   - REQ-EMG-248
   - REQ-EMG-249
+  - REQ-EMG-250
+  - REQ-EMG-251
+  - REQ-EMG-252
+  - REQ-EMG-253
+  - REQ-EMG-254
+  - REQ-EMG-255
+  - REQ-EMG-256
+  - REQ-EMG-257
+  - REQ-EMG-258
+  - REQ-EMG-259
+  - REQ-EMG-260
+  - REQ-EMG-261
+  - REQ-EMG-262
   views:
   - VIEW-ARCHITECTURE-INTENT
   - VIEW-TRACEABILITY
@@ -450,7 +464,7 @@ lifecycle:
   tierDecision: DEC-TIER-OPERATIONAL
 requirementLinks: strict
 health:
-  policyDecision: DEC-HEALTH-HUMAN-REVIEW-2026-11-27
+  policyDecision: DEC-HEALTH-HUMAN-REVIEW-2026-12-01
   exclude:
   - generated/**
   - internal/model/sysml_metamodel_generated.go

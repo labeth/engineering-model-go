@@ -49,6 +49,9 @@ type VerificationCheck struct {
 	// BenchOnly holds each requirement whose every test entry point linking
 	// it in this check is a benchmark (codemap.Symbol.Benchmark).
 	BenchOnly map[string]bool
+	// Proofs are the Kani harnesses of a check of Kind "proof" (one per Rust
+	// file with linked harnesses), each with the result of its run record.
+	Proofs []ProofHarness
 }
 
 var requirementIDRe = regexp.MustCompile(`\bREQ-[A-Za-z0-9-]+\b`)
@@ -80,6 +83,7 @@ func InferVerificationChecks(scan VerificationScan) ([]VerificationCheck, []vali
 		checkByID:          map[string]*VerificationCheck{},
 		checkIDsByIdentity: map[string][]string{},
 		checkIdentityByID:  map[string]map[string]bool{},
+		rust:               map[string]*rustSource{},
 	}
 	inf.indexCodeElements(inferredCode, testRoots)
 	for _, root := range testRoots {
@@ -89,6 +93,7 @@ func InferVerificationChecks(scan VerificationScan) ([]VerificationCheck, []vali
 	for _, a := range artifacts {
 		inf.attachArtifact(a)
 	}
+	inf.inferProofs(scan)
 	out := inf.finalChecks()
 	if len(out) == 0 {
 		inf.diags = append(inf.diags, validate.Diagnostic{
@@ -125,6 +130,8 @@ type verificationInference struct {
 	checkByID          map[string]*VerificationCheck
 	checkIDsByIdentity map[string][]string
 	checkIdentityByID  map[string]map[string]bool
+	// rust holds every scanned Rust file and the harnesses it links (proofs.go).
+	rust map[string]*rustSource
 }
 
 // resultArtifact is a parsed test-result artifact: its model-relative path and results.
@@ -236,6 +243,7 @@ func (inf *verificationInference) addTestFile(path string) error {
 	if len(links.reqs) > 0 {
 		inf.addTestCheck(src, links)
 	}
+	inf.noteRustSource(src, links.proofs)
 	return nil
 }
 
@@ -302,11 +310,14 @@ func (inf *verificationInference) addTestCheck(src testSource, links testLinks) 
 	inf.registerCheckIdentity(id, rel)
 }
 
-// testLinks are the requirements a test file verifies, with their gates and benchmark-only marks.
+// testLinks are the requirements a test file verifies, with their gates and
+// benchmark-only marks, and the Kani harnesses of a Rust file, which verify
+// through a proof check of their own (proofs.go).
 type testLinks struct {
 	reqs      []string
 	gates     map[string][]string
 	benchOnly map[string]bool
+	proofs    []codemap.Symbol
 }
 
 // linkedRequirements reads the requirements a test file verifies: from its test
@@ -317,12 +328,12 @@ type testLinks struct {
 func (inf *verificationInference) linkedRequirements(src testSource) (testLinks, error) {
 	path := src.path
 	if hasTestFunctionDetection(src.rel) {
-		reqs, gates, benchOnly, helperDiags, err := testFunctionRequirements(path, src.rel)
+		links, helperDiags, err := testFunctionRequirements(path, src.rel)
 		if err != nil {
 			return testLinks{}, err
 		}
 		inf.diags = append(inf.diags, helperDiags...)
-		return testLinks{reqs: reqs, gates: gates, benchOnly: benchOnly}, nil
+		return links, nil
 	}
 	if ext := strings.ToLower(filepath.Ext(path)); ext == ".v" || ext == ".py" {
 		return inf.symbolRequirements(path)
@@ -604,27 +615,36 @@ func hasTestFunctionDetection(rel string) bool {
 // verification.helper_link. A Rust production file yields only its inline tests.
 // The gates map holds each requirement whose every linking test is
 // environment gated, with the union of their gates; benchOnly each
-// requirement whose every linking test is a benchmark.
+// requirement whose every linking test is a benchmark. A Kani harness
+// (codemap.Symbol.Proof) is returned in proofs, not among the tests.
 // ENGMODEL-LINKS: FU-CODEMAP-INFERENCE, CTRL-TRACEABILITY-COVERAGE
-// TRLC-LINKS: REQ-EMG-010, REQ-EMG-088, REQ-EMG-121
-func testFunctionRequirements(path, rel string) ([]string, map[string][]string, map[string]bool, []validate.Diagnostic, error) {
+// TRLC-LINKS: REQ-EMG-010, REQ-EMG-088, REQ-EMG-121, REQ-EMG-252
+func testFunctionRequirements(path, rel string) (testLinks, []validate.Diagnostic, error) {
 	symbols, _, err := codemap.Scan(path)
 	if err != nil {
-		return nil, nil, nil, nil, err
+		return testLinks{}, nil, err
 	}
-	testPath := isVerificationTestPath(rel)
 	c := newTestLinkCollector()
 	for _, s := range symbols {
-		switch {
-		case len(s.Implements) == 0:
-		case s.IsTest:
-			c.addTest(s)
-		case s.TestOnly || testPath:
-			c.diags = append(c.diags, helperLinkDiagnostic(rel, s.Line))
-		}
+		c.add(s, rel)
 	}
 	gates, benchOnly := c.result()
-	return uniqueStrings(c.reqs), gates, benchOnly, c.diags, nil
+	return testLinks{reqs: uniqueStrings(c.reqs), gates: gates, benchOnly: benchOnly, proofs: c.proofs}, c.diags, nil
+}
+
+// add sorts one linked symbol of a test file: a Kani harness, a test entry
+// point, or a helper link of test code.
+// TRLC-LINKS: REQ-EMG-010, REQ-EMG-252
+func (c *testLinkCollector) add(s codemap.Symbol, rel string) {
+	switch {
+	case len(s.Implements) == 0:
+	case s.Proof:
+		c.proofs = append(c.proofs, s)
+	case s.IsTest:
+		c.addTest(s)
+	case s.TestOnly || isVerificationTestPath(rel):
+		c.diags = append(c.diags, helperLinkDiagnostic(rel, s.Line))
+	}
 }
 
 // helperLinkDiagnostic warns about a TRLC-LINKS marker on a non-test declaration of a test file.
@@ -647,6 +667,7 @@ type testLinkCollector struct {
 	benchOnly map[string]bool
 	asserted  map[string]bool
 	diags     []validate.Diagnostic
+	proofs    []codemap.Symbol
 }
 
 // newTestLinkCollector is an empty collector.

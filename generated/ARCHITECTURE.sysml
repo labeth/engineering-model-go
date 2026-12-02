@@ -632,6 +632,24 @@ package 'engineering-model-go' {
     attribute 'ADR-EMG-238';
 
     @EngineeringElement {
+        sourceId = "ADR-EMG-252";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-252';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-261";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-261';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-263";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-263';
+
+    @EngineeringElement {
         sourceId = "AV-COMPOSED-MODEL-CONTENT";
         conceptKind = "engineering_extension";
     }
@@ -2060,6 +2078,12 @@ package 'engineering-model-go' {
     attribute 'DATA-HEALTH-REPORT';
 
     @EngineeringElement {
+        sourceId = "DATA-KANI-RUN-RECORD";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'DATA-KANI-RUN-RECORD';
+
+    @EngineeringElement {
         sourceId = "DATA-LINK-USE";
         conceptKind = "engineering_extension";
     }
@@ -2234,6 +2258,12 @@ package 'engineering-model-go' {
     attribute 'DEC-HEALTH-HUMAN-REVIEW-2026-11-27';
 
     @EngineeringElement {
+        sourceId = "DEC-HEALTH-HUMAN-REVIEW-2026-12-01";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'DEC-HEALTH-HUMAN-REVIEW-2026-12-01';
+
+    @EngineeringElement {
         sourceId = "DEC-TIER-OPERATIONAL";
         conceptKind = "engineering_extension";
     }
@@ -2357,6 +2387,15 @@ package 'engineering-model-go' {
     }
     item def 'DO-HEALTH-REPORT' {
         attribute 'schemaRef' : 'String' = "docs/health-report.schema.json";
+        attribute 'classification' : 'String' = "exchange-artifact";
+    }
+
+    @EngineeringElement {
+        sourceId = "DO-KANI-RUN-RECORD";
+        conceptKind = "item_definition";
+    }
+    item def 'DO-KANI-RUN-RECORD' {
+        attribute 'schemaRef' : 'String' = "internal/kani/results.go";
         attribute 'classification' : 'String' = "exchange-artifact";
     }
 
@@ -2577,10 +2616,16 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-057FC85F7E0D3804";
+        sourceId = "EVIDENCE-003366DF3C359BF7";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-057FC85F7E0D3804';
+    attribute 'EVIDENCE-003366DF3C359BF7';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-11296933AB1D3CBD";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-11296933AB1D3CBD';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-139EC30ED19D5D0E";
@@ -2589,10 +2634,16 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-139EC30ED19D5D0E';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-1ECB422463375BDE";
+        sourceId = "EVIDENCE-172D3335D47B0770";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-1ECB422463375BDE';
+    attribute 'EVIDENCE-172D3335D47B0770';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-1E569772ADEADB05";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-1E569772ADEADB05';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-1F759AEA9CF11C3A";
@@ -2601,34 +2652,16 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-1F759AEA9CF11C3A';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-295E49F9B4C23ECE";
+        sourceId = "EVIDENCE-22B39173982A8495";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-295E49F9B4C23ECE';
+    attribute 'EVIDENCE-22B39173982A8495';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-29FE12AF014B340B";
+        sourceId = "EVIDENCE-494893FEDFF26BA2";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-29FE12AF014B340B';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-3F590321E506801C";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-3F590321E506801C';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-421A90CB58BA84AE";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-421A90CB58BA84AE';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-5279F4A0B56008BC";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-5279F4A0B56008BC';
+    attribute 'EVIDENCE-494893FEDFF26BA2';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-5737A7EFE782046F";
@@ -2637,22 +2670,16 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-5737A7EFE782046F';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-5B74C1DE316ACC4D";
+        sourceId = "EVIDENCE-6928AC0C3411FE08";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-5B74C1DE316ACC4D';
+    attribute 'EVIDENCE-6928AC0C3411FE08';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-5D8FC0D996867254";
+        sourceId = "EVIDENCE-6C759C9EE1A8874A";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-5D8FC0D996867254';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-719F0CB8F18FAD1C";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-719F0CB8F18FAD1C';
+    attribute 'EVIDENCE-6C759C9EE1A8874A';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-73A27A3950E0B1C9";
@@ -2661,40 +2688,58 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-73A27A3950E0B1C9';
 
     @EngineeringElement {
+        sourceId = "EVIDENCE-73F7A26B95012C5B";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-73F7A26B95012C5B';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-74C0BF2371969F40";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-74C0BF2371969F40';
+
+    @EngineeringElement {
         sourceId = "EVIDENCE-95186CA263D4A74D";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-95186CA263D4A74D';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-A6CC7B09017D5F00";
+        sourceId = "EVIDENCE-9828E7A35D15B637";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-A6CC7B09017D5F00';
+    attribute 'EVIDENCE-9828E7A35D15B637';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-AEC56545F5B16D41";
+        sourceId = "EVIDENCE-9E6682AA9EB2514F";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-AEC56545F5B16D41';
+    attribute 'EVIDENCE-9E6682AA9EB2514F';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-B15E586AE5DD590F";
+        sourceId = "EVIDENCE-A7C0FF2E7CF42401";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-B15E586AE5DD590F';
+    attribute 'EVIDENCE-A7C0FF2E7CF42401';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-B8F6700A5D8716A9";
+        sourceId = "EVIDENCE-B7F989FB4D860373";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-B8F6700A5D8716A9';
+    attribute 'EVIDENCE-B7F989FB4D860373';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-CAAE3859A6754F27";
+        sourceId = "EVIDENCE-C36957BC0395511B";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-CAAE3859A6754F27';
+    attribute 'EVIDENCE-C36957BC0395511B';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-CF8B2CE8196F193A";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-CF8B2CE8196F193A';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-D1A0C0EF613B1206";
@@ -2703,10 +2748,10 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-D1A0C0EF613B1206';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-D410F64456AD8933";
+        sourceId = "EVIDENCE-DD6D571AF3E4E476";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-D410F64456AD8933';
+    attribute 'EVIDENCE-DD6D571AF3E4E476';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-E4E9DF285AEBDD56";
@@ -2715,10 +2760,10 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-E4E9DF285AEBDD56';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-ED069ABB5E05021B";
+        sourceId = "EVIDENCE-EAB5AE51CDE50B66";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-ED069ABB5E05021B';
+    attribute 'EVIDENCE-EAB5AE51CDE50B66';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-EF5710F27BBD8EC7";
@@ -2727,28 +2772,28 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-EF5710F27BBD8EC7';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-F1C61836C9CDBF55";
+        sourceId = "EVIDENCE-F594F3C4BF7B4AB3";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-F1C61836C9CDBF55';
+    attribute 'EVIDENCE-F594F3C4BF7B4AB3';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-F86FBFEE11733C8A";
+        sourceId = "EVIDENCE-FE48A833799F43E0";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-F86FBFEE11733C8A';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-FD92B925F95CA03A";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-FD92B925F95CA03A';
+    attribute 'EVIDENCE-FE48A833799F43E0';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-FEACEF702B8F0028";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-FEACEF702B8F0028';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-FFC032908FCA32FD";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-FFC032908FCA32FD';
 
     @EngineeringElement {
         sourceId = "EVT-ARTIFACT-GENERATED";
@@ -3044,6 +3089,7 @@ package 'engineering-model-go' {
         inout item 'item_DO_STRUCTURIZR_DSL' : 'DO-STRUCTURIZR-DSL';
         inout item 'item_DO_SYSML_V2_MODEL' : 'DO-SYSML-V2-MODEL';
         inout item 'item_DO_QUINT_SPECIFICATION' : 'DO-QUINT-SPECIFICATION';
+        inout item 'item_DO_KANI_RUN_RECORD' : 'DO-KANI-RUN-RECORD';
         inout item 'item_DO_HEALTH_REPORT' : 'DO-HEALTH-REPORT';
         inout item 'item_DO_NAF_V4_ARCHITECTURE' : 'DO-NAF-V4-ARCHITECTURE';
         inout item 'item_DO_TRLC_REQUIREMENTS' : 'DO-TRLC-REQUIREMENTS';
@@ -3407,6 +3453,18 @@ package 'engineering-model-go' {
         attribute 'protocol' : 'String' = "cli";
         attribute 'endpoint' : 'String' = "cmd/enghealth";
         attribute 'schemaRef' : 'String' = "internal/health/types.go";
+    }
+
+    @EngineeringElement {
+        sourceId = "IF-CLI-ENGKANI";
+        conceptKind = "interface_definition";
+    }
+    interface def 'IF-CLI-ENGKANI' {
+        end port 'source' : EngineeringPort;
+        end port 'target' : EngineeringPort;
+        attribute 'protocol' : 'String' = "cli";
+        attribute 'endpoint' : 'String' = "cmd/engkani";
+        attribute 'schemaRef' : 'String' = "internal/kani/results.go";
     }
 
     @EngineeringElement {
@@ -3855,6 +3913,12 @@ package 'engineering-model-go' {
         conceptKind = "engineering_extension";
     }
     attribute 'POAM-HUMAN-REVIEW-2026-11-27';
+
+    @EngineeringElement {
+        sourceId = "POAM-HUMAN-REVIEW-2026-12-01";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'POAM-HUMAN-REVIEW-2026-12-01';
 
     @EngineeringElement {
         sourceId = "POAM-MCP-PATH-FUZZING";
@@ -5401,7 +5465,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-161' {
         attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall treat a finding listed in the committed health baseline as accepted debt.";
-        attribute 'notes' : 'String' = "ADR-EMG-059. The manifest health.baseline names a file and an accepted decision. A finding in the file, matched by path, qualified function name and code, is reported as baselined: it counts toward the score and is neither an error nor counted by --fail-on-error. A baseline entry that matches no finding is health.baseline_stale (a warning below operational, an error at operational), so the baseline can only shrink. health.baseline_unreadable is an untiered error for a missing or malformed file. A new or worsened high finding (health.regression) is never baselined. enghealth baseline write creates the file and --check verifies it.";
+        attribute 'notes' : 'String' = "ADR-EMG-059. The manifest health.baseline names a file and an accepted decision. A finding in the file, matched by path, qualified function name and code, is reported as baselined: it counts toward the score and is neither an error nor counted by --fail-on-error. A baseline entry that matches no finding is health.baseline_stale (a warning up to mvp, an error at product and operational, ADR-EMG-263), so the baseline can only shrink. health.baseline_unreadable is an untiered error for a missing or malformed file. A new or worsened high finding (health.regression) is never baselined. enghealth baseline write creates the file and --check verifies it.";
     }
 
     @EngineeringElement {
@@ -5536,7 +5600,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-176' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall accept a recorded exemption for a model element that is deliberately not implemented in this repository.";
-        attribute 'notes' : 'String' = "ADR-EMG-069. codeCoverage.exempt in engmod.yml is a list of an element identifier, a reason and an accepted decision, shaped like a health waiver. A missing or unaccepted decision is the untiered error code.exemption_unjustified, and an exemption that matches no unlinked element is code.exemption_unused (a warning, an error at operational).";
+        attribute 'notes' : 'String' = "ADR-EMG-069. codeCoverage.exempt in engmod.yml is a list of an element identifier, a reason and an accepted decision, shaped like a health waiver. A missing or unaccepted decision is the untiered error code.exemption_unjustified, and an exemption that matches no unlinked element is code.exemption_unused (a warning, an error at product and operational, ADR-EMG-263).";
     }
 
     @EngineeringElement {
@@ -5644,7 +5708,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-188' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report a Go state-like type that no machine models without a comment that explains it.";
-        attribute 'notes' : 'String' = "ADR-EMG-070. code.state_candidate_unlinked, row DDWWE with the error at operational only for the narrow rule. A candidate is a Go named type with three or more constants of that type, a struct field of that type and an assignment to that field in non-test code. Names ending in Kind, Severity, Format, Type, Reason, Mode and Option are never reported. A candidate is cleared by naming a machine or one of its states or transitions in a model link marker on or within three lines above the declaration, or by the comment ENGMODEL-NOT-A-STATE: followed by a reason of at least 20 characters that is not a placeholder. A suppression with no reason is the untiered error code.state_suppression_unreasoned and a suppression on a declaration that is not a candidate, or that is linked, is code.state_suppression_unused (row WWWWE). Go is the only language.";
+        attribute 'notes' : 'String' = "ADR-EMG-070. code.state_candidate_unlinked, row DDWWE with the error at operational only for the narrow rule. A candidate is a Go named type with three or more constants of that type, a struct field of that type and an assignment to that field in non-test code. Names ending in Kind, Severity, Format, Type, Reason, Mode and Option are never reported. A candidate is cleared by naming a machine or one of its states or transitions in a model link marker on or within three lines above the declaration, or by the comment ENGMODEL-NOT-A-STATE: followed by a reason of at least 20 characters that is not a placeholder. A suppression with no reason is the untiered error code.state_suppression_unreasoned and a suppression on a declaration that is not a candidate, or that is linked, is code.state_suppression_unused (row WWWEE, ADR-EMG-263). Go is the only language.";
     }
 
     @EngineeringElement {
@@ -6149,6 +6213,123 @@ package 'engineering-model-go' {
     requirement def 'REQ-EMG-249' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each finding of an engine rule in rollout at the maturity of the rule in every validation result.";
         attribute 'notes' : 'String' = "ADR-EMG-095 (amended on 2026-11-30), quality review of the integration of 2026-11-27. validate.Bundle applies the maturity of the engine rollout table to its own diagnostics before it returns them: a rule that is off reports nothing, an error of a rule at warn is a warning with maturity warn unless lifecycle.raise names the code, and a finding of a rule at enforce-new carries its maturity, location and remedy. The exporters and generators that gate on Bundle without the tier policy (NAF, SysML, OSCAL, Structurizr, Threat Dragon, the view generator, the requirements delta, the link review) therefore never fail on a rule at warn; ApplyTierPolicy applies the same maturity again, which changes nothing. Each rule is emitted at its own severity (lifecycle.poam_defers_undated, lifecycle.poam_defers_unreasoned, lifecycle.poam_defers_pattern, acceptance.independence_missing and decision.acceptance_unrecorded are errors), so its promotion is a change of the table only.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-250";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-250' {
+        attribute 'text' : 'String' = "When workspace staging is requested, the engineering model go shall stage a checkout of its own repository as a CUE module with source kind git.";
+        attribute 'notes' : 'String' = "End-to-end finding of 2026-12-01 (v0.14.0). engws stage refuses a checkout whose cue.mod/module.cue has no source field, as cue mod publish does (REQ-EMG-080), and the engine's own module file had none, so a workspace with a checkout of the engine could not be staged. The repository's cue.mod/module.cue declares source: kind: \"git\"; the README module example shows the field. The engine writes no module file for a project (no init template); the test fixtures that are never staged keep theirs as they are.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-251";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-251' {
+        attribute 'text' : 'String' = "When workspace sync is requested, the engineering model go shall name each checkout that it counts as published without a registry check in one line with the fix.";
+        attribute 'notes' : 'String' = "End-to-end finding of 2026-12-01 (v0.14.0). A clean checkout at tag v<module.version> whose publication the registry cannot answer (CUE_REGISTRY unset, a route to none, a failing registry) still counts as published, so an offline developer is not forced into local mode (REQ-EMG-068), and sync left it out of engmod.work.yml with only \"0 local\" and the registry note. Plan.Unchecked returns those checkouts, and engws status and engws sync (and pin and unpin, which sync) print one note: publication not checked, assumed published and not local, each checkout with its module path and tag, then run engws sync --all to use the local checkouts (engws pin <repo> for one), or set CUE_REGISTRY to a registry engws can reach. A local checkout (changed, pinned or --all) is never named, and with --all or a registry that answers there is no such line. The README section on engmod.work.yml names sync --all, pin and unpin.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-252";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-252' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall classify as verification code all Kani proof code including harnesses, contract harnesses and items compiled only for Kani.";
+        attribute 'notes' : 'String' = "ADR-EMG-252. The code scanner (internal/codemap/kani.go) marks a function with #[kani::proof] or #[kani::proof_for_contract(f)], also written as #[cfg_attr(kani, kani::proof)], as a test entry point of kind proof (Symbol.IsTest and Symbol.Proof), and every item under #[cfg(kani)] or cfg(all(kani, ..)) on it or an enclosing item, or in a file or module with #![cfg(kani)], as test-only code: a helper there needs no TRLC-LINKS and a link on it is verification.helper_link. A production function keeps #[kani::requires], #[kani::ensures] and #[kani::modifies] (also through cfg_attr(kani, ..)) as its contracts (Symbol.Contracts, Declaration.Contracts) and stays production code. Code health counts a harness and a #![cfg(kani)] file as test code. KaniFactsOf reads the facts the proof rules use: each harness with its kind, contract target, unwind bound, assertions, covers, loops, calls and stubs, and every other function with unsafe, loops, calls, contracts and test-only.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-253";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-253' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each requirement that a Kani harness links with its proof-linked state, its harness results and a proved state that only a current passing recorded run sets.";
+        attribute 'notes' : 'String' = "ADR-EMG-252. The verification inference makes one check of Kind proof and Method analysis per Rust file whose harnesses link requirements (VerificationCheck.Proofs, ID VER-INF-PROOF-*), separate from the test check of the file. A trace row lists each linking harness in proofs (harness path, file, line, kind, crate, the result pass, failed, stale or unrecorded with its reason, and the verdict, check counts, covers and unwind bound of the recorded run), sets proofLinked, and sets proved and adds analysis to evidenceMethods only for a harness with a current passing run. The summary counts proofLinked and proved (omitted when zero). A dependency requirement verified only by harnesses has the delegated status proof-linked. MCP trace.matrix returns the row fields and the counts; tests.forRequirement returns the linked harnesses in proofs, apart from the tests. The facade exposes TraceProofRef and TraceProofCovers.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-254";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-254' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall record each harness of one cargo kani run of a crate with its verdict, check counts, covers, unwind bound and the sha256 of the crate sources.";
+        attribute 'notes' : 'String' = "ADR-EMG-252. engkani record --model engmod.yml --crate <dir> [--log <file>|-] [--default-unwind N] [--results <path>] parses the regular or terse output of cargo kani (Kani 0.68: Checking harness, the RESULTS check list, the SUMMARY counts, VERIFICATION:- SUCCESSFUL or FAILED, the final Complete line) and writes generated/kani/results.json (schema engmod-kani-results/1): per harness the crate name and directory, the harness path, the file and line where the record finds it, the verdict (successful, failed, or error without a verdict line), checks, failedChecks, unreachableChecks, covers (total, satisfied, unsatisfiable, unreachable), the failed descriptions, the vacuous checks, the unwind bound (the harness attribute, else --default-unwind) and the sha256 of the crate sources (Cargo.toml, Cargo.lock and every .rs file below the crate without target/, dot-directories and nested crates). A second record of the crate replaces its rows. A cut output (the Complete line names more harnesses than it holds) or output without a harness is refused with exit 2; a failed harness is recorded and exits 1. engkani never runs Kani.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-255";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-255' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall warn at each Kani harness with a recorded run that is missing, stale or failed.";
+        attribute 'notes' : 'String' = "ADR-EMG-252. The verification inference finds the row of each harness in generated/kani/results.json by crate directory and harness path (a unique name as fallback) and compares its sha256 with the current crate sources. verification.proof_unrecorded: no row, or no readable record. verification.proof_stale: the crate changed since the run, so the row is no evidence. verification.proof_failed: the current run failed; the requirement then also fails like a failing test (verification.failed, which names the harness). All three are in rollout at warn in v0.14 (enforce-new planned for v0.15). The record is unsigned: CI has to run cargo kani and engkani record again and compare.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-256";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-256' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall warn at each requirement with analysis among its verification methods that is realized in Rust and that no Kani harness links.";
+        attribute 'notes' : 'String' = "ADR-EMG-252. verification.proof_missing at requirements[i]: the requirement has analysis in verificationMethods, is neither retired nor rejected, Rust production code links it or a unit it applies to owns Rust production code, no harness links it and no machine invariant lists it (Quint evidence covers it). In rollout at warn in v0.14, enforce-new planned for v0.15. It replaces the kani.proof_missing of the engineering-flow check tool.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-257";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-257' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall warn at each Kani harness that states no property or whose recorded run shows it vacuous.";
+        attribute 'notes' : 'String' = "ADR-EMG-252. verification.proof_vacuous: a #[kani::proof] harness with no assert!, assert_eq!, assert_ne!, debug_assert*, kani::assert or kani::cover! (a proof_for_contract harness checks the contract instead), or a current recorded run with vacuous checks: an unsatisfiable cover, or an unreachable assertion or cover of the harness itself (its assumptions exclude every input). An unreachable check of the code under proof is normal and not reported. In rollout at warn in v0.14.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-258";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-258' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall warn at each Kani harness that runs a loop without a stated unwind bound.";
+        attribute 'notes' : 'String' = "ADR-EMG-252. verification.proof_unbounded: the harness body loops, or it reaches by name (transitively, within its crate) a function whose body loops, and it has no #[kani::unwind(N)] and its recorded row no unwind bound (engkani record --default-unwind). The message names the looping function. In rollout at warn in v0.14.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-259";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-259' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall warn at each Kani stub that gives no reason why it is sound.";
+        attribute 'notes' : 'String' = "ADR-EMG-252. verification.proof_stub_unreasoned at the attribute line: a #[kani::stub(original, replacement)] of a harness without a // comment after it on its line or a // comment line directly above it that is no trace marker. An unsound stub proves the harness for code that never runs. In rollout at warn in v0.14.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-260";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-260' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall warn at each function that no proof checks of a crate with harnesses, including unsafe functions and functions with Kani contracts.";
+        attribute 'notes' : 'String' = "ADR-EMG-252. verification.proof_unsafe_unproved: a production unsafe fn of a crate that has a harness, which no harness of the crate reaches through calls by name and no #[kani::proof_for_contract] names. verification.proof_contract_unchecked: a production function with kani::requires, ensures or modifies that no proof_for_contract harness names; an unchecked contract is only an assumption for every proof that relies on it. A crate without a harness is not judged (the model cannot mark crates that require proofs; engineering-flow decides that by tier). Both in rollout at warn in v0.14.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-261";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-261' {
+        attribute 'text' : 'String' = "When workspace sync is requested, the engineering model go shall name the release tag at the HEAD of a checkout whose model version differs from it with the fix.";
+        attribute 'notes' : 'String' = "End-to-end finding of the composed check of a family (2026-12-01). A checkout is local when HEAD is not at tag v<module.version>; a checkout whose HEAD carries another release tag (a model version in engmod.yml that lags the release or Go module tag, as the engine's own v0.1.0 does) was only reported as HEAD is not at tag v<module.version>, and a consumer that pins the release tag then composed the published module instead of the checkout without a word why. The untagged reason (engws status, sync, stage) now names the release tags at HEAD (vMAJOR.MINOR.PATCH with an optional suffix) and the fix: set module.version to the released version or tag v<module.version>. Text only: the classification is unchanged.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-262";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-262' {
+        attribute 'text' : 'String' = "When go api call is received, the engineering model go shall resolve each CODE reference of a bundle that LoadBundle returns against the files and declarations of the code scope of the model.";
+        attribute 'notes' : 'String' = "ADR-EMG-081. A consumer of the Go API (engineering-tool) loads a model with LoadBundle and validates it with ValidateBundle. The root LoadBundle was model.LoadBundle, which attaches no CODE identifier index, so ValidateBundle rejected every CODE-* reference (sourceRefs, mappings, control verifications) that the engine's own check accepts, and the consumer had to call GenerateFromFile(manifest, \"\") to get the engine's verdict. The root LoadBundle now is codescan.LoadBundle: it attaches the lazily built index of the model's code scope (the module root, git-ignored files, inferenceHints.exclude and nested modules left out), as every generator of the engine does. Chosen over exporting WithCodeIndex: one call gives the bundle the engine validates, a consumer cannot forget the second step, no public name is added, and the index is built only when a CODE-* reference is validated. A bundle of LoadBundleAtRef or one built in memory has no index, as before.";
     }
 
     @EngineeringElement {
@@ -7570,6 +7751,15 @@ package 'engineering-model-go' {
         conceptKind = "action_usage";
     }
     action 'record-acceptance' : EngineeringAction;
+
+    @EngineeringElement {
+        sourceId = "record-kani";
+        conceptKind = "action_usage";
+    }
+    action 'record-kani' : EngineeringAction {
+        inout item 'item_DO_ARCHITECTURE_MODEL' : 'DO-ARCHITECTURE-MODEL';
+        inout item 'item_DO_KANI_RUN_RECORD' : 'DO-KANI-RUN-RECORD';
+    }
 
     @EngineeringElement {
         sourceId = "refuse-acceptance";
@@ -9288,6 +9478,13 @@ package 'engineering-model-go' {
     succession 'REL-8F5B9168F505B35E' first 'load-bundle' then 'validate-bundle';
 
     @EngineeringRelationship {
+        sourceId = "REL-905319B6B6D5292E";
+        conceptKind = "dependency";
+        relationshipKind = "flow_ref";
+    }
+    dependency 'REL-905319B6B6D5292E' from 'record-kani' to 'FU-CODEMAP-INFERENCE';
+
+    @EngineeringRelationship {
         sourceId = "REL-9077B99D34261DD7";
         conceptKind = "transfer";
         relationshipKind = "step_transfer";
@@ -9446,6 +9643,17 @@ package 'engineering-model-go' {
         relationshipKind = "depends_on";
     }
     dependency 'REL-9FDCC2E669977EAB' from 'FU-QUINT-EXPORTER' to 'IF-GO-PKG-VALIDATE';
+
+    @EngineeringRelationship {
+        sourceId = "REL-A11FA4E75029CB7E";
+        conceptKind = "transfer";
+        relationshipKind = "step_transfer";
+    }
+    part def 'REL-A11FA4E75029CB7E-context' {
+        part 'ACT-IMPLEMENTATION-ENGINEER' : EngineeringPart { port pOut : EngineeringPort; }
+        part 'FU-CODEMAP-INFERENCE' : EngineeringPart { port pIn : EngineeringPort; }
+        flow 'REL-A11FA4E75029CB7E' from 'ACT-IMPLEMENTATION-ENGINEER'.pOut to 'FU-CODEMAP-INFERENCE'.pIn;
+    }
 
     @EngineeringRelationship {
         sourceId = "REL-A1D6C65D0413236F";

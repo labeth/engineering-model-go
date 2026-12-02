@@ -550,10 +550,28 @@ func (s *Server) implementationFilesForModelLink(modelID string) []map[string]an
 // TRLC-LINKS: REQ-EMG-007
 // ENGMODEL-LINKS: FU-MCP-SERVER, DO-MCP-TOOL-RESULT, FU-CODEMAP-INFERENCE, CTRL-TRACEABILITY-COVERAGE, DEP-LOCAL-WORKSPACE
 func (s *Server) testsForRequirement(reqID string) ([]map[string]any, []map[string]any) {
+	tests, _, diagnostics := s.testsAndProofsForRequirement(reqID)
+	return tests, diagnostics
+}
+
+// testsAndProofsForRequirement lists the test declarations and, apart from
+// them, the Kani proof harnesses that link a requirement (ADR-EMG-252): a
+// harness is verification of kind proof wherever it lives, a test is a
+// declaration of a test path.
+// TRLC-LINKS: REQ-EMG-007, REQ-EMG-253
+// ENGMODEL-LINKS: FU-MCP-SERVER, DO-MCP-TOOL-RESULT, FU-CODEMAP-INFERENCE
+func (s *Server) testsAndProofsForRequirement(reqID string) (tests, proofs, diagnostics []map[string]any) {
 	symbols, diagnostics := s.scanCodeSymbols()
-	return symbolRows(symbols, func(sym codemap.Symbol) bool {
-		return isTestPath(sym.Path) && containsString(sym.Implements, reqID)
-	}), diagnostics
+	tests = symbolRows(symbols, func(sym codemap.Symbol) bool {
+		return !sym.Proof && isTestPath(sym.Path) && containsString(sym.Implements, reqID)
+	})
+	proofs = symbolRows(symbols, func(sym codemap.Symbol) bool {
+		return sym.Proof && containsString(sym.Implements, reqID)
+	})
+	for _, row := range proofs {
+		row["kind"] = "proof"
+	}
+	return tests, proofs, diagnostics
 }
 
 // TRLC-LINKS: REQ-EMG-007

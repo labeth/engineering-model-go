@@ -48,6 +48,13 @@ type Symbol struct {
 	// Benchmark marks a test entry point that is a benchmark (Go BenchmarkX,
 	// Rust #[bench]): it measures and asserts nothing by itself.
 	Benchmark bool
+	// Proof marks a test entry point that is a Kani proof harness
+	// (#[kani::proof] or #[kani::proof_for_contract]): verification of kind
+	// proof, run by cargo kani (ADR-EMG-252).
+	Proof bool
+	// Contracts are the Kani contract attributes (requires, ensures,
+	// modifies) of a production Rust function; nil for any other symbol.
+	Contracts []string
 }
 
 // ENGMODEL-LINKS: FU-CODEMAP-INFERENCE, CTRL-TRACEABILITY-COVERAGE, DEP-LOCAL-WORKSPACE
@@ -71,6 +78,8 @@ type declaration struct {
 	TestOnly     bool
 	Gates        []string
 	Benchmark    bool
+	Proof        bool
+	Contracts    []string
 	// EndLine is the last line of the declaration (0 when the language reader does not know it).
 	EndLine int
 	// Further holds the other names a grouped Go declaration (type, var or const block) declares, each at its own line.
@@ -523,6 +532,8 @@ func symbolForDeclaration(d declaration, site symbolSite, pending pendingTrace) 
 		TestOnly:   d.TestOnly || d.IsTest,
 		Gates:      append([]string(nil), d.Gates...),
 		Benchmark:  d.Benchmark,
+		Proof:      d.Proof,
+		Contracts:  append([]string(nil), d.Contracts...),
 	}
 }
 

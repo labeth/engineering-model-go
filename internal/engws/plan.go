@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"sort"
 	"strings"
 	"sync"
@@ -148,9 +149,32 @@ func gitReasons(dir, tag string) []string {
 	}
 	out, err := git(dir, "tag", "--points-at", "HEAD")
 	if err != nil || !containsLine(out, tag) {
-		reasons = append(reasons, StateUntagged+": HEAD is not at tag "+tag)
+		reasons = append(reasons, StateUntagged+": HEAD is not at tag "+tag+otherReleaseTags(out, tag))
 	}
 	return reasons
+}
+
+// releaseTagRe is a release tag vMAJOR.MINOR.PATCH, with an optional suffix.
+var releaseTagRe = regexp.MustCompile(`^v\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$`)
+
+// otherReleaseTags is the hint for a checkout whose HEAD carries release tags
+// other than the one module.version names: the model version and the release
+// tag (often the Go module tag) differ, so a consumer that pins the released
+// tag does not get this checkout. Empty without such a tag.
+// TRLC-LINKS: REQ-EMG-261
+// ENGMODEL-LINKS: FU-CLI-ORCHESTRATION
+func otherReleaseTags(tags, tag string) string {
+	var others []string
+	for _, line := range strings.Split(tags, "\n") {
+		if t := strings.TrimSpace(line); t != tag && releaseTagRe.MatchString(t) {
+			others = append(others, t)
+		}
+	}
+	if len(others) == 0 {
+		return ""
+	}
+	return fmt.Sprintf(" (module.version %s) but at %s: the model version in engmod.yml and the release tag differ, so a consumer that pins %s composes the published module, not this checkout; set module.version to the released version or tag the release %s",
+		strings.TrimPrefix(tag, "v"), strings.Join(others, ", "), others[0], tag)
 }
 
 // classifyState is the first reason's state, else pinned, published or unknown.
@@ -217,6 +241,21 @@ func (p Plan) Local() []Entry {
 	var out []Entry
 	for _, entry := range p.Entries {
 		if entry.Local {
+			out = append(out, entry)
+		}
+	}
+	return out
+}
+
+// Unchecked returns the entries that are not local only because their
+// publication could not be checked: clean, at their tag and not pinned, with
+// no registry answer, so they count as published.
+// TRLC-LINKS: REQ-EMG-251
+// ENGMODEL-LINKS: FU-CLI-ORCHESTRATION
+func (p Plan) Unchecked() []Entry {
+	var out []Entry
+	for _, entry := range p.Entries {
+		if !entry.Local && entry.State == StateUnknown {
 			out = append(out, entry)
 		}
 	}
