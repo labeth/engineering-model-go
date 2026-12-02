@@ -6,6 +6,13 @@ semantic versioning.
 
 ## [Unreleased]
 
+## [0.14.1] — 2026-12-02: Kani proof soundness fixes
+
+A patch release. No model or contract change: the authoring contract stays `engineering-model.authoring.v9`. A requirement
+whose only passing Kani harnesses are vacuous is no longer `proved`, and `verification.proof_missing` (still at `warn`) can
+now report Rust-realized requirements that a machine invariant lists. Move an engine pin to `v0.14.1` when a project has
+Kani harnesses.
+
 ### Fixed
 
 - **A vacuous Kani run no longer proves a requirement (REQ-EMG-253, REQ-EMG-257).** A current successful run of a
