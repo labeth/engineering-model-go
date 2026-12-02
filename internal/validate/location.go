@@ -49,7 +49,7 @@ func newLocator(b model.Bundle) *locator {
 // locatorDocuments are the documents in the order their top-level keys win.
 // TRLC-LINKS: REQ-EMG-221
 func locatorDocuments(b model.Bundle) []any {
-	docs := []any{b.Requirements, b.Architecture, b.Manifest, b.Catalog, b.Decisions, b.Behavior, b.Assurance, b.Compliance, b.Views, b.ReqLinks}
+	docs := []any{b.Requirements, b.Architecture, b.Manifest, b.Catalog, b.Decisions, b.Behavior, b.Assurance, b.Compliance, b.Views, b.ReqLinks, b.Process, b.Method}
 	if b.Aviation != nil {
 		docs = append(docs, *b.Aviation)
 	}

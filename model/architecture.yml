@@ -87,6 +87,12 @@ architecture:
     prose: Renders OpenSSF Gemara L1-L7 catalogs and logs (vector, principle, guidance, control, capability, threat, risk,
       evaluation, enforcement, audit) with an optional OSCAL catalog and assessment-results bridge, validated by the Gemara
       SDK.
+  - id: FU-PROCESS-EXPORTER
+    name: Process Exporter
+    group: FG-TRACEABILITY-COMPLIANCE
+    prose: Composes the process and method documents of a module with the dependencies they name into the process projection
+      (flows, steps, roles, tools, artifact types, method bindings, standards, clauses, mappings), computes the coverage of each
+      standard, checks the flow versions and renders the standards mappings as Gemara mapping documents.
   - id: FU-AIRBORNE-ASSURANCE-EXPORTER
     name: Airborne Assurance Exporter
     group: FG-TRACEABILITY-COMPLIANCE
@@ -245,6 +251,18 @@ architecture:
     endpoint: cmd/engtrace
     schemaRef: internal/trace/trace_matrix.go
     owner: FU-ALLOCATION-TRACE
+  - id: IF-CLI-ENGPROCESS
+    name: engprocess CLI
+    protocol: cli
+    endpoint: cmd/engprocess
+    schemaRef: internal/process/projection.go
+    owner: FU-PROCESS-EXPORTER
+  - id: IF-GO-PROCESS
+    name: Go API process projection
+    protocol: go-library
+    endpoint: github.com/labeth/engineering-model-go
+    schemaRef: api_process.go
+    owner: FU-PROCESS-EXPORTER
   - id: IF-CLI-ENGGEMARA
     name: enggemara CLI
     protocol: cli
@@ -641,6 +659,16 @@ architecture:
     confidentiality: low
     integrity: medium
     availability: low
+  - id: DO-PROCESS-PROJECTION
+    name: Process Projection
+    termRef: DATA-PROCESS-PROJECTION
+    schemaRef: internal/process/projection.go
+    sensitivity: internal
+    classification: exchange-artifact
+    retention: build-artifact
+    confidentiality: medium
+    integrity: high
+    availability: medium
   - id: DO-GEMARA-DOCUMENTS
     name: Gemara Documents
     termRef: DATA-GEMARA-DOCUMENTS

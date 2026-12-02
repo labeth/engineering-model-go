@@ -141,7 +141,13 @@ func cueSchemaForDocument(out any) (cue.Value, error) {
 		return cue.Value{}, err
 	}
 	schema := root.LookupPath(cue.MakePath(cue.Def(name)))
-	if err := schema.Err(); err != nil {
+	if !schema.Exists() {
+		return cue.Value{}, fmt.Errorf("load CUE schema #%s: not defined", name)
+	}
+	// Validate without concreteness: a field the definition decides on a
+	// value of the document (#ManifestDocument requires documents by
+	// module.kind) is incomplete until the document is unified with it.
+	if err := schema.Validate(); err != nil {
 		return cue.Value{}, fmt.Errorf("load CUE schema #%s: %w", name, err)
 	}
 	return schema, nil
@@ -163,6 +169,8 @@ var cueSchemaNames = map[reflect.Type]string{
 	reflect.TypeOf((*WorkspaceDocument)(nil)):         "WorkspaceDocument",
 	reflect.TypeOf((*AviationDocument)(nil)):          "AviationDocument",
 	reflect.TypeOf((*ReqLinksDocument)(nil)):          "ReqLinksDocument",
+	reflect.TypeOf((*ProcessDocument)(nil)):           "ProcessDocument",
+	reflect.TypeOf((*MethodDocument)(nil)):            "MethodDocument",
 }
 
 // TRLC-LINKS: REQ-EMG-035

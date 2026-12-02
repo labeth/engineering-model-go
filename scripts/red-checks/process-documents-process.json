@@ -1,0 +1,66 @@
+[
+ {
+  "file": "internal/process/coverage.go",
+  "find": "\t\t\tr.rollUp(flowOf(s.Target))",
+  "replace": "\t\t\t_ = flowOf(s.Target)",
+  "req": [
+   "REQ-EMG-269"
+  ]
+ },
+ {
+  "file": "internal/process/coverage.go",
+  "find": "\t\tif src.Relation == model.RelationSatisfies {",
+  "replace": "\t\tif src.Relation == \"none\" {",
+  "req": [
+   "REQ-EMG-269"
+  ]
+ },
+ {
+  "file": "internal/process/coverage.go",
+  "find": "\tif opts.Tier != \"\" && a.From != \"\" && model.TierRank(opts.Tier) < model.TierRank(a.From) {",
+  "replace": "\tif false {",
+  "req": [
+   "REQ-EMG-269"
+  ]
+ },
+ {
+  "file": "internal/process/build.go",
+  "find": "\treturn to.canonical(r.ID)\n}",
+  "replace": "\treturn n.canonical(r.ID)\n}",
+  "req": [
+   "REQ-EMG-270"
+  ]
+ },
+ {
+  "file": "internal/process/diff.go",
+  "find": "\tif !reflect.DeepEqual(before, after) {",
+  "replace": "\tif false {",
+  "req": [
+   "REQ-EMG-271"
+  ]
+ },
+ {
+  "file": "internal/process/diff.go",
+  "find": "\t\tif ch.Actual < ch.Required {",
+  "replace": "\t\tif false {",
+  "req": [
+   "REQ-EMG-271"
+  ]
+ },
+ {
+  "file": "internal/process/gemara.go",
+  "find": "\tmodel.RelationSatisfies:   gemaraproj.RelImplements,",
+  "replace": "\tmodel.RelationSatisfies:   gemaraproj.RelSupports,",
+  "req": [
+   "REQ-EMG-272"
+  ]
+ },
+ {
+  "file": "internal/process/gemara.go",
+  "find": "\t\treturn gemaraproj.High",
+  "replace": "\t\treturn gemaraproj.Low",
+  "req": [
+   "REQ-EMG-272"
+  ]
+ }
+]

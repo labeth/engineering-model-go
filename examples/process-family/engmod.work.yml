@@ -1,0 +1,10 @@
+schemaVersion: 3
+replacements:
+- module: models.example.com/company/roles@v0
+  path: ./repos/roles
+- module: models.example.com/standards/example@v0
+  path: ./repos/standards
+- module: models.example.com/flows/delivery@v0
+  path: ./repos/delivery
+- module: models.example.com/company/process@v0
+  path: ./repos/company

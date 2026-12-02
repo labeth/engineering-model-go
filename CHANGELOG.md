@@ -6,6 +6,54 @@ semantic versioning.
 
 ## [Unreleased]
 
+A breaking change for Go consumers, none for a model without the new documents: the authoring contract is
+`engineering-model.authoring.v10`. The new rules fire only on the new opt-in documents, so they need no rollout.
+
+### Added
+
+- **Process and method documents (ADR-EMG-264, REQ-EMG-263, REQ-EMG-264).** `documents.process` and `documents.method`
+  are optional documents of every module, with closed CUE schemas (`schema/process.cue`, `schema/method.cue`): flows
+  `PROC-*` with a version per flow, steps local to their flow (`FLOW/STEP`, `alias::FLOW/STEP`) of kind action, decision,
+  checkpoint, ci-check, subflow or handoff with a performer (role, kind person, agent or ci, level A0 to A4, acceptedBy,
+  reverse), RAPID, inputs and outputs, criteria with checker and evidence, event types, successors, branches, target,
+  lock and standards mappings; roles `ROLE-*`, tools `TOOL-*`, artifact types `ATY-*` with owner and link templates,
+  standards `STD-*` with clauses in the standard's own form, phases `PH-*`, statements of applicability; method bindings
+  `MB-*` with skills, agents, checks, CI jobs, guidance, coverage, gap and method mappings. A module of `kind: process`
+  needs only `catalog`, `decisions` and `process` and has no requirement switches. See `docs/process.md`.
+- **Process publications and imports (REQ-EMG-268).** Publications gain the `process:` and `method:` facets; a process
+  or method reference to a dependency resolves it without a subsystem (a module of kind process resolves every
+  dependency), publishes it through the union of its selected publications and locks it. `ComposedSystem.Imports` holds
+  the imports.
+- **Process rules with remedies (REQ-EMG-265 to REQ-EMG-267).** The checks of the process design (6.6):
+  `process.role_unknown`, `process.dependency_undeclared`, `process.reference_unpublished`, `process.decider_missing`,
+  `process.decider_multiple`, `process.rapid_not_person`, `process.accepted_by_missing`, `process.reverse_missing`,
+  `process.step_unknown`, `process.flow_unknown`, `process.target_missing`, `process.clause_unknown`,
+  `process.clause_ambiguous`, `process.standard_unknown`, `process.artifact_type_unowned`,
+  `process.artifact_type_unlinkable`, `process.artifact_type_unknown`, `process.tool_unknown`, `process.phase_unknown`,
+  `process.not_applicable_unreasoned`, `process.mapping_confirmed_by_agent`, `process.mapping_confirmation_incomplete`,
+  `process.mapping_confirmation_stale`, `process.duplicate_id`, `method.step_unknown` (errors) and
+  `process.mapping_without_evidence` (warning). They fire only on the opt-in documents (`optInCodes`).
+- **Coverage per standard (REQ-EMG-269).** Each clause is covered, partly, gap, n/a or external from the mappings and the
+  statements of applicability, rolled up through subflows and filtered by tier, bundles and confirmed mappings.
+- **`engprocess` and the process projection (REQ-EMG-270, REQ-EMG-272).** `engprocess export` writes
+  `engmod-process-projection/1` (modules, phases, roles, tools, artifact types, flows with steps, method bindings,
+  standards with clauses, applicability, mappings, coverage, unbound steps, diagnostics; every reference canonical,
+  `<module path>::ID`); `engprocess coverage` writes the coverage; `engprocess gemara` one Gemara mapping document per
+  standard. `examples/process-family` is a four-module example whose projection the gauntlet regenerates.
+- **Flow versions (REQ-EMG-271).** `engprocess versions --base <ref>` and `engws release-check` report
+  `process.flow_version_unbumped` for a flow whose version bump is smaller than its changes need, and release-check
+  `process.module_version_too_small` for a tag that bumps less than the largest flow change.
+- **Go API and MCP tools (REQ-EMG-273, REQ-EMG-274).** `LoadProcessProjection`, `ProjectProcessBundle`,
+  `BuildProcessProjection`, `EncodeProcessProjection`, `ProcessCoverage`, `DiffProcessFlow`, `DiffProcessFlows`,
+  `CheckProcessFlowVersions`, `ProcessGemaraMappingDocuments` and the `ProcessProjection*` types; the MCP tools
+  `process.flow`, `process.step`, `process.criteria`, `process.clauses` and `process.coverage`.
+
+### Changed
+
+- **Breaking for Go consumers:** `model.ResolveDocumentFiles` takes the module kind; the CUE manifest schema requires
+  the system documents by module kind; `AuthoringContract` is `engineering-model.authoring.v10` with the process
+  document kinds, publication sections and prefixes (`PROC`, `ROLE`, `ATY`, `TOOL`, `MB`, `STD`, `PH`).
+
 ## [0.14.1] — 2026-12-02: Kani proof soundness fixes
 
 A patch release. No model or contract change: the authoring contract stays `engineering-model.authoring.v9`. A requirement

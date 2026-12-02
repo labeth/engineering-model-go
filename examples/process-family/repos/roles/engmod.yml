@@ -1,0 +1,20 @@
+schemaVersion: 3
+module:
+  path: models.example.com/company/roles@v0
+  version: v0.2.0
+  modelId: example-roles
+  title: Example Corp role registry
+  introduction: The company-wide roles that flows name as performers, deciders and owners.
+  kind: process
+documents:
+  catalog: [model/catalog.yml]
+  decisions: [model/decisions.yml]
+  process: [model/process.yml]
+dependencies: []
+publications:
+- id: roles
+  process: [ROLE-DEVELOPER, ROLE-REVIEWER, ROLE-RELEASE-MANAGER, ROLE-QUALITY-MANAGER, ROLE-PROCESS-OWNER, ROLE-MODELER-AGENT, ROLE-CI]
+lifecycle:
+  tier: prototype
+  bundles: [foundation]
+  tierDecision: DEC-TIER-PROTOTYPE

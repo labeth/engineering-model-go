@@ -88,6 +88,7 @@ Architecture elements and relationships remain defined once in the canonical Sys
 |`FU-MODEL-LOADER` |functional_unit |Model Loader
 |`FU-NAF-EXPORTER` |functional_unit |NAF Exporter
 |`FU-OSCAL-EXPORTER` |functional_unit |OSCAL Exporter
+|`FU-PROCESS-EXPORTER` |functional_unit |Process Exporter
 |`FU-QUINT-EXPORTER` |functional_unit |Quint Exporter
 |`FU-STRUCTURIZR-EXPORTER` |functional_unit |Structurizr Exporter
 |`FU-SYSML-EXPORTER` |functional_unit |SysML Exporter
@@ -106,6 +107,7 @@ Architecture elements and relationships remain defined once in the canonical Sys
 |`IF-CLI-ENGMCP` |interface |engmcp CLI
 |`IF-CLI-ENGNAF` |interface |engnaf CLI
 |`IF-CLI-ENGOSCAL` |interface |engoscal CLI
+|`IF-CLI-ENGPROCESS` |interface |engprocess CLI
 |`IF-CLI-ENGQUINT` |interface |engquint CLI
 |`IF-CLI-ENGSPEC` |interface |engspec CLI
 |`IF-CLI-ENGSTRUCT` |interface |engstruct CLI
@@ -125,6 +127,7 @@ Architecture elements and relationships remain defined once in the canonical Sys
 |`IF-GO-PKG-MODEL` |interface |Go package model loading
 |`IF-GO-PKG-VALIDATE` |interface |Go package validation
 |`IF-GO-PKG-VIEW` |interface |Go package view projection
+|`IF-GO-PROCESS` |interface |Go API process projection
 |`IF-GO-REQUIREMENT-LINKS` |interface |Go API contract items and requirement links
 |`IF-GO-TOOLCHAIN-CLI` |interface |Go toolchain command line
 |`IF-GO-TRACE` |interface |Go API trace matrix
@@ -166,6 +169,7 @@ Architecture elements and relationships remain defined once in the canonical Sys
 |`FG-TRACEABILITY-COMPLIANCE` |contains |`FU-GEMARA-EXPORTER` |contains
 |`FG-TRACEABILITY-COMPLIANCE` |contains |`FU-LOBSTER-EXPORTER` |contains
 |`FG-TRACEABILITY-COMPLIANCE` |contains |`FU-OSCAL-EXPORTER` |contains
+|`FG-TRACEABILITY-COMPLIANCE` |contains |`FU-PROCESS-EXPORTER` |contains
 |`FG-TRACEABILITY-COMPLIANCE` |contains |`FU-TRLC-EXPORTER` |contains
 |`FG-VALIDATION-ANALYSIS` |contains |`FU-CODE-HEALTH` |contains
 |`FG-VALIDATION-ANALYSIS` |contains |`FU-CODEMAP-INFERENCE` |contains
@@ -221,6 +225,8 @@ Architecture elements and relationships remain defined once in the canonical Sys
 |`FU-NAF-EXPORTER` |depends_on |`IF-GO-PKG-VIEW` |depends_on
 |`FU-NAF-EXPORTER` |depends_on |`IF-NAF-V4-1-SPECIFICATION` |depends_on
 |`FU-OSCAL-EXPORTER` |contains |`IF-CLI-ENGOSCAL` |contains
+|`FU-PROCESS-EXPORTER` |contains |`IF-CLI-ENGPROCESS` |contains
+|`FU-PROCESS-EXPORTER` |contains |`IF-GO-PROCESS` |contains
 |`FU-QUINT-EXPORTER` |contains |`IF-CLI-ENGQUINT` |contains
 |`FU-QUINT-EXPORTER` |depends_on |`IF-GO-PKG-MODEL` |depends_on
 |`FU-QUINT-EXPORTER` |depends_on |`IF-GO-PKG-VALIDATE` |depends_on

@@ -1,0 +1,23 @@
+schemaVersion: 3
+module:
+  path: models.example.com/company/process@v0
+  version: v0.1.0
+  modelId: example-company-process
+  title: Example Corp company process
+  introduction: Pins the flows of the delivery teams with the role registry and the standards catalogs, and states which clauses are not applicable.
+  kind: process
+documents:
+  catalog: [model/catalog.yml]
+  decisions: [model/decisions.yml]
+  process: [model/process.yml]
+dependencies:
+- {alias: delivery, path: models.example.com/flows/delivery@v0, version: v0.3.0, publications: [process, links, method]}
+- {alias: roles, path: models.example.com/company/roles@v0, version: v0.2.0, publications: [roles]}
+- {alias: std, path: models.example.com/standards/example@v0, version: v0.1.0, publications: [catalog]}
+publications:
+- id: process
+  process: [PROC-EXT-AUDIT]
+lifecycle:
+  tier: prototype
+  bundles: [foundation]
+  tierDecision: DEC-TIER-PROTOTYPE

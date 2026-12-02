@@ -77,6 +77,7 @@ func documentsAtRef(repo, ref string) ([]byte, model.DocumentFiles, error) {
 		return nil, nil, fmt.Errorf("engmod.yml at %s: %w", ref, err)
 	}
 	var meta struct {
+		Module    model.ModuleIdentity     `yaml:"module"`
 		Documents model.DocumentReferences `yaml:"documents"`
 	}
 	if err := yaml.Unmarshal(manifest, &meta); err != nil {
@@ -86,7 +87,7 @@ func documentsAtRef(repo, ref string) ([]byte, model.DocumentFiles, error) {
 	if err != nil {
 		return nil, nil, err
 	}
-	files, err := model.ResolveDocumentFiles(meta.Documents, model.ListMatcher(tree))
+	files, err := model.ResolveDocumentFiles(meta.Documents, meta.Module.Kind, model.ListMatcher(tree))
 	if err != nil {
 		return nil, nil, fmt.Errorf("engmod.yml at %s: %w", ref, err)
 	}

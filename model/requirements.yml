@@ -2699,3 +2699,138 @@ requirements:
       - FU-VALIDATION-ENGINE
       - FLOW-GO-READ-MODEL
     realizes: [CAP-EMG-GO-API]
+  - id: REQ-EMG-263
+    status: implemented
+    text: When model check is requested, the engineering model go shall load the optional process documents of each module.
+    notes: 'ADR-EMG-264 (design decision D2, option a). The process documents are the process and the method document; a module of kind process names only the catalog, decisions and process documents. documents.process and documents.method are optional for every module kind and decode into Bundle.Process and Bundle.Method; the CUE manifest schema requires the six system documents (requirements, architecture, behavior, assurance, compliance, views) of every kind but process, and the process document of kind process. A process-only module has no requirement switches: requirementLinks and lintRun.mode are not asked and its requirements schemaVersion is not judged. The authoring contract is engineering-model.authoring.v10 with the PROC, ROLE, ATY, TOOL, MB, STD and PH prefixes.'
+    verificationMethods: [test]
+    verificationCriteria: When a module of kind process names catalog, decisions, process and method documents only, then it loads with both documents and no system document; when it names no process document, or a module of kind system names no requirements document, the load fails naming the missing document; the four modules of the process family example validate without a finding.
+    appliesTo:
+      - FU-MODEL-LOADER
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-AUTHORING]
+  - id: REQ-EMG-264
+    status: implemented
+    text: When model check is requested, the engineering model go shall validate each process document against its CUE schema.
+    notes: 'ADR-EMG-264. internal/model/schema/process.cue and method.cue are closed definitions: flows PROC-* with a MAJOR.MINOR.PATCH version and an owner, steps with a local ID and kind action, decision, checkpoint, ci-check, subflow or handoff, a performer {role, kind person, agent or ci, level A0 to A4, acceptedBy, reverse}, RAPID role lists, entry and exit criteria with check {kind ci, human or agent, rules, role} and evidence, events with start and end event types only, next, branches, target, lock and standards mappings {clause, relation satisfies, contributes or evidences, evidence, status proposed, confirmed or retired, confirmed {by, on, flowVersion, edition}, note, applies}; roles ROLE-*, tools TOOL-*, artifact types ATY-* with owner, openIn and notLinkable, standards STD-* with edition and clauses in the standard''s own ID form, phases PH-*, statements of applicability, and method bindings MB-* with a FLOW/STEP step and coverage handled, partial, model-only, not-handled or out-of-scope. The documents hold definitions only: no run, no measurement, no product identifier.'
+    verificationMethods: [test]
+    verificationCriteria: When a step has kind task or automation level A5, then the load fails naming the field; a step with kind decision and level A4 loads.
+    appliesTo:
+      - FU-MODEL-LOADER
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-AUTHORING]
+  - id: REQ-EMG-265
+    status: implemented
+    text: When model check is requested, the engineering model go shall report each process step that breaks a step rule of the process documents.
+    notes: 'ADR-EMG-264, design 6.6. The step rules cover the roles, decision rights, automation level, successors and target of a step. Errors with remedies: process.role_unknown, process.phase_unknown, process.flow_unknown, process.step_unknown (next, branches, a hand-off to FLOW/STEP), process.dependency_undeclared (an alias:: that names no dependency), process.decider_missing and process.decider_multiple (a decision or checkpoint without exactly one rapid.D), process.rapid_not_person (an agent or ci role in rapid.D or rapid.A), process.accepted_by_missing (A2 without acceptedBy), process.reverse_missing (A3 without reverse), process.target_missing (a subflow or hand-off without target) and process.duplicate_id. The rules fire only on the opt-in documents (optInCodes of the rollout convention).'
+    verificationMethods: [test]
+    verificationCriteria: When a valid process module is changed in one place each (an unknown owner role, an undeclared alias, no Decide role, two Decide roles, an agent Decide or Agree role, an A2 step without acceptedBy, an A3 step without reverse, an unknown next or branch step, an unknown subflow flow, a subflow without target, a duplicate role or step), then exactly the code of that rule is reported, with a remedy.
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-VALIDATION]
+  - id: REQ-EMG-266
+    status: implemented
+    text: When model check is requested, the engineering model go shall report each standards mapping that breaks a mapping rule of the process documents.
+    notes: 'ADR-EMG-264, design 6.6 and 7. The mapping rules cover the mappings of steps and method bindings and the statements of applicability. process.clause_unknown, process.clause_ambiguous (two standards of the module define the clause; write STD-ID/CLAUSE), process.standard_unknown, process.not_applicable_unreasoned, process.mapping_confirmation_incomplete (status confirmed without confirmed {by, on, flowVersion, edition}), process.mapping_confirmed_by_agent, process.mapping_confirmation_stale (confirmed for another major flow version or another edition) are errors; process.mapping_without_evidence (a satisfies mapping without evidence) is a warning. A mapping without status is proposed.'
+    verificationMethods: [test]
+    verificationCriteria: When a mapping names an unknown clause, an ambiguous clause or an unknown standard, a not-applicable entry has no reason, an external entry names an unknown clause, a confirmed mapping has an agent confirmer, an incomplete record, another major flow version or another edition, or a satisfies mapping has no evidence, then exactly the code of that rule is reported and only the last is a warning.
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-VALIDATION]
+  - id: REQ-EMG-267
+    status: implemented
+    text: When model check is requested, the engineering model go shall report each artifact type that breaks an artifact type rule of the process documents.
+    notes: 'ADR-EMG-264, design 6.6 and 9. An artifact type names its owner tool and a link template or the reason it cannot be linked. process.artifact_type_unowned, process.artifact_type_unlinkable, process.tool_unknown (an owner or link template tool that is not defined or published) and process.artifact_type_unknown (an input, output or evidence that names no artifact type) are errors.'
+    verificationMethods: [test]
+    verificationCriteria: When an artifact type has no owner, no openIn and no notLinkable, an unknown owner tool, or a step output names an unknown artifact type, then exactly the code of that rule is reported.
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-VALIDATION]
+  - id: REQ-EMG-268
+    status: implemented
+    text: When model check is requested, the engineering model go shall resolve each process reference to a dependency through the publications that the dependency selects.
+    notes: 'ADR-EMG-264. A module with process or method documents resolves, as process imports without a subsystem, the dependencies its references name (alias::ROLE-X, alias::PROC-X/STEP, alias::CLAUSE, alias::STD-X/CLAUSE); a module of kind process resolves every dependency it declares. An import is published through the union of its selected publications (manifest publications gain the process and method facets: flows with their steps, roles, tools, artifact types, standards with their clauses and phases; method bindings), resolves its own imports and is locked like a subsystem dependency. The composed pass reports process.reference_unpublished and the unknown codes for references into dependencies, and the rules that need an imported role or flow; the local pass (validate.Bundle) decides only local references. The same module at two versions is process.module_version_conflict in the projection.'
+    verificationMethods: [test]
+    verificationCriteria: When the company module of the process family example is composed, then it imports delivery, roles and std through their selected publications, delivery imports its own two dependencies, all three are locked and nothing is reported; when it references an unknown imported role, an entity of a publication it does not select, an unknown imported flow and a mapping confirmed by an imported agent role, then process.role_unknown, process.reference_unpublished, process.flow_unknown and process.mapping_confirmed_by_agent are reported.
+    appliesTo:
+      - FU-SYSTEM-COMPOSITION
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-SYSTEM-COMPOSITION]
+  - id: REQ-EMG-269
+    status: implemented
+    text: When generation run is requested, the engineering model go shall compute for each standard the status of each clause from the standards mappings of the flows in scope.
+    notes: 'ADR-EMG-264, design N9 and 7.2. A clause with a satisfies mapping in scope is covered, one with only contributes or evidences mappings partly, one the statement of applicability marks not applicable n/a, one an external flow handles external, any other a gap. The scope is every flow, or the selected flows rolled up through their subflow steps; steps and mappings whose applies does not hold at the selected tier and bundles do not count (foundation always applies), nor retired mappings, nor, with confirmed-only, proposed ones. A step without a method binding is listed in unboundSteps (a gap, not an error).'
+    verificationMethods: [test]
+    verificationCriteria: When the coverage of the example is computed without a filter, at tier prototype, at mvp with the foundation bundle, with confirmed mappings only, from the change flow with its review subflow and from the review flow, then each clause has the expected status and the counts of the first are 3 covered, 2 partly, 1 gap, 1 n/a and 2 external.
+    appliesTo:
+      - FU-PROCESS-EXPORTER
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-ARTIFACT-EXPORT
+    realizes: [CAP-EMG-COMPLIANCE-EXPORT]
+  - id: REQ-EMG-270
+    status: implemented
+    text: When generation run is requested, the engineering model go shall export the composed process documents as the process projection JSON.
+    notes: 'ADR-EMG-264. engprocess export writes engmod-process-projection/1: schema, root, modules (path, version, modelId, kind, title, root, local, dependencies alias to path), phases, roles, tools, artifactTypes, flows (with steps), methodBindings, standards (with clauses), applicability, mappings (source, layer process or method, clause, standard, relation, evidence, status, confirmed, note, applies), coverage, unboundSteps and diagnostics. Every reference is canonical, <module path>::ID, <module path>::PROC-ID/STEP or <module path>::STD-ID/CLAUSE; only what the selected publications expose is exported for a dependency, and the statements of applicability are the root module''s. Lists are sorted by reference and diagnostic paths are relative to the model directory, so the export is reproducible; examples/process-family/repos/company/generated/PROCESS.json is regenerated by the validation gauntlet.'
+    verificationMethods: [test]
+    verificationCriteria: When the company module of the example is exported, then the projection has four modules, four flows, seven roles and two method bindings, the step references resolve to the role registry, the successor, the hand-off target and the binding of each step, the committed example projection equals the export and engprocess export writes the schema and the coverage.
+    appliesTo:
+      - FU-PROCESS-EXPORTER
+      - FU-CLI-ORCHESTRATION
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-ARTIFACT-EXPORT
+    realizes: [CAP-EMG-COMPLIANCE-EXPORT]
+  - id: REQ-EMG-271
+    status: implemented
+    text: When release check is requested, the engineering model go shall report each flow whose version bump is smaller than its changes require.
+    notes: 'ADR-EMG-264, design 6.5. DiffFlow: MAJOR for a step added, removed or reordered, a changed kind, performer, accountable role, RAPID, criterion, successor, branch, target, tailoring or lock, a removed input or output and a removed mapping or changed relation; MINOR for an added mapping, input, output, an event type, owner, group or phase change and another mapping change; PATCH for wording and a mapping note. process.flow_version_unbumped is reported by engprocess versions --base <git ref> (normally the previous release tag) and by engws release-check, which also reports process.module_version_too_small when the tag bumps less than the largest flow change (below v1 a minor tag allows a major flow change).'
+    verificationMethods: [test]
+    verificationCriteria: When a flow is changed in wording, mapping note, added mapping, mapping evidence, added output, removed output, removed mapping, mapping relation, RAPID, criterion, step order or step list, then the required bump is patch, patch, minor, minor, minor, major, major, major, major, major, major and major; when a release removes a step of a flow without a flow bump, release-check with a patch tag reports process.flow_version_unbumped and process.module_version_too_small, and with a major flow bump and a minor tag it passes.
+    appliesTo:
+      - FU-PROCESS-EXPORTER
+      - FU-CLI-ORCHESTRATION
+      - EVT-RELEASE-CHECK-REQUESTED
+    realizes: [CAP-EMG-PUBLICATION]
+  - id: REQ-EMG-272
+    status: implemented
+    text: When generation run is requested, the engineering model go shall render the standards mappings of the process projection as one Gemara mapping document per standard.
+    notes: 'ADR-EMG-264, design 7.4. engprocess gemara --out-dir writes process-mapping-<standard>.yaml for each standard with a mapping that is not retired: source entries are the steps and method bindings (canonical references, entry type Control), target entries the clause IDs (entry type Guideline), one mapping per source and relation; satisfies is implements, contributes supports and evidences relates-to; a confirmed mapping has confidence High and any other Low. An OSCAL export of the mappings is not part of this change.'
+    verificationMethods: [test]
+    verificationCriteria: When the example projection is rendered, then two mapping documents are written that the go-gemara SDK loads, and the mapping of the confirmed requirements step is implements with target 8.3.3 and confidence High.
+    appliesTo:
+      - FU-PROCESS-EXPORTER
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-ARTIFACT-EXPORT
+    realizes: [CAP-EMG-COMPLIANCE-EXPORT]
+  - id: REQ-EMG-273
+    status: implemented
+    text: When mcp tool call is received, the engineering model go shall return the requested part of the process projection.
+    notes: 'ADR-EMG-264, design 6.6 and D17. The parts are a flow, a step, its criteria, the clauses of a step or the steps of a clause, and the coverage of the standards. process.flow (flowId), process.step (stepId), process.criteria (stepId), process.clauses (stepId or clauseId) and process.coverage (standardId, flowId, tier, bundle, confirmedOnly) compose like composition.resolve (lock check, module cache reuse) and accept a canonical reference, alias::ID of the root''s dependencies or an ID one module defines; an ambiguous ID is an error that lists the canonical references.'
+    verificationMethods: [test]
+    verificationCriteria: When the server has the company module of the example, then process.flow by alias returns the change flow, process.step its binding, process.criteria the exit criteria, process.clauses the clauses of a step and the steps of a clause, process.coverage the counts of one standard rolled up from a flow at a tier, and an unknown flow or step is a tool error.
+    appliesTo:
+      - FU-MCP-SERVER
+      - EVT-MCP-TOOL-CALL-RECEIVED
+      - FLOW-MCP-TOOL-CALL
+    realizes: [CAP-EMG-MCP-INTEGRATION]
+  - id: REQ-EMG-274
+    status: implemented
+    text: When go api call is received, the engineering model go shall provide the process projection through the Go API.
+    notes: 'ADR-EMG-264. The Go API gives the process projection, the standards coverage, the flow version check and the Gemara mapping documents. api_process.go: LoadProcessProjection, ProjectProcessBundle, BuildProcessProjection, BuildProcessProjectionFromBundle, EncodeProcessProjection, ProcessCoverage, DiffProcessFlow, DiffProcessFlows, CheckProcessFlowVersions, LargestProcessBump and ProcessGemaraMappingDocuments, with the ProcessProjection* types; the model types of the documents are aliases in model_api.go (ProcessDocument, ProcessFlow, ProcessStep, MethodBinding, StandardMapping and the others).'
+    verificationMethods: [test]
+    verificationCriteria: When the facade is compared with internal/process, then every exported name of the package is exported by the root facade under its process name.
+    appliesTo:
+      - FU-PROCESS-EXPORTER
+      - EVT-GO-API-CALL-RECEIVED
+      - FLOW-GO-COMPOSE-AND-LINK
+    realizes: [CAP-EMG-GO-API]

@@ -144,6 +144,11 @@ type DocumentReferences struct {
 	// ReqLinks is the optional requirement link document (model/req-links.yml):
 	// links from this model's requirements to dependency contract items.
 	ReqLinks []string `yaml:"reqLinks,omitempty"`
+	// Process and Method are the optional process and method documents
+	// (ADR-EMG-264); a module of kind process requires Process and needs no
+	// system document.
+	Process []string `yaml:"process,omitempty"`
+	Method  []string `yaml:"method,omitempty"`
 }
 
 // ModuleIdentity is the published identity and human-facing metadata of a model.
@@ -176,6 +181,11 @@ type ManifestPublication struct {
 	Compliance   []string `yaml:"compliance"`
 	Requirements []string `yaml:"requirements"`
 	Views        []string `yaml:"views"`
+	// Process exposes top-level IDs of the process document (flows with their
+	// steps, roles, tools, artifact types, standards with their clauses,
+	// phases) and Method the method bindings (ADR-EMG-264).
+	Process []string `yaml:"process,omitempty"`
+	Method  []string `yaml:"method,omitempty"`
 }
 
 // ManifestHealth is engmod.yml health: the optional code health
@@ -1209,6 +1219,10 @@ type Bundle struct {
 	Aviation     *AviationDocument
 	// ReqLinks is the requirement link file; empty when the manifest names none.
 	ReqLinks ReqLinksDocument
+	// Process and Method are the process and method documents; empty when the
+	// manifest names none (Sources.Has tells).
+	Process ProcessDocument
+	Method  MethodDocument
 
 	// CodeIndex, when set, returns how many in-scope files or declarations produce each
 	// inferred CODE identifier. It is built lazily, so validation only scans code when the

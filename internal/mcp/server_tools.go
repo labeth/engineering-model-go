@@ -80,5 +80,10 @@ var serverTools = []Tool{
 	{Name: "gemara.auditLog", Description: "Render the OpenSSF Gemara L7 Audit Log (YAML) from the model"},
 	{Name: "gemara.enforcementLog", Description: "Render the OpenSSF Gemara L6 Enforcement Log (YAML) from POA&M items"},
 	{Name: "gemara.evaluationLog", Description: "Render the OpenSSF Gemara L5 Evaluation Log (YAML) from the model"},
+	{Name: "process.flow", Description: "Get a flow of the process projection (ADR-EMG-264) with its steps (performer, RAPID, inputs, outputs, criteria, successors, target, bindings) and the standards mappings of its steps and their method bindings; flowId is a canonical reference <module path>::PROC-ID, alias::PROC-ID or a PROC-ID one module defines. The process documents hold definitions only"},
+	{Name: "process.step", Description: "Get a step of the process projection with its method bindings and its standards mappings (process and method layer); stepId is <module path>::PROC-ID/STEP, alias::PROC-ID/STEP or PROC-ID/STEP"},
+	{Name: "process.criteria", Description: "Get the entry and exit criteria of a step (text, checker kind ci, human or agent with rule codes and role, evidence artifact types, tailoring), its RAPID and lock; stepId as for process.step"},
+	{Name: "process.clauses", Description: "List the standards mappings of a step and its method bindings (stepId), or the steps and bindings that map a clause (clauseId: <module path>::STD-ID/CLAUSE, STD-ID/CLAUSE or a clause ID one standard defines), with relation, evidence, status and confirmation"},
+	{Name: "process.coverage", Description: "Coverage per standard: each clause covered (a satisfies mapping), partly (contributes or evidences only), gap, n/a or external (statement of applicability), rolled up from flowId through its subflows, filtered by tier, bundle and confirmedOnly, for every standard or standardId; also the steps without a method binding (unboundSteps, a gap, not an error)"},
 	{Name: "gemara.validate", Description: "Validate all generated Gemara artifacts: go-gemara SDK type discriminator, cross references within the set, and dispositions and risk treatment against the model"},
 }

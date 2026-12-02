@@ -271,6 +271,7 @@ func facadePackages5() []implPackage {
 			// analysed and the size limit, read from the report.
 			"CodeFileSkipped", "CodeFileFailed", "MaxFileBytes",
 		}},
+		{dir: filepath.Join("internal", "process"), rootName: processRootNames},
 		{dir: filepath.Join("internal", "export", "exportutil"), internalOnly: []string{
 			// generation timestamps shared by the Gemara and OSCAL exporters.
 			"NormalizeGeneratedTimestamp", "ResolveGeneratedTimestamp",
@@ -286,7 +287,7 @@ func facadePackages5() []implPackage {
 // root name (trace.Matrix is engmodel.TraceMatrix); other names keep their
 // name. internalOnly lists the names a package exports only for its sibling
 // internal packages; they are not public API.
-// TRLC-LINKS: REQ-EMG-001, REQ-EMG-044
+// TRLC-LINKS: REQ-EMG-001, REQ-EMG-044, REQ-EMG-274
 func TestFacadeReexportsEngine(t *testing.T) {
 	root := exportedNames(t, ".")
 	for _, pkg := range facadePackages() {
@@ -397,4 +398,29 @@ func addIdentNames(names map[string]bool, idents []*ast.Ident) {
 			names[n.Name] = true
 		}
 	}
+}
+
+// processRootNames are the facade names of internal/process.
+var processRootNames = map[string]string{
+	"Projection": "ProcessProjection", "Module": "ProcessProjectionModule", "Entity": "ProcessProjectionEntity",
+	"Phase": "ProcessProjectionPhase", "Role": "ProcessProjectionRole", "Tool": "ProcessProjectionTool",
+	"Link": "ProcessProjectionLink", "ArtifactType": "ProcessProjectionArtifactType", "Flow": "ProcessProjectionFlow",
+	"Step": "ProcessProjectionStep", "Performer": "ProcessProjectionPerformer", "RAPID": "ProcessProjectionRAPID",
+	"Criterion": "ProcessProjectionCriterion", "Check": "ProcessProjectionCheck", "Branch": "ProcessProjectionBranch",
+	"Binding": "ProcessProjectionBinding", "Guidance": "ProcessProjectionGuidance", "Standard": "ProcessProjectionStandard",
+	"Clause": "ProcessProjectionClause", "Applicability": "ProcessProjectionApplicability",
+	"NotApplicable": "ProcessProjectionNotApplicable", "External": "ProcessProjectionExternal",
+	"Mapping": "ProcessProjectionMapping", "Confirmation": "ProcessProjectionConfirmation",
+	"CoverageOptions": "ProcessCoverageOptions", "StandardCoverage": "ProcessStandardCoverage",
+	"CoverageCounts": "ProcessCoverageCounts", "ClauseCoverage": "ProcessClauseCoverage", "ClauseSource": "ProcessClauseSource",
+	"Bump": "ProcessBump", "FlowChange": "ProcessFlowChange", "GemaraOptions": "ProcessGemaraOptions",
+	"GemaraDocument": "ProcessGemaraDocument", "ProjectionSchema": "ProcessProjectionSchema",
+	"LayerProcess": "ProcessLayerProcess", "LayerMethod": "ProcessLayerMethod",
+	"CoverageCovered": "ProcessCoverageCovered", "CoveragePartly": "ProcessCoveragePartly", "CoverageGap": "ProcessCoverageGap",
+	"CoverageNotApplicable": "ProcessCoverageNotApplicable", "CoverageExternal": "ProcessCoverageExternal",
+	"BumpNone": "ProcessBumpNone", "BumpPatch": "ProcessBumpPatch", "BumpMinor": "ProcessBumpMinor", "BumpMajor": "ProcessBumpMajor",
+	"LoadProjection": "LoadProcessProjection", "ProjectBundle": "ProjectProcessBundle", "Build": "BuildProcessProjection",
+	"BuildBundle": "BuildProcessProjectionFromBundle", "EncodeProjection": "EncodeProcessProjection", "Coverage": "ProcessCoverage",
+	"DiffFlow": "DiffProcessFlow", "DiffFlows": "DiffProcessFlows", "CheckFlowVersions": "CheckProcessFlowVersions",
+	"LargestBump": "LargestProcessBump", "GemaraMappingDocuments": "ProcessGemaraMappingDocuments",
 }

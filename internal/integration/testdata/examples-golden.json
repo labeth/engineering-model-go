@@ -4665,6 +4665,134 @@
   "decisions": "a77197093328b7dc407178bd2f8c6ce910f8235095861194ff476d829afb8773",
   "matrix": "dcc2d613d2ed4856bc232eb6587adabb674ddd8a7294efa1c7bd7587aa608f29"
  },
+ "examples/process-family/repos/company/engmod.yml": {
+  "tier": "prototype",
+  "bundles": [
+   "foundation"
+  ],
+  "validate": null,
+  "generate": [
+   {
+    "code": "verification.no_artifacts_found",
+    "severity": "warning",
+    "message": "no verification artifacts found under inferred tests/ or test-results/ directories",
+    "path": "\u003croot\u003e/examples/process-family/repos/company"
+   },
+   {
+    "code": "composition.lock_check_skipped",
+    "severity": "warning",
+    "message": "workspace replacements active; the committed engmod.lock.yml is checked only with ENGMOD_WORK=off",
+    "path": "\u003croot\u003e/examples/process-family/repos/company/engmod.lock.yml"
+   }
+  ],
+  "trace": [
+   {
+    "code": "verification.no_artifacts_found",
+    "severity": "warning",
+    "message": "no verification artifacts found under inferred tests/ or test-results/ directories",
+    "path": "\u003croot\u003e/examples/process-family/repos/company"
+   },
+   {
+    "code": "composition.lock_check_skipped",
+    "severity": "warning",
+    "message": "workspace replacements active; the committed engmod.lock.yml is checked only with ENGMOD_WORK=off",
+    "path": "\u003croot\u003e/examples/process-family/repos/company/engmod.lock.yml"
+   }
+  ],
+  "document": "d744e7efe09bf16fe25c2a688873c7a4ff0c62cfe5b9a54139c6fb0d491b5809",
+  "decisions": "effb1c6805d685e9ae7e1d614e1c2009f1d10ba2b353e2dbb11463e5f92985c5",
+  "matrix": "3a68b80bb58d6bc6f2b10d973cfcad1752e87b902535ec44d827dbb19b2588f4"
+ },
+ "examples/process-family/repos/delivery/engmod.yml": {
+  "tier": "prototype",
+  "bundles": [
+   "foundation"
+  ],
+  "validate": null,
+  "generate": [
+   {
+    "code": "verification.no_artifacts_found",
+    "severity": "warning",
+    "message": "no verification artifacts found under inferred tests/ or test-results/ directories",
+    "path": "\u003croot\u003e/examples/process-family/repos/delivery"
+   },
+   {
+    "code": "composition.lock_check_skipped",
+    "severity": "warning",
+    "message": "workspace replacements active; the committed engmod.lock.yml is checked only with ENGMOD_WORK=off",
+    "path": "\u003croot\u003e/examples/process-family/repos/delivery/engmod.lock.yml"
+   }
+  ],
+  "trace": [
+   {
+    "code": "verification.no_artifacts_found",
+    "severity": "warning",
+    "message": "no verification artifacts found under inferred tests/ or test-results/ directories",
+    "path": "\u003croot\u003e/examples/process-family/repos/delivery"
+   },
+   {
+    "code": "composition.lock_check_skipped",
+    "severity": "warning",
+    "message": "workspace replacements active; the committed engmod.lock.yml is checked only with ENGMOD_WORK=off",
+    "path": "\u003croot\u003e/examples/process-family/repos/delivery/engmod.lock.yml"
+   }
+  ],
+  "document": "4f6c967fab2d42b6e9feaaabbb8a14554aec5d2bc4e215ffbadc968d86de2264",
+  "decisions": "effb1c6805d685e9ae7e1d614e1c2009f1d10ba2b353e2dbb11463e5f92985c5",
+  "matrix": "94dc659713aa3c80f49f3be106f261923b026d53e7ad897f4caf36fd19a1e26a"
+ },
+ "examples/process-family/repos/roles/engmod.yml": {
+  "tier": "prototype",
+  "bundles": [
+   "foundation"
+  ],
+  "validate": null,
+  "generate": [
+   {
+    "code": "verification.no_artifacts_found",
+    "severity": "warning",
+    "message": "no verification artifacts found under inferred tests/ or test-results/ directories",
+    "path": "\u003croot\u003e/examples/process-family/repos/roles"
+   }
+  ],
+  "trace": [
+   {
+    "code": "verification.no_artifacts_found",
+    "severity": "warning",
+    "message": "no verification artifacts found under inferred tests/ or test-results/ directories",
+    "path": "\u003croot\u003e/examples/process-family/repos/roles"
+   }
+  ],
+  "document": "cb0ba17b0aa64cf1d5fc2ddb300dc260e40061883f4cf7e52bf384d08b543a70",
+  "decisions": "effb1c6805d685e9ae7e1d614e1c2009f1d10ba2b353e2dbb11463e5f92985c5",
+  "matrix": "94f209a43e0611cd8be82043d79329ed900238a315d8d0b6878a9efb6ea8af8b"
+ },
+ "examples/process-family/repos/standards/engmod.yml": {
+  "tier": "prototype",
+  "bundles": [
+   "foundation"
+  ],
+  "validate": null,
+  "generate": [
+   {
+    "code": "verification.no_artifacts_found",
+    "severity": "warning",
+    "message": "no verification artifacts found under inferred tests/ or test-results/ directories",
+    "path": "\u003croot\u003e/examples/process-family/repos/standards"
+   }
+  ],
+  "trace": [
+   {
+    "code": "verification.no_artifacts_found",
+    "severity": "warning",
+    "message": "no verification artifacts found under inferred tests/ or test-results/ directories",
+    "path": "\u003croot\u003e/examples/process-family/repos/standards"
+   }
+  ],
+  "document": "c1edbaeb4060399f189ce994363de52d261bd25f71b1bfb6846548b9182700da",
+  "decisions": "effb1c6805d685e9ae7e1d614e1c2009f1d10ba2b353e2dbb11463e5f92985c5",
+  "matrix": "c540cd1678d4f9df9f6302a5d1ec27854a098e9416d399c9a242171d8301349b"
+ },
  "examples/requirement-links/repos/child-a/engmod.yml": {
   "tier": "mvp",
   "bundles": [

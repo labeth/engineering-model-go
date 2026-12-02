@@ -1,0 +1,26 @@
+schemaVersion: 3
+process:
+  standards:
+  - id: STD-EXQ
+    title: Example Quality Management Standard
+    edition: "2024"
+    href: https://standards.example.com/exq
+    clauses:
+    - {id: "4.4", title: Process approach, group: 4 Context}
+    - {id: "7.1.4", title: Monitoring resources, group: 7 Support}
+    - {id: "7.2", title: Competence, group: 7 Support}
+    - {id: "7.5", title: Documented information, group: 7 Support}
+    - {id: "8.3.3", title: Design inputs, group: 8 Operation, previous: "7.3.2"}
+    - {id: "8.3.4", title: Design controls, group: 8 Operation}
+    - {id: "8.5.6", title: Control of changes, group: 8 Operation}
+    - {id: "9.2", title: Internal audit, group: 9 Evaluation}
+    - {id: "9.3", title: Management review, group: 9 Evaluation}
+  - id: STD-EXSEC
+    title: Example Secure Development Standard
+    edition: "1.0"
+    clauses:
+    - {id: PO.1, title: Define security requirements, group: PO Prepare}
+    - {id: PW.4, title: Reuse well-secured components, group: PW Produce}
+    - {id: PW.7, title: Review the code, group: PW Produce}
+    - {id: PS.2, title: Verify release integrity, group: PS Protect}
+    - {id: RV.1, title: Identify vulnerabilities, group: RV Respond}

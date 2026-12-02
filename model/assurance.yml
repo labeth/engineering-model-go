@@ -284,6 +284,41 @@ assurance:
       ref: REQ-EMG-261
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-262
+  - id: POAM-HUMAN-REVIEW-2026-12-03
+    riskRef: RISK-TRACEABILITY-DRIFT
+    milestone: tier:operational
+    dueDate: '2027-01-31'
+    reason: 'The requirements of the process and method documents are implemented and tested, but only AI agents reviewed them; a requirement is never verified without a person''s review (an AI review does not count as one), so they stay implemented until the owner or another person reviews the change and records verified (engws status-suggest).'
+    status: planned
+    responsibleRole: ACT-ARCHITECTURE-AUTHOR
+    artifacts:
+    - path: model/requirements.yml
+      description: 'Human review debt of the process and method documents (ADR-EMG-264): 12 requirements implemented with linked tests and RED checks of their mutations, reviewed by AI agents only. Requirements: REQ-EMG-263 to REQ-EMG-274.'
+    defers:
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-263
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-264
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-265
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-266
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-267
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-268
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-269
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-270
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-271
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-272
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-273
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-274
   - id: POAM-TIER-OPERATIONAL-01
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational

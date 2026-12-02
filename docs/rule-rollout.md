@@ -88,6 +88,8 @@ evidence first.
   `verification.proof_vacuous`, `verification.proof_unbounded`, `verification.proof_stub_unreasoned`,
   `verification.proof_unsafe_unproved` and `verification.proof_contract_unchecked`; `enforce-new` is planned for v0.15.
   A finding that exists before the promotion is accepted with a located defers entry like any other.
+- The rules of the process and method documents (`process.*`, `method.*`, ADR-EMG-264, docs/process.md) fire only on
+  `documents.process` and `documents.method`, which a model opts into, so they are opt-in codes and ship enforced.
 - The value checks of a field that is new in the release (the `independence` and `revision` of `acceptedBy`, an
   actor's `kind`) need no rollout: no released model writes the field.
 - The load errors of the split documents (ADR-EMG-212, ADR-EMG-218) have no rollout for the project's own

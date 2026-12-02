@@ -1,0 +1,20 @@
+schemaVersion: 3
+process:
+  flows:
+  - id: PROC-EXT-AUDIT
+    title: Internal audit and management review
+    version: 1.0.0
+    owner: roles::ROLE-QUALITY-MANAGER
+    group: management
+    purpose: A stub of the audit flow that the management system runs outside the delivery flows.
+    steps:
+    - id: AUDIT
+      title: Audit the flows and review the results
+      kind: action
+      performer: {role: roles::ROLE-QUALITY-MANAGER, kind: person, level: A0}
+  applicability:
+  - standard: std::STD-EXQ
+    notApplicable:
+    - {clauses: ["7.1.4"], reason: The flows use no monitoring or measuring equipment., owner: roles::ROLE-QUALITY-MANAGER, agreed: true}
+    external:
+    - {clauses: ["9.2", "9.3"], flow: PROC-EXT-AUDIT, owner: roles::ROLE-QUALITY-MANAGER}

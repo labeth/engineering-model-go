@@ -86,7 +86,7 @@ func loadBundle(manifestPath string, published bool) (Bundle, error) {
 		return Bundle{}, err
 	}
 	baseDir := filepath.Dir(manifestPath)
-	files, err := ResolveDocumentFiles(manifest.Documents, DirMatcher(baseDir))
+	files, err := ResolveDocumentFiles(manifest.Documents, manifest.Module.Kind, DirMatcher(baseDir))
 	if err != nil {
 		return Bundle{}, fmt.Errorf("%s: %w", manifestPath, err)
 	}
@@ -99,8 +99,10 @@ func loadBundle(manifestPath string, published bool) (Bundle, error) {
 	if err := loader.loadAviation(&bundle, architectureInput); err != nil {
 		return Bundle{}, err
 	}
-	if err := loader.loadOptional("reqLinks", &bundle.ReqLinks); err != nil {
-		return Bundle{}, err
+	for _, slot := range []documentSlot{{"reqLinks", &bundle.ReqLinks}, {"process", &bundle.Process}, {"method", &bundle.Method}} {
+		if err := loader.loadOptional(slot.kind, slot.out); err != nil {
+			return Bundle{}, err
+		}
 	}
 	bundle.Architecture = assembleArchitecture(manifest, architectureInput, bundle)
 	bundle.Design = DesignDocument{SchemaVersion: CurrentSchemaVersion, Design: bundle.Views.Design}
@@ -202,11 +204,21 @@ func (l documentLoader) loadCore(b *Bundle) (ArchitectureInputDocument, error) {
 		{"compliance", &b.Compliance}, {"views", &b.Views},
 	}
 	for _, slot := range slots {
-		if err := l.decode(slot); err != nil {
+		if err := l.decodeCore(slot); err != nil {
 			return ArchitectureInputDocument{}, err
 		}
 	}
 	return architectureInput, nil
+}
+
+// decodeCore decodes a core document; a system document that a module of
+// kind process leaves out stays empty (ADR-EMG-264).
+// TRLC-LINKS: REQ-EMG-001, REQ-EMG-263
+func (l documentLoader) decodeCore(slot documentSlot) error {
+	if len(l.files[slot.kind]) == 0 && IsSystemDocumentKind(slot.kind) {
+		return nil
+	}
+	return l.decode(slot)
 }
 
 // loadOptional decodes an optional document when the manifest names it.

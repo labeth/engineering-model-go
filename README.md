@@ -25,8 +25,12 @@ model. See
 [`docs/sysml-v2-superset-plan.md`](docs/sysml-v2-superset-plan.md).
 
 Each model directory has one schema-v2 manifest entry point and eight required
-domain documents. An optional ninth `documents.aviation` document adds an
-airborne software evidence-readiness profile that models without it do not need:
+domain documents. An optional `documents.aviation` document adds an
+airborne software evidence-readiness profile that models without it do not need,
+and the optional `documents.process` and `documents.method` documents describe the
+process the module follows and the method that performs it; a module of
+`kind: process` needs only `catalog`, `decisions` and `process` (see
+[Process and method documents](#process-and-method-documents)):
 
 ```yaml
 schemaVersion: 3
@@ -47,6 +51,8 @@ documents:
   views: [model/views.yml]
   decisions: [model/decisions.yml]
   # aviation: [model/aviation.yml]
+  # process: [model/process.yml]
+  # method: [model/method.yml]
 dependencies: []
 publications:
   - id: public
@@ -1847,6 +1853,30 @@ exposes a `gemara.*` tool per artifact type (`gemara.controlCatalog`, `gemara.th
 
 See `docs/gemara-rendering.md` for the field-by-field mapping and the OSCAL decision.
 
+## Process and method documents
+
+A module can describe its process and method as two optional documents (ADR-EMG-264): `documents.process` holds
+flows (`PROC-`) of steps with performers, automation levels, RAPID decision rights, entry and exit criteria with their
+evidence, successors and subflow or hand-off targets, the roles (`ROLE-`), tools (`TOOL-`) and artifact types (`ATY-`,
+with owner tool and link templates) they name, standards catalogs (`STD-`, clause IDs in the standard's own form) and
+statements of applicability; `documents.method` holds method bindings (`MB-`) from steps to the skills, agents, checks
+and CI jobs that perform them. Steps and bindings map clauses (`satisfies`, `contributes`, `evidences`). The documents
+hold definitions only, never a run of a flow or a measurement. A module of `kind: process` needs only `catalog`,
+`decisions` and `process`. Publications gain the `process:` and `method:` facets, and a process reference `alias::ID`
+resolves the dependency it names without a subsystem.
+
+```bash
+go run ./cmd/engprocess export   --model examples/process-family/repos/company/engmod.yml   # the projection JSON
+go run ./cmd/engprocess coverage --model <engmod.yml> --tier mvp --standard <module path>::STD-ID
+go run ./cmd/engprocess gemara   --model <engmod.yml> --out-dir <dir>                      # Gemara mapping documents
+go run ./cmd/engprocess versions --model <engmod.yml> --base v0.3.0                       # flow version bumps
+```
+
+The rules (`process.*`, `method.*`), the projection format (`engmod-process-projection/1`), the coverage, the flow
+version rules (also run by `engws release-check`), the Go API and the MCP tools `process.flow`, `process.step`,
+`process.criteria`, `process.clauses` and `process.coverage` are described in [`docs/process.md`](docs/process.md);
+`examples/process-family` is a four-module example.
+
 ## Agent Skills
 
 Use these docs to drive AI-agent development workflows and tagging conventions:
@@ -1888,7 +1918,7 @@ Core files:
 ├── layering_test.go            the package import direction below holds
 ├── cmd/                        command-line tools (engdoc, engview, engtrace, engchange, engspec,
 │                               enggemara, engoscal, engsysml, engstruct, engdragon, engnaf,
-│                               engtrlc, englobster, engair, engquint, engkani, enghealth, engmcp, engws,
+│                               engtrlc, englobster, engair, engquint, engkani, enghealth, engprocess, engmcp, engws,
 │                               sysmlmetamodel)
 ├── internal/
 │   ├── model/                  model types, loader, canonical bundle, embedded CUE schema (schema/)
@@ -1903,6 +1933,7 @@ Core files:
 │   │   ├── engine/treesitter/  the tree-sitter engine (functions, metrics, smells)
 │   │   └── scan/               scan and check pipelines (the one package that builds the engine)
 │   ├── trace/                  traceability matrix
+│   ├── process/                process projection of the process and method documents, coverage, flow versions
 │   ├── reqlint/                EARS preflight, catalog description and requirement link lint
 │   ├── reqdelta/               requirements delta planning and atomic application, spec delta rendering
 │   ├── generate/               single-view Mermaid/SVG generation (Generate, GenerateFromFile)

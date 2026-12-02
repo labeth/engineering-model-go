@@ -21,8 +21,39 @@ var sinceForm = regexp.MustCompile(`^v(\d+)\.(\d+)$`)
 
 // optInCodes are the new codes that fire only on a field a model has to opt
 // into, so they cannot turn an existing model red and need no rollout: code to
-// the field. TestEveryNewRuleStartsInRollout accepts them.
-var optInCodes = map[string]string{}
+// the field. TestEveryNewRuleStartsInRollout accepts them. The process and
+// method rules (ADR-EMG-264) fire only on the documents a model opts into.
+var optInCodes = map[string]string{
+	"method.step_unknown":                     "documents.method",
+	"process.accepted_by_missing":             "documents.process",
+	"process.artifact_type_unknown":           "documents.process",
+	"process.artifact_type_unlinkable":        "documents.process",
+	"process.artifact_type_unowned":           "documents.process",
+	"process.clause_ambiguous":                "documents.process",
+	"process.clause_unknown":                  "documents.process",
+	"process.decider_missing":                 "documents.process",
+	"process.decider_multiple":                "documents.process",
+	"process.dependency_undeclared":           "documents.process",
+	"process.duplicate_id":                    "documents.process",
+	"process.flow_unknown":                    "documents.process",
+	"process.flow_version_unbumped":           "documents.process",
+	"process.mapping_confirmation_incomplete": "documents.process",
+	"process.mapping_confirmation_stale":      "documents.process",
+	"process.mapping_confirmed_by_agent":      "documents.process",
+	"process.mapping_without_evidence":        "documents.process",
+	"process.module_version_conflict":         "documents.process",
+	"process.module_version_too_small":        "documents.process",
+	"process.not_applicable_unreasoned":       "documents.process",
+	"process.phase_unknown":                   "documents.process",
+	"process.rapid_not_person":                "documents.process",
+	"process.reference_unpublished":           "documents.process",
+	"process.reverse_missing":                 "documents.process",
+	"process.role_unknown":                    "documents.process",
+	"process.standard_unknown":                "documents.process",
+	"process.step_unknown":                    "documents.process",
+	"process.target_missing":                  "documents.process",
+	"process.tool_unknown":                    "documents.process",
+}
 
 // enforcedFromStart are the new rank-0 codes that ship enforced, with no warn
 // stage, because a warning would let what they forbid pass a gate: code to the

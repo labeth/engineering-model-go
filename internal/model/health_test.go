@@ -89,7 +89,7 @@ func TestManifestHealthBlockRejectsMalformedShapes(t *testing.T) {
 // field, at version v9 (the files of each document).
 // TRLC-LINKS: REQ-EMG-153, REQ-EMG-160
 func TestAuthoringContractV7ListsHealth(t *testing.T) {
-	if AuthoringContractVersion != "engineering-model.authoring.v9" {
+	if AuthoringContractVersion != "engineering-model.authoring.v10" {
 		t.Fatalf("contract version = %s", AuthoringContractVersion)
 	}
 	dir := writeV2Fixture(t, validManifest+healthBlock)

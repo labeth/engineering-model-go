@@ -1,0 +1,19 @@
+schemaVersion: 3
+method:
+  bindings:
+  - id: MB-CHANGE-REQS
+    title: Requirements writing skill and modeler agent
+    step: PROC-CHANGE/REQS
+    skills: [requirements-writing]
+    agents: [modeler]
+    checks: [model-check]
+    guidance: {tool: TOOL-GIT-HOST, type: ATY-REQUIREMENT, ref: docs/requirements.md}
+    coverage: handled
+    standards:
+    - {clause: std::4.4, relation: contributes, note: The flow is documented as model data.}
+  - id: MB-CHANGE-CHECKS
+    title: Required CI checks
+    step: PROC-CHANGE/CHECKS
+    ciJobs: [ci.yml#test]
+    coverage: partial
+    gap: Static analysis does not run on documentation changes.

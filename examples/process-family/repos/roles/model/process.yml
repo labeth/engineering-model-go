@@ -1,0 +1,10 @@
+schemaVersion: 3
+process:
+  roles:
+  - {id: ROLE-DEVELOPER, title: Developer, kind: person, description: Changes the product and answers for the change.}
+  - {id: ROLE-REVIEWER, title: Reviewer, kind: person}
+  - {id: ROLE-RELEASE-MANAGER, title: Release manager, kind: person}
+  - {id: ROLE-QUALITY-MANAGER, title: Quality manager, kind: person, description: Confirms the standards mappings of the flows.}
+  - {id: ROLE-PROCESS-OWNER, title: Process owner, kind: person}
+  - {id: ROLE-MODELER-AGENT, title: Modeler agent, kind: agent}
+  - {id: ROLE-CI, title: Continuous integration, kind: ci}

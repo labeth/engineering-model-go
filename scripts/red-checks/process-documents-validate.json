@@ -1,0 +1,90 @@
+[
+ {
+  "file": "internal/validate/required_switches.go",
+  "find": "\tif !processOnly(b) {",
+  "replace": "\tif true {",
+  "req": [
+   "REQ-EMG-263"
+  ]
+ },
+ {
+  "file": "internal/validate/process_rules.go",
+  "find": "\t\tc.checkDecider(path+\".rapid\", s)",
+  "replace": "\t\t_ = s",
+  "req": [
+   "REQ-EMG-265"
+  ]
+ },
+ {
+  "file": "internal/validate/process_rules.go",
+  "find": "\tcase len(deciders) > 1:",
+  "replace": "\tcase false:",
+  "req": [
+   "REQ-EMG-265"
+  ]
+ },
+ {
+  "file": "internal/validate/process_rules.go",
+  "find": "ok && kind != model.RoleKindPerson {\n\t\t\tc.report(\"process.rapid_not_person\"",
+  "replace": "ok && kind == \"nobody\" {\n\t\t\tc.report(\"process.rapid_not_person\"",
+  "req": [
+   "REQ-EMG-265"
+  ]
+ },
+ {
+  "file": "internal/validate/process_rules.go",
+  "find": "\tcase model.AutomationA2:",
+  "replace": "\tcase \"A9\":",
+  "req": [
+   "REQ-EMG-265"
+  ]
+ },
+ {
+  "file": "internal/validate/process_rules.go",
+  "find": "\tcase model.AutomationA3:",
+  "replace": "\tcase \"A8\":",
+  "req": [
+   "REQ-EMG-265"
+  ]
+ },
+ {
+  "file": "internal/validate/process_rules.go",
+  "find": "if strings.TrimSpace(m.Relation) == model.RelationSatisfies",
+  "replace": "if strings.TrimSpace(m.Relation) == \"never\"",
+  "req": [
+   "REQ-EMG-266"
+  ]
+ },
+ {
+  "file": "internal/validate/process_rules.go",
+  "find": "return confirmed != \"\" && majorOf(confirmed) != majorOf(current)",
+  "replace": "return false",
+  "req": [
+   "REQ-EMG-266"
+  ]
+ },
+ {
+  "file": "internal/validate/process_rules.go",
+  "find": "\tif r == nil {\n\t\treturn true\n\t}",
+  "replace": "\tif r == nil {\n\t\treturn false\n\t}",
+  "req": [
+   "REQ-EMG-266"
+  ]
+ },
+ {
+  "file": "internal/validate/process_rules.go",
+  "find": "\tif len(a.OpenIn) == 0 && strings.TrimSpace(a.NotLinkable) == \"\" {",
+  "replace": "\tif false {",
+  "req": [
+   "REQ-EMG-267"
+  ]
+ },
+ {
+  "file": "internal/validate/process.go",
+  "find": "\t\treturn c.local, ProcessImport{}, !c.composed",
+  "replace": "\t\treturn c.local, ProcessImport{}, true",
+  "req": [
+   "REQ-EMG-268"
+  ]
+ }
+]
