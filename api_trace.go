@@ -35,7 +35,7 @@ type TraceDelegatedStatus = trace.DelegatedStatus
 type TraceCodeRef = trace.CodeRef
 
 // TraceProofRef is a Kani proof harness that links a requirement, with the
-// result of its recorded run (pass, failed, stale or unrecorded).
+// result of its recorded run (pass, failed, vacuous, stale or unrecorded).
 // TRLC-LINKS: REQ-EMG-253
 // ENGMODEL-LINKS: FU-ALLOCATION-TRACE
 type TraceProofRef = trace.ProofRef

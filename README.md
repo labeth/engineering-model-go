@@ -904,8 +904,8 @@ go run ./cmd/engkani record --model engmod.yml --crate crates/pay --log kani.log
   path, file and line, verdict, check, failed and unreachable counts, covers, failed descriptions, vacuous checks, the
   unwind bound and the sha256 of the crate sources. It never runs Kani; exit 1 when a harness failed (still recorded),
   2 for a usage error or a cut log.
-- The trace matrix lists the harnesses of a row under `proofs` with their result (`pass`, `failed`, `stale`,
-  `unrecorded`) and sets `proofLinked` and `proved`; the summary counts both. `tests.forRequirement` lists the
+- The trace matrix lists the harnesses of a row under `proofs` with their result (`pass`, `failed`, `vacuous`,
+  `stale`, `unrecorded`; a vacuous run is no proof) and sets `proofLinked` and `proved`; the summary counts both. `tests.forRequirement` lists the
   harnesses under `proofs`.
 - New codes, all in rollout at `warn` in v0.14 (`enforce-new` planned for v0.15): `verification.proof_unrecorded`,
   `verification.proof_stale`, `verification.proof_failed`, `verification.proof_missing`, and the proof quality rules

@@ -6247,8 +6247,8 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-253' {
-        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each requirement that a Kani harness links with its proof-linked state, its harness results and a proved state that only a current passing recorded run sets.";
-        attribute 'notes' : 'String' = "ADR-EMG-252. The verification inference makes one check of Kind proof and Method analysis per Rust file whose harnesses link requirements (VerificationCheck.Proofs, ID VER-INF-PROOF-*), separate from the test check of the file. A trace row lists each linking harness in proofs (harness path, file, line, kind, crate, the result pass, failed, stale or unrecorded with its reason, and the verdict, check counts, covers and unwind bound of the recorded run), sets proofLinked, and sets proved and adds analysis to evidenceMethods only for a harness with a current passing run. The summary counts proofLinked and proved (omitted when zero). A dependency requirement verified only by harnesses has the delegated status proof-linked. MCP trace.matrix returns the row fields and the counts; tests.forRequirement returns the linked harnesses in proofs, apart from the tests. The facade exposes TraceProofRef and TraceProofCovers.";
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each requirement that a Kani harness links with its proof-linked state, its harness results and a proved state that only a current passing recorded run that is not vacuous sets.";
+        attribute 'notes' : 'String' = "ADR-EMG-252. The verification inference makes one check of Kind proof and Method analysis per Rust file whose harnesses link requirements (VerificationCheck.Proofs, ID VER-INF-PROOF-*), separate from the test check of the file. A trace row lists each linking harness in proofs (harness path, file, line, kind, crate, the result pass, failed, vacuous, stale or unrecorded with its reason, and the verdict, check counts, covers and unwind bound of the recorded run), sets proofLinked, and sets proved and adds analysis to evidenceMethods only for a harness with a current passing run that is not vacuous (a successful run of a harness that states no property, or with vacuous checks, has the result vacuous and is no evidence). The summary counts proofLinked and proved (omitted when zero). A dependency requirement verified only by harnesses has the delegated status proof-linked. MCP trace.matrix returns the row fields and the counts; tests.forRequirement returns the linked harnesses in proofs, apart from the tests. The facade exposes TraceProofRef and TraceProofCovers.";
     }
 
     @EngineeringElement {
@@ -6275,7 +6275,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-256' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall warn at each requirement with analysis among its verification methods that is realized in Rust and that no Kani harness links.";
-        attribute 'notes' : 'String' = "ADR-EMG-252. verification.proof_missing at requirements[i]: the requirement has analysis in verificationMethods, is neither retired nor rejected, Rust production code links it or a unit it applies to owns Rust production code, no harness links it and no machine invariant lists it (Quint evidence covers it). In rollout at warn in v0.14, enforce-new planned for v0.15. It replaces the kani.proof_missing of the engineering-flow check tool.";
+        attribute 'notes' : 'String' = "ADR-EMG-252. verification.proof_missing at requirements[i]: the requirement has analysis in verificationMethods, is neither retired nor rejected, Rust production code links it or a unit it applies to owns Rust production code, and no harness links it. A machine invariant that lists it does not count: Quint proves the modeled machine, not the Rust code that realizes the requirement. In rollout at warn in v0.14, enforce-new planned for v0.15. It replaces the kani.proof_missing of the engineering-flow check tool.";
     }
 
     @EngineeringElement {
@@ -6284,7 +6284,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-257' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall warn at each Kani harness that states no property or whose recorded run shows it vacuous.";
-        attribute 'notes' : 'String' = "ADR-EMG-252. verification.proof_vacuous: a #[kani::proof] harness with no assert!, assert_eq!, assert_ne!, debug_assert*, kani::assert or kani::cover! (a proof_for_contract harness checks the contract instead), or a current recorded run with vacuous checks: an unsatisfiable cover, or an unreachable assertion or cover of the harness itself (its assumptions exclude every input). An unreachable check of the code under proof is normal and not reported. In rollout at warn in v0.14.";
+        attribute 'notes' : 'String' = "ADR-EMG-252. verification.proof_vacuous: a #[kani::proof] harness with no assert!, assert_eq!, assert_ne!, debug_assert*, kani::assert or kani::cover! (a proof_for_contract harness checks the contract instead), or a current recorded run with vacuous checks: an unsatisfiable cover, or an unreachable assertion or cover of the harness itself (its assumptions exclude every input). An unreachable check of the code under proof is normal and not reported. In rollout at warn in v0.14. Independent of the rollout, a current successful run of such a harness has the result vacuous, not pass, so it never makes its requirement proved.";
     }
 
     @EngineeringElement {

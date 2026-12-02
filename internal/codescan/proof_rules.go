@@ -25,8 +25,9 @@ package codescan
 //     assumption for every proof that relies on it.
 //   - verification.proof_missing: a requirement with analysis among its
 //     verificationMethods, realized in Rust (a unit it applies to owns Rust
-//     code, or Rust production code links it), that no harness links and no
-//     machine invariant lists.
+//     code, or Rust production code links it), that no harness links. A
+//     machine invariant that lists it does not count: Quint proves the
+//     modeled machine, not the Rust code that implements it.
 
 import (
 	"fmt"
@@ -317,14 +318,15 @@ func (g callGraph) firstLooping(names []string) string {
 }
 
 // missingProofs reports verification.proof_missing at each requirement with
-// analysis among its verificationMethods that is realized in Rust, is linked
-// by no harness and is listed by no machine invariant (Quint evidence).
-// Retired and rejected requirements are left out.
+// analysis among its verificationMethods that is realized in Rust and is
+// linked by no harness. A machine invariant that lists the requirement does
+// not cover it: its Quint evidence is about the model, and the code that
+// realizes the requirement still needs a proof. Retired and rejected
+// requirements are left out.
 // TRLC-LINKS: REQ-EMG-256
 // ENGMODEL-LINKS: FU-CODEMAP-INFERENCE
 func (r *proofRun) missingProofs() []validate.Diagnostic {
 	covered := r.proofLinked()
-	addTrimmed(covered, invariantRequirements(r.scan)...)
 	rust := rustRealized(r.scan.InferredCode)
 	var diags []validate.Diagnostic
 	for i, req := range r.scan.Requirements.Requirements {
@@ -339,7 +341,7 @@ func (r *proofRun) missingProofs() []validate.Diagnostic {
 }
 
 // needsProof reports a requirement with analysis that is neither retired nor
-// rejected and that no harness or invariant covers.
+// rejected and that no harness links.
 // TRLC-LINKS: REQ-EMG-256
 func needsProof(req model.Requirement, covered map[string]bool) bool {
 	if !slices.Contains(req.VerificationMethods, "analysis") || retiredOrRejected(req.Status) {
@@ -363,18 +365,6 @@ func (r *proofRun) proofLinked() map[string]bool {
 	for _, src := range r.inf.rust {
 		for _, s := range src.proofs {
 			addTrimmed(out, s.Implements...)
-		}
-	}
-	return out
-}
-
-// invariantRequirements are the requirements the machine invariants list.
-// TRLC-LINKS: REQ-EMG-256
-func invariantRequirements(scan VerificationScan) []string {
-	var out []string
-	for _, m := range scan.Bundle.Architecture.AuthoredArchitecture.Machines {
-		for _, inv := range m.Invariants {
-			out = append(out, inv.Requirements...)
 		}
 	}
 	return out

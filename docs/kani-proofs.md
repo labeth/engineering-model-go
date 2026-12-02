@@ -126,6 +126,7 @@ crate on disk:
 | --- | --- | --- |
 | none, or no readable record | `unrecorded` | proof-linked, no result (`not-run`) |
 | another sha256 | `stale` | proof-linked, no result: no evidence |
+| current, verdict `successful`, but the harness states no property or the run has vacuous checks | `vacuous` | proof-linked, no result: no evidence (`verification.proof_vacuous`) |
 | current, verdict `successful` | `pass` | **proved**: `proved: true`, `analysis` in `evidenceMethods`, result `passed` unless something else fails |
 | current, verdict `failed` or `error` | `failed` | failed, like a failing test (`verification.failed` names the harness) |
 
@@ -145,7 +146,7 @@ All are deterministic: they read the syntax tree and the record, never run Kani.
 | `verification.proof_unrecorded` | harness | no row in the record, or no readable record |
 | `verification.proof_stale` | harness | the crate changed since the run was recorded |
 | `verification.proof_failed` | harness | the current recorded run failed |
-| `verification.proof_missing` | requirement | `analysis` among its `verificationMethods`, realized in Rust (Rust production code links it, or a unit it applies to owns Rust code), no harness links it and no machine invariant lists it |
+| `verification.proof_missing` | requirement | `analysis` among its `verificationMethods`, realized in Rust (Rust production code links it, or a unit it applies to owns Rust code), and no harness links it. A machine invariant that lists it does not count: Quint proves the model, not the Rust code |
 | `verification.proof_vacuous` | harness | a `#[kani::proof]` without assertion or cover, or a current run with an unsatisfiable cover or an unreachable own assertion or cover |
 | `verification.proof_unbounded` | harness | a loop in the harness, or in a crate function it reaches by name, without `#[kani::unwind]` or a recorded bound |
 | `verification.proof_stub_unreasoned` | stub attribute | a `#[kani::stub]` without a reason comment |

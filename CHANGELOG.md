@@ -6,6 +6,18 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Fixed
+
+- **A vacuous Kani run no longer proves a requirement (REQ-EMG-253, REQ-EMG-257).** A current successful run of a
+  harness that states no property, or whose run has an unsatisfiable cover or an unreachable assertion or cover of its
+  own (assumptions that exclude every input), now has the harness result `vacuous` instead of `pass`. It is no evidence:
+  the requirement is not `proved` and gets no `analysis` evidence method. Before, only the `verification.proof_vacuous`
+  warning showed it, and the requirement counted as proved.
+- **`verification.proof_missing` no longer skips requirements a machine invariant lists (REQ-EMG-256).** Quint
+  evidence proves the modeled machine, not the Rust code that realizes the requirement, so a Rust-realized requirement
+  with `analysis` needs a linked harness either way. The rule is still in rollout at `warn`.
+- The `engkani` binary is no longer tracked in the repository and is ignored like the other tool binaries.
+
 ## [0.14.0] — 2026-12-01: Kani proofs as verification evidence, and the workspace fixes of the composed check
 
 A minor release below v1. No breaking change for a model: the authoring contract stays `engineering-model.authoring.v9`

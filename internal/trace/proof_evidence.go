@@ -8,10 +8,10 @@ package trace
 // (Row.ProofLinked): it is verified, like a requirement a test links, and its
 // status in a dependency's trace is "proof-linked" when harnesses are all that
 // verifies it. It is proved (Row.Proved, "analysis" in Row.EvidenceMethods)
-// only when a linked harness has a recorded run that is successful and of the
-// current crate sources; a failed current run fails the requirement
-// (Row.Result "failed", verification.failed), and a stale or unrecorded one is
-// no result (not-run).
+// only when a linked harness has a recorded run that is successful, not
+// vacuous and of the current crate sources; a failed current run fails the
+// requirement (Row.Result "failed", verification.failed), and a vacuous, stale
+// or unrecorded one is no result (not-run).
 
 import (
 	"fmt"
@@ -44,8 +44,8 @@ type ProofRef struct {
 	Kind     string `json:"kind"`
 	Crate    string `json:"crate,omitempty"`
 	CrateDir string `json:"crateDir,omitempty"`
-	// Result is pass, failed, stale or unrecorded; Reason says why a result
-	// is stale or unrecorded.
+	// Result is pass, failed, vacuous, stale or unrecorded; Reason says why
+	// a result is vacuous, stale or unrecorded.
 	Result string `json:"result"`
 	Reason string `json:"reason,omitempty"`
 	// Verdict and the counts are those of the recorded run, when there is one.

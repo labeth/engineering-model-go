@@ -133,7 +133,7 @@ func facadePackages2() []implPackage {
 			// the Kani harnesses of the verification inference, read by
 			// internal/trace (REQ-EMG-253, REQ-EMG-255); the public form is
 			// TraceProofRef.
-			"ProofCheckKind", "ProofHarness", "ProofPass", "ProofFailed", "ProofStale", "ProofUnrecorded",
+			"ProofCheckKind", "ProofHarness", "ProofPass", "ProofFailed", "ProofStale", "ProofUnrecorded", "ProofVacuous",
 		}},
 		{dir: filepath.Join("internal", "trace"), rootName: map[string]string{
 			"Matrix": "TraceMatrix", "Row": "TraceRow", "Provenance": "TraceProvenance",

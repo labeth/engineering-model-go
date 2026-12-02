@@ -23579,6 +23579,11 @@ What this section shows: per-requirement result mapping inferred from test-resul
 |not-run
 |none; No parsed test-result artifact for this <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> yet.
 
+|<<REF_IDX-VER_VER_INF_TEST_PROOF_RULES_TEST_54CED2,VER-INF-TEST-PROOF_RULES_TEST-54CED2>>
+|<<REF_IDX-REQ_REQ_EMG_253,REQ-EMG-253>>
+|not-run
+|none; No parsed test-result artifact for this <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> yet.
+
 |<<REF_IDX-VER_VER_INF_TEST_KANI_TEST_80D59A,VER-INF-TEST-KANI_TEST-80D59A>>
 |<<REF_IDX-REQ_REQ_EMG_254,REQ-EMG-254>>
 |not-run
@@ -23610,6 +23615,11 @@ What this section shows: per-requirement result mapping inferred from test-resul
 |none; No parsed test-result artifact for this <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> yet.
 
 |<<REF_IDX-VER_VER_INF_TEST_KANI_TEST_80D59A,VER-INF-TEST-KANI_TEST-80D59A>>
+|<<REF_IDX-REQ_REQ_EMG_257,REQ-EMG-257>>
+|not-run
+|none; No parsed test-result artifact for this <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> yet.
+
+|<<REF_IDX-VER_VER_INF_TEST_PROOF_EVIDENCE_TEST_FEEC5B,VER-INF-TEST-PROOF_EVIDENCE_TEST-FEEC5B>>
 |<<REF_IDX-REQ_REQ_EMG_257,REQ-EMG-257>>
 |not-run
 |none; No parsed test-result artifact for this <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> yet.
@@ -41629,7 +41639,7 @@ flowchart TB
   CODE_REQ_EMG_252_KANI_GO["kani.go: 45, 70, 89, 100, 118, 132, 158, 177, 188, 200, 212, 224, 296, 317, 342, 415, 552"]:::code_element
   RTC_FU_CODEMAP_INFERENCE_RUNTIME --->|implemented_by| CODE_REQ_EMG_252_KANI_GO
   REQC_REQ_EMG_252 -->|code trace| CODE_REQ_EMG_252_KANI_GO
-  CODE_REQ_EMG_252_PROOFS_GO["proofs.go: 84, 124, 141, 155, 173, 184"]:::code_element
+  CODE_REQ_EMG_252_PROOFS_GO["proofs.go: 89, 129, 146, 160, 178, 189"]:::code_element
   RTC_FU_CODEMAP_INFERENCE_RUNTIME --->|implemented_by| CODE_REQ_EMG_252_PROOFS_GO
   REQC_REQ_EMG_252 -->|code trace| CODE_REQ_EMG_252_PROOFS_GO
   VERC_VER_INF_TEST_KANI_TEST_474D89["VER-INF-TEST-KANI_TEST-474D89 (not-run)"]:::verification
@@ -41661,10 +41671,10 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 [[REF_REQ_REQ_EMG_253]]
 ==== REQ-EMG-253
 
-When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report each <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> that a Kani harness links with its proof-linked <<REF_IDX-ENGMODEL_TERM_STATE,state>>, its harness results and a proved <<REF_IDX-ENGMODEL_TERM_STATE,state>> that only a current passing recorded run sets.
+When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report each <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> that a Kani harness links with its proof-linked <<REF_IDX-ENGMODEL_TERM_STATE,state>>, its harness results and a proved <<REF_IDX-ENGMODEL_TERM_STATE,state>> that only a current passing recorded run that is not vacuous sets.
 
 
-NOTE: ADR-EMG-252. The verification <<REF_IDX-CATALOG_INFERENCE,inference>> makes one check of Kind proof and Method <<REF_IDX-CATALOG_ANALYSIS,analysis>> per Rust file whose harnesses link <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirements>> (VerificationCheck.Proofs, ID VER-INF-PROOF-*), separate from the test check of the file. A trace row lists each linking harness in proofs (harness path, file, line, kind, crate, the result pass, failed, stale or unrecorded with its reason, and the verdict, check counts, covers and unwind bound of the recorded run), sets proofLinked, and sets proved and adds <<REF_IDX-CATALOG_ANALYSIS,analysis>> to evidenceMethods only for a harness with a current passing run. The summary counts proofLinked and proved (omitted when zero). A dependency <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> verified only by harnesses has the delegated status proof-linked. MCP trace.matrix returns the row fields and the counts; tests.forRequirement returns the linked harnesses in proofs, apart from the tests. The facade exposes TraceProofRef and TraceProofCovers.
+NOTE: ADR-EMG-252. The verification <<REF_IDX-CATALOG_INFERENCE,inference>> makes one check of Kind proof and Method <<REF_IDX-CATALOG_ANALYSIS,analysis>> per Rust file whose harnesses link <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirements>> (VerificationCheck.Proofs, ID VER-INF-PROOF-*), separate from the test check of the file. A trace row lists each linking harness in proofs (harness path, file, line, kind, crate, the result pass, failed, vacuous, stale or unrecorded with its reason, and the verdict, check counts, covers and unwind bound of the recorded run), sets proofLinked, and sets proved and adds <<REF_IDX-CATALOG_ANALYSIS,analysis>> to evidenceMethods only for a harness with a current passing run that is not vacuous (a successful run of a harness that <<REF_IDX-ENGMODEL_TERM_STATE,states>> no property, or with vacuous checks, has the result vacuous and is no <<REF_IDX-ENGMODEL_TERM_EVIDENCE,evidence>>). The summary counts proofLinked and proved (omitted when zero). A dependency <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> verified only by harnesses has the delegated status proof-linked. MCP trace.matrix returns the row fields and the counts; tests.forRequirement returns the linked harnesses in proofs, apart from the tests. The facade exposes TraceProofRef and TraceProofCovers.
 
 
 
@@ -41698,7 +41708,7 @@ flowchart TB
   REQC_REQ_EMG_253 -->|applies_to| FU_FU_CODEMAP_INFERENCE
   RTC_FU_CODEMAP_INFERENCE_RUNTIME["Codemap Inference runtime (inferred)"]:::runtime_element
   FU_FU_CODEMAP_INFERENCE -->|runtime evidence| RTC_FU_CODEMAP_INFERENCE_RUNTIME
-  CODE_REQ_EMG_253_PROOFS_GO["proofs.go: 84, 124, 211, 227, 287, 306, 333, 350"]:::code_element
+  CODE_REQ_EMG_253_PROOFS_GO["proofs.go: 89, 129, 216, 232, 307, 326, 353, 370"]:::code_element
   RTC_FU_CODEMAP_INFERENCE_RUNTIME --->|implemented_by| CODE_REQ_EMG_253_PROOFS_GO
   REQC_REQ_EMG_253 -->|code trace| CODE_REQ_EMG_253_PROOFS_GO
   FU_FU_MCP_SERVER["MCP Server"]:::functional_unit
@@ -41717,8 +41727,12 @@ flowchart TB
   VERC_VER_INF_TEST_PROOFS_TEST_A2F8B7 --->|implemented_by| VERCODE_REQ_EMG_253_VER_INF_TEST_PROOFS_TEST_A2F8B7_PROOFS_TEST_GO
   VERC_VER_INF_TEST_PROOF_EVIDENCE_TEST_FEEC5B["VER-INF-TEST-PROOF_EVIDENCE_TEST-FEEC5B (not-run)"]:::verification
   VERC_VER_INF_TEST_PROOF_EVIDENCE_TEST_FEEC5B -->|verifies| REQC_REQ_EMG_253
-  VERCODE_REQ_EMG_253_VER_INF_TEST_PROOF_EVIDENCE_TEST_FEEC5B_PROOF_EVIDENCE_TEST_GO["proof_evidence_test.go: 121, 166, 186"]:::code_element
+  VERCODE_REQ_EMG_253_VER_INF_TEST_PROOF_EVIDENCE_TEST_FEEC5B_PROOF_EVIDENCE_TEST_GO["proof_evidence_test.go: 122, 167, 187"]:::code_element
   VERC_VER_INF_TEST_PROOF_EVIDENCE_TEST_FEEC5B --->|implemented_by| VERCODE_REQ_EMG_253_VER_INF_TEST_PROOF_EVIDENCE_TEST_FEEC5B_PROOF_EVIDENCE_TEST_GO
+  VERC_VER_INF_TEST_PROOF_RULES_TEST_54CED2["VER-INF-TEST-PROOF_RULES_TEST-54CED2 (not-run)"]:::verification
+  VERC_VER_INF_TEST_PROOF_RULES_TEST_54CED2 -->|verifies| REQC_REQ_EMG_253
+  VERCODE_REQ_EMG_253_VER_INF_TEST_PROOF_RULES_TEST_54CED2_PROOF_RULES_TEST_GO["proof_rules_test.go: 84, 100, 130, 153, 168, 187, 233"]:::code_element
+  VERC_VER_INF_TEST_PROOF_RULES_TEST_54CED2 --->|implemented_by| VERCODE_REQ_EMG_253_VER_INF_TEST_PROOF_RULES_TEST_54CED2_PROOF_RULES_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
 classDef functional_unit fill:#e3f2fd,stroke:#0d47a1,stroke-width:1px,color:#0d47a1;
@@ -41856,10 +41870,10 @@ flowchart TB
   CODE_REQ_EMG_255_KANI_RESULTS_GO["kani/results.go: 95, 172, 192"]:::code_element
   RTC_FU_CODEMAP_INFERENCE_RUNTIME --->|implemented_by| CODE_REQ_EMG_255_KANI_RESULTS_GO
   REQC_REQ_EMG_255 -->|code trace| CODE_REQ_EMG_255_KANI_RESULTS_GO
-  CODE_REQ_EMG_255_PROOF_RULES_GO["proof_rules.go: 45, 51, 56, 67, 85, 97, 114"]:::code_element
+  CODE_REQ_EMG_255_PROOF_RULES_GO["proof_rules.go: 46, 52, 57, 68, 86, 98, 115"]:::code_element
   RTC_FU_CODEMAP_INFERENCE_RUNTIME --->|implemented_by| CODE_REQ_EMG_255_PROOF_RULES_GO
   REQC_REQ_EMG_255 -->|code trace| CODE_REQ_EMG_255_PROOF_RULES_GO
-  CODE_REQ_EMG_255_PROOFS_GO["proofs.go: 124, 141, 155, 184, 201, 211, 240, 267, 276, 287, 306, 333"]:::code_element
+  CODE_REQ_EMG_255_PROOFS_GO["proofs.go: 129, 146, 160, 189, 206, 216, 246, 273, 287, 296, 307, 326, 353"]:::code_element
   RTC_FU_CODEMAP_INFERENCE_RUNTIME --->|implemented_by| CODE_REQ_EMG_255_PROOFS_GO
   REQC_REQ_EMG_255 -->|code trace| CODE_REQ_EMG_255_PROOFS_GO
   VERC_VER_INF_TEST_KANI_TEST_80D59A["VER-INF-TEST-KANI_TEST-80D59A (not-run)"]:::verification
@@ -41868,7 +41882,7 @@ flowchart TB
   VERC_VER_INF_TEST_KANI_TEST_80D59A --->|implemented_by| VERCODE_REQ_EMG_255_VER_INF_TEST_KANI_TEST_80D59A_KANI_TEST_GO
   VERC_VER_INF_TEST_PROOF_EVIDENCE_TEST_FEEC5B["VER-INF-TEST-PROOF_EVIDENCE_TEST-FEEC5B (not-run)"]:::verification
   VERC_VER_INF_TEST_PROOF_EVIDENCE_TEST_FEEC5B -->|verifies| REQC_REQ_EMG_255
-  VERCODE_REQ_EMG_255_VER_INF_TEST_PROOF_EVIDENCE_TEST_FEEC5B_PROOF_EVIDENCE_TEST_GO["proof_evidence_test.go: 121, 166, 186"]:::code_element
+  VERCODE_REQ_EMG_255_VER_INF_TEST_PROOF_EVIDENCE_TEST_FEEC5B_PROOF_EVIDENCE_TEST_GO["proof_evidence_test.go: 122, 167, 187"]:::code_element
   VERC_VER_INF_TEST_PROOF_EVIDENCE_TEST_FEEC5B --->|implemented_by| VERCODE_REQ_EMG_255_VER_INF_TEST_PROOF_EVIDENCE_TEST_FEEC5B_PROOF_EVIDENCE_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -41898,7 +41912,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall warn at each <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> with <<REF_IDX-CATALOG_ANALYSIS,analysis>> among its verification methods that is realized in Rust and that no Kani harness links.
 
 
-NOTE: ADR-EMG-252. verification.proof_missing at <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirements>>[i]: the <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> has <<REF_IDX-CATALOG_ANALYSIS,analysis>> in verificationMethods, is neither retired nor rejected, Rust production code links it or a unit it applies to owns Rust production code, no harness links it and no machine invariant lists it (Quint <<REF_IDX-ENGMODEL_TERM_EVIDENCE,evidence>> covers it). In rollout at warn in v0.14, enforce-new planned for v0.15. It replaces the kani.proof_missing of the engineering-flow check tool.
+NOTE: ADR-EMG-252. verification.proof_missing at <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirements>>[i]: the <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> has <<REF_IDX-CATALOG_ANALYSIS,analysis>> in verificationMethods, is neither retired nor rejected, Rust production code links it or a unit it applies to owns Rust production code, and no harness links it. A machine invariant that lists it does not count: Quint proves the modeled machine, not the Rust code that realizes the <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>. In rollout at warn in v0.14, enforce-new planned for v0.15. It replaces the kani.proof_missing of the engineering-flow check tool.
 
 
 
@@ -41919,15 +41933,15 @@ flowchart TB
   REQC_REQ_EMG_256 -->|applies_to| FU_FU_CODEMAP_INFERENCE
   RTC_FU_CODEMAP_INFERENCE_RUNTIME["Codemap Inference runtime (inferred)"]:::runtime_element
   FU_FU_CODEMAP_INFERENCE -->|runtime evidence| RTC_FU_CODEMAP_INFERENCE_RUNTIME
-  CODE_REQ_EMG_256_PROOF_RULES_GO["proof_rules.go: 325, 344, 353, 361, 373, 385, 398, 414"]:::code_element
+  CODE_REQ_EMG_256_PROOF_RULES_GO["proof_rules.go: 328, 346, 355, 363, 375, 388, 404"]:::code_element
   RTC_FU_CODEMAP_INFERENCE_RUNTIME --->|implemented_by| CODE_REQ_EMG_256_PROOF_RULES_GO
   REQC_REQ_EMG_256 -->|code trace| CODE_REQ_EMG_256_PROOF_RULES_GO
-  CODE_REQ_EMG_256_PROOFS_GO["proofs.go: 124"]:::code_element
+  CODE_REQ_EMG_256_PROOFS_GO["proofs.go: 129"]:::code_element
   RTC_FU_CODEMAP_INFERENCE_RUNTIME --->|implemented_by| CODE_REQ_EMG_256_PROOFS_GO
   REQC_REQ_EMG_256 -->|code trace| CODE_REQ_EMG_256_PROOFS_GO
   VERC_VER_INF_TEST_PROOF_RULES_TEST_54CED2["VER-INF-TEST-PROOF_RULES_TEST-54CED2 (not-run)"]:::verification
   VERC_VER_INF_TEST_PROOF_RULES_TEST_54CED2 -->|verifies| REQC_REQ_EMG_256
-  VERCODE_REQ_EMG_256_VER_INF_TEST_PROOF_RULES_TEST_54CED2_PROOF_RULES_TEST_GO["proof_rules_test.go: 84, 99, 122, 137, 157, 203"]:::code_element
+  VERCODE_REQ_EMG_256_VER_INF_TEST_PROOF_RULES_TEST_54CED2_PROOF_RULES_TEST_GO["proof_rules_test.go: 84, 100, 130, 153, 168, 187, 233"]:::code_element
   VERC_VER_INF_TEST_PROOF_RULES_TEST_54CED2 --->|implemented_by| VERCODE_REQ_EMG_256_VER_INF_TEST_PROOF_RULES_TEST_54CED2_PROOF_RULES_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -41957,7 +41971,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall warn at each Kani harness that <<REF_IDX-ENGMODEL_TERM_STATE,states>> no property or whose recorded run shows it vacuous.
 
 
-NOTE: ADR-EMG-252. verification.proof_vacuous: a #[kani::proof] harness with no assert!, assert_eq!, assert_ne!, debug_assert*, kani::assert or kani::cover! (a proof_for_contract harness checks the contract instead), or a current recorded run with vacuous checks: an unsatisfiable cover, or an unreachable assertion or cover of the harness itself (its assumptions exclude every input). An unreachable check of the code under proof is normal and not reported. In rollout at warn in v0.14.
+NOTE: ADR-EMG-252. verification.proof_vacuous: a #[kani::proof] harness with no assert!, assert_eq!, assert_ne!, debug_assert*, kani::assert or kani::cover! (a proof_for_contract harness checks the contract instead), or a current recorded run with vacuous checks: an unsatisfiable cover, or an unreachable assertion or cover of the harness itself (its assumptions exclude every input). An unreachable check of the code under proof is normal and not reported. In rollout at warn in v0.14. Independent of the rollout, a current successful run of such a harness has the result vacuous, not pass, so it never makes its <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> proved.
 
 
 
@@ -41984,9 +41998,12 @@ flowchart TB
   CODE_REQ_EMG_257_OUTPUT_GO["output.go: 220, 242"]:::code_element
   RTC_FU_CODEMAP_INFERENCE_RUNTIME --->|implemented_by| CODE_REQ_EMG_257_OUTPUT_GO
   REQC_REQ_EMG_257 -->|code trace| CODE_REQ_EMG_257_OUTPUT_GO
-  CODE_REQ_EMG_257_PROOF_RULES_GO["proof_rules.go: 56, 67, 125, 140, 146"]:::code_element
+  CODE_REQ_EMG_257_PROOF_RULES_GO["proof_rules.go: 57, 68, 126, 141, 147"]:::code_element
   RTC_FU_CODEMAP_INFERENCE_RUNTIME --->|implemented_by| CODE_REQ_EMG_257_PROOF_RULES_GO
   REQC_REQ_EMG_257 -->|code trace| CODE_REQ_EMG_257_PROOF_RULES_GO
+  CODE_REQ_EMG_257_PROOFS_GO["proofs.go: 246, 273"]:::code_element
+  RTC_FU_CODEMAP_INFERENCE_RUNTIME --->|implemented_by| CODE_REQ_EMG_257_PROOFS_GO
+  REQC_REQ_EMG_257 -->|code trace| CODE_REQ_EMG_257_PROOFS_GO
   VERC_VER_INF_TEST_KANI_TEST_474D89["VER-INF-TEST-KANI_TEST-474D89 (not-run)"]:::verification
   VERC_VER_INF_TEST_KANI_TEST_474D89 -->|verifies| REQC_REQ_EMG_257
   VERCODE_REQ_EMG_257_VER_INF_TEST_KANI_TEST_474D89_KANI_TEST_GO["kani_test.go: 42, 68, 90, 101, 120, 132, 140, 166, 185, 200"]:::code_element
@@ -41995,9 +42012,13 @@ flowchart TB
   VERC_VER_INF_TEST_KANI_TEST_80D59A -->|verifies| REQC_REQ_EMG_257
   VERCODE_REQ_EMG_257_VER_INF_TEST_KANI_TEST_80D59A_KANI_TEST_GO["kani_test.go: 42, 68, 90, 101, 120, 132, 140, 166, 185, 200"]:::code_element
   VERC_VER_INF_TEST_KANI_TEST_80D59A --->|implemented_by| VERCODE_REQ_EMG_257_VER_INF_TEST_KANI_TEST_80D59A_KANI_TEST_GO
+  VERC_VER_INF_TEST_PROOF_EVIDENCE_TEST_FEEC5B["VER-INF-TEST-PROOF_EVIDENCE_TEST-FEEC5B (not-run)"]:::verification
+  VERC_VER_INF_TEST_PROOF_EVIDENCE_TEST_FEEC5B -->|verifies| REQC_REQ_EMG_257
+  VERCODE_REQ_EMG_257_VER_INF_TEST_PROOF_EVIDENCE_TEST_FEEC5B_PROOF_EVIDENCE_TEST_GO["proof_evidence_test.go: 122, 167, 187"]:::code_element
+  VERC_VER_INF_TEST_PROOF_EVIDENCE_TEST_FEEC5B --->|implemented_by| VERCODE_REQ_EMG_257_VER_INF_TEST_PROOF_EVIDENCE_TEST_FEEC5B_PROOF_EVIDENCE_TEST_GO
   VERC_VER_INF_TEST_PROOF_RULES_TEST_54CED2["VER-INF-TEST-PROOF_RULES_TEST-54CED2 (not-run)"]:::verification
   VERC_VER_INF_TEST_PROOF_RULES_TEST_54CED2 -->|verifies| REQC_REQ_EMG_257
-  VERCODE_REQ_EMG_257_VER_INF_TEST_PROOF_RULES_TEST_54CED2_PROOF_RULES_TEST_GO["proof_rules_test.go: 84, 99, 122, 137, 157, 203"]:::code_element
+  VERCODE_REQ_EMG_257_VER_INF_TEST_PROOF_RULES_TEST_54CED2_PROOF_RULES_TEST_GO["proof_rules_test.go: 84, 100, 130, 153, 168, 187, 233"]:::code_element
   VERC_VER_INF_TEST_PROOF_RULES_TEST_54CED2 --->|implemented_by| VERCODE_REQ_EMG_257_VER_INF_TEST_PROOF_RULES_TEST_54CED2_PROOF_RULES_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -42051,7 +42072,7 @@ flowchart TB
   CODE_REQ_EMG_258_KANI_GO["kani.go: 296, 317, 342, 442, 460, 502, 516, 523, 531"]:::code_element
   RTC_FU_CODEMAP_INFERENCE_RUNTIME --->|implemented_by| CODE_REQ_EMG_258_KANI_GO
   REQC_REQ_EMG_258 -->|code trace| CODE_REQ_EMG_258_KANI_GO
-  CODE_REQ_EMG_258_PROOF_RULES_GO["proof_rules.go: 56, 67, 155, 174, 263, 275, 287, 305"]:::code_element
+  CODE_REQ_EMG_258_PROOF_RULES_GO["proof_rules.go: 57, 68, 156, 175, 264, 276, 288, 306"]:::code_element
   RTC_FU_CODEMAP_INFERENCE_RUNTIME --->|implemented_by| CODE_REQ_EMG_258_PROOF_RULES_GO
   REQC_REQ_EMG_258 -->|code trace| CODE_REQ_EMG_258_PROOF_RULES_GO
   VERC_VER_INF_TEST_KANI_TEST_474D89["VER-INF-TEST-KANI_TEST-474D89 (not-run)"]:::verification
@@ -42060,7 +42081,7 @@ flowchart TB
   VERC_VER_INF_TEST_KANI_TEST_474D89 --->|implemented_by| VERCODE_REQ_EMG_258_VER_INF_TEST_KANI_TEST_474D89_KANI_TEST_GO
   VERC_VER_INF_TEST_PROOF_RULES_TEST_54CED2["VER-INF-TEST-PROOF_RULES_TEST-54CED2 (not-run)"]:::verification
   VERC_VER_INF_TEST_PROOF_RULES_TEST_54CED2 -->|verifies| REQC_REQ_EMG_258
-  VERCODE_REQ_EMG_258_VER_INF_TEST_PROOF_RULES_TEST_54CED2_PROOF_RULES_TEST_GO["proof_rules_test.go: 84, 99, 122, 137, 157, 203"]:::code_element
+  VERCODE_REQ_EMG_258_VER_INF_TEST_PROOF_RULES_TEST_54CED2_PROOF_RULES_TEST_GO["proof_rules_test.go: 84, 100, 130, 153, 168, 187, 233"]:::code_element
   VERC_VER_INF_TEST_PROOF_RULES_TEST_54CED2 --->|implemented_by| VERCODE_REQ_EMG_258_VER_INF_TEST_PROOF_RULES_TEST_54CED2_PROOF_RULES_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -42114,7 +42135,7 @@ flowchart TB
   CODE_REQ_EMG_259_KANI_GO["kani.go: 296, 317, 342, 359, 374, 384, 395"]:::code_element
   RTC_FU_CODEMAP_INFERENCE_RUNTIME --->|implemented_by| CODE_REQ_EMG_259_KANI_GO
   REQC_REQ_EMG_259 -->|code trace| CODE_REQ_EMG_259_KANI_GO
-  CODE_REQ_EMG_259_PROOF_RULES_GO["proof_rules.go: 56, 67, 180"]:::code_element
+  CODE_REQ_EMG_259_PROOF_RULES_GO["proof_rules.go: 57, 68, 181"]:::code_element
   RTC_FU_CODEMAP_INFERENCE_RUNTIME --->|implemented_by| CODE_REQ_EMG_259_PROOF_RULES_GO
   REQC_REQ_EMG_259 -->|code trace| CODE_REQ_EMG_259_PROOF_RULES_GO
   VERC_VER_INF_TEST_KANI_TEST_474D89["VER-INF-TEST-KANI_TEST-474D89 (not-run)"]:::verification
@@ -42123,7 +42144,7 @@ flowchart TB
   VERC_VER_INF_TEST_KANI_TEST_474D89 --->|implemented_by| VERCODE_REQ_EMG_259_VER_INF_TEST_KANI_TEST_474D89_KANI_TEST_GO
   VERC_VER_INF_TEST_PROOF_RULES_TEST_54CED2["VER-INF-TEST-PROOF_RULES_TEST-54CED2 (not-run)"]:::verification
   VERC_VER_INF_TEST_PROOF_RULES_TEST_54CED2 -->|verifies| REQC_REQ_EMG_259
-  VERCODE_REQ_EMG_259_VER_INF_TEST_PROOF_RULES_TEST_54CED2_PROOF_RULES_TEST_GO["proof_rules_test.go: 84, 99, 122, 137, 157, 203"]:::code_element
+  VERCODE_REQ_EMG_259_VER_INF_TEST_PROOF_RULES_TEST_54CED2_PROOF_RULES_TEST_GO["proof_rules_test.go: 84, 100, 130, 153, 168, 187, 233"]:::code_element
   VERC_VER_INF_TEST_PROOF_RULES_TEST_54CED2 --->|implemented_by| VERCODE_REQ_EMG_259_VER_INF_TEST_PROOF_RULES_TEST_54CED2_PROOF_RULES_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -42177,7 +42198,7 @@ flowchart TB
   CODE_REQ_EMG_260_KANI_GO["kani.go: 296, 317, 406, 442, 502, 516, 523, 531, 564"]:::code_element
   RTC_FU_CODEMAP_INFERENCE_RUNTIME --->|implemented_by| CODE_REQ_EMG_260_KANI_GO
   REQC_REQ_EMG_260 -->|code trace| CODE_REQ_EMG_260_KANI_GO
-  CODE_REQ_EMG_260_PROOF_RULES_GO["proof_rules.go: 56, 67, 200, 217, 238, 244, 263, 275, 287"]:::code_element
+  CODE_REQ_EMG_260_PROOF_RULES_GO["proof_rules.go: 57, 68, 201, 218, 239, 245, 264, 276, 288"]:::code_element
   RTC_FU_CODEMAP_INFERENCE_RUNTIME --->|implemented_by| CODE_REQ_EMG_260_PROOF_RULES_GO
   REQC_REQ_EMG_260 -->|code trace| CODE_REQ_EMG_260_PROOF_RULES_GO
   VERC_VER_INF_TEST_KANI_TEST_474D89["VER-INF-TEST-KANI_TEST-474D89 (not-run)"]:::verification
@@ -42186,7 +42207,7 @@ flowchart TB
   VERC_VER_INF_TEST_KANI_TEST_474D89 --->|implemented_by| VERCODE_REQ_EMG_260_VER_INF_TEST_KANI_TEST_474D89_KANI_TEST_GO
   VERC_VER_INF_TEST_PROOF_RULES_TEST_54CED2["VER-INF-TEST-PROOF_RULES_TEST-54CED2 (not-run)"]:::verification
   VERC_VER_INF_TEST_PROOF_RULES_TEST_54CED2 -->|verifies| REQC_REQ_EMG_260
-  VERCODE_REQ_EMG_260_VER_INF_TEST_PROOF_RULES_TEST_54CED2_PROOF_RULES_TEST_GO["proof_rules_test.go: 84, 99, 122, 137, 157, 203"]:::code_element
+  VERCODE_REQ_EMG_260_VER_INF_TEST_PROOF_RULES_TEST_54CED2_PROOF_RULES_TEST_GO["proof_rules_test.go: 84, 100, 130, 153, 168, 187, 233"]:::code_element
   VERC_VER_INF_TEST_PROOF_RULES_TEST_54CED2 --->|implemented_by| VERCODE_REQ_EMG_260_VER_INF_TEST_PROOF_RULES_TEST_54CED2_PROOF_RULES_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -46457,10 +46478,10 @@ What this section shows: verification checks inferred from test artifacts, linke
 |ID |<<REF_IDX-VER_VER_INF_TEST_PROOF_EVIDENCE_TEST_FEEC5B,VER-INF-TEST-PROOF_EVIDENCE_TEST-FEEC5B>>
 |Kind |test
 |Status |not-run
-|Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_253,REQ-EMG-253>>, <<REF_IDX-REQ_REQ_EMG_255,REQ-EMG-255>>
-|Test Code Elements |proof_evidence_test.go:121, 166, 186
+|Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_253,REQ-EMG-253>>, <<REF_IDX-REQ_REQ_EMG_255,REQ-EMG-255>>, <<REF_IDX-REQ_REQ_EMG_257,REQ-EMG-257>>
+|Test Code Elements |proof_evidence_test.go:122, 167, 187
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-CATALOG_FU_ALLOCATION_TRACE,FU-ALLOCATION-TRACE>>, <<REF_IDX-CATALOG_FU_CODEMAP_INFERENCE,FU-CODEMAP-INFERENCE>>, <<REF_IDX-CATALOG_FU_MCP_SERVER,FU-MCP-SERVER>>
-|Result Summary |not-run:2
+|Result Summary |not-run:3
 |Evidence |internal/trace/proof_evidence_test.go
 
 |Notes |Inferred from test source artifact.
@@ -46477,10 +46498,10 @@ What this section shows: verification checks inferred from test artifacts, linke
 |ID |<<REF_IDX-VER_VER_INF_TEST_PROOF_RULES_TEST_54CED2,VER-INF-TEST-PROOF_RULES_TEST-54CED2>>
 |Kind |test
 |Status |not-run
-|Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_256,REQ-EMG-256>>, <<REF_IDX-REQ_REQ_EMG_257,REQ-EMG-257>>, <<REF_IDX-REQ_REQ_EMG_258,REQ-EMG-258>>, <<REF_IDX-REQ_REQ_EMG_259,REQ-EMG-259>>, <<REF_IDX-REQ_REQ_EMG_260,REQ-EMG-260>>
-|Test Code Elements |proof_rules_test.go:84, 99, 122, 137, 157, 203
-|Derived Functional Owners |<<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-CATALOG_FU_CODEMAP_INFERENCE,FU-CODEMAP-INFERENCE>>
-|Result Summary |not-run:5
+|Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_253,REQ-EMG-253>>, <<REF_IDX-REQ_REQ_EMG_256,REQ-EMG-256>>, <<REF_IDX-REQ_REQ_EMG_257,REQ-EMG-257>>, <<REF_IDX-REQ_REQ_EMG_258,REQ-EMG-258>>, <<REF_IDX-REQ_REQ_EMG_259,REQ-EMG-259>>, <<REF_IDX-REQ_REQ_EMG_260,REQ-EMG-260>>
+|Test Code Elements |proof_rules_test.go:84, 100, 130, 153, 168, 187, 233
+|Derived Functional Owners |<<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-CATALOG_FU_ALLOCATION_TRACE,FU-ALLOCATION-TRACE>>, <<REF_IDX-CATALOG_FU_CODEMAP_INFERENCE,FU-CODEMAP-INFERENCE>>, <<REF_IDX-CATALOG_FU_MCP_SERVER,FU-MCP-SERVER>>
+|Result Summary |not-run:6
 |Evidence |internal/codescan/proof_rules_test.go
 
 |Notes |Inferred from test source artifact.
@@ -48315,7 +48336,7 @@ Realized by:
 * `REQ-EMG-192`: When go api call is received, the engineering model go shall list every named declaration of the code scope with its kind, language, path and lines.
 * `REQ-EMG-193`: When go api call is received, the engineering model go shall list every catalog term with the requirements that name it and the entities that reference it.
 * `REQ-EMG-252`: When model check is requested, the engineering model go shall classify as verification code all Kani proof code including harnesses, contract harnesses and items compiled only for Kani.
-* `REQ-EMG-253`: When model check is requested, the engineering model go shall report each requirement that a Kani harness links with its proof-linked state, its harness results and a proved state that only a current passing recorded run sets.
+* `REQ-EMG-253`: When model check is requested, the engineering model go shall report each requirement that a Kani harness links with its proof-linked state, its harness results and a proved state that only a current passing recorded run that is not vacuous sets.
 * `REQ-EMG-254`: When generation run is requested, the engineering model go shall record each harness of one cargo kani run of a crate with its verdict, check counts, covers, unwind bound and the sha256 of the crate sources.
 * `REQ-EMG-255`: When model check is requested, the engineering model go shall warn at each Kani harness with a recorded run that is missing, stale or failed.
 * `REQ-EMG-256`: When model check is requested, the engineering model go shall warn at each requirement with analysis among its verification methods that is realized in Rust and that no Kani harness links.
@@ -54065,14 +54086,14 @@ When model check is requested, the engineering model go shall classify as verifi
 [discrete]
 ==== REQ-EMG-253
 
-When model check is requested, the engineering model go shall report each requirement that a Kani harness links with its proof-linked state, its harness results and a proved state that only a current passing recorded run sets.
+When model check is requested, the engineering model go shall report each requirement that a Kani harness links with its proof-linked state, its harness results and a proved state that only a current passing recorded run that is not vacuous sets.
 
 [cols="1,4",options="header"]
 |===
 |Key |Value
 |Kind |Requirement
 |Name |REQ-EMG-253
-|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_VERIFY_VER_INF_TEST_PROOFS_TEST_A2F8B7,Proofs Test>>, <<REF_VERIFY_VER_INF_TEST_PROOF_EVIDENCE_TEST_FEEC5B,Proof Evidence Test>>
+|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_VERIFY_VER_INF_TEST_PROOFS_TEST_A2F8B7,Proofs Test>>, <<REF_VERIFY_VER_INF_TEST_PROOF_EVIDENCE_TEST_FEEC5B,Proof Evidence Test>>, <<REF_VERIFY_VER_INF_TEST_PROOF_RULES_TEST_54CED2,Proof Rules Test>>
 |===
 [[REF_IDX-REQ_REQ_EMG_254]]
 [discrete]
@@ -54124,7 +54145,7 @@ When model check is requested, the engineering model go shall warn at each Kani 
 |Key |Value
 |Kind |Requirement
 |Name |REQ-EMG-257
-|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_VERIFY_VER_INF_TEST_KANI_TEST_474D89,Kani Test>>, <<REF_VERIFY_VER_INF_TEST_KANI_TEST_80D59A,Kani Test>>, <<REF_VERIFY_VER_INF_TEST_PROOF_RULES_TEST_54CED2,Proof Rules Test>>
+|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_VERIFY_VER_INF_TEST_KANI_TEST_474D89,Kani Test>>, <<REF_VERIFY_VER_INF_TEST_KANI_TEST_80D59A,Kani Test>>, <<REF_VERIFY_VER_INF_TEST_PROOF_EVIDENCE_TEST_FEEC5B,Proof Evidence Test>>, <<REF_VERIFY_VER_INF_TEST_PROOF_RULES_TEST_54CED2,Proof Rules Test>>
 |===
 [[REF_IDX-REQ_REQ_EMG_258]]
 [discrete]
@@ -57857,7 +57878,7 @@ Materializes parent-to-subsystem allocation and bidirectional traceability acros
 |Key |Value
 |Kind |Catalog Functional Unit
 |Name |allocation trace
-|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-SECURITY,Security View>>, <<REF_REQ_REQ_EMG_020,REQ-EMG-020>>, <<REF_VERIFY_VER_INF_FORMAL_QUINT_FORMAL_5B471F,Quint Formal>>, <<REF_VERIFY_VER_INF_INTEGRATION_CODE_COVERAGE_TEST_63A621,Code Coverage Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_COFFEE_SIX_VIEW_TEST_223808,Coffee Six View Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_COMPOSITION_MULTIREPO_TEST_B91E21,Composition Multirepo Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E,Examples Company Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_LIFECYCLE_TEST_B69CC9,Lifecycle Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_REQUIREMENT_LINKS_DISCLOSURE_TEST_D57A96,Requirement Links Disclosure Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_REQUIREMENT_LINKS_RENDER_TEST_BB7550,Requirement Links Render Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_REQUIREMENT_LINKS_TEST_C095F7,Requirement Links Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_REQUIREMENT_LINKS_TRACE_TEST_344A0D,Requirement Links Trace Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_TIER_GAP_TEST_761F1C,Tier Gap Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_VERIFICATION_STATUS_TEST_910746,Verification Status Test>>, <<REF_VERIFY_VER_INF_TEST_API_DIFF_TEST_C8F2C5,Api Diff Test>>, <<REF_VERIFY_VER_INF_TEST_API_REQLINKS_TEST_6F0E73,Api Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_API_TRACE_TEST_47FD14,Api Trace Test>>, <<REF_VERIFY_VER_INF_TEST_ARTIFACT_TEST_852239,Artifact Test>>, <<REF_VERIFY_VER_INF_TEST_ASCIIDOC_TEST_EVIDENCE_TEST_4EBD51,Asciidoc Test Evidence Test>>, <<REF_VERIFY_VER_INF_TEST_AUTHORING_RULES_TEST_1EA88F,Authoring Rules Test>>, <<REF_VERIFY_VER_INF_TEST_BEHAVIOR_TEST_948115,Behavior Test>>, <<REF_VERIFY_VER_INF_TEST_BUMP_LINKS_TEST_FEBA3E,Bump Links Test>>, <<REF_VERIFY_VER_INF_TEST_CHECK_TEST_38470F,Check Test>>, <<REF_VERIFY_VER_INF_TEST_CHECK_TEST_B63115,Check Test>>, <<REF_VERIFY_VER_INF_TEST_CODE_COVERAGE_TEST_C1AF3A,Code Coverage Test>>, <<REF_VERIFY_VER_INF_TEST_CODE_SCOPE_TEST_2A4254,Code Scope Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437,Composition Lock Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_REQLINKS_TEST_749C5F,Composition Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_TEST_312837,Composition Test>>, <<REF_VERIFY_VER_INF_TEST_CONSISTENCY_TEST_2717DD,Consistency Test>>, <<REF_VERIFY_VER_INF_TEST_CONTRACTDIFF_TEST_1D9C3E,Contractdiff Test>>, <<REF_VERIFY_VER_INF_TEST_COVERAGE_TEST_D2C486,Coverage Test>>, <<REF_VERIFY_VER_INF_TEST_DELTA_TEST_111675,Delta Test>>, <<REF_VERIFY_VER_INF_TEST_DIAGNOSE_COMPOSITION_TEST_BBA37F,Diagnose Composition Test>>, <<REF_VERIFY_VER_INF_TEST_FORMAL_EVIDENCE_READ_TEST_D02FF3,Formal Evidence Read Test>>, <<REF_VERIFY_VER_INF_TEST_FORMAL_EVIDENCE_TEST_CCD862,Formal Evidence Test>>, <<REF_VERIFY_VER_INF_TEST_FORMAL_EVIDENCE_TEST_EC770F,Formal Evidence Test>>, <<REF_VERIFY_VER_INF_TEST_FORMAL_TEST_BFD398,Formal Test>>, <<REF_VERIFY_VER_INF_TEST_GATE_TEST_FE8D6A,Gate Test>>, <<REF_VERIFY_VER_INF_TEST_GEMARA_EXPORT_TEST_2DDFAB,Gemara Export Test>>, <<REF_VERIFY_VER_INF_TEST_GENERATION_TIME_TEST_3A974F,Generation Time Test>>, <<REF_VERIFY_VER_INF_TEST_GITMODEL_TEST_E396FE,Gitmodel Test>>, <<REF_VERIFY_VER_INF_TEST_HARDEN_TEST_5DA9FE,Harden Test>>, <<REF_VERIFY_VER_INF_TEST_INFERENCE_TRACE_TEST_B704D6,Inference Trace Test>>, <<REF_VERIFY_VER_INF_TEST_INFERRED_JAVASCRIPT_TEST_9BD52A,Inferred Javascript Test>>, <<REF_VERIFY_VER_INF_TEST_INFERRED_PYTHON_TEST_69DB0E,Inferred Python Test>>, <<REF_VERIFY_VER_INF_TEST_INTEGRATION_TEST_5AE068,Integration Test>>, <<REF_VERIFY_VER_INF_TEST_KANI_TEST_80D59A,Kani Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_26CB47,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_TEST_785E0D,Lifecycle Test>>, <<REF_VERIFY_VER_INF_TEST_LINKADD_TEST_F6472F,Linkadd Test>>, <<REF_VERIFY_VER_INF_TEST_LINKREVIEW_TEST_4DF152,Linkreview Test>>, <<REF_VERIFY_VER_INF_TEST_LINKWRITE_TEST_DBC0CA,Linkwrite Test>>, <<REF_VERIFY_VER_INF_TEST_LOBSTER_EXPORT_TEST_A19CE1,Lobster Export Test>>, <<REF_VERIFY_VER_INF_TEST_MODELDIFF_TEST_F84E56,Modeldiff Test>>, <<REF_VERIFY_VER_INF_TEST_ORPHAN_STATUS_TEST_A2F2DB,Orphan Status Test>>, <<REF_VERIFY_VER_INF_TEST_OSCAL_CHAIN_TEST_78C2AE,Oscal Chain Test>>, <<REF_VERIFY_VER_INF_TEST_OSCAL_SSP_TEST_69639B,Oscal Ssp Test>>, <<REF_VERIFY_VER_INF_TEST_POAM_POLICY_TEST_C32AEA,Poam Policy Test>>, <<REF_VERIFY_VER_INF_TEST_PROOFS_TEST_A2F8B7,Proofs Test>>, <<REF_VERIFY_VER_INF_TEST_PROOF_EVIDENCE_TEST_FEEC5B,Proof Evidence Test>>, <<REF_VERIFY_VER_INF_TEST_RELEASECHECK_TEST_A300F7,Releasecheck Test>>, <<REF_VERIFY_VER_INF_TEST_RENDER_TEST_644703,Render Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TEST_76AA55,Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TEST_98C2BD,Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TRACE_TEST_82F62C,Reqlinks Trace Test>>, <<REF_VERIFY_VER_INF_TEST_REQUIRED_SWITCHES_TEST_397B98,Required Switches Test>>, <<REF_VERIFY_VER_INF_TEST_REVIEWLINKS_TEST_39A109,Reviewlinks Test>>, <<REF_VERIFY_VER_INF_TEST_SCHEMA_VERSIONS_TEST_BCA3F3,Schema Versions Test>>, <<REF_VERIFY_VER_INF_TEST_SCHEMA_VERSION_REQUIRED_TEST_AC7296,Schema Version Required Test>>, <<REF_VERIFY_VER_INF_TEST_STATUSSUGGEST_TEST_7D4089,Statussuggest Test>>, <<REF_VERIFY_VER_INF_TEST_TESTFUNC_TEST_612CDF,Testfunc Test>>, <<REF_VERIFY_VER_INF_TEST_TEXTUTIL_TEST_33792B,Textutil Test>>, <<REF_VERIFY_VER_INF_TEST_THREAT_MODEL_EXPORT_TEST_ED4975,Threat Model Export Test>>, <<REF_VERIFY_VER_INF_TEST_TIER_GAP_TEST_6789F6,Tier Gap Test>>, <<REF_VERIFY_VER_INF_TEST_TIER_POLICY_TEST_D12B71,Tier Policy Test>>, <<REF_VERIFY_VER_INF_TEST_TRACE_DELEGATED_TEST_5F315E,Trace Delegated Test>>, <<REF_VERIFY_VER_INF_TEST_TRACE_MATRIX_TEST_315E77,Trace Matrix Test>>, <<REF_VERIFY_VER_INF_TEST_VALIDATE_TEST_4C11F0,Validate Test>>, <<REF_VERIFY_VER_INF_TEST_VERIFICATION_STATUS_TEST_CC7606,Verification Status Test>>, <<REF_VERIFY_VER_INF_TEST_WRITEFILE_TEST_7BF459,Writefile Test>>, <<REF_VERIFY_VER_INF_TEST_YAMLEDIT_TEST_8FA671,Yamledit Test>>
+|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-SECURITY,Security View>>, <<REF_REQ_REQ_EMG_020,REQ-EMG-020>>, <<REF_VERIFY_VER_INF_FORMAL_QUINT_FORMAL_5B471F,Quint Formal>>, <<REF_VERIFY_VER_INF_INTEGRATION_CODE_COVERAGE_TEST_63A621,Code Coverage Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_COFFEE_SIX_VIEW_TEST_223808,Coffee Six View Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_COMPOSITION_MULTIREPO_TEST_B91E21,Composition Multirepo Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E,Examples Company Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_LIFECYCLE_TEST_B69CC9,Lifecycle Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_REQUIREMENT_LINKS_DISCLOSURE_TEST_D57A96,Requirement Links Disclosure Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_REQUIREMENT_LINKS_RENDER_TEST_BB7550,Requirement Links Render Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_REQUIREMENT_LINKS_TEST_C095F7,Requirement Links Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_REQUIREMENT_LINKS_TRACE_TEST_344A0D,Requirement Links Trace Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_TIER_GAP_TEST_761F1C,Tier Gap Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_VERIFICATION_STATUS_TEST_910746,Verification Status Test>>, <<REF_VERIFY_VER_INF_TEST_API_DIFF_TEST_C8F2C5,Api Diff Test>>, <<REF_VERIFY_VER_INF_TEST_API_REQLINKS_TEST_6F0E73,Api Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_API_TRACE_TEST_47FD14,Api Trace Test>>, <<REF_VERIFY_VER_INF_TEST_ARTIFACT_TEST_852239,Artifact Test>>, <<REF_VERIFY_VER_INF_TEST_ASCIIDOC_TEST_EVIDENCE_TEST_4EBD51,Asciidoc Test Evidence Test>>, <<REF_VERIFY_VER_INF_TEST_AUTHORING_RULES_TEST_1EA88F,Authoring Rules Test>>, <<REF_VERIFY_VER_INF_TEST_BEHAVIOR_TEST_948115,Behavior Test>>, <<REF_VERIFY_VER_INF_TEST_BUMP_LINKS_TEST_FEBA3E,Bump Links Test>>, <<REF_VERIFY_VER_INF_TEST_CHECK_TEST_38470F,Check Test>>, <<REF_VERIFY_VER_INF_TEST_CHECK_TEST_B63115,Check Test>>, <<REF_VERIFY_VER_INF_TEST_CODE_COVERAGE_TEST_C1AF3A,Code Coverage Test>>, <<REF_VERIFY_VER_INF_TEST_CODE_SCOPE_TEST_2A4254,Code Scope Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437,Composition Lock Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_REQLINKS_TEST_749C5F,Composition Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_TEST_312837,Composition Test>>, <<REF_VERIFY_VER_INF_TEST_CONSISTENCY_TEST_2717DD,Consistency Test>>, <<REF_VERIFY_VER_INF_TEST_CONTRACTDIFF_TEST_1D9C3E,Contractdiff Test>>, <<REF_VERIFY_VER_INF_TEST_COVERAGE_TEST_D2C486,Coverage Test>>, <<REF_VERIFY_VER_INF_TEST_DELTA_TEST_111675,Delta Test>>, <<REF_VERIFY_VER_INF_TEST_DIAGNOSE_COMPOSITION_TEST_BBA37F,Diagnose Composition Test>>, <<REF_VERIFY_VER_INF_TEST_FORMAL_EVIDENCE_READ_TEST_D02FF3,Formal Evidence Read Test>>, <<REF_VERIFY_VER_INF_TEST_FORMAL_EVIDENCE_TEST_CCD862,Formal Evidence Test>>, <<REF_VERIFY_VER_INF_TEST_FORMAL_EVIDENCE_TEST_EC770F,Formal Evidence Test>>, <<REF_VERIFY_VER_INF_TEST_FORMAL_TEST_BFD398,Formal Test>>, <<REF_VERIFY_VER_INF_TEST_GATE_TEST_FE8D6A,Gate Test>>, <<REF_VERIFY_VER_INF_TEST_GEMARA_EXPORT_TEST_2DDFAB,Gemara Export Test>>, <<REF_VERIFY_VER_INF_TEST_GENERATION_TIME_TEST_3A974F,Generation Time Test>>, <<REF_VERIFY_VER_INF_TEST_GITMODEL_TEST_E396FE,Gitmodel Test>>, <<REF_VERIFY_VER_INF_TEST_HARDEN_TEST_5DA9FE,Harden Test>>, <<REF_VERIFY_VER_INF_TEST_INFERENCE_TRACE_TEST_B704D6,Inference Trace Test>>, <<REF_VERIFY_VER_INF_TEST_INFERRED_JAVASCRIPT_TEST_9BD52A,Inferred Javascript Test>>, <<REF_VERIFY_VER_INF_TEST_INFERRED_PYTHON_TEST_69DB0E,Inferred Python Test>>, <<REF_VERIFY_VER_INF_TEST_INTEGRATION_TEST_5AE068,Integration Test>>, <<REF_VERIFY_VER_INF_TEST_KANI_TEST_80D59A,Kani Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_26CB47,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_TEST_785E0D,Lifecycle Test>>, <<REF_VERIFY_VER_INF_TEST_LINKADD_TEST_F6472F,Linkadd Test>>, <<REF_VERIFY_VER_INF_TEST_LINKREVIEW_TEST_4DF152,Linkreview Test>>, <<REF_VERIFY_VER_INF_TEST_LINKWRITE_TEST_DBC0CA,Linkwrite Test>>, <<REF_VERIFY_VER_INF_TEST_LOBSTER_EXPORT_TEST_A19CE1,Lobster Export Test>>, <<REF_VERIFY_VER_INF_TEST_MODELDIFF_TEST_F84E56,Modeldiff Test>>, <<REF_VERIFY_VER_INF_TEST_ORPHAN_STATUS_TEST_A2F2DB,Orphan Status Test>>, <<REF_VERIFY_VER_INF_TEST_OSCAL_CHAIN_TEST_78C2AE,Oscal Chain Test>>, <<REF_VERIFY_VER_INF_TEST_OSCAL_SSP_TEST_69639B,Oscal Ssp Test>>, <<REF_VERIFY_VER_INF_TEST_POAM_POLICY_TEST_C32AEA,Poam Policy Test>>, <<REF_VERIFY_VER_INF_TEST_PROOFS_TEST_A2F8B7,Proofs Test>>, <<REF_VERIFY_VER_INF_TEST_PROOF_EVIDENCE_TEST_FEEC5B,Proof Evidence Test>>, <<REF_VERIFY_VER_INF_TEST_PROOF_RULES_TEST_54CED2,Proof Rules Test>>, <<REF_VERIFY_VER_INF_TEST_RELEASECHECK_TEST_A300F7,Releasecheck Test>>, <<REF_VERIFY_VER_INF_TEST_RENDER_TEST_644703,Render Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TEST_76AA55,Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TEST_98C2BD,Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TRACE_TEST_82F62C,Reqlinks Trace Test>>, <<REF_VERIFY_VER_INF_TEST_REQUIRED_SWITCHES_TEST_397B98,Required Switches Test>>, <<REF_VERIFY_VER_INF_TEST_REVIEWLINKS_TEST_39A109,Reviewlinks Test>>, <<REF_VERIFY_VER_INF_TEST_SCHEMA_VERSIONS_TEST_BCA3F3,Schema Versions Test>>, <<REF_VERIFY_VER_INF_TEST_SCHEMA_VERSION_REQUIRED_TEST_AC7296,Schema Version Required Test>>, <<REF_VERIFY_VER_INF_TEST_STATUSSUGGEST_TEST_7D4089,Statussuggest Test>>, <<REF_VERIFY_VER_INF_TEST_TESTFUNC_TEST_612CDF,Testfunc Test>>, <<REF_VERIFY_VER_INF_TEST_TEXTUTIL_TEST_33792B,Textutil Test>>, <<REF_VERIFY_VER_INF_TEST_THREAT_MODEL_EXPORT_TEST_ED4975,Threat Model Export Test>>, <<REF_VERIFY_VER_INF_TEST_TIER_GAP_TEST_6789F6,Tier Gap Test>>, <<REF_VERIFY_VER_INF_TEST_TIER_POLICY_TEST_D12B71,Tier Policy Test>>, <<REF_VERIFY_VER_INF_TEST_TRACE_DELEGATED_TEST_5F315E,Trace Delegated Test>>, <<REF_VERIFY_VER_INF_TEST_TRACE_MATRIX_TEST_315E77,Trace Matrix Test>>, <<REF_VERIFY_VER_INF_TEST_VALIDATE_TEST_4C11F0,Validate Test>>, <<REF_VERIFY_VER_INF_TEST_VERIFICATION_STATUS_TEST_CC7606,Verification Status Test>>, <<REF_VERIFY_VER_INF_TEST_WRITEFILE_TEST_7BF459,Writefile Test>>, <<REF_VERIFY_VER_INF_TEST_YAMLEDIT_TEST_8FA671,Yamledit Test>>
 |===
 [[REF_IDX-CATALOG_FU_ASCIIDOC_GENERATOR]]
 [discrete]
@@ -57948,7 +57969,7 @@ Serves model-backed MCP tools with validated inputs and structured responses.
 |Key |Value
 |Kind |Catalog Functional Unit
 |Name |mcp server
-|Mentioned In |<<REF_VERIFY_VER_INF_FORMAL_QUINT_FORMAL_5B471F,Quint Formal>>, <<REF_VERIFY_VER_INF_INTEGRATION_REQUIREMENT_LINKS_TRACE_TEST_344A0D,Requirement Links Trace Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_TIER_GAP_TEST_761F1C,Tier Gap Test>>, <<REF_VERIFY_VER_INF_TEST_ACCEPTANCE_TEST_7C7831,Acceptance Test>>, <<REF_VERIFY_VER_INF_TEST_ASCIIDOC_GEMARA_TEST_22D5DA,Asciidoc Gemara Test>>, <<REF_VERIFY_VER_INF_TEST_ASCIIDOC_TEST_FBEE21,Asciidoc Test>>, <<REF_VERIFY_VER_INF_TEST_AUTHORING_RULES_TEST_1EA88F,Authoring Rules Test>>, <<REF_VERIFY_VER_INF_TEST_AUTHORING_TEST_425E52,Authoring Test>>, <<REF_VERIFY_VER_INF_TEST_BUMP_LINKS_TEST_FEBA3E,Bump Links Test>>, <<REF_VERIFY_VER_INF_TEST_CODE_SCOPE_TEST_2A4254,Code Scope Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437,Composition Lock Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_OFFLINE_TEST_661068,Composition Offline Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_TEST_312837,Composition Test>>, <<REF_VERIFY_VER_INF_TEST_DIAGNOSE_COMPOSITION_TEST_BBA37F,Diagnose Composition Test>>, <<REF_VERIFY_VER_INF_TEST_DOCUMENTS_TEST_C6D7D7,Documents Test>>, <<REF_VERIFY_VER_INF_TEST_DOCUMENTS_TEST_F25F03,Documents Test>>, <<REF_VERIFY_VER_INF_TEST_ENTITY_TEST_8FF79B,Entity Test>>, <<REF_VERIFY_VER_INF_TEST_FILES_OWNER_TEST_1C4F5F,Files Owner Test>>, <<REF_VERIFY_VER_INF_TEST_FINGERPRINT_UNIX_TEST_560DC2,Fingerprint Unix Test>>, <<REF_VERIFY_VER_INF_TEST_FORMAL_TEST_BFD398,Formal Test>>, <<REF_VERIFY_VER_INF_TEST_FORMER_ARGS_TEST_6243EA,Former Args Test>>, <<REF_VERIFY_VER_INF_TEST_GATE_TEST_FE8D6A,Gate Test>>, <<REF_VERIFY_VER_INF_TEST_GEMARA_EXPORT_TEST_2DDFAB,Gemara Export Test>>, <<REF_VERIFY_VER_INF_TEST_GEMARA_OSCAL_TEST_72A3A1,Gemara Oscal Test>>, <<REF_VERIFY_VER_INF_TEST_GEMARA_TEST_DD5C1F,Gemara Test>>, <<REF_VERIFY_VER_INF_TEST_GEMARA_TRUTHFULNESS_TEST_F6F279,Gemara Truthfulness Test>>, <<REF_VERIFY_VER_INF_TEST_HARDWARE_TEST_5CDAFE,Hardware Test>>, <<REF_VERIFY_VER_INF_TEST_INFERENCE_TRACE_TEST_B704D6,Inference Trace Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_1B3B2F,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_26CB47,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_3F47C1,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_435C36,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_46BAB3,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_9B5FA0,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_A57A98,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_B1F21D,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_B1F41A,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_C71DC9,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_D442E0,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_DEB753,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_EBA950,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LINKREVIEW_TEST_4DF152,Linkreview Test>>, <<REF_VERIFY_VER_INF_TEST_LOAD_TEST_E1FF39,Load Test>>, <<REF_VERIFY_VER_INF_TEST_MAIN_TEST_6B61AE,Main Test>>, <<REF_VERIFY_VER_INF_TEST_METAMODEL_INSTANCE_TEST_B31CD0,Metamodel Instance Test>>, <<REF_VERIFY_VER_INF_TEST_PATCH_TEST_6EF473,Patch Test>>, <<REF_VERIFY_VER_INF_TEST_POAM_POLICY_TEST_C32AEA,Poam Policy Test>>, <<REF_VERIFY_VER_INF_TEST_PROOFS_TEST_A2F8B7,Proofs Test>>, <<REF_VERIFY_VER_INF_TEST_PROOF_EVIDENCE_TEST_FEEC5B,Proof Evidence Test>>, <<REF_VERIFY_VER_INF_TEST_REMEDY_TEST_EB5E84,Remedy Test>>, <<REF_VERIFY_VER_INF_TEST_REPO_ARG_TEST_598D0F,Repo Arg Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TEST_493BCD,Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TEST_98C2BD,Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TRACE_TEST_82F62C,Reqlinks Trace Test>>, <<REF_VERIFY_VER_INF_TEST_REQUIRED_SWITCHES_TEST_397B98,Required Switches Test>>, <<REF_VERIFY_VER_INF_TEST_REQUIREMENTS_FILES_TEST_7CBAE7,Requirements Files Test>>, <<REF_VERIFY_VER_INF_TEST_SCOPE_TEST_F45215,Scope Test>>, <<REF_VERIFY_VER_INF_TEST_SERVER_TEST_79BF84,Server Test>>, <<REF_VERIFY_VER_INF_TEST_TESTFUNC_TEST_612CDF,Testfunc Test>>, <<REF_VERIFY_VER_INF_TEST_TEXTUTIL_TEST_33792B,Textutil Test>>, <<REF_VERIFY_VER_INF_TEST_TIER_GAP_TEST_6789F6,Tier Gap Test>>, <<REF_VERIFY_VER_INF_TEST_TRACE_DELEGATED_TEST_5F315E,Trace Delegated Test>>, <<REF_VERIFY_VER_INF_TEST_TRACE_MATRIX_TEST_315E77,Trace Matrix Test>>
+|Mentioned In |<<REF_VERIFY_VER_INF_FORMAL_QUINT_FORMAL_5B471F,Quint Formal>>, <<REF_VERIFY_VER_INF_INTEGRATION_REQUIREMENT_LINKS_TRACE_TEST_344A0D,Requirement Links Trace Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_TIER_GAP_TEST_761F1C,Tier Gap Test>>, <<REF_VERIFY_VER_INF_TEST_ACCEPTANCE_TEST_7C7831,Acceptance Test>>, <<REF_VERIFY_VER_INF_TEST_ASCIIDOC_GEMARA_TEST_22D5DA,Asciidoc Gemara Test>>, <<REF_VERIFY_VER_INF_TEST_ASCIIDOC_TEST_FBEE21,Asciidoc Test>>, <<REF_VERIFY_VER_INF_TEST_AUTHORING_RULES_TEST_1EA88F,Authoring Rules Test>>, <<REF_VERIFY_VER_INF_TEST_AUTHORING_TEST_425E52,Authoring Test>>, <<REF_VERIFY_VER_INF_TEST_BUMP_LINKS_TEST_FEBA3E,Bump Links Test>>, <<REF_VERIFY_VER_INF_TEST_CODE_SCOPE_TEST_2A4254,Code Scope Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437,Composition Lock Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_OFFLINE_TEST_661068,Composition Offline Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_TEST_312837,Composition Test>>, <<REF_VERIFY_VER_INF_TEST_DIAGNOSE_COMPOSITION_TEST_BBA37F,Diagnose Composition Test>>, <<REF_VERIFY_VER_INF_TEST_DOCUMENTS_TEST_C6D7D7,Documents Test>>, <<REF_VERIFY_VER_INF_TEST_DOCUMENTS_TEST_F25F03,Documents Test>>, <<REF_VERIFY_VER_INF_TEST_ENTITY_TEST_8FF79B,Entity Test>>, <<REF_VERIFY_VER_INF_TEST_FILES_OWNER_TEST_1C4F5F,Files Owner Test>>, <<REF_VERIFY_VER_INF_TEST_FINGERPRINT_UNIX_TEST_560DC2,Fingerprint Unix Test>>, <<REF_VERIFY_VER_INF_TEST_FORMAL_TEST_BFD398,Formal Test>>, <<REF_VERIFY_VER_INF_TEST_FORMER_ARGS_TEST_6243EA,Former Args Test>>, <<REF_VERIFY_VER_INF_TEST_GATE_TEST_FE8D6A,Gate Test>>, <<REF_VERIFY_VER_INF_TEST_GEMARA_EXPORT_TEST_2DDFAB,Gemara Export Test>>, <<REF_VERIFY_VER_INF_TEST_GEMARA_OSCAL_TEST_72A3A1,Gemara Oscal Test>>, <<REF_VERIFY_VER_INF_TEST_GEMARA_TEST_DD5C1F,Gemara Test>>, <<REF_VERIFY_VER_INF_TEST_GEMARA_TRUTHFULNESS_TEST_F6F279,Gemara Truthfulness Test>>, <<REF_VERIFY_VER_INF_TEST_HARDWARE_TEST_5CDAFE,Hardware Test>>, <<REF_VERIFY_VER_INF_TEST_INFERENCE_TRACE_TEST_B704D6,Inference Trace Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_1B3B2F,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_26CB47,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_3F47C1,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_435C36,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_46BAB3,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_9B5FA0,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_A57A98,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_B1F21D,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_B1F41A,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_C71DC9,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_D442E0,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_DEB753,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_EBA950,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LINKREVIEW_TEST_4DF152,Linkreview Test>>, <<REF_VERIFY_VER_INF_TEST_LOAD_TEST_E1FF39,Load Test>>, <<REF_VERIFY_VER_INF_TEST_MAIN_TEST_6B61AE,Main Test>>, <<REF_VERIFY_VER_INF_TEST_METAMODEL_INSTANCE_TEST_B31CD0,Metamodel Instance Test>>, <<REF_VERIFY_VER_INF_TEST_PATCH_TEST_6EF473,Patch Test>>, <<REF_VERIFY_VER_INF_TEST_POAM_POLICY_TEST_C32AEA,Poam Policy Test>>, <<REF_VERIFY_VER_INF_TEST_PROOFS_TEST_A2F8B7,Proofs Test>>, <<REF_VERIFY_VER_INF_TEST_PROOF_EVIDENCE_TEST_FEEC5B,Proof Evidence Test>>, <<REF_VERIFY_VER_INF_TEST_PROOF_RULES_TEST_54CED2,Proof Rules Test>>, <<REF_VERIFY_VER_INF_TEST_REMEDY_TEST_EB5E84,Remedy Test>>, <<REF_VERIFY_VER_INF_TEST_REPO_ARG_TEST_598D0F,Repo Arg Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TEST_493BCD,Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TEST_98C2BD,Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TRACE_TEST_82F62C,Reqlinks Trace Test>>, <<REF_VERIFY_VER_INF_TEST_REQUIRED_SWITCHES_TEST_397B98,Required Switches Test>>, <<REF_VERIFY_VER_INF_TEST_REQUIREMENTS_FILES_TEST_7CBAE7,Requirements Files Test>>, <<REF_VERIFY_VER_INF_TEST_SCOPE_TEST_F45215,Scope Test>>, <<REF_VERIFY_VER_INF_TEST_SERVER_TEST_79BF84,Server Test>>, <<REF_VERIFY_VER_INF_TEST_TESTFUNC_TEST_612CDF,Testfunc Test>>, <<REF_VERIFY_VER_INF_TEST_TEXTUTIL_TEST_33792B,Textutil Test>>, <<REF_VERIFY_VER_INF_TEST_TIER_GAP_TEST_6789F6,Tier Gap Test>>, <<REF_VERIFY_VER_INF_TEST_TRACE_DELEGATED_TEST_5F315E,Trace Delegated Test>>, <<REF_VERIFY_VER_INF_TEST_TRACE_MATRIX_TEST_315E77,Trace Matrix Test>>
 |===
 [[REF_IDX-CATALOG_FU_MODEL_CHANGE]]
 [discrete]
@@ -58832,7 +58853,7 @@ A file, artifact, or observation used to support control, risk, threat, or verif
 |Key |Value
 |Kind |Engineering Model Term
 |Name |evidence
-|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-SECURITY,Security View>>, <<SEC_VIEW_VIEW-TRACEABILITY,Traceability View>>, <<SEC_VIEW_VIEW-STATE-LIFECYCLE,State Lifecycle View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_REQ_REQ_EMG_039,REQ-EMG-039>>, <<REF_REQ_REQ_EMG_053,REQ-EMG-053>>, <<REF_REQ_REQ_EMG_054,REQ-EMG-054>>, <<REF_REQ_REQ_EMG_055,REQ-EMG-055>>, <<REF_REQ_REQ_EMG_056,REQ-EMG-056>>, <<REF_REQ_REQ_EMG_082,REQ-EMG-082>>, <<REF_REQ_REQ_EMG_094,REQ-EMG-094>>, <<REF_REQ_REQ_EMG_098,REQ-EMG-098>>, <<REF_REQ_REQ_EMG_106,REQ-EMG-106>>, <<REF_REQ_REQ_EMG_107,REQ-EMG-107>>, <<REF_REQ_REQ_EMG_112,REQ-EMG-112>>, <<REF_REQ_REQ_EMG_115,REQ-EMG-115>>, <<REF_REQ_REQ_EMG_119,REQ-EMG-119>>, <<REF_REQ_REQ_EMG_122,REQ-EMG-122>>, <<REF_REQ_REQ_EMG_125,REQ-EMG-125>>, <<REF_REQ_REQ_EMG_132,REQ-EMG-132>>, <<REF_REQ_REQ_EMG_134,REQ-EMG-134>>, <<REF_REQ_REQ_EMG_145,REQ-EMG-145>>, <<REF_REQ_REQ_EMG_146,REQ-EMG-146>>, <<REF_REQ_REQ_EMG_173,REQ-EMG-173>>, <<REF_REQ_REQ_EMG_234,REQ-EMG-234>>, <<REF_REQ_REQ_EMG_255,REQ-EMG-255>>, <<REF_REQ_REQ_EMG_256,REQ-EMG-256>>
+|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-SECURITY,Security View>>, <<SEC_VIEW_VIEW-TRACEABILITY,Traceability View>>, <<SEC_VIEW_VIEW-STATE-LIFECYCLE,State Lifecycle View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_REQ_REQ_EMG_039,REQ-EMG-039>>, <<REF_REQ_REQ_EMG_053,REQ-EMG-053>>, <<REF_REQ_REQ_EMG_054,REQ-EMG-054>>, <<REF_REQ_REQ_EMG_055,REQ-EMG-055>>, <<REF_REQ_REQ_EMG_056,REQ-EMG-056>>, <<REF_REQ_REQ_EMG_082,REQ-EMG-082>>, <<REF_REQ_REQ_EMG_094,REQ-EMG-094>>, <<REF_REQ_REQ_EMG_098,REQ-EMG-098>>, <<REF_REQ_REQ_EMG_106,REQ-EMG-106>>, <<REF_REQ_REQ_EMG_107,REQ-EMG-107>>, <<REF_REQ_REQ_EMG_112,REQ-EMG-112>>, <<REF_REQ_REQ_EMG_115,REQ-EMG-115>>, <<REF_REQ_REQ_EMG_119,REQ-EMG-119>>, <<REF_REQ_REQ_EMG_122,REQ-EMG-122>>, <<REF_REQ_REQ_EMG_125,REQ-EMG-125>>, <<REF_REQ_REQ_EMG_132,REQ-EMG-132>>, <<REF_REQ_REQ_EMG_134,REQ-EMG-134>>, <<REF_REQ_REQ_EMG_145,REQ-EMG-145>>, <<REF_REQ_REQ_EMG_146,REQ-EMG-146>>, <<REF_REQ_REQ_EMG_173,REQ-EMG-173>>, <<REF_REQ_REQ_EMG_234,REQ-EMG-234>>, <<REF_REQ_REQ_EMG_253,REQ-EMG-253>>, <<REF_REQ_REQ_EMG_255,REQ-EMG-255>>
 |===
 [[REF_IDX-ENGMODEL_TERM_FLOW]]
 [discrete]
@@ -59144,7 +59165,7 @@ A structured requirement statement that defines expected system behavior and map
 |Key |Value
 |Kind |Engineering Model Term
 |Name |requirement
-|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-SECURITY,Security View>>, <<SEC_VIEW_VIEW-TRACEABILITY,Traceability View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_REQ_REQ_EMG_007,REQ-EMG-007>>, <<REF_REQ_REQ_EMG_010,REQ-EMG-010>>, <<REF_REQ_REQ_EMG_020,REQ-EMG-020>>, <<REF_REQ_REQ_EMG_023,REQ-EMG-023>>, <<REF_REQ_REQ_EMG_025,REQ-EMG-025>>, <<REF_REQ_REQ_EMG_026,REQ-EMG-026>>, <<REF_REQ_REQ_EMG_028,REQ-EMG-028>>, <<REF_REQ_REQ_EMG_029,REQ-EMG-029>>, <<REF_REQ_REQ_EMG_030,REQ-EMG-030>>, <<REF_REQ_REQ_EMG_035,REQ-EMG-035>>, <<REF_REQ_REQ_EMG_041,REQ-EMG-041>>, <<REF_REQ_REQ_EMG_044,REQ-EMG-044>>, <<REF_REQ_REQ_EMG_046,REQ-EMG-046>>, <<REF_REQ_REQ_EMG_050,REQ-EMG-050>>, <<REF_REQ_REQ_EMG_051,REQ-EMG-051>>, <<REF_REQ_REQ_EMG_054,REQ-EMG-054>>, <<REF_REQ_REQ_EMG_055,REQ-EMG-055>>, <<REF_REQ_REQ_EMG_056,REQ-EMG-056>>, <<REF_REQ_REQ_EMG_061,REQ-EMG-061>>, <<REF_REQ_REQ_EMG_065,REQ-EMG-065>>, <<REF_REQ_REQ_EMG_067,REQ-EMG-067>>, <<REF_REQ_REQ_EMG_071,REQ-EMG-071>>, <<REF_REQ_REQ_EMG_072,REQ-EMG-072>>, <<REF_REQ_REQ_EMG_073,REQ-EMG-073>>, <<REF_REQ_REQ_EMG_081,REQ-EMG-081>>, <<REF_REQ_REQ_EMG_082,REQ-EMG-082>>, <<REF_REQ_REQ_EMG_084,REQ-EMG-084>>, <<REF_REQ_REQ_EMG_087,REQ-EMG-087>>, <<REF_REQ_REQ_EMG_088,REQ-EMG-088>>, <<REF_REQ_REQ_EMG_089,REQ-EMG-089>>, <<REF_REQ_REQ_EMG_090,REQ-EMG-090>>, <<REF_REQ_REQ_EMG_091,REQ-EMG-091>>, <<REF_REQ_REQ_EMG_092,REQ-EMG-092>>, <<REF_REQ_REQ_EMG_093,REQ-EMG-093>>, <<REF_REQ_REQ_EMG_094,REQ-EMG-094>>, <<REF_REQ_REQ_EMG_095,REQ-EMG-095>>, <<REF_REQ_REQ_EMG_097,REQ-EMG-097>>, <<REF_REQ_REQ_EMG_098,REQ-EMG-098>>, <<REF_REQ_REQ_EMG_099,REQ-EMG-099>>, <<REF_REQ_REQ_EMG_100,REQ-EMG-100>>, <<REF_REQ_REQ_EMG_101,REQ-EMG-101>>, <<REF_REQ_REQ_EMG_102,REQ-EMG-102>>, <<REF_REQ_REQ_EMG_104,REQ-EMG-104>>, <<REF_REQ_REQ_EMG_105,REQ-EMG-105>>, <<REF_REQ_REQ_EMG_106,REQ-EMG-106>>, <<REF_REQ_REQ_EMG_107,REQ-EMG-107>>, <<REF_REQ_REQ_EMG_109,REQ-EMG-109>>, <<REF_REQ_REQ_EMG_110,REQ-EMG-110>>, <<REF_REQ_REQ_EMG_111,REQ-EMG-111>>, <<REF_REQ_REQ_EMG_112,REQ-EMG-112>>, <<REF_REQ_REQ_EMG_113,REQ-EMG-113>>, <<REF_REQ_REQ_EMG_115,REQ-EMG-115>>, <<REF_REQ_REQ_EMG_118,REQ-EMG-118>>, <<REF_REQ_REQ_EMG_119,REQ-EMG-119>>, <<REF_REQ_REQ_EMG_120,REQ-EMG-120>>, <<REF_REQ_REQ_EMG_121,REQ-EMG-121>>, <<REF_REQ_REQ_EMG_122,REQ-EMG-122>>, <<REF_REQ_REQ_EMG_123,REQ-EMG-123>>, <<REF_REQ_REQ_EMG_125,REQ-EMG-125>>, <<REF_REQ_REQ_EMG_126,REQ-EMG-126>>, <<REF_REQ_REQ_EMG_127,REQ-EMG-127>>, <<REF_REQ_REQ_EMG_128,REQ-EMG-128>>, <<REF_REQ_REQ_EMG_140,REQ-EMG-140>>, <<REF_REQ_REQ_EMG_141,REQ-EMG-141>>, <<REF_REQ_REQ_EMG_146,REQ-EMG-146>>, <<REF_REQ_REQ_EMG_147,REQ-EMG-147>>, <<REF_REQ_REQ_EMG_149,REQ-EMG-149>>, <<REF_REQ_REQ_EMG_152,REQ-EMG-152>>, <<REF_REQ_REQ_EMG_157,REQ-EMG-157>>, <<REF_REQ_REQ_EMG_171,REQ-EMG-171>>, <<REF_REQ_REQ_EMG_172,REQ-EMG-172>>, <<REF_REQ_REQ_EMG_177,REQ-EMG-177>>, <<REF_REQ_REQ_EMG_178,REQ-EMG-178>>, <<REF_REQ_REQ_EMG_185,REQ-EMG-185>>, <<REF_REQ_REQ_EMG_187,REQ-EMG-187>>, <<REF_REQ_REQ_EMG_191,REQ-EMG-191>>, <<REF_REQ_REQ_EMG_193,REQ-EMG-193>>, <<REF_REQ_REQ_EMG_198,REQ-EMG-198>>, <<REF_REQ_REQ_EMG_201,REQ-EMG-201>>, <<REF_REQ_REQ_EMG_203,REQ-EMG-203>>, <<REF_REQ_REQ_EMG_204,REQ-EMG-204>>, <<REF_REQ_REQ_EMG_205,REQ-EMG-205>>, <<REF_REQ_REQ_EMG_211,REQ-EMG-211>>, <<REF_REQ_REQ_EMG_214,REQ-EMG-214>>, <<REF_REQ_REQ_EMG_215,REQ-EMG-215>>, <<REF_REQ_REQ_EMG_222,REQ-EMG-222>>, <<REF_REQ_REQ_EMG_225,REQ-EMG-225>>, <<REF_REQ_REQ_EMG_237,REQ-EMG-237>>, <<REF_REQ_REQ_EMG_253,REQ-EMG-253>>, <<REF_REQ_REQ_EMG_255,REQ-EMG-255>>, <<REF_REQ_REQ_EMG_256,REQ-EMG-256>>
+|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-SECURITY,Security View>>, <<SEC_VIEW_VIEW-TRACEABILITY,Traceability View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_REQ_REQ_EMG_007,REQ-EMG-007>>, <<REF_REQ_REQ_EMG_010,REQ-EMG-010>>, <<REF_REQ_REQ_EMG_020,REQ-EMG-020>>, <<REF_REQ_REQ_EMG_023,REQ-EMG-023>>, <<REF_REQ_REQ_EMG_025,REQ-EMG-025>>, <<REF_REQ_REQ_EMG_026,REQ-EMG-026>>, <<REF_REQ_REQ_EMG_028,REQ-EMG-028>>, <<REF_REQ_REQ_EMG_029,REQ-EMG-029>>, <<REF_REQ_REQ_EMG_030,REQ-EMG-030>>, <<REF_REQ_REQ_EMG_035,REQ-EMG-035>>, <<REF_REQ_REQ_EMG_041,REQ-EMG-041>>, <<REF_REQ_REQ_EMG_044,REQ-EMG-044>>, <<REF_REQ_REQ_EMG_046,REQ-EMG-046>>, <<REF_REQ_REQ_EMG_050,REQ-EMG-050>>, <<REF_REQ_REQ_EMG_051,REQ-EMG-051>>, <<REF_REQ_REQ_EMG_054,REQ-EMG-054>>, <<REF_REQ_REQ_EMG_055,REQ-EMG-055>>, <<REF_REQ_REQ_EMG_056,REQ-EMG-056>>, <<REF_REQ_REQ_EMG_061,REQ-EMG-061>>, <<REF_REQ_REQ_EMG_065,REQ-EMG-065>>, <<REF_REQ_REQ_EMG_067,REQ-EMG-067>>, <<REF_REQ_REQ_EMG_071,REQ-EMG-071>>, <<REF_REQ_REQ_EMG_072,REQ-EMG-072>>, <<REF_REQ_REQ_EMG_073,REQ-EMG-073>>, <<REF_REQ_REQ_EMG_081,REQ-EMG-081>>, <<REF_REQ_REQ_EMG_082,REQ-EMG-082>>, <<REF_REQ_REQ_EMG_084,REQ-EMG-084>>, <<REF_REQ_REQ_EMG_087,REQ-EMG-087>>, <<REF_REQ_REQ_EMG_088,REQ-EMG-088>>, <<REF_REQ_REQ_EMG_089,REQ-EMG-089>>, <<REF_REQ_REQ_EMG_090,REQ-EMG-090>>, <<REF_REQ_REQ_EMG_091,REQ-EMG-091>>, <<REF_REQ_REQ_EMG_092,REQ-EMG-092>>, <<REF_REQ_REQ_EMG_093,REQ-EMG-093>>, <<REF_REQ_REQ_EMG_094,REQ-EMG-094>>, <<REF_REQ_REQ_EMG_095,REQ-EMG-095>>, <<REF_REQ_REQ_EMG_097,REQ-EMG-097>>, <<REF_REQ_REQ_EMG_098,REQ-EMG-098>>, <<REF_REQ_REQ_EMG_099,REQ-EMG-099>>, <<REF_REQ_REQ_EMG_100,REQ-EMG-100>>, <<REF_REQ_REQ_EMG_101,REQ-EMG-101>>, <<REF_REQ_REQ_EMG_102,REQ-EMG-102>>, <<REF_REQ_REQ_EMG_104,REQ-EMG-104>>, <<REF_REQ_REQ_EMG_105,REQ-EMG-105>>, <<REF_REQ_REQ_EMG_106,REQ-EMG-106>>, <<REF_REQ_REQ_EMG_107,REQ-EMG-107>>, <<REF_REQ_REQ_EMG_109,REQ-EMG-109>>, <<REF_REQ_REQ_EMG_110,REQ-EMG-110>>, <<REF_REQ_REQ_EMG_111,REQ-EMG-111>>, <<REF_REQ_REQ_EMG_112,REQ-EMG-112>>, <<REF_REQ_REQ_EMG_113,REQ-EMG-113>>, <<REF_REQ_REQ_EMG_115,REQ-EMG-115>>, <<REF_REQ_REQ_EMG_118,REQ-EMG-118>>, <<REF_REQ_REQ_EMG_119,REQ-EMG-119>>, <<REF_REQ_REQ_EMG_120,REQ-EMG-120>>, <<REF_REQ_REQ_EMG_121,REQ-EMG-121>>, <<REF_REQ_REQ_EMG_122,REQ-EMG-122>>, <<REF_REQ_REQ_EMG_123,REQ-EMG-123>>, <<REF_REQ_REQ_EMG_125,REQ-EMG-125>>, <<REF_REQ_REQ_EMG_126,REQ-EMG-126>>, <<REF_REQ_REQ_EMG_127,REQ-EMG-127>>, <<REF_REQ_REQ_EMG_128,REQ-EMG-128>>, <<REF_REQ_REQ_EMG_140,REQ-EMG-140>>, <<REF_REQ_REQ_EMG_141,REQ-EMG-141>>, <<REF_REQ_REQ_EMG_146,REQ-EMG-146>>, <<REF_REQ_REQ_EMG_147,REQ-EMG-147>>, <<REF_REQ_REQ_EMG_149,REQ-EMG-149>>, <<REF_REQ_REQ_EMG_152,REQ-EMG-152>>, <<REF_REQ_REQ_EMG_157,REQ-EMG-157>>, <<REF_REQ_REQ_EMG_171,REQ-EMG-171>>, <<REF_REQ_REQ_EMG_172,REQ-EMG-172>>, <<REF_REQ_REQ_EMG_177,REQ-EMG-177>>, <<REF_REQ_REQ_EMG_178,REQ-EMG-178>>, <<REF_REQ_REQ_EMG_185,REQ-EMG-185>>, <<REF_REQ_REQ_EMG_187,REQ-EMG-187>>, <<REF_REQ_REQ_EMG_191,REQ-EMG-191>>, <<REF_REQ_REQ_EMG_193,REQ-EMG-193>>, <<REF_REQ_REQ_EMG_198,REQ-EMG-198>>, <<REF_REQ_REQ_EMG_201,REQ-EMG-201>>, <<REF_REQ_REQ_EMG_203,REQ-EMG-203>>, <<REF_REQ_REQ_EMG_204,REQ-EMG-204>>, <<REF_REQ_REQ_EMG_205,REQ-EMG-205>>, <<REF_REQ_REQ_EMG_211,REQ-EMG-211>>, <<REF_REQ_REQ_EMG_214,REQ-EMG-214>>, <<REF_REQ_REQ_EMG_215,REQ-EMG-215>>, <<REF_REQ_REQ_EMG_222,REQ-EMG-222>>, <<REF_REQ_REQ_EMG_225,REQ-EMG-225>>, <<REF_REQ_REQ_EMG_237,REQ-EMG-237>>, <<REF_REQ_REQ_EMG_253,REQ-EMG-253>>, <<REF_REQ_REQ_EMG_255,REQ-EMG-255>>, <<REF_REQ_REQ_EMG_256,REQ-EMG-256>>, <<REF_REQ_REQ_EMG_257,REQ-EMG-257>>
 |===
 [[REF_IDX-ENGMODEL_TERM_RISK]]
 [discrete]

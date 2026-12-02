@@ -5,7 +5,7 @@ package codescan
 // the inference scans is noted; after the scan, each crate with a harness is
 // read for its Kani facts (codemap.KaniFactsOf), each harness is given the
 // result of its row in the run record generated/kani/results.json (pass,
-// failed, stale or unrecorded) and each Rust file whose harnesses link
+// failed, vacuous, stale or unrecorded) and each Rust file whose harnesses link
 // requirements becomes one check of Kind "proof" and Method "analysis". A
 // requirement is proof-linked when a harness links it; it is proved only by a
 // current passing row. The rules on the harnesses and their record are in
@@ -34,6 +34,11 @@ const (
 	ProofStale = "stale"
 	// ProofUnrecorded is a harness without a recorded run.
 	ProofUnrecorded = "unrecorded"
+	// ProofVacuous is a harness whose current recorded run is successful but
+	// proves nothing: the harness states no property, or the run has an
+	// unsatisfiable cover or an unreachable assertion or cover of its own.
+	// It is no evidence, like an unrecorded run (verification.proof_vacuous).
+	ProofVacuous = "vacuous"
 )
 
 // ProofCheckKind is the Kind of the verification check of a file's harnesses.
@@ -54,8 +59,8 @@ type ProofHarness struct {
 	CrateDir string `json:"crateDir,omitempty"`
 	// Requirements are the requirements its TRLC-LINKS name.
 	Requirements []string `json:"requirements,omitempty"`
-	// Result is pass, failed, stale or unrecorded; Reason says why a result
-	// is stale or unrecorded.
+	// Result is pass, failed, vacuous, stale or unrecorded; Reason says why
+	// a result is vacuous, stale or unrecorded.
 	Result string `json:"result"`
 	Reason string `json:"reason,omitempty"`
 	// The rest is copied from the recorded row, when there is one.
@@ -235,8 +240,9 @@ func harnessRequirements(symbols []codemap.Symbol, line int) []string {
 
 // judge sets the result of a harness from its row: unrecorded without a row
 // (or a readable record), stale when the crate's hash is not the recorded
-// one, else pass or failed by the verdict.
-// TRLC-LINKS: REQ-EMG-255
+// one, failed by the verdict, vacuous when a successful run proves nothing,
+// else pass. Only pass is evidence that the requirement is proved.
+// TRLC-LINKS: REQ-EMG-255, REQ-EMG-257
 func (r *proofRun) judge(p *ProofHarness, c *proofCrate, module string) {
 	if r.recordErr != nil {
 		p.Result, p.Reason = ProofUnrecorded, recordProblem(r.recordErr)
@@ -255,11 +261,25 @@ func (r *proofRun) judge(p *ProofHarness, c *proofCrate, module string) {
 		p.Result, p.Reason = ProofStale, "the crate sources cannot be hashed: "+c.hashErr.Error()
 	case row.SourceSha256 != c.sha:
 		p.Result, p.Reason = ProofStale, fmt.Sprintf("the sources of crate %s changed since the run was recorded (recorded sha256 %s, now %s)", c.label(), shortSha(row.SourceSha256), shortSha(c.sha))
-	case row.Verdict == kani.VerdictSuccessful:
-		p.Result = ProofPass
 	default:
-		p.Result = ProofFailed
+		p.Result, p.Reason = p.currentResult(row)
 	}
+}
+
+// currentResult is the result of a harness from its current row: failed by
+// the verdict, vacuous when a successful run proves nothing (the harness
+// states no property, or the run has vacuous checks), else pass.
+// TRLC-LINKS: REQ-EMG-255, REQ-EMG-257
+func (p *ProofHarness) currentResult(row kani.Row) (result, reason string) {
+	switch {
+	case row.Verdict != kani.VerdictSuccessful:
+		return ProofFailed, ""
+	case len(row.VacuousChecks) > 0:
+		return ProofVacuous, "its recorded run is vacuous: " + strings.Join(row.VacuousChecks, ", ") + " are unreachable or unsatisfiable"
+	case p.statesNothing():
+		return ProofVacuous, "it has no assertion and no cover, so its run states no property"
+	}
+	return ProofPass, ""
 }
 
 // recordProblem says why the run record gives no result.
