@@ -2856,7 +2856,7 @@ decisions:
     health.policyDecision of engmod.yml names it, which records the growth of the deferred set for enghealth check.
   consequences:
   - 'The owner accepted this decision on 2026-11-30, verbatim: "1) accept" (in answer to: accept the two health decisions, DEC-HEALTH-HUMAN-REVIEW-2026-11-27 and DEC-HEALTH-STIG-INIT-ASSISTANT-JOURNEYS-DEFERRALS).'
-  - 'Until the owner accepts this decision and engmod.yml names it in health.policyDecision, enghealth check against a base without the item fails with health.policy_weakened (the model check itself passes); an agent does not accept it.'
+  - 'Accepted by the repository owner on 2026-12-03 and named in health.policyDecision. Before that, enghealth check against a base without the item fails with health.policy_weakened (the model check itself passes); an agent does not accept it.'
   - 'Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.'
 - id: DEC-HEALTH-HUMAN-REVIEW-2026-12-01
   title: The requirements of the v0.14.0 release stay implemented, deferred by one POA&M item, until a person reviews them
@@ -2914,7 +2914,13 @@ decisions:
   - 'If the owner rejects this decision, the three rows go back to WWWWE and the tests that assert the product column.'
 - id: ADR-EMG-264
   title: Process and method are optional documents of the engineering model, with module kind process for process-only repositories
-  status: proposed
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-03"
+    statement: Accepted by the repository owner.
+    role: owner
+    independence: author
   date: 2026-12-02
   context: |-
     A process tool reads the flows of many repositories as one composed process: flows of steps with performers, decision
@@ -2945,7 +2951,13 @@ decisions:
   - 'An OSCAL export of the mappings, a criticality axis next to tier, imported process snapshots and the live instances of flows are not part of this decision.'
 - id: DEC-HEALTH-HUMAN-REVIEW-2026-12-03
   title: The requirements of the process and method documents stay implemented, deferred by one POA&M item, until a person reviews them
-  status: proposed
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-03"
+    statement: Accepted by the repository owner.
+    role: owner
+    independence: author
   date: 2026-12-03
   context: |-
     REQ-EMG-263 to REQ-EMG-274 (the process and method documents, their validation, the process imports of the composition,
