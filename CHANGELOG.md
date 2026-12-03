@@ -6,6 +6,8 @@ semantic versioning.
 
 ## [Unreleased]
 
+## [0.15.0] — 2026-12-03: process and method documents
+
 A breaking change for Go consumers, none for a model without the new documents: the authoring contract is
 `engineering-model.authoring.v10`. The new rules fire only on the new opt-in documents, so they need no rollout.
 
