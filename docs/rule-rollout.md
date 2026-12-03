@@ -33,10 +33,10 @@ convention a release follows.
 `off` is for a rule that is merged but not ready to report; it has the same one-minor limit as `warn`.
 
 A release may keep a rule at its maturity for one more minor release only with a recorded decision that says why, and
-it sets `Since` to that release, so the next release still has to promote it. v0.14 does so for the five rules of v0.13
-(ADR-EMG-261, proposed): their findings need acceptance records that only the owners of the projects can write, and
-the projects that consume the engine (the engineering-flow check tool and engineering-tool) move to v0.14 with the Kani
-evidence first.
+it sets `Since` to that release, so the next release still has to promote it. v0.14 did so for the five rules of v0.13
+(ADR-EMG-261, accepted): their findings need acceptance records that only the owners of the projects can write, and
+the projects that consume the engine (the engineering-flow check tool and engineering-tool) moved to v0.14 with the Kani
+evidence first. v0.15 promotes them as that decision says.
 
 ## What the tests hold
 
@@ -72,22 +72,25 @@ evidence first.
   in `enghealth check` (with a health block) until an accepted `health.policyDecision` records it.
 - An entry that no longer matches a finding is `lifecycle.poam_defers_unused` and an expired item is
   `lifecycle.poam_overdue`, both errors: the set only shrinks. An entry that names a rule (a code pattern, no `path`
-  or `ref`) is `lifecycle.poam_defers_pattern`: at `warn` in v0.13 and v0.14 it still defers as before (tier-keyed codes and
-  warnings it covers) and is a warning; planned for v0.15 it defers nothing and is an error. An item with defers and no `dueDate` or no `reason` is `lifecycle.poam_defers_undated` or
-  `lifecycle.poam_defers_unreasoned` (at `warn` in v0.13 and v0.14, errors planned for v0.15).
-- The rules at `warn` in v0.13, kept at `warn` through v0.14 (ADR-EMG-261), are `lifecycle.poam_defers_undated`, `lifecycle.poam_defers_unreasoned`,
-  `lifecycle.poam_defers_pattern` (a code pattern or code-wide defers entry of ADR-EMG-033; engineering-flow's
-  `tier.mjs debt` writes one for a group without paths and has to write one located entry per finding by v0.15),
-  `decision.acceptance_unrecorded` (an accepted `DEC-TIER-*` or `DEC-INFO-CLASS` decision without a complete
-  `acceptedBy`; `enforce-new` planned for v0.15) and `acceptance.independence_missing` (an accepted risk or threat
-  scenario whose `acceptedBy` has no `independence`; `enforce-new` planned for v0.15). A requirement that tightens an
+  or `ref`) is `lifecycle.poam_defers_pattern`: at `warn` in v0.13 and v0.14 it still deferred as before (tier-keyed codes and
+  warnings it covers) and was a warning; from v0.15 it defers nothing and is an error. An item with defers and no `dueDate` or no `reason` is `lifecycle.poam_defers_undated` or
+  `lifecycle.poam_defers_unreasoned` (at `warn` in v0.13 and v0.14, errors at every tier from v0.15).
+- The rules at `warn` in v0.13, kept at `warn` through v0.14 (ADR-EMG-261) and promoted in v0.15, are
+  `lifecycle.poam_defers_undated`, `lifecycle.poam_defers_unreasoned`, `lifecycle.poam_defers_pattern` (a code pattern
+  or code-wide defers entry of ADR-EMG-033; engineering-flow's `tier.mjs debt` has to write one located entry per
+  finding), which are gate codes and went from `warn` to `enforce` (they left the table and are listed in
+  `testdata/enforced-codes.txt`), `decision.acceptance_unrecorded` (an accepted `DEC-TIER-*` or `DEC-INFO-CLASS`
+  decision without a complete `acceptedBy`; `enforce-new` from v0.15) and `acceptance.independence_missing` (an
+  accepted risk or threat scenario whose `acceptedBy` has no `independence`; `enforce-new` from v0.15). A requirement that tightens an
   existing rank-0 code is a new code in rollout instead (`acceptance.independence_missing` beside
   `risk.acceptance_unrecorded`, ADR-EMG-230): a rank-0 code cannot be staged or deferred.
 - The rules new at `warn` in v0.14 are the nine Kani proof rules (ADR-EMG-252, docs/kani-proofs.md):
   `verification.proof_unrecorded`, `verification.proof_stale`, `verification.proof_failed`, `verification.proof_missing`,
   `verification.proof_vacuous`, `verification.proof_unbounded`, `verification.proof_stub_unreasoned`,
-  `verification.proof_unsafe_unproved` and `verification.proof_contract_unchecked`; `enforce-new` is planned for v0.15.
-  A finding that exists before the promotion is accepted with a located defers entry like any other.
+  `verification.proof_unsafe_unproved` and `verification.proof_contract_unchecked`; they are at `enforce-new` from v0.15.
+  A finding that existed before the promotion is accepted with a located defers entry like any other.
+- The rules at `enforce-new` in v0.15 (the two acceptance rules and the nine Kani proof rules) are planned to be
+  enforced in v0.16; from then a defers entry defers their findings only where they are tier keyed or warnings.
 - The rules of the process and method documents (`process.*`, `method.*`, ADR-EMG-264, docs/process.md) fire only on
   `documents.process` and `documents.method`, which a model opts into, so they are opt-in codes and ship enforced.
 - The value checks of a field that is new in the release (the `independence` and `revision` of `acceptedBy`, an
@@ -97,5 +100,6 @@ evidence first.
   dependency is immutable, so a dependency manifest that names one path per kind is read as a list of that path
   permanently (composition from a registry or the module cache, git revisions; REQ-EMG-243). A dependency checkout that a
   workspace replacement provides is not published and must write lists (REQ-EMG-248).
-- Every validation result applies the table: `Bundle` reports a rule at `warn` as a warning, so an exporter that gates on
-  it does not fail on a rule in rollout (REQ-EMG-249).
+- Every validation result applies the table: `Bundle` reports a rule at `warn` as a warning and a finding of a rule at
+  `enforce-new` that a located defers entry of an open item of the tier defers as a deferred warning, so an exporter that
+  gates on it does not fail on a rule in rollout or on a finding the model check accepts (REQ-EMG-249).

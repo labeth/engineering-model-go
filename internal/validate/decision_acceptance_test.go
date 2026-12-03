@@ -29,7 +29,8 @@ func decision(id, status string, rec *model.AcceptanceRecord) model.Decision {
 // An accepted DEC-TIER-* or DEC-INFO-CLASS decision without a complete
 // acceptedBy is decision.acceptance_unrecorded at its acceptedBy, naming the
 // missing parts: an error, the severity of the rule, which Bundle and the
-// tier policy cap at a warning while the rule is at warn (v0.13) and
+// tier policy cap at a warning while the rule is at warn (v0.13 and v0.14),
+// an error at enforce-new since v0.15, and
 // lifecycle.raise keeps an error. A proposed tier decision, another accepted decision and a tier
 // decision with a complete record are not reported.
 // Mutation: dropping the DEC-INFO-CLASS case misses decisions[2]; dropping
@@ -48,6 +49,8 @@ func TestAcceptedTierAndInformationClassDecisionsNeedAcceptedBy(t *testing.T) {
 		decision("DEC-TIER-PRODUCT", "accepted", ownerRecord()),
 		decision("DEC-TIER-PROTOTYPE", "accepted", partial),
 	)
+	assertAllAtEnforceNew(t, behaviorDiags(b, "decision.acceptance_unrecorded"))
+	stagedAtWarn(t, "decision.acceptance_unrecorded")
 	got := behaviorDiags(b, "decision.acceptance_unrecorded")
 	if want := "decisions[1].acceptedBy,decisions[2].acceptedBy,decisions[6].acceptedBy"; pathList(got) != want {
 		t.Fatalf("decision.acceptance_unrecorded paths = %v, want %s (%+v)", pathList(got), want, got)
@@ -66,8 +69,9 @@ func TestAcceptedTierAndInformationClassDecisionsNeedAcceptedBy(t *testing.T) {
 // An accepted risk whose record has no independence is the error
 // acceptance.independence_missing at its acceptedBy.independence, not
 // risk.acceptance_unrecorded (whose rank-0 error it would make of every
-// accepted risk of an existing model): a rule in rollout at warn in v0.13,
-// so Bundle reports it as a warning with maturity warn. An independence
+// accepted risk of an existing model): a rule in rollout, an error at
+// enforce-new since v0.15; at warn (v0.13 and v0.14) Bundle reports it as a
+// warning with maturity warn. An independence
 // outside author and other-person and a revision that is no full git SHA are
 // model.invalid_acceptance at the field; a full SHA-1 and SHA-256 revision
 // resolve, an abbreviated one does not. Resolves agrees.
@@ -89,6 +93,8 @@ func TestAcceptanceRecordNeedsIndependenceAndAFullRevision(t *testing.T) {
 	if got := behaviorDiags(b, "risk.acceptance_unrecorded"); len(got) != 0 {
 		t.Fatalf("a record without independence is not risk.acceptance_unrecorded: %+v", got)
 	}
+	expect(t, behaviorDiags(b, "acceptance.independence_missing")).one(SeverityError, "authoredArchitecture.risks[0].acceptedBy.independence", "RISK-NO-IND")
+	stagedAtWarn(t, "acceptance.independence_missing")
 	missing := behaviorDiags(b, "acceptance.independence_missing")
 	expect(t, missing).one(SeverityWarning, "authoredArchitecture.risks[0].acceptedBy.independence", "RISK-NO-IND", "author", "other-person")
 	assertRolledOutAtWarn(t, missing[0])
@@ -105,6 +111,20 @@ func TestAcceptanceRecordNeedsIndependenceAndAFullRevision(t *testing.T) {
 	}{{noIndependence, false}, {badValues, false}, {sha1, true}, {sha256, true}} {
 		if got := refs.Resolves(model.Risk{AcceptedBy: c.rec}); got != c.want {
 			t.Fatalf("Resolves(%+v) = %v, want %v", c.rec, got, c.want)
+		}
+	}
+}
+
+// assertAllAtEnforceNew checks that every finding is an error at
+// enforce-new, the maturity of the acceptance rules since v0.15.
+func assertAllAtEnforceNew(t *testing.T, diags []Diagnostic) {
+	t.Helper()
+	if len(diags) == 0 {
+		t.Fatal("no finding at enforce-new")
+	}
+	for _, d := range diags {
+		if d.Severity != SeverityError || d.Maturity != string(MaturityEnforceNew) {
+			t.Fatalf("must be an error at enforce-new since v0.15: %+v", d)
 		}
 	}
 }
@@ -133,7 +153,7 @@ func assertRolledOutAtWarn(t *testing.T, diag Diagnostic) {
 	t.Helper()
 	for _, tier := range model.Tiers {
 		if d := severityAt(t, tierBundle(tier), diag); d.Severity != SeverityWarning || d.Maturity != string(MaturityWarn) {
-			t.Fatalf("%s must be a warning at maturity warn at %s in v0.13: %+v", diag.Code, tier, d)
+			t.Fatalf("%s must be a warning at maturity warn at %s while at warn: %+v", diag.Code, tier, d)
 		}
 	}
 	raisedBundle := tierBundle(model.TierOperational)

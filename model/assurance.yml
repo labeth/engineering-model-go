@@ -319,6 +319,19 @@ assurance:
       ref: REQ-EMG-273
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-274
+  - id: POAM-DECISION-ACCEPTANCE-2026-12-03
+    riskRef: RISK-TRACEABILITY-DRIFT
+    milestone: tier:operational
+    dueDate: '2027-01-31'
+    reason: 'v0.15 promotes decision.acceptance_unrecorded to enforce-new (ADR-EMG-261). DEC-TIER-OPERATIONAL records the owner''s acceptance of 2026-11-13 in its context but has no acceptedBy, and only the owner records an acceptance (an agent never does, ADR-EMG-238); ADR-EMG-261 names this located defers entry as the way the repository stays green until the owner adds the record.'
+    status: planned
+    responsibleRole: ACT-ARCHITECTURE-AUTHOR
+    artifacts:
+    - path: model/decisions.yml
+      description: 'DEC-TIER-OPERATIONAL without acceptedBy; the item is done when the owner records acceptedBy (actor, date, statement, independence) and the entry then matches nothing (lifecycle.poam_defers_unused).'
+    defers:
+    - code: decision.acceptance_unrecorded
+      ref: DEC-TIER-OPERATIONAL
   - id: POAM-TIER-OPERATIONAL-01
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational

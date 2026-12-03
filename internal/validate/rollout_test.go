@@ -197,13 +197,14 @@ func TestAuthoringRulesListTheRollouts(t *testing.T) {
 	for _, r := range AuthoringRules().RuleRollouts {
 		codes = append(codes, r.Code+"="+string(r.Maturity))
 	}
-	if got := strings.Join(codes, ","); got != "acceptance.independence_missing=warn,decision.acceptance_unrecorded=warn,lifecycle.poam_defers_pattern=warn,lifecycle.poam_defers_undated=warn,lifecycle.poam_defers_unreasoned=warn,verification.proof_contract_unchecked=warn,verification.proof_failed=warn,verification.proof_missing=warn,verification.proof_stale=warn,verification.proof_stub_unreasoned=warn,verification.proof_unbounded=warn,verification.proof_unrecorded=warn,verification.proof_unsafe_unproved=warn,verification.proof_vacuous=warn" {
+	if got := strings.Join(codes, ","); got != "acceptance.independence_missing=enforce-new,decision.acceptance_unrecorded=enforce-new,verification.proof_contract_unchecked=enforce-new,verification.proof_failed=enforce-new,verification.proof_missing=enforce-new,verification.proof_stale=enforce-new,verification.proof_stub_unreasoned=enforce-new,verification.proof_unbounded=enforce-new,verification.proof_unrecorded=enforce-new,verification.proof_unsafe_unproved=enforce-new,verification.proof_vacuous=enforce-new" {
 		t.Fatalf("AuthoringRules().RuleRollouts = %s", got)
 	}
 }
 
 // stagedCodes are the rules a POA&M item with a code-wide entry, no dueDate
-// and no reason trips, all in rollout at warn in v0.13.
+// and no reason trips, in rollout at warn in v0.13 and v0.14 and enforced
+// since v0.15.
 var stagedCodes = []string{"lifecycle.poam_defers_undated", "lifecycle.poam_defers_unreasoned", patternDefersCode}
 
 // stagedBundle is a model with one open item that trips stagedCodes.
@@ -223,6 +224,7 @@ func stagedBundle() model.Bundle {
 // TRLC-LINKS: REQ-EMG-249, REQ-EMG-220
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func TestBundleReportsRulesInRolloutAtTheirMaturity(t *testing.T) {
+	stagedAtWarn(t, stagedCodes...)
 	for _, code := range stagedCodes {
 		requireOneAt(t, codesOf(Bundle(stagedBundle()), code), Diagnostic{Code: code, Severity: SeverityWarning, Maturity: "warn"})
 	}
@@ -236,6 +238,40 @@ func TestBundleReportsRulesInRolloutAtTheirMaturity(t *testing.T) {
 	for _, code := range stagedCodes[1:] {
 		requireOneAt(t, codesOf(diags, code), Diagnostic{Code: code, Severity: SeverityError})
 	}
+}
+
+// Bundle applies the deferred set of a rule at enforce-new as the tier policy
+// does, so an exporter that gates on Bundle does not fail on a finding the
+// model check accepts: an accepted tier decision without acceptedBy is a
+// decision.acceptance_unrecorded error at enforce-new, a deferred warning
+// naming the item when an open item of the tier defers it at its path, and an
+// error again when lifecycle.raise names the code or the item is overdue.
+// Mutation: dropping the applyDefer call of withRolloutMaturity leaves the
+// deferred finding an error and fails this test.
+// TRLC-LINKS: REQ-EMG-249, REQ-EMG-221
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func TestBundleDefersAFindingOfARuleAtEnforceNew(t *testing.T) {
+	pinAsOf(t, "2026-12-03")
+	const code = "decision.acceptance_unrecorded"
+	b := completeBundleAt(model.TierProduct)
+	b.Architecture.Decisions[0].AcceptedBy = nil
+	requireOneAt(t, codesOf(Bundle(b), code), Diagnostic{Code: code, Severity: SeverityError, Maturity: "enforce-new"})
+	b.Architecture.AuthoredArchitecture.Risks = []model.Risk{{ID: "RISK-A", Title: "existing findings"}}
+	b.Architecture.AuthoredArchitecture.POAMItems = []model.POAMItem{{ID: "POAM-A", RiskRef: "RISK-A", Milestone: "tier:product",
+		DueDate: "2027-01-31", Status: "planned", Reason: "the owner records the acceptance",
+		Defers: []model.POAMDefer{{Code: code, Path: "decisions[0].acceptedBy"}}}}
+	got := codesOf(Bundle(b), code)
+	requireOneAt(t, got, Diagnostic{Code: code, Severity: SeverityWarning, Maturity: "enforce-new"})
+	if len(got) == 1 && (!got[0].Deferred || got[0].PoamRef != "POAM-A") {
+		t.Errorf("deferred finding: %+v, want deferred by POAM-A", got[0])
+	}
+	requireOneAt(t, codesOf(ApplyTierPolicy(b, Bundle(b)), code), Diagnostic{Code: code, Severity: SeverityWarning, Maturity: "enforce-new"})
+	raisedBundle := b
+	raisedBundle.Manifest.Lifecycle = &model.ManifestLifecycle{Tier: b.Manifest.Lifecycle.Tier, Bundles: b.Manifest.Lifecycle.Bundles,
+		TierDecision: b.Manifest.Lifecycle.TierDecision, Raise: []string{code}}
+	requireOneAt(t, codesOf(Bundle(raisedBundle), code), Diagnostic{Code: code, Severity: SeverityError, Maturity: "enforce-new"})
+	pinAsOf(t, "2027-02-01")
+	requireOneAt(t, codesOf(Bundle(b), code), Diagnostic{Code: code, Severity: SeverityError, Maturity: "enforce-new"})
 }
 
 // requireOneAt fails unless got is one finding with the code, severity and

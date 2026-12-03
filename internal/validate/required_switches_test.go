@@ -22,7 +22,7 @@ import (
 
 // completeBundleAt is a model with every required switch written, at the
 // tier: a lifecycle {tier, bundles [foundation], tierDecision} with an
-// accepted DEC-TIER-<TIER> decision whose Tier: and Bundles: lines agree,
+// accepted DEC-TIER-<TIER> decision with an acceptedBy record whose Tier: and Bundles: lines agree,
 // requirementLinks strict, lintRun.mode strict, schemaVersion 3, a model
 // id, a health block, and one derived requirement so that the strict link
 // rules are met. It has no error.
@@ -30,7 +30,9 @@ func completeBundleAt(tier string) model.Bundle {
 	b := behaviorTestBundle(nil, nil)
 	id := "DEC-TIER-" + strings.ToUpper(tier)
 	b.Manifest.Lifecycle = &model.ManifestLifecycle{Tier: tier, Bundles: []string{"foundation"}, TierDecision: id}
-	b.Architecture.Decisions = []model.Decision{tierDecision(id, "accepted", "Tier: "+displayTier(tier)+"\nBundles: foundation")}
+	decision := tierDecision(id, "accepted", "Tier: "+displayTier(tier)+"\nBundles: foundation")
+	decision.AcceptedBy = &model.AcceptanceRecord{Actor: "@owner", Date: "2026-11-27", Statement: "Accepted.", Independence: model.IndependenceAuthor}
+	b.Architecture.Decisions = []model.Decision{decision}
 	b.Manifest.RequirementLinks = model.RequirementLinksStrict
 	b.Requirements.LintRun.Mode = "strict"
 	b.Manifest.Health = &model.ManifestHealth{}

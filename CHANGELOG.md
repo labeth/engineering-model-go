@@ -8,8 +8,11 @@ semantic versioning.
 
 ## [0.15.0] — 2026-12-03: process and method documents
 
-A breaking change for Go consumers, none for a model without the new documents: the authoring contract is
-`engineering-model.authoring.v10`. The new rules fire only on the new opt-in documents, so they need no rollout.
+A breaking change for Go consumers, and for a model with findings of the rules this release promotes: the authoring
+contract is `engineering-model.authoring.v10`. The new rules fire only on the new opt-in documents, so they need no rollout.
+The fourteen rules at `warn` since v0.14 are promoted (docs/rule-rollout.md): the three POA&M gate codes are enforced, the two
+acceptance rules and the nine Kani proof rules are at `enforce-new`. Fix their findings, or defer the ones that exist with
+a located POA&M defers entry, before moving an engine pin to `v0.15.0`.
 
 ### Added
 
@@ -55,6 +58,40 @@ A breaking change for Go consumers, none for a model without the new documents: 
 - **Breaking for Go consumers:** `model.ResolveDocumentFiles` takes the module kind; the CUE manifest schema requires
   the system documents by module kind; `AuthoringContract` is `engineering-model.authoring.v10` with the process
   document kinds, publication sections and prefixes (`PROC`, `ROLE`, `ATY`, `TOOL`, `MB`, `STD`, `PH`).
+- **Breaking: the POA&M gate codes are enforced (ADR-EMG-095, ADR-EMG-261).** `lifecycle.poam_defers_undated`,
+  `lifecycle.poam_defers_unreasoned` and `lifecycle.poam_defers_pattern`, at `warn` in v0.13 and v0.14, go from `warn` to
+  `enforce` (a gate code is never deferred, so they skip `enforce-new`): they leave `RuleRollouts()` and are errors at every
+  tier. An open POA&M item with defers needs a `dueDate` and a `reason`, and **a defers entry with a code pattern
+  (`family.*`) or without a `path` or `ref` defers nothing any more**: write one entry per finding with the exact code and a
+  `path` (the `location` of the finding) or a `ref`. A model that relied on a code-wide entry sees the findings it covered
+  again.
+- **Breaking: the acceptance rules are at `enforce-new` (ADR-EMG-230, ADR-EMG-261).** `decision.acceptance_unrecorded` (an
+  accepted `DEC-TIER-*` or `DEC-INFO-CLASS` decision without a complete `acceptedBy`) and `acceptance.independence_missing`
+  (an accepted risk or threat scenario whose `acceptedBy` has no `independence`), at `warn` in v0.13 and v0.14, are errors
+  unless a located defers entry defers them (`{code: decision.acceptance_unrecorded, ref: DEC-TIER-…}`). The fix is the
+  record of the person who accepted: `acceptedBy` with `actor`, `date`, `statement` (or `decisionRef`) and `independence`;
+  an agent never writes it. `enforce` is planned for v0.16.
+- **Breaking: the nine Kani proof rules are at `enforce-new` (ADR-EMG-252).** `verification.proof_unrecorded`,
+  `verification.proof_stale`, `verification.proof_failed`, `verification.proof_missing`, `verification.proof_vacuous`,
+  `verification.proof_unbounded`, `verification.proof_stub_unreasoned`, `verification.proof_unsafe_unproved` and
+  `verification.proof_contract_unchecked`, at `warn` in v0.14, are errors at their tier severity unless a located defers
+  entry defers them (docs/kani-proofs.md). `enforce` is planned for v0.16.
+- **`Bundle` applies the deferred set of a rule at `enforce-new` (REQ-EMG-249).** A finding of a rule at `enforce-new` that an
+  exact defers entry of an open POA&M item of the project tier defers is a deferred warning naming the item in `Bundle`, as
+  in `ApplyTierPolicy`, so an exporter or generator that gates on `Bundle` (NAF, SysML, OSCAL, Structurizr, Threat Dragon)
+  no longer fails on a finding the model check accepts. Before, only the `warn` cap applied there; no engine rule was at
+  `enforce-new` until this release.
+- The examples record the acceptance of their `DEC-TIER-MVP` decisions (`acceptedBy` of `@example-owner`), so they stay
+  green under `decision.acceptance_unrecorded`.
+
+### Model
+
+- `DEC-TIER-OPERATIONAL` of this repository has no `acceptedBy`: POA&M item POAM-DECISION-ACCEPTANCE-2026-12-03 (due
+  2027-01-31) defers its `decision.acceptance_unrecorded` by `ref`, as ADR-EMG-261 states, until the owner records the
+  acceptance. ADR-EMG-261 records the promotion. The item grows the deferred set against the base revision; `enghealth check`
+  accepts it under the accepted `DEC-HEALTH-HUMAN-REVIEW-2026-12-03` that `health.policyDecision` names, whose text records
+  only POAM-HUMAN-REVIEW-2026-12-03, so the owner reviews this item with the release (or records the acceptance, which
+  removes it).
 
 ## [0.14.1] — 2026-12-02: Kani proof soundness fixes
 

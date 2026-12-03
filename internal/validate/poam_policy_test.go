@@ -140,9 +140,11 @@ func TestExactDefersOfDeferrableCodesAreAccepted(t *testing.T) {
 		t.Run("exact "+code, func(t *testing.T) { assertExactDeferAccepted(t, code) })
 	}
 	for _, c := range wildcardCases {
-		t.Run("staged "+c.pattern, func(t *testing.T) { assertWildcardStaged(t, c) })
+		t.Run("staged "+c.pattern, func(t *testing.T) {
+			stagedAtWarn(t, patternDefersCode)
+			assertWildcardStaged(t, c)
+		})
 	}
-	withoutRollout(t, patternDefersCode)
 	for _, c := range wildcardCases {
 		t.Run("wildcard "+c.pattern, func(t *testing.T) { assertWildcardNamesNothing(t, c.pattern, c.covers) })
 	}
