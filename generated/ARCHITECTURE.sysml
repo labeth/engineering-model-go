@@ -2322,6 +2322,12 @@ package 'engineering-model-go' {
     attribute 'DEC-HEALTH-HUMAN-REVIEW-2026-12-03';
 
     @EngineeringElement {
+        sourceId = "DEC-REQUIREMENT-REVIEW-2026-12-03";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'DEC-REQUIREMENT-REVIEW-2026-12-03';
+
+    @EngineeringElement {
         sourceId = "DEC-TIER-OPERATIONAL";
         conceptKind = "engineering_extension";
     }
@@ -2683,24 +2689,6 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-0275CAE75A7CE615";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-0275CAE75A7CE615';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-09AECCCB55445ACE";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-09AECCCB55445ACE';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-0EBFD6766F840BFF";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-0EBFD6766F840BFF';
-
-    @EngineeringElement {
         sourceId = "EVIDENCE-139EC30ED19D5D0E";
         conceptKind = "engineering_extension";
     }
@@ -2713,46 +2701,34 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-1F759AEA9CF11C3A';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-27757D641C9E6334";
+        sourceId = "EVIDENCE-293FB69BB64F477B";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-27757D641C9E6334';
+    attribute 'EVIDENCE-293FB69BB64F477B';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-2AC1BCD6610F9C92";
+        sourceId = "EVIDENCE-2957DE7F1E56EC89";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-2AC1BCD6610F9C92';
+    attribute 'EVIDENCE-2957DE7F1E56EC89';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-2B3051089D343BF6";
+        sourceId = "EVIDENCE-352582B4C9C07E60";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-2B3051089D343BF6';
+    attribute 'EVIDENCE-352582B4C9C07E60';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-3A140DDE8A704D92";
+        sourceId = "EVIDENCE-4B6121F6C8972925";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-3A140DDE8A704D92';
+    attribute 'EVIDENCE-4B6121F6C8972925';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-3C1D9DA947950D64";
+        sourceId = "EVIDENCE-4BC262F62AA63FD9";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-3C1D9DA947950D64';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-483F9D4913336708";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-483F9D4913336708';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-4B85FC6FAE60C3C3";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-4B85FC6FAE60C3C3';
+    attribute 'EVIDENCE-4BC262F62AA63FD9';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-50D15D4C9AB1DB2D";
@@ -2767,10 +2743,22 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-5737A7EFE782046F';
 
     @EngineeringElement {
+        sourceId = "EVIDENCE-57A771453E41DA3B";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-57A771453E41DA3B';
+
+    @EngineeringElement {
         sourceId = "EVIDENCE-6928AC0C3411FE08";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-6928AC0C3411FE08';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-6C0D1E3BC683BF0D";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-6C0D1E3BC683BF0D';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-73A27A3950E0B1C9";
@@ -2779,22 +2767,28 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-73A27A3950E0B1C9';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-84F72C57A3A90F67";
+        sourceId = "EVIDENCE-73E5E7DD3D07E878";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-84F72C57A3A90F67';
+    attribute 'EVIDENCE-73E5E7DD3D07E878';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-871E69BE03021876";
+        sourceId = "EVIDENCE-77693D85D00A4A11";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-871E69BE03021876';
+    attribute 'EVIDENCE-77693D85D00A4A11';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-91882E40ED30648D";
+        sourceId = "EVIDENCE-7F874ED4AAF1747B";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-91882E40ED30648D';
+    attribute 'EVIDENCE-7F874ED4AAF1747B';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-80D015DEA130F327";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-80D015DEA130F327';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-95186CA263D4A74D";
@@ -2803,34 +2797,40 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-95186CA263D4A74D';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-A29C09045E16B7E5";
+        sourceId = "EVIDENCE-A112C15516256FD2";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-A29C09045E16B7E5';
+    attribute 'EVIDENCE-A112C15516256FD2';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-AE516F165850C103";
+        sourceId = "EVIDENCE-A2C667F46CF84D9A";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-AE516F165850C103';
+    attribute 'EVIDENCE-A2C667F46CF84D9A';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-BD5BC2B3A7DF782E";
+        sourceId = "EVIDENCE-A66D739A2B8A543B";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-BD5BC2B3A7DF782E';
+    attribute 'EVIDENCE-A66D739A2B8A543B';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-BED8023FBDE98D71";
+        sourceId = "EVIDENCE-AB689EA6D0EE6100";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-BED8023FBDE98D71';
+    attribute 'EVIDENCE-AB689EA6D0EE6100';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-C501CE23FE0B02C7";
+        sourceId = "EVIDENCE-AE0699900D7D8B5A";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-C501CE23FE0B02C7';
+    attribute 'EVIDENCE-AE0699900D7D8B5A';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-BFF478FEB3416A6D";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-BFF478FEB3416A6D';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-D1A0C0EF613B1206";
@@ -2839,22 +2839,16 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-D1A0C0EF613B1206';
 
     @EngineeringElement {
+        sourceId = "EVIDENCE-DBD83E2FAAEC2315";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-DBD83E2FAAEC2315';
+
+    @EngineeringElement {
         sourceId = "EVIDENCE-E4E9DF285AEBDD56";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-E4E9DF285AEBDD56';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-E6CB2DF0456F688B";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-E6CB2DF0456F688B';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-E940CE8737552893";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-E940CE8737552893';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-EF5710F27BBD8EC7";
@@ -2863,10 +2857,16 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-EF5710F27BBD8EC7';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-FDBA45A964868706";
+        sourceId = "EVIDENCE-F2DA31389548B713";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-FDBA45A964868706';
+    attribute 'EVIDENCE-F2DA31389548B713';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-F4587706FC5E4ABA";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-F4587706FC5E4ABA';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-FEACEF702B8F0028";
@@ -4018,12 +4018,6 @@ package 'engineering-model-go' {
         conceptKind = "engineering_extension";
     }
     attribute 'POAM-CONSISTENCY-MODEL-ONLY';
-
-    @EngineeringElement {
-        sourceId = "POAM-DECISION-ACCEPTANCE-2026-12-03";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'POAM-DECISION-ACCEPTANCE-2026-12-03';
 
     @EngineeringElement {
         sourceId = "POAM-HUMAN-REVIEW-2026-11-27";

@@ -991,6 +991,10 @@ Architecture decision records are generated separately and linked here as a comp
 |The requirements of the process and method documents stay implemented, deferred by one POA&M item, until a person reviews them
 |accepted
 |2026-12-03
+|xref:DECISIONS.adoc#DEC-REQUIREMENT-REVIEW-2026-12-03[DEC-REQUIREMENT-REVIEW-2026-12-03]
+|The owner reviewed and approved the clean batches of the requirement review pack of 2026-12-03
+|accepted
+|2026-12-03
 |xref:DECISIONS.adoc#DEC-TIER-OPERATIONAL[DEC-TIER-OPERATIONAL]
 |engineering-model-go runs at the operational tier with the foundation bundle
 |accepted

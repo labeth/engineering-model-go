@@ -3400,11 +3400,35 @@ health.policyDecision of engmod.yml names it, which records the growth of the de
 - Until the owner accepts this decision and engmod.yml names it in health.policyDecision, enghealth check against a base without the item fails with health.policy_weakened (the model check itself passes); an agent does not accept it.
 - Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.
 
+[[DEC-REQUIREMENT-REVIEW-2026-12-03]]
+== DEC-REQUIREMENT-REVIEW-2026-12-03: The owner reviewed and approved the clean batches of the requirement review pack of 2026-12-03
+
+Status:: accepted
+Date:: 2026-12-03
+Accepted by:: @labeth, on 2026-12-03, role owner, independence author
+Acceptance statement:: Accepted by the repository owner.
+
+=== Context
+
+An AI review of every requirement held by POAM-HUMAN-REVIEW-2026-11-27, POAM-HUMAN-REVIEW-2026-12-01 and POAM-HUMAN-REVIEW-2026-12-03 sorted them into approve, approve with note and fix first (the review pack of 2026-12-03; an AI review is no person's review). The owner approved every requirement the pack marks approve.
+
+=== Decision
+
+The requirements marked approve that were proposed are approved: none.
+The requirements marked approve that were already implemented are reviewed by the owner; their status changes only when a recorded run on the final tree verifies them: REQ-EMG-213, REQ-EMG-214, REQ-EMG-220, REQ-EMG-221, REQ-EMG-230, REQ-EMG-232, REQ-EMG-233, REQ-EMG-234, REQ-EMG-235, REQ-EMG-236, REQ-EMG-238, REQ-EMG-239, REQ-EMG-240, REQ-EMG-241, REQ-EMG-242, REQ-EMG-243, REQ-EMG-244, REQ-EMG-245, REQ-EMG-247, REQ-EMG-248, REQ-EMG-249, REQ-EMG-250, REQ-EMG-251, REQ-EMG-253, REQ-EMG-254, REQ-EMG-255, REQ-EMG-256, REQ-EMG-257, REQ-EMG-259, REQ-EMG-261, REQ-EMG-262, REQ-EMG-263, REQ-EMG-265, REQ-EMG-266, REQ-EMG-267, REQ-EMG-268, REQ-EMG-269, REQ-EMG-270, REQ-EMG-271, REQ-EMG-272, REQ-EMG-273.
+
+=== Consequences
+
+- The lifecycle.requirement_unapproved defers of the approved requirements are removed from POAM-HUMAN-REVIEW-2026-11-27, POAM-HUMAN-REVIEW-2026-12-01 and POAM-HUMAN-REVIEW-2026-12-03; their lifecycle.requirement_unverified defers stay until a recorded run verifies them.
+- Requirements marked approve with note or fix first are not changed by this decision.
+
 [[DEC-TIER-OPERATIONAL]]
 == DEC-TIER-OPERATIONAL: engineering-model-go runs at the operational tier with the foundation bundle
 
 Status:: accepted
 Date:: 2026-11-12
+Accepted by:: @labeth, on 2026-11-13, role owner, independence author
+Acceptance statement:: Accepted by the repository owner.
 
 === Context
 

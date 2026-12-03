@@ -6,6 +6,10 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Model
+
+- `DEC-TIER-OPERATIONAL` records the repository owner's acceptance of 2026-11-13 (`acceptedBy`), so POA&M item POAM-DECISION-ACCEPTANCE-2026-12-03 is removed; the owner reviewed the 41 requirements the review of 2026-12-03 marked clean (DEC-REQUIREMENT-REVIEW-2026-12-03).
+
 ## [0.15.0] — 2026-12-03: process and method documents
 
 A breaking change for Go consumers, and for a model with findings of the rules this release promotes: the authoring
