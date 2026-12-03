@@ -640,6 +640,28 @@ design:
       traceability:
         title: Allocation Trace Traceability
         narrative: Rolls up requirement status as implemented, verified, delegated, or orphan, and flags untraceable delegations.
+  - id: FU-PROCESS-EXPORTER
+    group: FG-TRACEABILITY-COMPLIANCE
+    views:
+      architecture_intent:
+        title: Process Exporter Intent
+        narrative: Composes the process and method documents of a module and its dependencies into one process projection with
+          canonical references, the coverage of each standard and the Gemara mapping documents of the standards mappings.
+      communication:
+        title: Process Exporter Communication
+        narrative: Reads the composition the system composition resolves and writes the projection JSON, the coverage JSON and
+          one Gemara mapping document per standard.
+      deployment:
+        title: Process Exporter Deployment
+        narrative: Executed via engprocess, the Go API and the MCP process tools; engws release-check runs its flow version check.
+      security:
+        title: Process Exporter Security
+        narrative: Exposes only what the selected publications of each dependency make visible and holds definitions only, no
+          run of a flow and no measurement.
+      traceability:
+        title: Process Exporter Traceability
+        narrative: Carries every standards mapping of a step or a method binding to its clause, with relation, evidence and
+          confirmation, into the coverage and the Gemara mapping documents.
   - id: FU-GEMARA-EXPORTER
     group: FG-TRACEABILITY-COMPLIANCE
     views:

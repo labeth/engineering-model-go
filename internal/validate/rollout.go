@@ -44,34 +44,28 @@ type RuleRollout struct {
 // TestEveryNewRuleStartsInRollout). A rule it does not list is enforced. Tests
 // swap it.
 var engineRollouts = []RuleRollout{
-	{Code: "lifecycle.poam_defers_undated", Maturity: MaturityWarn, Since: "v0.14",
-		Note: "a POA&M item with defers and no dueDate; at warn since v0.13, extended through v0.14 (ADR-EMG-261); an error at every tier planned for v0.15 (warn goes to enforce: a gate code is never deferred)"},
-	{Code: "lifecycle.poam_defers_unreasoned", Maturity: MaturityWarn, Since: "v0.14",
-		Note: "a POA&M item with defers and no reason; at warn since v0.13, extended through v0.14 (ADR-EMG-261); an error at every tier planned for v0.15 (warn goes to enforce: a gate code is never deferred)"},
-	{Code: "lifecycle.poam_defers_pattern", Maturity: MaturityWarn, Since: "v0.14",
-		Note: "a defers entry with a code pattern (family.*) or without a path or ref (ADR-EMG-033); honoured as before while at warn (since v0.13, extended through v0.14, ADR-EMG-261); planned for v0.15 enforced: it defers nothing and is an error at every tier (a gate code is never deferred)"},
-	{Code: "acceptance.independence_missing", Maturity: MaturityWarn, Since: "v0.14",
-		Note: "an accepted risk or threat scenario whose acceptedBy has no independence (ADR-EMG-230, REQ-EMG-238); a warning since v0.13, extended through v0.14 (ADR-EMG-261); an error at enforce-new planned for v0.15"},
-	{Code: "decision.acceptance_unrecorded", Maturity: MaturityWarn, Since: "v0.14",
-		Note: "an accepted DEC-TIER-* or DEC-INFO-CLASS decision without a complete acceptedBy (ADR-EMG-230); a warning since v0.13, extended through v0.14 (ADR-EMG-261); an error at enforce-new planned for v0.15"},
-	{Code: "verification.proof_missing", Maturity: MaturityWarn, Since: "v0.14",
-		Note: "a requirement with analysis realized in Rust that no Kani harness links, whether or not a machine invariant lists it (ADR-EMG-252); enforce-new planned for v0.15"},
-	{Code: "verification.proof_unrecorded", Maturity: MaturityWarn, Since: "v0.14",
-		Note: "a Kani harness without a row in generated/kani/results.json (ADR-EMG-252); enforce-new planned for v0.15"},
-	{Code: "verification.proof_stale", Maturity: MaturityWarn, Since: "v0.14",
-		Note: "a recorded Kani run of other crate sources than the current ones (ADR-EMG-252); enforce-new planned for v0.15"},
-	{Code: "verification.proof_failed", Maturity: MaturityWarn, Since: "v0.14",
-		Note: "a Kani harness whose current recorded run failed (ADR-EMG-252); enforce-new planned for v0.15 (the requirement already fails as verification.failed)"},
-	{Code: "verification.proof_vacuous", Maturity: MaturityWarn, Since: "v0.14",
-		Note: "a Kani harness with no assertion or cover, or whose recorded run has unreachable own assertions or unsatisfiable covers (ADR-EMG-252); enforce-new planned for v0.15"},
-	{Code: "verification.proof_unbounded", Maturity: MaturityWarn, Since: "v0.14",
-		Note: "a Kani harness that runs a loop without #[kani::unwind] or a recorded unwind bound (ADR-EMG-252); enforce-new planned for v0.15"},
-	{Code: "verification.proof_stub_unreasoned", Maturity: MaturityWarn, Since: "v0.14",
-		Note: "a #[kani::stub] without a comment that says why it is sound (ADR-EMG-252); enforce-new planned for v0.15"},
-	{Code: "verification.proof_unsafe_unproved", Maturity: MaturityWarn, Since: "v0.14",
-		Note: "an unsafe fn of a crate with harnesses that no harness reaches and no proof_for_contract names (ADR-EMG-252); enforce-new planned for v0.15"},
-	{Code: "verification.proof_contract_unchecked", Maturity: MaturityWarn, Since: "v0.14",
-		Note: "a function with Kani contracts that no proof_for_contract harness checks (ADR-EMG-252); enforce-new planned for v0.15"},
+	{Code: "acceptance.independence_missing", Maturity: MaturityEnforceNew, Since: "v0.15",
+		Note: "an accepted risk or threat scenario whose acceptedBy has no independence (ADR-EMG-230, REQ-EMG-238); a warning in v0.13 and v0.14 (ADR-EMG-261), an error at enforce-new from v0.15 unless a located defers entry defers it; enforce planned for v0.16"},
+	{Code: "decision.acceptance_unrecorded", Maturity: MaturityEnforceNew, Since: "v0.15",
+		Note: "an accepted DEC-TIER-* or DEC-INFO-CLASS decision without a complete acceptedBy (ADR-EMG-230); a warning in v0.13 and v0.14 (ADR-EMG-261), an error at enforce-new from v0.15 unless a located defers entry defers it; enforce planned for v0.16"},
+	{Code: "verification.proof_missing", Maturity: MaturityEnforceNew, Since: "v0.15",
+		Note: "a requirement with analysis realized in Rust that no Kani harness links, whether or not a machine invariant lists it (ADR-EMG-252); a warning in v0.14, enforce-new from v0.15; enforce planned for v0.16"},
+	{Code: "verification.proof_unrecorded", Maturity: MaturityEnforceNew, Since: "v0.15",
+		Note: "a Kani harness without a row in generated/kani/results.json (ADR-EMG-252); a warning in v0.14, enforce-new from v0.15; enforce planned for v0.16"},
+	{Code: "verification.proof_stale", Maturity: MaturityEnforceNew, Since: "v0.15",
+		Note: "a recorded Kani run of other crate sources than the current ones (ADR-EMG-252); a warning in v0.14, enforce-new from v0.15; enforce planned for v0.16"},
+	{Code: "verification.proof_failed", Maturity: MaturityEnforceNew, Since: "v0.15",
+		Note: "a Kani harness whose current recorded run failed (ADR-EMG-252); a warning in v0.14, enforce-new from v0.15 (the requirement already fails as verification.failed); enforce planned for v0.16"},
+	{Code: "verification.proof_vacuous", Maturity: MaturityEnforceNew, Since: "v0.15",
+		Note: "a Kani harness with no assertion or cover, or whose recorded run has unreachable own assertions or unsatisfiable covers (ADR-EMG-252); a warning in v0.14, enforce-new from v0.15; enforce planned for v0.16"},
+	{Code: "verification.proof_unbounded", Maturity: MaturityEnforceNew, Since: "v0.15",
+		Note: "a Kani harness that runs a loop without #[kani::unwind] or a recorded unwind bound (ADR-EMG-252); a warning in v0.14, enforce-new from v0.15; enforce planned for v0.16"},
+	{Code: "verification.proof_stub_unreasoned", Maturity: MaturityEnforceNew, Since: "v0.15",
+		Note: "a #[kani::stub] without a comment that says why it is sound (ADR-EMG-252); a warning in v0.14, enforce-new from v0.15; enforce planned for v0.16"},
+	{Code: "verification.proof_unsafe_unproved", Maturity: MaturityEnforceNew, Since: "v0.15",
+		Note: "an unsafe fn of a crate with harnesses that no harness reaches and no proof_for_contract names (ADR-EMG-252); a warning in v0.14, enforce-new from v0.15; enforce planned for v0.16"},
+	{Code: "verification.proof_contract_unchecked", Maturity: MaturityEnforceNew, Since: "v0.15",
+		Note: "a function with Kani contracts that no proof_for_contract harness checks (ADR-EMG-252); a warning in v0.14, enforce-new from v0.15; enforce planned for v0.16"},
 }
 
 // RuleRollouts returns the engine rollout table, sorted by code.
@@ -97,27 +91,43 @@ func rolloutIndex(extra []RuleRollout) map[string]RuleRollout {
 }
 
 // withRolloutMaturity applies the maturity of the engine rules in rollout to
-// the diagnostics of Bundle: a rule that is off reports nothing and an error
-// of a rule at warn is a warning unless lifecycle.raise names it, so every
-// entry point that gates on Bundle (an exporter, a generator) sees a rule in
-// rollout as ApplyTierPolicy shows it; each rule is emitted at its own
-// severity and the table alone stages it (REQ-EMG-249). ApplyTierPolicy
-// applies the same maturity again, which changes nothing.
-// TRLC-LINKS: REQ-EMG-220, REQ-EMG-249
+// the diagnostics of Bundle: a rule that is off reports nothing, an error of a
+// rule at warn is a warning unless lifecycle.raise names it, and a finding of
+// a rule at enforce-new that an open POA&M item of the project tier defers
+// (its exact defers entries) is a deferred warning unless lifecycle.raise
+// names it, so every entry point that gates on Bundle (an exporter, a
+// generator) sees a rule in rollout as ApplyTierPolicy shows it; each rule is
+// emitted at its own severity and the table alone stages it (REQ-EMG-249).
+// ApplyTierPolicy applies the same maturity and defer again, which changes
+// nothing.
+// TRLC-LINKS: REQ-EMG-220, REQ-EMG-221, REQ-EMG-249
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func withRolloutMaturity(b model.Bundle, diags []Diagnostic) []Diagnostic {
-	rules := rolloutIndex(nil)
-	run := &tierPolicyRun{b: b, match: newDeferMatcher(b, rules), rules: rules}
+	run := newTierPolicyRun(b, policyOptions{asOf: AsOf()})
 	out := make([]Diagnostic, 0, len(diags))
 	for _, d := range diags {
-		rule := rules[d.Code]
+		rule := run.rules[d.Code]
 		if rule.Maturity == MaturityOff {
 			continue
+		}
+		if run.defersInBundle(d, rule) {
+			run.applyDefer(&d, rule)
 		}
 		run.applyMaturity(&d, rule)
 		out = append(out, d)
 	}
 	return out
+}
+
+// defersInBundle reports whether Bundle applies the deferred set to a
+// finding: its rule is at enforce-new, the model has a tier, and the code is
+// neither core nor raised.
+// TRLC-LINKS: REQ-EMG-249
+func (r *tierPolicyRun) defersInBundle(d Diagnostic, rule RuleRollout) bool {
+	if rule.Maturity != MaturityEnforceNew || !r.tiered {
+		return false
+	}
+	return !IsCoreCode(d.Code) && !raised(r.b, d.Code)
 }
 
 // applyMaturity caps the severity of a finding of a rule at warn and annotates

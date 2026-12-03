@@ -1,0 +1,10 @@
+[
+ {
+  "file": "api_process.go",
+  "find": "\tProcessCoverageCovered       = process.CoverageCovered\n",
+  "replace": "",
+  "req": [
+   "REQ-EMG-274"
+  ]
+ }
+]

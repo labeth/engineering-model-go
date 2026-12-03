@@ -25,8 +25,12 @@ model. See
 [`docs/sysml-v2-superset-plan.md`](docs/sysml-v2-superset-plan.md).
 
 Each model directory has one schema-v2 manifest entry point and eight required
-domain documents. An optional ninth `documents.aviation` document adds an
-airborne software evidence-readiness profile that models without it do not need:
+domain documents. An optional `documents.aviation` document adds an
+airborne software evidence-readiness profile that models without it do not need,
+and the optional `documents.process` and `documents.method` documents describe the
+process the module follows and the method that performs it; a module of
+`kind: process` needs only `catalog`, `decisions` and `process` (see
+[Process and method documents](#process-and-method-documents)):
 
 ```yaml
 schemaVersion: 3
@@ -47,6 +51,8 @@ documents:
   views: [model/views.yml]
   decisions: [model/decisions.yml]
   # aviation: [model/aviation.yml]
+  # process: [model/process.yml]
+  # method: [model/method.yml]
 dependencies: []
 publications:
   - id: public
@@ -406,10 +412,10 @@ but not wired. Warnings do not fail `engdoc`; the rows marked (error) do:
 | `model.invalid_code_exemption` (error) | `codeCoverage.exempt[i].id`, `.reason` | an exemption whose `id` is no model element (a requirement or catalog term is none) or whose `reason` has fewer than 20 characters. Remedy: the `ef-tier-up` skill |
 | `verification.unlinked` | `…controlVerifications[i].verificationRefs` | a `method: test` verification with status `pass` or `partial` and no `verificationRefs`, so no test or requirement evidences it |
 | `risk.acceptance_unrecorded` (error) | `…risks[i].acceptedBy`, `…threatScenarios[i].acceptedBy` | an accepted risk or threat scenario whose `acceptedBy` is missing or lacks actor, date, or statement and decisionRef, or a risk with `acceptsFindings` whose record has no `revision` (the message lists the missing parts) |
-| `acceptance.independence_missing` | `…risks[i].acceptedBy.independence`, `…threatScenarios[i].acceptedBy.independence` | the `acceptedBy` of an accepted risk or threat scenario has no `independence` (in rollout: a warning in v0.13 and v0.14, an error at `enforce-new` planned for v0.15; `lifecycle.raise` makes it an error now) |
+| `acceptance.independence_missing` | `…risks[i].acceptedBy.independence`, `…threatScenarios[i].acceptedBy.independence` | the `acceptedBy` of an accepted risk or threat scenario has no `independence` (in rollout: a warning in v0.13 and v0.14, an error at `enforce-new` from v0.15 unless a located POA&M defers entry defers it) |
 | `model.invalid_acceptance` (error) | `…acceptedBy.actor`, `.date`, `.decisionRef`, `.independence`, `.revision` | an ACT-* actor is no actor, the date is not a YYYY-MM-DD calendar date, the decisionRef is no decision or a decision whose status is not `accepted`, the independence is not `author` or `other-person` (`same-model` and `other-model` are review values, never a person's acceptance), or the revision is no full 40 or 64 hexadecimal git SHA |
 | `acceptance.actor_not_person` (error, every tier) | `…acceptedBy.actor` of a decision, risk or threat scenario | the actor is an AI model id (`claude-*`, `gpt-*`, `opus`, `qwen*`, `o3`, `devin-ai`, …), a provider/model form (`anthropic/claude-opus`), a bot account (`*[bot]`) or an `@login` with a bot or agent word (`@ci-bot`), an engineering-flow agent (also as `@login`), an AI agent actor (`ACT-AI-*`, `ACT-CI-PIPELINE`) or an `ACT-*` actor of `kind: agent` or `kind: system`: name the person who accepted |
-| `decision.acceptance_unrecorded` | `decisions[i].acceptedBy` | an accepted `DEC-TIER-*` or `DEC-INFO-CLASS` decision without a complete `acceptedBy` (a warning: in rollout at `warn` in v0.13 and v0.14, `enforce-new` planned for v0.15; `lifecycle.raise` makes it an error) |
+| `decision.acceptance_unrecorded` | `decisions[i].acceptedBy` | an accepted `DEC-TIER-*` or `DEC-INFO-CLASS` decision without a complete `acceptedBy` (in rollout: a warning in v0.13 and v0.14, an error at `enforce-new` from v0.15 unless a located POA&M defers entry defers it) |
 | `risk.acceptance_not_owner` | `…risks[i].acceptedBy.actor` | the accepting actor is not the risk's `owner` (only when an owner is set) |
 | `risk.acceptance_by_decision_only` | `…risks[i].acceptedBy.statement`, `…threatScenarios[i].acceptedBy.statement` | the record names a `decisionRef` but has no `statement`: add the owner's own words accepting this risk (a decision can bundle the acceptance with other choices) |
 | `risk.accept_while_open` | `…risks[i].status` | `response: accept` with `status: open`: the risk still waits for a decision, so the Gemara policy does not list it as accepted |
@@ -907,7 +913,7 @@ go run ./cmd/engkani record --model engmod.yml --crate crates/pay --log kani.log
 - The trace matrix lists the harnesses of a row under `proofs` with their result (`pass`, `failed`, `vacuous`,
   `stale`, `unrecorded`; a vacuous run is no proof) and sets `proofLinked` and `proved`; the summary counts both. `tests.forRequirement` lists the
   harnesses under `proofs`.
-- New codes, all in rollout at `warn` in v0.14 (`enforce-new` planned for v0.15): `verification.proof_unrecorded`,
+- New codes, all in rollout at `warn` in v0.14 and at `enforce-new` from v0.15: `verification.proof_unrecorded`,
   `verification.proof_stale`, `verification.proof_failed`, `verification.proof_missing`, and the proof quality rules
   `verification.proof_vacuous`, `verification.proof_unbounded`, `verification.proof_stub_unreasoned`,
   `verification.proof_unsafe_unproved` and `verification.proof_contract_unchecked`.
@@ -1022,11 +1028,11 @@ The effective severity is the lower of the tier result and the maturity. A findi
 `enforce-new` carries `maturity` and `location`, and an uncovered error at `enforce-new` names in its remedy the
 defers entry that would cover it. A new engine rule that can fire on an existing model ships at `warn` for one
 minor release, then moves to `enforce-new` or `enforce` (`TestEngineRolloutsFollowTheReleaseConvention`,
-`TestEveryNewRuleStartsInRollout`); a core or gate code goes from `warn` to `enforce`. In v0.14 the table holds
-`lifecycle.poam_defers_undated`, `lifecycle.poam_defers_unreasoned`, `lifecycle.poam_defers_pattern`,
-`decision.acceptance_unrecorded` and `acceptance.independence_missing` at `warn` (since v0.13, extended through v0.14 by ADR-EMG-261)
-and the nine Kani proof rules `verification.proof_*` at `warn` (new in v0.14); `acceptance.actor_not_person` is rank 0 and enforced from its first
-release (docs/rule-rollout.md). A wrapper with rules of its own (the check tool of engineering-flow)
+`TestEveryNewRuleStartsInRollout`); a core or gate code goes from `warn` to `enforce`. In v0.15 the table holds
+`decision.acceptance_unrecorded` and `acceptance.independence_missing` (at `warn` in v0.13 and v0.14, ADR-EMG-261) and the
+nine Kani proof rules `verification.proof_*` (at `warn` in v0.14) at `enforce-new`; `lifecycle.poam_defers_undated`,
+`lifecycle.poam_defers_unreasoned` and `lifecycle.poam_defers_pattern` (gate codes) went from `warn` to `enforce` and left the
+table; `acceptance.actor_not_person` is rank 0 and enforced from its first release (docs/rule-rollout.md). A wrapper with rules of its own (the check tool of engineering-flow)
 passes them to `ApplyTierPolicyWith(bundle, diags, rules)`.
 
 The deferred set is the POA&M `defers` entries; there is no second baseline format. An entry names findings,
@@ -1041,13 +1047,13 @@ never a rule, by:
   finding is at or below.
 
 An entry needs the code and a `path` or `ref`; an entry with a code pattern or without a location names a
-rule, not findings, and is `lifecycle.poam_defers_pattern` (in rollout at `warn` in v0.13 and v0.14: until then it defers as
-before, a pattern as a code prefix, the tier-keyed codes and warnings it covers; planned for v0.15 it defers nothing and is
-an error at every tier). Nothing defers a core or gate code. The set is hard:
+rule, not findings, and is `lifecycle.poam_defers_pattern` (at `warn` in v0.13 and v0.14, when it still deferred as
+before, a pattern as a code prefix, the tier-keyed codes and warnings it covers; enforced from v0.15: it defers nothing and
+is an error at every tier). Nothing defers a core or gate code. The set is hard:
 
 - an open item with defers needs a `reason` (why the findings are accepted), a `dueDate` (the expiry) and,
   as every item, a `riskRef`: without a `dueDate` it is `lifecycle.poam_defers_undated`, without a `reason`
-  `lifecycle.poam_defers_unreasoned` (both in rollout at `warn`, errors planned for v0.15);
+  `lifecycle.poam_defers_unreasoned` (both at `warn` in v0.13 and v0.14, errors at every tier from v0.15);
 - an item past its `dueDate` defers nothing, and with defers it is `lifecycle.poam_overdue`, an error at every tier
   (without defers, an error from product);
 - an entry that matches no diagnostic of the complete check is `lifecycle.poam_defers_unused`, an error at every
@@ -1847,6 +1853,30 @@ exposes a `gemara.*` tool per artifact type (`gemara.controlCatalog`, `gemara.th
 
 See `docs/gemara-rendering.md` for the field-by-field mapping and the OSCAL decision.
 
+## Process and method documents
+
+A module can describe its process and method as two optional documents (ADR-EMG-264): `documents.process` holds
+flows (`PROC-`) of steps with performers, automation levels, RAPID decision rights, entry and exit criteria with their
+evidence, successors and subflow or hand-off targets, the roles (`ROLE-`), tools (`TOOL-`) and artifact types (`ATY-`,
+with owner tool and link templates) they name, standards catalogs (`STD-`, clause IDs in the standard's own form) and
+statements of applicability; `documents.method` holds method bindings (`MB-`) from steps to the skills, agents, checks
+and CI jobs that perform them. Steps and bindings map clauses (`satisfies`, `contributes`, `evidences`). The documents
+hold definitions only, never a run of a flow or a measurement. A module of `kind: process` needs only `catalog`,
+`decisions` and `process`. Publications gain the `process:` and `method:` facets, and a process reference `alias::ID`
+resolves the dependency it names without a subsystem.
+
+```bash
+go run ./cmd/engprocess export   --model examples/process-family/repos/company/engmod.yml   # the projection JSON
+go run ./cmd/engprocess coverage --model <engmod.yml> --tier mvp --standard <module path>::STD-ID
+go run ./cmd/engprocess gemara   --model <engmod.yml> --out-dir <dir>                      # Gemara mapping documents
+go run ./cmd/engprocess versions --model <engmod.yml> --base v0.3.0                       # flow version bumps
+```
+
+The rules (`process.*`, `method.*`), the projection format (`engmod-process-projection/1`), the coverage, the flow
+version rules (also run by `engws release-check`), the Go API and the MCP tools `process.flow`, `process.step`,
+`process.criteria`, `process.clauses` and `process.coverage` are described in [`docs/process.md`](docs/process.md);
+`examples/process-family` is a four-module example.
+
 ## Agent Skills
 
 Use these docs to drive AI-agent development workflows and tagging conventions:
@@ -1888,7 +1918,7 @@ Core files:
 ├── layering_test.go            the package import direction below holds
 ├── cmd/                        command-line tools (engdoc, engview, engtrace, engchange, engspec,
 │                               enggemara, engoscal, engsysml, engstruct, engdragon, engnaf,
-│                               engtrlc, englobster, engair, engquint, engkani, enghealth, engmcp, engws,
+│                               engtrlc, englobster, engair, engquint, engkani, enghealth, engprocess, engmcp, engws,
 │                               sysmlmetamodel)
 ├── internal/
 │   ├── model/                  model types, loader, canonical bundle, embedded CUE schema (schema/)
@@ -1903,6 +1933,7 @@ Core files:
 │   │   ├── engine/treesitter/  the tree-sitter engine (functions, metrics, smells)
 │   │   └── scan/               scan and check pipelines (the one package that builds the engine)
 │   ├── trace/                  traceability matrix
+│   ├── process/                process projection of the process and method documents, coverage, flow versions
 │   ├── reqlint/                EARS preflight, catalog description and requirement link lint
 │   ├── reqdelta/               requirements delta planning and atomic application, spec delta rendering
 │   ├── generate/               single-view Mermaid/SVG generation (Generate, GenerateFromFile)

@@ -32,7 +32,11 @@ import (
 // lifecycle.poam_defers_unreasoned; and (ADR-EMG-230) adds the independence,
 // role and revision of acceptedBy, acceptedBy of a decision, acceptsFindings
 // of a risk, decision.acceptance_unrecorded and acceptance.actor_not_person.
-const AuthoringContractVersion = "engineering-model.authoring.v9"
+// v10 (ADR-EMG-264) adds the optional process and method documents, module
+// kind process (which requires only the catalog, decisions and process
+// documents), the process and method publication facets and the PROC, ROLE,
+// ATY, TOOL, MB, STD and PH prefixes.
+const AuthoringContractVersion = "engineering-model.authoring.v10"
 
 // AuthoringContract is compact machine context for editing the canonical YAML set.
 type AuthoringContract struct {
@@ -136,7 +140,8 @@ var documentContracts = map[string]documentContract{
 	"behavior": {"behavior.cue", BehaviorDocument{}}, "assurance": {"assurance.cue", AssuranceDocument{}},
 	"compliance": {"compliance.cue", ComplianceDocument{}}, "views": {"views.cue", ViewsDocument{}},
 	"decisions": {"decisions.cue", DecisionsDocument{}}, "aviation": {"aviation.cue", AviationDocument{}},
-	"reqLinks": {"reqlinks.cue", ReqLinksDocument{}},
+	"reqLinks": {"reqlinks.cue", ReqLinksDocument{}}, "process": {"process.cue", ProcessDocument{}},
+	"method": {"method.cue", MethodDocument{}},
 }
 
 // authoringDocuments lists the manifest and the documents of the loaded
@@ -145,22 +150,26 @@ var documentContracts = map[string]documentContract{
 // ENGMODEL-LINKS: FU-MODEL-LOADER, FU-MCP-SERVER, DO-MODEL-AUTHORING-CONTRACT
 func authoringDocuments(bundle Bundle) []AuthoringDocument {
 	baseDir := filepath.Dir(bundle.ManifestPath)
+	moduleKind := bundle.Manifest.Module.Kind
 	documents := []AuthoringDocument{authoringDocument("manifest", relativeFiles(baseDir, []string{bundle.ManifestPath}), bundle.Manifest.SchemaVersion)}
 	for _, kind := range DocumentKinds {
 		if bundle.Sources.Has(kind) {
-			documents = append(documents, authoringDocument(kind, relativeFiles(baseDir, bundle.Sources.Files(kind)), CurrentSchemaVersion))
+			doc := authoringDocument(kind, relativeFiles(baseDir, bundle.Sources.Files(kind)), CurrentSchemaVersion)
+			doc.Required = DocumentRequired(moduleKind, kind)
+			documents = append(documents, doc)
 		}
 	}
 	return documents
 }
 
-// authoringDocument is the contract entry of one document kind.
-// TRLC-LINKS: REQ-EMG-044, REQ-EMG-045, REQ-EMG-214
+// authoringDocument is the contract entry of one document kind; the caller
+// sets Required for a document by the module kind (DocumentRequired).
+// TRLC-LINKS: REQ-EMG-044, REQ-EMG-045, REQ-EMG-214, REQ-EMG-263
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-MODEL-AUTHORING-CONTRACT
 func authoringDocument(kind string, files []string, version int) AuthoringDocument {
 	contract := documentContracts[kind]
 	return AuthoringDocument{Kind: kind, Files: files, SchemaVersion: contractSchemaVersion(version),
-		SchemaPath: "internal/model/schema/" + contract.schema, Required: !optionalDocumentKinds[kind],
+		SchemaPath: "internal/model/schema/" + contract.schema, Required: true,
 		TopLevelFields: yamlTopLevelFields(contract.doc)}
 }
 
@@ -195,6 +204,8 @@ func BuildAuthoringContract(bundle Bundle) AuthoringContract {
 				"CTRL": "control", "STATE": "state", "EVT": "event", "ADR": "decision",
 				"CAP": "contract capability", "AOU": "assumption of use", "LNK": "requirement link",
 				"SM": "state machine", "TR": "machine transition", "INV": "machine invariant",
+				"PROC": "process flow", "ROLE": "process role", "ATY": "artifact type", "TOOL": "tool",
+				"MB": "method binding", "STD": "standards catalog", "PH": "life-cycle phase",
 			},
 		},
 		Dependencies: DependencyGuide{
@@ -208,19 +219,21 @@ func BuildAuthoringContract(bundle Bundle) AuthoringContract {
 				"Declare dependencies only in engmod.yml with a unique alias.",
 				"Use a major-qualified CUE module path, exact semantic version, and at least one selected publication.",
 				"Use engmod.work.yml only for local module-to-repository replacements.",
-				"Reference imported stable identifiers as alias::ID.",
+				"Reference imported stable identifiers as alias::ID; a step of another module as alias::PROC-ID/STEP and a clause as alias::CLAUSE or alias::STD-ID/CLAUSE (clause IDs keep the standard's own form).",
+				"A process or method reference to a dependency resolves the dependency (no subsystem needed); only the flows, roles, tools, artifact types, standards, phases and method bindings its selected publications list (process: and method: facets) are visible.",
 				"Only identifiers selected through dependency publications are visible.",
 				"A dependency version is a release tag (v1.2.3) or a Go-style pseudo-version carrying the commit (v1.2.4-0.20261102103400-abcdef123456); a reqLinks pinned.version must equal it.",
 			},
 		},
 		Machines:       machineGuide(),
 		Health:         healthGuide(),
-		AuthoringOrder: []string{"manifest", "catalog", "requirements", "architecture", "behavior", "assurance", "compliance", "aviation", "views", "decisions", "reqLinks"},
+		AuthoringOrder: []string{"manifest", "catalog", "requirements", "architecture", "behavior", "assurance", "compliance", "aviation", "views", "decisions", "reqLinks", "process", "method"},
 		Invariants: []string{
 			"Define controlled vocabulary and stable IDs before referencing them.",
 			"Represent each semantic concept once; outputs are projections of the canonical graph.",
 			"Use the requirements delta tools (engws and the MCP requirements delta tools) instead of rewriting requirements.yml directly.",
 			"Run CUE validation before strict Go decoding and cross-document validation.",
+			"A module of kind process names the catalog, decisions and process documents and no system document is required; process and method documents hold definitions only (flows, steps, roles, tools, artifact types, standards, bindings): no run of a flow, no measurement and no product identifier.",
 			"Write every required switch (rules.required): a missing lifecycle, tierDecision, bundles, requirementLinks, lintRun.mode, health block (from product), schemaVersion or model id is an error whose remedy names the skill or command that fixes it; there is no backwards compatibility.",
 		},
 	}

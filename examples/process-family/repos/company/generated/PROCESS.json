@@ -1,0 +1,989 @@
+{
+  "schema": "engmod-process-projection/1",
+  "root": "models.example.com/company/process@v0",
+  "modules": [
+    {
+      "path": "models.example.com/company/process@v0",
+      "version": "v0.1.0",
+      "modelId": "example-company-process",
+      "kind": "process",
+      "title": "Example Corp company process",
+      "root": true,
+      "dependencies": {
+        "delivery": "models.example.com/flows/delivery@v0",
+        "roles": "models.example.com/company/roles@v0",
+        "std": "models.example.com/standards/example@v0"
+      }
+    },
+    {
+      "path": "models.example.com/company/roles@v0",
+      "version": "v0.2.0",
+      "modelId": "example-roles",
+      "kind": "process",
+      "title": "Example Corp role registry",
+      "local": true
+    },
+    {
+      "path": "models.example.com/flows/delivery@v0",
+      "version": "v0.3.0",
+      "modelId": "example-delivery",
+      "kind": "process",
+      "title": "Example Corp delivery flows",
+      "local": true,
+      "dependencies": {
+        "roles": "models.example.com/company/roles@v0",
+        "std": "models.example.com/standards/example@v0"
+      }
+    },
+    {
+      "path": "models.example.com/standards/example@v0",
+      "version": "v0.1.0",
+      "modelId": "example-standards",
+      "kind": "process",
+      "title": "Example standards catalogs",
+      "local": true
+    }
+  ],
+  "phases": [],
+  "roles": [
+    {
+      "ref": "models.example.com/company/roles@v0::ROLE-CI",
+      "module": "models.example.com/company/roles@v0",
+      "id": "ROLE-CI",
+      "title": "Continuous integration",
+      "kind": "ci"
+    },
+    {
+      "ref": "models.example.com/company/roles@v0::ROLE-DEVELOPER",
+      "module": "models.example.com/company/roles@v0",
+      "id": "ROLE-DEVELOPER",
+      "title": "Developer",
+      "kind": "person",
+      "description": "Changes the product and answers for the change."
+    },
+    {
+      "ref": "models.example.com/company/roles@v0::ROLE-MODELER-AGENT",
+      "module": "models.example.com/company/roles@v0",
+      "id": "ROLE-MODELER-AGENT",
+      "title": "Modeler agent",
+      "kind": "agent"
+    },
+    {
+      "ref": "models.example.com/company/roles@v0::ROLE-PROCESS-OWNER",
+      "module": "models.example.com/company/roles@v0",
+      "id": "ROLE-PROCESS-OWNER",
+      "title": "Process owner",
+      "kind": "person"
+    },
+    {
+      "ref": "models.example.com/company/roles@v0::ROLE-QUALITY-MANAGER",
+      "module": "models.example.com/company/roles@v0",
+      "id": "ROLE-QUALITY-MANAGER",
+      "title": "Quality manager",
+      "kind": "person",
+      "description": "Confirms the standards mappings of the flows."
+    },
+    {
+      "ref": "models.example.com/company/roles@v0::ROLE-RELEASE-MANAGER",
+      "module": "models.example.com/company/roles@v0",
+      "id": "ROLE-RELEASE-MANAGER",
+      "title": "Release manager",
+      "kind": "person"
+    },
+    {
+      "ref": "models.example.com/company/roles@v0::ROLE-REVIEWER",
+      "module": "models.example.com/company/roles@v0",
+      "id": "ROLE-REVIEWER",
+      "title": "Reviewer",
+      "kind": "person"
+    }
+  ],
+  "tools": [
+    {
+      "ref": "models.example.com/flows/delivery@v0::TOOL-CI",
+      "module": "models.example.com/flows/delivery@v0",
+      "id": "TOOL-CI",
+      "title": "CI service"
+    },
+    {
+      "ref": "models.example.com/flows/delivery@v0::TOOL-GIT-HOST",
+      "module": "models.example.com/flows/delivery@v0",
+      "id": "TOOL-GIT-HOST",
+      "title": "Git hosting",
+      "url": "https://git.example.com"
+    }
+  ],
+  "artifactTypes": [
+    {
+      "ref": "models.example.com/flows/delivery@v0::ATY-CI-RUN",
+      "module": "models.example.com/flows/delivery@v0",
+      "id": "ATY-CI-RUN",
+      "title": "CI run",
+      "owner": "models.example.com/flows/delivery@v0::TOOL-CI",
+      "openIn": [
+        {
+          "tool": "models.example.com/flows/delivery@v0::TOOL-CI",
+          "url": "{ciUrl}/runs/{runId}"
+        }
+      ]
+    },
+    {
+      "ref": "models.example.com/flows/delivery@v0::ATY-PR-REVIEW",
+      "module": "models.example.com/flows/delivery@v0",
+      "id": "ATY-PR-REVIEW",
+      "title": "Pull request review",
+      "owner": "models.example.com/flows/delivery@v0::TOOL-GIT-HOST",
+      "openIn": [
+        {
+          "tool": "models.example.com/flows/delivery@v0::TOOL-GIT-HOST",
+          "url": "{repoUrl}/pull/{number}#reviews"
+        }
+      ]
+    },
+    {
+      "ref": "models.example.com/flows/delivery@v0::ATY-PULL-REQUEST",
+      "module": "models.example.com/flows/delivery@v0",
+      "id": "ATY-PULL-REQUEST",
+      "title": "Pull request",
+      "owner": "models.example.com/flows/delivery@v0::TOOL-GIT-HOST",
+      "openIn": [
+        {
+          "tool": "models.example.com/flows/delivery@v0::TOOL-GIT-HOST",
+          "url": "{repoUrl}/pull/{number}"
+        }
+      ]
+    },
+    {
+      "ref": "models.example.com/flows/delivery@v0::ATY-RELEASE-NOTE",
+      "module": "models.example.com/flows/delivery@v0",
+      "id": "ATY-RELEASE-NOTE",
+      "title": "Release note",
+      "owner": "models.example.com/flows/delivery@v0::TOOL-GIT-HOST",
+      "notLinkable": "Kept in the release archive, which has no stable address."
+    },
+    {
+      "ref": "models.example.com/flows/delivery@v0::ATY-REQUIREMENT",
+      "module": "models.example.com/flows/delivery@v0",
+      "id": "ATY-REQUIREMENT",
+      "title": "Requirement",
+      "owner": "models.example.com/flows/delivery@v0::TOOL-GIT-HOST",
+      "openIn": [
+        {
+          "tool": "models.example.com/flows/delivery@v0::TOOL-GIT-HOST",
+          "url": "{repoUrl}/blob/{revision}/model/requirements.yml"
+        }
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "ref": "models.example.com/company/process@v0::PROC-EXT-AUDIT",
+      "module": "models.example.com/company/process@v0",
+      "id": "PROC-EXT-AUDIT",
+      "title": "Internal audit and management review",
+      "version": "1.0.0",
+      "owner": "models.example.com/company/roles@v0::ROLE-QUALITY-MANAGER",
+      "group": "management",
+      "purpose": "A stub of the audit flow that the management system runs outside the delivery flows.",
+      "steps": [
+        {
+          "ref": "models.example.com/company/process@v0::PROC-EXT-AUDIT/AUDIT",
+          "id": "AUDIT",
+          "flow": "models.example.com/company/process@v0::PROC-EXT-AUDIT",
+          "title": "Audit the flows and review the results",
+          "kind": "action",
+          "performer": {
+            "role": "models.example.com/company/roles@v0::ROLE-QUALITY-MANAGER",
+            "kind": "person",
+            "level": "A0"
+          }
+        }
+      ]
+    },
+    {
+      "ref": "models.example.com/flows/delivery@v0::PROC-CHANGE",
+      "module": "models.example.com/flows/delivery@v0",
+      "id": "PROC-CHANGE",
+      "title": "Change from request to merged pull request",
+      "version": "2.1.0",
+      "owner": "models.example.com/company/roles@v0::ROLE-PROCESS-OWNER",
+      "group": "change",
+      "purpose": "Take one change from a request to a merged pull request with the model as the record.",
+      "trigger": "A request to add, change or fix something in a product.",
+      "outcomes": {
+        "Success": "The pull request is approved by its decider and merged.",
+        "Failure": "The change stops at the step that failed, which says why."
+      },
+      "steps": [
+        {
+          "ref": "models.example.com/flows/delivery@v0::PROC-CHANGE/REQS",
+          "id": "REQS",
+          "flow": "models.example.com/flows/delivery@v0::PROC-CHANGE",
+          "title": "Write the requirements",
+          "kind": "action",
+          "performer": {
+            "role": "models.example.com/company/roles@v0::ROLE-MODELER-AGENT",
+            "kind": "agent",
+            "level": "A2",
+            "acceptedBy": "models.example.com/company/roles@v0::ROLE-DEVELOPER"
+          },
+          "accountable": "models.example.com/company/roles@v0::ROLE-DEVELOPER",
+          "outputs": [
+            "models.example.com/flows/delivery@v0::ATY-REQUIREMENT"
+          ],
+          "doneWhen": "Each requirement is a SHALL sentence with verification criteria.",
+          "light": "Each behaviour has one requirement.",
+          "applies": {
+            "From": "prototype",
+            "Bundles": null
+          },
+          "events": {
+            "Start": "change.step.started/reqs",
+            "End": "change.step.finished/reqs"
+          },
+          "next": [
+            "models.example.com/flows/delivery@v0::PROC-CHANGE/BUILD"
+          ],
+          "bindings": [
+            "models.example.com/flows/delivery@v0::MB-CHANGE-REQS"
+          ]
+        },
+        {
+          "ref": "models.example.com/flows/delivery@v0::PROC-CHANGE/BUILD",
+          "id": "BUILD",
+          "flow": "models.example.com/flows/delivery@v0::PROC-CHANGE",
+          "title": "Implement the change",
+          "kind": "action",
+          "performer": {
+            "role": "models.example.com/company/roles@v0::ROLE-DEVELOPER",
+            "kind": "person",
+            "level": "A0"
+          },
+          "outputs": [
+            "models.example.com/flows/delivery@v0::ATY-PULL-REQUEST"
+          ],
+          "next": [
+            "models.example.com/flows/delivery@v0::PROC-CHANGE/CHECKS"
+          ]
+        },
+        {
+          "ref": "models.example.com/flows/delivery@v0::PROC-CHANGE/CHECKS",
+          "id": "CHECKS",
+          "flow": "models.example.com/flows/delivery@v0::PROC-CHANGE",
+          "title": "Run the required checks",
+          "kind": "ci-check",
+          "performer": {
+            "role": "models.example.com/company/roles@v0::ROLE-CI",
+            "kind": "ci",
+            "level": "A4"
+          },
+          "inputs": [
+            "models.example.com/flows/delivery@v0::ATY-PULL-REQUEST"
+          ],
+          "exit": [
+            {
+              "id": "X1",
+              "text": "All required checks pass on the head commit.",
+              "check": {
+                "kind": "ci",
+                "rules": [
+                  "ci/required-checks"
+                ]
+              },
+              "evidence": [
+                "models.example.com/flows/delivery@v0::ATY-CI-RUN"
+              ]
+            }
+          ],
+          "next": [
+            "models.example.com/flows/delivery@v0::PROC-CHANGE/REVIEW"
+          ],
+          "bindings": [
+            "models.example.com/flows/delivery@v0::MB-CHANGE-CHECKS"
+          ]
+        },
+        {
+          "ref": "models.example.com/flows/delivery@v0::PROC-CHANGE/REVIEW",
+          "id": "REVIEW",
+          "flow": "models.example.com/flows/delivery@v0::PROC-CHANGE",
+          "title": "Review the change",
+          "kind": "subflow",
+          "next": [
+            "models.example.com/flows/delivery@v0::PROC-CHANGE/DECIDE"
+          ],
+          "target": "models.example.com/flows/delivery@v0::PROC-REVIEW"
+        },
+        {
+          "ref": "models.example.com/flows/delivery@v0::PROC-CHANGE/DECIDE",
+          "id": "DECIDE",
+          "flow": "models.example.com/flows/delivery@v0::PROC-CHANGE",
+          "title": "The decider approves the head commit",
+          "kind": "checkpoint",
+          "rapid": {
+            "R": [
+              "models.example.com/company/roles@v0::ROLE-DEVELOPER"
+            ],
+            "A": [
+              "models.example.com/company/roles@v0::ROLE-REVIEWER"
+            ],
+            "I": [
+              "models.example.com/company/roles@v0::ROLE-MODELER-AGENT"
+            ],
+            "D": [
+              "models.example.com/company/roles@v0::ROLE-RELEASE-MANAGER"
+            ]
+          },
+          "entry": [
+            {
+              "id": "E1",
+              "text": "The pull request is marked ready for review.",
+              "check": {
+                "kind": "human"
+              }
+            }
+          ],
+          "exit": [
+            {
+              "id": "X1",
+              "text": "One decider approved the head commit.",
+              "check": {
+                "kind": "ci",
+                "rules": [
+                  "policy/decider-approved"
+                ]
+              },
+              "evidence": [
+                "models.example.com/flows/delivery@v0::ATY-PR-REVIEW"
+              ]
+            },
+            {
+              "id": "X2",
+              "text": "The decider is not the author.",
+              "check": {
+                "kind": "ci",
+                "rules": [
+                  "policy/decider-not-author"
+                ]
+              },
+              "applies": {
+                "From": "mvp",
+                "Bundles": null
+              }
+            }
+          ],
+          "branches": [
+            {
+              "label": "approved",
+              "next": "models.example.com/flows/delivery@v0::PROC-CHANGE/RELEASE"
+            },
+            {
+              "label": "changes requested",
+              "next": "models.example.com/flows/delivery@v0::PROC-CHANGE/BUILD"
+            }
+          ],
+          "lock": true
+        },
+        {
+          "ref": "models.example.com/flows/delivery@v0::PROC-CHANGE/RELEASE",
+          "id": "RELEASE",
+          "flow": "models.example.com/flows/delivery@v0::PROC-CHANGE",
+          "title": "Hand the change to the release flow",
+          "kind": "handoff",
+          "target": "models.example.com/flows/delivery@v0::PROC-RELEASE/NOTES"
+        }
+      ]
+    },
+    {
+      "ref": "models.example.com/flows/delivery@v0::PROC-RELEASE",
+      "module": "models.example.com/flows/delivery@v0",
+      "id": "PROC-RELEASE",
+      "title": "Release a product version",
+      "version": "1.2.0",
+      "owner": "models.example.com/company/roles@v0::ROLE-PROCESS-OWNER",
+      "group": "release",
+      "steps": [
+        {
+          "ref": "models.example.com/flows/delivery@v0::PROC-RELEASE/NOTES",
+          "id": "NOTES",
+          "flow": "models.example.com/flows/delivery@v0::PROC-RELEASE",
+          "title": "Publish the release note",
+          "kind": "action",
+          "performer": {
+            "role": "models.example.com/company/roles@v0::ROLE-RELEASE-MANAGER",
+            "kind": "person",
+            "level": "A3",
+            "reverse": "Withdraw the release note and run the release flow again."
+          },
+          "outputs": [
+            "models.example.com/flows/delivery@v0::ATY-RELEASE-NOTE"
+          ],
+          "applies": {
+            "From": "mvp",
+            "Bundles": [
+              "security"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ref": "models.example.com/flows/delivery@v0::PROC-REVIEW",
+      "module": "models.example.com/flows/delivery@v0",
+      "id": "PROC-REVIEW",
+      "title": "Review a change",
+      "version": "1.0.0",
+      "owner": "models.example.com/company/roles@v0::ROLE-PROCESS-OWNER",
+      "group": "change",
+      "steps": [
+        {
+          "ref": "models.example.com/flows/delivery@v0::PROC-REVIEW/READ",
+          "id": "READ",
+          "flow": "models.example.com/flows/delivery@v0::PROC-REVIEW",
+          "title": "An agent reads the change and drafts findings",
+          "kind": "action",
+          "performer": {
+            "role": "models.example.com/company/roles@v0::ROLE-MODELER-AGENT",
+            "kind": "agent",
+            "level": "A1"
+          },
+          "next": [
+            "models.example.com/flows/delivery@v0::PROC-REVIEW/COMMENT"
+          ]
+        },
+        {
+          "ref": "models.example.com/flows/delivery@v0::PROC-REVIEW/COMMENT",
+          "id": "COMMENT",
+          "flow": "models.example.com/flows/delivery@v0::PROC-REVIEW",
+          "title": "The reviewer comments on the change",
+          "kind": "action",
+          "performer": {
+            "role": "models.example.com/company/roles@v0::ROLE-REVIEWER",
+            "kind": "person",
+            "level": "A0"
+          },
+          "outputs": [
+            "models.example.com/flows/delivery@v0::ATY-PR-REVIEW"
+          ]
+        }
+      ]
+    }
+  ],
+  "methodBindings": [
+    {
+      "ref": "models.example.com/flows/delivery@v0::MB-CHANGE-CHECKS",
+      "module": "models.example.com/flows/delivery@v0",
+      "id": "MB-CHANGE-CHECKS",
+      "title": "Required CI checks",
+      "step": "models.example.com/flows/delivery@v0::PROC-CHANGE/CHECKS",
+      "ciJobs": [
+        "ci.yml#test"
+      ],
+      "coverage": "partial",
+      "gap": "Static analysis does not run on documentation changes."
+    },
+    {
+      "ref": "models.example.com/flows/delivery@v0::MB-CHANGE-REQS",
+      "module": "models.example.com/flows/delivery@v0",
+      "id": "MB-CHANGE-REQS",
+      "title": "Requirements writing skill and modeler agent",
+      "step": "models.example.com/flows/delivery@v0::PROC-CHANGE/REQS",
+      "skills": [
+        "requirements-writing"
+      ],
+      "agents": [
+        "modeler"
+      ],
+      "checks": [
+        "model-check"
+      ],
+      "guidance": {
+        "tool": "models.example.com/flows/delivery@v0::TOOL-GIT-HOST",
+        "type": "models.example.com/flows/delivery@v0::ATY-REQUIREMENT",
+        "ref": "docs/requirements.md"
+      },
+      "coverage": "handled"
+    }
+  ],
+  "standards": [
+    {
+      "ref": "models.example.com/standards/example@v0::STD-EXQ",
+      "module": "models.example.com/standards/example@v0",
+      "id": "STD-EXQ",
+      "title": "Example Quality Management Standard",
+      "edition": "2024",
+      "href": "https://standards.example.com/exq",
+      "clauses": [
+        {
+          "ref": "models.example.com/standards/example@v0::STD-EXQ/4.4",
+          "id": "4.4",
+          "title": "Process approach",
+          "group": "4 Context"
+        },
+        {
+          "ref": "models.example.com/standards/example@v0::STD-EXQ/7.1.4",
+          "id": "7.1.4",
+          "title": "Monitoring resources",
+          "group": "7 Support"
+        },
+        {
+          "ref": "models.example.com/standards/example@v0::STD-EXQ/7.2",
+          "id": "7.2",
+          "title": "Competence",
+          "group": "7 Support"
+        },
+        {
+          "ref": "models.example.com/standards/example@v0::STD-EXQ/7.5",
+          "id": "7.5",
+          "title": "Documented information",
+          "group": "7 Support"
+        },
+        {
+          "ref": "models.example.com/standards/example@v0::STD-EXQ/8.3.3",
+          "id": "8.3.3",
+          "title": "Design inputs",
+          "group": "8 Operation",
+          "previous": "7.3.2"
+        },
+        {
+          "ref": "models.example.com/standards/example@v0::STD-EXQ/8.3.4",
+          "id": "8.3.4",
+          "title": "Design controls",
+          "group": "8 Operation"
+        },
+        {
+          "ref": "models.example.com/standards/example@v0::STD-EXQ/8.5.6",
+          "id": "8.5.6",
+          "title": "Control of changes",
+          "group": "8 Operation"
+        },
+        {
+          "ref": "models.example.com/standards/example@v0::STD-EXQ/9.2",
+          "id": "9.2",
+          "title": "Internal audit",
+          "group": "9 Evaluation"
+        },
+        {
+          "ref": "models.example.com/standards/example@v0::STD-EXQ/9.3",
+          "id": "9.3",
+          "title": "Management review",
+          "group": "9 Evaluation"
+        }
+      ]
+    },
+    {
+      "ref": "models.example.com/standards/example@v0::STD-EXSEC",
+      "module": "models.example.com/standards/example@v0",
+      "id": "STD-EXSEC",
+      "title": "Example Secure Development Standard",
+      "edition": "1.0",
+      "clauses": [
+        {
+          "ref": "models.example.com/standards/example@v0::STD-EXSEC/PO.1",
+          "id": "PO.1",
+          "title": "Define security requirements",
+          "group": "PO Prepare"
+        },
+        {
+          "ref": "models.example.com/standards/example@v0::STD-EXSEC/PW.4",
+          "id": "PW.4",
+          "title": "Reuse well-secured components",
+          "group": "PW Produce"
+        },
+        {
+          "ref": "models.example.com/standards/example@v0::STD-EXSEC/PW.7",
+          "id": "PW.7",
+          "title": "Review the code",
+          "group": "PW Produce"
+        },
+        {
+          "ref": "models.example.com/standards/example@v0::STD-EXSEC/PS.2",
+          "id": "PS.2",
+          "title": "Verify release integrity",
+          "group": "PS Protect"
+        },
+        {
+          "ref": "models.example.com/standards/example@v0::STD-EXSEC/RV.1",
+          "id": "RV.1",
+          "title": "Identify vulnerabilities",
+          "group": "RV Respond"
+        }
+      ]
+    }
+  ],
+  "applicability": [
+    {
+      "module": "models.example.com/company/process@v0",
+      "standard": "models.example.com/standards/example@v0::STD-EXQ",
+      "notApplicable": [
+        {
+          "clauses": [
+            "models.example.com/standards/example@v0::STD-EXQ/7.1.4"
+          ],
+          "reason": "The flows use no monitoring or measuring equipment.",
+          "owner": "models.example.com/company/roles@v0::ROLE-QUALITY-MANAGER",
+          "agreed": true
+        }
+      ],
+      "external": [
+        {
+          "clauses": [
+            "models.example.com/standards/example@v0::STD-EXQ/9.2",
+            "models.example.com/standards/example@v0::STD-EXQ/9.3"
+          ],
+          "flow": "models.example.com/company/process@v0::PROC-EXT-AUDIT",
+          "owner": "models.example.com/company/roles@v0::ROLE-QUALITY-MANAGER"
+        }
+      ]
+    }
+  ],
+  "mappings": [
+    {
+      "source": "models.example.com/flows/delivery@v0::MB-CHANGE-REQS",
+      "layer": "method",
+      "module": "models.example.com/flows/delivery@v0",
+      "clause": "models.example.com/standards/example@v0::STD-EXQ/4.4",
+      "standard": "models.example.com/standards/example@v0::STD-EXQ",
+      "relation": "contributes",
+      "status": "proposed",
+      "note": "The flow is documented as model data."
+    },
+    {
+      "source": "models.example.com/flows/delivery@v0::PROC-CHANGE/BUILD",
+      "layer": "process",
+      "module": "models.example.com/flows/delivery@v0",
+      "clause": "models.example.com/standards/example@v0::STD-EXSEC/PW.4",
+      "standard": "models.example.com/standards/example@v0::STD-EXSEC",
+      "relation": "contributes",
+      "status": "proposed"
+    },
+    {
+      "source": "models.example.com/flows/delivery@v0::PROC-CHANGE/CHECKS",
+      "layer": "process",
+      "module": "models.example.com/flows/delivery@v0",
+      "clause": "models.example.com/standards/example@v0::STD-EXSEC/PS.2",
+      "standard": "models.example.com/standards/example@v0::STD-EXSEC",
+      "relation": "evidences",
+      "evidence": [
+        "models.example.com/flows/delivery@v0::ATY-CI-RUN"
+      ],
+      "status": "proposed"
+    },
+    {
+      "source": "models.example.com/flows/delivery@v0::PROC-CHANGE/DECIDE",
+      "layer": "process",
+      "module": "models.example.com/flows/delivery@v0",
+      "clause": "models.example.com/standards/example@v0::STD-EXQ/8.3.4",
+      "standard": "models.example.com/standards/example@v0::STD-EXQ",
+      "relation": "satisfies",
+      "evidence": [
+        "models.example.com/flows/delivery@v0::ATY-PR-REVIEW"
+      ],
+      "status": "proposed",
+      "applies": {
+        "From": "mvp",
+        "Bundles": null
+      }
+    },
+    {
+      "source": "models.example.com/flows/delivery@v0::PROC-CHANGE/DECIDE",
+      "layer": "process",
+      "module": "models.example.com/flows/delivery@v0",
+      "clause": "models.example.com/standards/example@v0::STD-EXQ/8.5.6",
+      "standard": "models.example.com/standards/example@v0::STD-EXQ",
+      "relation": "satisfies",
+      "evidence": [
+        "models.example.com/flows/delivery@v0::ATY-PR-REVIEW"
+      ],
+      "status": "proposed"
+    },
+    {
+      "source": "models.example.com/flows/delivery@v0::PROC-CHANGE/REQS",
+      "layer": "process",
+      "module": "models.example.com/flows/delivery@v0",
+      "clause": "models.example.com/standards/example@v0::STD-EXQ/8.3.3",
+      "standard": "models.example.com/standards/example@v0::STD-EXQ",
+      "relation": "satisfies",
+      "evidence": [
+        "models.example.com/flows/delivery@v0::ATY-REQUIREMENT"
+      ],
+      "status": "confirmed",
+      "confirmed": {
+        "by": "models.example.com/company/roles@v0::ROLE-QUALITY-MANAGER",
+        "on": "2026-11-30",
+        "flowVersion": "2.1.0",
+        "edition": "2024"
+      }
+    },
+    {
+      "source": "models.example.com/flows/delivery@v0::PROC-CHANGE/REQS",
+      "layer": "process",
+      "module": "models.example.com/flows/delivery@v0",
+      "clause": "models.example.com/standards/example@v0::STD-EXSEC/PO.1",
+      "standard": "models.example.com/standards/example@v0::STD-EXSEC",
+      "relation": "contributes",
+      "evidence": [
+        "models.example.com/flows/delivery@v0::ATY-REQUIREMENT"
+      ],
+      "status": "proposed"
+    },
+    {
+      "source": "models.example.com/flows/delivery@v0::PROC-RELEASE/NOTES",
+      "layer": "process",
+      "module": "models.example.com/flows/delivery@v0",
+      "clause": "models.example.com/standards/example@v0::STD-EXQ/7.5",
+      "standard": "models.example.com/standards/example@v0::STD-EXQ",
+      "relation": "contributes",
+      "evidence": [
+        "models.example.com/flows/delivery@v0::ATY-RELEASE-NOTE"
+      ],
+      "status": "proposed"
+    },
+    {
+      "source": "models.example.com/flows/delivery@v0::PROC-REVIEW/COMMENT",
+      "layer": "process",
+      "module": "models.example.com/flows/delivery@v0",
+      "clause": "models.example.com/standards/example@v0::STD-EXSEC/PW.7",
+      "standard": "models.example.com/standards/example@v0::STD-EXSEC",
+      "relation": "satisfies",
+      "evidence": [
+        "models.example.com/flows/delivery@v0::ATY-PR-REVIEW"
+      ],
+      "status": "proposed"
+    }
+  ],
+  "coverage": [
+    {
+      "standard": "models.example.com/standards/example@v0::STD-EXQ",
+      "title": "Example Quality Management Standard",
+      "edition": "2024",
+      "counts": {
+        "clauses": 9,
+        "covered": 3,
+        "partly": 2,
+        "gap": 1,
+        "notApplicable": 1,
+        "external": 2
+      },
+      "clauses": [
+        {
+          "clause": "models.example.com/standards/example@v0::STD-EXQ/4.4",
+          "id": "4.4",
+          "title": "Process approach",
+          "group": "4 Context",
+          "status": "partly",
+          "mappings": [
+            {
+              "source": "models.example.com/flows/delivery@v0::MB-CHANGE-REQS",
+              "layer": "method",
+              "relation": "contributes",
+              "status": "proposed"
+            }
+          ]
+        },
+        {
+          "clause": "models.example.com/standards/example@v0::STD-EXQ/7.1.4",
+          "id": "7.1.4",
+          "title": "Monitoring resources",
+          "group": "7 Support",
+          "status": "n/a",
+          "notApplicable": {
+            "clauses": [
+              "models.example.com/standards/example@v0::STD-EXQ/7.1.4"
+            ],
+            "reason": "The flows use no monitoring or measuring equipment.",
+            "owner": "models.example.com/company/roles@v0::ROLE-QUALITY-MANAGER",
+            "agreed": true
+          }
+        },
+        {
+          "clause": "models.example.com/standards/example@v0::STD-EXQ/7.2",
+          "id": "7.2",
+          "title": "Competence",
+          "group": "7 Support",
+          "status": "gap"
+        },
+        {
+          "clause": "models.example.com/standards/example@v0::STD-EXQ/7.5",
+          "id": "7.5",
+          "title": "Documented information",
+          "group": "7 Support",
+          "status": "partly",
+          "mappings": [
+            {
+              "source": "models.example.com/flows/delivery@v0::PROC-RELEASE/NOTES",
+              "layer": "process",
+              "relation": "contributes",
+              "status": "proposed"
+            }
+          ]
+        },
+        {
+          "clause": "models.example.com/standards/example@v0::STD-EXQ/8.3.3",
+          "id": "8.3.3",
+          "title": "Design inputs",
+          "group": "8 Operation",
+          "status": "covered",
+          "mappings": [
+            {
+              "source": "models.example.com/flows/delivery@v0::PROC-CHANGE/REQS",
+              "layer": "process",
+              "relation": "satisfies",
+              "status": "confirmed"
+            }
+          ]
+        },
+        {
+          "clause": "models.example.com/standards/example@v0::STD-EXQ/8.3.4",
+          "id": "8.3.4",
+          "title": "Design controls",
+          "group": "8 Operation",
+          "status": "covered",
+          "mappings": [
+            {
+              "source": "models.example.com/flows/delivery@v0::PROC-CHANGE/DECIDE",
+              "layer": "process",
+              "relation": "satisfies",
+              "status": "proposed"
+            }
+          ]
+        },
+        {
+          "clause": "models.example.com/standards/example@v0::STD-EXQ/8.5.6",
+          "id": "8.5.6",
+          "title": "Control of changes",
+          "group": "8 Operation",
+          "status": "covered",
+          "mappings": [
+            {
+              "source": "models.example.com/flows/delivery@v0::PROC-CHANGE/DECIDE",
+              "layer": "process",
+              "relation": "satisfies",
+              "status": "proposed"
+            }
+          ]
+        },
+        {
+          "clause": "models.example.com/standards/example@v0::STD-EXQ/9.2",
+          "id": "9.2",
+          "title": "Internal audit",
+          "group": "9 Evaluation",
+          "status": "external",
+          "external": {
+            "clauses": [
+              "models.example.com/standards/example@v0::STD-EXQ/9.2",
+              "models.example.com/standards/example@v0::STD-EXQ/9.3"
+            ],
+            "flow": "models.example.com/company/process@v0::PROC-EXT-AUDIT",
+            "owner": "models.example.com/company/roles@v0::ROLE-QUALITY-MANAGER"
+          }
+        },
+        {
+          "clause": "models.example.com/standards/example@v0::STD-EXQ/9.3",
+          "id": "9.3",
+          "title": "Management review",
+          "group": "9 Evaluation",
+          "status": "external",
+          "external": {
+            "clauses": [
+              "models.example.com/standards/example@v0::STD-EXQ/9.2",
+              "models.example.com/standards/example@v0::STD-EXQ/9.3"
+            ],
+            "flow": "models.example.com/company/process@v0::PROC-EXT-AUDIT",
+            "owner": "models.example.com/company/roles@v0::ROLE-QUALITY-MANAGER"
+          }
+        }
+      ]
+    },
+    {
+      "standard": "models.example.com/standards/example@v0::STD-EXSEC",
+      "title": "Example Secure Development Standard",
+      "edition": "1.0",
+      "counts": {
+        "clauses": 5,
+        "covered": 1,
+        "partly": 3,
+        "gap": 1,
+        "notApplicable": 0,
+        "external": 0
+      },
+      "clauses": [
+        {
+          "clause": "models.example.com/standards/example@v0::STD-EXSEC/PO.1",
+          "id": "PO.1",
+          "title": "Define security requirements",
+          "group": "PO Prepare",
+          "status": "partly",
+          "mappings": [
+            {
+              "source": "models.example.com/flows/delivery@v0::PROC-CHANGE/REQS",
+              "layer": "process",
+              "relation": "contributes",
+              "status": "proposed"
+            }
+          ]
+        },
+        {
+          "clause": "models.example.com/standards/example@v0::STD-EXSEC/PW.4",
+          "id": "PW.4",
+          "title": "Reuse well-secured components",
+          "group": "PW Produce",
+          "status": "partly",
+          "mappings": [
+            {
+              "source": "models.example.com/flows/delivery@v0::PROC-CHANGE/BUILD",
+              "layer": "process",
+              "relation": "contributes",
+              "status": "proposed"
+            }
+          ]
+        },
+        {
+          "clause": "models.example.com/standards/example@v0::STD-EXSEC/PW.7",
+          "id": "PW.7",
+          "title": "Review the code",
+          "group": "PW Produce",
+          "status": "covered",
+          "mappings": [
+            {
+              "source": "models.example.com/flows/delivery@v0::PROC-REVIEW/COMMENT",
+              "layer": "process",
+              "relation": "satisfies",
+              "status": "proposed"
+            }
+          ]
+        },
+        {
+          "clause": "models.example.com/standards/example@v0::STD-EXSEC/PS.2",
+          "id": "PS.2",
+          "title": "Verify release integrity",
+          "group": "PS Protect",
+          "status": "partly",
+          "mappings": [
+            {
+              "source": "models.example.com/flows/delivery@v0::PROC-CHANGE/CHECKS",
+              "layer": "process",
+              "relation": "evidences",
+              "status": "proposed"
+            }
+          ]
+        },
+        {
+          "clause": "models.example.com/standards/example@v0::STD-EXSEC/RV.1",
+          "id": "RV.1",
+          "title": "Identify vulnerabilities",
+          "group": "RV Respond",
+          "status": "gap"
+        }
+      ]
+    }
+  ],
+  "unboundSteps": [
+    "models.example.com/company/process@v0::PROC-EXT-AUDIT/AUDIT",
+    "models.example.com/flows/delivery@v0::PROC-CHANGE/BUILD",
+    "models.example.com/flows/delivery@v0::PROC-CHANGE/DECIDE",
+    "models.example.com/flows/delivery@v0::PROC-RELEASE/NOTES",
+    "models.example.com/flows/delivery@v0::PROC-REVIEW/READ",
+    "models.example.com/flows/delivery@v0::PROC-REVIEW/COMMENT"
+  ],
+  "diagnostics": []
+}

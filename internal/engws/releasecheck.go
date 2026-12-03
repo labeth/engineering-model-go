@@ -10,7 +10,9 @@ import (
 	"strings"
 
 	engmodel "github.com/labeth/engineering-model-go"
+	"github.com/labeth/engineering-model-go/internal/gitmodel"
 	"github.com/labeth/engineering-model-go/internal/model"
+	"github.com/labeth/engineering-model-go/internal/process"
 	"github.com/labeth/engineering-model-go/internal/validate"
 	"golang.org/x/mod/semver"
 	"gopkg.in/yaml.v3"
@@ -25,6 +27,9 @@ type ReleaseCheckResult struct {
 	Findings []validate.Diagnostic
 	Notes    []string
 	Diff     *ContractDiffResult
+	// process is set when the model has a process document, whose flow
+	// versions the release check compares (ADR-EMG-264).
+	process bool
 }
 
 // isRelease reports whether v is a release version: canonical semver
@@ -184,6 +189,7 @@ func ReleaseCheck(repo, tag string) (ReleaseCheckResult, error) {
 	if err != nil || done {
 		return result, err
 	}
+	result.process = bundle.Sources.Has("process")
 	return result, checkReleaseContract(repo, tag, &result)
 }
 
@@ -273,6 +279,36 @@ func checkReleaseContract(repo, tag string, result *ReleaseCheckResult) error {
 	result.Notes = append(result.Notes, step.note())
 	if diff.Impact.rank() > allowed.rank() {
 		result.Findings = append(result.Findings, step.tooSmallFinding())
+	}
+	return checkFlowVersions(repo, step, result)
+}
+
+// checkFlowVersions compares the flows of the process document between the
+// previous release and the tag: each flow's version bump must cover its
+// changes (process.flow_version_unbumped) and the tag must bump at least
+// as much as the largest flow change (process.module_version_too_small).
+// TRLC-LINKS: REQ-EMG-271
+// ENGMODEL-LINKS: FU-CLI-ORCHESTRATION, FU-PROCESS-EXPORTER
+func checkFlowVersions(repo string, step releaseStep, result *ReleaseCheckResult) error {
+	if !result.process {
+		return nil
+	}
+	previous, err := gitmodel.LoadBundleAtRef(repo, step.previous)
+	if err != nil {
+		return err
+	}
+	current, err := gitmodel.LoadBundleAtRef(repo, step.to)
+	if err != nil {
+		return err
+	}
+	result.Findings = append(result.Findings, process.CheckFlowVersions(previous, current)...)
+	largest := process.LargestBump(process.DiffFlows(previous, current))
+	if allowed, _ := bumpOf(step.previous, step.tag); Impact(largest.String()).rank() > allowed.rank() {
+		result.Findings = append(result.Findings, validate.Diagnostic{
+			Code: "process.module_version_too_small", Severity: validate.SeverityError, Path: "engmod.yml",
+			Message: fmt.Sprintf("%s is a %s bump over %s but a flow change needs a %s bump; tag a larger version", step.tag, step.bump, step.previous, largest),
+			Remedy:  "tag a module version that bumps at least as much as the largest flow change (below v1 a major flow change needs a minor bump)",
+		})
 	}
 	return nil
 }

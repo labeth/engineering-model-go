@@ -109,6 +109,12 @@ catalog:
     definition: Exports the OSCAL system security plan, assessment results, and plan of action and milestones.
     aliases:
     - engoscal
+  - id: FU-PROCESS-EXPORTER
+    name: process exporter
+    definition: Composes the process and method documents across modules into the process projection, computes the standards
+      coverage and renders the standards mappings as Gemara mapping documents.
+    aliases:
+    - engprocess
   - id: FU-GEMARA-EXPORTER
     name: gemara exporter
     definition: Renders the model into OpenSSF Gemara L1-L7 catalogs and logs plus an optional OSCAL bridge, validated by
@@ -772,6 +778,11 @@ catalog:
     definition: A requirement link that a checkout of the workspace holds on the contract items of a model.
     aliases:
     - link users
+  - id: DATA-PROCESS-PROJECTION
+    name: process projection
+    definition: The JSON projection of the composed process and method documents that engprocess export writes for a model.
+    aliases:
+    - process export
   - id: DATA-GEMARA-DOCUMENTS
     name: gemara documents
     definition: The Gemara layer 1 to 3 YAML documents that enggemara writes for a model.

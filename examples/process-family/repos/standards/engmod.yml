@@ -1,0 +1,20 @@
+schemaVersion: 3
+module:
+  path: models.example.com/standards/example@v0
+  version: v0.1.0
+  modelId: example-standards
+  title: Example standards catalogs
+  introduction: Two fictional standards catalogs that hold clause IDs and short titles only.
+  kind: process
+documents:
+  catalog: [model/catalog.yml]
+  decisions: [model/decisions.yml]
+  process: [model/process.yml]
+dependencies: []
+publications:
+- id: catalog
+  process: [STD-EXQ, STD-EXSEC]
+lifecycle:
+  tier: prototype
+  bundles: [foundation]
+  tierDecision: DEC-TIER-PROTOTYPE

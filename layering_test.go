@@ -62,6 +62,9 @@ var layerRules = map[string][]string{
 	// it is the one package that imports the tree-sitter engine and the code
 	// scope of the other tools.
 	"internal/health/scan": {"internal/health", "internal/health/engine/treesitter", "internal/codescan", "internal/codemap", "internal/model", "internal/validate", "internal/textutil"},
+	// The process projection composes the process documents of a
+	// composition and renders their mappings as Gemara documents.
+	"internal/process": {"internal/composition", "internal/export/gemara", "internal/model", "internal/validate"},
 	// Test-only package for cross-package end-to-end tests; its tests may
 	// also drive the public facade and the MCP server.
 	"internal/integration": {},

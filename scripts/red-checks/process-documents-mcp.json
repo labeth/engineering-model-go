@@ -1,0 +1,18 @@
+[
+ {
+  "file": "internal/mcp/server_calltool.go",
+  "find": "\t\"process.coverage\":             (*Server).toolProcessCoverage,",
+  "replace": "\t\"process.coverage\":             (*Server).toolProcessFlow,",
+  "req": [
+   "REQ-EMG-273"
+  ]
+ },
+ {
+  "file": "internal/mcp/process.go",
+  "find": "\t\t\treturn []string{path + \"::\" + id}",
+  "replace": "\t\t\treturn nil",
+  "req": [
+   "REQ-EMG-273"
+  ]
+ }
+]

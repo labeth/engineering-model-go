@@ -1,0 +1,10 @@
+[
+ {
+  "file": "internal/engws/releasecheck.go",
+  "find": "\treturn checkFlowVersions(repo, step, result)",
+  "replace": "\treturn nil",
+  "req": [
+   "REQ-EMG-271"
+  ]
+ }
+]

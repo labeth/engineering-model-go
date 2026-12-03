@@ -18,17 +18,34 @@ package model
 // document. A document in one file is a list of one path.
 #DocumentFiles: [#NonEmpty, ...#NonEmpty]
 
+// #DocumentReferences lists the documents of a module. The catalog and the
+// decisions are required of every module; #ManifestDocument requires the
+// six system documents of a module of any kind but process, and the process
+// document of a module of kind process (ADR-EMG-264).
 #DocumentReferences: {
-	catalog:      #DocumentFiles
+	catalog:       #DocumentFiles
+	requirements?: #DocumentFiles
+	architecture?: #DocumentFiles
+	behavior?:     #DocumentFiles
+	assurance?:    #DocumentFiles
+	compliance?:   #DocumentFiles
+	views?:        #DocumentFiles
+	decisions:     #DocumentFiles
+	aviation?:     #DocumentFiles
+	reqLinks?:     #DocumentFiles
+	process?:      #DocumentFiles
+	method?:       #DocumentFiles
+}
+
+// #SystemDocuments are the documents a module of any kind but process requires.
+#SystemDocuments: {
 	requirements: #DocumentFiles
 	architecture: #DocumentFiles
 	behavior:     #DocumentFiles
 	assurance:    #DocumentFiles
 	compliance:   #DocumentFiles
 	views:        #DocumentFiles
-	decisions:    #DocumentFiles
-	aviation?:    #DocumentFiles
-	reqLinks?:    #DocumentFiles
+	...
 }
 
 #ManifestDependency: {
@@ -46,6 +63,11 @@ package model
 	compliance?:   [...#StableID]
 	requirements?: [...#StableID]
 	views?:        [...#StableID]
+	// process lists flows, roles, tools, artifact types, standards and
+	// phases of the process document; a flow publishes its steps and a
+	// standard its clauses. method lists method bindings.
+	process?: [...#StableID]
+	method?:  [...#StableID]
 }
 
 // #Tier is the life-cycle tier of a module, ascending rank 1..5 (ADR-EMG-031).
@@ -135,6 +157,12 @@ package model
 	schemaVersion: #SchemaVersion
 	module:        #ModuleIdentity
 	documents:     #DocumentReferences
+	if module.kind == "process" {
+		documents: process: #DocumentFiles
+	}
+	if module.kind != "process" {
+		documents: #SystemDocuments
+	}
 	dependencies?: [...#ManifestDependency]
 	publications?: [...#ManifestPublication]
 	inferenceHints?: #InferenceHints

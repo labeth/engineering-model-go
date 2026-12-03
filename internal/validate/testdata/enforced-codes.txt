@@ -209,6 +209,9 @@ lifecycle.invalid_bundle
 lifecycle.invalid_tier
 lifecycle.missing
 lifecycle.poam_defers_core
+lifecycle.poam_defers_pattern
+lifecycle.poam_defers_undated
+lifecycle.poam_defers_unreasoned
 lifecycle.poam_defers_unused
 lifecycle.poam_overdue
 lifecycle.requirement_links_conflict

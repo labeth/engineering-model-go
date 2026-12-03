@@ -9,12 +9,15 @@ import (
 	"testing"
 )
 
-// tierDecisionAccepted is the acceptance record added to DEC-TIER-MVP of
+// tierDecisionAccepted is the acceptance record given to DEC-TIER-MVP of
 // the payments sample, and blockRisk the accepted SSO risk with a block
 // acceptance for one revision.
 const (
-	tierDecisionAccepted = "  status: accepted\n  acceptedBy:\n    actor: '@payments-owner'\n    date: 2026-11-27\n    statement: tier answered at init\n    independence: author\n    role: decide\n  date: 2026-11-12\n"
-	blockRisk            = "    status: accepted\n    acceptsFindings: [pr.human_review_missing]\n    acceptedBy:\n      actor: ACT-PLATFORM-OPERATOR\n      date: 2026-11-27\n      statement: I accept the missing human review for this revision.\n      independence: other-person\n      revision: 0123456789abcdef0123456789abcdef01234567\n    likelihood: medium\n    impact: high\n    response: accept\n    owner: ACT-PLATFORM-OPERATOR\n"
+	tierDecisionAccepted = "  acceptedBy:\n    actor: '@payments-owner'\n    date: 2026-11-27\n    statement: tier answered at init\n    independence: author\n    role: decide\n"
+	// examplePaymentsAcceptance is the acceptance record of DEC-TIER-MVP in
+	// the payments sample, which tierDecisionAccepted replaces.
+	examplePaymentsAcceptance = "  acceptedBy:\n    actor: \"@example-owner\"\n    date: \"2026-11-12\"\n    statement: Accepted by the owner of the example.\n    role: owner\n    independence: author\n"
+	blockRisk                 = "    status: accepted\n    acceptsFindings: [pr.human_review_missing]\n    acceptedBy:\n      actor: ACT-PLATFORM-OPERATOR\n      date: 2026-11-27\n      statement: I accept the missing human review for this revision.\n      independence: other-person\n      revision: 0123456789abcdef0123456789abcdef01234567\n    likelihood: medium\n    impact: high\n    response: accept\n    owner: ACT-PLATFORM-OPERATOR\n"
 )
 
 // fixtureEdit replaces the first old text of a fixture file with new.
@@ -63,7 +66,7 @@ func entityJSON(t *testing.T, s *Server, ref entityRef) string {
 // ENGMODEL-LINKS: FU-MCP-SERVER
 func TestModelEntityShowsAcceptanceRecords(t *testing.T) {
 	dir := copyPaymentsTree(t)
-	fixtureEdit{filepath.Join(dir, "model", "decisions.yml"), "  status: accepted\n  date: 2026-11-12\n", tierDecisionAccepted}.apply(t)
+	fixtureEdit{filepath.Join(dir, "model", "decisions.yml"), examplePaymentsAcceptance, tierDecisionAccepted}.apply(t)
 	fixtureEdit{filepath.Join(dir, "model", "assurance.yml"), ssoRiskBlock, blockRisk}.apply(t)
 	s := initializedServerAt(t, dir)
 	decision := entityJSON(t, s, entityRef{"DEC-TIER-MVP", "decision"})

@@ -650,6 +650,12 @@ package 'engineering-model-go' {
     attribute 'ADR-EMG-263';
 
     @EngineeringElement {
+        sourceId = "ADR-EMG-264";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-264';
+
+    @EngineeringElement {
         sourceId = "AV-COMPOSED-MODEL-CONTENT";
         conceptKind = "engineering_extension";
     }
@@ -1004,6 +1010,14 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
+        sourceId = "CONCERN-23EFD3A5887876D6";
+        conceptKind = "concern_usage";
+    }
+    concern 'CONCERN-23EFD3A5887876D6' : EngineeringConcern {
+        attribute 'narrative' : 'String' = "Carries every standards mapping of a step or a method binding to its clause, with relation, evidence and confirmation, into the coverage and the Gemara mapping documents.";
+    }
+
+    @EngineeringElement {
         sourceId = "CONCERN-2411EACA9C708935";
         conceptKind = "concern_usage";
     }
@@ -1220,6 +1234,14 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
+        sourceId = "CONCERN-4F1C2EBFEDA501E3";
+        conceptKind = "concern_usage";
+    }
+    concern 'CONCERN-4F1C2EBFEDA501E3' : EngineeringConcern {
+        attribute 'narrative' : 'String' = "Composes the process and method documents of a module and its dependencies into one process projection with canonical references, the coverage of each standard and the Gemara mapping documents of the standards mappings.";
+    }
+
+    @EngineeringElement {
         sourceId = "CONCERN-574438AB9322928F";
         conceptKind = "concern_usage";
     }
@@ -1337,6 +1359,14 @@ package 'engineering-model-go' {
     }
     concern 'CONCERN-6C18BB27FE609A57' : EngineeringConcern {
         attribute 'narrative' : 'String' = "Artifact Generation turns modeled intent into publication and exchange outputs used by engineers and tools.";
+    }
+
+    @EngineeringElement {
+        sourceId = "CONCERN-6C452A9ADB07E251";
+        conceptKind = "concern_usage";
+    }
+    concern 'CONCERN-6C452A9ADB07E251' : EngineeringConcern {
+        attribute 'narrative' : 'String' = "Executed via engprocess, the Go API and the MCP process tools; engws release-check runs its flow version check.";
     }
 
     @EngineeringElement {
@@ -1532,6 +1562,14 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
+        sourceId = "CONCERN-A9F2DCF060A175B6";
+        conceptKind = "concern_usage";
+    }
+    concern 'CONCERN-A9F2DCF060A175B6' : EngineeringConcern {
+        attribute 'narrative' : 'String' = "Reads the composition the system composition resolves and writes the projection JSON, the coverage JSON and one Gemara mapping document per standard.";
+    }
+
+    @EngineeringElement {
         sourceId = "CONCERN-AA8A3CDB4934D025";
         conceptKind = "concern_usage";
     }
@@ -1673,6 +1711,14 @@ package 'engineering-model-go' {
     }
     concern 'CONCERN-D6F5D0DCC43177F8' : EngineeringConcern {
         attribute 'narrative' : 'String' = "Artifact Generation carries stable IDs and evidence references into AI, docs, and exchange formats.";
+    }
+
+    @EngineeringElement {
+        sourceId = "CONCERN-D88BE2C7113B11AA";
+        conceptKind = "concern_usage";
+    }
+    concern 'CONCERN-D88BE2C7113B11AA' : EngineeringConcern {
+        attribute 'narrative' : 'String' = "Exposes only what the selected publications of each dependency make visible and holds definitions only, no run of a flow and no measurement.";
     }
 
     @EngineeringElement {
@@ -2156,6 +2202,12 @@ package 'engineering-model-go' {
     attribute 'DATA-OSCAL-DOCUMENTS';
 
     @EngineeringElement {
+        sourceId = "DATA-PROCESS-PROJECTION";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'DATA-PROCESS-PROJECTION';
+
+    @EngineeringElement {
         sourceId = "DATA-QUINT-SPECIFICATION";
         conceptKind = "engineering_extension";
     }
@@ -2262,6 +2314,12 @@ package 'engineering-model-go' {
         conceptKind = "engineering_extension";
     }
     attribute 'DEC-HEALTH-HUMAN-REVIEW-2026-12-01';
+
+    @EngineeringElement {
+        sourceId = "DEC-HEALTH-HUMAN-REVIEW-2026-12-03";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'DEC-HEALTH-HUMAN-REVIEW-2026-12-03';
 
     @EngineeringElement {
         sourceId = "DEC-TIER-OPERATIONAL";
@@ -2499,6 +2557,15 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
+        sourceId = "DO-PROCESS-PROJECTION";
+        conceptKind = "item_definition";
+    }
+    item def 'DO-PROCESS-PROJECTION' {
+        attribute 'schemaRef' : 'String' = "internal/process/projection.go";
+        attribute 'classification' : 'String' = "exchange-artifact";
+    }
+
+    @EngineeringElement {
         sourceId = "DO-QUINT-SPECIFICATION";
         conceptKind = "item_definition";
     }
@@ -2616,16 +2683,22 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-003366DF3C359BF7";
+        sourceId = "EVIDENCE-0275CAE75A7CE615";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-003366DF3C359BF7';
+    attribute 'EVIDENCE-0275CAE75A7CE615';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-11296933AB1D3CBD";
+        sourceId = "EVIDENCE-09AECCCB55445ACE";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-11296933AB1D3CBD';
+    attribute 'EVIDENCE-09AECCCB55445ACE';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-0EBFD6766F840BFF";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-0EBFD6766F840BFF';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-139EC30ED19D5D0E";
@@ -2634,34 +2707,58 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-139EC30ED19D5D0E';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-172D3335D47B0770";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-172D3335D47B0770';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-1E569772ADEADB05";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-1E569772ADEADB05';
-
-    @EngineeringElement {
         sourceId = "EVIDENCE-1F759AEA9CF11C3A";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-1F759AEA9CF11C3A';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-22B39173982A8495";
+        sourceId = "EVIDENCE-27757D641C9E6334";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-22B39173982A8495';
+    attribute 'EVIDENCE-27757D641C9E6334';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-494893FEDFF26BA2";
+        sourceId = "EVIDENCE-2AC1BCD6610F9C92";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-494893FEDFF26BA2';
+    attribute 'EVIDENCE-2AC1BCD6610F9C92';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-2B3051089D343BF6";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-2B3051089D343BF6';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-3A140DDE8A704D92";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-3A140DDE8A704D92';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-3C1D9DA947950D64";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-3C1D9DA947950D64';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-483F9D4913336708";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-483F9D4913336708';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-4B85FC6FAE60C3C3";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-4B85FC6FAE60C3C3';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-50D15D4C9AB1DB2D";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-50D15D4C9AB1DB2D';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-5737A7EFE782046F";
@@ -2676,28 +2773,28 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-6928AC0C3411FE08';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-6C759C9EE1A8874A";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-6C759C9EE1A8874A';
-
-    @EngineeringElement {
         sourceId = "EVIDENCE-73A27A3950E0B1C9";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-73A27A3950E0B1C9';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-73F7A26B95012C5B";
+        sourceId = "EVIDENCE-84F72C57A3A90F67";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-73F7A26B95012C5B';
+    attribute 'EVIDENCE-84F72C57A3A90F67';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-74C0BF2371969F40";
+        sourceId = "EVIDENCE-871E69BE03021876";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-74C0BF2371969F40';
+    attribute 'EVIDENCE-871E69BE03021876';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-91882E40ED30648D";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-91882E40ED30648D';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-95186CA263D4A74D";
@@ -2706,40 +2803,34 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-95186CA263D4A74D';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-9828E7A35D15B637";
+        sourceId = "EVIDENCE-A29C09045E16B7E5";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-9828E7A35D15B637';
+    attribute 'EVIDENCE-A29C09045E16B7E5';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-9E6682AA9EB2514F";
+        sourceId = "EVIDENCE-AE516F165850C103";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-9E6682AA9EB2514F';
+    attribute 'EVIDENCE-AE516F165850C103';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-A7C0FF2E7CF42401";
+        sourceId = "EVIDENCE-BD5BC2B3A7DF782E";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-A7C0FF2E7CF42401';
+    attribute 'EVIDENCE-BD5BC2B3A7DF782E';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-B7F989FB4D860373";
+        sourceId = "EVIDENCE-BED8023FBDE98D71";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-B7F989FB4D860373';
+    attribute 'EVIDENCE-BED8023FBDE98D71';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-C36957BC0395511B";
+        sourceId = "EVIDENCE-C501CE23FE0B02C7";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-C36957BC0395511B';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-CF8B2CE8196F193A";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-CF8B2CE8196F193A';
+    attribute 'EVIDENCE-C501CE23FE0B02C7';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-D1A0C0EF613B1206";
@@ -2748,22 +2839,22 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-D1A0C0EF613B1206';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-DD6D571AF3E4E476";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-DD6D571AF3E4E476';
-
-    @EngineeringElement {
         sourceId = "EVIDENCE-E4E9DF285AEBDD56";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-E4E9DF285AEBDD56';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-EAB5AE51CDE50B66";
+        sourceId = "EVIDENCE-E6CB2DF0456F688B";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-EAB5AE51CDE50B66';
+    attribute 'EVIDENCE-E6CB2DF0456F688B';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-E940CE8737552893";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-E940CE8737552893';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-EF5710F27BBD8EC7";
@@ -2772,28 +2863,16 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-EF5710F27BBD8EC7';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-F594F3C4BF7B4AB3";
+        sourceId = "EVIDENCE-FDBA45A964868706";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-F594F3C4BF7B4AB3';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-FE48A833799F43E0";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-FE48A833799F43E0';
+    attribute 'EVIDENCE-FDBA45A964868706';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-FEACEF702B8F0028";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-FEACEF702B8F0028';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-FFC032908FCA32FD";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-FFC032908FCA32FD';
 
     @EngineeringElement {
         sourceId = "EVT-ARTIFACT-GENERATED";
@@ -3078,6 +3157,7 @@ package 'engineering-model-go' {
     action def 'FLOW-ARTIFACT-EXPORT' {
         inout item 'item_DO_ARCHITECTURE_MODEL' : 'DO-ARCHITECTURE-MODEL';
         inout item 'item_DO_GEMARA_DOCUMENTS' : 'DO-GEMARA-DOCUMENTS';
+        inout item 'item_DO_PROCESS_PROJECTION' : 'DO-PROCESS-PROJECTION';
         inout item 'item_DO_LOBSTER_ACTIVITY' : 'DO-LOBSTER-ACTIVITY';
         inout item 'item_DO_OSCAL_DOCUMENTS' : 'DO-OSCAL-DOCUMENTS';
         inout item 'item_DO_AIRBORNE_READINESS_PACKAGE' : 'DO-AIRBORNE-READINESS-PACKAGE';
@@ -3152,6 +3232,7 @@ package 'engineering-model-go' {
         inout item 'item_DO_CONTRACT_ITEMS' : 'DO-CONTRACT-ITEMS';
         inout item 'item_DO_REQUIREMENT_LINK_STATUS' : 'DO-REQUIREMENT-LINK-STATUS';
         inout item 'item_DO_LINK_USE' : 'DO-LINK-USE';
+        inout item 'item_DO_PROCESS_PROJECTION' : 'DO-PROCESS-PROJECTION';
     }
 
     @EngineeringElement {
@@ -3336,6 +3417,12 @@ package 'engineering-model-go' {
     part 'FU-OSCAL-EXPORTER' : EngineeringPart;
 
     @EngineeringElement {
+        sourceId = "FU-PROCESS-EXPORTER";
+        conceptKind = "part_usage";
+    }
+    part 'FU-PROCESS-EXPORTER' : EngineeringPart;
+
+    @EngineeringElement {
         sourceId = "FU-QUINT-EXPORTER";
         conceptKind = "part_usage";
     }
@@ -3513,6 +3600,18 @@ package 'engineering-model-go' {
         attribute 'protocol' : 'String' = "cli";
         attribute 'endpoint' : 'String' = "cmd/engoscal";
         attribute 'schemaRef' : 'String' = "internal/export/oscal/oscal_ssp.go";
+    }
+
+    @EngineeringElement {
+        sourceId = "IF-CLI-ENGPROCESS";
+        conceptKind = "interface_definition";
+    }
+    interface def 'IF-CLI-ENGPROCESS' {
+        end port 'source' : EngineeringPort;
+        end port 'target' : EngineeringPort;
+        attribute 'protocol' : 'String' = "cli";
+        attribute 'endpoint' : 'String' = "cmd/engprocess";
+        attribute 'schemaRef' : 'String' = "internal/process/projection.go";
     }
 
     @EngineeringElement {
@@ -3743,6 +3842,18 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
+        sourceId = "IF-GO-PROCESS";
+        conceptKind = "interface_definition";
+    }
+    interface def 'IF-GO-PROCESS' {
+        end port 'source' : EngineeringPort;
+        end port 'target' : EngineeringPort;
+        attribute 'protocol' : 'String' = "go-library";
+        attribute 'endpoint' : 'String' = "github.com/labeth/engineering-model-go";
+        attribute 'schemaRef' : 'String' = "api_process.go";
+    }
+
+    @EngineeringElement {
         sourceId = "IF-GO-REQUIREMENT-LINKS";
         conceptKind = "interface_definition";
     }
@@ -3909,6 +4020,12 @@ package 'engineering-model-go' {
     attribute 'POAM-CONSISTENCY-MODEL-ONLY';
 
     @EngineeringElement {
+        sourceId = "POAM-DECISION-ACCEPTANCE-2026-12-03";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'POAM-DECISION-ACCEPTANCE-2026-12-03';
+
+    @EngineeringElement {
         sourceId = "POAM-HUMAN-REVIEW-2026-11-27";
         conceptKind = "engineering_extension";
     }
@@ -3919,6 +4036,12 @@ package 'engineering-model-go' {
         conceptKind = "engineering_extension";
     }
     attribute 'POAM-HUMAN-REVIEW-2026-12-01';
+
+    @EngineeringElement {
+        sourceId = "POAM-HUMAN-REVIEW-2026-12-03";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'POAM-HUMAN-REVIEW-2026-12-03';
 
     @EngineeringElement {
         sourceId = "POAM-MCP-PATH-FUZZING";
@@ -6023,7 +6146,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-224' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each open POA&M item that defers findings without a due date or a reason.";
-        attribute 'notes' : 'String' = "ADR-EMG-095. The baseline is hard: every deferred finding has an expiry and a reason. lifecycle.poam_defers_undated at authoredArchitecture.poamItems[i].dueDate: an item whose defers never expire would be a baseline without expiry. lifecycle.poam_defers_unreasoned at authoredArchitecture.poamItems[i].reason: the new field reason of a POA&M item says why its deferred findings are accepted until the due date (riskRef names the accepted risk, which many items share; the reason is the item's own). A completed item defers nothing and is not asked. Both rules are new and fire on existing models, so they are rows of the engine rollout table: warn since v0.13, a warning at every tier, and an error at every tier from v0.14 (warn to enforce, because a gate code is never deferred). Both are non-deferrable gate codes.";
+        attribute 'notes' : 'String' = "ADR-EMG-095. The baseline is hard: every deferred finding has an expiry and a reason. lifecycle.poam_defers_undated at authoredArchitecture.poamItems[i].dueDate: an item whose defers never expire would be a baseline without expiry. lifecycle.poam_defers_unreasoned at authoredArchitecture.poamItems[i].reason: the new field reason of a POA&M item says why its deferred findings are accepted until the due date (riskRef names the accepted risk, which many items share; the reason is the item's own). A completed item defers nothing and is not asked. Both rules are new and fire on existing models, so they are rows of the engine rollout table: warn since v0.13, a warning at every tier, kept at warn through v0.14 (ADR-EMG-261), and an error at every tier from v0.15 (warn to enforce, because a gate code is never deferred; listed in testdata/enforced-codes.txt). Both are non-deferrable gate codes.";
     }
 
     @EngineeringElement {
@@ -6059,7 +6182,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-232' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each accepted tier or information class decision that lacks a complete acceptance record.";
-        attribute 'notes' : 'String' = "ADR-EMG-230. decision.acceptance_unrecorded (an error, in rollout at warn since v0.13; amended on 2026-11-30: emitted at the severity of the rule and capped by the rollout table, like acceptance.independence_missing, so its promotion needs only the table, REQ-EMG-249) at decisions[i].acceptedBy of a decision with status accepted whose ID is DEC-TIER-* or DEC-INFO-CLASS (or DEC-INFO-CLASS-*) and whose acceptedBy is missing or lacks actor, date, statement or decisionRef, or independence; the message names the missing parts and says the actor is a person. Other decisions are not asked, but the fields of any decision acceptedBy are checked as for risks (model.invalid_acceptance, acceptance.actor_not_person). It is a warning in v0.13: the rule is at warn in the rollout table (ADR-EMG-095) and goes to enforce-new in v0.14; lifecycle.raise can raise it today. A consumer that creates a project may record the tier decision with the acceptance of the person who answered the tier question (their @login, the date and their words); the engine checks the record, it does not write it, and no tool may write it for the person (REQ-EMG-242).";
+        attribute 'notes' : 'String' = "ADR-EMG-230. decision.acceptance_unrecorded (an error, in rollout at warn since v0.13; amended on 2026-11-30: emitted at the severity of the rule and capped by the rollout table, like acceptance.independence_missing, so its promotion needs only the table, REQ-EMG-249) at decisions[i].acceptedBy of a decision with status accepted whose ID is DEC-TIER-* or DEC-INFO-CLASS (or DEC-INFO-CLASS-*) and whose acceptedBy is missing or lacks actor, date, statement or decisionRef, or independence; the message names the missing parts and says the actor is a person. Other decisions are not asked, but the fields of any decision acceptedBy are checked as for risks (model.invalid_acceptance, acceptance.actor_not_person). It was a warning in v0.13 and v0.14 (at warn in the rollout table, ADR-EMG-095, extended by ADR-EMG-261) and is at enforce-new from v0.15: an error unless a located POA&M defers entry defers it. A consumer that creates a project may record the tier decision with the acceptance of the person who answered the tier question (their @login, the date and their words); the engine checks the record, it does not write it, and no tool may write it for the person (REQ-EMG-242).";
     }
 
     @EngineeringElement {
@@ -6113,7 +6236,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-238' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each accepted risk or threat scenario whose acceptance record has no independence.";
-        attribute 'notes' : 'String' = "ADR-EMG-230, ADR-EMG-095, ADR-EMG-238. acceptance.independence_missing (an error, in rollout at warn since v0.13, enforce-new from v0.14) at acceptedBy.independence of a risk with status accepted or response accept, or a threat scenario with status accepted, whose acceptedBy is set and has no independence. It replaces the tightening of risk.acceptance_unrecorded: that code is rank 0 (an error at every tier that no POA&M item defers), so asking it for independence would have turned every accepted risk of an existing model red at the engine bump, against the release convention of ADR-EMG-095 (a new rule that can fire on an existing model ships at warn for one minor release). The owner approved the staged rollout; it is rollout, not compatibility (no backwards compatibility, owner decision, 2026-11-27). risk.acceptance_unrecorded keeps actor, date, statement or decisionRef, and revision for acceptsFindings. A record without independence does not resolve (REQ-EMG-241), so the Gemara policy and the accepted scopes do not count it meanwhile. decision.acceptance_unrecorded keeps independence among its missing parts (it is at warn itself).";
+        attribute 'notes' : 'String' = "ADR-EMG-230, ADR-EMG-095, ADR-EMG-238. acceptance.independence_missing (an error, in rollout at warn in v0.13 and v0.14, ADR-EMG-261, and at enforce-new from v0.15) at acceptedBy.independence of a risk with status accepted or response accept, or a threat scenario with status accepted, whose acceptedBy is set and has no independence. It replaces the tightening of risk.acceptance_unrecorded: that code is rank 0 (an error at every tier that no POA&M item defers), so asking it for independence would have turned every accepted risk of an existing model red at the engine bump, against the release convention of ADR-EMG-095 (a new rule that can fire on an existing model ships at warn for one minor release). The owner approved the staged rollout; it is rollout, not compatibility (no backwards compatibility, owner decision, 2026-11-27). risk.acceptance_unrecorded keeps actor, date, statement or decisionRef, and revision for acceptsFindings. A record without independence does not resolve (REQ-EMG-241), so the Gemara policy and the accepted scopes do not count it meanwhile. decision.acceptance_unrecorded keeps independence among its missing parts (it is at warn itself).";
     }
 
     @EngineeringElement {
@@ -6185,7 +6308,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-246' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall defer findings by a POA&M defers entry that names a code pattern or no location only while its rule is in rollout at warn.";
-        attribute 'notes' : 'String' = "ADR-EMG-095, amending ADR-EMG-033 (architecture review N5 of the integration of 2026-11-27). A defers entry with a code pattern (family.*) or without a path and ref names a rule, not findings: lifecycle.poam_defers_pattern at authoredArchitecture.poamItems[i].defers[j], a gate code (non-deferrable), in the rollout table at warn since v0.13 and enforced from v0.14. While it is at warn (or off) and lifecycle.raise does not name it, such an entry defers what ADR-EMG-033 let it defer: the pattern matched as a code prefix (an entry without a location matches its code everywhere), the path and ref as for an exact entry, tier-keyed codes and warnings only, never a core or gate code and never a finding of a rule at enforce-new, whose deferred set is its exact entries. Enforced (or raised), it defers nothing and is an error at every tier. It is not also lifecycle.poam_defers_unused. Staging is rollout, not compatibility: the old form ends at v0.14. engineering-flow tier.mjs debt writes code-wide entries and has to write one located entry per finding before its pin reaches v0.14.";
+        attribute 'notes' : 'String' = "ADR-EMG-095, amending ADR-EMG-033 (architecture review N5 of the integration of 2026-11-27). A defers entry with a code pattern (family.*) or without a path and ref names a rule, not findings: lifecycle.poam_defers_pattern at authoredArchitecture.poamItems[i].defers[j], a gate code (non-deferrable), in the rollout table at warn in v0.13 and v0.14 (ADR-EMG-261) and enforced from v0.15 (listed in testdata/enforced-codes.txt). While it is at warn (or off) and lifecycle.raise does not name it, such an entry defers what ADR-EMG-033 let it defer: the pattern matched as a code prefix (an entry without a location matches its code everywhere), the path and ref as for an exact entry, tier-keyed codes and warnings only, never a core or gate code and never a finding of a rule at enforce-new, whose deferred set is its exact entries. Enforced (or raised), it defers nothing and is an error at every tier. It is not also lifecycle.poam_defers_unused. Staging is rollout, not compatibility: the old form ends at v0.15. engineering-flow tier.mjs debt has to write one located entry per finding before its pin reaches v0.15.";
     }
 
     @EngineeringElement {
@@ -6212,7 +6335,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-249' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each finding of an engine rule in rollout at the maturity of the rule in every validation result.";
-        attribute 'notes' : 'String' = "ADR-EMG-095 (amended on 2026-11-30), quality review of the integration of 2026-11-27. validate.Bundle applies the maturity of the engine rollout table to its own diagnostics before it returns them: a rule that is off reports nothing, an error of a rule at warn is a warning with maturity warn unless lifecycle.raise names the code, and a finding of a rule at enforce-new carries its maturity, location and remedy. The exporters and generators that gate on Bundle without the tier policy (NAF, SysML, OSCAL, Structurizr, Threat Dragon, the view generator, the requirements delta, the link review) therefore never fail on a rule at warn; ApplyTierPolicy applies the same maturity again, which changes nothing. Each rule is emitted at its own severity (lifecycle.poam_defers_undated, lifecycle.poam_defers_unreasoned, lifecycle.poam_defers_pattern, acceptance.independence_missing and decision.acceptance_unrecorded are errors), so its promotion is a change of the table only.";
+        attribute 'notes' : 'String' = "ADR-EMG-095 (amended on 2026-11-30), quality review of the integration of 2026-11-27. validate.Bundle applies the maturity of the engine rollout table to its own diagnostics before it returns them: a rule that is off reports nothing, an error of a rule at warn is a warning with maturity warn unless lifecycle.raise names the code, and a finding of a rule at enforce-new carries its maturity, location and remedy; since v0.15 (the first rules at enforce-new) a finding of a rule at enforce-new that an exact defers entry of an open POA&M item of the project tier defers is a deferred warning naming the item, as in ApplyTierPolicy, unless lifecycle.raise names the code. The exporters and generators that gate on Bundle without the tier policy (NAF, SysML, OSCAL, Structurizr, Threat Dragon, the view generator, the requirements delta, the link review) therefore never fail on a rule at warn; ApplyTierPolicy applies the same maturity again, which changes nothing. Each rule is emitted at its own severity (lifecycle.poam_defers_undated, lifecycle.poam_defers_unreasoned, lifecycle.poam_defers_pattern, acceptance.independence_missing and decision.acceptance_unrecorded are errors), so its promotion is a change of the table only.";
     }
 
     @EngineeringElement {
@@ -6266,7 +6389,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-255' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall warn at each Kani harness with a recorded run that is missing, stale or failed.";
-        attribute 'notes' : 'String' = "ADR-EMG-252. The verification inference finds the row of each harness in generated/kani/results.json by crate directory and harness path (a unique name as fallback) and compares its sha256 with the current crate sources. verification.proof_unrecorded: no row, or no readable record. verification.proof_stale: the crate changed since the run, so the row is no evidence. verification.proof_failed: the current run failed; the requirement then also fails like a failing test (verification.failed, which names the harness). All three are in rollout at warn in v0.14 (enforce-new planned for v0.15). The record is unsigned: CI has to run cargo kani and engkani record again and compare.";
+        attribute 'notes' : 'String' = "ADR-EMG-252. The verification inference finds the row of each harness in generated/kani/results.json by crate directory and harness path (a unique name as fallback) and compares its sha256 with the current crate sources. verification.proof_unrecorded: no row, or no readable record. verification.proof_stale: the crate changed since the run, so the row is no evidence. verification.proof_failed: the current run failed; the requirement then also fails like a failing test (verification.failed, which names the harness). All three were at warn in v0.14 and are at enforce-new from v0.15. The record is unsigned: CI has to run cargo kani and engkani record again and compare.";
     }
 
     @EngineeringElement {
@@ -6275,7 +6398,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-256' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall warn at each requirement with analysis among its verification methods that is realized in Rust and that no Kani harness links.";
-        attribute 'notes' : 'String' = "ADR-EMG-252. verification.proof_missing at requirements[i]: the requirement has analysis in verificationMethods, is neither retired nor rejected, Rust production code links it or a unit it applies to owns Rust production code, and no harness links it. A machine invariant that lists it does not count: Quint proves the modeled machine, not the Rust code that realizes the requirement. In rollout at warn in v0.14, enforce-new planned for v0.15. It replaces the kani.proof_missing of the engineering-flow check tool.";
+        attribute 'notes' : 'String' = "ADR-EMG-252. verification.proof_missing at requirements[i]: the requirement has analysis in verificationMethods, is neither retired nor rejected, Rust production code links it or a unit it applies to owns Rust production code, and no harness links it. A machine invariant that lists it does not count: Quint proves the modeled machine, not the Rust code that realizes the requirement. At warn in v0.14, at enforce-new from v0.15. It replaces the kani.proof_missing of the engineering-flow check tool.";
     }
 
     @EngineeringElement {
@@ -6284,7 +6407,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-257' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall warn at each Kani harness that states no property or whose recorded run shows it vacuous.";
-        attribute 'notes' : 'String' = "ADR-EMG-252. verification.proof_vacuous: a #[kani::proof] harness with no assert!, assert_eq!, assert_ne!, debug_assert*, kani::assert or kani::cover! (a proof_for_contract harness checks the contract instead), or a current recorded run with vacuous checks: an unsatisfiable cover, or an unreachable assertion or cover of the harness itself (its assumptions exclude every input). An unreachable check of the code under proof is normal and not reported. In rollout at warn in v0.14. Independent of the rollout, a current successful run of such a harness has the result vacuous, not pass, so it never makes its requirement proved.";
+        attribute 'notes' : 'String' = "ADR-EMG-252. verification.proof_vacuous: a #[kani::proof] harness with no assert!, assert_eq!, assert_ne!, debug_assert*, kani::assert or kani::cover! (a proof_for_contract harness checks the contract instead), or a current recorded run with vacuous checks: an unsatisfiable cover, or an unreachable assertion or cover of the harness itself (its assumptions exclude every input). An unreachable check of the code under proof is normal and not reported. At warn in v0.14, at enforce-new from v0.15. Independent of the rollout, a current successful run of such a harness has the result vacuous, not pass, so it never makes its requirement proved.";
     }
 
     @EngineeringElement {
@@ -6293,7 +6416,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-258' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall warn at each Kani harness that runs a loop without a stated unwind bound.";
-        attribute 'notes' : 'String' = "ADR-EMG-252. verification.proof_unbounded: the harness body loops, or it reaches by name (transitively, within its crate) a function whose body loops, and it has no #[kani::unwind(N)] and its recorded row no unwind bound (engkani record --default-unwind). The message names the looping function. In rollout at warn in v0.14.";
+        attribute 'notes' : 'String' = "ADR-EMG-252. verification.proof_unbounded: the harness body loops, or it reaches by name (transitively, within its crate) a function whose body loops, and it has no #[kani::unwind(N)] and its recorded row no unwind bound (engkani record --default-unwind). The message names the looping function. At warn in v0.14, at enforce-new from v0.15.";
     }
 
     @EngineeringElement {
@@ -6302,7 +6425,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-259' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall warn at each Kani stub that gives no reason why it is sound.";
-        attribute 'notes' : 'String' = "ADR-EMG-252. verification.proof_stub_unreasoned at the attribute line: a #[kani::stub(original, replacement)] of a harness without a // comment after it on its line or a // comment line directly above it that is no trace marker. An unsound stub proves the harness for code that never runs. In rollout at warn in v0.14.";
+        attribute 'notes' : 'String' = "ADR-EMG-252. verification.proof_stub_unreasoned at the attribute line: a #[kani::stub(original, replacement)] of a harness without a // comment after it on its line or a // comment line directly above it that is no trace marker. An unsound stub proves the harness for code that never runs. At warn in v0.14, at enforce-new from v0.15.";
     }
 
     @EngineeringElement {
@@ -6311,7 +6434,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-260' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall warn at each function that no proof checks of a crate with harnesses, including unsafe functions and functions with Kani contracts.";
-        attribute 'notes' : 'String' = "ADR-EMG-252. verification.proof_unsafe_unproved: a production unsafe fn of a crate that has a harness, which no harness of the crate reaches through calls by name and no #[kani::proof_for_contract] names. verification.proof_contract_unchecked: a production function with kani::requires, ensures or modifies that no proof_for_contract harness names; an unchecked contract is only an assumption for every proof that relies on it. A crate without a harness is not judged (the model cannot mark crates that require proofs; engineering-flow decides that by tier). Both in rollout at warn in v0.14.";
+        attribute 'notes' : 'String' = "ADR-EMG-252. verification.proof_unsafe_unproved: a production unsafe fn of a crate that has a harness, which no harness of the crate reaches through calls by name and no #[kani::proof_for_contract] names. verification.proof_contract_unchecked: a production function with kani::requires, ensures or modifies that no proof_for_contract harness names; an unchecked contract is only an assumption for every proof that relies on it. A crate without a harness is not judged (the model cannot mark crates that require proofs; engineering-flow decides that by tier). Both at warn in v0.14, at enforce-new from v0.15.";
     }
 
     @EngineeringElement {
@@ -6330,6 +6453,114 @@ package 'engineering-model-go' {
     requirement def 'REQ-EMG-262' {
         attribute 'text' : 'String' = "When go api call is received, the engineering model go shall resolve each CODE reference of a bundle that LoadBundle returns against the files and declarations of the code scope of the model.";
         attribute 'notes' : 'String' = "ADR-EMG-081. A consumer of the Go API (engineering-tool) loads a model with LoadBundle and validates it with ValidateBundle. The root LoadBundle was model.LoadBundle, which attaches no CODE identifier index, so ValidateBundle rejected every CODE-* reference (sourceRefs, mappings, control verifications) that the engine's own check accepts, and the consumer had to call GenerateFromFile(manifest, \"\") to get the engine's verdict. The root LoadBundle now is codescan.LoadBundle: it attaches the lazily built index of the model's code scope (the module root, git-ignored files, inferenceHints.exclude and nested modules left out), as every generator of the engine does. Chosen over exporting WithCodeIndex: one call gives the bundle the engine validates, a consumer cannot forget the second step, no public name is added, and the index is built only when a CODE-* reference is validated. A bundle of LoadBundleAtRef or one built in memory has no index, as before.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-263";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-263' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall load the optional process documents of each module.";
+        attribute 'notes' : 'String' = "ADR-EMG-264 (design decision D2, option a). The process documents are the process and the method document; a module of kind process names only the catalog, decisions and process documents. documents.process and documents.method are optional for every module kind and decode into Bundle.Process and Bundle.Method; the CUE manifest schema requires the six system documents (requirements, architecture, behavior, assurance, compliance, views) of every kind but process, and the process document of kind process. A process-only module has no requirement switches: requirementLinks and lintRun.mode are not asked and its requirements schemaVersion is not judged. The authoring contract is engineering-model.authoring.v10 with the PROC, ROLE, ATY, TOOL, MB, STD and PH prefixes.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-264";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-264' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall validate each process document against its CUE schema.";
+        attribute 'notes' : 'String' = "ADR-EMG-264. internal/model/schema/process.cue and method.cue are closed definitions: flows PROC-* with a MAJOR.MINOR.PATCH version and an owner, steps with a local ID and kind action, decision, checkpoint, ci-check, subflow or handoff, a performer {role, kind person, agent or ci, level A0 to A4, acceptedBy, reverse}, RAPID role lists, entry and exit criteria with check {kind ci, human or agent, rules, role} and evidence, events with start and end event types only, next, branches, target, lock and standards mappings {clause, relation satisfies, contributes or evidences, evidence, status proposed, confirmed or retired, confirmed {by, on, flowVersion, edition}, note, applies}; roles ROLE-*, tools TOOL-*, artifact types ATY-* with owner, openIn and notLinkable, standards STD-* with edition and clauses in the standard's own ID form, phases PH-*, statements of applicability, and method bindings MB-* with a FLOW/STEP step and coverage handled, partial, model-only, not-handled or out-of-scope. The documents hold definitions only: no run, no measurement, no product identifier.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-265";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-265' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each process step that breaks a step rule of the process documents.";
+        attribute 'notes' : 'String' = "ADR-EMG-264, design 6.6. The step rules cover the roles, decision rights, automation level, successors and target of a step. Errors with remedies: process.role_unknown, process.phase_unknown, process.flow_unknown, process.step_unknown (next, branches, a hand-off to FLOW/STEP), process.dependency_undeclared (an alias:: that names no dependency), process.decider_missing and process.decider_multiple (a decision or checkpoint without exactly one rapid.D), process.rapid_not_person (an agent or ci role in rapid.D or rapid.A), process.accepted_by_missing (A2 without acceptedBy), process.reverse_missing (A3 without reverse), process.target_missing (a subflow or hand-off without target) and process.duplicate_id. The rules fire only on the opt-in documents (optInCodes of the rollout convention).";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-266";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-266' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each standards mapping that breaks a mapping rule of the process documents.";
+        attribute 'notes' : 'String' = "ADR-EMG-264, design 6.6 and 7. The mapping rules cover the mappings of steps and method bindings and the statements of applicability. process.clause_unknown, process.clause_ambiguous (two standards of the module define the clause; write STD-ID/CLAUSE), process.standard_unknown, process.not_applicable_unreasoned, process.mapping_confirmation_incomplete (status confirmed without confirmed {by, on, flowVersion, edition}), process.mapping_confirmed_by_agent, process.mapping_confirmation_stale (confirmed for another major flow version or another edition) are errors; process.mapping_without_evidence (a satisfies mapping without evidence) is a warning. A mapping without status is proposed.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-267";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-267' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each artifact type that breaks an artifact type rule of the process documents.";
+        attribute 'notes' : 'String' = "ADR-EMG-264, design 6.6 and 9. An artifact type names its owner tool and a link template or the reason it cannot be linked. process.artifact_type_unowned, process.artifact_type_unlinkable, process.tool_unknown (an owner or link template tool that is not defined or published) and process.artifact_type_unknown (an input, output or evidence that names no artifact type) are errors.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-268";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-268' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall resolve each process reference to a dependency through the publications that the dependency selects.";
+        attribute 'notes' : 'String' = "ADR-EMG-264. A module with process or method documents resolves, as process imports without a subsystem, the dependencies its references name (alias::ROLE-X, alias::PROC-X/STEP, alias::CLAUSE, alias::STD-X/CLAUSE); a module of kind process resolves every dependency it declares. An import is published through the union of its selected publications (manifest publications gain the process and method facets: flows with their steps, roles, tools, artifact types, standards with their clauses and phases; method bindings), resolves its own imports and is locked like a subsystem dependency. The composed pass reports process.reference_unpublished and the unknown codes for references into dependencies, and the rules that need an imported role or flow; the local pass (validate.Bundle) decides only local references. The same module at two versions is process.module_version_conflict in the projection.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-269";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-269' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall compute for each standard the status of each clause from the standards mappings of the flows in scope.";
+        attribute 'notes' : 'String' = "ADR-EMG-264, design N9 and 7.2. A clause with a satisfies mapping in scope is covered, one with only contributes or evidences mappings partly, one the statement of applicability marks not applicable n/a, one an external flow handles external, any other a gap. The scope is every flow, or the selected flows rolled up through their subflow steps; steps and mappings whose applies does not hold at the selected tier and bundles do not count (foundation always applies), nor retired mappings, nor, with confirmed-only, proposed ones. A step without a method binding is listed in unboundSteps (a gap, not an error).";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-270";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-270' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall export the composed process documents as the process projection JSON.";
+        attribute 'notes' : 'String' = "ADR-EMG-264. engprocess export writes engmod-process-projection/1: schema, root, modules (path, version, modelId, kind, title, root, local, dependencies alias to path), phases, roles, tools, artifactTypes, flows (with steps), methodBindings, standards (with clauses), applicability, mappings (source, layer process or method, clause, standard, relation, evidence, status, confirmed, note, applies), coverage, unboundSteps and diagnostics. Every reference is canonical, <module path>::ID, <module path>::PROC-ID/STEP or <module path>::STD-ID/CLAUSE; only what the selected publications expose is exported for a dependency, and the statements of applicability are the root module's. Lists are sorted by reference and diagnostic paths are relative to the model directory, so the export is reproducible; examples/process-family/repos/company/generated/PROCESS.json is regenerated by the validation gauntlet.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-271";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-271' {
+        attribute 'text' : 'String' = "When release check is requested, the engineering model go shall report each flow whose version bump is smaller than its changes require.";
+        attribute 'notes' : 'String' = "ADR-EMG-264, design 6.5. DiffFlow: MAJOR for a step added, removed or reordered, a changed kind, performer, accountable role, RAPID, criterion, successor, branch, target, tailoring or lock, a removed input or output and a removed mapping or changed relation; MINOR for an added mapping, input, output, an event type, owner, group or phase change and another mapping change; PATCH for wording and a mapping note. process.flow_version_unbumped is reported by engprocess versions --base <git ref> (normally the previous release tag) and by engws release-check, which also reports process.module_version_too_small when the tag bumps less than the largest flow change (below v1 a minor tag allows a major flow change).";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-272";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-272' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall render the standards mappings of the process projection as one Gemara mapping document per standard.";
+        attribute 'notes' : 'String' = "ADR-EMG-264, design 7.4. engprocess gemara --out-dir writes process-mapping-<standard>.yaml for each standard with a mapping that is not retired: source entries are the steps and method bindings (canonical references, entry type Control), target entries the clause IDs (entry type Guideline), one mapping per source and relation; satisfies is implements, contributes supports and evidences relates-to; a confirmed mapping has confidence High and any other Low. An OSCAL export of the mappings is not part of this change.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-273";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-273' {
+        attribute 'text' : 'String' = "When mcp tool call is received, the engineering model go shall return the requested part of the process projection.";
+        attribute 'notes' : 'String' = "ADR-EMG-264, design 6.6 and D17. The parts are a flow, a step, its criteria, the clauses of a step or the steps of a clause, and the coverage of the standards. process.flow (flowId), process.step (stepId), process.criteria (stepId), process.clauses (stepId or clauseId) and process.coverage (standardId, flowId, tier, bundle, confirmedOnly) compose like composition.resolve (lock check, module cache reuse) and accept a canonical reference, alias::ID of the root's dependencies or an ID one module defines; an ambiguous ID is an error that lists the canonical references.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-274";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-274' {
+        attribute 'text' : 'String' = "When go api call is received, the engineering model go shall provide the process projection through the Go API.";
+        attribute 'notes' : 'String' = "ADR-EMG-264. The Go API gives the process projection, the standards coverage, the flow version check and the Gemara mapping documents. api_process.go: LoadProcessProjection, ProjectProcessBundle, BuildProcessProjection, BuildProcessProjectionFromBundle, EncodeProcessProjection, ProcessCoverage, DiffProcessFlow, DiffProcessFlows, CheckProcessFlowVersions, LargestProcessBump and ProcessGemaraMappingDocuments, with the ProcessProjection* types; the model types of the documents are aliases in model_api.go (ProcessDocument, ProcessFlow, ProcessStep, MethodBinding, StandardMapping and the others).";
     }
 
     @EngineeringElement {
@@ -7549,6 +7780,15 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
+        sourceId = "export-process";
+        conceptKind = "action_usage";
+    }
+    action 'export-process' : EngineeringAction {
+        inout item 'item_DO_ARCHITECTURE_MODEL' : 'DO-ARCHITECTURE-MODEL';
+        inout item 'item_DO_PROCESS_PROJECTION' : 'DO-PROCESS-PROJECTION';
+    }
+
+    @EngineeringElement {
         sourceId = "export-structurizr";
         conceptKind = "action_usage";
     }
@@ -7697,6 +7937,15 @@ package 'engineering-model-go' {
     action 'project-composition' : EngineeringAction {
         inout item 'item_DO_COMPOSITION_RESULT' : 'DO-COMPOSITION-RESULT';
         inout item 'item_DO_MODEL_BUNDLE' : 'DO-MODEL-BUNDLE';
+    }
+
+    @EngineeringElement {
+        sourceId = "project-process";
+        conceptKind = "action_usage";
+    }
+    action 'project-process' : EngineeringAction {
+        inout item 'item_DO_COMPOSITION_RESULT' : 'DO-COMPOSITION-RESULT';
+        inout item 'item_DO_PROCESS_PROJECTION' : 'DO-PROCESS-PROJECTION';
     }
 
     @EngineeringElement {
@@ -8467,6 +8716,13 @@ package 'engineering-model-go' {
     dependency 'REL-23CD0FEB44C09585' from 'ACT-COMPLIANCE-ENGINEER' to 'IF-CLI-ENGOSCAL';
 
     @EngineeringRelationship {
+        sourceId = "REL-24300586EA2F3999";
+        conceptKind = "dependency";
+        relationshipKind = "flow_ref";
+    }
+    dependency 'REL-24300586EA2F3999' from 'project-process' to 'FU-PROCESS-EXPORTER';
+
+    @EngineeringRelationship {
         sourceId = "REL-24FE6A95688598D4";
         conceptKind = "dependency";
         relationshipKind = "depends_on";
@@ -8535,6 +8791,17 @@ package 'engineering-model-go' {
         part 'FU-CLI-ORCHESTRATION' : EngineeringPart;
         part 'DEP-CI-PIPELINE' : EngineeringPart;
         allocation 'REL-2A5510B6345D819F' allocate 'FU-CLI-ORCHESTRATION' to 'DEP-CI-PIPELINE';
+    }
+
+    @EngineeringRelationship {
+        sourceId = "REL-2ACF6D6AD5001122";
+        conceptKind = "transfer";
+        relationshipKind = "step_transfer";
+    }
+    part def 'REL-2ACF6D6AD5001122-context' {
+        part 'ACT-IMPLEMENTATION-ENGINEER' : EngineeringPart { port pOut : EngineeringPort; }
+        part 'FU-PROCESS-EXPORTER' : EngineeringPart { port pIn : EngineeringPort; }
+        flow 'REL-2ACF6D6AD5001122' from 'ACT-IMPLEMENTATION-ENGINEER'.pOut to 'FU-PROCESS-EXPORTER'.pIn;
     }
 
     @EngineeringRelationship {
@@ -8900,6 +9167,17 @@ package 'engineering-model-go' {
     dependency 'REL-50717B80A3DC822B' from 'evaluate-links' to 'FU-ALLOCATION-TRACE';
 
     @EngineeringRelationship {
+        sourceId = "REL-5077D57BDF36E762";
+        conceptKind = "transfer";
+        relationshipKind = "step_transfer";
+    }
+    part def 'REL-5077D57BDF36E762-context' {
+        part 'ACT-GO-CONSUMER' : EngineeringPart { port pOut : EngineeringPort; }
+        part 'FU-PROCESS-EXPORTER' : EngineeringPart { port pIn : EngineeringPort; }
+        flow 'REL-5077D57BDF36E762' from 'ACT-GO-CONSUMER'.pOut to 'FU-PROCESS-EXPORTER'.pIn;
+    }
+
+    @EngineeringRelationship {
         sourceId = "REL-51B543A60F0122B0";
         conceptKind = "transfer";
         relationshipKind = "flow_transfer";
@@ -8930,6 +9208,13 @@ package 'engineering-model-go' {
         relationshipKind = "flow_next";
     }
     succession 'REL-533FBA1058B9E95C' first 'check-acceptance' then 'record-acceptance';
+
+    @EngineeringRelationship {
+        sourceId = "REL-541A4C3467E8E83F";
+        conceptKind = "succession";
+        relationshipKind = "flow_next";
+    }
+    succession 'REL-541A4C3467E8E83F' first 'resolve-composition' then 'project-process';
 
     @EngineeringRelationship {
         sourceId = "REL-55210F3A44A05C37";
@@ -9234,6 +9519,13 @@ package 'engineering-model-go' {
         relationshipKind = "flow_ref";
     }
     dependency 'REL-75A662BE19BB539C' from 'use-validate-package' to 'FU-VALIDATION-ENGINE';
+
+    @EngineeringRelationship {
+        sourceId = "REL-78A21C08F16E3679";
+        conceptKind = "dependency";
+        relationshipKind = "flow_ref";
+    }
+    dependency 'REL-78A21C08F16E3679' from 'export-process' to 'FU-PROCESS-EXPORTER';
 
     @EngineeringRelationship {
         sourceId = "REL-7AA33DA291EB7A90";

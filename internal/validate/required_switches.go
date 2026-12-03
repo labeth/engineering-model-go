@@ -25,10 +25,9 @@ func requiredSwitchDiagnostics(b model.Bundle) []Diagnostic {
 	atMVP := hasTier && rank >= model.TierRank(model.TierMVP)
 	atProduct := hasTier && rank >= model.TierRank(model.TierProduct)
 
-	if strings.TrimSpace(b.Manifest.RequirementLinks) == "" {
-		s.fail("model.requirement_links_missing", "requirementLinks", "engmod.yml has no requirementLinks: write strict or guided (guided only below mvp)")
+	if !processOnly(b) {
+		s.requirementSwitches(b, atMVP)
 	}
-	s.lintModeSwitch(b, atMVP)
 	if atProduct && b.Manifest.Health == nil {
 		s.fail("health.block_missing", "health", fmt.Sprintf("tier %s needs the engmod.yml health block (thresholds, waivers and the baseline of accepted debt); a model with no debt writes an empty block", strings.ToLower(b.Manifest.Lifecycle.Tier)))
 	}
@@ -36,6 +35,25 @@ func requiredSwitchDiagnostics(b model.Bundle) []Diagnostic {
 		s.fail("model.id_missing", "model.id", "the model has no id: module.modelId in engmod.yml is empty")
 	}
 	return s.diags
+}
+
+// requirementSwitches requires requirementLinks and lintRun.mode, the
+// switches of a model with requirements.
+// TRLC-LINKS: REQ-EMG-124, REQ-EMG-125, REQ-EMG-263
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func (s *diagSink) requirementSwitches(b model.Bundle, atMVP bool) {
+	if strings.TrimSpace(b.Manifest.RequirementLinks) == "" {
+		s.fail("model.requirement_links_missing", "requirementLinks", "engmod.yml has no requirementLinks: write strict or guided (guided only below mvp)")
+	}
+	s.lintModeSwitch(b, atMVP)
+}
+
+// processOnly reports whether b is a module of kind process without a
+// requirements document: it has no requirement switches (ADR-EMG-264).
+// TRLC-LINKS: REQ-EMG-263
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func processOnly(b model.Bundle) bool {
+	return strings.TrimSpace(b.Manifest.Module.Kind) == model.ModuleKindProcess && !b.Sources.Has("requirements")
 }
 
 // lintModeSwitch requires requirements lintRun.mode to be written, strict or

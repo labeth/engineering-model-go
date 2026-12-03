@@ -28,14 +28,19 @@ lifecycle:
   tierDecision: DEC-TIER-POC
 `
 
-// TierDecisionPoC is a decisions.yml with the accepted decision that records
-// CompleteSwitches.
+// TierDecisionPoC is a decisions.yml with the accepted decision, with the
+// owner's acceptance record, that records CompleteSwitches.
 var TierDecisionPoC = `schemaVersion: ` + modelSchemaVersion + `
 decisions:
   - id: DEC-TIER-POC
     title: Fixture runs at the poc tier with the foundation bundle
     status: accepted
     date: 2026-11-12
+    acceptedBy:
+      actor: "@fixture-owner"
+      date: "2026-11-12"
+      statement: Accepted by the owner of the fixture.
+      independence: author
     context: A test fixture is a complete model at one stated tier.
     decision: |-
       Tier: PoC

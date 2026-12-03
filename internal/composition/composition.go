@@ -45,6 +45,11 @@ type ComposedSystem struct {
 	PublishedIDs   map[string]bool
 	PublishedFacet map[string]string
 	Children       []*ComposedSystem
+	// Imports are the dependencies the process and method documents resolve
+	// without a subsystem (ADR-EMG-264): Dependency is the alias, Publication
+	// the comma-separated publications they are published through and
+	// PublishedIDs the union of what those expose.
+	Imports []*ComposedSystem
 	// Local is set when the system resolved from a workspace replacement (a
 	// checkout), not from the registry.
 	Local bool
@@ -122,11 +127,12 @@ func (r CompositionResult) DisplayDir(dir string) string {
 	return filepath.Base(dir)
 }
 
-// HasComposition reports whether the model declares any subsystems.
-// TRLC-LINKS: REQ-EMG-016
+// HasComposition reports whether the model declares any subsystems or
+// resolves any process import (ADR-EMG-264).
+// TRLC-LINKS: REQ-EMG-016, REQ-EMG-268
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION
 func HasComposition(bundle model.Bundle) bool {
-	return len(bundle.Architecture.Composition.Subsystems) > 0
+	return len(bundle.Architecture.Composition.Subsystems) > 0 || len(processImportAliases(bundle)) > 0
 }
 
 // CompositionLocalLockFileName receives the resolved lock while workspace
@@ -553,7 +559,11 @@ func (r *compositionResolver) resolveSystem(ref systemRef, ancestry map[string]b
 	for _, sub := range bundle.Architecture.Composition.Subsystems {
 		sr.resolveSubsystem(sub)
 	}
+	for _, alias := range processImportAliases(bundle) {
+		sr.resolveImport(alias)
+	}
 	sr.out.diags = append(sr.out.diags, validateQualifiedReferences(bundle, sys.Children, ref.manifestPath)...)
+	sr.out.diags = append(sr.out.diags, processReferenceDiagnostics(sys, ref.manifestPath)...)
 	return sr.out
 }
 
@@ -673,13 +683,7 @@ func (s *systemResolution) adopt(sub model.Subsystem, located resolvedDependency
 	s.out.provenance = append(s.out.provenance, publicationProvenance(sub.Dependency, located, publishedChild{child: child, publication: publication})...)
 	s.out.provenance = append(s.out.provenance, resolved.provenance...)
 	s.out.locks = append(s.out.locks, resolved.locks...)
-	if s.root && !s.lockedAliases[dependency.Alias] {
-		s.out.locks = append(s.out.locks, CompositionLockDependency{
-			Alias: dependency.Alias, Path: dependency.Path, Version: dependency.Version,
-			Publications: append([]string(nil), dependency.Publications...), Digest: located.digest,
-		})
-		s.lockedAliases[dependency.Alias] = true
-	}
+	s.lock(located)
 }
 
 // selectedPublicationDiagnostics validates every publication the dependency
@@ -1178,6 +1182,8 @@ func validatePublication(bundle model.Bundle, publication model.ManifestPublicat
 		"compliance":   publication.Compliance,
 		"requirements": publication.Requirements,
 		"views":        publication.Views,
+		"process":      publication.Process,
+		"method":       publication.Method,
 	}
 	for domain, ids := range selected {
 		for _, id := range ids {
@@ -1239,6 +1245,7 @@ func domainOwnedIDs(bundle model.Bundle) map[string]map[string]bool {
 	collectOwnedIDs(reflect.ValueOf(bundle.Compliance.Compliance), result["compliance"])
 	collectOwnedIDs(reflect.ValueOf(bundle.Requirements.Requirements), result["requirements"])
 	collectOwnedIDs(reflect.ValueOf(bundle.Views), result["views"])
+	result["process"], result["method"] = model.ProcessOwnedIDs(bundle), model.MethodOwnedIDs(bundle)
 	return result
 }
 

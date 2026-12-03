@@ -37,10 +37,34 @@ import (
 )
 
 // DocumentKinds are the document kinds of a manifest, in manifest order.
-var DocumentKinds = []string{"catalog", "requirements", "architecture", "behavior", "assurance", "compliance", "views", "decisions", "aviation", "reqLinks"}
+var DocumentKinds = []string{"catalog", "requirements", "architecture", "behavior", "assurance", "compliance", "views", "decisions", "aviation", "reqLinks", "process", "method"}
 
-// optionalDocumentKinds are the kinds a manifest may leave out.
-var optionalDocumentKinds = map[string]bool{"aviation": true, "reqLinks": true}
+// optionalDocumentKinds are the kinds a manifest of any module kind may
+// leave out.
+var optionalDocumentKinds = map[string]bool{"aviation": true, "reqLinks": true, "process": true, "method": true}
+
+// systemDocumentKinds are the kinds every module but one of kind process
+// requires; a process module requires the catalog, decisions and process
+// documents only (ADR-EMG-264).
+var systemDocumentKinds = map[string]bool{"requirements": true, "architecture": true, "behavior": true, "assurance": true, "compliance": true, "views": true}
+
+// DocumentRequired reports whether a module of moduleKind must name the
+// document kind.
+// TRLC-LINKS: REQ-EMG-263
+// ENGMODEL-LINKS: FU-MODEL-LOADER
+func DocumentRequired(moduleKind, kind string) bool {
+	if strings.TrimSpace(moduleKind) == ModuleKindProcess {
+		return kind == "catalog" || kind == "decisions" || kind == "process"
+	}
+	return !optionalDocumentKinds[kind]
+}
+
+// IsSystemDocumentKind reports whether kind is one of the six documents
+// that a module of kind process may leave out.
+// TRLC-LINKS: REQ-EMG-263
+func IsSystemDocumentKind(kind string) bool {
+	return systemDocumentKinds[kind]
+}
 
 // documentField is the field of r that holds the patterns of kind, or nil.
 // TRLC-LINKS: REQ-EMG-212
@@ -49,6 +73,7 @@ func documentField(r *DocumentReferences, kind string) *[]string {
 		"catalog": &r.Catalog, "requirements": &r.Requirements, "architecture": &r.Architecture,
 		"behavior": &r.Behavior, "assurance": &r.Assurance, "compliance": &r.Compliance,
 		"views": &r.Views, "decisions": &r.Decisions, "aviation": &r.Aviation, "reqLinks": &r.ReqLinks,
+		"process": &r.Process, "method": &r.Method,
 	}
 	return fields[kind]
 }
@@ -231,12 +256,12 @@ func ListMatcher(files []string) Matcher {
 }
 
 // ResolveDocumentFiles expands the patterns of every document kind with
-// match. A required kind without a pattern, a pattern that is absolute,
-// leaves the manifest directory, uses ** or matches no file, and a file that
-// two patterns match are errors.
-// TRLC-LINKS: REQ-EMG-212
-func ResolveDocumentFiles(refs DocumentReferences, match Matcher) (DocumentFiles, error) {
-	r := documentResolver{match: match, out: DocumentFiles{}, listedBy: map[string]string{}}
+// match. A kind that a module of moduleKind requires without a pattern, a
+// pattern that is absolute, leaves the manifest directory, uses ** or
+// matches no file, and a file that two patterns match are errors.
+// TRLC-LINKS: REQ-EMG-212, REQ-EMG-263
+func ResolveDocumentFiles(refs DocumentReferences, moduleKind string, match Matcher) (DocumentFiles, error) {
+	r := documentResolver{match: match, moduleKind: moduleKind, out: DocumentFiles{}, listedBy: map[string]string{}}
 	for _, kind := range DocumentKinds {
 		if err := r.resolveKind(kind, refs.Patterns(kind)); err != nil {
 			return nil, err
@@ -248,15 +273,16 @@ func ResolveDocumentFiles(refs DocumentReferences, match Matcher) (DocumentFiles
 // documentResolver collects the files of the documents of a manifest and
 // the kind that lists each file.
 type documentResolver struct {
-	match    Matcher
-	out      DocumentFiles
-	listedBy map[string]string
+	match      Matcher
+	moduleKind string
+	out        DocumentFiles
+	listedBy   map[string]string
 }
 
 // resolveKind adds the files of the patterns of one kind.
 // TRLC-LINKS: REQ-EMG-212
 func (r *documentResolver) resolveKind(kind string, patterns []string) error {
-	if len(patterns) == 0 && !optionalDocumentKinds[kind] {
+	if len(patterns) == 0 && DocumentRequired(r.moduleKind, kind) {
 		return fmt.Errorf("model.documents.%s is required", kind)
 	}
 	for _, pattern := range patterns {

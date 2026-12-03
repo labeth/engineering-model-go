@@ -72,7 +72,30 @@ func withoutRollout(t *testing.T, code string) {
 	engineRollouts = kept
 }
 
-// Once lifecycle.poam_defers_pattern is enforced (v0.14), an entry names
+// stagedAtWarn runs the test with the codes at warn in the engine rollout
+// table, as they were in v0.14 before their promotion: the warn stage that
+// the table still gives a new rule.
+func stagedAtWarn(t *testing.T, codes ...string) {
+	t.Helper()
+	saved := engineRollouts
+	t.Cleanup(func() { engineRollouts = saved })
+	staged := map[string]bool{}
+	for _, code := range codes {
+		staged[code] = true
+	}
+	var rows []RuleRollout
+	for _, r := range saved {
+		if !staged[r.Code] {
+			rows = append(rows, r)
+		}
+	}
+	for _, code := range codes {
+		rows = append(rows, RuleRollout{Code: code, Maturity: MaturityWarn, Since: "v0.14"})
+	}
+	engineRollouts = rows
+}
+
+// Once lifecycle.poam_defers_pattern is enforced (v0.15), an entry names
 // findings, never a rule (ADR-EMG-095): a code pattern or an entry without a
 // path or ref defers no finding of a tier-keyed code, even one it would
 // cover, and Bundle reports it as one lifecycle.poam_defers_pattern error at
@@ -124,7 +147,7 @@ func isEntryDiagnostic(diags []Diagnostic, severity Severity) bool {
 }
 
 // The break of the entries that name a rule is staged (ADR-EMG-095, amending
-// ADR-EMG-033): while lifecycle.poam_defers_pattern is at warn (v0.13) such an
+// ADR-EMG-033): while lifecycle.poam_defers_pattern is at warn (v0.13 and v0.14) such an
 // entry defers what it deferred before, a tier-keyed finding whose code it
 // covers, and is reported as a warning in rollout that says how to rewrite
 // it; a project that raises the code gets the enforced behaviour at once.
@@ -132,6 +155,7 @@ func isEntryDiagnostic(diags []Diagnostic, severity Severity) bool {
 // honoursPatternDefers, or dropping the row from engineRollouts, fails this test.
 // TRLC-LINKS: REQ-EMG-246
 func TestPatternDefersAreStagedAtWarn(t *testing.T) {
+	stagedAtWarn(t, patternDefersCode)
 	for _, entry := range unscopedEntries {
 		assertPatternStaged(t, entry)
 	}
@@ -212,19 +236,33 @@ func assertIncompleteAtTier(t *testing.T, tier string, c incompleteCase) {
 	}
 }
 
+// assertIncompleteEnforced checks that the case's code is a non-deferrable
+// gate code and, with the engine table of v0.15, an enforced error.
+func assertIncompleteEnforced(t *testing.T, c incompleteCase) {
+	t.Helper()
+	if !IsNonDeferrable(c.code) || IsCoreCode(c.code) {
+		t.Fatalf("%s must be a non-deferrable gate code", c.code)
+	}
+	got := incompleteAt(model.TierPoC, c, engineRollouts)
+	if len(got) != 1 || got[0].Severity != SeverityError || got[0].Maturity != "" {
+		t.Fatalf("%s with the engine table of v0.15: %+v, want an enforced error", c.code, got)
+	}
+}
+
 // An open item with defers needs an expiry and a reason: without a dueDate it
 // is lifecycle.poam_defers_undated (its defers never expire), without a
 // reason lifecycle.poam_defers_unreasoned (nothing says why the findings are
-// accepted). Both rules are new, so they are in the engine rollout table at
-// warn and ApplyTierPolicy makes them warnings at every tier; enforced, they
-// are errors at every tier, and no POA&M item defers them.
+// accepted). Both rules were new in v0.13, so they were in the engine rollout
+// table at warn and ApplyTierPolicy made them warnings at every tier; enforced
+// since v0.15, they are errors at every tier, and no POA&M item defers them.
 // Mutation: dropping the undated or the reason check of poamIncompleteDiagnostics, or a row of engineRollouts, fails this test.
 // TRLC-LINKS: REQ-EMG-224
 func TestIncompleteDefersAreRolledOut(t *testing.T) {
 	for _, c := range incompleteCases {
-		if !IsNonDeferrable(c.code) || IsCoreCode(c.code) {
-			t.Fatalf("%s must be a non-deferrable gate code", c.code)
-		}
+		assertIncompleteEnforced(t, c)
+	}
+	stagedAtWarn(t, "lifecycle.poam_defers_undated", "lifecycle.poam_defers_unreasoned")
+	for _, c := range incompleteCases {
 		for _, tier := range model.Tiers {
 			assertIncompleteAtTier(t, tier, c)
 		}

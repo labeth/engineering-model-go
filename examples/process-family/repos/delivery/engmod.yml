@@ -1,0 +1,27 @@
+schemaVersion: 3
+module:
+  path: models.example.com/flows/delivery@v0
+  version: v0.3.0
+  modelId: example-delivery
+  title: Example Corp delivery flows
+  introduction: The change, review and release flows of the delivery teams, with the method that performs them today.
+  kind: process
+documents:
+  catalog: [model/catalog.yml]
+  decisions: [model/decisions.yml]
+  process: [model/process.yml]
+  method: [model/method.yml]
+dependencies:
+- {alias: roles, path: models.example.com/company/roles@v0, version: v0.2.0, publications: [roles]}
+- {alias: std, path: models.example.com/standards/example@v0, version: v0.1.0, publications: [catalog]}
+publications:
+- id: process
+  process: [PROC-CHANGE, PROC-REVIEW, PROC-RELEASE]
+- id: links
+  process: [TOOL-GIT-HOST, TOOL-CI, ATY-REQUIREMENT, ATY-PULL-REQUEST, ATY-PR-REVIEW, ATY-CI-RUN, ATY-RELEASE-NOTE]
+- id: method
+  method: [MB-CHANGE-REQS, MB-CHANGE-CHECKS]
+lifecycle:
+  tier: prototype
+  bundles: [foundation]
+  tierDecision: DEC-TIER-PROTOTYPE

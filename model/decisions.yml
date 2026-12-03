@@ -2838,6 +2838,7 @@ decisions:
   consequences:
   - 'No project turns red on these rules with v0.14; the owners have one more minor release to record the acceptances and to rewrite code-wide defers entries as one located entry per finding.'
   - 'If the owner rejects this decision, the promotion is the rollout table change (remove the three lifecycle rows and list them in testdata/enforced-codes.txt, set the two acceptance rows to enforce-new) and the tests that assert the warn stage; this repository then needs a located defers entry for decision.acceptance_unrecorded at DEC-TIER-OPERATIONAL until the owner records its acceptedBy.'
+  - 'Done in v0.15 (2026-12-03): lifecycle.poam_defers_undated, lifecycle.poam_defers_unreasoned and lifecycle.poam_defers_pattern left the rollout table and are listed in testdata/enforced-codes.txt; decision.acceptance_unrecorded and acceptance.independence_missing are at enforce-new since v0.15, with the nine Kani proof rules of ADR-EMG-252; enforce is planned for v0.16. DEC-TIER-OPERATIONAL has no acceptedBy, so POAM-DECISION-ACCEPTANCE-2026-12-03 (due 2027-01-31) defers its decision.acceptance_unrecorded by ref until the owner records the acceptance; the examples record the acceptance of their tier decisions by @example-owner.'
 - id: DEC-HEALTH-HUMAN-REVIEW-2026-11-27
   title: The requirements of the integration of 2026-11-27 stay implemented, deferred by one POA&M item, until a person reviews them
   status: accepted
@@ -2856,7 +2857,7 @@ decisions:
     health.policyDecision of engmod.yml names it, which records the growth of the deferred set for enghealth check.
   consequences:
   - 'The owner accepted this decision on 2026-11-30, verbatim: "1) accept" (in answer to: accept the two health decisions, DEC-HEALTH-HUMAN-REVIEW-2026-11-27 and DEC-HEALTH-STIG-INIT-ASSISTANT-JOURNEYS-DEFERRALS).'
-  - 'Until the owner accepts this decision and engmod.yml names it in health.policyDecision, enghealth check against a base without the item fails with health.policy_weakened (the model check itself passes); an agent does not accept it.'
+  - 'Accepted by the repository owner on 2026-12-03 and named in health.policyDecision. Before that, enghealth check against a base without the item fails with health.policy_weakened (the model check itself passes); an agent does not accept it.'
   - 'Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.'
 - id: DEC-HEALTH-HUMAN-REVIEW-2026-12-01
   title: The requirements of the v0.14.0 release stay implemented, deferred by one POA&M item, until a person reviews them
@@ -2912,3 +2913,65 @@ decisions:
   - 'A product model with a stale baseline entry, an unused exemption or an unused ENGMODEL-NOT-A-STATE comment fails the check after the upgrade to v0.14.0; the fix is to remove the entry. No POA&M item can defer health.baseline_stale (a gate code); the other two can be deferred like any tier-keyed code, but removing the entry is the smaller change.'
   - 'This repository is at operational, where the three rows were errors already, so its own check does not change.'
   - 'If the owner rejects this decision, the three rows go back to WWWWE and the tests that assert the product column.'
+- id: ADR-EMG-264
+  title: Process and method are optional documents of the engineering model, with module kind process for process-only repositories
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-03"
+    statement: Accepted by the repository owner.
+    role: owner
+    independence: author
+  date: 2026-12-02
+  context: |-
+    A process tool reads the flows of many repositories as one composed process: flows of steps with performers, decision
+    rights, criteria and evidence, the artifact types of the tools that own them, the method that performs each step today, and
+    the clauses of the standards each step handles, with coverage and gaps per standard. Each repository owns its flows and a
+    company repository composes released versions of them with shared role and standards catalog modules. The engine already
+    composes modules by alias with pinned versions, publications, a lock and a registry. The design of the process tool put three
+    options to its owner: process and method as optional documents of this engine with a module kind process (a), a separate
+    process schema and loader (b), or Markdown front matter (c). The owner chose option (a) in the design review. Recommended
+    by the implementing agent, to be accepted by the owner.
+  decision: |-
+    documents.process and documents.method are optional documents of every module; module.kind process requires only the
+    catalog, decisions and process documents and has no requirement switches. The process document holds flows (PROC-) with a
+    semantic version per flow and steps local to their flow (FLOW/STEP, alias::FLOW/STEP), roles (ROLE-), tools (TOOL-),
+    artifact types (ATY-) with owner tool and link templates, standards catalogs (STD-) with clauses in the standard's own ID
+    form, phases (PH-) and statements of applicability; the method document holds method bindings (MB-). Standards mappings sit
+    on steps and bindings with a relation (satisfies, contributes, evidences), evidence, a status and a confirmation record.
+    The documents hold definitions only: no run of a flow, no measurement and no product identifier; a step names event types
+    only. Publications gain the process and method facets; a process reference resolves the dependency it names without a
+    subsystem, and a module of kind process resolves every dependency. The rules of design 6.6 are validation codes of the
+    process and method families, opt-in because they fire only on the new documents. internal/process composes the process
+    projection (engmod-process-projection/1) with canonical references, the coverage of each standard, the flow version check
+    and the Gemara mapping documents; engprocess, the Go API and the MCP process tools expose them; engws release-check runs
+    the flow version check against the previous release.
+  consequences:
+  - 'Breaking for Go consumers: ResolveDocumentFiles takes the module kind, the authoring contract is engineering-model.authoring.v10 and ComposedSystem has Imports; a model without process or method documents loads, validates and composes as before.'
+  - 'A process-only repository is a module of kind process; a company process is a module of kind process that depends on the owning modules and on the shared role and catalog modules and states the applicability of each standard.'
+  - 'An OSCAL export of the mappings, a criticality axis next to tier, imported process snapshots and the live instances of flows are not part of this decision.'
+- id: DEC-HEALTH-HUMAN-REVIEW-2026-12-03
+  title: The requirements of the process and method documents stay implemented, deferred by one POA&M item, until a person reviews them
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-03"
+    statement: Accepted by the repository owner.
+    role: owner
+    independence: author
+  date: 2026-12-03
+  context: |-
+    REQ-EMG-263 to REQ-EMG-274 (the process and method documents, their validation, the process imports of the composition,
+    the coverage, the process projection, the flow version check, the Gemara mapping documents, the MCP process tools and the
+    Go API, ADR-EMG-264) are new. A requirement is never verified without a person's review; an AI review does not count as
+    one. At the operational tier a requirement that is not verified is lifecycle.requirement_unverified, an error, so the model
+    check fails unless a POA&M item defers it. The new item POAM-HUMAN-REVIEW-2026-12-03 grows the deferred set against the base
+    revision, which enghealth check reports as health.policy_weakened until health.policyDecision names an accepted decision
+    that records it. Recommended by the implementing agent, to be accepted by the owner.
+  decision: |-
+    The 12 requirements stay implemented and POAM-HUMAN-REVIEW-2026-12-03 (due 2027-01-31, with a reason) defers their
+    lifecycle.requirement_unverified until a person reviews the change and records verified. When the owner accepts this decision,
+    health.policyDecision of engmod.yml names it, which records the growth of the deferred set for enghealth check.
+  consequences:
+  - 'Until the owner accepts this decision and engmod.yml names it in health.policyDecision, enghealth check against a base without the item fails with health.policy_weakened (the model check itself passes); an agent does not accept it.'
+  - 'Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.'

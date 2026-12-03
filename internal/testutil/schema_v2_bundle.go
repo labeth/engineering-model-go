@@ -42,7 +42,8 @@ func completeSwitches(bundle model.Bundle) model.Bundle {
 		bundle.Manifest.Lifecycle = &model.ManifestLifecycle{Tier: model.TierPoC, Bundles: []string{model.BundleFoundation}, TierDecision: "DEC-TIER-POC"}
 		bundle.Architecture.Decisions = append(append([]model.Decision(nil), bundle.Architecture.Decisions...), model.Decision{
 			ID: "DEC-TIER-POC", Title: "Test bundle runs at the poc tier", Status: "accepted", Date: "2026-11-12",
-			Context: "A hand-built test bundle is complete at one stated tier.", Decision: "Tier: PoC\nBundles: foundation",
+			AcceptedBy: &model.AcceptanceRecord{Actor: "@fixture-owner", Date: "2026-11-12", Statement: "Accepted by the owner of the fixture.", Independence: model.IndependenceAuthor},
+			Context:    "A hand-built test bundle is complete at one stated tier.", Decision: "Tier: PoC\nBundles: foundation",
 			Consequences: []string{"The bundle meets the required lifecycle switches."},
 		})
 	}

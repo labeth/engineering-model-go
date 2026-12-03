@@ -43,7 +43,7 @@ func readManifestDocuments(manifestPath string) ([]byte, modelDocuments, error) 
 	if err := localDocumentPatterns(manifest.Documents); err != nil {
 		return nil, nil, err
 	}
-	files, err := model.ResolveDocumentFiles(manifest.Documents, model.DirMatcher(filepath.Dir(manifestPath)))
+	files, err := model.ResolveDocumentFiles(manifest.Documents, manifest.Module.Kind, model.DirMatcher(filepath.Dir(manifestPath)))
 	if err != nil {
 		return nil, nil, fmt.Errorf("manifest documents: %w", err)
 	}

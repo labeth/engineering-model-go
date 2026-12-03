@@ -1,0 +1,139 @@
+schemaVersion: 3
+process:
+  tools:
+  - {id: TOOL-GIT-HOST, title: Git hosting, url: "https://git.example.com"}
+  - {id: TOOL-CI, title: CI service}
+  artifactTypes:
+  - id: ATY-REQUIREMENT
+    title: Requirement
+    owner: TOOL-GIT-HOST
+    openIn:
+    - {tool: TOOL-GIT-HOST, url: "{repoUrl}/blob/{revision}/model/requirements.yml"}
+  - id: ATY-PULL-REQUEST
+    title: Pull request
+    owner: TOOL-GIT-HOST
+    openIn:
+    - {tool: TOOL-GIT-HOST, url: "{repoUrl}/pull/{number}"}
+  - id: ATY-PR-REVIEW
+    title: Pull request review
+    owner: TOOL-GIT-HOST
+    openIn:
+    - {tool: TOOL-GIT-HOST, url: "{repoUrl}/pull/{number}#reviews"}
+  - id: ATY-CI-RUN
+    title: CI run
+    owner: TOOL-CI
+    openIn:
+    - {tool: TOOL-CI, url: "{ciUrl}/runs/{runId}"}
+  - id: ATY-RELEASE-NOTE
+    title: Release note
+    owner: TOOL-GIT-HOST
+    notLinkable: Kept in the release archive, which has no stable address.
+  flows:
+  - id: PROC-CHANGE
+    title: Change from request to merged pull request
+    version: 2.1.0
+    owner: roles::ROLE-PROCESS-OWNER
+    group: change
+    purpose: Take one change from a request to a merged pull request with the model as the record.
+    trigger: A request to add, change or fix something in a product.
+    outcomes:
+      success: The pull request is approved by its decider and merged.
+      failure: The change stops at the step that failed, which says why.
+    steps:
+    - id: REQS
+      title: Write the requirements
+      kind: action
+      performer: {role: roles::ROLE-MODELER-AGENT, kind: agent, level: A2, acceptedBy: roles::ROLE-DEVELOPER}
+      accountable: roles::ROLE-DEVELOPER
+      outputs: [ATY-REQUIREMENT]
+      doneWhen: Each requirement is a SHALL sentence with verification criteria.
+      light: Each behaviour has one requirement.
+      applies: {from: prototype}
+      events: {start: change.step.started/reqs, end: change.step.finished/reqs}
+      next: [BUILD]
+      standards:
+      - clause: std::8.3.3
+        relation: satisfies
+        evidence: [ATY-REQUIREMENT]
+        status: confirmed
+        confirmed: {by: roles::ROLE-QUALITY-MANAGER, on: "2026-11-30", flowVersion: 2.1.0, edition: "2024"}
+      - {clause: std::PO.1, relation: contributes, evidence: [ATY-REQUIREMENT]}
+    - id: BUILD
+      title: Implement the change
+      kind: action
+      performer: {role: roles::ROLE-DEVELOPER, kind: person, level: A0}
+      outputs: [ATY-PULL-REQUEST]
+      next: [CHECKS]
+      standards:
+      - {clause: std::PW.4, relation: contributes}
+    - id: CHECKS
+      title: Run the required checks
+      kind: ci-check
+      performer: {role: roles::ROLE-CI, kind: ci, level: A4}
+      inputs: [ATY-PULL-REQUEST]
+      exit:
+      - {id: X1, text: All required checks pass on the head commit., check: {kind: ci, rules: [ci/required-checks]}, evidence: [ATY-CI-RUN]}
+      next: [REVIEW]
+      standards:
+      - {clause: std::PS.2, relation: evidences, evidence: [ATY-CI-RUN]}
+    - id: REVIEW
+      title: Review the change
+      kind: subflow
+      target: PROC-REVIEW
+      next: [DECIDE]
+    - id: DECIDE
+      title: The decider approves the head commit
+      kind: checkpoint
+      lock: true
+      rapid:
+        R: [roles::ROLE-DEVELOPER]
+        A: [roles::ROLE-REVIEWER]
+        I: [roles::ROLE-MODELER-AGENT]
+        D: [roles::ROLE-RELEASE-MANAGER]
+      entry:
+      - {id: E1, text: The pull request is marked ready for review., check: {kind: human}}
+      exit:
+      - {id: X1, text: One decider approved the head commit., check: {kind: ci, rules: [policy/decider-approved]}, evidence: [ATY-PR-REVIEW]}
+      - {id: X2, text: The decider is not the author., check: {kind: ci, rules: [policy/decider-not-author]}, applies: {from: mvp}}
+      branches:
+      - {label: approved, next: RELEASE}
+      - {label: changes requested, next: BUILD}
+      standards:
+      - {clause: std::8.5.6, relation: satisfies, evidence: [ATY-PR-REVIEW]}
+      - {clause: std::STD-EXQ/8.3.4, relation: satisfies, evidence: [ATY-PR-REVIEW], applies: {from: mvp}}
+    - id: RELEASE
+      title: Hand the change to the release flow
+      kind: handoff
+      target: PROC-RELEASE/NOTES
+  - id: PROC-REVIEW
+    title: Review a change
+    version: 1.0.0
+    owner: roles::ROLE-PROCESS-OWNER
+    group: change
+    steps:
+    - id: READ
+      title: An agent reads the change and drafts findings
+      kind: action
+      performer: {role: roles::ROLE-MODELER-AGENT, kind: agent, level: A1}
+      next: [COMMENT]
+    - id: COMMENT
+      title: The reviewer comments on the change
+      kind: action
+      performer: {role: roles::ROLE-REVIEWER, kind: person, level: A0}
+      outputs: [ATY-PR-REVIEW]
+      standards:
+      - {clause: std::PW.7, relation: satisfies, evidence: [ATY-PR-REVIEW]}
+  - id: PROC-RELEASE
+    title: Release a product version
+    version: 1.2.0
+    owner: roles::ROLE-PROCESS-OWNER
+    group: release
+    steps:
+    - id: NOTES
+      title: Publish the release note
+      kind: action
+      performer: {role: roles::ROLE-RELEASE-MANAGER, kind: person, level: A3, reverse: Withdraw the release note and run the release flow again.}
+      outputs: [ATY-RELEASE-NOTE]
+      applies: {from: mvp, bundles: [security]}
+      standards:
+      - {clause: std::7.5, relation: contributes, evidence: [ATY-RELEASE-NOTE]}

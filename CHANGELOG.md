@@ -6,6 +6,93 @@ semantic versioning.
 
 ## [Unreleased]
 
+## [0.15.0] — 2026-12-03: process and method documents
+
+A breaking change for Go consumers, and for a model with findings of the rules this release promotes: the authoring
+contract is `engineering-model.authoring.v10`. The new rules fire only on the new opt-in documents, so they need no rollout.
+The fourteen rules at `warn` since v0.14 are promoted (docs/rule-rollout.md): the three POA&M gate codes are enforced, the two
+acceptance rules and the nine Kani proof rules are at `enforce-new`. Fix their findings, or defer the ones that exist with
+a located POA&M defers entry, before moving an engine pin to `v0.15.0`.
+
+### Added
+
+- **Process and method documents (ADR-EMG-264, REQ-EMG-263, REQ-EMG-264).** `documents.process` and `documents.method`
+  are optional documents of every module, with closed CUE schemas (`schema/process.cue`, `schema/method.cue`): flows
+  `PROC-*` with a version per flow, steps local to their flow (`FLOW/STEP`, `alias::FLOW/STEP`) of kind action, decision,
+  checkpoint, ci-check, subflow or handoff with a performer (role, kind person, agent or ci, level A0 to A4, acceptedBy,
+  reverse), RAPID, inputs and outputs, criteria with checker and evidence, event types, successors, branches, target,
+  lock and standards mappings; roles `ROLE-*`, tools `TOOL-*`, artifact types `ATY-*` with owner and link templates,
+  standards `STD-*` with clauses in the standard's own form, phases `PH-*`, statements of applicability; method bindings
+  `MB-*` with skills, agents, checks, CI jobs, guidance, coverage, gap and method mappings. A module of `kind: process`
+  needs only `catalog`, `decisions` and `process` and has no requirement switches. See `docs/process.md`.
+- **Process publications and imports (REQ-EMG-268).** Publications gain the `process:` and `method:` facets; a process
+  or method reference to a dependency resolves it without a subsystem (a module of kind process resolves every
+  dependency), publishes it through the union of its selected publications and locks it. `ComposedSystem.Imports` holds
+  the imports.
+- **Process rules with remedies (REQ-EMG-265 to REQ-EMG-267).** The checks of the process design (6.6):
+  `process.role_unknown`, `process.dependency_undeclared`, `process.reference_unpublished`, `process.decider_missing`,
+  `process.decider_multiple`, `process.rapid_not_person`, `process.accepted_by_missing`, `process.reverse_missing`,
+  `process.step_unknown`, `process.flow_unknown`, `process.target_missing`, `process.clause_unknown`,
+  `process.clause_ambiguous`, `process.standard_unknown`, `process.artifact_type_unowned`,
+  `process.artifact_type_unlinkable`, `process.artifact_type_unknown`, `process.tool_unknown`, `process.phase_unknown`,
+  `process.not_applicable_unreasoned`, `process.mapping_confirmed_by_agent`, `process.mapping_confirmation_incomplete`,
+  `process.mapping_confirmation_stale`, `process.duplicate_id`, `method.step_unknown` (errors) and
+  `process.mapping_without_evidence` (warning). They fire only on the opt-in documents (`optInCodes`).
+- **Coverage per standard (REQ-EMG-269).** Each clause is covered, partly, gap, n/a or external from the mappings and the
+  statements of applicability, rolled up through subflows and filtered by tier, bundles and confirmed mappings.
+- **`engprocess` and the process projection (REQ-EMG-270, REQ-EMG-272).** `engprocess export` writes
+  `engmod-process-projection/1` (modules, phases, roles, tools, artifact types, flows with steps, method bindings,
+  standards with clauses, applicability, mappings, coverage, unbound steps, diagnostics; every reference canonical,
+  `<module path>::ID`); `engprocess coverage` writes the coverage; `engprocess gemara` one Gemara mapping document per
+  standard. `examples/process-family` is a four-module example whose projection the gauntlet regenerates.
+- **Flow versions (REQ-EMG-271).** `engprocess versions --base <ref>` and `engws release-check` report
+  `process.flow_version_unbumped` for a flow whose version bump is smaller than its changes need, and release-check
+  `process.module_version_too_small` for a tag that bumps less than the largest flow change.
+- **Go API and MCP tools (REQ-EMG-273, REQ-EMG-274).** `LoadProcessProjection`, `ProjectProcessBundle`,
+  `BuildProcessProjection`, `EncodeProcessProjection`, `ProcessCoverage`, `DiffProcessFlow`, `DiffProcessFlows`,
+  `CheckProcessFlowVersions`, `ProcessGemaraMappingDocuments` and the `ProcessProjection*` types; the MCP tools
+  `process.flow`, `process.step`, `process.criteria`, `process.clauses` and `process.coverage`.
+
+### Changed
+
+- **Breaking for Go consumers:** `model.ResolveDocumentFiles` takes the module kind; the CUE manifest schema requires
+  the system documents by module kind; `AuthoringContract` is `engineering-model.authoring.v10` with the process
+  document kinds, publication sections and prefixes (`PROC`, `ROLE`, `ATY`, `TOOL`, `MB`, `STD`, `PH`).
+- **Breaking: the POA&M gate codes are enforced (ADR-EMG-095, ADR-EMG-261).** `lifecycle.poam_defers_undated`,
+  `lifecycle.poam_defers_unreasoned` and `lifecycle.poam_defers_pattern`, at `warn` in v0.13 and v0.14, go from `warn` to
+  `enforce` (a gate code is never deferred, so they skip `enforce-new`): they leave `RuleRollouts()` and are errors at every
+  tier. An open POA&M item with defers needs a `dueDate` and a `reason`, and **a defers entry with a code pattern
+  (`family.*`) or without a `path` or `ref` defers nothing any more**: write one entry per finding with the exact code and a
+  `path` (the `location` of the finding) or a `ref`. A model that relied on a code-wide entry sees the findings it covered
+  again.
+- **Breaking: the acceptance rules are at `enforce-new` (ADR-EMG-230, ADR-EMG-261).** `decision.acceptance_unrecorded` (an
+  accepted `DEC-TIER-*` or `DEC-INFO-CLASS` decision without a complete `acceptedBy`) and `acceptance.independence_missing`
+  (an accepted risk or threat scenario whose `acceptedBy` has no `independence`), at `warn` in v0.13 and v0.14, are errors
+  unless a located defers entry defers them (`{code: decision.acceptance_unrecorded, ref: DEC-TIER-…}`). The fix is the
+  record of the person who accepted: `acceptedBy` with `actor`, `date`, `statement` (or `decisionRef`) and `independence`;
+  an agent never writes it. `enforce` is planned for v0.16.
+- **Breaking: the nine Kani proof rules are at `enforce-new` (ADR-EMG-252).** `verification.proof_unrecorded`,
+  `verification.proof_stale`, `verification.proof_failed`, `verification.proof_missing`, `verification.proof_vacuous`,
+  `verification.proof_unbounded`, `verification.proof_stub_unreasoned`, `verification.proof_unsafe_unproved` and
+  `verification.proof_contract_unchecked`, at `warn` in v0.14, are errors at their tier severity unless a located defers
+  entry defers them (docs/kani-proofs.md). `enforce` is planned for v0.16.
+- **`Bundle` applies the deferred set of a rule at `enforce-new` (REQ-EMG-249).** A finding of a rule at `enforce-new` that an
+  exact defers entry of an open POA&M item of the project tier defers is a deferred warning naming the item in `Bundle`, as
+  in `ApplyTierPolicy`, so an exporter or generator that gates on `Bundle` (NAF, SysML, OSCAL, Structurizr, Threat Dragon)
+  no longer fails on a finding the model check accepts. Before, only the `warn` cap applied there; no engine rule was at
+  `enforce-new` until this release.
+- The examples record the acceptance of their `DEC-TIER-MVP` decisions (`acceptedBy` of `@example-owner`), so they stay
+  green under `decision.acceptance_unrecorded`.
+
+### Model
+
+- `DEC-TIER-OPERATIONAL` of this repository has no `acceptedBy`: POA&M item POAM-DECISION-ACCEPTANCE-2026-12-03 (due
+  2027-01-31) defers its `decision.acceptance_unrecorded` by `ref`, as ADR-EMG-261 states, until the owner records the
+  acceptance. ADR-EMG-261 records the promotion. The item grows the deferred set against the base revision; `enghealth check`
+  accepts it under the accepted `DEC-HEALTH-HUMAN-REVIEW-2026-12-03` that `health.policyDecision` names, whose text records
+  only POAM-HUMAN-REVIEW-2026-12-03, so the owner reviews this item with the release (or records the acceptance, which
+  removes it).
+
 ## [0.14.1] — 2026-12-02: Kani proof soundness fixes
 
 A patch release. No model or contract change: the authoring contract stays `engineering-model.authoring.v9`. A requirement

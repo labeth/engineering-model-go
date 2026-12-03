@@ -117,6 +117,11 @@ var toolArgsAllowlist = map[string][]string{
 	"generation.plan":              {},
 	"generation.status":            {},
 	"composition.resolve":          {},
+	"process.flow":                 {"flowId"},
+	"process.step":                 {"stepId"},
+	"process.criteria":             {"stepId"},
+	"process.clauses":              {"stepId", "clauseId"},
+	"process.coverage":             {"standardId", "flowId", "tier", "bundle", "confirmedOnly"},
 	"trace.matrix":                 {"summaryOnly"},
 	"tier.gap":                     {"target"},
 	"governance.policy":            {},
@@ -917,6 +922,7 @@ var repoTools = map[string]bool{
 	"gemara.capabilityCatalog": true, "gemara.principleCatalog": true, "gemara.guidanceCatalog": true, "gemara.policy": true,
 	"gemara.lexicon": true, "gemara.mappingDocument": true, "gemara.auditLog": true, "gemara.enforcementLog": true,
 	"gemara.evaluationLog": true, "gemara.validate": true,
+	"process.flow": true, "process.step": true, "process.criteria": true, "process.clauses": true, "process.coverage": true,
 }
 
 // repoArgDescription describes the repo argument in the input schemas.
@@ -925,7 +931,7 @@ const repoArgDescription = "optional: answer for this checkout of the model fami
 // booleanToolArgs lists the arguments that are flags; their schema accepts a
 // JSON boolean or the strings "true"/"false".
 // ENGMODEL-LINKS: FU-MCP-SERVER, CTRL-STRICT-MCP-INPUT-SCHEMA
-var booleanToolArgs = map[string]bool{"summaryOnly": true}
+var booleanToolArgs = map[string]bool{"summaryOnly": true, "confirmedOnly": true}
 
 // TRLC-LINKS: REQ-EMG-008
 // ENGMODEL-LINKS: FU-MCP-SERVER, DO-MCP-TOOL-RESULT, CTRL-MCP-PATH-BOUNDARY, CTRL-STRICT-MCP-INPUT-SCHEMA, EVT-MCP-TOOL-CALL-RECEIVED

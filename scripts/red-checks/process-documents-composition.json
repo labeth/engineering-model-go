@@ -1,0 +1,18 @@
+[
+ {
+  "file": "internal/composition/composition.go",
+  "find": "\tfor _, alias := range processImportAliases(bundle) {\n\t\tsr.resolveImport(alias)\n\t}\n",
+  "replace": "",
+  "req": [
+   "REQ-EMG-268"
+  ]
+ },
+ {
+  "file": "internal/composition/composition_process.go",
+  "find": "\t\tchild.PublishedIDs[id] = true",
+  "replace": "\t\tchild.PublishedIDs[id] = false",
+  "req": [
+   "REQ-EMG-268"
+  ]
+ }
+]

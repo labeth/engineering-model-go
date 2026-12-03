@@ -153,6 +153,14 @@ go run ./cmd/engoscal --model engmod.yml \
   --ap-href ./ASSESSMENT-PLAN.json \
   --last-modified 2026-09-19T00:00:00Z >/dev/null
 
+section "Process projection of the process family example"
+if go run ./cmd/engprocess export --model examples/process-family/repos/company/engmod.yml \
+     --out examples/process-family/repos/company/generated/PROCESS.json 2>"$log_dir/process-export.err"; then
+  echo "  ok   engprocess export process-family"
+else
+  echo "  FAIL engprocess export process-family"; head -10 "$log_dir/process-export.err" | sed 's/^/         /'; fail=1
+fi
+
 section "Formal behavior verification (Quint)"
 quint_manifests=()
 while IFS= read -r manifest; do quint_manifests+=("$manifest"); done < <(quint_models .)

@@ -5,7 +5,8 @@
 # (ADR-EMG-230), of the integration fixes REQ-EMG-238 to REQ-EMG-249 (ADR-EMG-238, ADR-EMG-212, ADR-EMG-095) and of the
 # v0.14.0 fixes REQ-EMG-250, REQ-EMG-251 and REQ-EMG-261 (the engine's own CUE module source, the sync notes), of the Kani proof
 # evidence REQ-EMG-252 to REQ-EMG-260 (ADR-EMG-252), of the code index of the facade LoadBundle (REQ-EMG-262) and of the
-# stale exception rows at product (REQ-EMG-161, REQ-EMG-176 and REQ-EMG-188, ADR-EMG-263).
+# stale exception rows at product (REQ-EMG-161, REQ-EMG-176 and REQ-EMG-188, ADR-EMG-263) and of the process and method
+# documents REQ-EMG-263 to REQ-EMG-274 (ADR-EMG-264).
 #
 # Every file here is a list of mutations of the engine's own source for red-check.mjs of engineering-flow: the
 # requirement the mutation is evidence for, the file, the text to find and the text to put in its place. A mutation is
@@ -72,4 +73,14 @@ check facade-code-index.json . -run 'TestLoadBundleResolvesCodeReferencesAgainst
 # REQ-EMG-161, REQ-EMG-176 and REQ-EMG-188: a stale baseline entry, exemption or state suppression is an error at product
 # as at operational (ADR-EMG-263).
 check tier-stale-entry.json ./internal/validate -run 'TestHealthTierRowsEndToEnd|TestApplyTierPolicySeverityByTier|TestStateDiscoveryCodesFollowTheirTierRows'
+# REQ-EMG-263 to REQ-EMG-274: the process and method documents, their rules, the process imports of the composition,
+# the coverage, the projection, the flow version check, the Gemara mapping documents, the MCP tools and the Go API
+# (ADR-EMG-264).
+check process-documents-model.json ./internal/model -run 'TestLoadProcessModule|TestProcessModuleDocumentsAndSchema|TestDocumentRequiredByModuleKind|TestResolveClause'
+check process-documents-validate.json ./internal/validate -run 'TestProcess'
+check process-documents-composition.json ./internal/composition -run 'TestProcessImport'
+check process-documents-process.json ./internal/process
+check process-documents-engws.json ./internal/engws -run 'TestReleaseCheckFlowVersions'
+check process-documents-mcp.json ./internal/mcp -run 'TestProcessTool'
+check process-documents-root.json . -run 'TestFacadeReexportsEngine'
 exit $status

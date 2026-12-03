@@ -1,0 +1,19 @@
+schemaVersion: 3
+decisions:
+- id: DEC-TIER-PROTOTYPE
+  title: The example module runs at the prototype tier with the foundation bundle
+  status: accepted
+  date: 2026-12-01
+  acceptedBy:
+    actor: "@example-owner"
+    date: "2026-12-01"
+    statement: Accepted by the owner of the example.
+    role: owner
+    independence: author
+  context: The process family example states one tier so that the required lifecycle switches are met.
+  decision: |-
+    Tier: prototype
+    Bundles: foundation
+    The example module declares lifecycle tier prototype.
+  consequences:
+  - The tier rules of prototype key the severity of the findings of the example.

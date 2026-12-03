@@ -1418,11 +1418,13 @@ behavior:
     - DO-CONTRACT-ITEMS
     - DO-REQUIREMENT-LINK-STATUS
     - DO-LINK-USE
+    - DO-PROCESS-PROJECTION
     description: 'A Go consumer resolves the dependencies of a model from the checkouts a workspace file names, projects the published entities of the dependencies into the bundle so that alias::ID references validate, reads the contract items the model publishes and evaluates the requirement links of the model against its dependencies. The consumer chooses the lock mode and the module cache mode; nothing here writes the lock when it asks for check.'
     entry:
     - resolve-composition
     exits:
     - evaluate-links
+    - project-process
     - read-link-users
     steps:
     - id: resolve-composition
@@ -1436,6 +1438,7 @@ behavior:
       - DO-COMPOSITION-RESULT
       next:
       - project-composition
+      - project-process
       onError:
       - report-compose-error
     - id: project-composition
@@ -1485,6 +1488,17 @@ behavior:
       - DO-MODEL-BUNDLE
       - DO-LINK-USE
       optional: true
+    - id: project-process
+      kind: integration_call
+      ref: FU-PROCESS-EXPORTER
+      sourceRef: ACT-GO-CONSUMER
+      destinationRef: FU-PROCESS-EXPORTER
+      interfaceRef: IF-GO-PROCESS
+      action: 'BuildProcessProjection (or LoadProcessProjection from the manifest path) returns the process projection of the composition with canonical references; ProcessCoverage computes the coverage of each standard and ProcessGemaraMappingDocuments renders the mappings.'
+      dataRefs:
+      - DO-COMPOSITION-RESULT
+      - DO-PROCESS-PROJECTION
+      optional: true
     - id: report-compose-error
       kind: notification
       ref: ACT-GO-CONSUMER
@@ -1500,6 +1514,7 @@ behavior:
     dataRefs:
     - DO-ARCHITECTURE-MODEL
     - DO-GEMARA-DOCUMENTS
+    - DO-PROCESS-PROJECTION
     - DO-LOBSTER-ACTIVITY
     - DO-OSCAL-DOCUMENTS
     - DO-AIRBORNE-READINESS-PACKAGE
@@ -1519,6 +1534,7 @@ behavior:
     description: An engineer runs one of the command line tools of the engine that reads a model and writes an artifact (a document, a data file or a report). Each command is its own entry; the interface of a step is the command line the engineer uses and the data objects are what the command reads and writes. The commands that only report diagnostics are in FLOW-MODEL-CHECK.
     entry:
     - export-gemara
+    - export-process
     - export-lobster
     - export-oscal
     - export-airborne
@@ -1535,6 +1551,7 @@ behavior:
     - write-trace-matrix
     exits:
     - export-gemara
+    - export-process
     - export-lobster
     - export-oscal
     - export-airborne
@@ -1550,6 +1567,16 @@ behavior:
     - export-trlc
     - write-trace-matrix
     steps:
+    - id: export-process
+      kind: integration_call
+      ref: FU-PROCESS-EXPORTER
+      sourceRef: ACT-IMPLEMENTATION-ENGINEER
+      destinationRef: FU-PROCESS-EXPORTER
+      interfaceRef: IF-CLI-ENGPROCESS
+      action: 'engprocess reads the model and the dependencies its process and method documents name and writes the process projection, the coverage of each standard or the Gemara mapping documents of the standards mappings, or compares the flow versions with an earlier revision.'
+      dataRefs:
+      - DO-ARCHITECTURE-MODEL
+      - DO-PROCESS-PROJECTION
     - id: export-gemara
       kind: integration_call
       ref: FU-GEMARA-EXPORTER
@@ -1986,6 +2013,9 @@ behavior:
     from: FG-TRACEABILITY-COMPLIANCE
     to: FU-GEMARA-EXPORTER
   - type: contains
+    from: FG-TRACEABILITY-COMPLIANCE
+    to: FU-PROCESS-EXPORTER
+  - type: contains
     from: FG-MODEL-AUTHORING
     to: FU-SYSTEM-COMPOSITION
   - type: contains
@@ -2121,6 +2151,12 @@ behavior:
   - type: contains
     from: FU-GEMARA-EXPORTER
     to: IF-CLI-ENGGEMARA
+  - type: contains
+    from: FU-PROCESS-EXPORTER
+    to: IF-CLI-ENGPROCESS
+  - type: contains
+    from: FU-PROCESS-EXPORTER
+    to: IF-GO-PROCESS
   - type: contains
     from: FU-LOBSTER-EXPORTER
     to: IF-CLI-ENGLOBSTER

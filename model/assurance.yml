@@ -284,6 +284,54 @@ assurance:
       ref: REQ-EMG-261
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-262
+  - id: POAM-HUMAN-REVIEW-2026-12-03
+    riskRef: RISK-TRACEABILITY-DRIFT
+    milestone: tier:operational
+    dueDate: '2027-01-31'
+    reason: 'The requirements of the process and method documents are implemented and tested, but only AI agents reviewed them; a requirement is never verified without a person''s review (an AI review does not count as one), so they stay implemented until the owner or another person reviews the change and records verified (engws status-suggest).'
+    status: planned
+    responsibleRole: ACT-ARCHITECTURE-AUTHOR
+    artifacts:
+    - path: model/requirements.yml
+      description: 'Human review debt of the process and method documents (ADR-EMG-264): 12 requirements implemented with linked tests and RED checks of their mutations, reviewed by AI agents only. Requirements: REQ-EMG-263 to REQ-EMG-274.'
+    defers:
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-263
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-264
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-265
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-266
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-267
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-268
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-269
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-270
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-271
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-272
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-273
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-274
+  - id: POAM-DECISION-ACCEPTANCE-2026-12-03
+    riskRef: RISK-TRACEABILITY-DRIFT
+    milestone: tier:operational
+    dueDate: '2027-01-31'
+    reason: 'v0.15 promotes decision.acceptance_unrecorded to enforce-new (ADR-EMG-261). DEC-TIER-OPERATIONAL records the owner''s acceptance of 2026-11-13 in its context but has no acceptedBy, and only the owner records an acceptance (an agent never does, ADR-EMG-238); ADR-EMG-261 names this located defers entry as the way the repository stays green until the owner adds the record.'
+    status: planned
+    responsibleRole: ACT-ARCHITECTURE-AUTHOR
+    artifacts:
+    - path: model/decisions.yml
+      description: 'DEC-TIER-OPERATIONAL without acceptedBy; the item is done when the owner records acceptedBy (actor, date, statement, independence) and the entry then matches nothing (lifecycle.poam_defers_unused).'
+    defers:
+    - code: decision.acceptance_unrecorded
+      ref: DEC-TIER-OPERATIONAL
   - id: POAM-TIER-OPERATIONAL-01
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
