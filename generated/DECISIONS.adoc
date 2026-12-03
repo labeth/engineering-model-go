@@ -3181,6 +3181,7 @@ enforce-new. docs/rule-rollout.md allows such an extension of one minor release 
 
 - No project turns red on these rules with v0.14; the owners have one more minor release to record the acceptances and to rewrite code-wide defers entries as one located entry per finding.
 - If the owner rejects this decision, the promotion is the rollout table change (remove the three lifecycle rows and list them in testdata/enforced-codes.txt, set the two acceptance rows to enforce-new) and the tests that assert the warn stage; this repository then needs a located defers entry for decision.acceptance_unrecorded at DEC-TIER-OPERATIONAL until the owner records its acceptedBy.
+- Done in v0.15 (2026-12-03): lifecycle.poam_defers_undated, lifecycle.poam_defers_unreasoned and lifecycle.poam_defers_pattern left the rollout table and are listed in testdata/enforced-codes.txt; decision.acceptance_unrecorded and acceptance.independence_missing are at enforce-new since v0.15, with the nine Kani proof rules of ADR-EMG-252; enforce is planned for v0.16. DEC-TIER-OPERATIONAL has no acceptedBy, so POAM-DECISION-ACCEPTANCE-2026-12-03 (due 2027-01-31) defers its decision.acceptance_unrecorded by ref until the owner records the acceptance; the examples record the acceptance of their tier decisions by @example-owner.
 
 [[ADR-EMG-263]]
 == ADR-EMG-263: A stale exception entry is an error at product as at operational, because product and operational apply the same engineering rules
@@ -3216,8 +3217,10 @@ and without the safety bundle. The rows of DDDWE and DDWWE are listed for a late
 [[ADR-EMG-264]]
 == ADR-EMG-264: Process and method are optional documents of the engineering model, with module kind process for process-only repositories
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-02
+Accepted by:: @labeth, on 2026-12-03, role owner, independence author
+Acceptance statement:: Accepted by the repository owner.
 
 === Context
 
@@ -3334,7 +3337,7 @@ health.policyDecision of engmod.yml names it, which records the growth of the de
 === Consequences
 
 - The owner accepted this decision on 2026-11-30, verbatim: "1) accept" (in answer to: accept the two health decisions, DEC-HEALTH-HUMAN-REVIEW-2026-11-27 and DEC-HEALTH-STIG-INIT-ASSISTANT-JOURNEYS-DEFERRALS).
-- Until the owner accepts this decision and engmod.yml names it in health.policyDecision, enghealth check against a base without the item fails with health.policy_weakened (the model check itself passes); an agent does not accept it.
+- Accepted by the repository owner on 2026-12-03 and named in health.policyDecision. Before that, enghealth check against a base without the item fails with health.policy_weakened (the model check itself passes); an agent does not accept it.
 - Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.
 
 [[DEC-HEALTH-HUMAN-REVIEW-2026-12-01]]
@@ -3371,8 +3374,10 @@ health.policyDecision of engmod.yml names it, which records the growth of the de
 [[DEC-HEALTH-HUMAN-REVIEW-2026-12-03]]
 == DEC-HEALTH-HUMAN-REVIEW-2026-12-03: The requirements of the process and method documents stay implemented, deferred by one POA&M item, until a person reviews them
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-03
+Accepted by:: @labeth, on 2026-12-03, role owner, independence author
+Acceptance statement:: Accepted by the repository owner.
 
 === Context
 

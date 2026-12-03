@@ -22225,32 +22225,32 @@
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-FIXTURES-GO--WRITE",
           "path": "internal/testutil/fixtures.go",
-          "line": 268
+          "line": 273
         },
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-FIXTURES-GO--WRITEOCIMODULEFIXTURE",
           "path": "internal/testutil/fixtures.go",
-          "line": 305
+          "line": 310
         },
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-FIXTURES-GO--WRITEPARENTWITHOCIMODULE",
           "path": "internal/testutil/fixtures.go",
-          "line": 317
+          "line": 322
         },
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-FIXTURES-GO--WRITEV2COMPOSITIONMODULE",
           "path": "internal/testutil/fixtures.go",
-          "line": 221
+          "line": 226
         },
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-FIXTURES-GO--WRITEV2COMPOSITIONPARENT",
           "path": "internal/testutil/fixtures.go",
-          "line": 293
+          "line": 298
         },
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-FIXTURES-GO--WRITEV2MODULEFILES",
           "path": "internal/testutil/fixtures.go",
-          "line": 82
+          "line": 87
         },
         {
           "symbol": "CODE-MODEL-API-GO--BUILDAUTHORINGCONTRACT",
@@ -22479,27 +22479,27 @@
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-FIXTURES-GO--WRITEOCIMODULEFIXTURE",
           "path": "internal/testutil/fixtures.go",
-          "line": 305
+          "line": 310
         },
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-FIXTURES-GO--WRITEPARENTWITHOCIMODULE",
           "path": "internal/testutil/fixtures.go",
-          "line": 317
+          "line": 322
         },
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-FIXTURES-GO--WRITEV2COMPOSITIONMODULE",
           "path": "internal/testutil/fixtures.go",
-          "line": 221
+          "line": 226
         },
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-FIXTURES-GO--WRITEV2COMPOSITIONPARENT",
           "path": "internal/testutil/fixtures.go",
-          "line": 293
+          "line": 298
         },
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-FIXTURES-GO--WRITEV2MODULEFILES",
           "path": "internal/testutil/fixtures.go",
-          "line": 82
+          "line": 87
         },
         {
           "symbol": "CODE-MODEL-API-GO--BUILDAUTHORINGCONTRACT",
@@ -22947,17 +22947,17 @@
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-FIXTURES-GO--WRITEV2COMPOSITIONMODULE",
           "path": "internal/testutil/fixtures.go",
-          "line": 221
+          "line": 226
         },
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-FIXTURES-GO--WRITEV2COMPOSITIONPARENT",
           "path": "internal/testutil/fixtures.go",
-          "line": 293
+          "line": 298
         },
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-FIXTURES-GO--WRITEV2MODULEFILES",
           "path": "internal/testutil/fixtures.go",
-          "line": 82
+          "line": 87
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
@@ -24554,17 +24554,17 @@
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-FIXTURES-GO--WRITEV2COMPOSITIONMODULE",
           "path": "internal/testutil/fixtures.go",
-          "line": 221
+          "line": 226
         },
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-FIXTURES-GO--WRITEV2COMPOSITIONPARENT",
           "path": "internal/testutil/fixtures.go",
-          "line": 293
+          "line": 298
         },
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-FIXTURES-GO--WRITEV2MODULEFILES",
           "path": "internal/testutil/fixtures.go",
-          "line": 82
+          "line": 87
         },
         {
           "symbol": "CODE-INTERNAL-TRACE-TRACE-MATRIX-GO--APPENDPUBLISHEDREQUIREMENTTRACEROWS",
@@ -27231,7 +27231,7 @@
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-FIXTURES-GO--WRITEINTERFACEMODULE",
           "path": "internal/testutil/fixtures.go",
-          "line": 196
+          "line": 201
         },
         {
           "symbol": "CODE-INTERNAL-TRACE-TRACE-MATRIX-GO--ADDCODE",
@@ -53892,17 +53892,17 @@
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-FIXTURES-GO--MANIFESTKEY",
           "path": "internal/testutil/fixtures.go",
-          "line": 49
+          "line": 54
         },
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-FIXTURES-GO--WITHCOMPLETESWITCHES",
           "path": "internal/testutil/fixtures.go",
-          "line": 59
+          "line": 64
         },
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-FIXTURES-GO--WITHOUTSWITCHES",
           "path": "internal/testutil/fixtures.go",
-          "line": 337
+          "line": 342
         },
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-SCHEMA-V2-BUNDLE-GO--COMPLETESWITCHES",
@@ -53981,17 +53981,17 @@
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-FIXTURES-GO--MANIFESTKEY",
           "path": "internal/testutil/fixtures.go",
-          "line": 49
+          "line": 54
         },
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-FIXTURES-GO--WITHCOMPLETESWITCHES",
           "path": "internal/testutil/fixtures.go",
-          "line": 59
+          "line": 64
         },
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-FIXTURES-GO--WITHOUTSWITCHES",
           "path": "internal/testutil/fixtures.go",
-          "line": 337
+          "line": 342
         },
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-SCHEMA-V2-BUNDLE-GO--COMPLETESWITCHES",
@@ -54070,17 +54070,17 @@
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-FIXTURES-GO--MANIFESTKEY",
           "path": "internal/testutil/fixtures.go",
-          "line": 49
+          "line": 54
         },
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-FIXTURES-GO--WITHCOMPLETESWITCHES",
           "path": "internal/testutil/fixtures.go",
-          "line": 59
+          "line": 64
         },
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-FIXTURES-GO--WITHOUTSWITCHES",
           "path": "internal/testutil/fixtures.go",
-          "line": 337
+          "line": 342
         },
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-SCHEMA-V2-BUNDLE-GO--COMPLETESWITCHES",
@@ -58015,27 +58015,27 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--APPLYMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 128
+          "line": 138
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--APPLYTIERPOLICYWITH",
           "path": "internal/validate/rollout.go",
-          "line": 172
+          "line": 182
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--ROLLOUTINDEX",
           "path": "internal/validate/rollout.go",
-          "line": 89
+          "line": 83
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--RULEROLLOUTS",
           "path": "internal/validate/rollout.go",
-          "line": 80
+          "line": 74
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--WITHROLLOUTMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 108
+          "line": 105
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLY",
@@ -58164,22 +58164,27 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--APPLYMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 128
+          "line": 138
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--APPLYTIERPOLICYWITH",
           "path": "internal/validate/rollout.go",
-          "line": 172
+          "line": 182
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--ENFORCENEWHINT",
           "path": "internal/validate/rollout.go",
-          "line": 146
+          "line": 156
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--WITHENFORCENEWHINT",
           "path": "internal/validate/rollout.go",
-          "line": 157
+          "line": 167
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--WITHROLLOUTMATURITY",
+          "path": "internal/validate/rollout.go",
+          "line": 105
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYDEFER",
@@ -58509,7 +58514,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-DECISION-ACCEPTANCE-GO--DECISIONACCEPTANCEDIAGNOSTICS",
           "path": "internal/validate/decision_acceptance.go",
-          "line": 211
+          "line": 212
         }
       ],
       "verifications": [
@@ -58573,7 +58578,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-DECISION-ACCEPTANCE-GO--DECISIONACCEPTANCEDIAGNOSTICS",
           "path": "internal/validate/decision_acceptance.go",
-          "line": 211
+          "line": 212
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-DECISION-ACCEPTANCE-GO--HASAGENTWORD",
@@ -59301,9 +59306,14 @@
       ],
       "code": [
         {
+          "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--DEFERSINBUNDLE",
+          "path": "internal/validate/rollout.go",
+          "line": 126
+        },
+        {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--WITHROLLOUTMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 108
+          "line": 105
         }
       ],
       "verifications": [

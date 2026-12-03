@@ -2683,6 +2683,24 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
+        sourceId = "EVIDENCE-0275CAE75A7CE615";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-0275CAE75A7CE615';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-09AECCCB55445ACE";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-09AECCCB55445ACE';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-0EBFD6766F840BFF";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-0EBFD6766F840BFF';
+
+    @EngineeringElement {
         sourceId = "EVIDENCE-139EC30ED19D5D0E";
         conceptKind = "engineering_extension";
     }
@@ -2695,34 +2713,46 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-1F759AEA9CF11C3A';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-293FB69BB64F477B";
+        sourceId = "EVIDENCE-27757D641C9E6334";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-293FB69BB64F477B';
+    attribute 'EVIDENCE-27757D641C9E6334';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-2957DE7F1E56EC89";
+        sourceId = "EVIDENCE-2AC1BCD6610F9C92";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-2957DE7F1E56EC89';
+    attribute 'EVIDENCE-2AC1BCD6610F9C92';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-352582B4C9C07E60";
+        sourceId = "EVIDENCE-2B3051089D343BF6";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-352582B4C9C07E60';
+    attribute 'EVIDENCE-2B3051089D343BF6';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-4B6121F6C8972925";
+        sourceId = "EVIDENCE-3A140DDE8A704D92";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-4B6121F6C8972925';
+    attribute 'EVIDENCE-3A140DDE8A704D92';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-4BC262F62AA63FD9";
+        sourceId = "EVIDENCE-3C1D9DA947950D64";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-4BC262F62AA63FD9';
+    attribute 'EVIDENCE-3C1D9DA947950D64';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-483F9D4913336708";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-483F9D4913336708';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-4B85FC6FAE60C3C3";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-4B85FC6FAE60C3C3';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-50D15D4C9AB1DB2D";
@@ -2737,22 +2767,10 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-5737A7EFE782046F';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-57A771453E41DA3B";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-57A771453E41DA3B';
-
-    @EngineeringElement {
         sourceId = "EVIDENCE-6928AC0C3411FE08";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-6928AC0C3411FE08';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-6C0D1E3BC683BF0D";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-6C0D1E3BC683BF0D';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-73A27A3950E0B1C9";
@@ -2761,28 +2779,22 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-73A27A3950E0B1C9';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-73E5E7DD3D07E878";
+        sourceId = "EVIDENCE-84F72C57A3A90F67";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-73E5E7DD3D07E878';
+    attribute 'EVIDENCE-84F72C57A3A90F67';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-77693D85D00A4A11";
+        sourceId = "EVIDENCE-871E69BE03021876";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-77693D85D00A4A11';
+    attribute 'EVIDENCE-871E69BE03021876';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-7F874ED4AAF1747B";
+        sourceId = "EVIDENCE-91882E40ED30648D";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-7F874ED4AAF1747B';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-80D015DEA130F327";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-80D015DEA130F327';
+    attribute 'EVIDENCE-91882E40ED30648D';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-95186CA263D4A74D";
@@ -2791,40 +2803,34 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-95186CA263D4A74D';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-A112C15516256FD2";
+        sourceId = "EVIDENCE-A29C09045E16B7E5";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-A112C15516256FD2';
+    attribute 'EVIDENCE-A29C09045E16B7E5';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-A2C667F46CF84D9A";
+        sourceId = "EVIDENCE-AE516F165850C103";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-A2C667F46CF84D9A';
+    attribute 'EVIDENCE-AE516F165850C103';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-A66D739A2B8A543B";
+        sourceId = "EVIDENCE-BD5BC2B3A7DF782E";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-A66D739A2B8A543B';
+    attribute 'EVIDENCE-BD5BC2B3A7DF782E';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-AB689EA6D0EE6100";
+        sourceId = "EVIDENCE-BED8023FBDE98D71";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-AB689EA6D0EE6100';
+    attribute 'EVIDENCE-BED8023FBDE98D71';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-AE0699900D7D8B5A";
+        sourceId = "EVIDENCE-C501CE23FE0B02C7";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-AE0699900D7D8B5A';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-BFF478FEB3416A6D";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-BFF478FEB3416A6D';
+    attribute 'EVIDENCE-C501CE23FE0B02C7';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-D1A0C0EF613B1206";
@@ -2833,16 +2839,22 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-D1A0C0EF613B1206';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-DBD83E2FAAEC2315";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-DBD83E2FAAEC2315';
-
-    @EngineeringElement {
         sourceId = "EVIDENCE-E4E9DF285AEBDD56";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-E4E9DF285AEBDD56';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-E6CB2DF0456F688B";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-E6CB2DF0456F688B';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-E940CE8737552893";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-E940CE8737552893';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-EF5710F27BBD8EC7";
@@ -2851,16 +2863,10 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-EF5710F27BBD8EC7';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-F2DA31389548B713";
+        sourceId = "EVIDENCE-FDBA45A964868706";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-F2DA31389548B713';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-F4587706FC5E4ABA";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-F4587706FC5E4ABA';
+    attribute 'EVIDENCE-FDBA45A964868706';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-FEACEF702B8F0028";
@@ -4012,6 +4018,12 @@ package 'engineering-model-go' {
         conceptKind = "engineering_extension";
     }
     attribute 'POAM-CONSISTENCY-MODEL-ONLY';
+
+    @EngineeringElement {
+        sourceId = "POAM-DECISION-ACCEPTANCE-2026-12-03";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'POAM-DECISION-ACCEPTANCE-2026-12-03';
 
     @EngineeringElement {
         sourceId = "POAM-HUMAN-REVIEW-2026-11-27";
@@ -6134,7 +6146,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-224' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each open POA&M item that defers findings without a due date or a reason.";
-        attribute 'notes' : 'String' = "ADR-EMG-095. The baseline is hard: every deferred finding has an expiry and a reason. lifecycle.poam_defers_undated at authoredArchitecture.poamItems[i].dueDate: an item whose defers never expire would be a baseline without expiry. lifecycle.poam_defers_unreasoned at authoredArchitecture.poamItems[i].reason: the new field reason of a POA&M item says why its deferred findings are accepted until the due date (riskRef names the accepted risk, which many items share; the reason is the item's own). A completed item defers nothing and is not asked. Both rules are new and fire on existing models, so they are rows of the engine rollout table: warn since v0.13, a warning at every tier, and an error at every tier from v0.14 (warn to enforce, because a gate code is never deferred). Both are non-deferrable gate codes.";
+        attribute 'notes' : 'String' = "ADR-EMG-095. The baseline is hard: every deferred finding has an expiry and a reason. lifecycle.poam_defers_undated at authoredArchitecture.poamItems[i].dueDate: an item whose defers never expire would be a baseline without expiry. lifecycle.poam_defers_unreasoned at authoredArchitecture.poamItems[i].reason: the new field reason of a POA&M item says why its deferred findings are accepted until the due date (riskRef names the accepted risk, which many items share; the reason is the item's own). A completed item defers nothing and is not asked. Both rules are new and fire on existing models, so they are rows of the engine rollout table: warn since v0.13, a warning at every tier, kept at warn through v0.14 (ADR-EMG-261), and an error at every tier from v0.15 (warn to enforce, because a gate code is never deferred; listed in testdata/enforced-codes.txt). Both are non-deferrable gate codes.";
     }
 
     @EngineeringElement {
@@ -6170,7 +6182,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-232' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each accepted tier or information class decision that lacks a complete acceptance record.";
-        attribute 'notes' : 'String' = "ADR-EMG-230. decision.acceptance_unrecorded (an error, in rollout at warn since v0.13; amended on 2026-11-30: emitted at the severity of the rule and capped by the rollout table, like acceptance.independence_missing, so its promotion needs only the table, REQ-EMG-249) at decisions[i].acceptedBy of a decision with status accepted whose ID is DEC-TIER-* or DEC-INFO-CLASS (or DEC-INFO-CLASS-*) and whose acceptedBy is missing or lacks actor, date, statement or decisionRef, or independence; the message names the missing parts and says the actor is a person. Other decisions are not asked, but the fields of any decision acceptedBy are checked as for risks (model.invalid_acceptance, acceptance.actor_not_person). It is a warning in v0.13: the rule is at warn in the rollout table (ADR-EMG-095) and goes to enforce-new in v0.14; lifecycle.raise can raise it today. A consumer that creates a project may record the tier decision with the acceptance of the person who answered the tier question (their @login, the date and their words); the engine checks the record, it does not write it, and no tool may write it for the person (REQ-EMG-242).";
+        attribute 'notes' : 'String' = "ADR-EMG-230. decision.acceptance_unrecorded (an error, in rollout at warn since v0.13; amended on 2026-11-30: emitted at the severity of the rule and capped by the rollout table, like acceptance.independence_missing, so its promotion needs only the table, REQ-EMG-249) at decisions[i].acceptedBy of a decision with status accepted whose ID is DEC-TIER-* or DEC-INFO-CLASS (or DEC-INFO-CLASS-*) and whose acceptedBy is missing or lacks actor, date, statement or decisionRef, or independence; the message names the missing parts and says the actor is a person. Other decisions are not asked, but the fields of any decision acceptedBy are checked as for risks (model.invalid_acceptance, acceptance.actor_not_person). It was a warning in v0.13 and v0.14 (at warn in the rollout table, ADR-EMG-095, extended by ADR-EMG-261) and is at enforce-new from v0.15: an error unless a located POA&M defers entry defers it. A consumer that creates a project may record the tier decision with the acceptance of the person who answered the tier question (their @login, the date and their words); the engine checks the record, it does not write it, and no tool may write it for the person (REQ-EMG-242).";
     }
 
     @EngineeringElement {
@@ -6224,7 +6236,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-238' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each accepted risk or threat scenario whose acceptance record has no independence.";
-        attribute 'notes' : 'String' = "ADR-EMG-230, ADR-EMG-095, ADR-EMG-238. acceptance.independence_missing (an error, in rollout at warn since v0.13, enforce-new from v0.14) at acceptedBy.independence of a risk with status accepted or response accept, or a threat scenario with status accepted, whose acceptedBy is set and has no independence. It replaces the tightening of risk.acceptance_unrecorded: that code is rank 0 (an error at every tier that no POA&M item defers), so asking it for independence would have turned every accepted risk of an existing model red at the engine bump, against the release convention of ADR-EMG-095 (a new rule that can fire on an existing model ships at warn for one minor release). The owner approved the staged rollout; it is rollout, not compatibility (no backwards compatibility, owner decision, 2026-11-27). risk.acceptance_unrecorded keeps actor, date, statement or decisionRef, and revision for acceptsFindings. A record without independence does not resolve (REQ-EMG-241), so the Gemara policy and the accepted scopes do not count it meanwhile. decision.acceptance_unrecorded keeps independence among its missing parts (it is at warn itself).";
+        attribute 'notes' : 'String' = "ADR-EMG-230, ADR-EMG-095, ADR-EMG-238. acceptance.independence_missing (an error, in rollout at warn in v0.13 and v0.14, ADR-EMG-261, and at enforce-new from v0.15) at acceptedBy.independence of a risk with status accepted or response accept, or a threat scenario with status accepted, whose acceptedBy is set and has no independence. It replaces the tightening of risk.acceptance_unrecorded: that code is rank 0 (an error at every tier that no POA&M item defers), so asking it for independence would have turned every accepted risk of an existing model red at the engine bump, against the release convention of ADR-EMG-095 (a new rule that can fire on an existing model ships at warn for one minor release). The owner approved the staged rollout; it is rollout, not compatibility (no backwards compatibility, owner decision, 2026-11-27). risk.acceptance_unrecorded keeps actor, date, statement or decisionRef, and revision for acceptsFindings. A record without independence does not resolve (REQ-EMG-241), so the Gemara policy and the accepted scopes do not count it meanwhile. decision.acceptance_unrecorded keeps independence among its missing parts (it is at warn itself).";
     }
 
     @EngineeringElement {
@@ -6296,7 +6308,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-246' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall defer findings by a POA&M defers entry that names a code pattern or no location only while its rule is in rollout at warn.";
-        attribute 'notes' : 'String' = "ADR-EMG-095, amending ADR-EMG-033 (architecture review N5 of the integration of 2026-11-27). A defers entry with a code pattern (family.*) or without a path and ref names a rule, not findings: lifecycle.poam_defers_pattern at authoredArchitecture.poamItems[i].defers[j], a gate code (non-deferrable), in the rollout table at warn since v0.13 and enforced from v0.14. While it is at warn (or off) and lifecycle.raise does not name it, such an entry defers what ADR-EMG-033 let it defer: the pattern matched as a code prefix (an entry without a location matches its code everywhere), the path and ref as for an exact entry, tier-keyed codes and warnings only, never a core or gate code and never a finding of a rule at enforce-new, whose deferred set is its exact entries. Enforced (or raised), it defers nothing and is an error at every tier. It is not also lifecycle.poam_defers_unused. Staging is rollout, not compatibility: the old form ends at v0.14. engineering-flow tier.mjs debt writes code-wide entries and has to write one located entry per finding before its pin reaches v0.14.";
+        attribute 'notes' : 'String' = "ADR-EMG-095, amending ADR-EMG-033 (architecture review N5 of the integration of 2026-11-27). A defers entry with a code pattern (family.*) or without a path and ref names a rule, not findings: lifecycle.poam_defers_pattern at authoredArchitecture.poamItems[i].defers[j], a gate code (non-deferrable), in the rollout table at warn in v0.13 and v0.14 (ADR-EMG-261) and enforced from v0.15 (listed in testdata/enforced-codes.txt). While it is at warn (or off) and lifecycle.raise does not name it, such an entry defers what ADR-EMG-033 let it defer: the pattern matched as a code prefix (an entry without a location matches its code everywhere), the path and ref as for an exact entry, tier-keyed codes and warnings only, never a core or gate code and never a finding of a rule at enforce-new, whose deferred set is its exact entries. Enforced (or raised), it defers nothing and is an error at every tier. It is not also lifecycle.poam_defers_unused. Staging is rollout, not compatibility: the old form ends at v0.15. engineering-flow tier.mjs debt has to write one located entry per finding before its pin reaches v0.15.";
     }
 
     @EngineeringElement {
@@ -6323,7 +6335,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-249' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each finding of an engine rule in rollout at the maturity of the rule in every validation result.";
-        attribute 'notes' : 'String' = "ADR-EMG-095 (amended on 2026-11-30), quality review of the integration of 2026-11-27. validate.Bundle applies the maturity of the engine rollout table to its own diagnostics before it returns them: a rule that is off reports nothing, an error of a rule at warn is a warning with maturity warn unless lifecycle.raise names the code, and a finding of a rule at enforce-new carries its maturity, location and remedy. The exporters and generators that gate on Bundle without the tier policy (NAF, SysML, OSCAL, Structurizr, Threat Dragon, the view generator, the requirements delta, the link review) therefore never fail on a rule at warn; ApplyTierPolicy applies the same maturity again, which changes nothing. Each rule is emitted at its own severity (lifecycle.poam_defers_undated, lifecycle.poam_defers_unreasoned, lifecycle.poam_defers_pattern, acceptance.independence_missing and decision.acceptance_unrecorded are errors), so its promotion is a change of the table only.";
+        attribute 'notes' : 'String' = "ADR-EMG-095 (amended on 2026-11-30), quality review of the integration of 2026-11-27. validate.Bundle applies the maturity of the engine rollout table to its own diagnostics before it returns them: a rule that is off reports nothing, an error of a rule at warn is a warning with maturity warn unless lifecycle.raise names the code, and a finding of a rule at enforce-new carries its maturity, location and remedy; since v0.15 (the first rules at enforce-new) a finding of a rule at enforce-new that an exact defers entry of an open POA&M item of the project tier defers is a deferred warning naming the item, as in ApplyTierPolicy, unless lifecycle.raise names the code. The exporters and generators that gate on Bundle without the tier policy (NAF, SysML, OSCAL, Structurizr, Threat Dragon, the view generator, the requirements delta, the link review) therefore never fail on a rule at warn; ApplyTierPolicy applies the same maturity again, which changes nothing. Each rule is emitted at its own severity (lifecycle.poam_defers_undated, lifecycle.poam_defers_unreasoned, lifecycle.poam_defers_pattern, acceptance.independence_missing and decision.acceptance_unrecorded are errors), so its promotion is a change of the table only.";
     }
 
     @EngineeringElement {
@@ -6377,7 +6389,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-255' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall warn at each Kani harness with a recorded run that is missing, stale or failed.";
-        attribute 'notes' : 'String' = "ADR-EMG-252. The verification inference finds the row of each harness in generated/kani/results.json by crate directory and harness path (a unique name as fallback) and compares its sha256 with the current crate sources. verification.proof_unrecorded: no row, or no readable record. verification.proof_stale: the crate changed since the run, so the row is no evidence. verification.proof_failed: the current run failed; the requirement then also fails like a failing test (verification.failed, which names the harness). All three are in rollout at warn in v0.14 (enforce-new planned for v0.15). The record is unsigned: CI has to run cargo kani and engkani record again and compare.";
+        attribute 'notes' : 'String' = "ADR-EMG-252. The verification inference finds the row of each harness in generated/kani/results.json by crate directory and harness path (a unique name as fallback) and compares its sha256 with the current crate sources. verification.proof_unrecorded: no row, or no readable record. verification.proof_stale: the crate changed since the run, so the row is no evidence. verification.proof_failed: the current run failed; the requirement then also fails like a failing test (verification.failed, which names the harness). All three were at warn in v0.14 and are at enforce-new from v0.15. The record is unsigned: CI has to run cargo kani and engkani record again and compare.";
     }
 
     @EngineeringElement {
@@ -6386,7 +6398,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-256' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall warn at each requirement with analysis among its verification methods that is realized in Rust and that no Kani harness links.";
-        attribute 'notes' : 'String' = "ADR-EMG-252. verification.proof_missing at requirements[i]: the requirement has analysis in verificationMethods, is neither retired nor rejected, Rust production code links it or a unit it applies to owns Rust production code, and no harness links it. A machine invariant that lists it does not count: Quint proves the modeled machine, not the Rust code that realizes the requirement. In rollout at warn in v0.14, enforce-new planned for v0.15. It replaces the kani.proof_missing of the engineering-flow check tool.";
+        attribute 'notes' : 'String' = "ADR-EMG-252. verification.proof_missing at requirements[i]: the requirement has analysis in verificationMethods, is neither retired nor rejected, Rust production code links it or a unit it applies to owns Rust production code, and no harness links it. A machine invariant that lists it does not count: Quint proves the modeled machine, not the Rust code that realizes the requirement. At warn in v0.14, at enforce-new from v0.15. It replaces the kani.proof_missing of the engineering-flow check tool.";
     }
 
     @EngineeringElement {
@@ -6395,7 +6407,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-257' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall warn at each Kani harness that states no property or whose recorded run shows it vacuous.";
-        attribute 'notes' : 'String' = "ADR-EMG-252. verification.proof_vacuous: a #[kani::proof] harness with no assert!, assert_eq!, assert_ne!, debug_assert*, kani::assert or kani::cover! (a proof_for_contract harness checks the contract instead), or a current recorded run with vacuous checks: an unsatisfiable cover, or an unreachable assertion or cover of the harness itself (its assumptions exclude every input). An unreachable check of the code under proof is normal and not reported. In rollout at warn in v0.14. Independent of the rollout, a current successful run of such a harness has the result vacuous, not pass, so it never makes its requirement proved.";
+        attribute 'notes' : 'String' = "ADR-EMG-252. verification.proof_vacuous: a #[kani::proof] harness with no assert!, assert_eq!, assert_ne!, debug_assert*, kani::assert or kani::cover! (a proof_for_contract harness checks the contract instead), or a current recorded run with vacuous checks: an unsatisfiable cover, or an unreachable assertion or cover of the harness itself (its assumptions exclude every input). An unreachable check of the code under proof is normal and not reported. At warn in v0.14, at enforce-new from v0.15. Independent of the rollout, a current successful run of such a harness has the result vacuous, not pass, so it never makes its requirement proved.";
     }
 
     @EngineeringElement {
@@ -6404,7 +6416,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-258' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall warn at each Kani harness that runs a loop without a stated unwind bound.";
-        attribute 'notes' : 'String' = "ADR-EMG-252. verification.proof_unbounded: the harness body loops, or it reaches by name (transitively, within its crate) a function whose body loops, and it has no #[kani::unwind(N)] and its recorded row no unwind bound (engkani record --default-unwind). The message names the looping function. In rollout at warn in v0.14.";
+        attribute 'notes' : 'String' = "ADR-EMG-252. verification.proof_unbounded: the harness body loops, or it reaches by name (transitively, within its crate) a function whose body loops, and it has no #[kani::unwind(N)] and its recorded row no unwind bound (engkani record --default-unwind). The message names the looping function. At warn in v0.14, at enforce-new from v0.15.";
     }
 
     @EngineeringElement {
@@ -6413,7 +6425,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-259' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall warn at each Kani stub that gives no reason why it is sound.";
-        attribute 'notes' : 'String' = "ADR-EMG-252. verification.proof_stub_unreasoned at the attribute line: a #[kani::stub(original, replacement)] of a harness without a // comment after it on its line or a // comment line directly above it that is no trace marker. An unsound stub proves the harness for code that never runs. In rollout at warn in v0.14.";
+        attribute 'notes' : 'String' = "ADR-EMG-252. verification.proof_stub_unreasoned at the attribute line: a #[kani::stub(original, replacement)] of a harness without a // comment after it on its line or a // comment line directly above it that is no trace marker. An unsound stub proves the harness for code that never runs. At warn in v0.14, at enforce-new from v0.15.";
     }
 
     @EngineeringElement {
@@ -6422,7 +6434,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-260' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall warn at each function that no proof checks of a crate with harnesses, including unsafe functions and functions with Kani contracts.";
-        attribute 'notes' : 'String' = "ADR-EMG-252. verification.proof_unsafe_unproved: a production unsafe fn of a crate that has a harness, which no harness of the crate reaches through calls by name and no #[kani::proof_for_contract] names. verification.proof_contract_unchecked: a production function with kani::requires, ensures or modifies that no proof_for_contract harness names; an unchecked contract is only an assumption for every proof that relies on it. A crate without a harness is not judged (the model cannot mark crates that require proofs; engineering-flow decides that by tier). Both in rollout at warn in v0.14.";
+        attribute 'notes' : 'String' = "ADR-EMG-252. verification.proof_unsafe_unproved: a production unsafe fn of a crate that has a harness, which no harness of the crate reaches through calls by name and no #[kani::proof_for_contract] names. verification.proof_contract_unchecked: a production function with kani::requires, ensures or modifies that no proof_for_contract harness names; an unchecked contract is only an assumption for every proof that relies on it. A crate without a harness is not judged (the model cannot mark crates that require proofs; engineering-flow decides that by tier). Both at warn in v0.14, at enforce-new from v0.15.";
     }
 
     @EngineeringElement {
