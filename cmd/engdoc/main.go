@@ -86,7 +86,7 @@ func (a *docArgs) complete() bool {
 func parseArgs() *docArgs {
 	a := &docArgs{}
 	flag.StringVar(&a.modelPath, "model", "", "path to engmod.yml manifest")
-	flag.StringVar(&a.codeRoot, "code-root", "", "optional source tree root for TRACE-* code mapping")
+	flag.StringVar(&a.codeRoot, "code-root", "", "optional source tree root for TRACE-* code mapping, relative to the current directory (default: the module root)")
 	flag.StringVar(&a.outPath, "out", "", "optional output .adoc path; defaults to stdout")
 	flag.StringVar(&a.decisionsOut, "decisions-out", "", "optional output path for generated architecture decision records .adoc")
 	flag.BoolVar(&a.usedBy, "used-by", false, "add a Used By section listing the requirement links of the other checkouts of the active workspace onto this model's contract items (render-time only; do not commit the output into the child)")
@@ -106,7 +106,7 @@ func generate(a *docArgs) (engmodel.AsciiDocResult, error) {
 	}
 	return engmodel.GenerateAsciiDocFromFile(a.modelPath, engmodel.AsciiDocOptions{
 		ViewIDs:          a.views,
-		CodeRoot:         strings.TrimSpace(a.codeRoot),
+		CodeRoot:         cliflags.MustCodeRoot(a.codeRoot),
 		DecisionsDocPath: decisionsDocPath,
 		UsedBy:           a.usedBy,
 	})

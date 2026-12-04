@@ -791,7 +791,7 @@ func (r *compositionResolver) locateModule(dependency model.ManifestDependency, 
 	if replacement, ok := r.workspaceDocument.ReplacementPath(mv.Path()); ok {
 		moduleRoot = filepath.Clean(filepath.Join(r.workspace, replacement))
 		if !PathWithin(r.workspace, moduleRoot) {
-			return "", errAt("composition.workspace_path_escape", fmt.Sprintf("dependency %q replacement for %q resolves outside workspace", dependency.Alias, mv.Path()), parentManifest)
+			return "", errAt("composition.workspace_path_escape", workspaceEscape{alias: dependency.Alias, modulePath: mv.Path(), replacement: replacement, workspace: r.workspace, moduleRoot: moduleRoot}.message(), parentManifest)
 		}
 	} else {
 		var err error
@@ -804,6 +804,39 @@ func (r *compositionResolver) locateModule(dependency model.ManifestDependency, 
 		return "", escapes
 	}
 	return moduleRoot, nil
+}
+
+// workspaceEscape is a workspace replacement that resolves outside the
+// workspace: the dependency, its replacement path as written, the workspace
+// directory and the module directory the path names.
+type workspaceEscape struct {
+	alias, modulePath, replacement, workspace, moduleRoot string
+}
+
+// message explains the escape: the path as written, the directory it
+// resolves to with its symlinks followed, the workspace directory, and the
+// fix. A replacement must stay inside the directory of the workspace file
+// (REQ-EMG-049): the file redirects every dependency, so it may name only
+// directories below its own; a symlink does not widen that. A workspace file
+// in /tmp that names checkouts elsewhere, or a checkout reached through a
+// symlink that points out of the workspace, is refused on purpose.
+// TRLC-LINKS: REQ-EMG-049
+// ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, CTRL-MCP-PATH-BOUNDARY, DEP-LOCAL-WORKSPACE
+func (e workspaceEscape) message() string {
+	return fmt.Sprintf("dependency %q replacement for %q (path %q) resolves to %s, outside the workspace %s "+
+		"(the directory of %s, symlinks followed); a replacement must be a directory inside the workspace: "+
+		"put %s in a common parent of the checkouts, or move the checkout below it",
+		e.alias, e.modulePath, e.replacement, resolvedPath(e.moduleRoot), resolvedPath(e.workspace), model.WorkspaceFileName, model.WorkspaceFileName)
+}
+
+// resolvedPath is a path with its symlinks followed, or the path itself when
+// they cannot be.
+// TRLC-LINKS: REQ-EMG-049
+func resolvedPath(path string) string {
+	if resolved, err := filepath.EvalSymlinks(path); err == nil {
+		return resolved
+	}
+	return path
 }
 
 // moduleLocation is a dependency's module directory with the module path the

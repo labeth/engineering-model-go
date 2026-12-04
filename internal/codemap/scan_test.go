@@ -135,3 +135,57 @@ func broken() {}
 	_, diags := scanSource(t, "sample.go", content)
 	requireEqual(t, string(requireDiag(t, diags, "code.invalid_trlc_link").Severity), "error")
 }
+
+// A marker block attaches to every named Rust item it may describe, not only to
+// a function, struct or impl: an enum (above or below its #[derive]), a union, a
+// trait, a static, a const and a type alias. None of them requires TRLC-LINKS.
+// Mutation: dropping enum_item, static_item, const_item, type_item, union_item or
+// trait_item from the Rust declaration kinds fails this test.
+// TRLC-LINKS: REQ-EMG-010
+func TestScan_AttachesMarkersToEveryRustItem(t *testing.T) {
+	content := `/// A message.
+// TRLC-LINKS: REQ-SAMPLE-001
+#[derive(Clone, Debug)]
+pub enum Msg {
+    NoteOn(u8),
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+// TRLC-LINKS: REQ-SAMPLE-002
+pub enum LooperState {
+    Empty,
+}
+
+// TRLC-LINKS: REQ-SAMPLE-003
+pub static TABLE: [u8; 2] = [0, 1];
+
+// TRLC-LINKS: REQ-SAMPLE-004
+pub const LIMIT: u32 = 8;
+
+// TRLC-LINKS: REQ-SAMPLE-005
+pub type Sample = i32;
+
+// TRLC-LINKS: REQ-SAMPLE-006
+#[repr(C)]
+pub union Word {
+    u: u32,
+    f: f32,
+}
+
+// TRLC-LINKS: REQ-SAMPLE-007
+pub trait Block {}
+
+// TRLC-LINKS: REQ-SAMPLE-008
+pub struct Plain;
+`
+	symbols, diags := scanSource(t, "items.rs", content)
+	requireNoDiags(t, diags)
+	got := map[int][]string{}
+	for _, s := range symbols {
+		got[s.Line] = s.Implements
+	}
+	requireEqual(t, got, map[int][]string{
+		4: {"REQ-SAMPLE-001"}, 10: {"REQ-SAMPLE-002"}, 15: {"REQ-SAMPLE-003"}, 18: {"REQ-SAMPLE-004"},
+		21: {"REQ-SAMPLE-005"}, 25: {"REQ-SAMPLE-006"}, 31: {"REQ-SAMPLE-007"}, 34: {"REQ-SAMPLE-008"},
+	})
+}

@@ -65,7 +65,7 @@ func parseArgs() *oscalArgs {
 	flag.StringVar(&a.importProfile, "import-profile-href", "", "optional packaged aggregate profile href emitted by the SSP")
 	flag.StringVar(&a.systemName, "system-name", "", "optional SSP system-name override")
 	flag.StringVar(&a.systemDesc, "system-description", "", "optional SSP description override")
-	flag.StringVar(&a.codeRoot, "code-root", "", "optional source tree root for verification/code inference in assessment-results")
+	flag.StringVar(&a.codeRoot, "code-root", "", "optional source tree root for verification/code inference in assessment-results, relative to the current directory")
 	flag.StringVar(&a.apHref, "ap-href", "", "optional assessment plan href for assessment-results import-ap")
 	flag.StringVar(&a.sspHref, "ssp-href", "", "optional SSP href for POA&M import-ssp")
 	flag.StringVar(&a.catalog, "catalog", "", "optional OSCAL catalog href used with --profile for validation and control selection")
@@ -242,7 +242,7 @@ func (a *oscalArgs) generateAP() (generated, error) {
 func (a *oscalArgs) generateAR() (generated, error) {
 	res, err := engmodel.GenerateOSCALAssessmentResultsFromFile(a.modelPath, engmodel.OSCALAROptions{
 		AssessmentPlanHref: strings.TrimSpace(a.apHref),
-		CodeRoot:           strings.TrimSpace(a.codeRoot),
+		CodeRoot:           cliflags.MustCodeRoot(a.codeRoot),
 		ProfileHref:        strings.TrimSpace(a.profile),
 		CatalogHref:        strings.TrimSpace(a.catalog),
 		LastModified:       strings.TrimSpace(a.lastModified),

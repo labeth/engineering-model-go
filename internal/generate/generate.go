@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"github.com/labeth/engineering-model-go/internal/codescan"
+	"github.com/labeth/engineering-model-go/internal/composition"
 	"github.com/labeth/engineering-model-go/internal/model"
 	mermaidrenderer "github.com/labeth/engineering-model-go/internal/render/mermaid"
 	svgrenderer "github.com/labeth/engineering-model-go/internal/render/svg"
@@ -21,14 +22,21 @@ type Result struct {
 	Diagnostics []validate.Diagnostic
 }
 
-// TRLC-LINKS: REQ-EMG-001, REQ-EMG-003
-// ENGMODEL-LINKS: FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS, FU-CLI-ORCHESTRATION, FU-VIEW-PROJECTION
+// GenerateFromFile loads a model and renders one view of it composed as
+// engdoc renders it: the view and the validation see the dependencies'
+// published entities (composition.ComposeForValidation), so an alias::ID
+// reference validates, and the composition diagnostics are returned with
+// those of the view.
+// TRLC-LINKS: REQ-EMG-001, REQ-EMG-003, REQ-EMG-065, REQ-EMG-066
+// ENGMODEL-LINKS: FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS, FU-CLI-ORCHESTRATION, FU-VIEW-PROJECTION, FU-SYSTEM-COMPOSITION
 func GenerateFromFile(architecturePath, viewID string) (Result, error) {
 	bundle, err := codescan.LoadBundle(architecturePath)
 	if err != nil {
 		return Result{}, err
 	}
-	result, err := Generate(bundle, viewID)
+	enriched, compositionDiags := composition.ComposeForValidation(bundle)
+	result, err := Generate(enriched, viewID)
+	result.Diagnostics = validate.SortDiagnostics(append(composition.ExcludeUnpublishedReferenceEchoes(result.Diagnostics, compositionDiags), compositionDiags...))
 	if err == nil {
 		result.SVG = svgrenderer.Render(result.View, architecturePath)
 	}
