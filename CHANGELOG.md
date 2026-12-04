@@ -6,6 +6,17 @@ semantic versioning.
 
 ## [Unreleased]
 
+## [0.14.2] — 2026-12-04: stable location of multi-line findings
+
+A patch release. No model or contract change: the authoring contract stays `engineering-model.authoring.v9`.
+
+### Fixed
+
+- The stable location of a finding now also drops a list of line numbers (`crates/x/src/y.rs:12,34,56` becomes
+  `crates/x/src/y.rs`), as it already did for `:line` and `:line:column`. Before, a located `defers` entry for a file
+  matched a `code.missing_trlc_link` finding only while that file had exactly one unlinked function, so per-file
+  deferrals broke whenever a line moved (REQ-EMG-221).
+
 ## [0.14.1] — 2026-12-02: Kani proof soundness fixes
 
 A patch release. No model or contract change: the authoring contract stays `engineering-model.authoring.v9`. A requirement
