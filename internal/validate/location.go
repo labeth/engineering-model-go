@@ -11,8 +11,9 @@ import (
 	"github.com/labeth/engineering-model-go/internal/model"
 )
 
-// lineSuffix is the ":line" or ":line:column" end of a source path.
-var lineSuffix = regexp.MustCompile(`(:\d+){1,2}$`)
+// lineSuffix is the ":line", ":line:column" or ":line,line,..." (one finding
+// for several lines of a file) end of a source path.
+var lineSuffix = regexp.MustCompile(`:\d+(?:,\d+)*(?::\d+)?$`)
 
 // pathStep is one step of a diagnostic path: a field name, or a list key in
 // brackets (a position or an ID).
