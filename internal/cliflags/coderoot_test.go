@@ -25,12 +25,18 @@ func TestCodeRootIsRelativeToTheCurrentDirectory(t *testing.T) {
 	}
 	t.Chdir(dir)
 	for value, want := range map[string]string{"": "", ".": dir, " ./model ": filepath.Join(dir, "model"), dir: dir} {
-		got, err := CodeRoot(value)
-		if err != nil || got != want {
-			t.Errorf("CodeRoot(%q) = %q, %v; want %q", value, got, err, want)
-		}
+		requireCodeRoot(t, value, want)
 	}
-	if _, err := CodeRoot("src"); err == nil || !strings.Contains(err.Error(), filepath.Join(dir, "src")) {
+	_, err = CodeRoot("src")
+	if err == nil || !strings.Contains(err.Error(), filepath.Join(dir, "src")) {
 		t.Errorf("a missing code root must be an error naming the resolved path, got %v", err)
+	}
+}
+
+// requireCodeRoot fails the test unless CodeRoot resolves value to want.
+func requireCodeRoot(t *testing.T, value, want string) {
+	t.Helper()
+	if got, err := CodeRoot(value); err != nil || got != want {
+		t.Errorf("CodeRoot(%q) = %q, %v; want %q", value, got, err, want)
 	}
 }

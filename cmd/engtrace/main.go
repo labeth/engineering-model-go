@@ -57,15 +57,24 @@ func main() {
 	exitOnCode(code)
 	exitOnCode(emitMatrix(data, matrix, strings.TrimSpace(*out)))
 
+	printNewDiagnostics(diags, printed)
+	if validate.HasErrors(diags) {
+		os.Exit(1)
+	}
+}
+
+// printNewDiagnostics writes the diagnostics of the trace build except those
+// the validation gate printed: the gate validated the model composed and
+// printed the composition diagnostics already, and the build resolves the
+// composition again.
+//
+// TRLC-LINKS: REQ-EMG-030, REQ-EMG-065
+// ENGMODEL-LINKS: FU-ALLOCATION-TRACE, FU-CLI-ORCHESTRATION
+func printNewDiagnostics(diags []validate.Diagnostic, printed map[string]bool) {
 	for _, d := range diags {
-		// The gate validated the model composed and printed the composition
-		// diagnostics already; the trace build resolves it again.
 		if !printed[d.Line()] {
 			validate.WriteDiagnostic(os.Stderr, d)
 		}
-	}
-	if validate.HasErrors(diags) {
-		os.Exit(1)
 	}
 }
 

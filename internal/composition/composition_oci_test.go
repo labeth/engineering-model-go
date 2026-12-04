@@ -4,6 +4,7 @@ package composition
 import (
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -129,7 +130,7 @@ replacements:
 		t.Fatalf("compose replacement: %v", err)
 	}
 	assertCompositionDiagnostic(t, res.Diagnostics, "composition.workspace_path_escape")
-	requireEscapeMessage(t, res.Diagnostics, "../outside", outside, workspace)
+	requireContainsAll(t, escapeMessage(t, res.Diagnostics), strconv.Quote("../outside"), realPath(outside), realPath(workspace), "common parent")
 }
 
 // A replacement path through a symlink that leads out of the workspace is an
@@ -165,27 +166,34 @@ replacements:
 	if err != nil {
 		t.Fatalf("compose replacement: %v", err)
 	}
-	requireEscapeMessage(t, res.Diagnostics, "./shared-edge", outside, workspace)
+	requireContainsAll(t, escapeMessage(t, res.Diagnostics), strconv.Quote("./shared-edge"), realPath(outside), realPath(workspace), "common parent")
 }
 
-// requireEscapeMessage fails the test unless a composition.workspace_path_escape
-// names the replacement as written, its resolved directory and the workspace.
-func requireEscapeMessage(t *testing.T, diagnostics []validate.Diagnostic, written, resolved, workspace string) {
+// escapeMessage is the message of the composition.workspace_path_escape
+// diagnostic; it fails the test when there is none.
+func escapeMessage(t *testing.T, diagnostics []validate.Diagnostic) string {
 	t.Helper()
-	realResolved, _ := filepath.EvalSymlinks(resolved)
-	realWorkspace, _ := filepath.EvalSymlinks(workspace)
-	for _, d := range diagnostics {
-		if d.Code != "composition.workspace_path_escape" {
-			continue
-		}
-		for _, want := range []string{strconv.Quote(written), realResolved, realWorkspace, "common parent"} {
-			if !strings.Contains(d.Message, want) {
-				t.Fatalf("message %q does not name %q", d.Message, want)
-			}
-		}
-		return
+	i := slices.IndexFunc(diagnostics, func(d validate.Diagnostic) bool { return d.Code == "composition.workspace_path_escape" })
+	if i < 0 {
+		t.Fatalf("expected composition.workspace_path_escape, got %+v", diagnostics)
 	}
-	t.Fatalf("expected composition.workspace_path_escape, got %+v", diagnostics)
+	return diagnostics[i].Message
+}
+
+// requireContainsAll fails the test unless the message holds every part.
+func requireContainsAll(t *testing.T, message string, parts ...string) {
+	t.Helper()
+	for _, part := range parts {
+		if !strings.Contains(message, part) {
+			t.Fatalf("message %q does not name %q", message, part)
+		}
+	}
+}
+
+// realPath is a path with its symlinks followed.
+func realPath(path string) string {
+	resolved, _ := filepath.EvalSymlinks(path)
+	return resolved
 }
 
 // TestCompositionRejectsNonManifestEntryPoint verifies domain documents cannot
