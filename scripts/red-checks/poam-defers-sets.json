@@ -1,0 +1,34 @@
+[
+ {
+  "file": "internal/validate/defer_match.go",
+  "find": "Path: path})",
+  "replace": "Path: strings.TrimSpace(outer.Path)})",
+  "req": [
+   "REQ-EMG-223"
+  ]
+ },
+ {
+  "file": "internal/health/modelpolicy.go",
+  "find": "if !anyCovers(before, d, cover) {",
+  "replace": "if !anyCovers(before, d, func(o, i model.POAMDefer) bool { return o == i }) {",
+  "req": [
+   "REQ-EMG-223"
+  ]
+ },
+ {
+  "file": "internal/health/scan/check.go",
+  "find": "modelPolicyChanges(opts, baseRev, validate.DeferCovers(bundle))",
+  "replace": "modelPolicyChanges(opts, baseRev, nil)",
+  "req": [
+   "REQ-EMG-223"
+  ]
+ },
+ {
+  "file": "internal/health/scan/check.go",
+  "find": "modelPolicyChanges(opts, baseRev, validate.DeferCovers(bundle))",
+  "replace": "modelPolicyChanges(opts, baseRev, validate.DeferCovers(model.Bundle{}))",
+  "req": [
+   "REQ-EMG-223"
+  ]
+ }
+]

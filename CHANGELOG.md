@@ -6,6 +6,16 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Fixed
+
+- **`enghealth check` compares the POA&M defers as sets of findings (REQ-EMG-223).** A defers entry of the head was
+  compared with the base as written, so rewriting it to name fewer or the same findings (a file narrowed to a line of
+  it, an item's position instead of its stable location, a path below a ref) was reported as `health.policy_weakened`.
+  An entry is now new only when no entry of the same item at the base names every finding it can name, with the
+  matching that defers a finding (`validate.DeferCovers`, at the documents of the head); widening an entry or adding
+  one for another location is still a weakening, removing one never is. The message counts `entry(ies)`, not
+  `diagnostic(s)`.
+
 ### Model
 
 - `DEC-TIER-OPERATIONAL` records the repository owner's acceptance of 2026-11-13 (`acceptedBy`), so POA&M item POAM-DECISION-ACCEPTANCE-2026-12-03 is removed; the owner reviewed the 41 requirements the review of 2026-12-03 marked clean (DEC-REQUIREMENT-REVIEW-2026-12-03).

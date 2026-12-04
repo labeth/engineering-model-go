@@ -139,3 +139,49 @@ func (m *deferMatcher) anyMatches(defers []model.POAMDefer, d Diagnostic, exact 
 	}
 	return false
 }
+
+// DeferCovers returns, for the documents of a bundle, whether a defers entry
+// (outer) names every finding another entry (inner) can name, by the matching
+// that defers a finding (ADR-EMG-095): the inner path as a finding path, so a
+// file covers a line of it, a stable location the position it resolves and a
+// ref the paths below it. An inner entry with only a ref is covered by an
+// entry of the same code and ref; one that names a rule (a code pattern or no
+// location) only by the same entry. enghealth check compares the POA&M defers
+// of the head with those of the base with it, so that rewriting an entry to
+// name fewer findings is no weakening (REQ-EMG-223).
+// TRLC-LINKS: REQ-EMG-223
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func DeferCovers(b model.Bundle) func(outer, inner model.POAMDefer) bool {
+	m := newDeferMatcher(b, rolloutIndex(nil))
+	return m.covers
+}
+
+// covers is DeferCovers with the matcher of the bundle.
+// TRLC-LINKS: REQ-EMG-223
+func (m *deferMatcher) covers(outer, inner model.POAMDefer) bool {
+	if trimDefer(outer) == trimDefer(inner) {
+		return true
+	}
+	if !scoped(inner) {
+		return false
+	}
+	if sameRefEntry(outer, inner) {
+		return true
+	}
+	path := strings.TrimSpace(inner.Path)
+	return path != "" && m.matches(outer, Diagnostic{Code: strings.TrimSpace(inner.Code), Path: path})
+}
+
+// sameRefEntry reports whether outer names findings by the code and the ref
+// of inner alone, without a path: it names every finding inner can name.
+// TRLC-LINKS: REQ-EMG-223
+func sameRefEntry(outer, inner model.POAMDefer) bool {
+	o, i := trimDefer(outer), trimDefer(inner)
+	return o.Ref != "" && o == model.POAMDefer{Code: i.Code, Ref: i.Ref}
+}
+
+// trimDefer is a defers entry without the spaces around its fields.
+// TRLC-LINKS: REQ-EMG-223
+func trimDefer(d model.POAMDefer) model.POAMDefer {
+	return model.POAMDefer{Code: strings.TrimSpace(d.Code), Path: strings.TrimSpace(d.Path), Ref: strings.TrimSpace(d.Ref)}
+}

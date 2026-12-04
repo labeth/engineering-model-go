@@ -133,7 +133,7 @@ func Check(opts CheckOptions) (health.CheckReport, error) {
 // already name. A manifest of the base that git cannot read or that is not
 // YAML is a setup error: the comparison is never skipped.
 //
-// TRLC-LINKS: REQ-EMG-155, REQ-EMG-156
+// TRLC-LINKS: REQ-EMG-155, REQ-EMG-156, REQ-EMG-223
 func policyVerdict(opts CheckOptions, run projectRun, baseRev string) (health.PolicyVerdict, error) {
 	bundle, tier := run.bundle, run.tier
 	override := ""
@@ -144,7 +144,7 @@ func policyVerdict(opts CheckOptions, run projectRun, baseRev string) (health.Po
 	if err != nil {
 		return health.PolicyVerdict{}, err
 	}
-	modelChanges, err := modelPolicyChanges(opts.ManifestPath, baseRev, opts.Head)
+	modelChanges, err := modelPolicyChanges(opts, baseRev, validate.DeferCovers(bundle))
 	if err != nil {
 		return health.PolicyVerdict{}, err
 	}
@@ -217,18 +217,20 @@ func baseManifestPolicy(manifestPath, baseRev string) (model.HealthPolicy, error
 // modelPolicyChanges compares the model-level policy of the working tree (the
 // life-cycle bundles and tier decision, the strictness switches, the health
 // block, the POA&M defers, the tier and health decisions) and the health
-// baseline with the manifest and documents at the base revision, read with git.
-// With a head revision the head side is read at that revision, else from the
-// working tree. Without a base commit, or with a manifest that was not in it, there is
-// nothing to compare. A base that cannot be read is a setup error, never a
+// baseline of the manifest of opts with the manifest and documents at the base
+// revision, read with git. With a head revision (opts.Head) the head side is
+// read at that revision, else from the working tree. The POA&M defers are
+// compared by the findings they name, with cover (the documents of the head
+// bundle). Without a base commit, or with a manifest that was not in it, there
+// is nothing to compare. A base that cannot be read is a setup error, never a
 // skipped comparison.
 //
-// TRLC-LINKS: REQ-EMG-155, REQ-EMG-156
-func modelPolicyChanges(manifestPath, baseRev, headRev string) ([]health.PolicyChange, error) {
+// TRLC-LINKS: REQ-EMG-155, REQ-EMG-156, REQ-EMG-223
+func modelPolicyChanges(opts CheckOptions, baseRev string, cover health.DeferCover) ([]health.PolicyChange, error) {
 	if baseRev == "" {
 		return nil, nil
 	}
-	abs, err := filepath.Abs(manifestPath)
+	abs, err := filepath.Abs(opts.ManifestPath)
 	if err != nil {
 		return nil, fmt.Errorf("%w: resolve the manifest: %v", ErrSetup, err)
 	}
@@ -237,11 +239,11 @@ func modelPolicyChanges(manifestPath, baseRev, headRev string) ([]health.PolicyC
 	if err != nil || !found {
 		return nil, err
 	}
-	head, err := policyToCheck(repo, headRev, abs)
+	head, err := policyToCheck(repo, opts.Head, abs)
 	if err != nil {
 		return nil, err
 	}
-	return health.ModelPolicyChanges(base, head), nil
+	return health.ModelPolicyChanges(base, head, cover), nil
 }
 
 // policyAtRevision reads the model policy at a revision; found is false when

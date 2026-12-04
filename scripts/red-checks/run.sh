@@ -6,7 +6,7 @@
 # v0.14.0 fixes REQ-EMG-250, REQ-EMG-251 and REQ-EMG-261 (the engine's own CUE module source, the sync notes), of the Kani proof
 # evidence REQ-EMG-252 to REQ-EMG-260 (ADR-EMG-252), of the code index of the facade LoadBundle (REQ-EMG-262) and of the
 # stale exception rows at product (REQ-EMG-161, REQ-EMG-176 and REQ-EMG-188, ADR-EMG-263) and of the process and method
-# documents REQ-EMG-263 to REQ-EMG-274 (ADR-EMG-264).
+# documents REQ-EMG-263 to REQ-EMG-274 (ADR-EMG-264) and of the POA&M defers compared as sets of findings (REQ-EMG-223).
 #
 # Every file here is a list of mutations of the engine's own source for red-check.mjs of engineering-flow: the
 # requirement the mutation is evidence for, the file, the text to find and the text to put in its place. A mutation is
@@ -83,4 +83,6 @@ check process-documents-process.json ./internal/process
 check process-documents-engws.json ./internal/engws -run 'TestReleaseCheckFlowVersions'
 check process-documents-mcp.json ./internal/mcp -run 'TestProcessTool'
 check process-documents-root.json . -run 'TestFacadeReexportsEngine'
+# REQ-EMG-223: enghealth check compares the POA&M defers of the head with the base by the findings they name.
+check poam-defers-sets.json ./internal/validate ./internal/health ./cmd/enghealth -run 'TestDeferCoversNamesEveryFindingOfTheInnerEntry|TestPoamDefersAreComparedByTheFindingsTheyName|TestCheckComparesPoamDefersByTheFindingsTheyName'
 exit $status
