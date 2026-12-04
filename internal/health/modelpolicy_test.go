@@ -10,6 +10,7 @@ import (
 	"testing"
 
 	"github.com/labeth/engineering-model-go/internal/model"
+	"github.com/labeth/engineering-model-go/internal/validate"
 )
 
 // policyFiles is a revision of a model as a map of file name to content.
@@ -166,7 +167,7 @@ func relaxations(t *testing.T) []relaxation {
 func TestModelPolicyChangesNameEachRelaxation(t *testing.T) {
 	base := policyOfFiles(t, baseFiles())
 	for _, c := range relaxations(t) {
-		got := ModelPolicyChanges(base, policyOfFiles(t, c.head))
+		got := ModelPolicyChanges(base, policyOfFiles(t, c.head), validate.DeferCovers(model.Bundle{}))
 		var aspects []string
 		for _, ch := range got {
 			aspects = append(aspects, ch.Aspect)
@@ -201,10 +202,10 @@ func TestModelPolicyChangesTierUpAndNewModule(t *testing.T) {
 	b := baseFiles()
 	lower := b.edited(t, edit{"engmod.yml", "tier: operational", "tier: product"})
 	up := b.edited(t, edit{"engmod.yml", "DEC-TIER-A", "DEC-TIER-B"})
-	if got := ModelPolicyChanges(policyOfFiles(t, lower), policyOfFiles(t, up)); len(got) != 0 {
+	if got := ModelPolicyChanges(policyOfFiles(t, lower), policyOfFiles(t, up), nil); len(got) != 0 {
 		t.Errorf("tier decision at a higher tier: %+v", got)
 	}
-	if got := ModelPolicyChanges(ModelPolicy{}, policyOfFiles(t, b)); len(got) != 0 {
+	if got := ModelPolicyChanges(ModelPolicy{}, policyOfFiles(t, b), nil); len(got) != 0 {
 		t.Errorf("new module: %+v", got)
 	}
 }
@@ -346,6 +347,69 @@ func TestParseModelPolicyReadsSplitDocuments(t *testing.T) {
 	for name, files := range map[string]policyFiles{"split": split, "one path": onePath} {
 		if got := policyOfFiles(t, files); !reflect.DeepEqual(got.Accepted, want.Accepted) || len(got.Poam) != 2 || got.LintMode != "strict" {
 			t.Errorf("%s: accepted %v, %d POA&M items, lint %q; want %v, 2, strict", name, got.Accepted, len(got.Poam), got.LintMode, want.Accepted)
+		}
+	}
+}
+
+// defersPolicy is a model policy whose POA&M item POAM-1 defers
+// code.unit_unlinked at the paths.
+func defersPolicy(paths ...string) ModelPolicy {
+	item := model.POAMItem{ID: "POAM-1", Milestone: "tier:product", DueDate: "2026-12-31", Status: "planned"}
+	for _, p := range paths {
+		item.Defers = append(item.Defers, model.POAMDefer{Code: "code.unit_unlinked", Path: p})
+	}
+	return ModelPolicy{Present: true, Poam: map[string]model.POAMItem{"POAM-1": item}}
+}
+
+// defersChange is a base and a head POA&M item and the weakening message
+// expected, or "" for none.
+type defersChange struct {
+	name       string
+	base, head ModelPolicy
+	want       string
+}
+
+// defersChanges rewrite the defers entries of one item.
+var defersChanges = []defersChange{
+	{"unchanged", defersPolicy("dir/a.go", "dir/b.go", "dir/c.go"), defersPolicy("dir/a.go", "dir/b.go", "dir/c.go"), ""},
+	{"files narrowed to lines", defersPolicy("dir/a.go", "dir/b.go", "dir/c.go"), defersPolicy("dir/a.go:12", "dir/b.go:7", "dir/c.go"), ""},
+	{"entry removed while its findings remain", defersPolicy("dir/a.go", "dir/b.go", "dir/c.go"), defersPolicy("dir/a.go", "dir/b.go"), ""},
+	{"line widened to its file", defersPolicy("dir/a.go:12"), defersPolicy("dir/a.go"), "poamItems POAM-1 defers 1 entry(ies) (code.unit_unlinked at dir/a.go) more than at the base"},
+	{"entry added", defersPolicy("dir/a.go"), defersPolicy("dir/a.go", "dir/d.go"), "poamItems POAM-1 defers 1 entry(ies) (code.unit_unlinked at dir/d.go) more than at the base"},
+	{"folder replaced by its files", defersPolicy("dir/"), defersPolicy("dir/a.go", "dir/b.go", "dir/c.go"),
+		"poamItems POAM-1 defers 3 entry(ies) (code.unit_unlinked at dir/a.go, code.unit_unlinked at dir/b.go, code.unit_unlinked at dir/c.go) more than at the base" +
+			" (the base entry dir/ names no finding: a defers path names a file or a stable location, not a folder)"},
+	{"two folders replaced by files", defersPolicy("dir", "lib/"), defersPolicy("dir/a.go:3", "lib/b.go"),
+		"poamItems POAM-1 defers 2 entry(ies) (code.unit_unlinked at dir/a.go:3, code.unit_unlinked at lib/b.go) more than at the base" +
+			" (the base entries dir, lib/ name no finding: a defers path names a file or a stable location, not a folder)"},
+	{"file added beside a file", defersPolicy("dir/a.go"), defersPolicy("dir/a.go", "dir/a.go.d/b.go"),
+		"poamItems POAM-1 defers 1 entry(ies) (code.unit_unlinked at dir/a.go.d/b.go) more than at the base"},
+}
+
+// The POA&M defers of the head are compared with those of the base by the
+// findings they name: an entry that the same item at the base covers (the
+// same entry, or one that names every finding of it, such as its file for a
+// line) is no weakening, so narrowing and removing entries pass; an entry
+// that names a finding no entry of the base names is reported, named. A folder
+// path names no finding, so replacing it by entries for its files is a
+// weakening, and the message says that the base entry named no finding.
+// Mutation: comparing the entries as written in uncoveredDefers (ignoring the
+// cover), not reporting the entries it returns, or dropping the folder note in
+// folderNote, fails this test.
+// TRLC-LINKS: REQ-EMG-223
+func TestPoamDefersAreComparedByTheFindingsTheyName(t *testing.T) {
+	cover := validate.DeferCovers(model.Bundle{})
+	for _, c := range defersChanges {
+		var got []string
+		for _, ch := range ModelPolicyChanges(c.base, c.head, cover) {
+			got = append(got, ch.Message)
+		}
+		var want []string
+		if c.want != "" {
+			want = []string{c.want}
+		}
+		if !reflect.DeepEqual(got, want) {
+			t.Errorf("%s: changes = %q, want %q", c.name, got, want)
 		}
 	}
 }

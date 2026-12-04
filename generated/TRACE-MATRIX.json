@@ -50570,7 +50570,7 @@
         {
           "symbol": "CODE-INTERNAL-HEALTH-SCAN-CHECK-GO--OUTOFSCOPE",
           "path": "internal/health/scan/check.go",
-          "line": 292
+          "line": 294
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-SCAN-SCAN-GO--ADDFILE",
@@ -51275,32 +51275,32 @@
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--BASELINEGROWTH",
           "path": "internal/health/modelpolicy.go",
-          "line": 714
+          "line": 785
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--BASELINEINTRODUCTION",
           "path": "internal/health/modelpolicy.go",
-          "line": 702
+          "line": 773
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--BASELINEWEAKENINGS",
           "path": "internal/health/modelpolicy.go",
-          "line": 677
+          "line": 748
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--DECISIONWEAKENINGS",
           "path": "internal/health/modelpolicy.go",
-          "line": 658
+          "line": 729
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--DEFERLABELS",
           "path": "internal/health/modelpolicy.go",
-          "line": 631
+          "line": 702
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--DUELATER",
           "path": "internal/health/modelpolicy.go",
-          "line": 587
+          "line": 594
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--GITPOLICYREADER",
@@ -51310,7 +51310,7 @@
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--HEALTHBLOCKWEAKENINGS",
           "path": "internal/health/modelpolicy.go",
-          "line": 520
+          "line": 526
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--ISABSENTFILE",
@@ -51325,27 +51325,22 @@
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--LIFECYCLEWEAKENINGS",
           "path": "internal/health/modelpolicy.go",
-          "line": 432
+          "line": 438
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--LINTRANK",
           "path": "internal/health/modelpolicy.go",
-          "line": 490
+          "line": 496
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--MODELPOLICYCHANGES",
           "path": "internal/health/modelpolicy.go",
-          "line": 401
-        },
-        {
-          "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--NEWDEFERS",
-          "path": "internal/health/modelpolicy.go",
-          "line": 614
+          "line": 407
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--PARSEDUE",
           "path": "internal/health/modelpolicy.go",
-          "line": 603
+          "line": 610
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--PARSEMODELPOLICY",
@@ -51355,12 +51350,12 @@
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--POAMITEMMOVES",
           "path": "internal/health/modelpolicy.go",
-          "line": 566
+          "line": 573
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--POAMWEAKENINGS",
           "path": "internal/health/modelpolicy.go",
-          "line": 535
+          "line": 542
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--POLICYDOCUMENTFILES",
@@ -51395,32 +51390,37 @@
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--REMOVEDBUNDLES",
           "path": "internal/health/modelpolicy.go",
-          "line": 451
+          "line": 457
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--SORTPOLICYCHANGES",
           "path": "internal/health/modelpolicy.go",
-          "line": 418
+          "line": 424
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--STRICTNESSWEAKENINGS",
           "path": "internal/health/modelpolicy.go",
-          "line": 504
+          "line": 510
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--SUMMARIZE",
           "path": "internal/health/modelpolicy.go",
-          "line": 647
+          "line": 718
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--TIERDECISIONLOOSENED",
           "path": "internal/health/modelpolicy.go",
-          "line": 470
+          "line": 476
+        },
+        {
+          "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--UNCOVEREDDEFERS",
+          "path": "internal/health/modelpolicy.go",
+          "line": 623
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--VALUELABEL",
           "path": "internal/health/modelpolicy.go",
-          "line": 480
+          "line": 486
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--WORKTREEPOLICYREADER",
@@ -51585,17 +51585,17 @@
         {
           "symbol": "CODE-INTERNAL-HEALTH-SCAN-CHECK-GO--MODELPOLICYCHANGES",
           "path": "internal/health/scan/check.go",
-          "line": 227
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-SCAN-CHECK-GO--POLICYATREVISION",
           "path": "internal/health/scan/check.go",
-          "line": 251
+          "line": 253
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-SCAN-CHECK-GO--POLICYTOCHECK",
           "path": "internal/health/scan/check.go",
-          "line": 270
+          "line": 272
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-SCAN-CHECK-GO--POLICYVERDICT",
@@ -52321,7 +52321,7 @@
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--MODELPOLICYCHANGES",
           "path": "internal/health/modelpolicy.go",
-          "line": 401
+          "line": 407
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-POLICY-GO--POLICYWEAKENINGS",
@@ -52331,7 +52331,7 @@
         {
           "symbol": "CODE-INTERNAL-HEALTH-SCAN-CHECK-GO--ANCESTORS",
           "path": "internal/health/scan/check.go",
-          "line": 313
+          "line": 315
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-SCAN-CHECK-GO--BASEMANIFESTPOLICY",
@@ -52346,22 +52346,22 @@
         {
           "symbol": "CODE-INTERNAL-HEALTH-SCAN-CHECK-GO--MODELPOLICYCHANGES",
           "path": "internal/health/scan/check.go",
-          "line": 227
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-SCAN-CHECK-GO--OUTOFSCOPE",
           "path": "internal/health/scan/check.go",
-          "line": 292
+          "line": 294
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-SCAN-CHECK-GO--POLICYATREVISION",
           "path": "internal/health/scan/check.go",
-          "line": 251
+          "line": 253
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-SCAN-CHECK-GO--POLICYTOCHECK",
           "path": "internal/health/scan/check.go",
-          "line": 270
+          "line": 272
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-SCAN-CHECK-GO--POLICYVERDICT",
@@ -53767,17 +53767,17 @@
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--BASELINEGROWTH",
           "path": "internal/health/modelpolicy.go",
-          "line": 714
+          "line": 785
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--BASELINEINTRODUCTION",
           "path": "internal/health/modelpolicy.go",
-          "line": 702
+          "line": 773
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--BASELINEWEAKENINGS",
           "path": "internal/health/modelpolicy.go",
-          "line": 677
+          "line": 748
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-SCAN-SCAN-GO--LOADBASELINE",
@@ -58227,6 +58227,11 @@
       ],
       "code": [
         {
+          "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--FOLDERNOTE",
+          "path": "internal/health/modelpolicy.go",
+          "line": 645
+        },
+        {
           "symbol": "CODE-INTERNAL-VALIDATE-DEFER-MATCH-GO--CODEMATCHES",
           "path": "internal/validate/defer_match.go",
           "line": 79
@@ -58269,6 +58274,7 @@
       ],
       "verifications": [
         "VER-INF-TEST-DEFER_MATCH_TEST-82F67F",
+        "VER-INF-TEST-MODELPOLICY_TEST-157120",
         "VER-INF-TEST-ROLLOUT_TEST-734E6D"
       ],
       "result": "not-run",
@@ -58293,9 +58299,74 @@
           "line": 440
         },
         {
+          "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--ANYCOVERS",
+          "path": "internal/health/modelpolicy.go",
+          "line": 690
+        },
+        {
+          "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--FOLDERNOTE",
+          "path": "internal/health/modelpolicy.go",
+          "line": 645
+        },
+        {
+          "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--ISFOLDEROF",
+          "path": "internal/health/modelpolicy.go",
+          "line": 677
+        },
+        {
+          "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--MODELPOLICYCHANGES",
+          "path": "internal/health/modelpolicy.go",
+          "line": 407
+        },
+        {
+          "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--POAMWEAKENINGS",
+          "path": "internal/health/modelpolicy.go",
+          "line": 542
+        },
+        {
+          "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--REPLACEDFOLDERS",
+          "path": "internal/health/modelpolicy.go",
+          "line": 660
+        },
+        {
+          "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--UNCOVEREDDEFERS",
+          "path": "internal/health/modelpolicy.go",
+          "line": 623
+        },
+        {
+          "symbol": "CODE-INTERNAL-HEALTH-SCAN-CHECK-GO--MODELPOLICYCHANGES",
+          "path": "internal/health/scan/check.go",
+          "line": 229
+        },
+        {
+          "symbol": "CODE-INTERNAL-HEALTH-SCAN-CHECK-GO--POLICYVERDICT",
+          "path": "internal/health/scan/check.go",
+          "line": 137
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-DEFER-MATCH-GO--COVERS",
+          "path": "internal/validate/defer_match.go",
+          "line": 161
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-DEFER-MATCH-GO--DEFERCOVERS",
+          "path": "internal/validate/defer_match.go",
+          "line": 154
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-DEFER-MATCH-GO--SAMEREFENTRY",
+          "path": "internal/validate/defer_match.go",
+          "line": 178
+        },
+        {
           "symbol": "CODE-INTERNAL-VALIDATE-DEFER-MATCH-GO--SCOPED",
           "path": "internal/validate/defer_match.go",
           "line": 104
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-DEFER-MATCH-GO--TRIMDEFER",
+          "path": "internal/validate/defer_match.go",
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--ITEM",
@@ -58356,6 +58427,8 @@
       "verifications": [
         "VER-INF-TEST-CHECK_DEFERS_TEST-5D373C",
         "VER-INF-TEST-DEFER_MATCH_TEST-82F67F",
+        "VER-INF-TEST-MODELPOLICY_TEST-157120",
+        "VER-INF-TEST-MODELPOLICY_TEST-852B3D",
         "VER-INF-TEST-POAM_POLICY_TEST-C32AEA"
       ],
       "result": "not-run",

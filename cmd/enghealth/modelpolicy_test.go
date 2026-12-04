@@ -191,3 +191,59 @@ func TestCheckModelPolicyAtAHeadRevision(t *testing.T) {
 		t.Errorf("head revision: exit %d %+v", code, doc.PolicyWeakened)
 	}
 }
+
+// locatedDefersRepo is modelPolicyRepo with POA&M item POAM-1 deferring the
+// findings of code.unit_unlinked at the stable location of the text of REQ-X
+// and in dir/a.go, committed as the base.
+//
+// TRLC-LINKS: REQ-EMG-223
+func locatedDefersRepo(t *testing.T) *checkRepo {
+	t.Helper()
+	r := modelPolicyRepo(t)
+	r.setFile("model/assurance.yml", "    - {code: lifecycle.x}\n",
+		"    - {code: code.unit_unlinked, path: \"requirements[REQ-X].text\"}\n    - {code: code.unit_unlinked, path: dir/a.go}\n")
+	r.commit("located defers")
+	return r
+}
+
+// enghealth check compares the POA&M defers of the head with the base by the
+// findings they name, with the documents of the head: naming the same finding
+// by its position (requirements[0].text is requirements[REQ-X].text) and
+// narrowing a file to a line of it passes with no weakening; an entry for
+// another file is a poam weakening.
+//
+// Mutation: comparing the defers as written (a nil cover) in
+// modelPolicyChanges, or the cover of an empty bundle, fails the first case.
+//
+// TRLC-LINKS: REQ-EMG-223
+func TestCheckComparesPoamDefersByTheFindingsTheyName(t *testing.T) {
+	r := locatedDefersRepo(t)
+	r.setFile("model/assurance.yml", "path: \"requirements[REQ-X].text\"", "path: \"requirements[0].text\"")
+	r.setFile("model/assurance.yml", "path: dir/a.go}", "path: \"dir/a.go:12\"}")
+	if code, doc, stderr := r.jsonCheck(); code != exitOK || len(doc.PolicyWeakened) != 0 {
+		t.Errorf("narrowed defers: exit %d %+v %q, want 0 and no weakening", code, doc.PolicyWeakened, stderr)
+	}
+	r = locatedDefersRepo(t)
+	r.setFile("model/assurance.yml", "path: dir/a.go}", "path: dir/b.go}")
+	wantUnrecordedWeakening(r, "defers moved to another file", "poam")
+}
+
+// A defers path that is a folder names no finding, so replacing it by entries
+// for the files below it grows the deferred set: enghealth check exits 1 with
+// a poam weakening whose message says that the base entry named no finding.
+//
+// Mutation: matching a defers path as a folder prefix in pathMatches, or
+// dropping the folder note, fails this test.
+//
+// TRLC-LINKS: REQ-EMG-222, REQ-EMG-223
+func TestCheckReportsAFolderReplacedByItsFiles(t *testing.T) {
+	r := locatedDefersRepo(t)
+	r.setFile("model/assurance.yml", "path: dir/a.go}", "path: dir/}")
+	r.commit("folder defers")
+	r.setFile("model/assurance.yml", "path: dir/}", "path: dir/a.go}\n    - {code: code.unit_unlinked, path: dir/b.go}")
+	wantUnrecordedWeakening(r, "folder replaced by its files", "poam")
+	const note = "(code.unit_unlinked at dir/a.go, code.unit_unlinked at dir/b.go) more than at the base (the base entry dir/ names no finding: a defers path names a file or a stable location, not a folder)"
+	if _, doc, _ := r.jsonCheck(); len(doc.PolicyWeakened) != 1 || !strings.HasSuffix(doc.PolicyWeakened[0].Message, note) {
+		t.Errorf("folder replaced by its files: %+v, want a message ending in %q", doc.PolicyWeakened, note)
+	}
+}

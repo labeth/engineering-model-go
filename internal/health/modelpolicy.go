@@ -393,19 +393,25 @@ func isPolicyDecisionID(id string) bool {
 	return strings.HasPrefix(id, "DEC-TIER") || strings.HasPrefix(id, "DEC-HEALTH")
 }
 
+// DeferCover reports whether a defers entry of the base (outer) names every
+// finding an entry of the head (inner) can name: validate.DeferCovers of the
+// head bundle, the matching that defers a finding (REQ-EMG-223).
+type DeferCover func(outer, inner model.POAMDefer) bool
+
 // ModelPolicyChanges lists every way in which head is weaker than base at the
 // model level, including the baseline, sorted. A base without a manifest has
-// nothing to weaken.
+// nothing to weaken. The POA&M defers are compared by the findings they name,
+// with cover; a nil cover compares the entries as written.
 //
-// TRLC-LINKS: REQ-EMG-155, REQ-EMG-156
-func ModelPolicyChanges(base, head ModelPolicy) []PolicyChange {
+// TRLC-LINKS: REQ-EMG-155, REQ-EMG-156, REQ-EMG-223
+func ModelPolicyChanges(base, head ModelPolicy, cover DeferCover) []PolicyChange {
 	if !base.Present {
 		return nil
 	}
 	changes := lifecycleWeakenings(base, head)
 	changes = append(changes, strictnessWeakenings(base, head)...)
 	changes = append(changes, healthBlockWeakenings(base, head)...)
-	changes = append(changes, poamWeakenings(base, head)...)
+	changes = append(changes, poamWeakenings(base, head, cover)...)
 	changes = append(changes, decisionWeakenings(base, head)...)
 	changes = append(changes, BaselineWeakenings(base, head)...)
 	SortPolicyChanges(changes)
@@ -528,11 +534,12 @@ func healthBlockWeakenings(base, head ModelPolicy) []PolicyChange {
 }
 
 // poamWeakenings lists the POA&M items that defer more than at the base: an item
-// that is new, a defers entry that is new, and an item with defers whose due
-// date or milestone moved or that was reopened.
+// that is new, a defers entry that names a finding no entry of the item names
+// at the base, and an item with defers whose due date or milestone moved or
+// that was reopened.
 //
-// TRLC-LINKS: REQ-EMG-155
-func poamWeakenings(base, head ModelPolicy) []PolicyChange {
+// TRLC-LINKS: REQ-EMG-155, REQ-EMG-223
+func poamWeakenings(base, head ModelPolicy, cover DeferCover) []PolicyChange {
 	ids := make([]string, 0, len(head.Poam))
 	for id := range head.Poam {
 		ids = append(ids, id)
@@ -550,9 +557,9 @@ func poamWeakenings(base, head ModelPolicy) []PolicyChange {
 				Message: fmt.Sprintf("poamItems %s is new and defers %s", id, deferLabels(item.Defers))})
 			continue
 		}
-		if added := newDefers(before.Defers, item.Defers); len(added) > 0 {
+		if added := uncoveredDefers(before.Defers, item.Defers, cover); len(added) > 0 {
 			out = append(out, PolicyChange{Aspect: PolicyPoam,
-				Message: fmt.Sprintf("poamItems %s defers %s more than at the base", id, deferLabels(added))})
+				Message: fmt.Sprintf("poamItems %s defers %s more than at the base%s", id, deferLabels(added), folderNote(before.Defers, added))})
 		}
 		out = append(out, poamItemMoves(id, before, item)...)
 	}
@@ -608,21 +615,85 @@ func parseDue(s string) (time.Time, bool) {
 	return t, err == nil
 }
 
-// newDefers lists the entries of after that before does not have.
+// uncoveredDefers lists the entries of after that no entry of before covers:
+// those that can name a finding the base did not defer. Narrowing an entry
+// (a file to a line of it) or removing one is no weakening.
 //
-// TRLC-LINKS: REQ-EMG-155
-func newDefers(before, after []model.POAMDefer) []model.POAMDefer {
-	have := map[model.POAMDefer]bool{}
-	for _, d := range before {
-		have[d] = true
+// TRLC-LINKS: REQ-EMG-155, REQ-EMG-223
+func uncoveredDefers(before, after []model.POAMDefer, cover DeferCover) []model.POAMDefer {
+	if cover == nil {
+		cover = func(outer, inner model.POAMDefer) bool { return outer == inner }
 	}
 	var out []model.POAMDefer
 	for _, d := range after {
-		if !have[d] {
+		if !anyCovers(before, d, cover) {
 			out = append(out, d)
 		}
 	}
 	return out
+}
+
+// folderReason says why a folder path in a defers entry defers nothing.
+const folderReason = "a defers path names a file or a stable location, not a folder"
+
+// folderNote is the remark of a weakening whose new entries are below the path
+// of a base entry of the same code: that path is a folder, which names no
+// finding (REQ-EMG-222), so the entries for its files grow the deferred set.
+// It is "" when no base entry is such a folder.
+//
+// TRLC-LINKS: REQ-EMG-222, REQ-EMG-223
+func folderNote(before, added []model.POAMDefer) string {
+	folders := replacedFolders(before, added)
+	switch len(folders) {
+	case 0:
+		return ""
+	case 1:
+		return fmt.Sprintf(" (the base entry %s names no finding: %s)", folders[0], folderReason)
+	}
+	return fmt.Sprintf(" (the base entries %s name no finding: %s)", strings.Join(folders, ", "), folderReason)
+}
+
+// replacedFolders lists, sorted and once each, the paths of the base entries
+// that are a folder of a new entry of the same code.
+//
+// TRLC-LINKS: REQ-EMG-223
+func replacedFolders(before, added []model.POAMDefer) []string {
+	seen := map[string]bool{}
+	var out []string
+	for _, b := range before {
+		if p := strings.TrimSpace(b.Path); p != "" && !seen[p] && isFolderOf(b, added) {
+			seen[p] = true
+			out = append(out, p)
+		}
+	}
+	sort.Strings(out)
+	return out
+}
+
+// isFolderOf reports whether the path of b, with or without a trailing slash,
+// is a folder that holds the path of an entry of the same code.
+//
+// TRLC-LINKS: REQ-EMG-223
+func isFolderOf(b model.POAMDefer, entries []model.POAMDefer) bool {
+	dir := strings.TrimSuffix(strings.TrimSpace(b.Path), "/") + "/"
+	for _, e := range entries {
+		if strings.TrimSpace(e.Code) == strings.TrimSpace(b.Code) && strings.HasPrefix(strings.TrimSpace(e.Path), dir) {
+			return true
+		}
+	}
+	return false
+}
+
+// anyCovers reports whether one of the entries covers d.
+//
+// TRLC-LINKS: REQ-EMG-223
+func anyCovers(entries []model.POAMDefer, d model.POAMDefer, cover DeferCover) bool {
+	for _, e := range entries {
+		if cover(e, d) {
+			return true
+		}
+	}
+	return false
 }
 
 // deferLabels names defers entries for a message, at most three.
@@ -638,7 +709,7 @@ func deferLabels(defers []model.POAMDefer) string {
 		labels = append(labels, label)
 	}
 	sort.Strings(labels)
-	return summarize(labels, len(labels), "diagnostic(s)")
+	return summarize(labels, len(labels), "entry(ies)")
 }
 
 // summarize names the first examplesInMessage labels and counts the rest.

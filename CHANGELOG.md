@@ -16,6 +16,14 @@ semantic versioning.
   `crates/x/src/y.rs`), as it already did for `:line` and `:line:column`. Before, a located `defers` entry for a file
   matched a `code.missing_trlc_link` finding only while that file had exactly one unlinked function, so per-file
   deferrals broke whenever a line moved (REQ-EMG-221).
+- **`enghealth check` compares the POA&M defers as sets of findings (REQ-EMG-223).** A defers entry of the head was
+  compared with the base as written, so rewriting it to name fewer or the same findings (a file narrowed to a line of
+  it, an item's position instead of its stable location, a path below a ref) was reported as `health.policy_weakened`.
+  An entry is now new only when no entry of the same item at the base names every finding it can name, with the
+  matching that defers a finding (`validate.DeferCovers`, at the documents of the head); widening an entry or adding
+  one for another location is still a weakening, removing one never is. The message counts `entry(ies)`, not
+  `diagnostic(s)`. A defers `path` names a file or a stable location, never a folder prefix: replacing `path: dir/`
+  by entries for its files stays a weakening, and its message now says that the base entry named no finding.
 
 ## [0.15.0] — 2026-12-03: process and method documents
 

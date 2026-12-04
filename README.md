@@ -1059,9 +1059,17 @@ is an error at every tier). Nothing defers a core or gate code. The set is hard:
 - an entry that matches no diagnostic of the complete check is `lifecycle.poam_defers_unused`, an error at every
   tier. Bundle judges the `lifecycle.*` entries; `engws check` judges every entry against its merged list
   (validation, lint, composition, code scan, trace) with `UnusedDefers(bundle, merged)`;
-- `enghealth check` reports a new defers entry, a later `dueDate`, a changed milestone and a reopened item against
-  the base revision as `health.policy_weakened`, so the set can only shrink unless an accepted
-  `health.policyDecision` records the growth.
+- `enghealth check` reports a defers entry that names a finding no entry of the same item named at the base, a later
+  `dueDate`, a changed milestone and a reopened item against the base revision as `health.policy_weakened`, so the
+  set can only shrink unless an accepted `health.policyDecision` records the growth. The entries are compared as
+  sets of findings, with the matching above at the documents of the head (`DeferCovers`): an entry is new only when
+  no base entry of the item names every finding it can name. Narrowing an entry (`internal/a.go` to
+  `internal/a.go:12`, `ref: FU-B` to a path below FU-B), naming the same finding by its stable location or its
+  position, and removing an entry are no weakening; widening one (`internal/a.go:12` to `internal/a.go`) or adding
+  one for another location is. An entry that names a rule (a code pattern, no location) counts as new unless the
+  base has the same entry. A defers `path` names a file or a stable location, never a folder prefix: `path: crates/`
+  defers nothing, so replacing it by entries for its files is a weakening, and the message says the base entry named
+  no finding.
 
 New codes with `lifecycle`: `lifecycle.tier_decision_mismatch`, `lifecycle.requirement_links_conflict`,
 `lifecycle.poam_defers_core`, `lifecycle.invalid_tier`, `lifecycle.invalid_bundle` (errors),
