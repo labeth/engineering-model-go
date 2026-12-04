@@ -10,6 +10,13 @@ semantic versioning.
 
 - `DEC-TIER-OPERATIONAL` records the repository owner's acceptance of 2026-11-13 (`acceptedBy`), so POA&M item POAM-DECISION-ACCEPTANCE-2026-12-03 is removed; the owner reviewed the 41 requirements the review of 2026-12-03 marked clean (DEC-REQUIREMENT-REVIEW-2026-12-03).
 
+### Fixed
+
+- The stable location of a finding now also drops a list of line numbers (`crates/x/src/y.rs:12,34,56` becomes
+  `crates/x/src/y.rs`), as it already did for `:line` and `:line:column`. Before, a located `defers` entry for a file
+  matched a `code.missing_trlc_link` finding only while that file had exactly one unlinked function, so per-file
+  deferrals broke whenever a line moved (REQ-EMG-221).
+
 ## [0.15.0] — 2026-12-03: process and method documents
 
 A breaking change for Go consumers, and for a model with findings of the rules this release promotes: the authoring

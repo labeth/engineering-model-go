@@ -8,7 +8,7 @@ import (
 )
 
 // The stable location replaces each list position the documents resolve with
-// the ID of the item, drops a line number, and keeps every other path as it
+// the ID of the item, drops a line number or a list of line numbers, and keeps every other path as it
 // is written.
 // Mutation: writing the position instead of the ID in writeStep, or keeping the line suffix, fails this test.
 // TRLC-LINKS: REQ-EMG-221
@@ -24,6 +24,8 @@ func TestStableLocation(t *testing.T) {
 		"requirements[9].status":                          "requirements[9].status",
 		"internal/a.go:12":                                "internal/a.go",
 		"internal/a.go:12:3":                              "internal/a.go",
+		"internal/a.go:12,34,56":                          "internal/a.go",
+		"internal/a.go:7,9:3":                             "internal/a.go",
 		"requirements[0":                                  "requirements[0",
 		"":                                                "",
 	} {
