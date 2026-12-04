@@ -8,6 +8,11 @@ semantic versioning.
 
 ### Fixed
 
+- **A marker block attaches to every named Rust item (REQ-EMG-010).** The Rust scanner knew functions, structs and
+  impl blocks only, so `TRLC-LINKS`/`ENGMODEL-LINKS` above an `enum` (above or below its `#[derive(..)]`), a `static`,
+  a `const`, a `type` alias, a `union` or a `trait` was reported as `code.trace_unattached` and linked nothing. These
+  items are now declarations a marker attaches to (none of them requires `TRLC-LINKS`), as
+  docs/code-linking-best-practices.md already listed.
 - **`engkani` reads a check whose name holds spaces (REQ-EMG-254, REQ-EMG-257).** A check of the code under proof
   such as `<u8 as core::ops::Add>::add.arithmetic_overflow.1` did not match the check line pattern, so its
   `Status: UNREACHABLE` line was read as the status of the check before it, and a passing harness assertion was

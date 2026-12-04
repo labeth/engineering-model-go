@@ -18,7 +18,7 @@ import (
 // ENGMODEL-LINKS: FU-CODEMAP-INFERENCE
 type Declaration struct {
 	Name string
-	// Kind is function, method, type, var, const, class, struct, impl, module or declaration.
+	// Kind is function, method, type, var, const, class, struct, enum, union, trait, impl, module or declaration.
 	Kind     string
 	Language string
 	// Path is relative to the scanned root, with forward slashes.
@@ -225,7 +225,8 @@ var friendlyKinds = map[string]string{
 	"generator_function_declaration": "function", "method_declaration": "method", "method_definition": "method",
 	"type_declaration": "type", "var_declaration": "var", "variable_declarator": "var", "const_declaration": "const",
 	"class_declaration": "class", "class_definition": "class", "struct_item": "struct", "impl_item": "impl",
-	"module_declaration": "module",
+	"enum_item": "enum", "union_item": "union", "trait_item": "trait", "static_item": "var", "const_item": "const",
+	"type_item": "type", "module_declaration": "module",
 }
 
 // friendlyKind names a syntax node kind for a reader; a kind it does not know is a plain declaration.
