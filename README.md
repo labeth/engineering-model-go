@@ -1067,7 +1067,9 @@ is an error at every tier). Nothing defers a core or gate code. The set is hard:
   `internal/a.go:12`, `ref: FU-B` to a path below FU-B), naming the same finding by its stable location or its
   position, and removing an entry are no weakening; widening one (`internal/a.go:12` to `internal/a.go`) or adding
   one for another location is. An entry that names a rule (a code pattern, no location) counts as new unless the
-  base has the same entry.
+  base has the same entry. A defers `path` names a file or a stable location, never a folder prefix: `path: crates/`
+  defers nothing, so replacing it by entries for its files is a weakening, and the message says the base entry named
+  no finding.
 
 New codes with `lifecycle`: `lifecycle.tier_decision_mismatch`, `lifecycle.requirement_links_conflict`,
 `lifecycle.poam_defers_core`, `lifecycle.invalid_tier`, `lifecycle.invalid_bundle` (errors),

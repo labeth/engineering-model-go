@@ -24762,6 +24762,11 @@ What this section shows: per-requirement result mapping inferred from test-resul
 |not-run
 |none; No parsed test-result artifact for this <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> yet.
 
+|<<REF_IDX-VER_VER_INF_TEST_MODELPOLICY_TEST_157120,VER-INF-TEST-MODELPOLICY_TEST-157120>>
+|<<REF_IDX-REQ_REQ_EMG_222,REQ-EMG-222>>
+|not-run
+|none; No parsed test-result artifact for this <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> yet.
+
 |<<REF_IDX-VER_VER_INF_TEST_ROLLOUT_TEST_734E6D,VER-INF-TEST-ROLLOUT_TEST-734E6D>>
 |<<REF_IDX-REQ_REQ_EMG_222,REQ-EMG-222>>
 |not-run
@@ -37044,7 +37049,7 @@ flowchart TB
   CODE_REQ_EMG_155_HEALTH_TYPES_GO["health/types.go: 101"]:::code_element
   RTC_FU_CODE_HEALTH_RUNTIME --->|implemented_by| CODE_REQ_EMG_155_HEALTH_TYPES_GO
   REQC_REQ_EMG_155 -->|code trace| CODE_REQ_EMG_155_HEALTH_TYPES_GO
-  CODE_REQ_EMG_155_MODELPOLICY_GO["modelpolicy.go: 102, 119, 135, 140, 202, 224, 241, 254, 281, 290, 300, 315, 340, 362, 384, 392, 407, 424, 438, 457, 476, 486, 496, 510, 526, 542, 573, 594, 610, 623, 651, 667, 678, 697, 722, 734"]:::code_element
+  CODE_REQ_EMG_155_MODELPOLICY_GO["modelpolicy.go: 102, 119, 135, 140, 202, 224, 241, 254, 281, 290, 300, 315, 340, 362, 384, 392, 407, 424, 438, 457, 476, 486, 496, 510, 526, 542, 573, 594, 610, 623, 702, 718, 729, 748, 773, 785"]:::code_element
   RTC_FU_CODE_HEALTH_RUNTIME --->|implemented_by| CODE_REQ_EMG_155_MODELPOLICY_GO
   REQC_REQ_EMG_155 -->|code trace| CODE_REQ_EMG_155_MODELPOLICY_GO
   CODE_REQ_EMG_155_POLICY_GO["policy.go: 51, 61, 77, 89, 96, 105, 126, 150, 168, 180, 201, 214, 223, 237, 263, 285, 301"]:::code_element
@@ -37131,11 +37136,11 @@ flowchart TB
   VERC_VER_INF_TEST_MAIN_TEST_7EC1C0 --->|implemented_by| VERCODE_REQ_EMG_155_VER_INF_TEST_MAIN_TEST_7EC1C0_MAIN_TEST_GO
   VERC_VER_INF_TEST_MODELPOLICY_TEST_157120["VER-INF-TEST-MODELPOLICY_TEST-157120 (not-run)"]:::verification
   VERC_VER_INF_TEST_MODELPOLICY_TEST_157120 -->|verifies| REQC_REQ_EMG_155
-  VERCODE_REQ_EMG_155_VER_INF_TEST_MODELPOLICY_TEST_157120_MODELPOLICY_TEST_GO["modelpolicy_test.go: 64, 95, 125, 159, 167, 182, 201, 219, 235, 271, 296, 313, 335, 389"]:::code_element
+  VERCODE_REQ_EMG_155_VER_INF_TEST_MODELPOLICY_TEST_157120_MODELPOLICY_TEST_GO["modelpolicy_test.go: 64, 95, 125, 159, 167, 182, 201, 219, 235, 239, 271, 296, 313, 335, 400"]:::code_element
   VERC_VER_INF_TEST_MODELPOLICY_TEST_157120 --->|implemented_by| VERCODE_REQ_EMG_155_VER_INF_TEST_MODELPOLICY_TEST_157120_MODELPOLICY_TEST_GO
   VERC_VER_INF_TEST_MODELPOLICY_TEST_852B3D["VER-INF-TEST-MODELPOLICY_TEST-852B3D (not-run)"]:::verification
   VERC_VER_INF_TEST_MODELPOLICY_TEST_852B3D -->|verifies| REQC_REQ_EMG_155
-  VERCODE_REQ_EMG_155_VER_INF_TEST_MODELPOLICY_TEST_852B3D_MODELPOLICY_TEST_GO["modelpolicy_test.go: 64, 95, 125, 159, 167, 182, 201, 219, 235, 271, 296, 313, 335, 389"]:::code_element
+  VERCODE_REQ_EMG_155_VER_INF_TEST_MODELPOLICY_TEST_852B3D_MODELPOLICY_TEST_GO["modelpolicy_test.go: 64, 95, 125, 159, 167, 182, 201, 219, 235, 239, 271, 296, 313, 335, 400"]:::code_element
   VERC_VER_INF_TEST_MODELPOLICY_TEST_852B3D --->|implemented_by| VERCODE_REQ_EMG_155_VER_INF_TEST_MODELPOLICY_TEST_852B3D_MODELPOLICY_TEST_GO
   VERC_VER_INF_TEST_POLICY_TEST_A3CC9E["VER-INF-TEST-POLICY_TEST-A3CC9E (not-run)"]:::verification
   VERC_VER_INF_TEST_POLICY_TEST_A3CC9E -->|verifies| REQC_REQ_EMG_155
@@ -37275,7 +37280,7 @@ flowchart TB
   VERC_VER_INF_TEST_HARDENING_TEST_D353C6 --->|implemented_by| VERCODE_REQ_EMG_156_VER_INF_TEST_HARDENING_TEST_D353C6_HARDENING_TEST_GO
   VERC_VER_INF_TEST_MODELPOLICY_TEST_157120["VER-INF-TEST-MODELPOLICY_TEST-157120 (not-run)"]:::verification
   VERC_VER_INF_TEST_MODELPOLICY_TEST_157120 -->|verifies| REQC_REQ_EMG_156
-  VERCODE_REQ_EMG_156_VER_INF_TEST_MODELPOLICY_TEST_157120_MODELPOLICY_TEST_GO["modelpolicy_test.go: 64, 95, 125, 159, 182, 219"]:::code_element
+  VERCODE_REQ_EMG_156_VER_INF_TEST_MODELPOLICY_TEST_157120_MODELPOLICY_TEST_GO["modelpolicy_test.go: 64, 95, 125, 159, 182, 219, 239"]:::code_element
   VERC_VER_INF_TEST_MODELPOLICY_TEST_157120 --->|implemented_by| VERCODE_REQ_EMG_156_VER_INF_TEST_MODELPOLICY_TEST_157120_MODELPOLICY_TEST_GO
   VERC_VER_INF_TEST_POLICY_TEST_A3CC9E["VER-INF-TEST-POLICY_TEST-A3CC9E (not-run)"]:::verification
   VERC_VER_INF_TEST_POLICY_TEST_A3CC9E -->|verifies| REQC_REQ_EMG_156
@@ -37521,7 +37526,7 @@ flowchart TB
   VERC_VER_INF_TEST_MAIN_TEST_7EC1C0 --->|implemented_by| VERCODE_REQ_EMG_158_VER_INF_TEST_MAIN_TEST_7EC1C0_MAIN_TEST_GO
   VERC_VER_INF_TEST_MODELPOLICY_TEST_157120["VER-INF-TEST-MODELPOLICY_TEST-157120 (not-run)"]:::verification
   VERC_VER_INF_TEST_MODELPOLICY_TEST_157120 -->|verifies| REQC_REQ_EMG_158
-  VERCODE_REQ_EMG_158_VER_INF_TEST_MODELPOLICY_TEST_157120_MODELPOLICY_TEST_GO["modelpolicy_test.go: 64, 95, 125, 159, 182, 219"]:::code_element
+  VERCODE_REQ_EMG_158_VER_INF_TEST_MODELPOLICY_TEST_157120_MODELPOLICY_TEST_GO["modelpolicy_test.go: 64, 95, 125, 159, 182, 219, 239"]:::code_element
   VERC_VER_INF_TEST_MODELPOLICY_TEST_157120 --->|implemented_by| VERCODE_REQ_EMG_158_VER_INF_TEST_MODELPOLICY_TEST_157120_MODELPOLICY_TEST_GO
   VERC_VER_INF_TEST_POLICY_TEST_A3CC9E["VER-INF-TEST-POLICY_TEST-A3CC9E (not-run)"]:::verification
   VERC_VER_INF_TEST_POLICY_TEST_A3CC9E -->|verifies| REQC_REQ_EMG_158
@@ -37810,7 +37815,7 @@ flowchart TB
   CODE_REQ_EMG_161_HEALTH_BASELINE_GO["health/baseline.go: 61, 69, 90, 98, 123, 136, 158, 170, 182, 200, 215, 228, 242, 258, 266, 277"]:::code_element
   RTC_FU_CODE_HEALTH_RUNTIME --->|implemented_by| CODE_REQ_EMG_161_HEALTH_BASELINE_GO
   REQC_REQ_EMG_161 -->|code trace| CODE_REQ_EMG_161_HEALTH_BASELINE_GO
-  CODE_REQ_EMG_161_MODELPOLICY_GO["modelpolicy.go: 697, 722, 734"]:::code_element
+  CODE_REQ_EMG_161_MODELPOLICY_GO["modelpolicy.go: 748, 773, 785"]:::code_element
   RTC_FU_CODE_HEALTH_RUNTIME --->|implemented_by| CODE_REQ_EMG_161_MODELPOLICY_GO
   REQC_REQ_EMG_161 -->|code trace| CODE_REQ_EMG_161_MODELPOLICY_GO
   CODE_REQ_EMG_161_SCAN_SCAN_GO["scan/scan.go: 214"]:::code_element
@@ -37825,11 +37830,11 @@ flowchart TB
   REQC_REQ_EMG_161 -->|code trace| CODE_REQ_EMG_161_HEALTH_CONFIG_GO
   VERC_VER_INF_TEST_MODELPOLICY_TEST_157120["VER-INF-TEST-MODELPOLICY_TEST-157120 (not-run)"]:::verification
   VERC_VER_INF_TEST_MODELPOLICY_TEST_157120 -->|verifies| REQC_REQ_EMG_161
-  VERCODE_REQ_EMG_161_VER_INF_TEST_MODELPOLICY_TEST_157120_MODELPOLICY_TEST_GO["modelpolicy_test.go: 64, 95, 125, 159, 167, 182, 201, 219, 235, 271, 296, 313, 335, 389"]:::code_element
+  VERCODE_REQ_EMG_161_VER_INF_TEST_MODELPOLICY_TEST_157120_MODELPOLICY_TEST_GO["modelpolicy_test.go: 64, 95, 125, 159, 167, 182, 201, 219, 235, 239, 271, 296, 313, 335, 400"]:::code_element
   VERC_VER_INF_TEST_MODELPOLICY_TEST_157120 --->|implemented_by| VERCODE_REQ_EMG_161_VER_INF_TEST_MODELPOLICY_TEST_157120_MODELPOLICY_TEST_GO
   VERC_VER_INF_TEST_MODELPOLICY_TEST_852B3D["VER-INF-TEST-MODELPOLICY_TEST-852B3D (not-run)"]:::verification
   VERC_VER_INF_TEST_MODELPOLICY_TEST_852B3D -->|verifies| REQC_REQ_EMG_161
-  VERCODE_REQ_EMG_161_VER_INF_TEST_MODELPOLICY_TEST_852B3D_MODELPOLICY_TEST_GO["modelpolicy_test.go: 64, 95, 125, 159, 167, 182, 201, 219, 235, 271, 296, 313, 335, 389"]:::code_element
+  VERCODE_REQ_EMG_161_VER_INF_TEST_MODELPOLICY_TEST_852B3D_MODELPOLICY_TEST_GO["modelpolicy_test.go: 64, 95, 125, 159, 167, 182, 201, 219, 235, 239, 271, 296, 313, 335, 400"]:::code_element
   VERC_VER_INF_TEST_MODELPOLICY_TEST_852B3D --->|implemented_by| VERCODE_REQ_EMG_161_VER_INF_TEST_MODELPOLICY_TEST_852B3D_MODELPOLICY_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -41253,7 +41258,7 @@ flowchart TB
   VERC_VER_INF_TEST_DOCUMENTS_TEST_C6D7D7 --->|implemented_by| VERCODE_REQ_EMG_216_VER_INF_TEST_DOCUMENTS_TEST_C6D7D7_DOCUMENTS_TEST_GO
   VERC_VER_INF_TEST_MODELPOLICY_TEST_852B3D["VER-INF-TEST-MODELPOLICY_TEST-852B3D (not-run)"]:::verification
   VERC_VER_INF_TEST_MODELPOLICY_TEST_852B3D -->|verifies| REQC_REQ_EMG_216
-  VERCODE_REQ_EMG_216_VER_INF_TEST_MODELPOLICY_TEST_852B3D_MODELPOLICY_TEST_GO["modelpolicy_test.go: 167, 201, 235, 271, 296, 313, 335, 389"]:::code_element
+  VERCODE_REQ_EMG_216_VER_INF_TEST_MODELPOLICY_TEST_852B3D_MODELPOLICY_TEST_GO["modelpolicy_test.go: 167, 201, 235, 271, 296, 313, 335, 400"]:::code_element
   VERC_VER_INF_TEST_MODELPOLICY_TEST_852B3D --->|implemented_by| VERCODE_REQ_EMG_216_VER_INF_TEST_MODELPOLICY_TEST_852B3D_MODELPOLICY_TEST_GO
   VERC_VER_INF_TEST_NORMALIZE_TEST_69BAD8["VER-INF-TEST-NORMALIZE_TEST-69BAD8 (not-run)"]:::verification
   VERC_VER_INF_TEST_NORMALIZE_TEST_69BAD8 -->|verifies| REQC_REQ_EMG_216
@@ -41579,8 +41584,12 @@ flowchart TB
   REQC_REQ_EMG_222 -->|code trace| CODE_REQ_EMG_222_TIER_POLICY_GO
   VERC_VER_INF_TEST_DEFER_MATCH_TEST_82F67F["VER-INF-TEST-DEFER_MATCH_TEST-82F67F (not-run)"]:::verification
   VERC_VER_INF_TEST_DEFER_MATCH_TEST_82F67F -->|verifies| REQC_REQ_EMG_222
-  VERCODE_REQ_EMG_222_VER_INF_TEST_DEFER_MATCH_TEST_82F67F_DEFER_MATCH_TEST_GO["defer_match_test.go: 36, 107, 157, 260, 307"]:::code_element
+  VERCODE_REQ_EMG_222_VER_INF_TEST_DEFER_MATCH_TEST_82F67F_DEFER_MATCH_TEST_GO["defer_match_test.go: 36, 107, 157, 260, 311"]:::code_element
   VERC_VER_INF_TEST_DEFER_MATCH_TEST_82F67F --->|implemented_by| VERCODE_REQ_EMG_222_VER_INF_TEST_DEFER_MATCH_TEST_82F67F_DEFER_MATCH_TEST_GO
+  VERC_VER_INF_TEST_MODELPOLICY_TEST_157120["VER-INF-TEST-MODELPOLICY_TEST-157120 (not-run)"]:::verification
+  VERC_VER_INF_TEST_MODELPOLICY_TEST_157120 -->|verifies| REQC_REQ_EMG_222
+  VERCODE_REQ_EMG_222_VER_INF_TEST_MODELPOLICY_TEST_157120_MODELPOLICY_TEST_GO["modelpolicy_test.go: 64, 95, 125, 159, 182, 219, 239"]:::code_element
+  VERC_VER_INF_TEST_MODELPOLICY_TEST_157120 --->|implemented_by| VERCODE_REQ_EMG_222_VER_INF_TEST_MODELPOLICY_TEST_157120_MODELPOLICY_TEST_GO
   VERC_VER_INF_TEST_ROLLOUT_TEST_734E6D["VER-INF-TEST-ROLLOUT_TEST-734E6D (not-run)"]:::verification
   VERC_VER_INF_TEST_ROLLOUT_TEST_734E6D -->|verifies| REQC_REQ_EMG_222
   VERCODE_REQ_EMG_222_VER_INF_TEST_ROLLOUT_TEST_734E6D_ROLLOUT_TEST_GO["rollout_test.go: 70, 94, 108, 156, 171, 195, 226, 253"]:::code_element
@@ -41613,7 +41622,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report an error at every tier for each POA&M defers entry that names no finding and for each overdue <<REF_IDX-ENGMODEL_TERM_POAM_ITEM,POA&M item>> that defers findings.
 
 
-NOTE: ADR-EMG-095. The POA&M defers are the one baseline of accepted existing findings, so the set can only shrink and an entry has an expiry. lifecycle.poam_defers_unused (an entry of an honoured item that matches no diagnostic; an entry with a code pattern or without a path and ref is lifecycle.poam_defers_pattern instead, <<REF_IDX-REQ_REQ_EMG_246,REQ-EMG-246>>) was a warning below operational and is an error at every tier; lifecycle.poam_overdue is an error at every tier for an item with defers (an expired entry) and keeps its rows for an item without (an error from product, a warning below). Both stay non-deferrable. Bundle judges the entries of lifecycle.* codes, which it alone emits; engws check judges every entry against its merged list, the complete list of the check (<<REF_IDX-ENGMODEL_TERM_VALIDATION,validation>>, lint, <<REF_IDX-CATALOG_COMPOSITION,composition>>, code scan, trace), with UnusedDefers, which the root package exports for the check tool of engineering-flow. Growing the set (an entry that names a finding the base did not defer, a later dueDate, a changed milestone, a reopened item) is health.policy_weakened in <<REF_IDX-CATALOG_ENGHEALTH,enghealth>> check against the base revision (<<REF_IDX-REQ_REQ_EMG_155,REQ-EMG-155>>). The entries of an item are compared as sets of findings, never as written: DeferCovers of internal/validate tells whether an entry names every finding another can name, by the matching that defers a finding (<<REF_IDX-REQ_REQ_EMG_222,REQ-EMG-222>>) at the documents of the head bundle, and an entry of the head is new only when no entry of the same item at the base covers it, so narrowing an entry (a file to a line of it, a ref to a path below it), naming the same finding by its position instead of its stable location and removing an entry are no weakening; an entry that names a rule (a code pattern or no location) is covered only by the same entry. The message counts entry(ies).
+NOTE: ADR-EMG-095. The POA&M defers are the one baseline of accepted existing findings, so the set can only shrink and an entry has an expiry. lifecycle.poam_defers_unused (an entry of an honoured item that matches no diagnostic; an entry with a code pattern or without a path and ref is lifecycle.poam_defers_pattern instead, <<REF_IDX-REQ_REQ_EMG_246,REQ-EMG-246>>) was a warning below operational and is an error at every tier; lifecycle.poam_overdue is an error at every tier for an item with defers (an expired entry) and keeps its rows for an item without (an error from product, a warning below). Both stay non-deferrable. Bundle judges the entries of lifecycle.* codes, which it alone emits; engws check judges every entry against its merged list, the complete list of the check (<<REF_IDX-ENGMODEL_TERM_VALIDATION,validation>>, lint, <<REF_IDX-CATALOG_COMPOSITION,composition>>, code scan, trace), with UnusedDefers, which the root package exports for the check tool of engineering-flow. Growing the set (an entry that names a finding the base did not defer, a later dueDate, a changed milestone, a reopened item) is health.policy_weakened in <<REF_IDX-CATALOG_ENGHEALTH,enghealth>> check against the base revision (<<REF_IDX-REQ_REQ_EMG_155,REQ-EMG-155>>). The entries of an item are compared as sets of findings, never as written: DeferCovers of internal/validate tells whether an entry names every finding another can name, by the matching that defers a finding (<<REF_IDX-REQ_REQ_EMG_222,REQ-EMG-222>>) at the documents of the head bundle, and an entry of the head is new only when no entry of the same item at the base covers it, so narrowing an entry (a file to a line of it, a ref to a path below it), naming the same finding by its position instead of its stable location and removing an entry are no weakening; an entry that names a rule (a code pattern or no location) is covered only by the same entry. The message counts entry(ies). A defers path names a file or a stable location, never a folder prefix (<<REF_IDX-REQ_REQ_EMG_222,REQ-EMG-222>>), so a base entry whose path is a folder of new entries of the same code named no finding: replacing it by entries for its files is a weakening, and the message adds that the base entry names no finding.
 
 
 
@@ -41656,15 +41665,15 @@ flowchart TB
   VERC_VER_INF_TEST_CHECK_DEFERS_TEST_5D373C --->|implemented_by| VERCODE_REQ_EMG_223_VER_INF_TEST_CHECK_DEFERS_TEST_5D373C_CHECK_DEFERS_TEST_GO
   VERC_VER_INF_TEST_DEFER_MATCH_TEST_82F67F["VER-INF-TEST-DEFER_MATCH_TEST-82F67F (not-run)"]:::verification
   VERC_VER_INF_TEST_DEFER_MATCH_TEST_82F67F -->|verifies| REQC_REQ_EMG_223
-  VERCODE_REQ_EMG_223_VER_INF_TEST_DEFER_MATCH_TEST_82F67F_DEFER_MATCH_TEST_GO["defer_match_test.go: 36, 107, 157, 260, 307"]:::code_element
+  VERCODE_REQ_EMG_223_VER_INF_TEST_DEFER_MATCH_TEST_82F67F_DEFER_MATCH_TEST_GO["defer_match_test.go: 36, 107, 157, 260, 311"]:::code_element
   VERC_VER_INF_TEST_DEFER_MATCH_TEST_82F67F --->|implemented_by| VERCODE_REQ_EMG_223_VER_INF_TEST_DEFER_MATCH_TEST_82F67F_DEFER_MATCH_TEST_GO
   VERC_VER_INF_TEST_MODELPOLICY_TEST_157120["VER-INF-TEST-MODELPOLICY_TEST-157120 (not-run)"]:::verification
   VERC_VER_INF_TEST_MODELPOLICY_TEST_157120 -->|verifies| REQC_REQ_EMG_223
-  VERCODE_REQ_EMG_223_VER_INF_TEST_MODELPOLICY_TEST_157120_MODELPOLICY_TEST_GO["modelpolicy_test.go: 64, 95, 125, 159, 167, 182, 201, 219, 235, 271, 296, 313, 335, 389"]:::code_element
+  VERCODE_REQ_EMG_223_VER_INF_TEST_MODELPOLICY_TEST_157120_MODELPOLICY_TEST_GO["modelpolicy_test.go: 64, 95, 125, 159, 167, 182, 201, 219, 235, 239, 271, 296, 313, 335, 400"]:::code_element
   VERC_VER_INF_TEST_MODELPOLICY_TEST_157120 --->|implemented_by| VERCODE_REQ_EMG_223_VER_INF_TEST_MODELPOLICY_TEST_157120_MODELPOLICY_TEST_GO
   VERC_VER_INF_TEST_MODELPOLICY_TEST_852B3D["VER-INF-TEST-MODELPOLICY_TEST-852B3D (not-run)"]:::verification
   VERC_VER_INF_TEST_MODELPOLICY_TEST_852B3D -->|verifies| REQC_REQ_EMG_223
-  VERCODE_REQ_EMG_223_VER_INF_TEST_MODELPOLICY_TEST_852B3D_MODELPOLICY_TEST_GO["modelpolicy_test.go: 64, 95, 125, 159, 167, 182, 201, 219, 235, 271, 296, 313, 335, 389"]:::code_element
+  VERCODE_REQ_EMG_223_VER_INF_TEST_MODELPOLICY_TEST_852B3D_MODELPOLICY_TEST_GO["modelpolicy_test.go: 64, 95, 125, 159, 167, 182, 201, 219, 235, 239, 271, 296, 313, 335, 400"]:::code_element
   VERC_VER_INF_TEST_MODELPOLICY_TEST_852B3D --->|implemented_by| VERCODE_REQ_EMG_223_VER_INF_TEST_MODELPOLICY_TEST_852B3D_MODELPOLICY_TEST_GO
   VERC_VER_INF_TEST_POAM_POLICY_TEST_C32AEA["VER-INF-TEST-POAM_POLICY_TEST-C32AEA (not-run)"]:::verification
   VERC_VER_INF_TEST_POAM_POLICY_TEST_C32AEA -->|verifies| REQC_REQ_EMG_223
@@ -41724,7 +41733,7 @@ flowchart TB
   REQC_REQ_EMG_224 -->|code trace| CODE_REQ_EMG_224_VALIDATE_LIFECYCLE_GO
   VERC_VER_INF_TEST_DEFER_MATCH_TEST_82F67F["VER-INF-TEST-DEFER_MATCH_TEST-82F67F (not-run)"]:::verification
   VERC_VER_INF_TEST_DEFER_MATCH_TEST_82F67F -->|verifies| REQC_REQ_EMG_224
-  VERCODE_REQ_EMG_224_VER_INF_TEST_DEFER_MATCH_TEST_82F67F_DEFER_MATCH_TEST_GO["defer_match_test.go: 36, 107, 157, 260, 307"]:::code_element
+  VERCODE_REQ_EMG_224_VER_INF_TEST_DEFER_MATCH_TEST_82F67F_DEFER_MATCH_TEST_GO["defer_match_test.go: 36, 107, 157, 260, 311"]:::code_element
   VERC_VER_INF_TEST_DEFER_MATCH_TEST_82F67F --->|implemented_by| VERCODE_REQ_EMG_224_VER_INF_TEST_DEFER_MATCH_TEST_82F67F_DEFER_MATCH_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -42777,7 +42786,7 @@ flowchart TB
   REQC_REQ_EMG_246 -->|code trace| CODE_REQ_EMG_246_VALIDATE_LIFECYCLE_GO
   VERC_VER_INF_TEST_DEFER_MATCH_TEST_82F67F["VER-INF-TEST-DEFER_MATCH_TEST-82F67F (not-run)"]:::verification
   VERC_VER_INF_TEST_DEFER_MATCH_TEST_82F67F -->|verifies| REQC_REQ_EMG_246
-  VERCODE_REQ_EMG_246_VER_INF_TEST_DEFER_MATCH_TEST_82F67F_DEFER_MATCH_TEST_GO["defer_match_test.go: 36, 107, 157, 260, 307"]:::code_element
+  VERCODE_REQ_EMG_246_VER_INF_TEST_DEFER_MATCH_TEST_82F67F_DEFER_MATCH_TEST_GO["defer_match_test.go: 36, 107, 157, 260, 311"]:::code_element
   VERC_VER_INF_TEST_DEFER_MATCH_TEST_82F67F --->|implemented_by| VERCODE_REQ_EMG_246_VER_INF_TEST_DEFER_MATCH_TEST_82F67F_DEFER_MATCH_TEST_GO
   VERC_VER_INF_TEST_POAM_POLICY_TEST_C32AEA["VER-INF-TEST-POAM_POLICY_TEST-C32AEA (not-run)"]:::verification
   VERC_VER_INF_TEST_POAM_POLICY_TEST_C32AEA -->|verifies| REQC_REQ_EMG_246
@@ -46487,7 +46496,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |test
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_222,REQ-EMG-222>>, <<REF_IDX-REQ_REQ_EMG_223,REQ-EMG-223>>, <<REF_IDX-REQ_REQ_EMG_224,REQ-EMG-224>>, <<REF_IDX-REQ_REQ_EMG_246,REQ-EMG-246>>
-|Test Code Elements |defer_match_test.go:36, 107, 157, 260, 307
+|Test Code Elements |defer_match_test.go:36, 107, 157, 260, 311
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-CATALOG_FU_CLI_ORCHESTRATION,FU-CLI-ORCHESTRATION>>, <<REF_IDX-CATALOG_FU_VALIDATION_ENGINE,FU-VALIDATION-ENGINE>>
 |Result Summary |not-run:4
 |Evidence |internal/validate/defer_match_test.go
@@ -48506,10 +48515,10 @@ What this section shows: verification checks inferred from test artifacts, linke
 |ID |<<REF_IDX-VER_VER_INF_TEST_MODELPOLICY_TEST_157120,VER-INF-TEST-MODELPOLICY_TEST-157120>>
 |Kind |test
 |Status |not-run
-|Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_155,REQ-EMG-155>>, <<REF_IDX-REQ_REQ_EMG_156,REQ-EMG-156>>, <<REF_IDX-REQ_REQ_EMG_158,REQ-EMG-158>>, <<REF_IDX-REQ_REQ_EMG_161,REQ-EMG-161>>, <<REF_IDX-REQ_REQ_EMG_223,REQ-EMG-223>>
-|Test Code Elements |modelpolicy_test.go:64, 95, 125, 159, 182, 219
+|Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_155,REQ-EMG-155>>, <<REF_IDX-REQ_REQ_EMG_156,REQ-EMG-156>>, <<REF_IDX-REQ_REQ_EMG_158,REQ-EMG-158>>, <<REF_IDX-REQ_REQ_EMG_161,REQ-EMG-161>>, <<REF_IDX-REQ_REQ_EMG_222,REQ-EMG-222>>, <<REF_IDX-REQ_REQ_EMG_223,REQ-EMG-223>>
+|Test Code Elements |modelpolicy_test.go:64, 95, 125, 159, 182, 219, 239
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_GENERATION_RUN_REQUESTED,EVT-GENERATION-RUN-REQUESTED>>, <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MODEL_CHANGE_TO_VERIFIED_ARTIFACTS,FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-CATALOG_FU_CLI_ORCHESTRATION,FU-CLI-ORCHESTRATION>>, <<REF_IDX-CATALOG_FU_CODE_HEALTH,FU-CODE-HEALTH>>, <<REF_IDX-CATALOG_FU_VALIDATION_ENGINE,FU-VALIDATION-ENGINE>>
-|Result Summary |not-run:5
+|Result Summary |not-run:6
 |Evidence |cmd/<<REF_IDX-CATALOG_ENGHEALTH,enghealth>>/modelpolicy_test.go
 
 |Notes |Inferred from test source artifact.
@@ -48527,7 +48536,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |test
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_155,REQ-EMG-155>>, <<REF_IDX-REQ_REQ_EMG_161,REQ-EMG-161>>, <<REF_IDX-REQ_REQ_EMG_216,REQ-EMG-216>>, <<REF_IDX-REQ_REQ_EMG_223,REQ-EMG-223>>
-|Test Code Elements |modelpolicy_test.go:167, 201, 235, 271, 296, 313, 335, 389
+|Test Code Elements |modelpolicy_test.go:167, 201, 235, 271, 296, 313, 335, 400
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_GENERATION_RUN_REQUESTED,EVT-GENERATION-RUN-REQUESTED>>, <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MODEL_CHANGE_TO_VERIFIED_ARTIFACTS,FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-CATALOG_FU_CLI_ORCHESTRATION,FU-CLI-ORCHESTRATION>>, <<REF_IDX-CATALOG_FU_CODE_HEALTH,FU-CODE-HEALTH>>, <<REF_IDX-CATALOG_FU_MODEL_LOADER,FU-MODEL-LOADER>>, <<REF_IDX-CATALOG_FU_VALIDATION_ENGINE,FU-VALIDATION-ENGINE>>
 |Result Summary |not-run:4
 |Evidence |internal/health/modelpolicy_test.go
@@ -56267,7 +56276,7 @@ When model check is requested, the engineering model go shall match each POA&M d
 |Key |Value
 |Kind |Requirement
 |Name |REQ-EMG-222
-|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_REQ_REQ_EMG_220,REQ-EMG-220>>, <<REF_REQ_REQ_EMG_221,REQ-EMG-221>>, <<REF_REQ_REQ_EMG_223,REQ-EMG-223>>, <<REF_VERIFY_VER_INF_TEST_DEFER_MATCH_TEST_82F67F,Defer Match Test>>, <<REF_VERIFY_VER_INF_TEST_ROLLOUT_TEST_734E6D,Rollout Test>>
+|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_REQ_REQ_EMG_220,REQ-EMG-220>>, <<REF_REQ_REQ_EMG_221,REQ-EMG-221>>, <<REF_REQ_REQ_EMG_223,REQ-EMG-223>>, <<REF_VERIFY_VER_INF_TEST_DEFER_MATCH_TEST_82F67F,Defer Match Test>>, <<REF_VERIFY_VER_INF_TEST_MODELPOLICY_TEST_157120,Modelpolicy Test>>, <<REF_VERIFY_VER_INF_TEST_ROLLOUT_TEST_734E6D,Rollout Test>>
 |===
 [[REF_IDX-REQ_REQ_EMG_223]]
 [discrete]

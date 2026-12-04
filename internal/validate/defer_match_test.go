@@ -283,6 +283,8 @@ var deferCoverCases = []deferCoverCase{
 	{"file covers a line of it", model.POAMDefer{Code: "code.unit_unlinked", Path: "internal/a.go"}, model.POAMDefer{Code: "code.unit_unlinked", Path: "internal/a.go:12"}, true},
 	{"line does not cover its file", model.POAMDefer{Code: "code.unit_unlinked", Path: "internal/a.go:12"}, model.POAMDefer{Code: "code.unit_unlinked", Path: "internal/a.go"}, false},
 	{"other file", model.POAMDefer{Code: "code.unit_unlinked", Path: "internal/b.go"}, model.POAMDefer{Code: "code.unit_unlinked", Path: "internal/a.go"}, false},
+	{"folder covers no file of it", model.POAMDefer{Code: "code.unit_unlinked", Path: "internal/"}, model.POAMDefer{Code: "code.unit_unlinked", Path: "internal/a.go"}, false},
+	{"folder without a slash covers no file of it", model.POAMDefer{Code: "code.unit_unlinked", Path: "internal"}, model.POAMDefer{Code: "code.unit_unlinked", Path: "internal/a.go:12"}, false},
 	{"other code", model.POAMDefer{Code: "code.unit_orphan", Path: "internal/a.go"}, model.POAMDefer{Code: "code.unit_unlinked", Path: "internal/a.go"}, false},
 	{"stable location covers the position", model.POAMDefer{Code: "code.unit_unlinked", Path: "requirements[REQ-B].status"}, model.POAMDefer{Code: "code.unit_unlinked", Path: "requirements[1].status"}, true},
 	{"position does not cover another item", model.POAMDefer{Code: "code.unit_unlinked", Path: "requirements[REQ-A].status"}, model.POAMDefer{Code: "code.unit_unlinked", Path: "requirements[1].status"}, false},
@@ -299,10 +301,12 @@ var deferCoverCases = []deferCoverCase{
 // name, by the same matching that defers a finding (the exact code, the path
 // as written or its stable location, a ref on the stable location): a file
 // covers a line of it, a stable location the position it resolves, a ref the
-// paths below it, and never the reverse. An entry that names a rule (a code
-// pattern, no location) is covered only by the same entry.
+// paths below it, and never the reverse; a folder covers no file of it (a
+// path names a file or a stable location, never a folder prefix). An entry
+// that names a rule (a code pattern, no location) is covered only by the same entry.
 // Mutation: comparing the entries as written instead of with deferMatcher in
-// DeferCovers, or skipping the stable location of the inner path, fails this test.
+// DeferCovers, skipping the stable location of the inner path, or matching a
+// path as a prefix in pathMatches, fails this test.
 // TRLC-LINKS: REQ-EMG-222, REQ-EMG-223
 func TestDeferCoversNamesEveryFindingOfTheInnerEntry(t *testing.T) {
 	b := rolloutBundle(model.TierProduct, "2027-01-31")

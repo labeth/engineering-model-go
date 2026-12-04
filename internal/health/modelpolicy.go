@@ -559,7 +559,7 @@ func poamWeakenings(base, head ModelPolicy, cover DeferCover) []PolicyChange {
 		}
 		if added := uncoveredDefers(before.Defers, item.Defers, cover); len(added) > 0 {
 			out = append(out, PolicyChange{Aspect: PolicyPoam,
-				Message: fmt.Sprintf("poamItems %s defers %s more than at the base", id, deferLabels(added))})
+				Message: fmt.Sprintf("poamItems %s defers %s more than at the base%s", id, deferLabels(added), folderNote(before.Defers, added))})
 		}
 		out = append(out, poamItemMoves(id, before, item)...)
 	}
@@ -631,6 +631,57 @@ func uncoveredDefers(before, after []model.POAMDefer, cover DeferCover) []model.
 		}
 	}
 	return out
+}
+
+// folderReason says why a folder path in a defers entry defers nothing.
+const folderReason = "a defers path names a file or a stable location, not a folder"
+
+// folderNote is the remark of a weakening whose new entries are below the path
+// of a base entry of the same code: that path is a folder, which names no
+// finding (REQ-EMG-222), so the entries for its files grow the deferred set.
+// It is "" when no base entry is such a folder.
+//
+// TRLC-LINKS: REQ-EMG-222, REQ-EMG-223
+func folderNote(before, added []model.POAMDefer) string {
+	folders := replacedFolders(before, added)
+	switch len(folders) {
+	case 0:
+		return ""
+	case 1:
+		return fmt.Sprintf(" (the base entry %s names no finding: %s)", folders[0], folderReason)
+	}
+	return fmt.Sprintf(" (the base entries %s name no finding: %s)", strings.Join(folders, ", "), folderReason)
+}
+
+// replacedFolders lists, sorted and once each, the paths of the base entries
+// that are a folder of a new entry of the same code.
+//
+// TRLC-LINKS: REQ-EMG-223
+func replacedFolders(before, added []model.POAMDefer) []string {
+	seen := map[string]bool{}
+	var out []string
+	for _, b := range before {
+		if p := strings.TrimSpace(b.Path); p != "" && !seen[p] && isFolderOf(b, added) {
+			seen[p] = true
+			out = append(out, p)
+		}
+	}
+	sort.Strings(out)
+	return out
+}
+
+// isFolderOf reports whether the path of b, with or without a trailing slash,
+// is a folder that holds the path of an entry of the same code.
+//
+// TRLC-LINKS: REQ-EMG-223
+func isFolderOf(b model.POAMDefer, entries []model.POAMDefer) bool {
+	dir := strings.TrimSuffix(strings.TrimSpace(b.Path), "/") + "/"
+	for _, e := range entries {
+		if strings.TrimSpace(e.Code) == strings.TrimSpace(b.Code) && strings.HasPrefix(strings.TrimSpace(e.Path), dir) {
+			return true
+		}
+	}
+	return false
 }
 
 // anyCovers reports whether one of the entries covers d.

@@ -83,6 +83,7 @@ check process-documents-process.json ./internal/process
 check process-documents-engws.json ./internal/engws -run 'TestReleaseCheckFlowVersions'
 check process-documents-mcp.json ./internal/mcp -run 'TestProcessTool'
 check process-documents-root.json . -run 'TestFacadeReexportsEngine'
-# REQ-EMG-223: enghealth check compares the POA&M defers of the head with the base by the findings they name.
-check poam-defers-sets.json ./internal/validate ./internal/health ./cmd/enghealth -run 'TestDeferCoversNamesEveryFindingOfTheInnerEntry|TestPoamDefersAreComparedByTheFindingsTheyName|TestCheckComparesPoamDefersByTheFindingsTheyName'
+# REQ-EMG-222 and REQ-EMG-223: enghealth check compares the POA&M defers of the head with the base by the findings they
+# name; a defers path is never a folder prefix, and the weakening says that a replaced folder entry named no finding.
+check poam-defers-sets.json ./internal/validate ./internal/health ./cmd/enghealth -run 'TestDeferCoversNamesEveryFindingOfTheInnerEntry|TestPoamDefersAreComparedByTheFindingsTheyName|TestCheckComparesPoamDefersByTheFindingsTheyName|TestCheckReportsAFolderReplacedByItsFiles'
 exit $status

@@ -376,15 +376,26 @@ var defersChanges = []defersChange{
 	{"entry removed while its findings remain", defersPolicy("dir/a.go", "dir/b.go", "dir/c.go"), defersPolicy("dir/a.go", "dir/b.go"), ""},
 	{"line widened to its file", defersPolicy("dir/a.go:12"), defersPolicy("dir/a.go"), "poamItems POAM-1 defers 1 entry(ies) (code.unit_unlinked at dir/a.go) more than at the base"},
 	{"entry added", defersPolicy("dir/a.go"), defersPolicy("dir/a.go", "dir/d.go"), "poamItems POAM-1 defers 1 entry(ies) (code.unit_unlinked at dir/d.go) more than at the base"},
+	{"folder replaced by its files", defersPolicy("dir/"), defersPolicy("dir/a.go", "dir/b.go", "dir/c.go"),
+		"poamItems POAM-1 defers 3 entry(ies) (code.unit_unlinked at dir/a.go, code.unit_unlinked at dir/b.go, code.unit_unlinked at dir/c.go) more than at the base" +
+			" (the base entry dir/ names no finding: a defers path names a file or a stable location, not a folder)"},
+	{"two folders replaced by files", defersPolicy("dir", "lib/"), defersPolicy("dir/a.go:3", "lib/b.go"),
+		"poamItems POAM-1 defers 2 entry(ies) (code.unit_unlinked at dir/a.go:3, code.unit_unlinked at lib/b.go) more than at the base" +
+			" (the base entries dir, lib/ name no finding: a defers path names a file or a stable location, not a folder)"},
+	{"file added beside a file", defersPolicy("dir/a.go"), defersPolicy("dir/a.go", "dir/a.go.d/b.go"),
+		"poamItems POAM-1 defers 1 entry(ies) (code.unit_unlinked at dir/a.go.d/b.go) more than at the base"},
 }
 
 // The POA&M defers of the head are compared with those of the base by the
 // findings they name: an entry that the same item at the base covers (the
 // same entry, or one that names every finding of it, such as its file for a
 // line) is no weakening, so narrowing and removing entries pass; an entry
-// that names a finding no entry of the base names is reported, named.
+// that names a finding no entry of the base names is reported, named. A folder
+// path names no finding, so replacing it by entries for its files is a
+// weakening, and the message says that the base entry named no finding.
 // Mutation: comparing the entries as written in uncoveredDefers (ignoring the
-// cover), or not reporting the entries it returns, fails this test.
+// cover), not reporting the entries it returns, or dropping the folder note in
+// folderNote, fails this test.
 // TRLC-LINKS: REQ-EMG-223
 func TestPoamDefersAreComparedByTheFindingsTheyName(t *testing.T) {
 	cover := validate.DeferCovers(model.Bundle{})
