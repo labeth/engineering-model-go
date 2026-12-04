@@ -4,11 +4,14 @@ package composition
 import (
 	"os"
 	"path/filepath"
+	"strconv"
+	"strings"
 	"testing"
 
 	"cuelang.org/go/mod/modregistrytest"
 	"github.com/labeth/engineering-model-go/internal/model"
 	"github.com/labeth/engineering-model-go/internal/testutil"
+	"github.com/labeth/engineering-model-go/internal/validate"
 )
 
 // TestCompositionResolvesCUEModule verifies that an exact CUE module version is
@@ -126,6 +129,63 @@ replacements:
 		t.Fatalf("compose replacement: %v", err)
 	}
 	assertCompositionDiagnostic(t, res.Diagnostics, "composition.workspace_path_escape")
+	requireEscapeMessage(t, res.Diagnostics, "../outside", outside, workspace)
+}
+
+// A replacement path through a symlink that leads out of the workspace is an
+// escape too (the containment is checked on the resolved path), and the
+// message names the path as written, where it resolves to and the workspace
+// directory, with the fix: the workspace file belongs in a common parent of
+// the checkouts. The rule is deliberate (REQ-EMG-049): a workspace file
+// redirects every dependency, so it may only name directories below its own.
+// Mutation: a message that drops the resolved path or the workspace
+// directory fails this test.
+// TRLC-LINKS: REQ-EMG-049
+// ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, CTRL-MCP-PATH-BOUNDARY
+func TestCompositionExplainsASymlinkedReplacementEscape(t *testing.T) {
+	root := t.TempDir()
+	workspace := filepath.Join(root, "workspace")
+	outside := filepath.Join(root, "outside")
+	testutil.WriteOCIModuleFixture(t, outside, testutil.OCIModule{Path: "models.atlas.example/shared-edge@v0", ModelID: "SHARED-EDGE", CapabilityID: "CAP-SHARED-EDGE", RequirementID: "REQ-SHARED-001"})
+	if err := os.MkdirAll(workspace, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(outside, filepath.Join(workspace, "shared-edge")); err != nil {
+		t.Fatal(err)
+	}
+	testutil.WriteFile(t, filepath.Join(workspace, model.WorkspaceFileName), `schemaVersion: 3
+replacements:
+  - module: models.atlas.example/shared-edge@v0
+    path: ./shared-edge
+`)
+	product := filepath.Join(workspace, "product")
+	testutil.WriteParentWithOCIModule(t, product, testutil.OCIParent{Path: "models.atlas.example/shared-edge@v0", Version: "v0.1.0"})
+
+	res, err := GenerateCompositionFromFile(filepath.Join(product, "engmod.yml"))
+	if err != nil {
+		t.Fatalf("compose replacement: %v", err)
+	}
+	requireEscapeMessage(t, res.Diagnostics, "./shared-edge", outside, workspace)
+}
+
+// requireEscapeMessage fails the test unless a composition.workspace_path_escape
+// names the replacement as written, its resolved directory and the workspace.
+func requireEscapeMessage(t *testing.T, diagnostics []validate.Diagnostic, written, resolved, workspace string) {
+	t.Helper()
+	realResolved, _ := filepath.EvalSymlinks(resolved)
+	realWorkspace, _ := filepath.EvalSymlinks(workspace)
+	for _, d := range diagnostics {
+		if d.Code != "composition.workspace_path_escape" {
+			continue
+		}
+		for _, want := range []string{strconv.Quote(written), realResolved, realWorkspace, "common parent"} {
+			if !strings.Contains(d.Message, want) {
+				t.Fatalf("message %q does not name %q", d.Message, want)
+			}
+		}
+		return
+	}
+	t.Fatalf("expected composition.workspace_path_escape, got %+v", diagnostics)
 }
 
 // TestCompositionRejectsNonManifestEntryPoint verifies domain documents cannot
