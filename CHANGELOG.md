@@ -6,6 +6,13 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Fixed
+
+- **`engkani` reads a check whose name holds spaces (REQ-EMG-254, REQ-EMG-257).** A check of the code under proof
+  such as `<u8 as core::ops::Add>::add.arithmetic_overflow.1` did not match the check line pattern, so its
+  `Status: UNREACHABLE` line was read as the status of the check before it, and a passing harness assertion was
+  reported as vacuous. The check name now runs to the end of the line.
+
 ## [0.15.1] — 2026-12-04: deferral fixes
 
 ### Model
