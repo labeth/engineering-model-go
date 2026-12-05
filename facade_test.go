@@ -90,6 +90,8 @@ func facadePackages1() []implPackage {
 			// used by internal/asciidoc and internal/trace.
 			"ComposeForGeneration", "EnrichBundleFromComposition",
 			"PathWithin", "ResolutionCount",
+			// composed validation, used by internal/asciidoc and internal/export/exportgate.
+			"ValidateComposed", "ValidationBundle", "ExcludeUnpublishedReferenceEchoes",
 		}, rootName: map[string]string{"LinkDiagnostics": "RequirementLinkDiagnostics", "TierDiagnostics": "CompositionTierDiagnostics"}},
 		{dir: filepath.Join("internal", "reqlinks"), rootName: map[string]string{
 			"Kind": "ContractItemKind", "KindCapability": "ContractItemCapability", "KindAssumption": "ContractItemAssumption",
