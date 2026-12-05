@@ -6,6 +6,14 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Fixed
+
+- **The exporters' validation gate (`engtrace`, `engair`, `englobster`, `engquint`, `engtrlc`) validates with the
+  composition (REQ-EMG-065).** It validated the model alone, so an `alias::ID` reference to an entity a dependency
+  publishes (a `depends_on` relationship to `tc::IF-...`) was refused as `model.broken_reference` while `engdoc`
+  accepted it. The gate and `engdoc` now share `composition.ValidateComposed`: published references resolve and an
+  unpublished one is reported once as `composition.unpublished_reference`.
+
 ## [0.15.1] — 2026-12-04: deferral fixes
 
 ### Model
