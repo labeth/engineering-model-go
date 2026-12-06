@@ -447,6 +447,7 @@ func (m metadataScan) skipDir(path, name string) bool {
 var metadataExtensions = map[string]bool{
 	".go": true, ".ts": true, ".tsx": true, ".rs": true, ".v": true,
 	".js": true, ".mjs": true, ".cjs": true, ".py": true,
+	".c": true, ".h": true, ".cc": true, ".cpp": true, ".cxx": true, ".hh": true, ".hpp": true, ".hxx": true,
 }
 
 // fileMetadata reads one file: the source-relative path and its metadata, or false

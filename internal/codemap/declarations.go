@@ -120,7 +120,7 @@ func DeclarationsOf(path string, src []byte) ([]Declaration, error) {
 	if err != nil {
 		return nil, err
 	}
-	language, _ := LanguageForPath(path)
+	language, _ := DeclarationLanguageForPath(path)
 	out := []Declaration{}
 	for _, d := range markTestContext(path, decls) {
 		out = append(out, publicDeclarations(d, language, path)...)
@@ -234,6 +234,9 @@ func friendlyKind(kind string) string {
 	if k, ok := friendlyKinds[kind]; ok {
 		return k
 	}
+	if k, ok := cFamilyTypeKinds[kind]; ok {
+		return k
+	}
 	return "declaration"
 }
 
@@ -272,6 +275,8 @@ func (r declarationReader) read(n *sitter.Node) (declaration, bool) {
 	switch {
 	case isJavaScript(r.ext):
 		d, ok = javascriptDeclaration(n, r.src)
+	case isCFamily(r.ext):
+		d, ok = cFamilyDeclaration(n, r.src)
 	case r.ext == ".py":
 		d, ok = r.python(n)
 	case n.IsNamed() && r.spec.DeclarationKind[n.Kind()]:

@@ -208,6 +208,24 @@ pub struct RiskInput {
 }
 ```
 
+### C and C++
+
+Markers go in `//` or `/* */` comments directly above the definition (a `template <...>` header may stand between).
+Prototypes in headers are not definitions: link the definition in the `.c`/`.cpp` file.
+
+```cpp
+// ENGMODEL-OWNER-UNIT: FU-FAUST-SIR
+namespace sir {
+
+// ENGMODEL-LINKS: IF-SIR-EVENT
+// TRLC-LINKS: REQ-TC-012
+template <typename T>
+void EventQueue<T>::push(const T &event) {
+}
+
+}  // namespace sir
+```
+
 ## APIs, Interfaces, and Schemas
 
 APIs and interfaces are architecture boundaries. They should be linked even when the implementation body is small.
@@ -283,7 +301,7 @@ warning `verification.helper_link` at `path:line`; move the link onto the test.
 | Go | `func TestX`, `BenchmarkX`, `FuzzX`, `ExampleX` in `*_test.go` (not `TestMain`, not methods) | every declaration in `*_test.go` |
 | Rust | a function with `#[test]`, `#[rstest]`, `#[test_case(..)]`, `#[wasm_bindgen_test]` or `#[<path>::test]` such as `#[tokio::test]`, in any `.rs` file; a Kani harness with `#[kani::proof]` or `#[kani::proof_for_contract(..)]` verifies as a proof ([kani-proofs.md](kani-proofs.md)) | items under a `#[cfg(test)]` or `#[cfg(kani)]` item (typically `mod tests`, `mod verification`), files with `#![cfg(test)]` or `#![cfg(kani)]`, and `.rs` files under `tests/` |
 | Python | module-level `test*` functions and `test*` methods of a class, in `test_*.py` / `*_test.py` | every declaration in a test-path file, including `conftest.py` and modules under `tests/` |
-| JavaScript, TypeScript, YAML, Verilog, Java | no detection yet: any `TRLC-LINKS` in a test-path file verifies (file level) | the whole test-path file |
+| JavaScript, TypeScript, C, C++, YAML, Verilog, Java | no detection yet: any `TRLC-LINKS` in a test-path file verifies (file level) | the whole test-path file |
 
 Rust unit tests can therefore stay inline in production files:
 
@@ -363,6 +381,7 @@ The scanner should define required and optional declaration kinds per supported 
 | TSX | Function declarations, methods, exported function variables, components, hooks | Props types, interfaces, type aliases |
 | Rust | Free functions, impl methods, trait methods, behavior tests (helpers under `#[cfg(test)]` exempt) | Structs, enums, traits, type aliases |
 | Python | Functions and methods (helpers in test-path files exempt) | Classes |
+| C, C++ | Function definitions with a body (files under `tests/` exempt): free functions, out-of-class `Class::method` definitions, in-class member functions, constructors, destructors, operators, function templates | Defaulted or deleted functions; named classes, structs, unions and enums with a body |
 
 The scanner should document unsupported syntax explicitly so gaps are visible.
 
