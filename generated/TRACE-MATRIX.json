@@ -6394,7 +6394,7 @@
         {
           "symbol": "CODE-INTERNAL-REQLINT-REQUIREMENT-MODELING-GO--REQUIREMENTPATTERNS",
           "path": "internal/reqlint/requirement_modeling.go",
-          "line": 20
+          "line": 27
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AUTHORING-RULES-GO--AUTHORINGRULES",
@@ -54624,37 +54624,37 @@
         {
           "symbol": "CODE-INTERNAL-REQLINT-REQUIREMENT-MODELING-GO--ADDMACHINE",
           "path": "internal/reqlint/requirement_modeling.go",
-          "line": 68
+          "line": 75
         },
         {
           "symbol": "CODE-INTERNAL-REQLINT-REQUIREMENT-MODELING-GO--BEHAVIOREXEMPT",
           "path": "internal/reqlint/requirement_modeling.go",
-          "line": 110
+          "line": 125
         },
         {
           "symbol": "CODE-INTERNAL-REQLINT-REQUIREMENT-MODELING-GO--BEHAVIORPATTERN",
           "path": "internal/reqlint/requirement_modeling.go",
-          "line": 103
+          "line": 112
         },
         {
           "symbol": "CODE-INTERNAL-REQLINT-REQUIREMENT-MODELING-GO--LINTREQUIREMENTSMODELED",
           "path": "internal/reqlint/requirement_modeling.go",
-          "line": 123
+          "line": 138
         },
         {
           "symbol": "CODE-INTERNAL-REQLINT-REQUIREMENT-MODELING-GO--MODELED",
           "path": "internal/reqlint/requirement_modeling.go",
-          "line": 88
+          "line": 95
         },
         {
           "symbol": "CODE-INTERNAL-REQLINT-REQUIREMENT-MODELING-GO--MODELINGOF",
           "path": "internal/reqlint/requirement_modeling.go",
-          "line": 50
+          "line": 57
         },
         {
           "symbol": "CODE-INTERNAL-REQLINT-REQUIREMENT-MODELING-GO--REQUIREMENTPATTERNS",
           "path": "internal/reqlint/requirement_modeling.go",
-          "line": 20
+          "line": 27
         }
       ],
       "verifications": [
@@ -58726,6 +58726,8 @@
       "id": "REQ-EMG-235",
       "text": "While mcp server is enabled, when mcp tool call is received, the engineering model go shall return each decision by ID with its acceptance record.",
       "units": [
+        "EVT-MCP-TOOL-CALL-RECEIVED",
+        "FLOW-MCP-TOOL-CALL",
         "FU-MCP-SERVER"
       ],
       "code": [

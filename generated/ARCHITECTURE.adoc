@@ -18816,6 +18816,7 @@ What this matrix shows: authored requirement-to-unit mappings in a compact squar
 <rect x="1080" y="6690" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="1260" y="6690" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="1440" y="6690" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
+<text x="1530" y="6709" text-anchor="middle" font-family="sans-serif" font-size="12">X</text>
 <rect x="1620" y="6690" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="1800" y="6690" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="1980" y="6690" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
@@ -18834,6 +18835,7 @@ What this matrix shows: authored requirement-to-unit mappings in a compact squar
 <rect x="4320" y="6690" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="4500" y="6690" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="4680" y="6690" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
+<text x="4770" y="6709" text-anchor="middle" font-family="sans-serif" font-size="12">X</text>
 <rect x="4860" y="6690" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="5040" y="6690" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="5220" y="6690" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
@@ -26025,7 +26027,7 @@ flowchart TB
   CODE_REQ_EMG_009_EARS_PREFLIGHT_GO["ears_preflight.go: 18, 30, 52, 70, 84, 93, 107, 126, 139, 155, 167, 180, 199, 211, 237, 250, 265, 286, 296, 306, 320, 332, 350, 365, 379, 403, 475, 484, 496, 519, 533, 549, 566, 576, 589, 600, 611, 618, 629, 646, 659, 670"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_009_EARS_PREFLIGHT_GO
   REQC_REQ_EMG_009 -->|code trace| CODE_REQ_EMG_009_EARS_PREFLIGHT_GO
-  CODE_REQ_EMG_009_REQUIREMENT_MODELING_GO["requirement_modeling.go: 20"]:::code_element
+  CODE_REQ_EMG_009_REQUIREMENT_MODELING_GO["requirement_modeling.go: 27"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_009_REQUIREMENT_MODELING_GO
   REQC_REQ_EMG_009 -->|code trace| CODE_REQ_EMG_009_REQUIREMENT_MODELING_GO
   CODE_REQ_EMG_009_VALIDATE_GO["validate.go: 341, 384, 404, 415, 428, 528, 540"]:::code_element
@@ -26058,7 +26060,7 @@ flowchart TB
   VERC_VER_INF_TEST_HARDWARE_TEST_61BFD1 --->|implemented_by| VERCODE_REQ_EMG_009_VER_INF_TEST_HARDWARE_TEST_61BFD1_HARDWARE_TEST_GO
   VERC_VER_INF_TEST_REQUIREMENT_MODELING_TEST_74F22A["VER-INF-TEST-REQUIREMENT_MODELING_TEST-74F22A (not-run)"]:::verification
   VERC_VER_INF_TEST_REQUIREMENT_MODELING_TEST_74F22A -->|verifies| REQC_REQ_EMG_009
-  VERCODE_REQ_EMG_009_VER_INF_TEST_REQUIREMENT_MODELING_TEST_74F22A_REQUIREMENT_MODELING_TEST_GO["requirement_modeling_test.go: 33, 128, 141"]:::code_element
+  VERCODE_REQ_EMG_009_VER_INF_TEST_REQUIREMENT_MODELING_TEST_74F22A_REQUIREMENT_MODELING_TEST_GO["requirement_modeling_test.go: 41, 144, 157"]:::code_element
   VERC_VER_INF_TEST_REQUIREMENT_MODELING_TEST_74F22A --->|implemented_by| VERCODE_REQ_EMG_009_VER_INF_TEST_REQUIREMENT_MODELING_TEST_74F22A_REQUIREMENT_MODELING_TEST_GO
   VERC_VER_INF_TEST_VALIDATE_TEST_4C11F0["VER-INF-TEST-VALIDATE_TEST-4C11F0 (not-run)"]:::verification
   VERC_VER_INF_TEST_VALIDATE_TEST_4C11F0 -->|verifies| REQC_REQ_EMG_009
@@ -38508,7 +38510,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report an event-driven or state-driven <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> that no machine invariant or applies-to element models.
 
 
-NOTE: ADR-EMG-069. behavior.requirement_unmodeled, row DDWWE. The <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> pattern comes from the EARS lint. Only a <<REF_IDX-ENGMODEL_TERM_MODEL,model>> that declares at least one machine is asked, and retired, rejected and derived <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirements>> are exempt.
+NOTE: ADR-EMG-069. behavior.requirement_unmodeled, row DDWWE. The <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> pattern comes from the EARS lint; a complex <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> that has a While clause (precondition) or a When or If clause (trigger) in the parse counts as event-driven or state-driven, one of Where clauses only does not. Only a <<REF_IDX-ENGMODEL_TERM_MODEL,model>> that declares at least one machine is asked, and retired, rejected and derived <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirements>> are exempt.
 
 
 
@@ -38529,12 +38531,12 @@ flowchart TB
   REQC_REQ_EMG_172 -->|applies_to| FU_FU_VALIDATION_ENGINE
   RTC_FU_VALIDATION_ENGINE_RUNTIME["Validation Engine runtime (inferred)"]:::runtime_element
   FU_FU_VALIDATION_ENGINE -->|runtime evidence| RTC_FU_VALIDATION_ENGINE_RUNTIME
-  CODE_REQ_EMG_172_REQUIREMENT_MODELING_GO["requirement_modeling.go: 20, 50, 68, 88, 103, 110, 123"]:::code_element
+  CODE_REQ_EMG_172_REQUIREMENT_MODELING_GO["requirement_modeling.go: 27, 57, 75, 95, 112, 125, 138"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_172_REQUIREMENT_MODELING_GO
   REQC_REQ_EMG_172 -->|code trace| CODE_REQ_EMG_172_REQUIREMENT_MODELING_GO
   VERC_VER_INF_TEST_REQUIREMENT_MODELING_TEST_74F22A["VER-INF-TEST-REQUIREMENT_MODELING_TEST-74F22A (not-run)"]:::verification
   VERC_VER_INF_TEST_REQUIREMENT_MODELING_TEST_74F22A -->|verifies| REQC_REQ_EMG_172
-  VERCODE_REQ_EMG_172_VER_INF_TEST_REQUIREMENT_MODELING_TEST_74F22A_REQUIREMENT_MODELING_TEST_GO["requirement_modeling_test.go: 33, 128, 141"]:::code_element
+  VERCODE_REQ_EMG_172_VER_INF_TEST_REQUIREMENT_MODELING_TEST_74F22A_REQUIREMENT_MODELING_TEST_GO["requirement_modeling_test.go: 41, 144, 157"]:::code_element
   VERC_VER_INF_TEST_REQUIREMENT_MODELING_TEST_74F22A --->|implemented_by| VERCODE_REQ_EMG_172_VER_INF_TEST_REQUIREMENT_MODELING_TEST_74F22A_REQUIREMENT_MODELING_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -42118,6 +42120,10 @@ What this diagram shows: this requirement-to-unit mapping extended with inferred
 %%{init: {"flowchart": {"nodeSpacing": 70, "rankSpacing": 100}}}%%
 flowchart TB
   REQC_REQ_EMG_235["REQ-EMG-235"]:::requirement
+  FU_EVT_MCP_TOOL_CALL_RECEIVED["MCP Tool Call Received"]:::functional_unit
+  REQC_REQ_EMG_235 -->|applies_to| FU_EVT_MCP_TOOL_CALL_RECEIVED
+  FU_FLOW_MCP_TOOL_CALL["MCP Tool Call Answers from the Model on Disk"]:::functional_unit
+  REQC_REQ_EMG_235 -->|applies_to| FU_FLOW_MCP_TOOL_CALL
   FU_FU_MCP_SERVER["MCP Server"]:::functional_unit
   REQC_REQ_EMG_235 -->|applies_to| FU_FU_MCP_SERVER
   RTC_FU_MCP_SERVER_RUNTIME["MCP Server runtime (inferred)"]:::runtime_element
@@ -44997,7 +45003,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_235,REQ-EMG-235>>
 |Test Code Elements |acceptance_test.go:67
-|Derived Functional Owners |<<REF_IDX-CATALOG_FU_MCP_SERVER,FU-MCP-SERVER>>
+|Derived Functional Owners |<<REF_IDX-CATALOG_EVT_MCP_TOOL_CALL_RECEIVED,EVT-MCP-TOOL-CALL-RECEIVED>>, <<REF_IDX-FLOW_FLOW_MCP_TOOL_CALL,FLOW-MCP-TOOL-CALL>>, <<REF_IDX-CATALOG_FU_MCP_SERVER,FU-MCP-SERVER>>
 |Result Summary |not-run:1
 |Evidence |internal/mcp/acceptance_test.go
 
@@ -49316,7 +49322,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |test
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_009,REQ-EMG-009>>, <<REF_IDX-REQ_REQ_EMG_172,REQ-EMG-172>>
-|Test Code Elements |requirement_modeling_test.go:33, 128, 141
+|Test Code Elements |requirement_modeling_test.go:41, 144, 157
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-CATALOG_FU_CLI_ORCHESTRATION,FU-CLI-ORCHESTRATION>>, <<REF_IDX-CATALOG_FU_VALIDATION_ENGINE,FU-VALIDATION-ENGINE>>
 |Result Summary |not-run:2
 |Evidence |internal/reqlint/requirement_modeling_test.go
@@ -51713,7 +51719,7 @@ entry=receive-tool-call; exits=answer-tool-call, reject-tool-call; steps=4
 |Key |Value
 |Kind |Flow
 |Name |MCP Tool Call Answers from the Model on Disk
-|Mentioned In |<<SEC_VIEW_VIEW-SECURITY,Security View>>, <<REF_VERIFY_VER_INF_INTEGRATION_TIER_GAP_TEST_761F1C,Tier Gap Test>>, <<REF_VERIFY_VER_INF_TEST_ASCIIDOC_TEST_FBEE21,Asciidoc Test>>, <<REF_VERIFY_VER_INF_TEST_AUTHORING_RULES_TEST_1EA88F,Authoring Rules Test>>, <<REF_VERIFY_VER_INF_TEST_AUTHORING_TEST_425E52,Authoring Test>>, <<REF_VERIFY_VER_INF_TEST_CODE_SCOPE_TEST_2A4254,Code Scope Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437,Composition Lock Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_OFFLINE_TEST_661068,Composition Offline Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_TEST_312837,Composition Test>>, <<REF_VERIFY_VER_INF_TEST_DIAGNOSE_COMPOSITION_TEST_BBA37F,Diagnose Composition Test>>, <<REF_VERIFY_VER_INF_TEST_ENTITY_TEST_8FF79B,Entity Test>>, <<REF_VERIFY_VER_INF_TEST_FILES_OWNER_TEST_1C4F5F,Files Owner Test>>, <<REF_VERIFY_VER_INF_TEST_FORMAL_TEST_BFD398,Formal Test>>, <<REF_VERIFY_VER_INF_TEST_LINKREVIEW_TEST_4DF152,Linkreview Test>>, <<REF_VERIFY_VER_INF_TEST_LOAD_TEST_E1FF39,Load Test>>, <<REF_VERIFY_VER_INF_TEST_MAIN_TEST_6B61AE,Main Test>>, <<REF_VERIFY_VER_INF_TEST_PATCH_TEST_6EF473,Patch Test>>, <<REF_VERIFY_VER_INF_TEST_PROCESS_TEST_8ADCBC,Process Test>>, <<REF_VERIFY_VER_INF_TEST_REPO_ARG_TEST_598D0F,Repo Arg Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TEST_493BCD,Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TEST_98C2BD,Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_REQUIRED_SWITCHES_TEST_397B98,Required Switches Test>>, <<REF_VERIFY_VER_INF_TEST_SCOPE_TEST_F45215,Scope Test>>, <<REF_VERIFY_VER_INF_TEST_SERVER_TEST_79BF84,Server Test>>, <<REF_VERIFY_VER_INF_TEST_TIER_GAP_TEST_6789F6,Tier Gap Test>>
+|Mentioned In |<<SEC_VIEW_VIEW-SECURITY,Security View>>, <<REF_VERIFY_VER_INF_INTEGRATION_TIER_GAP_TEST_761F1C,Tier Gap Test>>, <<REF_VERIFY_VER_INF_TEST_ACCEPTANCE_TEST_7C7831,Acceptance Test>>, <<REF_VERIFY_VER_INF_TEST_ASCIIDOC_TEST_FBEE21,Asciidoc Test>>, <<REF_VERIFY_VER_INF_TEST_AUTHORING_RULES_TEST_1EA88F,Authoring Rules Test>>, <<REF_VERIFY_VER_INF_TEST_AUTHORING_TEST_425E52,Authoring Test>>, <<REF_VERIFY_VER_INF_TEST_CODE_SCOPE_TEST_2A4254,Code Scope Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437,Composition Lock Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_OFFLINE_TEST_661068,Composition Offline Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_TEST_312837,Composition Test>>, <<REF_VERIFY_VER_INF_TEST_DIAGNOSE_COMPOSITION_TEST_BBA37F,Diagnose Composition Test>>, <<REF_VERIFY_VER_INF_TEST_ENTITY_TEST_8FF79B,Entity Test>>, <<REF_VERIFY_VER_INF_TEST_FILES_OWNER_TEST_1C4F5F,Files Owner Test>>, <<REF_VERIFY_VER_INF_TEST_FORMAL_TEST_BFD398,Formal Test>>, <<REF_VERIFY_VER_INF_TEST_LINKREVIEW_TEST_4DF152,Linkreview Test>>, <<REF_VERIFY_VER_INF_TEST_LOAD_TEST_E1FF39,Load Test>>, <<REF_VERIFY_VER_INF_TEST_MAIN_TEST_6B61AE,Main Test>>, <<REF_VERIFY_VER_INF_TEST_PATCH_TEST_6EF473,Patch Test>>, <<REF_VERIFY_VER_INF_TEST_PROCESS_TEST_8ADCBC,Process Test>>, <<REF_VERIFY_VER_INF_TEST_REPO_ARG_TEST_598D0F,Repo Arg Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TEST_493BCD,Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TEST_98C2BD,Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_REQUIRED_SWITCHES_TEST_397B98,Required Switches Test>>, <<REF_VERIFY_VER_INF_TEST_SCOPE_TEST_F45215,Scope Test>>, <<REF_VERIFY_VER_INF_TEST_SERVER_TEST_79BF84,Server Test>>, <<REF_VERIFY_VER_INF_TEST_TIER_GAP_TEST_6789F6,Tier Gap Test>>
 |===
 [[REF_IDX-FLOW_FLOW_MODEL_CHANGE_TO_VERIFIED_ARTIFACTS]]
 [discrete]
@@ -60204,7 +60210,7 @@ Event indicating the MCP server received a tool invocation request.
 |Key |Value
 |Kind |Catalog Event
 |Name |mcp tool call is received
-|Mentioned In |<<REF_REQ_REQ_EMG_007,REQ-EMG-007>>, <<REF_REQ_REQ_EMG_045,REQ-EMG-045>>, <<REF_REQ_REQ_EMG_069,REQ-EMG-069>>, <<REF_REQ_REQ_EMG_087,REQ-EMG-087>>, <<REF_REQ_REQ_EMG_089,REQ-EMG-089>>, <<REF_REQ_REQ_EMG_099,REQ-EMG-099>>, <<REF_REQ_REQ_EMG_106,REQ-EMG-106>>, <<REF_REQ_REQ_EMG_113,REQ-EMG-113>>, <<REF_REQ_REQ_EMG_114,REQ-EMG-114>>, <<REF_REQ_REQ_EMG_115,REQ-EMG-115>>, <<REF_REQ_REQ_EMG_120,REQ-EMG-120>>, <<REF_REQ_REQ_EMG_131,REQ-EMG-131>>, <<REF_REQ_REQ_EMG_134,REQ-EMG-134>>, <<REF_REQ_REQ_EMG_148,REQ-EMG-148>>, <<REF_REQ_REQ_EMG_235,REQ-EMG-235>>, <<REF_REQ_REQ_EMG_242,REQ-EMG-242>>, <<REF_REQ_REQ_EMG_273,REQ-EMG-273>>, <<REF_VERIFY_VER_INF_INTEGRATION_TIER_GAP_TEST_761F1C,Tier Gap Test>>, <<REF_VERIFY_VER_INF_TEST_ASCIIDOC_TEST_FBEE21,Asciidoc Test>>, <<REF_VERIFY_VER_INF_TEST_AUTHORING_RULES_TEST_1EA88F,Authoring Rules Test>>, <<REF_VERIFY_VER_INF_TEST_AUTHORING_TEST_425E52,Authoring Test>>, <<REF_VERIFY_VER_INF_TEST_CODE_SCOPE_TEST_2A4254,Code Scope Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437,Composition Lock Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_OFFLINE_TEST_661068,Composition Offline Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_TEST_312837,Composition Test>>, <<REF_VERIFY_VER_INF_TEST_DIAGNOSE_COMPOSITION_TEST_BBA37F,Diagnose Composition Test>>, <<REF_VERIFY_VER_INF_TEST_DOCUMENTS_TEST_C6D7D7,Documents Test>>, <<REF_VERIFY_VER_INF_TEST_DOCUMENTS_TEST_F25F03,Documents Test>>, <<REF_VERIFY_VER_INF_TEST_ENTITY_TEST_8FF79B,Entity Test>>, <<REF_VERIFY_VER_INF_TEST_FILES_OWNER_TEST_1C4F5F,Files Owner Test>>, <<REF_VERIFY_VER_INF_TEST_FORMAL_TEST_BFD398,Formal Test>>, <<REF_VERIFY_VER_INF_TEST_LINKREVIEW_TEST_4DF152,Linkreview Test>>, <<REF_VERIFY_VER_INF_TEST_LOAD_TEST_E1FF39,Load Test>>, <<REF_VERIFY_VER_INF_TEST_MAIN_TEST_6B61AE,Main Test>>, <<REF_VERIFY_VER_INF_TEST_PATCH_TEST_6EF473,Patch Test>>, <<REF_VERIFY_VER_INF_TEST_PROCESS_TEST_8ADCBC,Process Test>>, <<REF_VERIFY_VER_INF_TEST_REPO_ARG_TEST_598D0F,Repo Arg Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TEST_493BCD,Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TEST_98C2BD,Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_REQUIRED_SWITCHES_TEST_397B98,Required Switches Test>>, <<REF_VERIFY_VER_INF_TEST_SCOPE_TEST_F45215,Scope Test>>, <<REF_VERIFY_VER_INF_TEST_SERVER_TEST_79BF84,Server Test>>, <<REF_VERIFY_VER_INF_TEST_TIER_GAP_TEST_6789F6,Tier Gap Test>>
+|Mentioned In |<<REF_REQ_REQ_EMG_007,REQ-EMG-007>>, <<REF_REQ_REQ_EMG_045,REQ-EMG-045>>, <<REF_REQ_REQ_EMG_069,REQ-EMG-069>>, <<REF_REQ_REQ_EMG_087,REQ-EMG-087>>, <<REF_REQ_REQ_EMG_089,REQ-EMG-089>>, <<REF_REQ_REQ_EMG_099,REQ-EMG-099>>, <<REF_REQ_REQ_EMG_106,REQ-EMG-106>>, <<REF_REQ_REQ_EMG_113,REQ-EMG-113>>, <<REF_REQ_REQ_EMG_114,REQ-EMG-114>>, <<REF_REQ_REQ_EMG_115,REQ-EMG-115>>, <<REF_REQ_REQ_EMG_120,REQ-EMG-120>>, <<REF_REQ_REQ_EMG_131,REQ-EMG-131>>, <<REF_REQ_REQ_EMG_134,REQ-EMG-134>>, <<REF_REQ_REQ_EMG_148,REQ-EMG-148>>, <<REF_REQ_REQ_EMG_235,REQ-EMG-235>>, <<REF_REQ_REQ_EMG_242,REQ-EMG-242>>, <<REF_REQ_REQ_EMG_273,REQ-EMG-273>>, <<REF_VERIFY_VER_INF_INTEGRATION_TIER_GAP_TEST_761F1C,Tier Gap Test>>, <<REF_VERIFY_VER_INF_TEST_ACCEPTANCE_TEST_7C7831,Acceptance Test>>, <<REF_VERIFY_VER_INF_TEST_ASCIIDOC_TEST_FBEE21,Asciidoc Test>>, <<REF_VERIFY_VER_INF_TEST_AUTHORING_RULES_TEST_1EA88F,Authoring Rules Test>>, <<REF_VERIFY_VER_INF_TEST_AUTHORING_TEST_425E52,Authoring Test>>, <<REF_VERIFY_VER_INF_TEST_CODE_SCOPE_TEST_2A4254,Code Scope Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437,Composition Lock Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_OFFLINE_TEST_661068,Composition Offline Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_TEST_312837,Composition Test>>, <<REF_VERIFY_VER_INF_TEST_DIAGNOSE_COMPOSITION_TEST_BBA37F,Diagnose Composition Test>>, <<REF_VERIFY_VER_INF_TEST_DOCUMENTS_TEST_C6D7D7,Documents Test>>, <<REF_VERIFY_VER_INF_TEST_DOCUMENTS_TEST_F25F03,Documents Test>>, <<REF_VERIFY_VER_INF_TEST_ENTITY_TEST_8FF79B,Entity Test>>, <<REF_VERIFY_VER_INF_TEST_FILES_OWNER_TEST_1C4F5F,Files Owner Test>>, <<REF_VERIFY_VER_INF_TEST_FORMAL_TEST_BFD398,Formal Test>>, <<REF_VERIFY_VER_INF_TEST_LINKREVIEW_TEST_4DF152,Linkreview Test>>, <<REF_VERIFY_VER_INF_TEST_LOAD_TEST_E1FF39,Load Test>>, <<REF_VERIFY_VER_INF_TEST_MAIN_TEST_6B61AE,Main Test>>, <<REF_VERIFY_VER_INF_TEST_PATCH_TEST_6EF473,Patch Test>>, <<REF_VERIFY_VER_INF_TEST_PROCESS_TEST_8ADCBC,Process Test>>, <<REF_VERIFY_VER_INF_TEST_REPO_ARG_TEST_598D0F,Repo Arg Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TEST_493BCD,Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TEST_98C2BD,Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_REQUIRED_SWITCHES_TEST_397B98,Required Switches Test>>, <<REF_VERIFY_VER_INF_TEST_SCOPE_TEST_F45215,Scope Test>>, <<REF_VERIFY_VER_INF_TEST_SERVER_TEST_79BF84,Server Test>>, <<REF_VERIFY_VER_INF_TEST_TIER_GAP_TEST_6789F6,Tier Gap Test>>
 |===
 [[REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED]]
 [discrete]

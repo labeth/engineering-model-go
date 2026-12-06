@@ -6,6 +6,15 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Fixed
+
+- **`behavior.requirement_unmodeled` also asks complex EARS requirements (REQ-EMG-172).** A requirement the EARS lint
+  classifies as complex and whose parse has a While clause (precondition) or a When or If clause (trigger), such as
+  `While ..., when ...`, `Where ..., when ...` or `Where ..., if ...`, is at least as stateful as an event-driven or
+  state-driven one and must now be modeled by a machine too. A complex requirement of Where clauses only is a feature
+  and stays exempt; a lone `If ..., then ...` (unwanted behaviour) is unchanged. Models with such requirements and no
+  machine coverage get new warnings (errors at the top tier).
+
 ## [0.15.1] — 2026-12-04: deferral fixes
 
 ### Model
