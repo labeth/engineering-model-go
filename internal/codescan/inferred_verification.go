@@ -221,6 +221,7 @@ func (inf *verificationInference) visitTestPath(root, path string, d fs.DirEntry
 var verificationSourceExtensions = map[string]bool{
 	".go": true, ".ts": true, ".tsx": true, ".rs": true, ".py": true, ".js": true,
 	".mjs": true, ".cjs": true, ".java": true, ".yaml": true, ".yml": true, ".v": true,
+	".c": true, ".h": true, ".cc": true, ".cpp": true, ".cxx": true, ".hh": true, ".hpp": true, ".hxx": true,
 }
 
 // addTestFile adds the check of one test source that links requirements.
@@ -1043,7 +1044,8 @@ func verificationCodeElementsForPath(path string, index map[string][]string) []s
 	if isVerificationTestPath(p) {
 		ext := strings.ToLower(filepath.Ext(p))
 		switch ext {
-		case ".go", ".ts", ".tsx", ".rs", ".py", ".js", ".mjs", ".cjs", ".java", ".yaml", ".yml", ".v":
+		case ".go", ".ts", ".tsx", ".rs", ".py", ".js", ".mjs", ".cjs", ".java", ".yaml", ".yml", ".v",
+			".c", ".h", ".cc", ".cpp", ".cxx", ".hh", ".hpp", ".hxx":
 			return []string{p}
 		}
 	}

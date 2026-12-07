@@ -1,4 +1,4 @@
 requirement,status,units,code,verifications,provenance,result
-REQ-YD-HLR-001,orphan,FU-YAW-CONTROL,,,,
-REQ-YD-LLR-001,orphan,FU-YAW-CONTROL,,,,
+REQ-YD-HLR-001,implemented,FU-YAW-CONTROL,evidence/src/yaw_damper.c:4,,,
+REQ-YD-LLR-001,implemented,FU-YAW-CONTROL,evidence/src/yaw_damper.c:4,,,
 REQ-YD-SYS-001,orphan,FU-YAW-CONTROL,,,,

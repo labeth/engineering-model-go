@@ -4726,22 +4726,22 @@
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--APPENDNEWREQUIREMENTIDS",
           "path": "internal/export/lobster/lobster_export.go",
-          "line": 305
+          "line": 306
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--CANONICALREQUIREMENTIDS",
           "path": "internal/export/lobster/lobster_export.go",
-          "line": 252
+          "line": 253
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--COLLECTITEMS",
           "path": "internal/export/lobster/lobster_export.go",
-          "line": 132
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--EXTRACTTRLCMARKERREFS",
           "path": "internal/export/lobster/lobster_export.go",
-          "line": 268
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--GENERATEACTIVITYTRACEFROMDIR",
@@ -4751,12 +4751,12 @@
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--ITEMFORFILE",
           "path": "internal/export/lobster/lobster_export.go",
-          "line": 151
+          "line": 152
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--MARKERCOLUMNOF",
           "path": "internal/export/lobster/lobster_export.go",
-          "line": 292
+          "line": 293
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--NEWACTIVITYSCAN",
@@ -4766,22 +4766,22 @@
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--REFERENCEDREQUIREMENTS",
           "path": "internal/export/lobster/lobster_export.go",
-          "line": 232
+          "line": 233
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--REQUIRECANONICAL",
           "path": "internal/export/lobster/lobster_export.go",
-          "line": 218
+          "line": 219
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--REQUIREMENTREFS",
           "path": "internal/export/lobster/lobster_export.go",
-          "line": 186
+          "line": 187
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--RESOLVEREFS",
           "path": "internal/export/lobster/lobster_export.go",
-          "line": 199
+          "line": 200
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-TRLC-TRLC-EXPORT-GO--APPENDIDENTIFIERRUNE",
@@ -4946,37 +4946,37 @@
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-CONTEXT-GO--ADDENTITY",
           "path": "internal/mcp/server_context.go",
-          "line": 153
+          "line": 156
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-CONTEXT-GO--ADDPATH",
           "path": "internal/mcp/server_context.go",
-          "line": 184
+          "line": 187
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-CONTEXT-GO--ADDQUERY",
           "path": "internal/mcp/server_context.go",
-          "line": 174
+          "line": 177
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-CONTEXT-GO--ADDREQUIREMENT",
           "path": "internal/mcp/server_context.go",
-          "line": 135
+          "line": 138
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-CONTEXT-GO--CONTEXTFORTASK",
           "path": "internal/mcp/server_context.go",
-          "line": 109
+          "line": 112
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-CONTEXT-GO--COVERAGERELPATH",
           "path": "internal/mcp/server_context.go",
-          "line": 231
+          "line": 234
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-CONTEXT-GO--COVERAGESTATUSFOR",
           "path": "internal/mcp/server_context.go",
-          "line": 266
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-CONTEXT-GO--ENSUREREPOINDEX",
@@ -4986,27 +4986,27 @@
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-CONTEXT-GO--FILTERCOVERAGEDIAGNOSTICS",
           "path": "internal/mcp/server_context.go",
-          "line": 248
+          "line": 251
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-CONTEXT-GO--OWNERMARKERVALUE",
           "path": "internal/mcp/server_context.go",
-          "line": 371
+          "line": 374
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-CONTEXT-GO--OWNERUNITMARKER",
           "path": "internal/mcp/server_context.go",
-          "line": 347
+          "line": 350
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-CONTEXT-GO--REPOINDEXDIR",
           "path": "internal/mcp/server_context.go",
-          "line": 59
+          "line": 62
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-CONTEXT-GO--REPOINDEXFILE",
           "path": "internal/mcp/server_context.go",
-          "line": 71
+          "line": 74
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-CONTEXT-GO--REPOINDEXSKIP",
@@ -5021,17 +5021,17 @@
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-CONTEXT-GO--RESULT",
           "path": "internal/mcp/server_context.go",
-          "line": 195
+          "line": 198
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-CONTEXT-GO--STRICTCOVERAGESTATUS",
           "path": "internal/mcp/server_context.go",
-          "line": 217
+          "line": 220
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-CONTEXT-GO--STRIPCOMMENTPREFIX",
           "path": "internal/mcp/server_context.go",
-          "line": 387
+          "line": 390
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-ENTITY-GO--ADD",
@@ -5987,32 +5987,32 @@
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-CONTEXT-GO--ABSOLUTETARGET",
           "path": "internal/mcp/server_context.go",
-          "line": 298
+          "line": 301
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-CONTEXT-GO--AUTHHINTSFORINTERFACE",
           "path": "internal/mcp/server_context.go",
-          "line": 318
+          "line": 321
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-CONTEXT-GO--FIRSTNONEMPTYARG",
           "path": "internal/mcp/server_context.go",
-          "line": 399
+          "line": 402
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-CONTEXT-GO--PATHWITHINROOT",
           "path": "internal/mcp/server_context.go",
-          "line": 312
+          "line": 315
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-CONTEXT-GO--RESOLVEPATHINREPO",
           "path": "internal/mcp/server_context.go",
-          "line": 277
+          "line": 280
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-CONTEXT-GO--STEPAUTHHINTS",
           "path": "internal/mcp/server_context.go",
-          "line": 332
+          "line": 335
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-ENTITY-GO--GRAPHEDGES",
@@ -7071,39 +7071,124 @@
       ],
       "code": [
         {
+          "symbol": "CODE-INTERNAL-CODEMAP-CFAMILY-GO--CDECLAREDFUNCTIONNAME",
+          "path": "internal/codemap/cfamily.go",
+          "line": 148
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-CFAMILY-GO--CDEFINITION",
+          "path": "internal/codemap/cfamily.go",
+          "line": 119
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-CFAMILY-GO--CENCLOSINGCLASSES",
+          "path": "internal/codemap/cfamily.go",
+          "line": 189
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-CFAMILY-GO--CFAMILYDECLARATION",
+          "path": "internal/codemap/cfamily.go",
+          "line": 72
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-CFAMILY-GO--CFAMILYDIAGNOSTICS",
+          "path": "internal/codemap/cfamily.go",
+          "line": 218
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-CFAMILY-GO--CFAMILYSPEC",
+          "path": "internal/codemap/cfamily.go",
+          "line": 59
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-CFAMILY-GO--CFUNCTIONDEFINITION",
+          "path": "internal/codemap/cfamily.go",
+          "line": 90
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-CFAMILY-GO--CFUNCTIONNAME",
+          "path": "internal/codemap/cfamily.go",
+          "line": 136
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-CFAMILY-GO--CNEXTDECLARATOR",
+          "path": "internal/codemap/cfamily.go",
+          "line": 162
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-CFAMILY-GO--COMPACTSPACE",
+          "path": "internal/codemap/cfamily.go",
+          "line": 270
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-CFAMILY-GO--CTEMPLATESTART",
+          "path": "internal/codemap/cfamily.go",
+          "line": 205
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-CFAMILY-GO--CTYPEDEFINITION",
+          "path": "internal/codemap/cfamily.go",
+          "line": 105
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-CFAMILY-GO--DECLARATIONLANGUAGEFORPATH",
+          "path": "internal/codemap/cfamily.go",
+          "line": 281
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-CFAMILY-GO--FIRSTERROROUTSIDEBODIES",
+          "path": "internal/codemap/cfamily.go",
+          "line": 252
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-CFAMILY-GO--INNERDECLARATOR",
+          "path": "internal/codemap/cfamily.go",
+          "line": 174
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-CFAMILY-GO--ISCFAMILY",
+          "path": "internal/codemap/cfamily.go",
+          "line": 51
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-CFAMILY-GO--WITHOUTTESTFIXTUREWARNINGS",
+          "path": "internal/codemap/cfamily.go",
+          "line": 236
+        },
+        {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--GOFACTS",
           "path": "internal/codemap/declarations.go",
-          "line": 335
+          "line": 340
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--ISCOMMENT",
           "path": "internal/codemap/declarations.go",
-          "line": 260
+          "line": 263
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--NAMED",
           "path": "internal/codemap/declarations.go",
-          "line": 298
+          "line": 303
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--NOTECOMMENT",
           "path": "internal/codemap/declarations.go",
-          "line": 249
+          "line": 252
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--PYTHON",
           "path": "internal/codemap/declarations.go",
-          "line": 287
+          "line": 292
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--READ",
           "path": "internal/codemap/declarations.go",
-          "line": 269
+          "line": 272
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--RUSTFACTS",
           "path": "internal/codemap/declarations.go",
-          "line": 323
+          "line": 328
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-JAVASCRIPT-GO--ISJAVASCRIPT",
@@ -7178,227 +7263,232 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--ATTACH",
           "path": "internal/codemap/scan.go",
-          "line": 460
+          "line": 468
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--AUTOTRACEID",
           "path": "internal/codemap/scan.go",
-          "line": 819
+          "line": 834
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--COLLECT",
           "path": "internal/codemap/scan.go",
-          "line": 577
+          "line": 585
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--CONTINUEBLOCK",
           "path": "internal/codemap/scan.go",
-          "line": 392
+          "line": 400
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--DECLARATIONNAME",
           "path": "internal/codemap/scan.go",
-          "line": 688
+          "line": 702
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--DECLARATIONSPEC",
           "path": "internal/codemap/scan.go",
-          "line": 667
+          "line": 681
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--DIAGNOSTICS",
           "path": "internal/codemap/scan.go",
-          "line": 608
+          "line": 616
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--EXTRACTDECLARATIONS",
           "path": "internal/codemap/scan.go",
-          "line": 542
+          "line": 550
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--FINISH",
           "path": "internal/codemap/scan.go",
-          "line": 485
+          "line": 493
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--FIRSTIDENTIFIER",
           "path": "internal/codemap/scan.go",
-          "line": 730
+          "line": 744
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--FIRSTLINE",
           "path": "internal/codemap/scan.go",
-          "line": 745
+          "line": 759
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--INDEX",
           "path": "internal/codemap/scan.go",
-          "line": 348
+          "line": 356
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--ISATTRIBUTELIKE",
           "path": "internal/codemap/scan.go",
-          "line": 813
+          "line": 828
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--ISCOMMENTLIKE",
           "path": "internal/codemap/scan.go",
-          "line": 806
+          "line": 821
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--ISFILLER",
           "path": "internal/codemap/scan.go",
-          "line": 409
+          "line": 417
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--JAVASCRIPTSPEC",
           "path": "internal/codemap/scan.go",
-          "line": 650
+          "line": 664
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--JOINLINENUMBERS",
           "path": "internal/codemap/scan.go",
-          "line": 791
+          "line": 806
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--KINDSET",
           "path": "internal/codemap/scan.go",
-          "line": 678
+          "line": 692
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--MARKERVALUE",
           "path": "internal/codemap/scan.go",
-          "line": 757
+          "line": 771
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--NAMEDCHILDREN",
           "path": "internal/codemap/scan.go",
-          "line": 854
+          "line": 869
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--NEWFILESCAN",
           "path": "internal/codemap/scan.go",
-          "line": 329
+          "line": 337
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--READMARKER",
           "path": "internal/codemap/scan.go",
-          "line": 417
+          "line": 425
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--READSCANFILE",
           "path": "internal/codemap/scan.go",
-          "line": 253
+          "line": 261
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--READTRLCLINKS",
           "path": "internal/codemap/scan.go",
-          "line": 440
+          "line": 448
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--REPORTUNATTACHED",
           "path": "internal/codemap/scan.go",
-          "line": 472
+          "line": 480
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCAN",
           "path": "internal/codemap/scan.go",
-          "line": 126
+          "line": 134
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANBASEOF",
           "path": "internal/codemap/scan.go",
-          "line": 156
+          "line": 164
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANFILE",
           "path": "internal/codemap/scan.go",
-          "line": 286
+          "line": 294
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANLINE",
           "path": "internal/codemap/scan.go",
-          "line": 378
+          "line": 386
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANLINES",
           "path": "internal/codemap/scan.go",
-          "line": 363
+          "line": 371
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANNERFOR",
           "path": "internal/codemap/scan.go",
-          "line": 233
+          "line": 241
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANWITHOPTIONS",
           "path": "internal/codemap/scan.go",
-          "line": 132
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SLUGUPPER",
           "path": "internal/codemap/scan.go",
-          "line": 839
+          "line": 854
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SORTSYMBOLS",
           "path": "internal/codemap/scan.go",
-          "line": 166
+          "line": 174
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SPECNAME",
           "path": "internal/codemap/scan.go",
-          "line": 714
+          "line": 728
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SPLITCSV",
           "path": "internal/codemap/scan.go",
-          "line": 766
+          "line": 781
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SYMBOLFORDECLARATION",
           "path": "internal/codemap/scan.go",
-          "line": 514
+          "line": 522
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--TREESITTERSPEC",
           "path": "internal/codemap/scan.go",
-          "line": 638
+          "line": 649
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--TYPESCRIPTSPEC",
           "path": "internal/codemap/scan.go",
-          "line": 657
+          "line": 671
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--VALIDREQUIREMENTID",
           "path": "internal/codemap/scan.go",
-          "line": 801
+          "line": 816
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--VISIT",
           "path": "internal/codemap/scan.go",
-          "line": 195
+          "line": 203
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--VISITDIRECTORY",
           "path": "internal/codemap/scan.go",
-          "line": 220
+          "line": 228
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--GOTESTFUNCTION",
           "path": "internal/codemap/testfunc.go",
-          "line": 60
+          "line": 75
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--INTESTSDIR",
+          "path": "internal/codemap/testfunc.go",
+          "line": 54
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--ISGOTESTFILE",
           "path": "internal/codemap/testfunc.go",
-          "line": 46
+          "line": 61
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--ISPYTHONTESTFILE",
           "path": "internal/codemap/testfunc.go",
-          "line": 51
+          "line": 66
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--MARKTESTCONTEXT",
@@ -7408,47 +7498,52 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--PYTHONCOLLECTEDSCOPE",
           "path": "internal/codemap/testfunc.go",
-          "line": 95
+          "line": 110
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--PYTHONTESTFUNCTION",
           "path": "internal/codemap/testfunc.go",
-          "line": 81
+          "line": 96
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--RUSTATTRIBUTE",
           "path": "internal/codemap/testfunc.go",
-          "line": 196
+          "line": 211
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--RUSTATTRIBUTEPATH",
           "path": "internal/codemap/testfunc.go",
-          "line": 187
+          "line": 202
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--RUSTINTESTSCOPE",
           "path": "internal/codemap/testfunc.go",
-          "line": 146
+          "line": 161
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--RUSTITEMCFGTEST",
           "path": "internal/codemap/testfunc.go",
-          "line": 157
+          "line": 172
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--RUSTOUTERATTRIBUTES",
           "path": "internal/codemap/testfunc.go",
-          "line": 171
+          "line": 186
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--RUSTSCOPECFGTEST",
           "path": "internal/codemap/testfunc.go",
-          "line": 164
+          "line": 179
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--RUSTTESTFUNCTION",
           "path": "internal/codemap/testfunc.go",
-          "line": 113
+          "line": 128
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--TESTSDIRISTESTONLY",
+          "path": "internal/codemap/testfunc.go",
+          "line": 44
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-VERILOG-GO--ADVANCE",
@@ -7593,22 +7688,22 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--ARTIFACTMETADATA",
           "path": "internal/codescan/inferred_code.go",
-          "line": 475
+          "line": 476
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--CURRENT",
           "path": "internal/codescan/inferred_code.go",
-          "line": 693
+          "line": 694
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--EXTRACTCODEDESCRIPTIONMARKER",
           "path": "internal/codescan/inferred_code.go",
-          "line": 539
+          "line": 540
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--FILEMETADATA",
           "path": "internal/codescan/inferred_code.go",
-          "line": 456
+          "line": 457
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--GOIMPORTKIND",
@@ -7623,22 +7718,22 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--ISARTIFACTITEM",
           "path": "internal/codescan/inferred_code.go",
-          "line": 641
+          "line": 642
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--ISRUSTTESTONLYITEM",
           "path": "internal/codescan/inferred_code.go",
-          "line": 648
+          "line": 649
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--ISVERIFICATIONCODEITEM",
           "path": "internal/codescan/inferred_code.go",
-          "line": 627
+          "line": 628
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--MARKERDESCRIPTION",
           "path": "internal/codescan/inferred_code.go",
-          "line": 557
+          "line": 558
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--MODULESPECS",
@@ -7648,12 +7743,12 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--OWNERFORPATH",
           "path": "internal/codescan/inferred_code.go",
-          "line": 567
+          "line": 568
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--OWNERMARKERVALUE",
           "path": "internal/codescan/inferred_code.go",
-          "line": 529
+          "line": 530
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--PARSECODEDEPENDENCIES",
@@ -7678,7 +7773,7 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--PREFIXOWNER",
           "path": "internal/codescan/inferred_code.go",
-          "line": 580
+          "line": 581
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--REBASESOURCE",
@@ -7688,7 +7783,7 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--RELATIVEPATH",
           "path": "internal/codescan/inferred_code.go",
-          "line": 493
+          "line": 494
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--RELATIVIZECODEITEMS",
@@ -7698,7 +7793,7 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--RUSTTESTONLYLINES",
           "path": "internal/codescan/inferred_code.go",
-          "line": 672
+          "line": 673
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--SCANCODEMETADATA",
@@ -7733,22 +7828,22 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--SOURCEFILEMETADATA",
           "path": "internal/codescan/inferred_code.go",
-          "line": 505
+          "line": 506
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--SOURCEROOTDIR",
           "path": "internal/codescan/inferred_code.go",
-          "line": 595
+          "line": 596
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--TESTONLYLINES",
           "path": "internal/codescan/inferred_code.go",
-          "line": 699
+          "line": 700
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--UNIQUEEXISTINGSOURCES",
           "path": "internal/codescan/inferred_code.go",
-          "line": 603
+          "line": 604
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--VISIT",
@@ -7993,122 +8088,122 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--ADD",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 638
+          "line": 639
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--ADDARTIFACTCHECK",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 496
+          "line": 497
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--ADDROOT",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 985
+          "line": 986
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--ADDTEST",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 688
+          "line": 689
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--ADDTESTCHECK",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 290
+          "line": 291
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--ADDTESTFILE",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 229
+          "line": 230
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--APPENDORMERGERESULT",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1484
+          "line": 1486
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--ATTACHARTIFACT",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 427
+          "line": 428
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--BEST",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1375
+          "line": 1377
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--BESTCHECKID",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 461
+          "line": 462
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--BETTER",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1363
+          "line": 1365
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--BUILDVERIFICATIONCODEELEMENTINDEX",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 890
+          "line": 891
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--BUILDVERIFICATIONTESTSYMBOLINDEX",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 963
+          "line": 964
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--COLLECTARTIFACTS",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 363
+          "line": 364
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--COLLECTPATHEVIDENCE",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 902
+          "line": 903
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--COMPLETECHECK",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 556
+          "line": 557
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--EXTRACTTRLCLINKEDREQUIREMENTS",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 875
+          "line": 876
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--EXTRACTVERIFICATIONDESCRIPTION",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1440
+          "line": 1442
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--EXTRACTVERIFICATIONDESCRIPTIONMARKER",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1451
+          "line": 1453
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--FINALCHECKS",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 538
+          "line": 539
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--HASANYSUFFIX",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1076
+          "line": 1078
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--HASRESULTFOR",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 582
+          "line": 583
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--HASTESTFUNCTIONDETECTION",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 599
+          "line": 600
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--HELPERLINKDIAGNOSTIC",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 652
+          "line": 653
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--INDEXCODEELEMENTS",
@@ -8118,12 +8213,12 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--INFERREDCODEROOTS",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1102
+          "line": 1104
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--INFERREDSIBLINGDIRS",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1148
+          "line": 1150
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--INFERVERIFICATIONCHECKS",
@@ -8133,127 +8228,127 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--ISPYTHONTESTFILE",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1087
+          "line": 1089
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--ISTESTSYMBOL",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1026
+          "line": 1027
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--ISVERIFICATIONTESTPATH",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1055
+          "line": 1057
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--ISVERILOGTESTBENCH",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1093
+          "line": 1095
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--JUNITSTATUS",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 810
+          "line": 811
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--KEYMATCHES",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1407
+          "line": 1409
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--LABELS",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 937
+          "line": 938
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--LINKEDREQUIREMENTS",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 328
+          "line": 329
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--MATCHES",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1299
+          "line": 1301
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--MERGEARTIFACTRESULTS",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 518
+          "line": 519
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--MERGEVERIFICATIONRESULT",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1495
+          "line": 1497
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--NEWTESTLINKCOLLECTOR",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 675
+          "line": 676
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--NONBLANK",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1126
+          "line": 1128
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--NORMALIZERESULTSTATUS",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1251
+          "line": 1253
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--NORMALIZEVERIFICATIONIDENTITY",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1333
+          "line": 1335
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--OVERLAP",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1395
+          "line": 1397
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--OWNERSFORREQUIREMENTS",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1138
+          "line": 1140
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--PARSEARTIFACT",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 414
+          "line": 415
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--PARSERESULTJSON",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 822
+          "line": 823
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--PARSERESULTTEXT",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 857
+          "line": 858
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--PARSERESULTXML",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 763
+          "line": 764
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--PARSEVERIFICATIONARTIFACT",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 726
+          "line": 727
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--READARTIFACT",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 393
+          "line": 394
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--READTESTFILE",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 273
+          "line": 274
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--RECORD",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 922
+          "line": 923
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--REGISTERCHECKIDENTITY",
@@ -8263,27 +8358,27 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--RELATIVEPATH",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1013
+          "line": 1014
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--REQUIREMENTOWNERS",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1112
+          "line": 1114
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--REQUIREMENTSET",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 446
+          "line": 447
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--RESULT",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 707
+          "line": 708
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--SCANNABLETESTPATH",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 260
+          "line": 261
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--SCANTESTROOT",
@@ -8293,77 +8388,77 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--SORTEDKEYS",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 484
+          "line": 485
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--SUMMARIZECHECKSTATUS",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1281
+          "line": 1283
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--SYMBOLREQUIREMENTS",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 347
+          "line": 348
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--TESTCASERESULTS",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 798
+          "line": 799
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--TESTFUNCTIONREQUIREMENTS",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 622
+          "line": 623
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--TESTSOURCEPATH",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 950
+          "line": 951
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--UNIQUEEXISTINGDIRS",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1161
+          "line": 1163
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--UNIQUESTRINGS",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1468
+          "line": 1470
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--VERIFICATIONCODEELEMENTSFORPATH",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1035
+          "line": 1036
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--VERIFICATIONDESCRIPTIONFROMRESULTARTIFACT",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1419
+          "line": 1421
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--VERIFICATIONIDENTITYKEYSFROMPATH",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1310
+          "line": 1312
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--VERIFICATIONIDFROMPATH",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1222
+          "line": 1224
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--VERIFICATIONKINDFROMPATH",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1184
+          "line": 1186
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--VERIFICATIONNAMEFROMPATH",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1204
+          "line": 1206
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--VERIFICATIONSTATUSRANK",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 1514
+          "line": 1516
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--VERIFICATIONTESTROOTS",
@@ -8378,22 +8473,22 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--XMLFALLBACKRESULTS",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 781
+          "line": 782
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-CONTEXT-GO--OWNERMARKERVALUE",
           "path": "internal/mcp/server_context.go",
-          "line": 371
+          "line": 374
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-CONTEXT-GO--OWNERUNITMARKER",
           "path": "internal/mcp/server_context.go",
-          "line": 347
+          "line": 350
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-CONTEXT-GO--STRIPCOMMENTPREFIX",
           "path": "internal/mcp/server_context.go",
-          "line": 387
+          "line": 390
         },
         {
           "symbol": "CODE-INTERNAL-TEXTUTIL-TEXTUTIL-GO--APPENDUNIQUE",
@@ -8424,10 +8519,12 @@
       "verifications": [
         "VER-INF-TEST-ASCIIDOC_CODE_REFERENCES_TEST-6D3A73",
         "VER-INF-TEST-ASCIIDOC_TEST_EVIDENCE_TEST-4EBD51",
+        "VER-INF-TEST-CFAMILY_TEST-D53F41",
         "VER-INF-TEST-CODE_LABELS_TEST-DB8E6F",
         "VER-INF-TEST-FILES_OWNER_TEST-1C4F5F",
         "VER-INF-TEST-FORMAL_EVIDENCE_TEST-EC770F",
         "VER-INF-TEST-INFERENCE_TRACE_TEST-B704D6",
+        "VER-INF-TEST-INFERRED_CFAMILY_TEST-B37937",
         "VER-INF-TEST-INFERRED_CODE_TEST-4AAEE5",
         "VER-INF-TEST-INFERRED_JAVASCRIPT_TEST-9BD52A",
         "VER-INF-TEST-INFERRED_LAYERS_TEST-6F368D",
@@ -12642,32 +12739,32 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--CURRENT",
           "path": "internal/codescan/inferred_code.go",
-          "line": 693
+          "line": 694
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--ISARTIFACTITEM",
           "path": "internal/codescan/inferred_code.go",
-          "line": 641
+          "line": 642
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--ISRUSTTESTONLYITEM",
           "path": "internal/codescan/inferred_code.go",
-          "line": 648
+          "line": 649
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--ISVERIFICATIONCODEITEM",
           "path": "internal/codescan/inferred_code.go",
-          "line": 627
+          "line": 628
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--RUSTTESTONLYLINES",
           "path": "internal/codescan/inferred_code.go",
-          "line": 672
+          "line": 673
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--TESTONLYLINES",
           "path": "internal/codescan/inferred_code.go",
-          "line": 699
+          "line": 700
         },
         {
           "symbol": "CODE-INTERNAL-MCP-COMPOSITION-GO--ADDOPTIONALTRACEFIELDS",
@@ -12854,6 +12951,7 @@
         "VER-INF-TEST-ASCIIDOC_TEST_EVIDENCE_TEST-4EBD51",
         "VER-INF-TEST-COMPOSITION_TEST-312837",
         "VER-INF-TEST-INFERENCE_TRACE_TEST-B704D6",
+        "VER-INF-TEST-INFERRED_CFAMILY_TEST-B37937",
         "VER-INF-TEST-INFERRED_JAVASCRIPT_TEST-9BD52A",
         "VER-INF-TEST-INFERRED_PYTHON_TEST-69DB0E",
         "VER-INF-TEST-LIFECYCLE_GATE_TEST-26CB47",
@@ -13869,17 +13967,17 @@
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--APPENDNEWREQUIREMENTIDS",
           "path": "internal/export/lobster/lobster_export.go",
-          "line": 305
+          "line": 306
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--CANONICALREQUIREMENTIDS",
           "path": "internal/export/lobster/lobster_export.go",
-          "line": 252
+          "line": 253
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--COLLECTITEMS",
           "path": "internal/export/lobster/lobster_export.go",
-          "line": 132
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--GENERATEACTIVITYTRACEFROMDIR",
@@ -13889,7 +13987,7 @@
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--MARKERCOLUMNOF",
           "path": "internal/export/lobster/lobster_export.go",
-          "line": 292
+          "line": 293
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--NEWACTIVITYSCAN",
@@ -13899,22 +13997,22 @@
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--REFERENCEDREQUIREMENTS",
           "path": "internal/export/lobster/lobster_export.go",
-          "line": 232
+          "line": 233
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--REQUIRECANONICAL",
           "path": "internal/export/lobster/lobster_export.go",
-          "line": 218
+          "line": 219
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--REQUIREMENTREFS",
           "path": "internal/export/lobster/lobster_export.go",
-          "line": 186
+          "line": 187
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--RESOLVEREFS",
           "path": "internal/export/lobster/lobster_export.go",
-          "line": 199
+          "line": 200
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-OSCAL-OSCAL-AR-GO--GENERATEASSESSMENTRESULTS",
@@ -15776,17 +15874,17 @@
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--APPENDNEWREQUIREMENTIDS",
           "path": "internal/export/lobster/lobster_export.go",
-          "line": 305
+          "line": 306
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--CANONICALREQUIREMENTIDS",
           "path": "internal/export/lobster/lobster_export.go",
-          "line": 252
+          "line": 253
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--COLLECTITEMS",
           "path": "internal/export/lobster/lobster_export.go",
-          "line": 132
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--GENERATEACTIVITYTRACEFROMDIR",
@@ -15796,7 +15894,7 @@
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--MARKERCOLUMNOF",
           "path": "internal/export/lobster/lobster_export.go",
-          "line": 292
+          "line": 293
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--NEWACTIVITYSCAN",
@@ -15806,22 +15904,22 @@
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--REFERENCEDREQUIREMENTS",
           "path": "internal/export/lobster/lobster_export.go",
-          "line": 232
+          "line": 233
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--REQUIRECANONICAL",
           "path": "internal/export/lobster/lobster_export.go",
-          "line": 218
+          "line": 219
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--REQUIREMENTREFS",
           "path": "internal/export/lobster/lobster_export.go",
-          "line": 186
+          "line": 187
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--RESOLVEREFS",
           "path": "internal/export/lobster/lobster_export.go",
-          "line": 199
+          "line": 200
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-OSCAL-OSCAL-AR-GO--GENERATEASSESSMENTRESULTS",
@@ -25571,32 +25669,32 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANBASEOF",
           "path": "internal/codemap/scan.go",
-          "line": 156
+          "line": 164
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANNERFOR",
           "path": "internal/codemap/scan.go",
-          "line": 233
+          "line": 241
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANWITHOPTIONS",
           "path": "internal/codemap/scan.go",
-          "line": 132
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SORTSYMBOLS",
           "path": "internal/codemap/scan.go",
-          "line": 166
+          "line": 174
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--VISIT",
           "path": "internal/codemap/scan.go",
-          "line": 195
+          "line": 203
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--VISITDIRECTORY",
           "path": "internal/codemap/scan.go",
-          "line": 220
+          "line": 228
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--ABSORSELF",
@@ -25693,42 +25791,42 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--AUTOTRACEID",
           "path": "internal/codemap/scan.go",
-          "line": 819
+          "line": 834
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--FILEID",
           "path": "internal/codemap/scan.go",
-          "line": 831
+          "line": 846
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANBASEOF",
           "path": "internal/codemap/scan.go",
-          "line": 156
+          "line": 164
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANNERFOR",
           "path": "internal/codemap/scan.go",
-          "line": 233
+          "line": 241
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANWITHOPTIONS",
           "path": "internal/codemap/scan.go",
-          "line": 132
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SORTSYMBOLS",
           "path": "internal/codemap/scan.go",
-          "line": 166
+          "line": 174
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--VISIT",
           "path": "internal/codemap/scan.go",
-          "line": 195
+          "line": 203
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--VISITDIRECTORY",
           "path": "internal/codemap/scan.go",
-          "line": 220
+          "line": 228
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--ADD",
@@ -25895,17 +25993,22 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--GOTESTFUNCTION",
           "path": "internal/codemap/testfunc.go",
-          "line": 60
+          "line": 75
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--INTESTSDIR",
+          "path": "internal/codemap/testfunc.go",
+          "line": 54
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--ISGOTESTFILE",
           "path": "internal/codemap/testfunc.go",
-          "line": 46
+          "line": 61
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--ISPYTHONTESTFILE",
           "path": "internal/codemap/testfunc.go",
-          "line": 51
+          "line": 66
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--MARKTESTCONTEXT",
@@ -25915,47 +26018,52 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--PYTHONCOLLECTEDSCOPE",
           "path": "internal/codemap/testfunc.go",
-          "line": 95
+          "line": 110
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--PYTHONTESTFUNCTION",
           "path": "internal/codemap/testfunc.go",
-          "line": 81
+          "line": 96
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--RUSTATTRIBUTE",
           "path": "internal/codemap/testfunc.go",
-          "line": 196
+          "line": 211
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--RUSTATTRIBUTEPATH",
           "path": "internal/codemap/testfunc.go",
-          "line": 187
+          "line": 202
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--RUSTINTESTSCOPE",
           "path": "internal/codemap/testfunc.go",
-          "line": 146
+          "line": 161
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--RUSTITEMCFGTEST",
           "path": "internal/codemap/testfunc.go",
-          "line": 157
+          "line": 172
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--RUSTOUTERATTRIBUTES",
           "path": "internal/codemap/testfunc.go",
-          "line": 171
+          "line": 186
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--RUSTSCOPECFGTEST",
           "path": "internal/codemap/testfunc.go",
-          "line": 164
+          "line": 179
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--RUSTTESTFUNCTION",
           "path": "internal/codemap/testfunc.go",
-          "line": 113
+          "line": 128
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--TESTSDIRISTESTONLY",
+          "path": "internal/codemap/testfunc.go",
+          "line": 44
         },
         {
           "symbol": "CODE-INTERNAL-MCP-COMPOSITION-GO--ADDOPTIONALTRACEFIELDS",
@@ -25984,6 +26092,7 @@
         }
       ],
       "verifications": [
+        "VER-INF-TEST-CFAMILY_TEST-D53F41",
         "VER-INF-TEST-COMPOSITION_TEST-312837",
         "VER-INF-TEST-INFERENCE_TRACE_TEST-B704D6",
         "VER-INF-TEST-TESTFUNC_TEST-612CDF",
@@ -32568,42 +32677,42 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--READSCANFILE",
           "path": "internal/codemap/scan.go",
-          "line": 253
+          "line": 261
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANARTIFACTFILE",
           "path": "internal/codemap/scan.go",
-          "line": 275
+          "line": 283
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANBASEOF",
           "path": "internal/codemap/scan.go",
-          "line": 156
+          "line": 164
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANNERFOR",
           "path": "internal/codemap/scan.go",
-          "line": 233
+          "line": 241
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANWITHOPTIONS",
           "path": "internal/codemap/scan.go",
-          "line": 132
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SORTSYMBOLS",
           "path": "internal/codemap/scan.go",
-          "line": 166
+          "line": 174
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--VISIT",
           "path": "internal/codemap/scan.go",
-          "line": 195
+          "line": 203
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--VISITDIRECTORY",
           "path": "internal/codemap/scan.go",
-          "line": 220
+          "line": 228
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--ADD",
@@ -32643,32 +32752,32 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--ARTIFACTMETADATA",
           "path": "internal/codescan/inferred_code.go",
-          "line": 475
+          "line": 476
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--FILEMETADATA",
           "path": "internal/codescan/inferred_code.go",
-          "line": 456
+          "line": 457
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--ISARTIFACTITEM",
           "path": "internal/codescan/inferred_code.go",
-          "line": 641
+          "line": 642
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--ISVERIFICATIONCODEITEM",
           "path": "internal/codescan/inferred_code.go",
-          "line": 627
+          "line": 628
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--OWNERMARKERVALUE",
           "path": "internal/codescan/inferred_code.go",
-          "line": 529
+          "line": 530
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--RELATIVEPATH",
           "path": "internal/codescan/inferred_code.go",
-          "line": 493
+          "line": 494
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--SCANCODEMETADATA",
@@ -32683,7 +32792,7 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--SOURCEFILEMETADATA",
           "path": "internal/codescan/inferred_code.go",
-          "line": 505
+          "line": 506
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--VISIT",
@@ -33553,52 +33662,52 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--APPENDGATE",
           "path": "internal/codemap/testfunc.go",
-          "line": 306
+          "line": 321
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--ENVGATES",
           "path": "internal/codemap/testfunc.go",
-          "line": 293
+          "line": 308
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--GOTESTGATES",
           "path": "internal/codemap/testfunc.go",
-          "line": 228
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--LEADINGSTATEMENTS",
           "path": "internal/codemap/testfunc.go",
-          "line": 250
+          "line": 265
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--SKIPGATES",
           "path": "internal/codemap/testfunc.go",
-          "line": 268
+          "line": 283
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--ADDTEST",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 688
+          "line": 689
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--HELPERLINKDIAGNOSTIC",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 652
+          "line": 653
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--NEWTESTLINKCOLLECTOR",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 675
+          "line": 676
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--RESULT",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 707
+          "line": 708
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--TESTFUNCTIONREQUIREMENTS",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 622
+          "line": 623
         },
         {
           "symbol": "CODE-INTERNAL-MCP-COMPOSITION-GO--ADDOPTIONALTRACEFIELDS",
@@ -39672,32 +39781,32 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--RUSTBENCHFUNCTION",
           "path": "internal/codemap/testfunc.go",
-          "line": 133
+          "line": 148
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--ADDTEST",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 688
+          "line": 689
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--HELPERLINKDIAGNOSTIC",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 652
+          "line": 653
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--NEWTESTLINKCOLLECTOR",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 675
+          "line": 676
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--RESULT",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 707
+          "line": 708
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--TESTFUNCTIONREQUIREMENTS",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 622
+          "line": 623
         },
         {
           "symbol": "CODE-INTERNAL-TRACE-TRACE-MATRIX-GO--ADDCODE",
@@ -54715,7 +54824,7 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--APPENDUNIQUE",
           "path": "internal/codemap/scan.go",
-          "line": 781
+          "line": 796
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-MACHINE-QUERY-GO--MACHINETRANSITIONS",
@@ -56214,6 +56323,11 @@
           "line": 96
         },
         {
+          "symbol": "CODE-INTERNAL-CODEMAP-CFAMILY-GO--DECLARATIONLANGUAGEFORPATH",
+          "path": "internal/codemap/cfamily.go",
+          "line": 281
+        },
+        {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--DECLARATIONSOF",
           "path": "internal/codemap/declarations.go",
           "line": 118
@@ -56236,7 +56350,7 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--GOFACTS",
           "path": "internal/codemap/declarations.go",
-          "line": 335
+          "line": 340
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--GOFURTHERNAMES",
@@ -56256,7 +56370,7 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--READ",
           "path": "internal/codemap/declarations.go",
-          "line": 269
+          "line": 272
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--READS",
@@ -56296,6 +56410,7 @@
       ],
       "verifications": [
         "VER-INF-TEST-API_CODE_TEST-F84229",
+        "VER-INF-TEST-CFAMILY_TEST-D53F41",
         "VER-INF-TEST-DECLARATIONS_TEST-900E84"
       ],
       "result": "not-run",
@@ -59470,7 +59585,7 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--RUSTFACTS",
           "path": "internal/codemap/declarations.go",
-          "line": 323
+          "line": 328
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-KANI-GO--ADD",
@@ -59570,12 +59685,12 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--ADD",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 638
+          "line": 639
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-VERIFICATION-GO--TESTFUNCTIONREQUIREMENTS",
           "path": "internal/codescan/inferred_verification.go",
-          "line": 622
+          "line": 623
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-PROOFS-GO--CRATESOFRUST",

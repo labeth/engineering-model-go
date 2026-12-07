@@ -7,7 +7,14 @@
       "units": [
         "FU-YAW-CONTROL"
       ],
-      "status": "orphan",
+      "code": [
+        {
+          "symbol": "CODE-EVIDENCE-SRC-YAW-DAMPER-C--YAWDAMPER",
+          "path": "evidence/src/yaw_damper.c",
+          "line": 4
+        }
+      ],
+      "status": "implemented",
       "parents": [
         "CAP-YAW-DAMPING"
       ]
@@ -18,7 +25,14 @@
       "units": [
         "FU-YAW-CONTROL"
       ],
-      "status": "orphan"
+      "code": [
+        {
+          "symbol": "CODE-EVIDENCE-SRC-YAW-DAMPER-C--YAWDAMPER",
+          "path": "evidence/src/yaw_damper.c",
+          "line": 4
+        }
+      ],
+      "status": "implemented"
     },
     {
       "id": "REQ-YD-SYS-001",
@@ -34,18 +48,16 @@
   ],
   "danglingLinks": null,
   "orphanRequirements": [
-    "REQ-YD-SYS-001",
-    "REQ-YD-HLR-001",
-    "REQ-YD-LLR-001"
+    "REQ-YD-SYS-001"
   ],
   "summary": {
     "requirements": 3,
-    "implemented": 0,
+    "implemented": 2,
     "tested": 0,
     "testLinked": 0,
     "passed": 0,
     "delegated": 0,
-    "orphan": 3,
+    "orphan": 1,
     "danglingLinks": 0,
     "gatedOnly": 0,
     "linksNeedReview": 0,

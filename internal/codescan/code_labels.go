@@ -410,18 +410,12 @@ func SanitizeSourcePath(in string) string {
 
 // TRLC-LINKS: REQ-EMG-003
 func LanguageFromPath(p string) string {
-	switch strings.ToLower(filepath.Ext(p)) {
-	case ".js", ".mjs", ".cjs":
-		return "javascript"
-	case ".go":
-		return "go"
-	case ".ts", ".tsx":
-		return "typescript"
-	case ".rs":
-		return "rust"
-	case ".py":
-		return "python"
-	default:
-		return ""
-	}
+	return publicationLanguages[strings.ToLower(filepath.Ext(p))]
+}
+
+// publicationLanguages maps a source file extension to the language a publication names.
+var publicationLanguages = map[string]string{
+	".js": "javascript", ".mjs": "javascript", ".cjs": "javascript", ".go": "go", ".ts": "typescript", ".tsx": "typescript",
+	".rs": "rust", ".py": "python", ".c": "c",
+	".h": "cpp", ".hh": "cpp", ".hpp": "cpp", ".hxx": "cpp", ".cc": "cpp", ".cpp": "cpp", ".cxx": "cpp",
 }

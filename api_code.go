@@ -51,7 +51,7 @@ func CodeDeclarationsOf(relPath string, src []byte) ([]CodeDeclaration, error) {
 // ENGMODEL-LINKS: FU-CODEMAP-INFERENCE, IF-GO-CODE-LOOKUP, DO-CODE-DECLARATIONS, FLOW-GO-LOOK-UP-CODE
 func FindCodeDefinitions(declarations []CodeDeclaration, fromPath, name string) []CodeDeclaration {
 	use := codeUse{path: fromPath, dir: path.Dir(fromPath), inTest: inTestOnlyCode(declarations, fromPath)}
-	use.language, _ = codemap.LanguageForPath(fromPath)
+	use.language, _ = codemap.DeclarationLanguageForPath(fromPath)
 	found := use.candidates(declarations, name)
 	sort.SliceStable(found, func(i, j int) bool { return found[i].before(found[j]) })
 	out := make([]CodeDeclaration, len(found))
