@@ -63,6 +63,25 @@ type Requirement struct {
 	// CAP-* or contract.assumptions AOU-*) this requirement exists to deliver
 	// or make true: the child half of an upward requirement trace.
 	Realizes []string `yaml:"realizes,omitempty"`
+	// Kind, ForEach, Deadline, Until, After and Evidence are the optional
+	// requirement kind fields (shared with feat/requirement-kinds). Kind is
+	// reaction (the default), invariant, bounded-response, liveness or
+	// relational.
+	Kind     string               `yaml:"kind,omitempty" json:"kind,omitempty"`
+	ForEach  string               `yaml:"forEach,omitempty" json:"forEach,omitempty"`
+	Deadline *RequirementDeadline `yaml:"deadline,omitempty" json:"deadline,omitempty"`
+	Until    string               `yaml:"until,omitempty" json:"until,omitempty"`
+	After    string               `yaml:"after,omitempty" json:"after,omitempty"`
+	Evidence []string             `yaml:"evidence,omitempty" json:"evidence,omitempty"`
+}
+
+// RequirementDeadline is the bound of a bounded-response requirement: the
+// response comes within Bound ticks of the machine variable Clock, counted in
+// the catalog term Unit (shared with feat/requirement-kinds).
+type RequirementDeadline struct {
+	Bound float64 `yaml:"bound" json:"bound"`
+	Unit  string  `yaml:"unit" json:"unit"`
+	Clock string  `yaml:"clock" json:"clock"`
 }
 
 // LintWaiver records an accepted EARS lint warning for one requirement, with

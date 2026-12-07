@@ -104,7 +104,27 @@ func runGenerate(args []string, stdout, stderr io.Writer) int {
 		fmt.Fprintln(stderr, "error:", err)
 		return exitFail
 	}
-	return writeModules(out, result, streams{stdout: stdout, stderr: stderr})
+	code = writeModules(out, result, streams{stdout: stdout, stderr: stderr})
+	printRequirementChecks(stdout, result.Requirements)
+	return code
+}
+
+// printRequirementChecks prints, for each requirement that uses a requirement
+// kind field, the checks generated for it or why there are none.
+//
+// TRLC-LINKS: REQ-EMG-285, REQ-EMG-290
+func printRequirementChecks(w io.Writer, checks []engmodel.QuintRequirementCheck) {
+	for _, c := range checks {
+		where := ""
+		if c.Machine != "" {
+			where = " in " + c.Machine
+		}
+		checked := ""
+		if len(c.Checks) > 0 {
+			checked = " [" + strings.Join(c.Checks, ", ") + "]"
+		}
+		fmt.Fprintf(w, "requirement %s (%s)%s%s: %s\n", c.Requirement, c.Kind, where, checked, c.Note)
+	}
 }
 
 // parseGenerateFlags parses the generate flags and resolves the model path and

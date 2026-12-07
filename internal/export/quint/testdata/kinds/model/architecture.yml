@@ -1,0 +1,11 @@
+schemaVersion: 3
+architecture:
+  functionalGroups:
+  - id: FG-FW
+    name: Firmware
+    prose: Firmware functions.
+  functionalUnits:
+  - id: FU-FW-AUDIO
+    group: FG-FW
+    name: Audio Firmware
+    prose: Processes audio blocks and loads updates.

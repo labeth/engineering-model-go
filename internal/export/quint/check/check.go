@@ -140,8 +140,11 @@ type StepResult struct {
 
 // InvariantResult is the verdict on one invariant.
 type InvariantResult struct {
-	Name         string      `json:"name"`
-	ID           string      `json:"id"`
+	Name string `json:"name"`
+	ID   string `json:"id"`
+	// Kind is empty for an authored invariant and names the generated check of
+	// a requirement kind otherwise (deadline, liveness).
+	Kind         string      `json:"kind,omitempty"`
 	Requirements []string    `json:"requirements,omitempty"`
 	Status       string      `json:"status"`
 	Run          *StepResult `json:"run,omitempty"`
@@ -173,9 +176,11 @@ type ModuleResult struct {
 	Drift      string            `json:"drift,omitempty"`
 	TypeErrors []string          `json:"typeErrors,omitempty"`
 	Invariants []InvariantResult `json:"invariants"`
-	Witnesses  []WitnessResult   `json:"witnesses"`
-	Warnings   []string          `json:"warnings"`
-	Errors     []string          `json:"errors,omitempty"`
+	// Temporal are the liveness properties; only verify mode checks them.
+	Temporal  []InvariantResult `json:"temporal,omitempty"`
+	Witnesses []WitnessResult   `json:"witnesses"`
+	Warnings  []string          `json:"warnings"`
+	Errors    []string          `json:"errors,omitempty"`
 }
 
 // Drift is one generated-module file that disagrees with a fresh generation.
@@ -192,6 +197,9 @@ type CheckReport struct {
 	GenerationErrors []string
 	Drift            []Drift
 	Modules          []ModuleResult
+	// Requirements say how the generation handled each requirement that uses
+	// a requirement kind field.
+	Requirements []quint.RequirementCheck
 	// ResultsPath and EvidencePath are the files written; empty when not written.
 	ResultsPath  string
 	EvidencePath string
@@ -301,6 +309,7 @@ func planCheck(opts CheckOptions, report *CheckReport) (plan plannedModules, pro
 		report.GenerationErrors = generationErrors(generated, genErr)
 		return plan, false, dropEvidence(opts, report)
 	}
+	report.Requirements = generated.Requirements
 	drifts, moduleDrift, err := compareWithCommitted(opts.OutDir, generated.Files)
 	if err != nil {
 		return plan, false, setupError(err, "read generated modules in %s", opts.OutDir)
@@ -665,8 +674,9 @@ func (c *checker) newModuleResult(file quint.File, path, drift string) ModuleRes
 		m.QntSha256 = sha256Hex(normalizeEOL(data))
 	}
 	for _, inv := range file.Invariants {
-		m.Invariants = append(m.Invariants, InvariantResult{Name: inv.Name, ID: inv.ID, Requirements: inv.Requirements})
+		m.Invariants = append(m.Invariants, InvariantResult{Name: inv.Name, ID: inv.ID, Kind: inv.Kind, Requirements: inv.Requirements})
 	}
+	m.Temporal = newTemporalResults(file)
 	return m
 }
 
@@ -678,29 +688,36 @@ func (m *ModuleResult) setAllStatus(status string) {
 	for i := range m.Invariants {
 		m.Invariants[i].Status = status
 	}
+	for i := range m.Temporal {
+		m.Temporal[i].Status = status
+	}
 }
 
 // runSteps runs the simulation and the verification the mode asks for.
 //
-// TRLC-LINKS: REQ-EMG-143, REQ-EMG-144
+// TRLC-LINKS: REQ-EMG-143, REQ-EMG-144, REQ-EMG-287
 func (c *checker) runSteps(m *ModuleResult, file quint.File, path string) error {
 	if c.running {
 		if err := c.runModule(m, file, path); err != nil {
 			return err
 		}
+		skipTemporalInRun(m)
 	}
-	if c.verifying {
-		return c.verifyModule(m, path)
+	if !c.verifying {
+		return nil
 	}
-	return nil
+	if err := c.verifyModule(m, path); err != nil {
+		return err
+	}
+	return c.verifyTemporal(m, path)
 }
 
 // finishModule derives the invariant and module statuses from the step
 // results. An error beats a violation, which beats a pass.
 //
-// TRLC-LINKS: REQ-EMG-145
+// TRLC-LINKS: REQ-EMG-145, REQ-EMG-287
 func finishModule(m *ModuleResult) {
-	status := StatusPass
+	status := finishTemporal(m)
 	for i := range m.Invariants {
 		inv := &m.Invariants[i]
 		inv.Status = worst(stepStatus(inv.Run), stepStatus(inv.Verify))

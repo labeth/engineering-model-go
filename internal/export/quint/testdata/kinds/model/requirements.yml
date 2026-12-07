@@ -1,0 +1,60 @@
+schemaVersion: 3
+lintRun:
+  id: quint-kinds-fixture-lint
+  mode: strict
+  commaAsAnd: true
+  catalogRef: ./catalog.yml
+requirements:
+- id: REQ-FW-001
+  text: When an audio block arrives, the firmware shall keep at most three blocks in each memory block.
+  kind: invariant
+  forEach: TERM-FW-MEMORY-BLOCK
+  appliesTo:
+  - FU-FW-AUDIO
+  - EVT-FW-BLOCK-ARRIVED
+  derived: true
+  derivedRationale: Top-level need of the fixture; no system model above it records a parent.
+- id: REQ-FW-002
+  text: When an audio block arrives, the firmware shall deliver the processed block within two sample periods.
+  kind: bounded-response
+  deadline: {bound: 2, unit: TERM-FW-SAMPLE-PERIOD, clock: cycles}
+  appliesTo:
+  - FU-FW-AUDIO
+  - EVT-FW-BLOCK-ARRIVED
+  derived: true
+  derivedRationale: Top-level need of the fixture; no system model above it records a parent.
+- id: REQ-FW-003
+  text: When an audio block arrives, the firmware shall deliver the processed block.
+  kind: liveness
+  appliesTo:
+  - FU-FW-AUDIO
+  - EVT-FW-BLOCK-ARRIVED
+  derived: true
+  derivedRationale: Top-level need of the fixture; no system model above it records a parent.
+- id: REQ-FW-004
+  text: When a patch is loaded, the firmware shall stay in update mode.
+  kind: invariant
+  after: EVT-FW-PATCH-LOADED
+  until: EVT-FW-IMAGE-VERIFIED
+  appliesTo:
+  - FU-FW-AUDIO
+  - EVT-FW-PATCH-LOADED
+  derived: true
+  derivedRationale: Top-level need of the fixture; no system model above it records a parent.
+- id: REQ-FW-005
+  text: When a patch is loaded, the firmware shall start the update.
+  until: EVT-FW-IMAGE-VERIFIED
+  appliesTo:
+  - FU-FW-AUDIO
+  - EVT-FW-PATCH-LOADED
+  derived: true
+  derivedRationale: Top-level need of the fixture; no system model above it records a parent.
+- id: REQ-FW-006
+  text: When the user requests a map file, the firmware shall write the same map file for the same inputs.
+  kind: relational
+  evidence: [test, translation-validation]
+  appliesTo:
+  - FU-FW-AUDIO
+  - EVT-FW-MAP-REQUESTED
+  derived: true
+  derivedRationale: Top-level need of the fixture; no system model above it records a parent.

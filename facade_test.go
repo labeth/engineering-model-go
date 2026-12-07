@@ -261,7 +261,8 @@ func facadePackages5() []implPackage {
 		{dir: filepath.Join("internal", "export", "quint"), rootName: map[string]string{
 			"Result": "QuintExportResult", "File": "QuintFile", "Invariant": "QuintInvariant",
 			"Generate": "GenerateQuint", "GenerateFromFile": "GenerateQuintFromFile",
-			"GeneratedHeader": "QuintGeneratedHeader",
+			"GeneratedHeader": "QuintGeneratedHeader", "RequirementCheck": "QuintRequirementCheck",
+			"CheckKindDeadline": "QuintCheckKindDeadline", "CheckKindLiveness": "QuintCheckKindLiveness",
 		}},
 		{dir: filepath.Join("internal", "health", "scan"), rootName: map[string]string{
 			"Options": "HealthScanOptions", "Scan": "ScanHealth", "ErrSetup": "ErrHealthSetup",

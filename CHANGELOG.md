@@ -6,6 +6,21 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- **Quint checks for the requirement kinds (issue #36, REQ-EMG-285 to REQ-EMG-291).** `engquint` generates a check for
+  each requirement kind (the fields come with the core change of the requirement kinds; docs/requirement-kinds.md):
+  `kind: invariant` is checked by the `inv_` val of the machine invariant that lists it; `kind: bounded-response` adds
+  the clock its `deadline.clock` names (a step counter when the machine has no such variable), a deadline monitor
+  `dl_<req>` and the check `deadline_<req>`, run and verified like an invariant; `kind: liveness` becomes the temporal
+  property `live_<req>` under weak fairness of `step`, which `engquint check` verifies with `quint verify
+  --backend=tlc` (TLC from the jar of the pinned Apalache distribution, no download; Apalache cannot check fairness)
+  and reports as `not checked in run mode` in run mode; `forEach` quantifies the checks over its catalog set;
+  `until` and `after` add the scope history `sc_<req>`, and the requirement's invariants hold inside the scope only;
+  `kind: relational` generates no Quint and is reported as such. `engquint generate` and `engquint check` print what
+  covers each such requirement (`QuintRequirementCheck`). A model whose requirements use none of these fields
+  generates byte-identical modules.
+
 ## [0.15.1] — 2026-12-04: deferral fixes
 
 ### Model

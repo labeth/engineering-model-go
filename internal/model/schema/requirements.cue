@@ -28,6 +28,19 @@ package model
 	appliesTo?:            #StringList
 	lintWaivers?: [...#LintWaiver]
 	realizes?:    #StringList
+	// The requirement kind fields (shared with feat/requirement-kinds).
+	kind?:     "reaction" | "invariant" | "bounded-response" | "liveness" | "relational"
+	forEach?:  string & !=""
+	deadline?: #RequirementDeadline
+	until?:    string & !=""
+	after?:    string & !=""
+	evidence?: [...("test" | "translation-validation" | "analysis")]
+}
+
+#RequirementDeadline: {
+	bound: number & >0
+	unit:  string & !=""
+	clock: string & !=""
 }
 
 #LintWaiver: {
