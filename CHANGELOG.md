@@ -20,6 +20,21 @@ semantic versioning.
   `kind: relational` generates no Quint and is reported as such. `engquint generate` and `engquint check` print what
   covers each such requirement (`QuintRequirementCheck`). A model whose requirements use none of these fields
   generates byte-identical modules.
+- **C and C++ trace markers (REQ-EMG-010).** The code scan reads `.c` with the C grammar and `.h`, `.hh`, `.hpp`,
+  `.hxx`, `.cc`, `.cpp`, `.cxx` with the C++ grammar: `TRLC-LINKS`, `ENGMODEL-LINKS`, `TRACE-ID`, `TRACE-PART-OF` and
+  `ENGMODEL-OWNER-UNIT` in `//` and `/* */` comments attach to the following function definition (`Class::method`,
+  templates, in-class members, operators, destructors) or named class/struct/union/enum. Function definitions with a
+  body require `TRLC-LINKS` like the functions of the other languages; files under `tests/` are test-only and
+  file-level verification sources. Syntax the grammar cannot read outside a function body (macros, compiler
+  extensions) is the warning `code.parse_error` at its line. Declarations carry the language `c` or `cpp` (`DeclarationLanguageForPath`). `enghealth` does
+  not read C or C++ (`LanguageForPath` is unchanged).
+
+### Fixed
+
+- A marker in a one-line block comment (`/* TRLC-LINKS: REQ-X-1 */`) no longer keeps the closing `*/` in its last value.
+- A `TRLC-LINKS` value may have several segments before its number (`REQ-YD-HLR-001`), as model requirement ids and
+  the verification scan already allow; before, the code scan reported it as `code.invalid_trlc_link`. The C source
+  of the DAL-C example is now scanned and links its two requirements this way.
 
 ## [0.15.1] — 2026-12-04: deferral fixes
 

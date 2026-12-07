@@ -3474,6 +3474,14 @@
     "path": "\u003croot\u003e/examples/dal-c-flight-control-sample"
    },
    {
+    "code": "code.event_unlinked",
+    "severity": "warning",
+    "message": "event EVT-YAW-RATE-RECEIVED is named by no ENGMODEL-OWNER-UNIT or ENGMODEL-LINKS marker in scanned non-test source",
+    "path": "authoredArchitecture.events[0]",
+    "requiredFrom": "operational",
+    "remedy": "run the ef-code-linking skill (engineering-flow) to name the element in an ENGMODEL-LINKS marker above the declaration that realizes it, or in the ENGMODEL-OWNER-UNIT marker of its file; when it is deliberately not implemented here, run the ef-tier-up skill (engineering-flow) to record an accepted decision and list the element in codeCoverage.exempt of engmod.yml"
+   },
+   {
     "code": "behavior.event_unlinked",
     "severity": "warning",
     "message": "event \"EVT-YAW-RATE-RECEIVED\" of machine \"SM-YAW-CONTROL\" lists no requirement; list the REQ-* it realizes in requirements",
@@ -3490,12 +3498,28 @@
     "remedy": "name the data type sent over the interface: declare the data object (DO-*) in architecture dataObjects and list it in dataRefs, dataIn or dataOut of a flow step whose interfaceRef is the interface (run the ef-behavior skill (engineering-flow) to model the flow); an interface nothing is sent over is removed"
    },
    {
+    "code": "code.interface_unlinked",
+    "severity": "warning",
+    "message": "software interface IF-YAW-RATE is named by no ENGMODEL-OWNER-UNIT or ENGMODEL-LINKS marker in scanned non-test source",
+    "path": "authoredArchitecture.interfaces[0]",
+    "requiredFrom": "product",
+    "remedy": "run the ef-code-linking skill (engineering-flow) to name the element in an ENGMODEL-LINKS marker above the declaration that realizes it, or in the ENGMODEL-OWNER-UNIT marker of its file; when it is deliberately not implemented here, run the ef-tier-up skill (engineering-flow) to record an accepted decision and list the element in codeCoverage.exempt of engmod.yml"
+   },
+   {
     "code": "architecture.interface_without_data",
     "severity": "warning",
     "message": "interface IF-RUDDER-COMMAND has no data object sent over it: no flow step with interfaceRef IF-RUDDER-COMMAND lists a data object in dataRefs, dataIn or dataOut; name the data type sent over the interface",
     "path": "authoredArchitecture.interfaces[1]",
     "requiredFrom": "product",
     "remedy": "name the data type sent over the interface: declare the data object (DO-*) in architecture dataObjects and list it in dataRefs, dataIn or dataOut of a flow step whose interfaceRef is the interface (run the ef-behavior skill (engineering-flow) to model the flow); an interface nothing is sent over is removed"
+   },
+   {
+    "code": "code.interface_unlinked",
+    "severity": "warning",
+    "message": "software interface IF-RUDDER-COMMAND is named by no ENGMODEL-OWNER-UNIT or ENGMODEL-LINKS marker in scanned non-test source",
+    "path": "authoredArchitecture.interfaces[1]",
+    "requiredFrom": "product",
+    "remedy": "run the ef-code-linking skill (engineering-flow) to name the element in an ENGMODEL-LINKS marker above the declaration that realizes it, or in the ENGMODEL-OWNER-UNIT marker of its file; when it is deliberately not implemented here, run the ef-tier-up skill (engineering-flow) to record an accepted decision and list the element in codeCoverage.exempt of engmod.yml"
    },
    {
     "code": "behavior.machine_unverified",
@@ -3506,12 +3530,28 @@
     "remedy": "run the ef-formal-behavior skill (engineering-flow) to add a machine invariant and run engquint check, so each invariant has a current formal result"
    },
    {
+    "code": "code.state_unlinked",
+    "severity": "warning",
+    "message": "machine state STATE-OPERATIONAL is named by no ENGMODEL-OWNER-UNIT or ENGMODEL-LINKS marker in scanned non-test source",
+    "path": "authoredArchitecture.machines[0].states[0]",
+    "requiredFrom": "operational",
+    "remedy": "run the ef-code-linking skill (engineering-flow) to name the element in an ENGMODEL-LINKS marker above the declaration that realizes it, or in the ENGMODEL-OWNER-UNIT marker of its file; when it is deliberately not implemented here, run the ef-tier-up skill (engineering-flow) to record an accepted decision and list the element in codeCoverage.exempt of engmod.yml"
+   },
+   {
     "code": "behavior.state_unlinked",
     "severity": "warning",
     "message": "state \"STATE-OPERATIONAL\" of machine \"SM-YAW-CONTROL\" lists no requirement; list the REQ-* it realizes in requirements",
     "path": "authoredArchitecture.machines[0].states[0].requirements",
     "requiredFrom": "operational",
     "remedy": "run the ef-behavior skill (engineering-flow) to list the requirements the state, transition or event realizes in its requirements field, or to model the behavior the requirement asks for"
+   },
+   {
+    "code": "code.transition_unlinked",
+    "severity": "warning",
+    "message": "machine transition TR-YAW-SAMPLE is named by no ENGMODEL-OWNER-UNIT or ENGMODEL-LINKS marker in scanned non-test source",
+    "path": "authoredArchitecture.machines[0].transitions[0]",
+    "requiredFrom": "operational",
+    "remedy": "run the ef-code-linking skill (engineering-flow) to name the element in an ENGMODEL-LINKS marker above the declaration that realizes it, or in the ENGMODEL-OWNER-UNIT marker of its file; when it is deliberately not implemented here, run the ef-tier-up skill (engineering-flow) to record an accepted decision and list the element in codeCoverage.exempt of engmod.yml"
    },
    {
     "code": "behavior.transition_unlinked",
@@ -3554,20 +3594,6 @@
     "remedy": "run the ef-behavior skill (engineering-flow) to model the requirement as a state, transition or event of a machine, or add an invariant that lists it in requirements, or name the element in the requirement's appliesTo"
    },
    {
-    "code": "requirement.orphan",
-    "severity": "warning",
-    "message": "requirement REQ-YD-HLR-001 is traced by no code or verification",
-    "path": "requirements[REQ-YD-HLR-001]",
-    "requiredFrom": "product"
-   },
-   {
-    "code": "requirement.orphan",
-    "severity": "warning",
-    "message": "requirement REQ-YD-LLR-001 is traced by no code or verification",
-    "path": "requirements[REQ-YD-LLR-001]",
-    "requiredFrom": "product"
-   },
-   {
     "code": "behavior.requirement_unmodeled",
     "severity": "warning",
     "message": "event-driven requirement REQ-YD-SYS-001 is modeled by no machine: no invariant lists it and its appliesTo names no machine, state, transition, event or flow",
@@ -3591,6 +3617,30 @@
     "path": "\u003croot\u003e/examples/dal-c-flight-control-sample"
    },
    {
+    "code": "code.event_unlinked",
+    "severity": "warning",
+    "message": "event EVT-YAW-RATE-RECEIVED is named by no ENGMODEL-OWNER-UNIT or ENGMODEL-LINKS marker in scanned non-test source",
+    "path": "authoredArchitecture.events[0]",
+    "requiredFrom": "operational",
+    "remedy": "run the ef-code-linking skill (engineering-flow) to name the element in an ENGMODEL-LINKS marker above the declaration that realizes it, or in the ENGMODEL-OWNER-UNIT marker of its file; when it is deliberately not implemented here, run the ef-tier-up skill (engineering-flow) to record an accepted decision and list the element in codeCoverage.exempt of engmod.yml"
+   },
+   {
+    "code": "code.interface_unlinked",
+    "severity": "warning",
+    "message": "software interface IF-YAW-RATE is named by no ENGMODEL-OWNER-UNIT or ENGMODEL-LINKS marker in scanned non-test source",
+    "path": "authoredArchitecture.interfaces[0]",
+    "requiredFrom": "product",
+    "remedy": "run the ef-code-linking skill (engineering-flow) to name the element in an ENGMODEL-LINKS marker above the declaration that realizes it, or in the ENGMODEL-OWNER-UNIT marker of its file; when it is deliberately not implemented here, run the ef-tier-up skill (engineering-flow) to record an accepted decision and list the element in codeCoverage.exempt of engmod.yml"
+   },
+   {
+    "code": "code.interface_unlinked",
+    "severity": "warning",
+    "message": "software interface IF-RUDDER-COMMAND is named by no ENGMODEL-OWNER-UNIT or ENGMODEL-LINKS marker in scanned non-test source",
+    "path": "authoredArchitecture.interfaces[1]",
+    "requiredFrom": "product",
+    "remedy": "run the ef-code-linking skill (engineering-flow) to name the element in an ENGMODEL-LINKS marker above the declaration that realizes it, or in the ENGMODEL-OWNER-UNIT marker of its file; when it is deliberately not implemented here, run the ef-tier-up skill (engineering-flow) to record an accepted decision and list the element in codeCoverage.exempt of engmod.yml"
+   },
+   {
     "code": "behavior.machine_unverified",
     "severity": "warning",
     "message": "machine SM-YAW-CONTROL has no invariant, so no formal check states what it must always satisfy; add an invariant that lists the requirement it protects",
@@ -3599,18 +3649,20 @@
     "remedy": "run the ef-formal-behavior skill (engineering-flow) to add a machine invariant and run engquint check, so each invariant has a current formal result"
    },
    {
-    "code": "requirement.orphan",
+    "code": "code.state_unlinked",
     "severity": "warning",
-    "message": "requirement REQ-YD-HLR-001 is traced by no code or verification",
-    "path": "requirements[REQ-YD-HLR-001]",
-    "requiredFrom": "product"
+    "message": "machine state STATE-OPERATIONAL is named by no ENGMODEL-OWNER-UNIT or ENGMODEL-LINKS marker in scanned non-test source",
+    "path": "authoredArchitecture.machines[0].states[0]",
+    "requiredFrom": "operational",
+    "remedy": "run the ef-code-linking skill (engineering-flow) to name the element in an ENGMODEL-LINKS marker above the declaration that realizes it, or in the ENGMODEL-OWNER-UNIT marker of its file; when it is deliberately not implemented here, run the ef-tier-up skill (engineering-flow) to record an accepted decision and list the element in codeCoverage.exempt of engmod.yml"
    },
    {
-    "code": "requirement.orphan",
+    "code": "code.transition_unlinked",
     "severity": "warning",
-    "message": "requirement REQ-YD-LLR-001 is traced by no code or verification",
-    "path": "requirements[REQ-YD-LLR-001]",
-    "requiredFrom": "product"
+    "message": "machine transition TR-YAW-SAMPLE is named by no ENGMODEL-OWNER-UNIT or ENGMODEL-LINKS marker in scanned non-test source",
+    "path": "authoredArchitecture.machines[0].transitions[0]",
+    "requiredFrom": "operational",
+    "remedy": "run the ef-code-linking skill (engineering-flow) to name the element in an ENGMODEL-LINKS marker above the declaration that realizes it, or in the ENGMODEL-OWNER-UNIT marker of its file; when it is deliberately not implemented here, run the ef-tier-up skill (engineering-flow) to record an accepted decision and list the element in codeCoverage.exempt of engmod.yml"
    },
    {
     "code": "requirement.orphan",
@@ -3620,9 +3672,9 @@
     "requiredFrom": "product"
    }
   ],
-  "document": "176da3c71f328767a5535b6de86bafebdd7291459e3d293a03cfc2b18269787e",
+  "document": "3c57252e3738d77f51739fb9ffb0ad2b456525dc4b8adf1e404e918d7d714245",
   "decisions": "2da9836405fd734749efc70432dab496b9d14617e8ee95f238734768bbafc173",
-  "matrix": "99fc347dd764c846aae018cc7a3a1d33ac08a4856849be4de1441196e5ddc16f"
+  "matrix": "0ce17dc0c2abf9e847ba927cd2387dfe5c1cd64732af189d4c88796c01a55332"
  },
  "examples/payments-engineering-sample/engmod.yml": {
   "tier": "mvp",
