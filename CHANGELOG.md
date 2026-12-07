@@ -11,7 +11,8 @@ semantic versioning.
 - **`engtrace`, `engview` and the exporters validate the model composed, as `engdoc` does (REQ-EMG-065,
   REQ-EMG-066).** The validation gate of `engtrace`, `engair`, `englobster`, `engquint` and `engtrlc`
   (`exportgate.ValidationGate`) and the view generation of `engview` validated the bundle without its dependencies,
-  so a reference to a published dependency element (`sdk::IF-SDK-HAL` in a relationship or a flow step) was a
+  so a reference to a published dependency element (`sdk::IF-SDK-HAL` in a relationship such as `depends_on` or
+  a flow step, also through a workspace replacement) was a
   `model.broken_reference` and `engtrace` exited 1 before writing the matrix, while `engdoc` accepted the same model.
   They now resolve the composition and validate against the dependencies' published entities
   (`composition.ValidateComposed`, moved out of the AsciiDoc generator); an unpublished reference is reported once,
