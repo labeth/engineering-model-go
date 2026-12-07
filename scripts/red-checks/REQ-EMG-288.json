@@ -1,0 +1,12 @@
+{
+  "requirement": "REQ-EMG-288",
+  "checks": [
+    {
+      "file": "internal/export/quint/monitors.go",
+      "find": "if p == nil || p.req.ForEach == \"\" {",
+      "replace": "if p == nil || p.req.ForEach != \"-\" {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/export/quint/...", "./cmd/engquint/", "-run", "Kinds|Invariant|Bounded|Liveness|ForEach|Until|Scope|Relational|Unknown|Default|Deadline|Requirement"],
+      "expected": { "verdict": "RED", "assertion": "TestGoldenModuleOfKindsFixture" }
+    }
+  ]
+}

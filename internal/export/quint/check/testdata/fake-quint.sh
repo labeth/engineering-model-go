@@ -4,7 +4,7 @@
 # prove that engquint passes them. Behavior is selected by environment:
 #   FAKE_QUINT_LOG          append one line per invocation (args and environment)
 #   FAKE_QUINT_VERSION      output of --version (default 0.33.1)
-#   FAKE_QUINT_VIOLATE      invariant val name that is violated (run and verify)
+#   FAKE_QUINT_VIOLATE      invariant or temporal val name that is violated (run and verify)
 #   FAKE_QUINT_RUNTIME_ERR  invariant val name whose run fails with QNT502
 #   FAKE_QUINT_TRACE_MAX    "max=" of the trace length statistics (default 7)
 #   FAKE_QUINT_WIT_ZERO     witness val name witnessed in 0 traces
@@ -17,7 +17,7 @@ if [ "$cmd" = "--version" ]; then
   exit 0
 fi
 
-backend= main= seed= samples= steps= inv= itf= out= endpoint= config= wits= file=
+backend= main= seed= samples= steps= inv= itf= out= endpoint= config= wits= file= temporal=
 in_wits=
 for a in "$@"; do
   case "$a" in
@@ -28,6 +28,7 @@ for a in "$@"; do
     --max-samples=*) samples="${a#--max-samples=}"; in_wits= ;;
     --max-steps=*) steps="${a#--max-steps=}"; in_wits= ;;
     --invariant=*) inv="${a#--invariant=}"; in_wits= ;;
+    --temporal=*) temporal="${a#--temporal=}"; in_wits= ;;
     --out-itf=*) itf="${a#--out-itf=}"; in_wits= ;;
     --out=*) out="${a#--out=}"; in_wits= ;;
     --server-endpoint=*) endpoint="${a#--server-endpoint=}"; in_wits= ;;
@@ -39,7 +40,7 @@ for a in "$@"; do
 done
 
 if [ -n "$FAKE_QUINT_LOG" ]; then
-  echo "$cmd file=$file backend=$backend main=$main seed=$seed samples=$samples steps=$steps inv=$inv wits=[${wits# }] endpoint=$endpoint config=$config QUINT_HOME=$QUINT_HOME NO_PROXY=$NO_PROXY no_proxy=$no_proxy TMPDIR=$TMPDIR PWD=$PWD" >> "$FAKE_QUINT_LOG"
+  echo "$cmd file=$file backend=$backend main=$main seed=$seed samples=$samples steps=$steps inv=$inv wits=[${wits# }] endpoint=$endpoint config=$config QUINT_HOME=$QUINT_HOME NO_PROXY=$NO_PROXY no_proxy=$no_proxy TMPDIR=$TMPDIR PWD=$PWD temporal=$temporal" >> "$FAKE_QUINT_LOG"
 fi
 
 write_itf() {
@@ -98,6 +99,30 @@ case "$cmd" in
     exit 0
     ;;
   verify)
+    if [ "$backend" = "tlc" ]; then
+      # TLC checks the temporal properties: no Apalache server, no ITF file.
+      if [ -z "$temporal" ] || [ -n "$inv" ] || [ -n "$endpoint" ] || [ -z "$QUINT_HOME" ] || [ "$TMPDIR" != "$PWD" ]; then
+        echo "FAKE QUINT: a TLC verify needs --temporal, QUINT_HOME and TMPDIR equal to the working directory and no invariant or server" >&2
+        exit 99
+      fi
+      if [ "$temporal" = "$FAKE_QUINT_VIOLATE" ]; then
+        echo "Error: Temporal property q_temporalProps was violated."
+        echo "State 1: <Initial predicate>"
+        echo '/\ lastTransition = "init"'
+        i=2
+        for tr in ${FAKE_QUINT_SEQUENCE:-TR-A TR-B TR-C}; do
+          echo "State $i: <$tr>"
+          echo "/\\ lastTransition = \"$tr\""
+          i=$((i + 1))
+        done
+        echo "State $i: Stuttering"
+        echo "[violation] Found an issue (762ms)."
+        echo "error: found a counterexample" >&2
+        exit 1
+      fi
+      echo "[ok] No violation found (1006ms)."
+      exit 0
+    fi
     case "$endpoint" in
       localhost:[0-9]*) ;;
       *) echo "FAKE QUINT: verify without --server-endpoint=localhost:<port>" >&2; exit 99 ;;

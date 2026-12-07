@@ -29,6 +29,18 @@ semantic versioning.
   left out when the requirement does not write it. Go API: `engmodel.RequirementDeadline`, `engmodel.RequirementKindOf` and the
   `RequirementKind*` and `RequirementEvidence*` constants; `internal/model` adds `ResolveMachineVariable` for the Quint
   generator.
+- **Quint checks for the requirement kinds (issue #36, REQ-EMG-285 to REQ-EMG-291).** `engquint` generates a check for
+  each requirement kind (the fields come with the core change of the requirement kinds; docs/requirement-kinds.md):
+  `kind: invariant` is checked by the `inv_` val of the machine invariant that lists it; `kind: bounded-response` adds
+  the clock its `deadline.clock` names (a step counter when the machine has no such variable), a deadline monitor
+  `dl_<req>` and the check `deadline_<req>`, run and verified like an invariant; `kind: liveness` becomes the temporal
+  property `live_<req>` under weak fairness of `step`, which `engquint check` verifies with `quint verify
+  --backend=tlc` (TLC from the jar of the pinned Apalache distribution, no download; Apalache cannot check fairness)
+  and reports as `not checked in run mode` in run mode; `forEach` quantifies the checks over its catalog set;
+  `until` and `after` add the scope history `sc_<req>`, and the requirement's invariants hold inside the scope only;
+  `kind: relational` generates no Quint and is reported as such. `engquint generate` and `engquint check` print what
+  covers each such requirement (`QuintRequirementCheck`). A model whose requirements use none of these fields
+  generates byte-identical modules.
 - **C and C++ trace markers (REQ-EMG-010).** The code scan reads `.c` with the C grammar and `.h`, `.hh`, `.hpp`,
   `.hxx`, `.cc`, `.cpp`, `.cxx` with the C++ grammar: `TRLC-LINKS`, `ENGMODEL-LINKS`, `TRACE-ID`, `TRACE-PART-OF` and
   `ENGMODEL-OWNER-UNIT` in `//` and `/* */` comments attach to the following function definition (`Class::method`,

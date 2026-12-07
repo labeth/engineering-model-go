@@ -7,7 +7,8 @@
 # evidence REQ-EMG-252 to REQ-EMG-260 (ADR-EMG-252), of the code index of the facade LoadBundle (REQ-EMG-262) and of the
 # stale exception rows at product (REQ-EMG-161, REQ-EMG-176 and REQ-EMG-188, ADR-EMG-263) and of the process and method
 # documents REQ-EMG-263 to REQ-EMG-274 (ADR-EMG-264), of the POA&M defers compared as sets of findings (REQ-EMG-223) and
-# of the requirement kinds REQ-EMG-275 to REQ-EMG-279 (ADR-EMG-275).
+# of the requirement kinds REQ-EMG-275 to REQ-EMG-279 (ADR-EMG-275) and of their Quint checks
+# REQ-EMG-285 to REQ-EMG-291.
 #
 # Every file here is a list of mutations of the engine's own source for red-check.mjs of engineering-flow: the
 # requirement the mutation is evidence for, the file, the text to find and the text to put in its place. A mutation is
@@ -59,6 +60,8 @@ check acceptance-fixes-validate.json ./internal/validate -run 'TestAcceptanceRec
 check acceptance-fixes-mcp.json ./internal/mcp -run 'TestModelPatchNeverRecordsAnAcceptance|TestModelPatchRefusesAcceptingValuesOnAnyEntity'
 check published-composition.json ./internal/composition -run 'TestPublished|TestWorkspaceReplacementSymlinkedDocumentIsConfined|TestWorkspaceReplacementIsLoadedStrictly|TestDependencyDocumentThatCannotBeCheckedIsNotLoaded'
 check confinement-model.json ./internal/model -run 'TestDocumentFilesAreReadOnlyInsideTheModel|TestDirMatcherReportsUnreadableMatches'
+# REQ-EMG-285 to REQ-EMG-291: the Quint checks of the requirement kinds (issue #36).
+check requirement-kinds-quint.json ./internal/export/quint/... ./cmd/engquint/ -run 'Kinds|Invariant|Bounded|Liveness|ForEach|Until|Scope|Relational|Unknown|Default|Deadline|Requirement'
 check gitmodel-hardening.json ./internal/gitmodel -run 'TestGitCallsAreHardened|TestExtractTarSkipsGitSegments|TestModelAtRefReadsCommittedBlobs'
 # REQ-EMG-246 and REQ-EMG-249: the entries that name a rule are staged, and Bundle reports a rule in rollout at its maturity.
 check staged-defers.json ./internal/validate -run 'TestUnscopedDefersNameNoFinding|TestPatternDefersAreStagedAtWarn|TestExactDefersOfDeferrableCodesAreAccepted|TestEnforceNewDefersOnlyExactEntries|TestBundleReportsRulesInRolloutAtTheirMaturity|TestAcceptedTierAndInformationClassDecisionsNeedAcceptedBy|TestEngineRolloutsFollowTheReleaseConvention'

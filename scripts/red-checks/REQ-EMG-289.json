@@ -1,0 +1,12 @@
+{
+  "requirement": "REQ-EMG-289",
+  "checks": [
+    {
+      "file": "internal/export/quint/monitors.go",
+      "find": "case p.closes[t.ID]:",
+      "replace": "case p.closes[t.ID] && p.opens[t.ID]:",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/export/quint/...", "./cmd/engquint/", "-run", "Kinds|Invariant|Bounded|Liveness|ForEach|Until|Scope|Relational|Unknown|Default|Deadline|Requirement"],
+      "expected": { "verdict": "RED", "assertion": "TestGoldenModuleOfKindsFixture" }
+    }
+  ]
+}

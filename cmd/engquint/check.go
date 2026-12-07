@@ -158,6 +158,7 @@ func printChecked(stdout io.Writer, report check.CheckReport) {
 	for _, m := range report.Modules {
 		printModule(stdout, m)
 	}
+	printRequirementChecks(stdout, report.Requirements)
 	if report.Failed() {
 		fmt.Fprintln(stdout, "result: FAIL")
 	} else {
@@ -203,11 +204,11 @@ func printModule(w io.Writer, m check.ModuleResult) {
 	printMessages(w, "type error", m.TypeErrors)
 	printMessages(w, "error", m.Errors)
 	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
-	for _, inv := range m.Invariants {
+	for _, inv := range append(append([]check.InvariantResult(nil), m.Invariants...), m.Temporal...) {
 		fmt.Fprintf(tw, "  %s\t%s\t%s\n", inv.ID, strings.Join(inv.Requirements, ", "), stepColumns(inv))
 	}
 	tw.Flush()
-	for _, inv := range m.Invariants {
+	for _, inv := range append(append([]check.InvariantResult(nil), m.Invariants...), m.Temporal...) {
 		printStepProblems(w, inv)
 	}
 	printMessages(w, "warning", m.Warnings)
@@ -263,7 +264,9 @@ func stepColumns(inv check.InvariantResult) string {
 		return inv.Status
 	}
 	var cols []string
-	if inv.Run != nil {
+	if inv.Run != nil && inv.Run.Status == check.StatusNotChecked {
+		cols = append(cols, "run: "+check.NotCheckedInRunMode)
+	} else if inv.Run != nil {
 		cols = append(cols, "run: "+inv.Run.Status)
 	}
 	if inv.Verify != nil {

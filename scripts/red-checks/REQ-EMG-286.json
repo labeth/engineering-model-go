@@ -1,0 +1,12 @@
+{
+  "requirement": "REQ-EMG-286",
+  "checks": [
+    {
+      "file": "internal/export/quint/monitors.go",
+      "find": "return p.closes[t.ID] || p.responses[t.ID] || p.states[t.To]",
+      "replace": "return p.closes[t.ID]",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/export/quint/...", "./cmd/engquint/", "-run", "Kinds|Invariant|Bounded|Liveness|ForEach|Until|Scope|Relational|Unknown|Default|Deadline|Requirement"],
+      "expected": { "verdict": "RED", "assertion": "TestGoldenModuleOfKindsFixture" }
+    }
+  ]
+}

@@ -2993,7 +2993,8 @@ decisions:
   date: 2026-12-07
   context: |-
     REQ-EMG-275 to REQ-EMG-279 (the requirement kind fields, their rules, the invariant and relational cases of
-    behavior.requirement_unmodeled, the architecture document and trace matrix and the MCP tools, ADR-EMG-275) are new. A
+    behavior.requirement_unmodeled, the architecture document and trace matrix and the MCP tools, ADR-EMG-275) are new. The
+    same item also defers REQ-EMG-285 to REQ-EMG-291, the Quint checks of the requirement kinds (issue #36). A
     requirement is never verified without a person's review; an AI review does not count as one. At the operational tier a
     requirement that is not verified is lifecycle.requirement_unverified, an error, so the model check fails unless a POA&M item
     defers it. The new item POAM-HUMAN-REVIEW-2026-12-07 grows the deferred set against the base revision, which enghealth check

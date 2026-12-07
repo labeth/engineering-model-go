@@ -328,7 +328,7 @@ assurance:
     responsibleRole: ACT-ARCHITECTURE-AUTHOR
     artifacts:
     - path: model/requirements.yml
-      description: 'Human review debt of the requirement kinds (ADR-EMG-275): 5 requirements implemented with linked tests and RED checks of their mutations, reviewed by AI agents only. Requirements: REQ-EMG-275 to REQ-EMG-279.'
+      description: 'Human review debt of the requirement kinds (ADR-EMG-275) and their Quint checks (issue #36): 12 requirements implemented with linked tests and RED checks of their mutations, reviewed by AI agents only. Requirements: REQ-EMG-275 to REQ-EMG-279 and REQ-EMG-285 to REQ-EMG-291.'
     defers:
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-275
@@ -340,6 +340,20 @@ assurance:
       ref: REQ-EMG-278
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-279
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-285
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-286
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-287
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-288
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-289
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-290
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-291
   - id: POAM-TIER-OPERATIONAL-01
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational

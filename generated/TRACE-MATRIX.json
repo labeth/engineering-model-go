@@ -46890,32 +46890,32 @@
         {
           "symbol": "CODE-API-QUINT-GO--GENERATEQUINT",
           "path": "api_quint.go",
-          "line": 32
+          "line": 43
         },
         {
           "symbol": "CODE-API-QUINT-GO--GENERATEQUINTFROMFILE",
           "path": "api_quint.go",
-          "line": 41
+          "line": 52
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--GATEMODEL",
           "path": "cmd/engquint/main.go",
-          "line": 148
+          "line": 168
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--PARSEGENERATEFLAGS",
           "path": "cmd/engquint/main.go",
-          "line": 115
+          "line": 135
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--PRINTDIAGNOSTICS",
           "path": "cmd/engquint/main.go",
-          "line": 293
+          "line": 313
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--REMOVESTALEREPORT",
           "path": "cmd/engquint/main.go",
-          "line": 207
+          "line": 227
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--RUNGENERATE",
@@ -46925,12 +46925,12 @@
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--WRITEFILES",
           "path": "cmd/engquint/main.go",
-          "line": 182
+          "line": 202
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--WRITEMODULES",
           "path": "cmd/engquint/main.go",
-          "line": 171
+          "line": 191
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-EXPR-GO--BOOLEAN",
@@ -47065,192 +47065,192 @@
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--ADD",
           "path": "internal/export/quint/quint_export.go",
-          "line": 107
+          "line": 122
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--AT",
           "path": "internal/export/quint/quint_export.go",
-          "line": 144
+          "line": 163
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--BUILDACTION",
           "path": "internal/export/quint/quint_export.go",
-          "line": 439
+          "line": 476
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--BUILDINVARIANTS",
           "path": "internal/export/quint/quint_export.go",
-          "line": 522
+          "line": 562
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--BUILDTRANSITIONS",
           "path": "internal/export/quint/quint_export.go",
-          "line": 404
+          "line": 441
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--CLAIM",
           "path": "internal/export/quint/quint_export.go",
-          "line": 234
+          "line": 265
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--COUNTERRORS",
           "path": "internal/export/quint/quint_export.go",
-          "line": 125
+          "line": 144
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--DECLARESTATE",
           "path": "internal/export/quint/quint_export.go",
-          "line": 373
+          "line": 410
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--DECLARESTATES",
           "path": "internal/export/quint/quint_export.go",
-          "line": 356
+          "line": 393
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--DECLAREVARIABLE",
           "path": "internal/export/quint/quint_export.go",
-          "line": 315
+          "line": 352
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--DECLAREVARIABLES",
           "path": "internal/export/quint/quint_export.go",
-          "line": 306
+          "line": 343
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--EFFECTASSIGNMENTS",
           "path": "internal/export/quint/quint_export.go",
-          "line": 486
+          "line": 526
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--ERRORDIAGNOSTIC",
           "path": "internal/export/quint/quint_export.go",
-          "line": 149
+          "line": 168
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--FAIL",
           "path": "internal/export/quint/quint_export.go",
-          "line": 216
+          "line": 247
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--FAILPROBLEM",
           "path": "internal/export/quint/quint_export.go",
-          "line": 223
+          "line": 254
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--GENERATE",
           "path": "internal/export/quint/quint_export.go",
-          "line": 82
+          "line": 92
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--GENERATEFROMFILE",
           "path": "internal/export/quint/quint_export.go",
-          "line": 65
+          "line": 75
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--GENERATEMACHINE",
           "path": "internal/export/quint/quint_export.go",
-          "line": 247
+          "line": 278
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--GUARDLINES",
           "path": "internal/export/quint/quint_export.go",
-          "line": 464
+          "line": 504
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--INITIALLITERAL",
           "path": "internal/export/quint/quint_export.go",
-          "line": 711
+          "line": 768
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--INTEGERINITIAL",
           "path": "internal/export/quint/quint_export.go",
-          "line": 736
+          "line": 793
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--INVARIANTCOMMENT",
           "path": "internal/export/quint/quint_export.go",
-          "line": 563
+          "line": 604
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--INVARIANTTEXT",
           "path": "internal/export/quint/quint_export.go",
-          "line": 545
+          "line": 586
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--LINE",
           "path": "internal/export/quint/quint_export.go",
-          "line": 583
+          "line": 624
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--MODULENAME",
           "path": "internal/export/quint/quint_export.go",
-          "line": 276
+          "line": 313
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--NEWNAMESPACE",
           "path": "internal/export/quint/quint_export.go",
-          "line": 184
+          "line": 203
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--PARSEFAILED",
           "path": "internal/export/quint/quint_export.go",
-          "line": 683
+          "line": 740
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--QUINTTYPE",
           "path": "internal/export/quint/quint_export.go",
-          "line": 696
+          "line": 753
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--RENDER",
           "path": "internal/export/quint/quint_export.go",
-          "line": 592
+          "line": 633
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--RESOLVEEND",
           "path": "internal/export/quint/quint_export.go",
-          "line": 428
+          "line": 465
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--STATENAME",
           "path": "internal/export/quint/quint_export.go",
-          "line": 392
+          "line": 429
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--STRINGINITIAL",
           "path": "internal/export/quint/quint_export.go",
-          "line": 751
+          "line": 808
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--TRANSITIONCOMMENT",
           "path": "internal/export/quint/quint_export.go",
-          "line": 511
+          "line": 551
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--USABLEMODULE",
           "path": "internal/export/quint/quint_export.go",
-          "line": 293
+          "line": 330
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--VARIABLEDECLARABLE",
           "path": "internal/export/quint/quint_export.go",
-          "line": 340
+          "line": 377
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--WRITEACTIONS",
           "path": "internal/export/quint/quint_export.go",
-          "line": 647
+          "line": 701
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--WRITEDECLARATIONS",
           "path": "internal/export/quint/quint_export.go",
-          "line": 618
+          "line": 665
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--WRITEIDLESTEP",
           "path": "internal/export/quint/quint_export.go",
-          "line": 670
+          "line": 724
         }
       ],
       "verifications": [
@@ -47277,12 +47277,12 @@
         {
           "symbol": "CODE-API-QUINT-GO--GENERATEQUINT",
           "path": "api_quint.go",
-          "line": 32
+          "line": 43
         },
         {
           "symbol": "CODE-API-QUINT-GO--GENERATEQUINTFROMFILE",
           "path": "api_quint.go",
-          "line": 41
+          "line": 52
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--OPTIONS",
@@ -47302,12 +47302,12 @@
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PRINTMESSAGES",
           "path": "cmd/engquint/check.go",
-          "line": 219
+          "line": 220
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PRINTMODULE",
           "path": "cmd/engquint/check.go",
-          "line": 201
+          "line": 202
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PRINTREPORT",
@@ -47317,12 +47317,12 @@
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PRINTSTEPPROBLEM",
           "path": "cmd/engquint/check.go",
-          "line": 246
+          "line": 247
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PRINTSTEPPROBLEMS",
           "path": "cmd/engquint/check.go",
-          "line": 235
+          "line": 236
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--REGISTER",
@@ -47337,17 +47337,17 @@
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--SPLITNAMES",
           "path": "cmd/engquint/check.go",
-          "line": 187
+          "line": 188
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--STEPCOLUMNS",
           "path": "cmd/engquint/check.go",
-          "line": 261
+          "line": 262
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--GATEMODEL",
           "path": "cmd/engquint/main.go",
-          "line": 148
+          "line": 168
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--MAIN",
@@ -47357,12 +47357,12 @@
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--PARSEGENERATEFLAGS",
           "path": "cmd/engquint/main.go",
-          "line": 115
+          "line": 135
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--REMOVESTALEREPORT",
           "path": "cmd/engquint/main.go",
-          "line": 207
+          "line": 227
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--RUN",
@@ -47382,12 +47382,12 @@
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--WRITEFILES",
           "path": "cmd/engquint/main.go",
-          "line": 182
+          "line": 202
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--WRITEMODULES",
           "path": "cmd/engquint/main.go",
-          "line": 171
+          "line": 191
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-EXPORTUTIL-EXTERNALTOOL-GO--RESOLVECONFIGUREDTOOL",
@@ -47402,92 +47402,92 @@
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--CHECK",
           "path": "internal/export/quint/check/check.go",
-          "line": 246
+          "line": 254
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--DEFAULTBOUNDS",
           "path": "internal/export/quint/check/check.go",
-          "line": 433
+          "line": 442
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--DEFAULTLIMITS",
           "path": "internal/export/quint/check/check.go",
-          "line": 509
+          "line": 518
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--DEFAULTMODE",
           "path": "internal/export/quint/check/check.go",
-          "line": 412
+          "line": 421
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--DEFAULTPATHS",
           "path": "internal/export/quint/check/check.go",
-          "line": 457
+          "line": 466
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--DEFAULTQUINTHOME",
           "path": "internal/export/quint/check/check.go",
-          "line": 479
+          "line": 488
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--DEFAULTRUNTIME",
           "path": "internal/export/quint/check/check.go",
-          "line": 496
+          "line": 505
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--FAILED",
           "path": "internal/export/quint/check/check.go",
-          "line": 206
+          "line": 214
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--GENERATIONERRORS",
           "path": "internal/export/quint/check/check.go",
-          "line": 320
+          "line": 329
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--LOCATEAPALACHE",
           "path": "internal/export/quint/check/check.go",
-          "line": 554
+          "line": 563
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--MAKESCRATCH",
           "path": "internal/export/quint/check/check.go",
-          "line": 571
+          "line": 580
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--NEWCHECKER",
           "path": "internal/export/quint/check/check.go",
-          "line": 337
+          "line": 346
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--PLANCHECK",
           "path": "internal/export/quint/check/check.go",
-          "line": 294
+          "line": 302
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--PREPARE",
           "path": "internal/export/quint/check/check.go",
-          "line": 529
+          "line": 538
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--READVERSION",
           "path": "internal/export/quint/check/check.go",
-          "line": 590
+          "line": 599
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--RUNCHECK",
           "path": "internal/export/quint/check/check.go",
-          "line": 262
+          "line": 270
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--TYPECHECK",
           "path": "internal/export/quint/check/check.go",
-          "line": 789
+          "line": 806
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--WITHDEFAULTS",
           "path": "internal/export/quint/check/check.go",
-          "line": 392
+          "line": 401
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-PARSE-GO--DESCRIBE",
@@ -47532,7 +47532,7 @@
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--GENERATEFROMFILE",
           "path": "internal/export/quint/quint_export.go",
-          "line": 65
+          "line": 75
         }
       ],
       "verifications": [
@@ -47577,12 +47577,12 @@
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PRINTMESSAGES",
           "path": "cmd/engquint/check.go",
-          "line": 219
+          "line": 220
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PRINTMODULE",
           "path": "cmd/engquint/check.go",
-          "line": 201
+          "line": 202
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PRINTREPORT",
@@ -47592,12 +47592,12 @@
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PRINTSTEPPROBLEM",
           "path": "cmd/engquint/check.go",
-          "line": 246
+          "line": 247
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PRINTSTEPPROBLEMS",
           "path": "cmd/engquint/check.go",
-          "line": 235
+          "line": 236
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--REGISTER",
@@ -47612,42 +47612,42 @@
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--ADDWARNING",
           "path": "internal/export/quint/check/check.go",
-          "line": 740
+          "line": 757
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--CALL",
           "path": "internal/export/quint/check/check.go",
-          "line": 755
+          "line": 772
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--CHECK",
           "path": "internal/export/quint/check/check.go",
-          "line": 246
+          "line": 254
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--CHECKMODULE",
           "path": "internal/export/quint/check/check.go",
-          "line": 628
+          "line": 637
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--CTXERROR",
           "path": "internal/export/quint/check/check.go",
-          "line": 773
+          "line": 790
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--NEWMODULERESULT",
           "path": "internal/export/quint/check/check.go",
-          "line": 654
+          "line": 663
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--RUNCHECK",
           "path": "internal/export/quint/check/check.go",
-          "line": 262
+          "line": 270
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--RUNSTEPS",
           "path": "internal/export/quint/check/check.go",
-          "line": 686
+          "line": 699
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-PARSE-GO--COUNTEREXAMPLEFROMITF",
@@ -47841,47 +47841,47 @@
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--CHECK",
           "path": "internal/export/quint/check/check.go",
-          "line": 246
+          "line": 254
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--CHECKMODULE",
           "path": "internal/export/quint/check/check.go",
-          "line": 628
+          "line": 637
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--LOCATEAPALACHE",
           "path": "internal/export/quint/check/check.go",
-          "line": 554
+          "line": 563
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--MAKESCRATCH",
           "path": "internal/export/quint/check/check.go",
-          "line": 571
+          "line": 580
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--NEWCHECKER",
           "path": "internal/export/quint/check/check.go",
-          "line": 337
+          "line": 346
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--NEWMODULERESULT",
           "path": "internal/export/quint/check/check.go",
-          "line": 654
+          "line": 663
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--PREPARE",
           "path": "internal/export/quint/check/check.go",
-          "line": 529
+          "line": 538
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--RUNCHECK",
           "path": "internal/export/quint/check/check.go",
-          "line": 262
+          "line": 270
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--RUNSTEPS",
           "path": "internal/export/quint/check/check.go",
-          "line": 686
+          "line": 699
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-PARSE-GO--COUNTEREXAMPLEFROMITF",
@@ -48062,7 +48062,7 @@
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PRINTCLEARED",
           "path": "cmd/engquint/check.go",
-          "line": 178
+          "line": 179
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PRINTREPORT",
@@ -48187,77 +48187,77 @@
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--BOUNDS",
           "path": "internal/export/quint/check/check.go",
-          "line": 619
+          "line": 628
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--CHECK",
           "path": "internal/export/quint/check/check.go",
-          "line": 246
+          "line": 254
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--CHECKMODULE",
           "path": "internal/export/quint/check/check.go",
-          "line": 628
+          "line": 637
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--DROPEVIDENCE",
           "path": "internal/export/quint/check/check.go",
-          "line": 375
+          "line": 384
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--FAILED",
           "path": "internal/export/quint/check/check.go",
-          "line": 206
+          "line": 214
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--FINISHMODULE",
           "path": "internal/export/quint/check/check.go",
-          "line": 702
+          "line": 719
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--MODES",
           "path": "internal/export/quint/check/check.go",
-          "line": 605
+          "line": 614
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--NEWMODULERESULT",
           "path": "internal/export/quint/check/check.go",
-          "line": 654
+          "line": 663
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--PLANCHECK",
           "path": "internal/export/quint/check/check.go",
-          "line": 294
+          "line": 302
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--RUNCHECK",
           "path": "internal/export/quint/check/check.go",
-          "line": 262
+          "line": 270
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--SETALLSTATUS",
           "path": "internal/export/quint/check/check.go",
-          "line": 676
+          "line": 686
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--STEPSTATUS",
           "path": "internal/export/quint/check/check.go",
-          "line": 719
+          "line": 736
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--WORST",
           "path": "internal/export/quint/check/check.go",
-          "line": 729
+          "line": 746
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--WRITEOUTPUTS",
           "path": "internal/export/quint/check/check.go",
-          "line": 351
+          "line": 360
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-RESULTS-GO--CLEAREVIDENCE",
           "path": "internal/export/quint/check/results.go",
-          "line": 405
+          "line": 406
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-RESULTS-GO--COMPAREWITHCOMMITTED",
@@ -48267,7 +48267,7 @@
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-RESULTS-GO--CONCLUSIVE",
           "path": "internal/export/quint/check/results.go",
-          "line": 320
+          "line": 321
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-RESULTS-GO--DRIFTKIND",
@@ -48297,7 +48297,7 @@
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-RESULTS-GO--MODULEEVIDENCE",
           "path": "internal/export/quint/check/results.go",
-          "line": 326
+          "line": 327
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-RESULTS-GO--NORMALIZEEOL",
@@ -48375,7 +48375,7 @@
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PRINTCLEARED",
           "path": "cmd/engquint/check.go",
-          "line": 178
+          "line": 179
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--REGISTER",
@@ -48460,32 +48460,32 @@
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--CHECK",
           "path": "internal/export/quint/check/check.go",
-          "line": 246
+          "line": 254
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--DROPEVIDENCE",
           "path": "internal/export/quint/check/check.go",
-          "line": 375
+          "line": 384
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--PLANCHECK",
           "path": "internal/export/quint/check/check.go",
-          "line": 294
+          "line": 302
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--RUNCHECK",
           "path": "internal/export/quint/check/check.go",
-          "line": 262
+          "line": 270
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--WRITEOUTPUTS",
           "path": "internal/export/quint/check/check.go",
-          "line": 351
+          "line": 360
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-RESULTS-GO--CLEAREVIDENCE",
           "path": "internal/export/quint/check/results.go",
-          "line": 405
+          "line": 406
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-RESULTS-GO--EVIDENCEENTRIES",
@@ -48495,17 +48495,17 @@
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-RESULTS-GO--EVIDENCEMODE",
           "path": "internal/export/quint/check/results.go",
-          "line": 350
+          "line": 351
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-RESULTS-GO--EVIDENCENOTES",
           "path": "internal/export/quint/check/results.go",
-          "line": 355
+          "line": 356
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-RESULTS-GO--MODULEEVIDENCE",
           "path": "internal/export/quint/check/results.go",
-          "line": 326
+          "line": 327
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-RESULTS-GO--NORMALIZEEOL",
@@ -48515,12 +48515,12 @@
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-RESULTS-GO--VIOLATEDSTEP",
           "path": "internal/export/quint/check/results.go",
-          "line": 374
+          "line": 375
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-RESULTS-GO--WRITEEVIDENCE",
           "path": "internal/export/quint/check/results.go",
-          "line": 389
+          "line": 390
         },
         {
           "symbol": "CODE-INTERNAL-TRACE-CONSISTENCY-GO--INTEGRITYTAIL",
@@ -49291,22 +49291,22 @@
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--GATEMODEL",
           "path": "cmd/engquint/main.go",
-          "line": 148
+          "line": 168
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--PARSEGENERATEFLAGS",
           "path": "cmd/engquint/main.go",
-          "line": 115
+          "line": 135
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--REMOVESTALE",
           "path": "cmd/engquint/main.go",
-          "line": 248
+          "line": 268
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--REMOVESTALEREPORT",
           "path": "cmd/engquint/main.go",
-          "line": 207
+          "line": 227
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--RUNGENERATE",
@@ -49316,22 +49316,22 @@
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--STALEMODULE",
           "path": "cmd/engquint/main.go",
-          "line": 277
+          "line": 297
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--WRITEFILES",
           "path": "cmd/engquint/main.go",
-          "line": 182
+          "line": 202
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--WRITEIFCHANGED",
           "path": "cmd/engquint/main.go",
-          "line": 231
+          "line": 251
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--WRITEMODULES",
           "path": "cmd/engquint/main.go",
-          "line": 171
+          "line": 191
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-RESULTS-GO--COMPAREWITHCOMMITTED",
@@ -54381,17 +54381,17 @@
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--GATEMODEL",
           "path": "cmd/engquint/main.go",
-          "line": 148
+          "line": 168
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--PARSEGENERATEFLAGS",
           "path": "cmd/engquint/main.go",
-          "line": 115
+          "line": 135
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--REMOVESTALEREPORT",
           "path": "cmd/engquint/main.go",
-          "line": 207
+          "line": 227
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--RUNGENERATE",
@@ -54401,12 +54401,12 @@
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--WRITEFILES",
           "path": "cmd/engquint/main.go",
-          "line": 182
+          "line": 202
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--WRITEMODULES",
           "path": "cmd/engquint/main.go",
-          "line": 171
+          "line": 191
         },
         {
           "symbol": "CODE-CMD-ENGSYSML-MAIN-GO--PRINTDIAGNOSTICS",
@@ -63067,6 +63067,708 @@
       "parents": [
         "CAP-EMG-MCP-INTEGRATION"
       ]
+    },
+    {
+      "id": "REQ-EMG-285",
+      "text": "When generation run is requested, the engineering model go shall report the generated Quint checks that cover each requirement that uses a requirement kind field.",
+      "units": [
+        "EVT-GENERATION-RUN-REQUESTED",
+        "FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS",
+        "FU-QUINT-EXPORTER"
+      ],
+      "code": [
+        {
+          "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--PRINTREQUIREMENTCHECKS",
+          "path": "cmd/engquint/main.go",
+          "line": 116
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--CONTAINS",
+          "path": "internal/export/quint/kinds.go",
+          "line": 275
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--LINKED",
+          "path": "internal/export/quint/kinds.go",
+          "line": 223
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--LISTEDBYINVARIANT",
+          "path": "internal/export/quint/kinds.go",
+          "line": 230
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--NEWREQUIREMENTSET",
+          "path": "internal/export/quint/kinds.go",
+          "line": 59
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--PLANNABLE",
+          "path": "internal/export/quint/kinds.go",
+          "line": 214
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--PLANREQUIREMENTS",
+          "path": "internal/export/quint/kinds.go",
+          "line": 190
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--REPORT",
+          "path": "internal/export/quint/kinds.go",
+          "line": 144
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--ADD",
+          "path": "internal/export/quint/quint_export.go",
+          "line": 122
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--GENERATE",
+          "path": "internal/export/quint/quint_export.go",
+          "line": 92
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--GENERATEMACHINE",
+          "path": "internal/export/quint/quint_export.go",
+          "line": 278
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-SCOPE-GO--INVARIANTREQUIREMENTS",
+          "path": "internal/export/quint/scope.go",
+          "line": 68
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-SCOPE-GO--KINDNOTE",
+          "path": "internal/export/quint/scope.go",
+          "line": 142
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-SCOPE-GO--PLANNOTE",
+          "path": "internal/export/quint/scope.go",
+          "line": 128
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-SCOPE-GO--RECORDCHECKS",
+          "path": "internal/export/quint/scope.go",
+          "line": 55
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-SCOPE-GO--REQUIREMENTCHECKS",
+          "path": "internal/export/quint/scope.go",
+          "line": 117
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-SCOPE-GO--SCOPEINVARIANT",
+          "path": "internal/export/quint/scope.go",
+          "line": 33
+        }
+      ],
+      "verifications": [
+        "VER-INF-TEST-KINDS_TEST-40C312",
+        "VER-INF-TEST-KINDS_TEST-99892C",
+        "VER-INF-TEST-KINDS_TEST-DEB2B2"
+      ],
+      "result": "not-run",
+      "status": "implemented",
+      "parents": [
+        "CAP-EMG-FORMAL-BEHAVIOR"
+      ]
+    },
+    {
+      "id": "REQ-EMG-286",
+      "text": "When generation run is requested, the engineering model go shall check that the response of a bounded-response requirement comes within the bound of its deadline clock.",
+      "units": [
+        "EVT-GENERATION-RUN-REQUESTED",
+        "FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS",
+        "FU-QUINT-EXPORTER"
+      ],
+      "code": [
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--ADDCLOCK",
+          "path": "internal/export/quint/kinds.go",
+          "line": 481
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--AUTHOREDCLOCK",
+          "path": "internal/export/quint/kinds.go",
+          "line": 469
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--CLOCKOWNER",
+          "path": "internal/export/quint/kinds.go",
+          "line": 426
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--DECLARESVARIABLE",
+          "path": "internal/export/quint/kinds.go",
+          "line": 444
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--LINKEDSTATES",
+          "path": "internal/export/quint/kinds.go",
+          "line": 242
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--LINKEDTRANSITIONS",
+          "path": "internal/export/quint/kinds.go",
+          "line": 255
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--LINKS",
+          "path": "internal/export/quint/kinds.go",
+          "line": 268
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--PLANDEADLINE",
+          "path": "internal/export/quint/kinds.go",
+          "line": 381
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--PLANKIND",
+          "path": "internal/export/quint/kinds.go",
+          "line": 353
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--PLANLINKS",
+          "path": "internal/export/quint/kinds.go",
+          "line": 322
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--PLANREQUIREMENTS",
+          "path": "internal/export/quint/kinds.go",
+          "line": 190
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--REQUIRERESPONSE",
+          "path": "internal/export/quint/kinds.go",
+          "line": 370
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--RESOLVECLOCK",
+          "path": "internal/export/quint/kinds.go",
+          "line": 408
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--SHAREDCLOCK",
+          "path": "internal/export/quint/kinds.go",
+          "line": 457
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--TRIGGERTRANSITIONS",
+          "path": "internal/export/quint/kinds.go",
+          "line": 340
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--ADDDEADLINECHECK",
+          "path": "internal/export/quint/monitors.go",
+          "line": 202
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--BUILDKINDCHECKS",
+          "path": "internal/export/quint/monitors.go",
+          "line": 187
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--BUILDMONITORS",
+          "path": "internal/export/quint/monitors.go",
+          "line": 41
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--CLOCKTICK",
+          "path": "internal/export/quint/monitors.go",
+          "line": 172
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--CLOSESOBLIGATION",
+          "path": "internal/export/quint/monitors.go",
+          "line": 146
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--DEADLINEINITIAL",
+          "path": "internal/export/quint/monitors.go",
+          "line": 78
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--DEADLINENEXT",
+          "path": "internal/export/quint/monitors.go",
+          "line": 122
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--NEXT",
+          "path": "internal/export/quint/monitors.go",
+          "line": 89
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--OPENOBLIGATION",
+          "path": "internal/export/quint/monitors.go",
+          "line": 157
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--TICKUNIT",
+          "path": "internal/export/quint/monitors.go",
+          "line": 213
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-SCOPE-GO--BOUNDEDNOTE",
+          "path": "internal/export/quint/scope.go",
+          "line": 160
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-SCOPE-GO--KINDNOTE",
+          "path": "internal/export/quint/scope.go",
+          "line": 142
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-SCOPE-GO--PLANNOTE",
+          "path": "internal/export/quint/scope.go",
+          "line": 128
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-SCOPE-GO--REQUIREMENTCHECKS",
+          "path": "internal/export/quint/scope.go",
+          "line": 117
+        }
+      ],
+      "verifications": [
+        "VER-INF-TEST-KINDS_TEST-40C312",
+        "VER-INF-TEST-KINDS_TEST-DEB2B2"
+      ],
+      "result": "not-run",
+      "status": "implemented",
+      "parents": [
+        "CAP-EMG-FORMAL-BEHAVIOR"
+      ]
+    },
+    {
+      "id": "REQ-EMG-287",
+      "text": "When generation run is requested, the engineering model go shall check a liveness requirement as a temporal property under weak fairness in verify mode only.",
+      "units": [
+        "EVT-GENERATION-RUN-REQUESTED",
+        "FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS",
+        "FU-QUINT-EXPORTER"
+      ],
+      "code": [
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--FINISHMODULE",
+          "path": "internal/export/quint/check/check.go",
+          "line": 719
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--RUNSTEPS",
+          "path": "internal/export/quint/check/check.go",
+          "line": 699
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-TEMPORAL-GO--FINISHTEMPORAL",
+          "path": "internal/export/quint/check/temporal.go",
+          "line": 116
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-TEMPORAL-GO--NEWTEMPORALRESULTS",
+          "path": "internal/export/quint/check/temporal.go",
+          "line": 30
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-TEMPORAL-GO--SKIPTEMPORALINRUN",
+          "path": "internal/export/quint/check/temporal.go",
+          "line": 42
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-TEMPORAL-GO--TEMPORALEVIDENCE",
+          "path": "internal/export/quint/check/temporal.go",
+          "line": 142
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-TEMPORAL-GO--TEMPORALNOTES",
+          "path": "internal/export/quint/check/temporal.go",
+          "line": 130
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-TEMPORAL-GO--TEMPORALSTATUS",
+          "path": "internal/export/quint/check/temporal.go",
+          "line": 104
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-TEMPORAL-GO--TEMPORALSTEP",
+          "path": "internal/export/quint/check/temporal.go",
+          "line": 71
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-TEMPORAL-GO--TLCCOUNTEREXAMPLE",
+          "path": "internal/export/quint/check/temporal.go",
+          "line": 89
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-TEMPORAL-GO--VERIFYTEMPORAL",
+          "path": "internal/export/quint/check/temporal.go",
+          "line": 53
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--LINKEDSTATES",
+          "path": "internal/export/quint/kinds.go",
+          "line": 242
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--LINKEDTRANSITIONS",
+          "path": "internal/export/quint/kinds.go",
+          "line": 255
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--LINKS",
+          "path": "internal/export/quint/kinds.go",
+          "line": 268
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--PLANKIND",
+          "path": "internal/export/quint/kinds.go",
+          "line": 353
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--PLANLINKS",
+          "path": "internal/export/quint/kinds.go",
+          "line": 322
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--PLANREQUIREMENTS",
+          "path": "internal/export/quint/kinds.go",
+          "line": 190
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--REQUIRERESPONSE",
+          "path": "internal/export/quint/kinds.go",
+          "line": 370
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--TRIGGERTRANSITIONS",
+          "path": "internal/export/quint/kinds.go",
+          "line": 340
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--ADDLIVENESSCHECK",
+          "path": "internal/export/quint/monitors.go",
+          "line": 226
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--ANYOF",
+          "path": "internal/export/quint/monitors.go",
+          "line": 346
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--BUILDKINDCHECKS",
+          "path": "internal/export/quint/monitors.go",
+          "line": 187
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--FAIRNESSVARS",
+          "path": "internal/export/quint/monitors.go",
+          "line": 274
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--LASTTRANSITIONIN",
+          "path": "internal/export/quint/monitors.go",
+          "line": 319
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--STATERESPONSES",
+          "path": "internal/export/quint/monitors.go",
+          "line": 255
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--TRIGGERED",
+          "path": "internal/export/quint/monitors.go",
+          "line": 243
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--UNION",
+          "path": "internal/export/quint/monitors.go",
+          "line": 332
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-SCOPE-GO--KINDNOTE",
+          "path": "internal/export/quint/scope.go",
+          "line": 142
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-SCOPE-GO--PLANNOTE",
+          "path": "internal/export/quint/scope.go",
+          "line": 128
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-SCOPE-GO--REQUIREMENTCHECKS",
+          "path": "internal/export/quint/scope.go",
+          "line": 117
+        }
+      ],
+      "verifications": [
+        "VER-INF-TEST-KINDS_TEST-40C312",
+        "VER-INF-TEST-KINDS_TEST-99892C",
+        "VER-INF-TEST-KINDS_TEST-DEB2B2"
+      ],
+      "result": "not-run",
+      "status": "implemented",
+      "parents": [
+        "CAP-EMG-FORMAL-BEHAVIOR"
+      ]
+    },
+    {
+      "id": "REQ-EMG-288",
+      "text": "When generation run is requested, the engineering model go shall quantify the checks of a forEach requirement over its catalog set.",
+      "units": [
+        "EVT-GENERATION-RUN-REQUESTED",
+        "FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS",
+        "FU-QUINT-EXPORTER"
+      ],
+      "code": [
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--CATALOGIDS",
+          "path": "internal/export/quint/kinds.go",
+          "line": 73
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--PLANKIND",
+          "path": "internal/export/quint/kinds.go",
+          "line": 353
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--ADDDEADLINECHECK",
+          "path": "internal/export/quint/monitors.go",
+          "line": 202
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--ADDLIVENESSCHECK",
+          "path": "internal/export/quint/monitors.go",
+          "line": 226
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--FOREACH",
+          "path": "internal/export/quint/monitors.go",
+          "line": 291
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--USESET",
+          "path": "internal/export/quint/monitors.go",
+          "line": 302
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--WRITESETS",
+          "path": "internal/export/quint/monitors.go",
+          "line": 359
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-SCOPE-GO--KEYOF",
+          "path": "internal/export/quint/scope.go",
+          "line": 21
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-SCOPE-GO--SCOPEINVARIANT",
+          "path": "internal/export/quint/scope.go",
+          "line": 33
+        }
+      ],
+      "verifications": [
+        "VER-INF-TEST-KINDS_TEST-40C312",
+        "VER-INF-TEST-KINDS_TEST-DEB2B2"
+      ],
+      "result": "not-run",
+      "status": "implemented",
+      "parents": [
+        "CAP-EMG-FORMAL-BEHAVIOR"
+      ]
+    },
+    {
+      "id": "REQ-EMG-289",
+      "text": "When generation run is requested, the engineering model go shall add a scope history variable to the machine of a requirement with until or after.",
+      "units": [
+        "EVT-GENERATION-RUN-REQUESTED",
+        "FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS",
+        "FU-QUINT-EXPORTER"
+      ],
+      "code": [
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--HASSCOPE",
+          "path": "internal/export/quint/kinds.go",
+          "line": 104
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--PLANREQUIREMENTS",
+          "path": "internal/export/quint/kinds.go",
+          "line": 190
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--PLANSCOPE",
+          "path": "internal/export/quint/kinds.go",
+          "line": 290
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--TRANSITIONSON",
+          "path": "internal/export/quint/kinds.go",
+          "line": 305
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--BUILDMONITORS",
+          "path": "internal/export/quint/monitors.go",
+          "line": 41
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--CLOSESOBLIGATION",
+          "path": "internal/export/quint/monitors.go",
+          "line": 146
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--NEXT",
+          "path": "internal/export/quint/monitors.go",
+          "line": 89
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--OPENOBLIGATION",
+          "path": "internal/export/quint/monitors.go",
+          "line": 157
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--SCOPECOMMENT",
+          "path": "internal/export/quint/monitors.go",
+          "line": 61
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--SCOPENEXT",
+          "path": "internal/export/quint/monitors.go",
+          "line": 103
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-MONITORS-GO--TRIGGERED",
+          "path": "internal/export/quint/monitors.go",
+          "line": 243
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-SCOPE-GO--INVARIANTREQUIREMENTS",
+          "path": "internal/export/quint/scope.go",
+          "line": 68
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-SCOPE-GO--KEYOF",
+          "path": "internal/export/quint/scope.go",
+          "line": 21
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-SCOPE-GO--LOOKUP",
+          "path": "internal/export/quint/scope.go",
+          "line": 97
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-SCOPE-GO--PLANNOTE",
+          "path": "internal/export/quint/scope.go",
+          "line": 128
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-SCOPE-GO--REQUIREMENTCHECKS",
+          "path": "internal/export/quint/scope.go",
+          "line": 117
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-SCOPE-GO--SCOPEINVARIANT",
+          "path": "internal/export/quint/scope.go",
+          "line": 33
+        }
+      ],
+      "verifications": [
+        "VER-INF-TEST-KINDS_TEST-40C312",
+        "VER-INF-TEST-KINDS_TEST-DEB2B2"
+      ],
+      "result": "not-run",
+      "status": "implemented",
+      "parents": [
+        "CAP-EMG-FORMAL-BEHAVIOR"
+      ]
+    },
+    {
+      "id": "REQ-EMG-290",
+      "text": "When generation run is requested, the engineering model go shall report a relational requirement as having no Quint output.",
+      "units": [
+        "EVT-GENERATION-RUN-REQUESTED",
+        "FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS",
+        "FU-QUINT-EXPORTER"
+      ],
+      "code": [
+        {
+          "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--PRINTREQUIREMENTCHECKS",
+          "path": "cmd/engquint/main.go",
+          "line": 116
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--CHECKKINDS",
+          "path": "internal/export/quint/kinds.go",
+          "line": 113
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--PLANNABLE",
+          "path": "internal/export/quint/kinds.go",
+          "line": 214
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--RELATIONALNOTE",
+          "path": "internal/export/quint/kinds.go",
+          "line": 133
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--GENERATE",
+          "path": "internal/export/quint/quint_export.go",
+          "line": 92
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-SCOPE-GO--INVARIANTREQUIREMENTS",
+          "path": "internal/export/quint/scope.go",
+          "line": 68
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-SCOPE-GO--ISRELATIONAL",
+          "path": "internal/export/quint/scope.go",
+          "line": 108
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-SCOPE-GO--SCOPEINVARIANT",
+          "path": "internal/export/quint/scope.go",
+          "line": 33
+        }
+      ],
+      "verifications": [
+        "VER-INF-TEST-KINDS_TEST-40C312",
+        "VER-INF-TEST-KINDS_TEST-99892C",
+        "VER-INF-TEST-KINDS_TEST-DEB2B2"
+      ],
+      "result": "not-run",
+      "status": "implemented",
+      "parents": [
+        "CAP-EMG-FORMAL-BEHAVIOR"
+      ]
+    },
+    {
+      "id": "REQ-EMG-291",
+      "text": "When generation run is requested, the engineering model go shall generate a byte-identical Quint module for a model whose requirements use no requirement kind field.",
+      "units": [
+        "EVT-GENERATION-RUN-REQUESTED",
+        "FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS",
+        "FU-QUINT-EXPORTER"
+      ],
+      "code": [
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--USESCHECKFIELDS",
+          "path": "internal/export/quint/kinds.go",
+          "line": 97
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--USESKINDFIELDS",
+          "path": "internal/export/quint/kinds.go",
+          "line": 89
+        }
+      ],
+      "verifications": [
+        "VER-INF-TEST-KINDS_TEST-40C312"
+      ],
+      "result": "not-run",
+      "status": "implemented",
+      "parents": [
+        "CAP-EMG-FORMAL-BEHAVIOR"
+      ]
     }
   ],
   "danglingLinks": null,
@@ -63076,10 +63778,10 @@
     "REQ-EMG-184"
   ],
   "summary": {
-    "requirements": 267,
-    "implemented": 258,
-    "tested": 251,
-    "testLinked": 251,
+    "requirements": 274,
+    "implemented": 265,
+    "tested": 258,
+    "testLinked": 258,
     "passed": 13,
     "delegated": 0,
     "orphan": 3,

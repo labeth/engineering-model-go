@@ -1,0 +1,12 @@
+{
+  "requirement": "REQ-EMG-290",
+  "checks": [
+    {
+      "file": "internal/export/quint/kinds.go",
+      "find": "case kind == kindRelational:",
+      "replace": "case kind == kindRelational && r.ID == \"\":",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/export/quint/...", "./cmd/engquint/", "-run", "Kinds|Invariant|Bounded|Liveness|ForEach|Until|Scope|Relational|Unknown|Default|Deadline|Requirement"],
+      "expected": { "verdict": "RED", "assertion": "TestRelationalHasNoQuintAndIsReported" }
+    }
+  ]
+}
