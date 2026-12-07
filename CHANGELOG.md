@@ -99,9 +99,9 @@ semantic versioning.
 
 ### Model
 
-- REQ-EMG-275 to REQ-EMG-279 are implemented and deferred for the human review by POAM-HUMAN-REVIEW-2026-12-07. Its policy
-  decision DEC-HEALTH-HUMAN-REVIEW-2026-12-07 is proposed: until the owner accepts it and `health.policyDecision` names it,
-  `enghealth check` against a base without the item reports `health.policy_weakened`.
+- REQ-EMG-275 to REQ-EMG-279 and REQ-EMG-285 to REQ-EMG-291 are implemented and deferred for the human review by
+  POAM-HUMAN-REVIEW-2026-12-07, recorded by the accepted policy decision DEC-HEALTH-HUMAN-REVIEW-2026-12-07, which
+  `health.policyDecision` names.
 
 ## [0.15.1] — 2026-12-04: deferral fixes
 

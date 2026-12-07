@@ -6,7 +6,7 @@ reaction: an invariant (always, never), a bounded response (within one sample pe
 (until the image is verified) or an order (after a patch load), liveness (eventually completes), a relation
 between two runs (the same inputs give a byte-identical map file) and a quantification (for every memory
 block). The requirement kinds (ADR-EMG-275) say which property a requirement states, so the engine can ask
-for the right model and, later, generate the right check.
+for the right model and generate the right check.
 
 The EARS text stays the human-readable source and ears-lint-go is unchanged. The kinds are optional fields
 of a requirement; a requirement without them is a reaction, so every existing model stays valid.
@@ -135,11 +135,12 @@ resolvable `forEach`, `until`, `after`, `deadline.unit` and `deadline.clock` ref
 ## Phases
 
 1. This release: the fields, their validation, the diagnostics at `warn`, the invariant and relational cases
-   of `behavior.requirement_unmodeled` and the outputs.
-2. The Quint generator: invariant and deadline first, liveness later (see Quint below).
+   of `behavior.requirement_unmodeled`, the outputs and the Quint checks (see Quint below).
+2. The trace's timing evidence and the coverage per `forEach` element, which needs a members list in the catalog.
 3. Downstream models tag their invariants and relational requirements and add deadlines to their real-time
    requirements.
-4. v0.17 promotes the seven codes to `enforce-new`: errors at product once the downstream models are clean.
+4. v0.17 promotes the six resolution codes to `enforce-new`: errors at product once the downstream models are
+   clean. `requirement.kind_mismatch_hint` is a text heuristic and stays a warning at every tier.
 
 Not part of this design: new EARS sentence patterns or changes to ears-lint-go (the structured field says the
 same thing once, machine-readably, with IDs the engine resolves), hyperproperty checking in Quint (relational
@@ -209,6 +210,11 @@ invariant. The bound counts clock ticks and must be a whole number from 1;
 `deadline.unit` only names the unit in the comment. A missing deadline, a
 fractional bound or a clock that is not an `Integer` variable is an error.
 
+A step in which the machine does nothing (the idle step) leaves the monitors as
+they are, so a machine that stops after a trigger never misses its deadline in
+this check: only the clock's ticks count. Pair the deadline with a `liveness`
+requirement, or a machine without dead ends, when the response must also come.
+
 ### liveness
 
 ```quint
@@ -251,7 +257,10 @@ open: false at the start when `after` is set (true otherwise), true after a
 transition on the `after` event, false after a transition on the `until`
 event (the scope exit). The invariants that list the requirement become
 `sc_<req> implies (<expression>)`; the deadline and liveness obligations open
-only inside the scope, and the `until` event ends them.
+only inside the scope, and the `until` event ends them. With `until` and no
+`after`, the scope opens once, at the start, and does not open again after the
+`until` event; set `after` to the event that starts the next scope when it
+should.
 
 All requirements one machine invariant lists must have the same `after`,
 `until` and `forEach` (`quint.scope_conflict` otherwise). An `after` event that

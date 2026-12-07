@@ -1193,7 +1193,7 @@ with `requirementLinks: strict`):
 | `requirement.deadline_invalid` | W | W | W | E | E |
 | `requirement.deadline_missing` | W | W | W | E | E |
 | `requirement.foreach_unresolved` | W | W | W | E | E |
-| `requirement.kind_mismatch_hint` | W | W | W | E | E |
+| `requirement.kind_mismatch_hint` | W | W | W | W | W |
 | `requirement.kind_unknown` | W | W | W | E | E |
 | `requirement.no_parent` | D | D | E | E | E |
 | `requirement.order_unresolved` | W | W | W | E | E |

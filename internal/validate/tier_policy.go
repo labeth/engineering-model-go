@@ -79,6 +79,9 @@ const (
 	// first (engineRollouts), so they are warnings at every tier until a
 	// release promotes them.
 	rowRequirementKind = "WWWEE"
+	// rowHint is a warning at every tier: a text heuristic that suggests a
+	// field, never an error (ADR-EMG-275).
+	rowHint = "WWWWW"
 )
 
 // requirementLinkCodes are the strictness-dependent rules of ADR-EMG-022:
@@ -126,7 +129,7 @@ var tierTable = map[string]tierRow{
 	"requirement.order_unresolved":                {base: rowRequirementKind, note: "a requirement until or after that names no catalog or behavior event (ADR-EMG-275)"},
 	"requirement.foreach_unresolved":              {base: rowRequirementKind, note: "a requirement forEach that names no catalog term (ADR-EMG-275)"},
 	"requirement.relational_evidence_missing":     {base: rowRequirementKind, note: "a relational requirement without evidence (test, translation-validation or analysis; ADR-EMG-275)"},
-	"requirement.kind_mismatch_hint":              {base: rowRequirementKind, note: "a requirement without kind whose text says always, never, shall not, eventually or within; an explicit kind, reaction included, answers it (ADR-EMG-275)"},
+	"requirement.kind_mismatch_hint":              {base: rowHint, note: "a requirement without kind whose text says always, never, shall not, eventually or within; an explicit kind, reaction included, answers it (ADR-EMG-275)"},
 	"behavior.machine_unverified":                 {base: rowHygiene, note: "a machine with no invariant, or an invariant with no current formal result when a formal evidence file exists"},
 	"behavior.state_unlinked":                     {base: rowHygiene, note: "a state of a machine that lists no requirement in its own requirements (only in a model with a machine; imported alias::ID machines excepted)"},
 	"behavior.transition_unlinked":                {base: rowHygiene, note: "a transition of a machine that lists no requirement in its own requirements (only in a model with a machine; imported alias::ID machines excepted)"},

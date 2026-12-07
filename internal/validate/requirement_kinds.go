@@ -3,6 +3,7 @@ package validate
 
 import (
 	"fmt"
+	"math"
 	"regexp"
 	"strings"
 
@@ -187,8 +188,8 @@ type deadlineProblem struct {
 // TRLC-LINKS: REQ-EMG-276
 func deadlineProblems(d model.RequirementDeadline, c *kindChecker) []deadlineProblem {
 	var out []deadlineProblem
-	if d.Bound <= 0 {
-		out = append(out, deadlineProblem{"bound", fmt.Sprintf("bound %g is not a positive number", d.Bound)})
+	if d.Bound < 1 || d.Bound != math.Trunc(d.Bound) {
+		out = append(out, deadlineProblem{"bound", fmt.Sprintf("bound %g is not a whole number of clock ticks from 1", d.Bound)})
 	}
 	if unit := strings.TrimSpace(d.Unit); !c.resolvesTerm(unit) {
 		out = append(out, deadlineProblem{"unit", fmt.Sprintf("unit %q is not a catalog term of the model", unit)})

@@ -3,6 +3,7 @@ package validate
 
 import (
 	"reflect"
+	"slices"
 	"sort"
 	"strings"
 	"testing"
@@ -116,8 +117,10 @@ func TestBundleReportsTheRequirementKindRules(t *testing.T) {
 }
 
 // The kind rules have the tier row W W W E E: an error at product and
-// operational.
-// Mutation: a row with E at mvp, or W at product, fails this test.
+// operational. The kind_mismatch_hint is a text heuristic and stays a
+// warning at every tier.
+// Mutation: a row with E at mvp, or W at product, or an E for the hint fails
+// this test.
 // TRLC-LINKS: REQ-EMG-276
 func TestRequirementKindRulesHaveTheProductRow(t *testing.T) {
 	rows := map[string][5]string{}
@@ -125,9 +128,29 @@ func TestRequirementKindRulesHaveTheProductRow(t *testing.T) {
 		rows[r.Code] = r.Severities
 	}
 	for code := range kindCodes {
+		want := "warning,warning,warning,error,error"
+		if code == "requirement.kind_mismatch_hint" {
+			want = "warning,warning,warning,warning,warning"
+		}
 		row := rows[code]
-		if got := strings.Join(row[:], ","); got != "warning,warning,warning,error,error" {
-			t.Errorf("tier row of %s = %s, want warning,warning,warning,error,error", code, got)
+		if got := strings.Join(row[:], ","); got != want {
+			t.Errorf("tier row of %s = %s, want %s", code, got, want)
+		}
+	}
+}
+
+// A deadline bound counts clock ticks: a fraction is invalid, as the Quint
+// generator needs a whole number from 1.
+// Mutation: accepting any bound above 0 fails this test.
+// TRLC-LINKS: REQ-EMG-276
+func TestRequirementKindDeadlineBoundIsAWholeNumber(t *testing.T) {
+	for _, bound := range []float64{0.5, 1.5, -1} {
+		b := kindTestBundle("mvp", model.Requirement{ID: "REQ-FRACTION", Text: "x", Kind: "bounded-response",
+			Deadline: &model.RequirementDeadline{Bound: bound, Unit: "TERM-PERIOD", Clock: "SM-AUDIO.cycles"}})
+		got := findingsOf(requirementKindDiagnostics(b))
+		want := "requirement.deadline_invalid requirements[0].deadline.bound"
+		if !slices.Contains(got, want) {
+			t.Errorf("bound %g: findings %v, want %s", bound, got, want)
 		}
 	}
 }
