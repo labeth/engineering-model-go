@@ -5,6 +5,8 @@ package check
 
 import (
 	"context"
+	"errors"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -15,12 +17,16 @@ import (
 )
 
 // processAlive reports whether pid is a running process; a zombie that init
-// has not reaped yet is dead for this purpose.
+// has not reaped yet is dead for this purpose, and so is one init reaps
+// between the signal and the read of its stat file.
 func processAlive(pid int) bool {
 	if syscall.Kill(pid, 0) != nil {
 		return false
 	}
 	stat, err := os.ReadFile("/proc/" + strconv.Itoa(pid) + "/stat")
+	if errors.Is(err, fs.ErrNotExist) {
+		return false
+	}
 	if err != nil {
 		return true
 	}
