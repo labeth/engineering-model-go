@@ -56,6 +56,17 @@ semantic versioning.
 
 - The authoring contract is `engineering-model.authoring.v11`: the requirement field set gains the kind fields, the field set
   `requirementDeadline` and the enums `requirement.kind` and `requirement.evidence` are new.
+- **Breaking: the two acceptance rules and the nine Kani proof rules are enforced (ADR-EMG-230, ADR-EMG-252,
+  docs/rule-rollout.md).** `decision.acceptance_unrecorded`, `acceptance.independence_missing`,
+  `verification.proof_unrecorded`, `verification.proof_stale`, `verification.proof_failed`, `verification.proof_missing`,
+  `verification.proof_vacuous`, `verification.proof_unbounded`, `verification.proof_stub_unreasoned`,
+  `verification.proof_unsafe_unproved` and `verification.proof_contract_unchecked`, at `enforce-new` in v0.15, left the
+  rollout table and are listed in `testdata/enforced-codes.txt`, as the v0.15 notes planned. None of them has a tier row.
+  The two acceptance rules are errors at every tier, poc to operational, and a located POA&M defers entry no longer defers
+  them: a model with an accepted `DEC-TIER-*` or `DEC-INFO-CLASS` decision without a complete `acceptedBy`, or an accepted
+  risk or threat scenario whose `acceptedBy` has no `independence`, now fails the model check until the owner records the
+  acceptance. The nine Kani proof rules emit warnings at every tier, which a located defers entry still defers, so their
+  findings do not fail a model. Findings no longer carry `maturity: enforce-new`.
 
 ### Fixed
 

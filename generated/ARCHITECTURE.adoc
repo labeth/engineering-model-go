@@ -42472,7 +42472,7 @@ flowchart TB
   CODE_REQ_EMG_220_AUTHORING_RULES_GO["authoring_rules.go: 387"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_220_AUTHORING_RULES_GO
   REQC_REQ_EMG_220 -->|code trace| CODE_REQ_EMG_220_AUTHORING_RULES_GO
-  CODE_REQ_EMG_220_ROLLOUT_GO["rollout.go: 91, 100, 122, 155, 199"]:::code_element
+  CODE_REQ_EMG_220_ROLLOUT_GO["rollout.go: 69, 78, 100, 133, 177"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_220_ROLLOUT_GO
   REQC_REQ_EMG_220 -->|code trace| CODE_REQ_EMG_220_ROLLOUT_GO
   CODE_REQ_EMG_220_TIER_POLICY_GO["tier_policy.go: 475, 519, 544, 563"]:::code_element
@@ -42483,7 +42483,7 @@ flowchart TB
   REQC_REQ_EMG_220 -->|code trace| CODE_REQ_EMG_220_VALIDATE_API_GO
   VERC_VER_INF_TEST_ROLLOUT_TEST_734E6D["VER-INF-TEST-ROLLOUT_TEST-734E6D (not-run)"]:::verification
   VERC_VER_INF_TEST_ROLLOUT_TEST_734E6D -->|verifies| REQC_REQ_EMG_220
-  VERCODE_REQ_EMG_220_VER_INF_TEST_ROLLOUT_TEST_734E6D_ROLLOUT_TEST_GO["rollout_test.go: 70, 94, 108, 156, 171, 195, 226, 253"]:::code_element
+  VERCODE_REQ_EMG_220_VER_INF_TEST_ROLLOUT_TEST_734E6D_ROLLOUT_TEST_GO["rollout_test.go: 70, 94, 108, 156, 171, 195, 226, 254"]:::code_element
   VERC_VER_INF_TEST_ROLLOUT_TEST_734E6D --->|implemented_by| VERCODE_REQ_EMG_220_VER_INF_TEST_ROLLOUT_TEST_734E6D_ROLLOUT_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -42540,7 +42540,7 @@ flowchart TB
   CODE_REQ_EMG_221_LOCATION_GO["location.go: 42, 52, 62, 81, 104, 123, 133, 146, 155, 166, 179, 198"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_221_LOCATION_GO
   REQC_REQ_EMG_221 -->|code trace| CODE_REQ_EMG_221_LOCATION_GO
-  CODE_REQ_EMG_221_ROLLOUT_GO["rollout.go: 122, 155, 173, 184, 199"]:::code_element
+  CODE_REQ_EMG_221_ROLLOUT_GO["rollout.go: 100, 133, 151, 162, 177"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_221_ROLLOUT_GO
   REQC_REQ_EMG_221 -->|code trace| CODE_REQ_EMG_221_ROLLOUT_GO
   CODE_REQ_EMG_221_TIER_POLICY_GO["tier_policy.go: 475, 519, 619"]:::code_element
@@ -42555,7 +42555,7 @@ flowchart TB
   VERC_VER_INF_TEST_LOCATION_TEST_19F6F0 --->|implemented_by| VERCODE_REQ_EMG_221_VER_INF_TEST_LOCATION_TEST_19F6F0_LOCATION_TEST_GO
   VERC_VER_INF_TEST_ROLLOUT_TEST_734E6D["VER-INF-TEST-ROLLOUT_TEST-734E6D (not-run)"]:::verification
   VERC_VER_INF_TEST_ROLLOUT_TEST_734E6D -->|verifies| REQC_REQ_EMG_221
-  VERCODE_REQ_EMG_221_VER_INF_TEST_ROLLOUT_TEST_734E6D_ROLLOUT_TEST_GO["rollout_test.go: 70, 94, 108, 156, 171, 195, 226, 253"]:::code_element
+  VERCODE_REQ_EMG_221_VER_INF_TEST_ROLLOUT_TEST_734E6D_ROLLOUT_TEST_GO["rollout_test.go: 70, 94, 108, 156, 171, 195, 226, 254"]:::code_element
   VERC_VER_INF_TEST_ROLLOUT_TEST_734E6D --->|implemented_by| VERCODE_REQ_EMG_221_VER_INF_TEST_ROLLOUT_TEST_734E6D_ROLLOUT_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -42614,7 +42614,7 @@ flowchart TB
   REQC_REQ_EMG_222 -->|code trace| CODE_REQ_EMG_222_TIER_POLICY_GO
   VERC_VER_INF_TEST_DEFER_MATCH_TEST_82F67F["VER-INF-TEST-DEFER_MATCH_TEST-82F67F (not-run)"]:::verification
   VERC_VER_INF_TEST_DEFER_MATCH_TEST_82F67F -->|verifies| REQC_REQ_EMG_222
-  VERCODE_REQ_EMG_222_VER_INF_TEST_DEFER_MATCH_TEST_82F67F_DEFER_MATCH_TEST_GO["defer_match_test.go: 36, 107, 157, 260, 311"]:::code_element
+  VERCODE_REQ_EMG_222_VER_INF_TEST_DEFER_MATCH_TEST_82F67F_DEFER_MATCH_TEST_GO["defer_match_test.go: 36, 124, 174, 277, 328"]:::code_element
   VERC_VER_INF_TEST_DEFER_MATCH_TEST_82F67F --->|implemented_by| VERCODE_REQ_EMG_222_VER_INF_TEST_DEFER_MATCH_TEST_82F67F_DEFER_MATCH_TEST_GO
   VERC_VER_INF_TEST_MODELPOLICY_TEST_157120["VER-INF-TEST-MODELPOLICY_TEST-157120 (not-run)"]:::verification
   VERC_VER_INF_TEST_MODELPOLICY_TEST_157120 -->|verifies| REQC_REQ_EMG_222
@@ -42622,7 +42622,7 @@ flowchart TB
   VERC_VER_INF_TEST_MODELPOLICY_TEST_157120 --->|implemented_by| VERCODE_REQ_EMG_222_VER_INF_TEST_MODELPOLICY_TEST_157120_MODELPOLICY_TEST_GO
   VERC_VER_INF_TEST_ROLLOUT_TEST_734E6D["VER-INF-TEST-ROLLOUT_TEST-734E6D (not-run)"]:::verification
   VERC_VER_INF_TEST_ROLLOUT_TEST_734E6D -->|verifies| REQC_REQ_EMG_222
-  VERCODE_REQ_EMG_222_VER_INF_TEST_ROLLOUT_TEST_734E6D_ROLLOUT_TEST_GO["rollout_test.go: 70, 94, 108, 156, 171, 195, 226, 253"]:::code_element
+  VERCODE_REQ_EMG_222_VER_INF_TEST_ROLLOUT_TEST_734E6D_ROLLOUT_TEST_GO["rollout_test.go: 70, 94, 108, 156, 171, 195, 226, 254"]:::code_element
   VERC_VER_INF_TEST_ROLLOUT_TEST_734E6D --->|implemented_by| VERCODE_REQ_EMG_222_VER_INF_TEST_ROLLOUT_TEST_734E6D_ROLLOUT_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -42695,7 +42695,7 @@ flowchart TB
   VERC_VER_INF_TEST_CHECK_DEFERS_TEST_5D373C --->|implemented_by| VERCODE_REQ_EMG_223_VER_INF_TEST_CHECK_DEFERS_TEST_5D373C_CHECK_DEFERS_TEST_GO
   VERC_VER_INF_TEST_DEFER_MATCH_TEST_82F67F["VER-INF-TEST-DEFER_MATCH_TEST-82F67F (not-run)"]:::verification
   VERC_VER_INF_TEST_DEFER_MATCH_TEST_82F67F -->|verifies| REQC_REQ_EMG_223
-  VERCODE_REQ_EMG_223_VER_INF_TEST_DEFER_MATCH_TEST_82F67F_DEFER_MATCH_TEST_GO["defer_match_test.go: 36, 107, 157, 260, 311"]:::code_element
+  VERCODE_REQ_EMG_223_VER_INF_TEST_DEFER_MATCH_TEST_82F67F_DEFER_MATCH_TEST_GO["defer_match_test.go: 36, 124, 174, 277, 328"]:::code_element
   VERC_VER_INF_TEST_DEFER_MATCH_TEST_82F67F --->|implemented_by| VERCODE_REQ_EMG_223_VER_INF_TEST_DEFER_MATCH_TEST_82F67F_DEFER_MATCH_TEST_GO
   VERC_VER_INF_TEST_MODELPOLICY_TEST_157120["VER-INF-TEST-MODELPOLICY_TEST-157120 (not-run)"]:::verification
   VERC_VER_INF_TEST_MODELPOLICY_TEST_157120 -->|verifies| REQC_REQ_EMG_223
@@ -42763,7 +42763,7 @@ flowchart TB
   REQC_REQ_EMG_224 -->|code trace| CODE_REQ_EMG_224_VALIDATE_LIFECYCLE_GO
   VERC_VER_INF_TEST_DEFER_MATCH_TEST_82F67F["VER-INF-TEST-DEFER_MATCH_TEST-82F67F (not-run)"]:::verification
   VERC_VER_INF_TEST_DEFER_MATCH_TEST_82F67F -->|verifies| REQC_REQ_EMG_224
-  VERCODE_REQ_EMG_224_VER_INF_TEST_DEFER_MATCH_TEST_82F67F_DEFER_MATCH_TEST_GO["defer_match_test.go: 36, 107, 157, 260, 311"]:::code_element
+  VERCODE_REQ_EMG_224_VER_INF_TEST_DEFER_MATCH_TEST_82F67F_DEFER_MATCH_TEST_GO["defer_match_test.go: 36, 124, 174, 277, 328"]:::code_element
   VERC_VER_INF_TEST_DEFER_MATCH_TEST_82F67F --->|implemented_by| VERCODE_REQ_EMG_224_VER_INF_TEST_DEFER_MATCH_TEST_82F67F_DEFER_MATCH_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -42869,7 +42869,7 @@ flowchart TB
   REQC_REQ_EMG_230 -->|code trace| CODE_REQ_EMG_230_ACCEPTANCE_GO
   VERC_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD["VER-INF-TEST-DECISION_ACCEPTANCE_TEST-E025AD (not-run)"]:::verification
   VERC_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD -->|verifies| REQC_REQ_EMG_230
-  VERCODE_REQ_EMG_230_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD_DECISION_ACCEPTANCE_TEST_GO["decision_acceptance_test.go: 41, 82, 174, 205, 226, 249, 293, 332, 376, 400"]:::code_element
+  VERCODE_REQ_EMG_230_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD_DECISION_ACCEPTANCE_TEST_GO["decision_acceptance_test.go: 41, 82, 175, 206, 227, 250, 294, 333, 377, 401"]:::code_element
   VERC_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD --->|implemented_by| VERCODE_REQ_EMG_230_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD_DECISION_ACCEPTANCE_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -42928,7 +42928,7 @@ flowchart TB
   REQC_REQ_EMG_231 -->|code trace| CODE_REQ_EMG_231_DECISION_ACCEPTANCE_GO
   VERC_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD["VER-INF-TEST-DECISION_ACCEPTANCE_TEST-E025AD (not-run)"]:::verification
   VERC_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD -->|verifies| REQC_REQ_EMG_231
-  VERCODE_REQ_EMG_231_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD_DECISION_ACCEPTANCE_TEST_GO["decision_acceptance_test.go: 41, 82, 174, 205, 226, 249, 293, 332, 376, 400"]:::code_element
+  VERCODE_REQ_EMG_231_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD_DECISION_ACCEPTANCE_TEST_GO["decision_acceptance_test.go: 41, 82, 175, 206, 227, 250, 294, 333, 377, 401"]:::code_element
   VERC_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD --->|implemented_by| VERCODE_REQ_EMG_231_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD_DECISION_ACCEPTANCE_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -42958,7 +42958,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report each accepted tier or information class decision that lacks a complete acceptance record.
 
 
-NOTE: ADR-EMG-230. decision.acceptance_unrecorded (an error, in rollout at warn since v0.13; amended on 2026-11-30: emitted at the severity of the rule and capped by the rollout table, like acceptance.independence_missing, so its promotion needs only the table, <<REF_IDX-REQ_REQ_EMG_249,REQ-EMG-249>>) at decisions[i].acceptedBy of a decision with status accepted whose ID is DEC-TIER-* or DEC-INFO-CLASS (or DEC-INFO-CLASS-*) and whose acceptedBy is missing or lacks <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>>, date, statement or decisionRef, or independence; the message names the missing parts and says the <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> is a person. Other decisions are not asked, but the fields of any decision acceptedBy are checked as for risks (<<REF_IDX-ENGMODEL_TERM_MODEL,model>>.invalid_acceptance, acceptance.actor_not_person). It was a warning in v0.13 and v0.14 (at warn in the rollout table, ADR-EMG-095, extended by ADR-EMG-261) and is at enforce-new from v0.15: an error unless a located POA&M defers entry defers it. A consumer that creates a project may record the tier decision with the acceptance of the person who answered the tier question (their @login, the date and their words); the engine checks the record, it does not write it, and no tool may write it for the person (<<REF_IDX-REQ_REQ_EMG_242,REQ-EMG-242>>).
+NOTE: ADR-EMG-230. decision.acceptance_unrecorded (an error, in rollout at warn since v0.13; amended on 2026-11-30: emitted at the severity of the rule and capped by the rollout table, like acceptance.independence_missing, so its promotion needs only the table, <<REF_IDX-REQ_REQ_EMG_249,REQ-EMG-249>>) at decisions[i].acceptedBy of a decision with status accepted whose ID is DEC-TIER-* or DEC-INFO-CLASS (or DEC-INFO-CLASS-*) and whose acceptedBy is missing or lacks <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>>, date, statement or decisionRef, or independence; the message names the missing parts and says the <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> is a person. Other decisions are not asked, but the fields of any decision acceptedBy are checked as for risks (<<REF_IDX-ENGMODEL_TERM_MODEL,model>>.invalid_acceptance, acceptance.actor_not_person). It was a warning in v0.13 and v0.14 (at warn in the rollout table, ADR-EMG-095, extended by ADR-EMG-261) was at enforce-new in v0.15 and is enforced from v0.16: an error at every tier that no POA&M defers entry defers. A consumer that creates a project may record the tier decision with the acceptance of the person who answered the tier question (their @login, the date and their words); the engine checks the record, it does not write it, and no tool may write it for the person (<<REF_IDX-REQ_REQ_EMG_242,REQ-EMG-242>>).
 
 
 
@@ -42987,7 +42987,7 @@ flowchart TB
   REQC_REQ_EMG_232 -->|code trace| CODE_REQ_EMG_232_DECISION_ACCEPTANCE_GO
   VERC_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD["VER-INF-TEST-DECISION_ACCEPTANCE_TEST-E025AD (not-run)"]:::verification
   VERC_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD -->|verifies| REQC_REQ_EMG_232
-  VERCODE_REQ_EMG_232_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD_DECISION_ACCEPTANCE_TEST_GO["decision_acceptance_test.go: 41, 82, 174, 205, 226, 249, 293, 332, 376, 400"]:::code_element
+  VERCODE_REQ_EMG_232_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD_DECISION_ACCEPTANCE_TEST_GO["decision_acceptance_test.go: 41, 82, 175, 206, 227, 250, 294, 333, 377, 401"]:::code_element
   VERC_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD --->|implemented_by| VERCODE_REQ_EMG_232_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD_DECISION_ACCEPTANCE_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -43046,7 +43046,7 @@ flowchart TB
   REQC_REQ_EMG_233 -->|code trace| CODE_REQ_EMG_233_DECISION_ACCEPTANCE_GO
   VERC_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD["VER-INF-TEST-DECISION_ACCEPTANCE_TEST-E025AD (not-run)"]:::verification
   VERC_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD -->|verifies| REQC_REQ_EMG_233
-  VERCODE_REQ_EMG_233_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD_DECISION_ACCEPTANCE_TEST_GO["decision_acceptance_test.go: 41, 82, 174, 205, 226, 249, 293, 332, 376, 400"]:::code_element
+  VERCODE_REQ_EMG_233_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD_DECISION_ACCEPTANCE_TEST_GO["decision_acceptance_test.go: 41, 82, 175, 206, 227, 250, 294, 333, 377, 401"]:::code_element
   VERC_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD --->|implemented_by| VERCODE_REQ_EMG_233_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD_DECISION_ACCEPTANCE_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -43105,7 +43105,7 @@ flowchart TB
   REQC_REQ_EMG_234 -->|code trace| CODE_REQ_EMG_234_DECISION_ACCEPTANCE_GO
   VERC_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD["VER-INF-TEST-DECISION_ACCEPTANCE_TEST-E025AD (not-run)"]:::verification
   VERC_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD -->|verifies| REQC_REQ_EMG_234
-  VERCODE_REQ_EMG_234_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD_DECISION_ACCEPTANCE_TEST_GO["decision_acceptance_test.go: 41, 82, 174, 205, 226, 249, 293, 332, 376, 400"]:::code_element
+  VERCODE_REQ_EMG_234_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD_DECISION_ACCEPTANCE_TEST_GO["decision_acceptance_test.go: 41, 82, 175, 206, 227, 250, 294, 333, 377, 401"]:::code_element
   VERC_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD --->|implemented_by| VERCODE_REQ_EMG_234_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD_DECISION_ACCEPTANCE_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -43299,7 +43299,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report each accepted <<REF_IDX-ENGMODEL_TERM_RISK,risk>> or <<REF_IDX-ENGMODEL_TERM_THREAT_SCENARIO,threat scenario>> whose acceptance record has no independence.
 
 
-NOTE: ADR-EMG-230, ADR-EMG-095, ADR-EMG-238. acceptance.independence_missing (an error, in rollout at warn in v0.13 and v0.14, ADR-EMG-261, and at enforce-new from v0.15) at acceptedBy.independence of a <<REF_IDX-ENGMODEL_TERM_RISK,risk>> with status accepted or response accept, or a <<REF_IDX-ENGMODEL_TERM_THREAT_SCENARIO,threat scenario>> with status accepted, whose acceptedBy is set and has no independence. It replaces the tightening of <<REF_IDX-ENGMODEL_TERM_RISK,risk>>.acceptance_unrecorded: that code is rank 0 (an error at every tier that no <<REF_IDX-ENGMODEL_TERM_POAM_ITEM,POA&M item>> defers), so asking it for independence would have turned every accepted <<REF_IDX-ENGMODEL_TERM_RISK,risk>> of an existing <<REF_IDX-ENGMODEL_TERM_MODEL,model>> red at the engine bump, against the release convention of ADR-EMG-095 (a new rule that can fire on an existing <<REF_IDX-ENGMODEL_TERM_MODEL,model>> ships at warn for one minor release). The owner approved the staged rollout; it is rollout, not compatibility (no backwards compatibility, owner decision, 2026-11-27). <<REF_IDX-ENGMODEL_TERM_RISK,risk>>.acceptance_unrecorded keeps <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>>, date, statement or decisionRef, and revision for acceptsFindings. A record without independence does not resolve (<<REF_IDX-REQ_REQ_EMG_241,REQ-EMG-241>>), so the Gemara policy and the accepted scopes do not count it meanwhile. decision.acceptance_unrecorded keeps independence among its missing parts (it is at warn itself).
+NOTE: ADR-EMG-230, ADR-EMG-095, ADR-EMG-238. acceptance.independence_missing (an error, in rollout at warn in v0.13 and v0.14, ADR-EMG-261, at enforce-new in v0.15 and enforced from v0.16) at acceptedBy.independence of a <<REF_IDX-ENGMODEL_TERM_RISK,risk>> with status accepted or response accept, or a <<REF_IDX-ENGMODEL_TERM_THREAT_SCENARIO,threat scenario>> with status accepted, whose acceptedBy is set and has no independence. It replaces the tightening of <<REF_IDX-ENGMODEL_TERM_RISK,risk>>.acceptance_unrecorded: that code is rank 0 (an error at every tier that no <<REF_IDX-ENGMODEL_TERM_POAM_ITEM,POA&M item>> defers), so asking it for independence would have turned every accepted <<REF_IDX-ENGMODEL_TERM_RISK,risk>> of an existing <<REF_IDX-ENGMODEL_TERM_MODEL,model>> red at the engine bump, against the release convention of ADR-EMG-095 (a new rule that can fire on an existing <<REF_IDX-ENGMODEL_TERM_MODEL,model>> ships at warn for one minor release). The owner approved the staged rollout; it is rollout, not compatibility (no backwards compatibility, owner decision, 2026-11-27). <<REF_IDX-ENGMODEL_TERM_RISK,risk>>.acceptance_unrecorded keeps <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>>, date, statement or decisionRef, and revision for acceptsFindings. A record without independence does not resolve (<<REF_IDX-REQ_REQ_EMG_241,REQ-EMG-241>>), so the Gemara policy and the accepted scopes do not count it meanwhile. decision.acceptance_unrecorded keeps independence among its missing parts (it is at warn itself).
 
 
 
@@ -43325,7 +43325,7 @@ flowchart TB
   REQC_REQ_EMG_238 -->|code trace| CODE_REQ_EMG_238_ACCEPTANCE_GO
   VERC_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD["VER-INF-TEST-DECISION_ACCEPTANCE_TEST-E025AD (not-run)"]:::verification
   VERC_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD -->|verifies| REQC_REQ_EMG_238
-  VERCODE_REQ_EMG_238_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD_DECISION_ACCEPTANCE_TEST_GO["decision_acceptance_test.go: 41, 82, 174, 205, 226, 249, 293, 332, 376, 400"]:::code_element
+  VERCODE_REQ_EMG_238_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD_DECISION_ACCEPTANCE_TEST_GO["decision_acceptance_test.go: 41, 82, 175, 206, 227, 250, 294, 333, 377, 401"]:::code_element
   VERC_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD --->|implemented_by| VERCODE_REQ_EMG_238_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD_DECISION_ACCEPTANCE_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -43384,7 +43384,7 @@ flowchart TB
   REQC_REQ_EMG_239 -->|code trace| CODE_REQ_EMG_239_DECISION_ACCEPTANCE_GO
   VERC_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD["VER-INF-TEST-DECISION_ACCEPTANCE_TEST-E025AD (not-run)"]:::verification
   VERC_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD -->|verifies| REQC_REQ_EMG_239
-  VERCODE_REQ_EMG_239_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD_DECISION_ACCEPTANCE_TEST_GO["decision_acceptance_test.go: 41, 82, 174, 205, 226, 249, 293, 332, 376, 400"]:::code_element
+  VERCODE_REQ_EMG_239_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD_DECISION_ACCEPTANCE_TEST_GO["decision_acceptance_test.go: 41, 82, 175, 206, 227, 250, 294, 333, 377, 401"]:::code_element
   VERC_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD --->|implemented_by| VERCODE_REQ_EMG_239_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD_DECISION_ACCEPTANCE_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -43450,7 +43450,7 @@ flowchart TB
   REQC_REQ_EMG_240 -->|code trace| CODE_REQ_EMG_240_DECISION_ACCEPTANCE_GO
   VERC_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD["VER-INF-TEST-DECISION_ACCEPTANCE_TEST-E025AD (not-run)"]:::verification
   VERC_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD -->|verifies| REQC_REQ_EMG_240
-  VERCODE_REQ_EMG_240_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD_DECISION_ACCEPTANCE_TEST_GO["decision_acceptance_test.go: 41, 82, 174, 205, 226, 249, 293, 332, 376, 400"]:::code_element
+  VERCODE_REQ_EMG_240_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD_DECISION_ACCEPTANCE_TEST_GO["decision_acceptance_test.go: 41, 82, 175, 206, 227, 250, 294, 333, 377, 401"]:::code_element
   VERC_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD --->|implemented_by| VERCODE_REQ_EMG_240_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD_DECISION_ACCEPTANCE_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -43504,7 +43504,7 @@ flowchart TB
   REQC_REQ_EMG_241 -->|code trace| CODE_REQ_EMG_241_ACCEPTANCE_GO
   VERC_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD["VER-INF-TEST-DECISION_ACCEPTANCE_TEST-E025AD (not-run)"]:::verification
   VERC_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD -->|verifies| REQC_REQ_EMG_241
-  VERCODE_REQ_EMG_241_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD_DECISION_ACCEPTANCE_TEST_GO["decision_acceptance_test.go: 41, 82, 174, 205, 226, 249, 293, 332, 376, 400"]:::code_element
+  VERCODE_REQ_EMG_241_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD_DECISION_ACCEPTANCE_TEST_GO["decision_acceptance_test.go: 41, 82, 175, 206, 227, 250, 294, 333, 377, 401"]:::code_element
   VERC_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD --->|implemented_by| VERCODE_REQ_EMG_241_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD_DECISION_ACCEPTANCE_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -43820,7 +43820,7 @@ flowchart TB
   REQC_REQ_EMG_246 -->|code trace| CODE_REQ_EMG_246_VALIDATE_LIFECYCLE_GO
   VERC_VER_INF_TEST_DEFER_MATCH_TEST_82F67F["VER-INF-TEST-DEFER_MATCH_TEST-82F67F (not-run)"]:::verification
   VERC_VER_INF_TEST_DEFER_MATCH_TEST_82F67F -->|verifies| REQC_REQ_EMG_246
-  VERCODE_REQ_EMG_246_VER_INF_TEST_DEFER_MATCH_TEST_82F67F_DEFER_MATCH_TEST_GO["defer_match_test.go: 36, 107, 157, 260, 311"]:::code_element
+  VERCODE_REQ_EMG_246_VER_INF_TEST_DEFER_MATCH_TEST_82F67F_DEFER_MATCH_TEST_GO["defer_match_test.go: 36, 124, 174, 277, 328"]:::code_element
   VERC_VER_INF_TEST_DEFER_MATCH_TEST_82F67F --->|implemented_by| VERCODE_REQ_EMG_246_VER_INF_TEST_DEFER_MATCH_TEST_82F67F_DEFER_MATCH_TEST_GO
   VERC_VER_INF_TEST_POAM_POLICY_TEST_C32AEA["VER-INF-TEST-POAM_POLICY_TEST-C32AEA (not-run)"]:::verification
   VERC_VER_INF_TEST_POAM_POLICY_TEST_C32AEA -->|verifies| REQC_REQ_EMG_246
@@ -43987,12 +43987,12 @@ flowchart TB
   REQC_REQ_EMG_249 -->|applies_to| FU_FU_VALIDATION_ENGINE
   RTC_FU_VALIDATION_ENGINE_RUNTIME["Validation Engine runtime (inferred)"]:::runtime_element
   FU_FU_VALIDATION_ENGINE -->|runtime evidence| RTC_FU_VALIDATION_ENGINE_RUNTIME
-  CODE_REQ_EMG_249_ROLLOUT_GO["rollout.go: 122, 143"]:::code_element
+  CODE_REQ_EMG_249_ROLLOUT_GO["rollout.go: 100, 121"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_249_ROLLOUT_GO
   REQC_REQ_EMG_249 -->|code trace| CODE_REQ_EMG_249_ROLLOUT_GO
   VERC_VER_INF_TEST_ROLLOUT_TEST_734E6D["VER-INF-TEST-ROLLOUT_TEST-734E6D (not-run)"]:::verification
   VERC_VER_INF_TEST_ROLLOUT_TEST_734E6D -->|verifies| REQC_REQ_EMG_249
-  VERCODE_REQ_EMG_249_VER_INF_TEST_ROLLOUT_TEST_734E6D_ROLLOUT_TEST_GO["rollout_test.go: 70, 94, 108, 156, 171, 195, 226, 253"]:::code_element
+  VERCODE_REQ_EMG_249_VER_INF_TEST_ROLLOUT_TEST_734E6D_ROLLOUT_TEST_GO["rollout_test.go: 70, 94, 108, 156, 171, 195, 226, 254"]:::code_element
   VERC_VER_INF_TEST_ROLLOUT_TEST_734E6D --->|implemented_by| VERCODE_REQ_EMG_249_VER_INF_TEST_ROLLOUT_TEST_734E6D_ROLLOUT_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -44361,7 +44361,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall warn at each Kani harness with a recorded run that is missing, stale or failed.
 
 
-NOTE: ADR-EMG-252. The verification <<REF_IDX-CATALOG_INFERENCE,inference>> finds the row of each harness in generated/kani/results.json by crate directory and harness path (a unique name as fallback) and compares its sha256 with the current crate sources. verification.proof_unrecorded: no row, or no readable record. verification.proof_stale: the crate changed since the run, so the row is no <<REF_IDX-ENGMODEL_TERM_EVIDENCE,evidence>>. verification.proof_failed: the current run failed; the <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> then also fails like a failing test (verification.failed, which names the harness). All three were at warn in v0.14 and are at enforce-new from v0.15. The record is unsigned: CI has to run cargo kani and engkani record again and compare.
+NOTE: ADR-EMG-252. The verification <<REF_IDX-CATALOG_INFERENCE,inference>> finds the row of each harness in generated/kani/results.json by crate directory and harness path (a unique name as fallback) and compares its sha256 with the current crate sources. verification.proof_unrecorded: no row, or no readable record. verification.proof_stale: the crate changed since the run, so the row is no <<REF_IDX-ENGMODEL_TERM_EVIDENCE,evidence>>. verification.proof_failed: the current run failed; the <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> then also fails like a failing test (verification.failed, which names the harness). All three were at warn in v0.14, were at enforce-new in v0.15 and are enforced from v0.16. The record is unsigned: CI has to run cargo kani and engkani record again and compare.
 
 
 
@@ -44443,7 +44443,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall warn at each <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> with <<REF_IDX-CATALOG_ANALYSIS,analysis>> among its verification methods that is realized in Rust and that no Kani harness links.
 
 
-NOTE: ADR-EMG-252. verification.proof_missing at <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirements>>[i]: the <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> has <<REF_IDX-CATALOG_ANALYSIS,analysis>> in verificationMethods, is neither retired nor rejected, Rust production code links it or a unit it applies to owns Rust production code, and no harness links it. A machine invariant that lists it does not count: Quint proves the modeled machine, not the Rust code that realizes the <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>. At warn in v0.14, at enforce-new from v0.15. It replaces the kani.proof_missing of the engineering-flow check tool.
+NOTE: ADR-EMG-252. verification.proof_missing at <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirements>>[i]: the <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> has <<REF_IDX-CATALOG_ANALYSIS,analysis>> in verificationMethods, is neither retired nor rejected, Rust production code links it or a unit it applies to owns Rust production code, and no harness links it. A machine invariant that lists it does not count: Quint proves the modeled machine, not the Rust code that realizes the <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>. At warn in v0.14, at enforce-new in v0.15, enforced from v0.16. It replaces the kani.proof_missing of the engineering-flow check tool.
 
 
 
@@ -44502,7 +44502,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall warn at each Kani harness that <<REF_IDX-ENGMODEL_TERM_STATE,states>> no property or whose recorded run shows it vacuous.
 
 
-NOTE: ADR-EMG-252. verification.proof_vacuous: a #[kani::proof] harness with no assert!, assert_eq!, assert_ne!, debug_assert*, kani::assert or kani::cover! (a proof_for_contract harness checks the contract instead), or a current recorded run with vacuous checks: an unsatisfiable cover, or an unreachable assertion or cover of the harness itself (its assumptions exclude every input). An unreachable check of the code under proof is normal and not reported. At warn in v0.14, at enforce-new from v0.15. Independent of the rollout, a current successful run of such a harness has the result vacuous, not pass, so it never makes its <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> proved.
+NOTE: ADR-EMG-252. verification.proof_vacuous: a #[kani::proof] harness with no assert!, assert_eq!, assert_ne!, debug_assert*, kani::assert or kani::cover! (a proof_for_contract harness checks the contract instead), or a current recorded run with vacuous checks: an unsatisfiable cover, or an unreachable assertion or cover of the harness itself (its assumptions exclude every input). An unreachable check of the code under proof is normal and not reported. At warn in v0.14, at enforce-new in v0.15, enforced from v0.16. Independent of the rollout, a current successful run of such a harness has the result vacuous, not pass, so it never makes its <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> proved.
 
 
 
@@ -44579,7 +44579,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall warn at each Kani harness that runs a loop without a stated unwind bound.
 
 
-NOTE: ADR-EMG-252. verification.proof_unbounded: the harness body loops, or it reaches by name (transitively, within its crate) a function whose body loops, and it has no #[kani::unwind(N)] and its recorded row no unwind bound (engkani record --default-unwind). The message names the looping function. At warn in v0.14, at enforce-new from v0.15.
+NOTE: ADR-EMG-252. verification.proof_unbounded: the harness body loops, or it reaches by name (transitively, within its crate) a function whose body loops, and it has no #[kani::unwind(N)] and its recorded row no unwind bound (engkani record --default-unwind). The message names the looping function. At warn in v0.14, at enforce-new in v0.15, enforced from v0.16.
 
 
 
@@ -44642,7 +44642,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall warn at each Kani stub that gives no reason why it is sound.
 
 
-NOTE: ADR-EMG-252. verification.proof_stub_unreasoned at the attribute line: a #[kani::stub(original, replacement)] of a harness without a // comment after it on its line or a // comment line directly above it that is no <<REF_IDX-ENGMODEL_TERM_TRACE_MARKER,trace marker>>. An unsound stub proves the harness for code that never runs. At warn in v0.14, at enforce-new from v0.15.
+NOTE: ADR-EMG-252. verification.proof_stub_unreasoned at the attribute line: a #[kani::stub(original, replacement)] of a harness without a // comment after it on its line or a // comment line directly above it that is no <<REF_IDX-ENGMODEL_TERM_TRACE_MARKER,trace marker>>. An unsound stub proves the harness for code that never runs. At warn in v0.14, at enforce-new in v0.15, enforced from v0.16.
 
 
 
@@ -44705,7 +44705,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall warn at each function that no proof checks of a crate with harnesses, including unsafe functions and functions with Kani contracts.
 
 
-NOTE: ADR-EMG-252. verification.proof_unsafe_unproved: a production unsafe fn of a crate that has a harness, which no harness of the crate reaches through calls by name and no #[kani::proof_for_contract] names. verification.proof_contract_unchecked: a production function with kani::requires, ensures or modifies that no proof_for_contract harness names; an unchecked contract is only an assumption for every proof that relies on it. A crate without a harness is not judged (the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> cannot mark crates that require proofs; engineering-flow decides that by tier). Both at warn in v0.14, at enforce-new from v0.15.
+NOTE: ADR-EMG-252. verification.proof_unsafe_unproved: a production unsafe fn of a crate that has a harness, which no harness of the crate reaches through calls by name and no #[kani::proof_for_contract] names. verification.proof_contract_unchecked: a production function with kani::requires, ensures or modifies that no proof_for_contract harness names; an unchecked contract is only an assumption for every proof that relies on it. A crate without a harness is not judged (the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> cannot mark crates that require proofs; engineering-flow decides that by tier). Both at warn in v0.14, at enforce-new in v0.15, enforced from v0.16.
 
 
 
@@ -48327,7 +48327,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |test
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_230,REQ-EMG-230>>, <<REF_IDX-REQ_REQ_EMG_231,REQ-EMG-231>>, <<REF_IDX-REQ_REQ_EMG_232,REQ-EMG-232>>, <<REF_IDX-REQ_REQ_EMG_233,REQ-EMG-233>>, <<REF_IDX-REQ_REQ_EMG_234,REQ-EMG-234>>, <<REF_IDX-REQ_REQ_EMG_238,REQ-EMG-238>>, <<REF_IDX-REQ_REQ_EMG_239,REQ-EMG-239>>, <<REF_IDX-REQ_REQ_EMG_240,REQ-EMG-240>>, <<REF_IDX-REQ_REQ_EMG_241,REQ-EMG-241>>
-|Test Code Elements |decision_acceptance_test.go:41, 82, 174, 205, 226, 249, 293, 332, 376, 400
+|Test Code Elements |decision_acceptance_test.go:41, 82, 175, 206, 227, 250, 294, 333, 377, 401
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-CATALOG_FU_GEMARA_EXPORTER,FU-GEMARA-EXPORTER>>, <<REF_IDX-CATALOG_FU_MODEL_LOADER,FU-MODEL-LOADER>>, <<REF_IDX-CATALOG_FU_VALIDATION_ENGINE,FU-VALIDATION-ENGINE>>
 |Result Summary |not-run:9
 |Evidence |internal/validate/decision_acceptance_test.go
@@ -48387,7 +48387,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |test
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_222,REQ-EMG-222>>, <<REF_IDX-REQ_REQ_EMG_223,REQ-EMG-223>>, <<REF_IDX-REQ_REQ_EMG_224,REQ-EMG-224>>, <<REF_IDX-REQ_REQ_EMG_246,REQ-EMG-246>>
-|Test Code Elements |defer_match_test.go:36, 107, 157, 260, 311
+|Test Code Elements |defer_match_test.go:36, 124, 174, 277, 328
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-CATALOG_FU_CLI_ORCHESTRATION,FU-CLI-ORCHESTRATION>>, <<REF_IDX-CATALOG_FU_VALIDATION_ENGINE,FU-VALIDATION-ENGINE>>
 |Result Summary |not-run:4
 |Evidence |internal/validate/defer_match_test.go
@@ -51447,7 +51447,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |test
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_220,REQ-EMG-220>>, <<REF_IDX-REQ_REQ_EMG_221,REQ-EMG-221>>, <<REF_IDX-REQ_REQ_EMG_222,REQ-EMG-222>>, <<REF_IDX-REQ_REQ_EMG_249,REQ-EMG-249>>
-|Test Code Elements |rollout_test.go:70, 94, 108, 156, 171, 195, 226, 253
+|Test Code Elements |rollout_test.go:70, 94, 108, 156, 171, 195, 226, 254
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-CATALOG_FU_VALIDATION_ENGINE,FU-VALIDATION-ENGINE>>
 |Result Summary |not-run:4
 |Evidence |internal/validate/rollout_test.go

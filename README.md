@@ -413,10 +413,10 @@ but not wired. Warnings do not fail `engdoc`; the rows marked (error) do:
 | `model.invalid_code_exemption` (error) | `codeCoverage.exempt[i].id`, `.reason` | an exemption whose `id` is no model element (a requirement or catalog term is none) or whose `reason` has fewer than 20 characters. Remedy: the `ef-tier-up` skill |
 | `verification.unlinked` | `…controlVerifications[i].verificationRefs` | a `method: test` verification with status `pass` or `partial` and no `verificationRefs`, so no test or requirement evidences it |
 | `risk.acceptance_unrecorded` (error) | `…risks[i].acceptedBy`, `…threatScenarios[i].acceptedBy` | an accepted risk or threat scenario whose `acceptedBy` is missing or lacks actor, date, or statement and decisionRef, or a risk with `acceptsFindings` whose record has no `revision` (the message lists the missing parts) |
-| `acceptance.independence_missing` | `…risks[i].acceptedBy.independence`, `…threatScenarios[i].acceptedBy.independence` | the `acceptedBy` of an accepted risk or threat scenario has no `independence` (in rollout: a warning in v0.13 and v0.14, an error at `enforce-new` from v0.15 unless a located POA&M defers entry defers it) |
+| `acceptance.independence_missing` | `…risks[i].acceptedBy.independence`, `…threatScenarios[i].acceptedBy.independence` | the `acceptedBy` of an accepted risk or threat scenario has no `independence` (a warning in v0.13 and v0.14, an error at `enforce-new` in v0.15 unless a located POA&M defers entry deferred it, enforced from v0.16: an error at every tier that no defers entry defers) |
 | `model.invalid_acceptance` (error) | `…acceptedBy.actor`, `.date`, `.decisionRef`, `.independence`, `.revision` | an ACT-* actor is no actor, the date is not a YYYY-MM-DD calendar date, the decisionRef is no decision or a decision whose status is not `accepted`, the independence is not `author` or `other-person` (`same-model` and `other-model` are review values, never a person's acceptance), or the revision is no full 40 or 64 hexadecimal git SHA |
 | `acceptance.actor_not_person` (error, every tier) | `…acceptedBy.actor` of a decision, risk or threat scenario | the actor is an AI model id (`claude-*`, `gpt-*`, `opus`, `qwen*`, `o3`, `devin-ai`, …), a provider/model form (`anthropic/claude-opus`), a bot account (`*[bot]`) or an `@login` with a bot or agent word (`@ci-bot`), an engineering-flow agent (also as `@login`), an AI agent actor (`ACT-AI-*`, `ACT-CI-PIPELINE`) or an `ACT-*` actor of `kind: agent` or `kind: system`: name the person who accepted |
-| `decision.acceptance_unrecorded` | `decisions[i].acceptedBy` | an accepted `DEC-TIER-*` or `DEC-INFO-CLASS` decision without a complete `acceptedBy` (in rollout: a warning in v0.13 and v0.14, an error at `enforce-new` from v0.15 unless a located POA&M defers entry defers it) |
+| `decision.acceptance_unrecorded` | `decisions[i].acceptedBy` | an accepted `DEC-TIER-*` or `DEC-INFO-CLASS` decision without a complete `acceptedBy` (a warning in v0.13 and v0.14, an error at `enforce-new` in v0.15 unless a located POA&M defers entry deferred it, enforced from v0.16: an error at every tier that no defers entry defers) |
 | `risk.acceptance_not_owner` | `…risks[i].acceptedBy.actor` | the accepting actor is not the risk's `owner` (only when an owner is set) |
 | `risk.acceptance_by_decision_only` | `…risks[i].acceptedBy.statement`, `…threatScenarios[i].acceptedBy.statement` | the record names a `decisionRef` but has no `statement`: add the owner's own words accepting this risk (a decision can bundle the acceptance with other choices) |
 | `risk.accept_while_open` | `…risks[i].status` | `response: accept` with `status: open`: the risk still waits for a decision, so the Gemara policy does not list it as accepted |
@@ -925,7 +925,7 @@ go run ./cmd/engkani record --model engmod.yml --crate crates/pay --log kani.log
 - The trace matrix lists the harnesses of a row under `proofs` with their result (`pass`, `failed`, `vacuous`,
   `stale`, `unrecorded`; a vacuous run is no proof) and sets `proofLinked` and `proved`; the summary counts both. `tests.forRequirement` lists the
   harnesses under `proofs`.
-- New codes, all in rollout at `warn` in v0.14 and at `enforce-new` from v0.15: `verification.proof_unrecorded`,
+- New codes, at `warn` in v0.14, at `enforce-new` in v0.15 and enforced from v0.16: `verification.proof_unrecorded`,
   `verification.proof_stale`, `verification.proof_failed`, `verification.proof_missing`, and the proof quality rules
   `verification.proof_vacuous`, `verification.proof_unbounded`, `verification.proof_stub_unreasoned`,
   `verification.proof_unsafe_unproved` and `verification.proof_contract_unchecked`.
@@ -1040,10 +1040,11 @@ The effective severity is the lower of the tier result and the maturity. A findi
 `enforce-new` carries `maturity` and `location`, and an uncovered error at `enforce-new` names in its remedy the
 defers entry that would cover it. A new engine rule that can fire on an existing model ships at `warn` for one
 minor release, then moves to `enforce-new` or `enforce` (`TestEngineRolloutsFollowTheReleaseConvention`,
-`TestEveryNewRuleStartsInRollout`); a core or gate code goes from `warn` to `enforce`. In v0.15 the table holds
+`TestEveryNewRuleStartsInRollout`); a core or gate code goes from `warn` to `enforce`. In v0.15 the table held
 `decision.acceptance_unrecorded` and `acceptance.independence_missing` (at `warn` in v0.13 and v0.14, ADR-EMG-261) and the
-nine Kani proof rules `verification.proof_*` (at `warn` in v0.14) at `enforce-new`; `lifecycle.poam_defers_undated`,
-`lifecycle.poam_defers_unreasoned` and `lifecycle.poam_defers_pattern` (gate codes) went from `warn` to `enforce` and left the
+nine Kani proof rules `verification.proof_*` (at `warn` in v0.14) at `enforce-new`; v0.16 enforces these eleven and they left
+the table. `lifecycle.poam_defers_undated`,
+`lifecycle.poam_defers_unreasoned` and `lifecycle.poam_defers_pattern` (gate codes) went from `warn` to `enforce` in v0.15 and left the
 table; `acceptance.actor_not_person` is rank 0 and enforced from its first release (docs/rule-rollout.md). The seven requirement kind rules (`requirement.kind_unknown`, `requirement.deadline_missing`, `requirement.deadline_invalid`, `requirement.order_unresolved`, `requirement.foreach_unresolved`, `requirement.relational_evidence_missing`, `requirement.kind_mismatch_hint`, ADR-EMG-275) enter the table at `warn` in v0.16. A wrapper with rules of its own (the check tool of engineering-flow)
 passes them to `ApplyTierPolicyWith(bundle, diags, rules)`.
 

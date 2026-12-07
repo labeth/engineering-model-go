@@ -246,7 +246,7 @@ func (r AcceptanceRefs) recordResolves(rec *model.AcceptanceRecord, seen map[str
 //     accepted or response accept, or a threat scenario with status accepted,
 //     whose acceptedBy is missing or lacks actor, date, or statement and
 //     decisionRef.
-//   - acceptance.independence_missing (error, in rollout at enforce-new from v0.15) at
+//   - acceptance.independence_missing (error, enforce-new in v0.15, enforced from v0.16) at
 //     acceptedBy.independence of such a risk or threat scenario whose record
 //     has no independence (REQ-EMG-238).
 //   - model.invalid_acceptance (error) at an acceptedBy ACT-* actor that is

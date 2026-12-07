@@ -89,8 +89,11 @@ evidence first. v0.15 promotes them as that decision says.
   `verification.proof_vacuous`, `verification.proof_unbounded`, `verification.proof_stub_unreasoned`,
   `verification.proof_unsafe_unproved` and `verification.proof_contract_unchecked`; they are at `enforce-new` from v0.15.
   A finding that existed before the promotion is accepted with a located defers entry like any other.
-- The rules at `enforce-new` in v0.15 (the two acceptance rules and the nine Kani proof rules) are planned to be
-  enforced in v0.16; from then a defers entry defers their findings only where they are tier keyed or warnings.
+- The rules at `enforce-new` in v0.15 (the two acceptance rules and the nine Kani proof rules) are enforced from v0.16:
+  they left the table and are listed in `testdata/enforced-codes.txt`, and a defers entry defers their findings only where
+  they are tier keyed or warnings. None of them has a tier row: `decision.acceptance_unrecorded` and
+  `acceptance.independence_missing` are errors at every tier that no defers entry defers, and the nine
+  `verification.proof_*` rules emit warnings, which a located defers entry still defers.
 - The requirement kind rules (ADR-EMG-275, [requirement-kinds.md](requirement-kinds.md)) are at `warn` in v0.16:
   `requirement.kind_unknown`, `requirement.deadline_missing`, `requirement.deadline_invalid`,
   `requirement.order_unresolved`, `requirement.foreach_unresolved`, `requirement.relational_evidence_missing` and
