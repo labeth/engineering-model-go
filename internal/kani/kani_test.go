@@ -99,6 +99,27 @@ func TestParseReadsTerseOutput(t *testing.T) {
 	}
 }
 
+// A check of the code under proof whose name holds spaces (a trait method,
+// <u8 as core::ops::Add>::add) is a check of its own: its Status line is not
+// read as the status of the check before it, so an unreachable overflow check
+// in the code does not make the harness's passing assertion vacuous.
+// Mutation: a check pattern that stops at the first space fails this test.
+// TRLC-LINKS: REQ-EMG-254, REQ-EMG-257
+func TestParseReadsCheckNamesWithSpaces(t *testing.T) {
+	out := "Checking harness proofs::add_is_bounded...\nRESULTS:\n" +
+		"Check 1: proofs::add_is_bounded.assertion.1\n\t - Status: SUCCESS\n\t - Description: \"assertion failed: s <= 510\"\n\n" +
+		"Check 2: <u8 as core::ops::Add>::add.arithmetic_overflow.1\n\t - Status: UNREACHABLE\n\t - Description: \"attempt to add with overflow\"\n\n" +
+		"VERIFICATION:- SUCCESSFUL\nComplete - 1 successfully verified harnesses, 0 failures, 1 total.\n"
+	run, err := Parse(strings.NewReader(out))
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := HarnessRun{Harness: "proofs::add_is_bounded", Verdict: VerdictSuccessful}
+	if !reflect.DeepEqual(run.Harnesses[0], want) {
+		t.Fatalf("got %+v\nwant %+v", run.Harnesses[0], want)
+	}
+}
+
 // writeCrate writes a crate with a Cargo.toml and the given files.
 func writeCrate(t *testing.T, dir string, files map[string]string) {
 	t.Helper()

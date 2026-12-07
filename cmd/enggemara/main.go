@@ -49,7 +49,7 @@ type gemaraArgs struct {
 func parseArgs() *gemaraArgs {
 	a := &gemaraArgs{}
 	flag.StringVar(&a.modelPath, "model", "", "path to engmod.yml manifest")
-	flag.StringVar(&a.codeRoot, "code-root", "", "code root for inferred verification (for the evaluation log)")
+	flag.StringVar(&a.codeRoot, "code-root", "", "code root for inferred verification (for the evaluation log), relative to the current directory")
 	flag.StringVar(&a.outDir, "out-dir", "", "output directory for Gemara YAML documents")
 	flag.StringVar(&a.author, "author", "", "metadata.author.name")
 	flag.StringVar(&a.authorID, "author-id", "", "metadata.author.id")
@@ -131,7 +131,7 @@ func writeArtifacts(dir string, files map[string]string) error {
 // TRLC-LINKS: REQ-EMG-015, REQ-EMG-063, REQ-EMG-064
 // ENGMODEL-LINKS: FU-CLI-ORCHESTRATION, FU-GEMARA-EXPORTER, IF-CLI-ENGGEMARA, FLOW-ARTIFACT-EXPORT
 func evaluationLog(a *gemaraArgs, opts engmodel.GemaraExportOptions) (string, error) {
-	evalRes, err := engmodel.GenerateGemaraEvaluationLogFromFiles(engmodel.GemaraFiles{ArchitecturePath: a.modelPath, CodeRoot: strings.TrimSpace(a.codeRoot)}, opts)
+	evalRes, err := engmodel.GenerateGemaraEvaluationLogFromFiles(engmodel.GemaraFiles{ArchitecturePath: a.modelPath, CodeRoot: cliflags.MustCodeRoot(a.codeRoot)}, opts)
 	if err != nil {
 		return "", fmt.Errorf("error generating evaluation log: %w", err)
 	}
@@ -165,7 +165,7 @@ func writeOSCALOutputs(a *gemaraArgs, opts engmodel.GemaraExportOptions) error {
 	if out == "" {
 		return nil
 	}
-	js, err := engmodel.GenerateGemaraOSCALAssessmentResultsFromFiles(engmodel.GemaraFiles{ArchitecturePath: a.modelPath, CodeRoot: strings.TrimSpace(a.codeRoot)}, opts)
+	js, err := engmodel.GenerateGemaraOSCALAssessmentResultsFromFiles(engmodel.GemaraFiles{ArchitecturePath: a.modelPath, CodeRoot: cliflags.MustCodeRoot(a.codeRoot)}, opts)
 	if err != nil {
 		return fmt.Errorf("error generating OSCAL assessment results: %w", err)
 	}

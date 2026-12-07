@@ -10,18 +10,14 @@ import (
 
 // TRLC-LINKS: REQ-EMG-053, REQ-EMG-054
 func TestAviationSchemaRejectsUnknownFields(t *testing.T) {
-	dir, err := os.MkdirTemp(".", ".aviation-schema-test-")
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { _ = os.RemoveAll(dir) })
+	dir := t.TempDir()
 	path := filepath.Join(dir, "aviation.yml")
 	source := "schemaVersion: 3\naviation:\n  profile:\n    id: AVIATION-TEST\n    standard: DO-178C\n    edition: \"2011\"\n    softwareLevel: C\n    softwareItem: Test\n    applicant: Applicant\n    authority: Authority\n    certificationBasis: REF\n    safetyAllocationReference: SAFETY\n    claimsDisclaimer: DRAFT\n    unexpected: true\n"
 	if err := os.WriteFile(path, []byte(source), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	var document AviationDocument
-	err = decodeYAMLFile(path, &document)
+	err := decodeYAMLFile(path, &document)
 	if err == nil || !strings.Contains(err.Error(), "unexpected") {
 		t.Fatalf("expected unknown-field rejection, got %v", err)
 	}
@@ -132,15 +128,11 @@ var aviationSampleFiles = []string{"engmod.yml", "model/architecture.yml", "mode
 
 func loadAviationSample(t *testing.T, variant aviationSampleVariant) error {
 	t.Helper()
-	dir, err := os.MkdirTemp(".", ".aviation-split-test-")
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { _ = os.RemoveAll(dir) })
+	dir := t.TempDir()
 	for _, rel := range aviationSampleFiles {
 		variant.writeFile(t, dir, rel)
 	}
-	_, err = LoadBundle(filepath.Join(dir, "engmod.yml"))
+	_, err := LoadBundle(filepath.Join(dir, "engmod.yml"))
 	return err
 }
 

@@ -163,192 +163,192 @@
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--ADDAUTHOREDCONTENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 818
+          "line": 727
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--AUTHORED",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 269
+          "line": 178
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--BUILDDOCUMENTSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 636
+          "line": 545
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--BUILDENTITYSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 417
+          "line": 326
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--CANONICALIZE",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 276
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--DESCRIBECOMMUNICATIONUNITS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 563
+          "line": 472
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--DOCUMENTHEADER",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 787
+          "line": 696
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FAIL",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 262
+          "line": 171
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLARCHITECTUREINTENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 574
+          "line": 483
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLCOMMUNICATION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 588
+          "line": 497
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLDEPLOYMENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 596
+          "line": 505
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLSECURITY",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 607
+          "line": 516
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLTRACEABILITY",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 626
+          "line": 535
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLVIEW",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 542
+          "line": 451
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLVIEWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 523
+          "line": 432
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--GENERATE",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 235
+          "line": 144
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--GENERATEFROMFILE",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 59
+          "line": 58
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--GROUPSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 429
+          "line": 338
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--INFERREALIZATION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 400
+          "line": 309
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--INSERTTRAILINGCHAPTERS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 857
+          "line": 766
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--JOINLIST",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 733
+          "line": 642
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--PROJECTEDNODEIDS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 360
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--PROJECTVIEWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 312
+          "line": 221
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--RENDERDOCUMENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 839
+          "line": 748
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--REQUIREMENTSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 653
+          "line": 562
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SCOPEDGROUPS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 490
+          "line": 399
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SCOPEDUNITS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 506
+          "line": 415
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SORTEDPROJECTEDMAPPINGS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 385
+          "line": 294
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SORTEDPROJECTEDNODES",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 371
+          "line": 280
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SUMMARIZEVERIFICATIONRESULTS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 749
+          "line": 658
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--TEMPLATEDATA",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 768
+          "line": 677
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--UNITSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 466
+          "line": 375
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--UNITSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 450
+          "line": 359
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VALIDATEMODEL",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 293
+          "line": 202
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONRESULTROWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 715
+          "line": 624
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 695
+          "line": 604
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 676
+          "line": 585
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VIEWSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 339
+          "line": 248
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-OSCAL-OSCAL-AR-GO--GENERATEASSESSMENTRESULTS",
@@ -403,12 +403,12 @@
         {
           "symbol": "CODE-INTERNAL-GENERATE-GENERATE-GO--GENERATE",
           "path": "internal/generate/generate.go",
-          "line": 40
+          "line": 48
         },
         {
           "symbol": "CODE-INTERNAL-GENERATE-GENERATE-GO--GENERATEFROMFILE",
           "path": "internal/generate/generate.go",
-          "line": 26
+          "line": 32
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-DOCUMENTS-GO--PARSESINGLEMAPPING",
@@ -1296,6 +1296,7 @@
         "VER-INF-TEST-BOUNDARY_TEST-62768B",
         "VER-INF-TEST-CATALOG_SYSTEMS_TEST-B91E95",
         "VER-INF-TEST-CATALOG_SYSTEMS_TEST-FCC559",
+        "VER-INF-TEST-COMPOSED_TEST-308781",
         "VER-INF-TEST-DEDUPE_TEST-A0BAF9",
         "VER-INF-TEST-E2E_TEST-EDDCF4",
         "VER-INF-TEST-EARS_PREFLIGHT_TEST-F8DE08",
@@ -2569,192 +2570,192 @@
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--ADDAUTHOREDCONTENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 818
+          "line": 727
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--AUTHORED",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 269
+          "line": 178
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--BUILDDOCUMENTSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 636
+          "line": 545
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--BUILDENTITYSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 417
+          "line": 326
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--CANONICALIZE",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 276
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--DESCRIBECOMMUNICATIONUNITS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 563
+          "line": 472
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--DOCUMENTHEADER",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 787
+          "line": 696
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FAIL",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 262
+          "line": 171
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLARCHITECTUREINTENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 574
+          "line": 483
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLCOMMUNICATION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 588
+          "line": 497
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLDEPLOYMENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 596
+          "line": 505
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLSECURITY",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 607
+          "line": 516
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLTRACEABILITY",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 626
+          "line": 535
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLVIEW",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 542
+          "line": 451
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLVIEWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 523
+          "line": 432
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--GENERATE",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 235
+          "line": 144
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--GENERATEFROMFILE",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 59
+          "line": 58
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--GROUPSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 429
+          "line": 338
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--INFERREALIZATION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 400
+          "line": 309
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--INSERTTRAILINGCHAPTERS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 857
+          "line": 766
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--JOINLIST",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 733
+          "line": 642
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--PROJECTEDNODEIDS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 360
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--PROJECTVIEWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 312
+          "line": 221
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--RENDERDOCUMENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 839
+          "line": 748
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--REQUIREMENTSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 653
+          "line": 562
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SCOPEDGROUPS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 490
+          "line": 399
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SCOPEDUNITS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 506
+          "line": 415
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SORTEDPROJECTEDMAPPINGS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 385
+          "line": 294
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SORTEDPROJECTEDNODES",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 371
+          "line": 280
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SUMMARIZEVERIFICATIONRESULTS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 749
+          "line": 658
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--TEMPLATEDATA",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 768
+          "line": 677
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--UNITSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 466
+          "line": 375
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--UNITSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 450
+          "line": 359
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VALIDATEMODEL",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 293
+          "line": 202
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONRESULTROWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 715
+          "line": 624
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 695
+          "line": 604
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 676
+          "line": 585
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VIEWSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 339
+          "line": 248
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-LINKING-UNITS-GO--ADD",
@@ -3644,12 +3645,12 @@
         {
           "symbol": "CODE-INTERNAL-GENERATE-GENERATE-GO--GENERATE",
           "path": "internal/generate/generate.go",
-          "line": 40
+          "line": 48
         },
         {
           "symbol": "CODE-INTERNAL-GENERATE-GENERATE-GO--GENERATEFROMFILE",
           "path": "internal/generate/generate.go",
-          "line": 26
+          "line": 32
         },
         {
           "symbol": "CODE-INTERNAL-RENDER-DIAGRAMSTYLE-MERMAID-GO--MERMAIDCLASSDEFS",
@@ -7071,6 +7072,16 @@
       ],
       "code": [
         {
+          "symbol": "CODE-INTERNAL-CLIFLAGS-CODEROOT-GO--CODEROOT",
+          "path": "internal/cliflags/coderoot.go",
+          "line": 20
+        },
+        {
+          "symbol": "CODE-INTERNAL-CLIFLAGS-CODEROOT-GO--MUSTCODEROOT",
+          "path": "internal/cliflags/coderoot.go",
+          "line": 39
+        },
+        {
           "symbol": "CODE-INTERNAL-CODEMAP-CFAMILY-GO--CDECLAREDFUNCTIONNAME",
           "path": "internal/codemap/cfamily.go",
           "line": 148
@@ -7158,37 +7169,37 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--GOFACTS",
           "path": "internal/codemap/declarations.go",
-          "line": 340
+          "line": 341
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--ISCOMMENT",
           "path": "internal/codemap/declarations.go",
-          "line": 263
+          "line": 264
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--NAMED",
           "path": "internal/codemap/declarations.go",
-          "line": 303
+          "line": 304
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--NOTECOMMENT",
           "path": "internal/codemap/declarations.go",
-          "line": 252
+          "line": 253
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--PYTHON",
           "path": "internal/codemap/declarations.go",
-          "line": 292
+          "line": 293
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--READ",
           "path": "internal/codemap/declarations.go",
-          "line": 272
+          "line": 273
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--RUSTFACTS",
           "path": "internal/codemap/declarations.go",
-          "line": 328
+          "line": 329
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-JAVASCRIPT-GO--ISJAVASCRIPT",
@@ -7268,7 +7279,7 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--AUTOTRACEID",
           "path": "internal/codemap/scan.go",
-          "line": 834
+          "line": 835
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--COLLECT",
@@ -7283,12 +7294,12 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--DECLARATIONNAME",
           "path": "internal/codemap/scan.go",
-          "line": 702
+          "line": 703
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--DECLARATIONSPEC",
           "path": "internal/codemap/scan.go",
-          "line": 681
+          "line": 682
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--DIAGNOSTICS",
@@ -7308,12 +7319,12 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--FIRSTIDENTIFIER",
           "path": "internal/codemap/scan.go",
-          "line": 744
+          "line": 745
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--FIRSTLINE",
           "path": "internal/codemap/scan.go",
-          "line": 759
+          "line": 760
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--INDEX",
@@ -7323,12 +7334,12 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--ISATTRIBUTELIKE",
           "path": "internal/codemap/scan.go",
-          "line": 828
+          "line": 829
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--ISCOMMENTLIKE",
           "path": "internal/codemap/scan.go",
-          "line": 821
+          "line": 822
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--ISFILLER",
@@ -7338,27 +7349,27 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--JAVASCRIPTSPEC",
           "path": "internal/codemap/scan.go",
-          "line": 664
+          "line": 665
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--JOINLINENUMBERS",
           "path": "internal/codemap/scan.go",
-          "line": 806
+          "line": 807
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--KINDSET",
           "path": "internal/codemap/scan.go",
-          "line": 692
+          "line": 693
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--MARKERVALUE",
           "path": "internal/codemap/scan.go",
-          "line": 771
+          "line": 772
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--NAMEDCHILDREN",
           "path": "internal/codemap/scan.go",
-          "line": 869
+          "line": 870
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--NEWFILESCAN",
@@ -7423,7 +7434,7 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SLUGUPPER",
           "path": "internal/codemap/scan.go",
-          "line": 854
+          "line": 855
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SORTSYMBOLS",
@@ -7433,12 +7444,12 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SPECNAME",
           "path": "internal/codemap/scan.go",
-          "line": 728
+          "line": 729
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SPLITCSV",
           "path": "internal/codemap/scan.go",
-          "line": 781
+          "line": 782
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SYMBOLFORDECLARATION",
@@ -7448,17 +7459,17 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--TREESITTERSPEC",
           "path": "internal/codemap/scan.go",
-          "line": 649
+          "line": 650
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--TYPESCRIPTSPEC",
           "path": "internal/codemap/scan.go",
-          "line": 671
+          "line": 672
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--VALIDREQUIREMENTID",
           "path": "internal/codemap/scan.go",
-          "line": 816
+          "line": 817
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--VISIT",
@@ -8520,6 +8531,7 @@
         "VER-INF-TEST-ASCIIDOC_CODE_REFERENCES_TEST-6D3A73",
         "VER-INF-TEST-ASCIIDOC_TEST_EVIDENCE_TEST-4EBD51",
         "VER-INF-TEST-CFAMILY_TEST-D53F41",
+        "VER-INF-TEST-CODEROOT_TEST-D267C3",
         "VER-INF-TEST-CODE_LABELS_TEST-DB8E6F",
         "VER-INF-TEST-FILES_OWNER_TEST-1C4F5F",
         "VER-INF-TEST-FORMAL_EVIDENCE_TEST-EC770F",
@@ -8532,6 +8544,7 @@
         "VER-INF-TEST-INFERRED_VERIFICATION_TEST-566CE6",
         "VER-INF-TEST-INFERRED_VERILOG_TEST-5D59A5",
         "VER-INF-TEST-JAVASCRIPT_TEST-A0A69C",
+        "VER-INF-TEST-LIFECYCLE_GATE_TEST-435C36",
         "VER-INF-TEST-PYTHON_TEST-8A3F4E",
         "VER-INF-TEST-SCAN_TEST-1B1F33",
         "VER-INF-TEST-TESTFUNC_TEST-612CDF",
@@ -10562,192 +10575,192 @@
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--ADDAUTHOREDCONTENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 818
+          "line": 727
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--AUTHORED",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 269
+          "line": 178
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--BUILDDOCUMENTSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 636
+          "line": 545
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--BUILDENTITYSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 417
+          "line": 326
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--CANONICALIZE",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 276
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--DESCRIBECOMMUNICATIONUNITS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 563
+          "line": 472
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--DOCUMENTHEADER",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 787
+          "line": 696
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FAIL",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 262
+          "line": 171
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLARCHITECTUREINTENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 574
+          "line": 483
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLCOMMUNICATION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 588
+          "line": 497
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLDEPLOYMENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 596
+          "line": 505
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLSECURITY",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 607
+          "line": 516
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLTRACEABILITY",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 626
+          "line": 535
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLVIEW",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 542
+          "line": 451
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLVIEWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 523
+          "line": 432
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--GENERATE",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 235
+          "line": 144
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--GENERATEFROMFILE",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 59
+          "line": 58
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--GROUPSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 429
+          "line": 338
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--INFERREALIZATION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 400
+          "line": 309
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--INSERTTRAILINGCHAPTERS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 857
+          "line": 766
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--JOINLIST",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 733
+          "line": 642
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--PROJECTEDNODEIDS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 360
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--PROJECTVIEWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 312
+          "line": 221
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--RENDERDOCUMENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 839
+          "line": 748
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--REQUIREMENTSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 653
+          "line": 562
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SCOPEDGROUPS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 490
+          "line": 399
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SCOPEDUNITS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 506
+          "line": 415
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SORTEDPROJECTEDMAPPINGS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 385
+          "line": 294
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SORTEDPROJECTEDNODES",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 371
+          "line": 280
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SUMMARIZEVERIFICATIONRESULTS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 749
+          "line": 658
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--TEMPLATEDATA",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 768
+          "line": 677
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--UNITSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 466
+          "line": 375
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--UNITSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 450
+          "line": 359
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VALIDATEMODEL",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 293
+          "line": 202
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONRESULTROWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 715
+          "line": 624
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 695
+          "line": 604
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 676
+          "line": 585
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VIEWSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 339
+          "line": 248
         }
       ],
       "verifications": [
@@ -11972,7 +11985,7 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--PATHWITHIN",
           "path": "internal/composition/composition.go",
-          "line": 1080
+          "line": 1113
         }
       ],
       "verifications": [
@@ -12048,32 +12061,32 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--ERRDIAG",
           "path": "internal/composition/composition.go",
-          "line": 1685
+          "line": 1718
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--PROVIDERDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 1438
+          "line": 1471
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SATISFACTIONDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 1415
+          "line": 1448
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--UNSATISFIEDNEEDS",
           "path": "internal/composition/composition.go",
-          "line": 1480
+          "line": 1513
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--UNSATISFIEDREQUIREDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 1457
+          "line": 1490
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VALIDATECOMPOSITION",
           "path": "internal/composition/composition.go",
-          "line": 1401
+          "line": 1434
         }
       ],
       "status": "implemented",
@@ -12127,27 +12140,27 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--PROVIDERDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 1438
+          "line": 1471
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SATISFACTIONDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 1415
+          "line": 1448
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--UNSATISFIEDNEEDS",
           "path": "internal/composition/composition.go",
-          "line": 1480
+          "line": 1513
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--UNSATISFIEDREQUIREDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 1457
+          "line": 1490
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VALIDATECOMPOSITION",
           "path": "internal/composition/composition.go",
-          "line": 1401
+          "line": 1434
         }
       ],
       "status": "implemented",
@@ -12166,27 +12179,27 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--PROVIDERDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 1438
+          "line": 1471
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SATISFACTIONDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 1415
+          "line": 1448
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--UNSATISFIEDNEEDS",
           "path": "internal/composition/composition.go",
-          "line": 1480
+          "line": 1513
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--UNSATISFIEDREQUIREDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 1457
+          "line": 1490
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VALIDATECOMPOSITION",
           "path": "internal/composition/composition.go",
-          "line": 1401
+          "line": 1434
         }
       ],
       "status": "implemented",
@@ -12278,7 +12291,7 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--HARDWAREITEM",
           "path": "internal/composition/composition.go",
-          "line": 1673
+          "line": 1706
         }
       ],
       "verifications": [
@@ -12704,32 +12717,37 @@
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EMITMATRIX",
           "path": "cmd/engtrace/main.go",
-          "line": 129
+          "line": 152
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--ENCODEMATRIX",
           "path": "cmd/engtrace/main.go",
-          "line": 108
+          "line": 131
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EXITONCODE",
           "path": "cmd/engtrace/main.go",
-          "line": 79
+          "line": 95
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EXITONFAILURE",
           "path": "cmd/engtrace/main.go",
-          "line": 69
+          "line": 85
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--GATEMODEL",
           "path": "cmd/engtrace/main.go",
-          "line": 90
+          "line": 107
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--MAIN",
           "path": "cmd/engtrace/main.go",
-          "line": 20
+          "line": 21
+        },
+        {
+          "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--PRINTNEWDIAGNOSTICS",
+          "path": "cmd/engtrace/main.go",
+          "line": 73
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-LABELS-GO--SPLITSOURCELINE",
@@ -13722,187 +13740,187 @@
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--ADDAUTHOREDCONTENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 818
+          "line": 727
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--AUTHORED",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 269
+          "line": 178
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--BUILDDOCUMENTSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 636
+          "line": 545
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--BUILDENTITYSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 417
+          "line": 326
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--CANONICALIZE",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 276
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--DESCRIBECOMMUNICATIONUNITS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 563
+          "line": 472
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--DOCUMENTHEADER",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 787
+          "line": 696
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FAIL",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 262
+          "line": 171
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLARCHITECTUREINTENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 574
+          "line": 483
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLCOMMUNICATION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 588
+          "line": 497
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLDEPLOYMENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 596
+          "line": 505
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLSECURITY",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 607
+          "line": 516
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLTRACEABILITY",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 626
+          "line": 535
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLVIEW",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 542
+          "line": 451
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLVIEWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 523
+          "line": 432
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--GENERATE",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 235
+          "line": 144
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--GROUPSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 429
+          "line": 338
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--INFERREALIZATION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 400
+          "line": 309
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--INSERTTRAILINGCHAPTERS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 857
+          "line": 766
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--JOINLIST",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 733
+          "line": 642
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--PROJECTEDNODEIDS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 360
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--PROJECTVIEWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 312
+          "line": 221
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--RENDERDOCUMENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 839
+          "line": 748
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--REQUIREMENTSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 653
+          "line": 562
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SCOPEDGROUPS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 490
+          "line": 399
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SCOPEDUNITS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 506
+          "line": 415
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SORTEDPROJECTEDMAPPINGS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 385
+          "line": 294
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SORTEDPROJECTEDNODES",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 371
+          "line": 280
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SUMMARIZEVERIFICATIONRESULTS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 749
+          "line": 658
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--TEMPLATEDATA",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 768
+          "line": 677
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--UNITSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 466
+          "line": 375
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--UNITSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 450
+          "line": 359
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VALIDATEMODEL",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 293
+          "line": 202
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONRESULTROWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 715
+          "line": 624
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 695
+          "line": 604
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 676
+          "line": 585
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VIEWSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 339
+          "line": 248
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--ADOPT",
@@ -14117,7 +14135,7 @@
         {
           "symbol": "CODE-INTERNAL-GENERATE-GENERATE-GO--GENERATE",
           "path": "internal/generate/generate.go",
-          "line": 40
+          "line": 48
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-LOAD-GO--ABSPATHORSELF",
@@ -15629,187 +15647,187 @@
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--ADDAUTHOREDCONTENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 818
+          "line": 727
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--AUTHORED",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 269
+          "line": 178
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--BUILDDOCUMENTSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 636
+          "line": 545
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--BUILDENTITYSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 417
+          "line": 326
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--CANONICALIZE",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 276
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--DESCRIBECOMMUNICATIONUNITS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 563
+          "line": 472
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--DOCUMENTHEADER",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 787
+          "line": 696
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FAIL",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 262
+          "line": 171
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLARCHITECTUREINTENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 574
+          "line": 483
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLCOMMUNICATION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 588
+          "line": 497
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLDEPLOYMENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 596
+          "line": 505
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLSECURITY",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 607
+          "line": 516
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLTRACEABILITY",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 626
+          "line": 535
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLVIEW",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 542
+          "line": 451
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLVIEWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 523
+          "line": 432
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--GENERATE",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 235
+          "line": 144
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--GROUPSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 429
+          "line": 338
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--INFERREALIZATION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 400
+          "line": 309
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--INSERTTRAILINGCHAPTERS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 857
+          "line": 766
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--JOINLIST",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 733
+          "line": 642
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--PROJECTEDNODEIDS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 360
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--PROJECTVIEWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 312
+          "line": 221
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--RENDERDOCUMENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 839
+          "line": 748
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--REQUIREMENTSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 653
+          "line": 562
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SCOPEDGROUPS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 490
+          "line": 399
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SCOPEDUNITS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 506
+          "line": 415
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SORTEDPROJECTEDMAPPINGS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 385
+          "line": 294
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SORTEDPROJECTEDNODES",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 371
+          "line": 280
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SUMMARIZEVERIFICATIONRESULTS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 749
+          "line": 658
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--TEMPLATEDATA",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 768
+          "line": 677
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--UNITSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 466
+          "line": 375
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--UNITSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 450
+          "line": 359
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VALIDATEMODEL",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 293
+          "line": 202
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONRESULTROWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 715
+          "line": 624
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 695
+          "line": 604
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 676
+          "line": 585
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VIEWSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 339
+          "line": 248
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--ADOPT",
@@ -16274,7 +16292,7 @@
         {
           "symbol": "CODE-INTERNAL-GENERATE-GENERATE-GO--GENERATE",
           "path": "internal/generate/generate.go",
-          "line": 40
+          "line": 48
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-LOAD-GO--ABSPATHORSELF",
@@ -22048,27 +22066,27 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--COPYANDCLOSE",
           "path": "internal/composition/composition.go",
-          "line": 1059
+          "line": 1092
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DEPENDENCYPROBLEMS",
           "path": "internal/composition/composition.go",
-          "line": 1144
+          "line": 1177
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DIGESTMODULEDIRECTORY",
           "path": "internal/composition/composition.go",
-          "line": 1307
+          "line": 1340
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DOWNLOADMODULEZIP",
           "path": "internal/composition/composition.go",
-          "line": 1038
+          "line": 1071
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DUPLICATEPUBLICATIONS",
           "path": "internal/composition/composition.go",
-          "line": 1129
+          "line": 1162
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--ERRAT",
@@ -22083,12 +22101,12 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--FETCHLOCKED",
           "path": "internal/composition/composition.go",
-          "line": 889
+          "line": 922
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--FETCHMODULE",
           "path": "internal/composition/composition.go",
-          "line": 858
+          "line": 891
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITION",
@@ -22113,12 +22131,12 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--INSTALLMODULE",
           "path": "internal/composition/composition.go",
-          "line": 982
+          "line": 1015
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--KEEPVERIFIED",
           "path": "internal/composition/composition.go",
-          "line": 947
+          "line": 980
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOADBUNDLE",
@@ -22138,7 +22156,7 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCKCACHEENTRY",
           "path": "internal/composition/composition.go",
-          "line": 907
+          "line": 940
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCKCHECKDIAGNOSTICS",
@@ -22148,22 +22166,22 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--MODULECACHEDIRNAME",
           "path": "internal/composition/composition.go",
-          "line": 1072
+          "line": 1105
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--MODULEFILEPATHS",
           "path": "internal/composition/composition.go",
-          "line": 1331
+          "line": 1364
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--MOVEASIDESTALE",
           "path": "internal/composition/composition.go",
-          "line": 1014
+          "line": 1047
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--MOVEINTOPLACE",
           "path": "internal/composition/composition.go",
-          "line": 1026
+          "line": 1059
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--NEWCOMPOSITIONRESOLVER",
@@ -22173,27 +22191,27 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--PUBLICATIONPROVENANCE",
           "path": "internal/composition/composition.go",
-          "line": 1292
+          "line": 1325
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RECORDEDDIGESTMATCHES",
           "path": "internal/composition/composition.go",
-          "line": 973
+          "line": 1006
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--REFETCHES",
           "path": "internal/composition/composition.go",
-          "line": 881
+          "line": 914
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--REFRESH",
           "path": "internal/composition/composition.go",
-          "line": 923
+          "line": 956
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--REMOTEMODULE",
           "path": "internal/composition/composition.go",
-          "line": 958
+          "line": 991
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVEDEPENDENCY",
@@ -22218,7 +22236,7 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SANITIZEDIRNAME",
           "path": "internal/composition/composition.go",
-          "line": 1094
+          "line": 1127
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SELECTEDPUBLICATIONDIAGNOSTICS",
@@ -22233,12 +22251,12 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VALIDATEDEPENDENCIES",
           "path": "internal/composition/composition.go",
-          "line": 1111
+          "line": 1144
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VERIFYMODULE",
           "path": "internal/composition/composition.go",
-          "line": 822
+          "line": 855
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--WRITECOMPOSITIONLOCK",
@@ -22412,7 +22430,7 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DIGESTMODULEDIRECTORY",
           "path": "internal/composition/composition.go",
-          "line": 1307
+          "line": 1340
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--ERRAT",
@@ -22462,7 +22480,7 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--MODULEFILEPATHS",
           "path": "internal/composition/composition.go",
-          "line": 1331
+          "line": 1364
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--NEWCOMPOSITIONRESOLVER",
@@ -22502,7 +22520,7 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VERIFYMODULE",
           "path": "internal/composition/composition.go",
-          "line": 822
+          "line": 855
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--WRITECOMPOSITIONLOCK",
@@ -22740,22 +22758,22 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--CHECK",
           "path": "internal/composition/composition.go",
-          "line": 1557
+          "line": 1590
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--CHECKREFERENCEFIELD",
           "path": "internal/composition/composition.go",
-          "line": 1616
+          "line": 1649
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--COLLECTOWNEDIDS",
           "path": "internal/composition/composition.go",
-          "line": 1253
+          "line": 1286
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--COLLECTSTRUCTIDS",
           "path": "internal/composition/composition.go",
-          "line": 1273
+          "line": 1306
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--COMPOSITIONLOCKDOCUMENT",
@@ -22765,27 +22783,27 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--CONTAINS",
           "path": "internal/composition/composition.go",
-          "line": 1354
+          "line": 1387
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DEPENDENCYPROBLEMS",
           "path": "internal/composition/composition.go",
-          "line": 1144
+          "line": 1177
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DIGESTMODULEDIRECTORY",
           "path": "internal/composition/composition.go",
-          "line": 1307
+          "line": 1340
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DOMAINOWNEDIDS",
           "path": "internal/composition/composition.go",
-          "line": 1223
+          "line": 1256
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DUPLICATEPUBLICATIONS",
           "path": "internal/composition/composition.go",
-          "line": 1129
+          "line": 1162
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--ERRAT",
@@ -22795,7 +22813,7 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--EXPOSE",
           "path": "internal/composition/composition.go",
-          "line": 1209
+          "line": 1242
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--FAIL",
@@ -22820,7 +22838,7 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--HASCOMPOSITIONERRORS",
           "path": "internal/composition/composition.go",
-          "line": 1384
+          "line": 1417
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--IMPORTEDENTITYPROVENANCE",
@@ -22830,7 +22848,7 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--ISREFERENCEFIELD",
           "path": "internal/composition/composition.go",
-          "line": 1662
+          "line": 1695
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOADBUNDLE",
@@ -22853,14 +22871,19 @@
           "line": 374
         },
         {
+          "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--MESSAGE",
+          "path": "internal/composition/composition.go",
+          "line": 825
+        },
+        {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--MODULECACHEDIRNAME",
           "path": "internal/composition/composition.go",
-          "line": 1072
+          "line": 1105
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--MODULEFILEPATHS",
           "path": "internal/composition/composition.go",
-          "line": 1331
+          "line": 1364
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--NEWCOMPOSITIONRESOLVER",
@@ -22870,32 +22893,37 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--PATHWITHIN",
           "path": "internal/composition/composition.go",
-          "line": 1080
+          "line": 1113
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--PUBLICATIONBYID",
           "path": "internal/composition/composition.go",
-          "line": 1163
+          "line": 1196
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--PUBLICATIONPROVENANCE",
           "path": "internal/composition/composition.go",
-          "line": 1292
+          "line": 1325
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--PUBLISHEDBYALIAS",
           "path": "internal/composition/composition.go",
-          "line": 1492
+          "line": 1525
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--REFERENCEROOTS",
           "path": "internal/composition/composition.go",
-          "line": 1524
+          "line": 1557
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVEDEPENDENCY",
           "path": "internal/composition/composition.go",
           "line": 765
+        },
+        {
+          "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVEDPATH",
+          "path": "internal/composition/composition.go",
+          "line": 835
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVEROOT",
@@ -22925,32 +22953,32 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VALIDATEDEPENDENCIES",
           "path": "internal/composition/composition.go",
-          "line": 1111
+          "line": 1144
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VALIDATEPUBLICATION",
           "path": "internal/composition/composition.go",
-          "line": 1173
+          "line": 1206
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VALIDATEQUALIFIEDREFERENCES",
           "path": "internal/composition/composition.go",
-          "line": 1504
+          "line": 1537
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VERIFYMODULE",
           "path": "internal/composition/composition.go",
-          "line": 822
+          "line": 855
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--WALK",
           "path": "internal/composition/composition.go",
-          "line": 1575
+          "line": 1608
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--WALKSTRUCT",
           "path": "internal/composition/composition.go",
-          "line": 1596
+          "line": 1629
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--WRITECOMPOSITIONLOCK",
@@ -24187,22 +24215,22 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--CHECK",
           "path": "internal/composition/composition.go",
-          "line": 1557
+          "line": 1590
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--CHECKREFERENCEFIELD",
           "path": "internal/composition/composition.go",
-          "line": 1616
+          "line": 1649
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--COLLECTOWNEDIDS",
           "path": "internal/composition/composition.go",
-          "line": 1253
+          "line": 1286
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--COLLECTSTRUCTIDS",
           "path": "internal/composition/composition.go",
-          "line": 1273
+          "line": 1306
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--COMPOSITIONLOCKDOCUMENT",
@@ -24212,27 +24240,27 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--CONTAINS",
           "path": "internal/composition/composition.go",
-          "line": 1354
+          "line": 1387
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DEPENDENCYPROBLEMS",
           "path": "internal/composition/composition.go",
-          "line": 1144
+          "line": 1177
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DOMAINOWNEDIDS",
           "path": "internal/composition/composition.go",
-          "line": 1223
+          "line": 1256
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DUPLICATEPUBLICATIONS",
           "path": "internal/composition/composition.go",
-          "line": 1129
+          "line": 1162
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--EXPOSE",
           "path": "internal/composition/composition.go",
-          "line": 1209
+          "line": 1242
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--FAIL",
@@ -24262,7 +24290,7 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--ISREFERENCEFIELD",
           "path": "internal/composition/composition.go",
-          "line": 1662
+          "line": 1695
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOADBUNDLE",
@@ -24287,22 +24315,22 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--PUBLICATIONBYID",
           "path": "internal/composition/composition.go",
-          "line": 1163
+          "line": 1196
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--PUBLICATIONPROVENANCE",
           "path": "internal/composition/composition.go",
-          "line": 1292
+          "line": 1325
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--PUBLISHEDBYALIAS",
           "path": "internal/composition/composition.go",
-          "line": 1492
+          "line": 1525
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--REFERENCEROOTS",
           "path": "internal/composition/composition.go",
-          "line": 1524
+          "line": 1557
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVEROOT",
@@ -24332,27 +24360,27 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VALIDATEDEPENDENCIES",
           "path": "internal/composition/composition.go",
-          "line": 1111
+          "line": 1144
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VALIDATEPUBLICATION",
           "path": "internal/composition/composition.go",
-          "line": 1173
+          "line": 1206
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VALIDATEQUALIFIEDREFERENCES",
           "path": "internal/composition/composition.go",
-          "line": 1504
+          "line": 1537
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--WALK",
           "path": "internal/composition/composition.go",
-          "line": 1575
+          "line": 1608
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--WALKSTRUCT",
           "path": "internal/composition/composition.go",
-          "line": 1596
+          "line": 1629
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--WRITECOMPOSITIONLOCK",
@@ -25791,12 +25819,12 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--AUTOTRACEID",
           "path": "internal/codemap/scan.go",
-          "line": 834
+          "line": 835
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--FILEID",
           "path": "internal/codemap/scan.go",
-          "line": 846
+          "line": 847
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANBASEOF",
@@ -26400,32 +26428,32 @@
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EMITMATRIX",
           "path": "cmd/engtrace/main.go",
-          "line": 129
+          "line": 152
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--ENCODEMATRIX",
           "path": "cmd/engtrace/main.go",
-          "line": 108
+          "line": 131
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EXITONCODE",
           "path": "cmd/engtrace/main.go",
-          "line": 79
+          "line": 95
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EXITONFAILURE",
           "path": "cmd/engtrace/main.go",
-          "line": 69
+          "line": 85
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--GATEMODEL",
           "path": "cmd/engtrace/main.go",
-          "line": 90
+          "line": 107
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--MAIN",
           "path": "cmd/engtrace/main.go",
-          "line": 20
+          "line": 21
         },
         {
           "symbol": "CODE-INTERNAL-CLIFLAGS-CLIFLAGS-GO--APPLY",
@@ -26451,6 +26479,16 @@
           "symbol": "CODE-INTERNAL-CLIFLAGS-CLIFLAGS-GO--REGISTER",
           "path": "internal/cliflags/cliflags.go",
           "line": 36
+        },
+        {
+          "symbol": "CODE-INTERNAL-CLIFLAGS-CODEROOT-GO--CODEROOT",
+          "path": "internal/cliflags/coderoot.go",
+          "line": 20
+        },
+        {
+          "symbol": "CODE-INTERNAL-CLIFLAGS-CODEROOT-GO--MUSTCODEROOT",
+          "path": "internal/cliflags/coderoot.go",
+          "line": 39
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITION",
@@ -26535,6 +26573,8 @@
       ],
       "verifications": [
         "VER-INF-TEST-CLIFLAGS_TEST-DE9738",
+        "VER-INF-TEST-CODEROOT_TEST-D267C3",
+        "VER-INF-TEST-LIFECYCLE_GATE_TEST-435C36",
         "VER-INF-TEST-WORKSPACE_TEST-F6AA18"
       ],
       "result": "not-run",
@@ -26735,32 +26775,32 @@
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EMITMATRIX",
           "path": "cmd/engtrace/main.go",
-          "line": 129
+          "line": 152
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--ENCODEMATRIX",
           "path": "cmd/engtrace/main.go",
-          "line": 108
+          "line": 131
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EXITONCODE",
           "path": "cmd/engtrace/main.go",
-          "line": 79
+          "line": 95
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EXITONFAILURE",
           "path": "cmd/engtrace/main.go",
-          "line": 69
+          "line": 85
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--GATEMODEL",
           "path": "cmd/engtrace/main.go",
-          "line": 90
+          "line": 107
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--MAIN",
           "path": "cmd/engtrace/main.go",
-          "line": 20
+          "line": 21
         },
         {
           "symbol": "CODE-INTERNAL-CLIFLAGS-CLIFLAGS-GO--APPLY",
@@ -26800,17 +26840,17 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--COPYANDCLOSE",
           "path": "internal/composition/composition.go",
-          "line": 1059
+          "line": 1092
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DIGESTMODULEDIRECTORY",
           "path": "internal/composition/composition.go",
-          "line": 1307
+          "line": 1340
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DOWNLOADMODULEZIP",
           "path": "internal/composition/composition.go",
-          "line": 1038
+          "line": 1071
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--EXTRALOCKDIAGNOSTICS",
@@ -26820,12 +26860,12 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--FETCHLOCKED",
           "path": "internal/composition/composition.go",
-          "line": 889
+          "line": 922
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--FETCHMODULE",
           "path": "internal/composition/composition.go",
-          "line": 858
+          "line": 891
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITION",
@@ -26845,17 +26885,17 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--INSTALLMODULE",
           "path": "internal/composition/composition.go",
-          "line": 982
+          "line": 1015
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--KEEPVERIFIED",
           "path": "internal/composition/composition.go",
-          "line": 947
+          "line": 980
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCKCACHEENTRY",
           "path": "internal/composition/composition.go",
-          "line": 907
+          "line": 940
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCKCHECKDIAGNOSTICS",
@@ -26880,17 +26920,17 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--MODULEFILEPATHS",
           "path": "internal/composition/composition.go",
-          "line": 1331
+          "line": 1364
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--MOVEASIDESTALE",
           "path": "internal/composition/composition.go",
-          "line": 1014
+          "line": 1047
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--MOVEINTOPLACE",
           "path": "internal/composition/composition.go",
-          "line": 1026
+          "line": 1059
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--NEWCOMPOSITIONRESOLVER",
@@ -26905,22 +26945,22 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RECORDEDDIGESTMATCHES",
           "path": "internal/composition/composition.go",
-          "line": 973
+          "line": 1006
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--REFETCHES",
           "path": "internal/composition/composition.go",
-          "line": 881
+          "line": 914
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--REFRESH",
           "path": "internal/composition/composition.go",
-          "line": 923
+          "line": 956
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--REMOTEMODULE",
           "path": "internal/composition/composition.go",
-          "line": 958
+          "line": 991
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLUTIONOPTIONS",
@@ -27003,224 +27043,209 @@
           "line": 83
         },
         {
+          "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--GATEMODEL",
+          "path": "cmd/engtrace/main.go",
+          "line": 107
+        },
+        {
+          "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--PRINTNEWDIAGNOSTICS",
+          "path": "cmd/engtrace/main.go",
+          "line": 73
+        },
+        {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--ADDAUTHOREDCONTENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 818
+          "line": 727
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--AUTHORED",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 269
+          "line": 178
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--BUILDDOCUMENTSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 636
+          "line": 545
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--BUILDENTITYSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 417
+          "line": 326
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--CANONICALIZE",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 276
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--DESCRIBECOMMUNICATIONUNITS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 563
+          "line": 472
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--DOCUMENTHEADER",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 787
-        },
-        {
-          "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--ECHOESUNPUBLISHEDREFERENCE",
-          "path": "internal/asciidoc/asciidoc.go",
-          "line": 163
-        },
-        {
-          "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--EXCLUDEUNPUBLISHEDREFERENCEECHOES",
-          "path": "internal/asciidoc/asciidoc.go",
-          "line": 130
+          "line": 696
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FAIL",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 262
+          "line": 171
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLARCHITECTUREINTENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 574
+          "line": 483
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLCOMMUNICATION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 588
+          "line": 497
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLDEPLOYMENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 596
+          "line": 505
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLSECURITY",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 607
+          "line": 516
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLTRACEABILITY",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 626
+          "line": 535
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLVIEW",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 542
+          "line": 451
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLVIEWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 523
-        },
-        {
-          "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FIRSTQUOTED",
-          "path": "internal/asciidoc/asciidoc.go",
-          "line": 177
+          "line": 432
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--GENERATE",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 235
+          "line": 144
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--GROUPSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 429
+          "line": 338
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--INFERREALIZATION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 400
+          "line": 309
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--INSERTTRAILINGCHAPTERS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 857
+          "line": 766
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--JOINLIST",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 733
+          "line": 642
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--PROJECTEDNODEIDS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 360
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--PROJECTVIEWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 312
+          "line": 221
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--RENDERDOCUMENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 839
+          "line": 748
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--REQUIREMENTSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 653
+          "line": 562
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SCOPEDGROUPS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 490
+          "line": 399
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SCOPEDUNITS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 506
+          "line": 415
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SORTEDPROJECTEDMAPPINGS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 385
+          "line": 294
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SORTEDPROJECTEDNODES",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 371
+          "line": 280
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SUMMARIZEVERIFICATIONRESULTS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 749
+          "line": 658
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--TEMPLATEDATA",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 768
+          "line": 677
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--UNITSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 466
+          "line": 375
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--UNITSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 450
-        },
-        {
-          "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--UNPUBLISHEDREFERENCES",
-          "path": "internal/asciidoc/asciidoc.go",
-          "line": 147
+          "line": 359
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VALIDATEMODEL",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 293
-        },
-        {
-          "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VALIDATIONBUNDLE",
-          "path": "internal/asciidoc/asciidoc.go",
-          "line": 108
+          "line": 202
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONRESULTROWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 715
+          "line": 624
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 695
+          "line": 604
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 676
+          "line": 585
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VIEWSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 339
+          "line": 248
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--CHECK",
           "path": "internal/composition/composition.go",
-          "line": 1557
+          "line": 1590
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--CHECKREFERENCEFIELD",
           "path": "internal/composition/composition.go",
-          "line": 1616
+          "line": 1649
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITIONFORBUNDLE",
@@ -27230,32 +27255,32 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--ISREFERENCEFIELD",
           "path": "internal/composition/composition.go",
-          "line": 1662
+          "line": 1695
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--QUALIFIEDREFERENCEDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 1640
+          "line": 1673
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--REFERENCEROOTS",
           "path": "internal/composition/composition.go",
-          "line": 1524
+          "line": 1557
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VALIDATEQUALIFIEDREFERENCES",
           "path": "internal/composition/composition.go",
-          "line": 1504
+          "line": 1537
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--WALK",
           "path": "internal/composition/composition.go",
-          "line": 1575
+          "line": 1608
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--WALKSTRUCT",
           "path": "internal/composition/composition.go",
-          "line": 1596
+          "line": 1629
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-PROJECTION-GO--ADD",
@@ -27333,9 +27358,59 @@
           "line": 554
         },
         {
+          "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-VALIDATION-GO--COMPOSEFORVALIDATION",
+          "path": "internal/composition/composition_validation.go",
+          "line": 36
+        },
+        {
+          "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-VALIDATION-GO--ECHOESUNPUBLISHEDREFERENCE",
+          "path": "internal/composition/composition_validation.go",
+          "line": 103
+        },
+        {
+          "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-VALIDATION-GO--EXCLUDEUNPUBLISHEDREFERENCEECHOES",
+          "path": "internal/composition/composition_validation.go",
+          "line": 70
+        },
+        {
+          "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-VALIDATION-GO--FIRSTQUOTED",
+          "path": "internal/composition/composition_validation.go",
+          "line": 117
+        },
+        {
+          "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-VALIDATION-GO--UNPUBLISHEDREFERENCES",
+          "path": "internal/composition/composition_validation.go",
+          "line": 87
+        },
+        {
+          "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-VALIDATION-GO--VALIDATECOMPOSED",
+          "path": "internal/composition/composition_validation.go",
+          "line": 25
+        },
+        {
+          "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-VALIDATION-GO--VALIDATIONBUNDLE",
+          "path": "internal/composition/composition_validation.go",
+          "line": 48
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-EXPORTGATE-GATE-GO--VALIDATIONGATE",
+          "path": "internal/export/exportgate/gate.go",
+          "line": 27
+        },
+        {
+          "symbol": "CODE-INTERNAL-GENERATE-GENERATE-GO--GENERATEFROMFILE",
+          "path": "internal/generate/generate.go",
+          "line": 32
+        },
+        {
           "symbol": "CODE-INTERNAL-MODEL-SEMANTIC-GO--ISQUALIFIEDSEMANTICREFERENCE",
           "path": "internal/model/semantic.go",
           "line": 1892
+        },
+        {
+          "symbol": "CODE-INTERNAL-TESTUTIL-COMPOSED-MODEL-GO--COMPOSEDMODEL",
+          "path": "internal/testutil/composed_model.go",
+          "line": 21
         },
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-FIXTURES-GO--WRITEINTERFACEMODULE",
@@ -28000,7 +28075,9 @@
       ],
       "verifications": [
         "VER-INF-INTEGRATION-COMPOSITION_MULTIREPO_TEST-B91E21",
+        "VER-INF-TEST-COMPOSED_TEST-308781",
         "VER-INF-TEST-DIAGNOSE_COMPOSITION_TEST-BBA37F",
+        "VER-INF-TEST-GATE_TEST-FE8D6A",
         "VER-INF-TEST-VALIDATE_TEST-4C11F0"
       ],
       "result": "not-run",
@@ -28072,197 +28149,192 @@
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--ADDAUTHOREDCONTENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 818
+          "line": 727
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--AUTHORED",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 269
+          "line": 178
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--BUILDDOCUMENTSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 636
+          "line": 545
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--BUILDENTITYSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 417
+          "line": 326
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--CANONICALIZE",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 276
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--DESCRIBECOMMUNICATIONUNITS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 563
+          "line": 472
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--DOCUMENTHEADER",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 787
+          "line": 696
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FAIL",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 262
+          "line": 171
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLARCHITECTUREINTENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 574
+          "line": 483
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLCOMMUNICATION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 588
+          "line": 497
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLDEPLOYMENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 596
+          "line": 505
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLSECURITY",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 607
+          "line": 516
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLTRACEABILITY",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 626
+          "line": 535
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLVIEW",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 542
+          "line": 451
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLVIEWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 523
+          "line": 432
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--GENERATE",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 235
+          "line": 144
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--GROUPSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 429
+          "line": 338
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--INFERREALIZATION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 400
+          "line": 309
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--INSERTTRAILINGCHAPTERS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 857
+          "line": 766
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--JOINLIST",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 733
+          "line": 642
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--PROJECTEDNODEIDS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 360
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--PROJECTVIEWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 312
+          "line": 221
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--RENDERDOCUMENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 839
+          "line": 748
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--REQUIREMENTSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 653
+          "line": 562
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SCOPEDGROUPS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 490
+          "line": 399
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SCOPEDUNITS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 506
+          "line": 415
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SORTEDPROJECTEDMAPPINGS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 385
+          "line": 294
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SORTEDPROJECTEDNODES",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 371
+          "line": 280
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SUMMARIZEVERIFICATIONRESULTS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 749
+          "line": 658
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--TEMPLATEDATA",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 768
+          "line": 677
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--UNITSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 466
+          "line": 375
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--UNITSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 450
+          "line": 359
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VALIDATEMODEL",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 293
-        },
-        {
-          "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VALIDATIONBUNDLE",
-          "path": "internal/asciidoc/asciidoc.go",
-          "line": 108
+          "line": 202
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONRESULTROWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 715
+          "line": 624
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 695
+          "line": 604
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 676
+          "line": 585
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VIEWSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 339
+          "line": 248
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--COMPOSEFORGENERATION",
           "path": "internal/composition/composition.go",
-          "line": 1695
+          "line": 1728
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DISPLAYDIR",
@@ -28302,7 +28374,7 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--PROVIDERDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 1438
+          "line": 1471
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLUTIONCOUNT",
@@ -28317,7 +28389,7 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SATISFACTIONDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 1415
+          "line": 1448
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SETTLELOCK",
@@ -28327,17 +28399,47 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--UNSATISFIEDNEEDS",
           "path": "internal/composition/composition.go",
-          "line": 1480
+          "line": 1513
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--UNSATISFIEDREQUIREDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 1457
+          "line": 1490
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VALIDATECOMPOSITION",
           "path": "internal/composition/composition.go",
-          "line": 1401
+          "line": 1434
+        },
+        {
+          "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-VALIDATION-GO--COMPOSEFORVALIDATION",
+          "path": "internal/composition/composition_validation.go",
+          "line": 36
+        },
+        {
+          "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-VALIDATION-GO--VALIDATECOMPOSED",
+          "path": "internal/composition/composition_validation.go",
+          "line": 25
+        },
+        {
+          "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-VALIDATION-GO--VALIDATIONBUNDLE",
+          "path": "internal/composition/composition_validation.go",
+          "line": 48
+        },
+        {
+          "symbol": "CODE-INTERNAL-EXPORT-EXPORTGATE-GATE-GO--VALIDATIONGATE",
+          "path": "internal/export/exportgate/gate.go",
+          "line": 27
+        },
+        {
+          "symbol": "CODE-INTERNAL-GENERATE-GENERATE-GO--GENERATEFROMFILE",
+          "path": "internal/generate/generate.go",
+          "line": 32
+        },
+        {
+          "symbol": "CODE-INTERNAL-TESTUTIL-COMPOSED-MODEL-GO--COMPOSEDMODEL",
+          "path": "internal/testutil/composed_model.go",
+          "line": 21
         },
         {
           "symbol": "CODE-INTERNAL-TRACE-TRACE-MATRIX-GO--BUILDFROMBUNDLE",
@@ -28382,8 +28484,10 @@
       ],
       "verifications": [
         "VER-INF-INTEGRATION-COMPOSITION_MULTIREPO_TEST-B91E21",
+        "VER-INF-TEST-COMPOSED_TEST-308781",
         "VER-INF-TEST-COMPOSITION_GENERATION_TEST-F36487",
-        "VER-INF-TEST-COMPOSITION_LOCK_TEST-BBD437"
+        "VER-INF-TEST-COMPOSITION_LOCK_TEST-BBD437",
+        "VER-INF-TEST-GATE_TEST-FE8D6A"
       ],
       "result": "not-run",
       "status": "implemented",
@@ -35805,7 +35909,7 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LINKDEPENDENCIES",
           "path": "internal/composition/composition.go",
-          "line": 1368
+          "line": 1401
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCKCHECKDIAGNOSTICS",
@@ -38256,197 +38360,197 @@
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--ADDAUTHOREDCONTENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 818
+          "line": 727
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--AUTHORED",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 269
+          "line": 178
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--BLOCKSRENDER",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 97
+          "line": 96
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--BUILDDOCUMENTSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 636
+          "line": 545
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--BUILDENTITYSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 417
+          "line": 326
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--CANONICALIZE",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 276
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--DESCRIBECOMMUNICATIONUNITS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 563
+          "line": 472
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--DOCUMENTHEADER",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 787
+          "line": 696
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FAIL",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 262
+          "line": 171
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLARCHITECTUREINTENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 574
+          "line": 483
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLCOMMUNICATION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 588
+          "line": 497
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLDEPLOYMENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 596
+          "line": 505
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLSECURITY",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 607
+          "line": 516
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLTRACEABILITY",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 626
+          "line": 535
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLVIEW",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 542
+          "line": 451
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLVIEWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 523
+          "line": 432
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--GENERATE",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 235
+          "line": 144
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--GROUPSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 429
+          "line": 338
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--HASBLOCKINGERRORS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 86
+          "line": 85
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--INFERREALIZATION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 400
+          "line": 309
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--INSERTTRAILINGCHAPTERS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 857
+          "line": 766
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--JOINLIST",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 733
+          "line": 642
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--PROJECTEDNODEIDS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 360
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--PROJECTVIEWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 312
+          "line": 221
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--RENDERDOCUMENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 839
+          "line": 748
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--REQUIREMENTSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 653
+          "line": 562
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SCOPEDGROUPS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 490
+          "line": 399
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SCOPEDUNITS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 506
+          "line": 415
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SORTEDPROJECTEDMAPPINGS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 385
+          "line": 294
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SORTEDPROJECTEDNODES",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 371
+          "line": 280
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SUMMARIZEVERIFICATIONRESULTS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 749
+          "line": 658
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--TEMPLATEDATA",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 768
+          "line": 677
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--UNITSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 466
+          "line": 375
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--UNITSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 450
+          "line": 359
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VALIDATEMODEL",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 293
+          "line": 202
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONRESULTROWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 715
+          "line": 624
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 695
+          "line": 604
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 676
+          "line": 585
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VIEWSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 339
+          "line": 248
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-REQLINKS-GO--DEPENDENCYASSUMPTIONS",
@@ -40843,192 +40947,192 @@
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--ADDAUTHOREDCONTENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 818
+          "line": 727
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--AUTHORED",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 269
+          "line": 178
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--BUILDDOCUMENTSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 636
+          "line": 545
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--BUILDENTITYSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 417
+          "line": 326
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--CANONICALIZE",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 276
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--DESCRIBECOMMUNICATIONUNITS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 563
+          "line": 472
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--DOCUMENTHEADER",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 787
+          "line": 696
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FAIL",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 262
+          "line": 171
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLARCHITECTUREINTENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 574
+          "line": 483
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLCOMMUNICATION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 588
+          "line": 497
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLDEPLOYMENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 596
+          "line": 505
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLSECURITY",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 607
+          "line": 516
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLTRACEABILITY",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 626
+          "line": 535
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLVIEW",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 542
+          "line": 451
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLVIEWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 523
+          "line": 432
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--GENERATE",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 235
+          "line": 144
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--GROUPSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 429
+          "line": 338
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--INFERREALIZATION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 400
+          "line": 309
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--INSERTTRAILINGCHAPTERS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 857
+          "line": 766
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--JOINLIST",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 733
+          "line": 642
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--PROJECTEDNODEIDS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 360
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--PROJECTVIEWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 312
+          "line": 221
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--RENDERDOCUMENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 839
+          "line": 748
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--REQUIREMENTSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 653
+          "line": 562
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SCOPEDGROUPS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 490
+          "line": 399
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SCOPEDUNITS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 506
+          "line": 415
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SORTEDPROJECTEDMAPPINGS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 385
+          "line": 294
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SORTEDPROJECTEDNODES",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 371
+          "line": 280
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SUMMARIZEVERIFICATIONRESULTS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 749
+          "line": 658
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--TEMPLATEDATA",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 768
+          "line": 677
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--UNITSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 466
+          "line": 375
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--UNITSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 450
+          "line": 359
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VALIDATEMODEL",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 293
+          "line": 202
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONRESULTROWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 715
+          "line": 624
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 695
+          "line": 604
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 676
+          "line": 585
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VIEWSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 339
+          "line": 248
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-EXPORTGATE-GATE-GO--VALIDATIONGATE",
           "path": "internal/export/exportgate/gate.go",
-          "line": 24
+          "line": 27
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-LOAD-GO--CHECKSCHEMAVERSION",
@@ -43052,197 +43156,197 @@
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--ADDAUTHOREDCONTENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 818
+          "line": 727
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--AUTHORED",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 269
+          "line": 178
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--BLOCKSRENDER",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 97
+          "line": 96
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--BUILDDOCUMENTSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 636
+          "line": 545
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--BUILDENTITYSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 417
+          "line": 326
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--CANONICALIZE",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 276
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--DESCRIBECOMMUNICATIONUNITS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 563
+          "line": 472
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--DOCUMENTHEADER",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 787
+          "line": 696
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FAIL",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 262
+          "line": 171
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLARCHITECTUREINTENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 574
+          "line": 483
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLCOMMUNICATION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 588
+          "line": 497
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLDEPLOYMENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 596
+          "line": 505
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLSECURITY",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 607
+          "line": 516
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLTRACEABILITY",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 626
+          "line": 535
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLVIEW",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 542
+          "line": 451
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--FILLVIEWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 523
+          "line": 432
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--GENERATE",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 235
+          "line": 144
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--GROUPSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 429
+          "line": 338
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--HASBLOCKINGERRORS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 86
+          "line": 85
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--INFERREALIZATION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 400
+          "line": 309
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--INSERTTRAILINGCHAPTERS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 857
+          "line": 766
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--JOINLIST",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 733
+          "line": 642
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--PROJECTEDNODEIDS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 360
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--PROJECTVIEWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 312
+          "line": 221
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--RENDERDOCUMENT",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 839
+          "line": 748
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--REQUIREMENTSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 653
+          "line": 562
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SCOPEDGROUPS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 490
+          "line": 399
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SCOPEDUNITS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 506
+          "line": 415
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SORTEDPROJECTEDMAPPINGS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 385
+          "line": 294
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SORTEDPROJECTEDNODES",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 371
+          "line": 280
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--SUMMARIZEVERIFICATIONRESULTS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 749
+          "line": 658
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--TEMPLATEDATA",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 768
+          "line": 677
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--UNITSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 466
+          "line": 375
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--UNITSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 450
+          "line": 359
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VALIDATEMODEL",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 293
+          "line": 202
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONRESULTROWS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 715
+          "line": 624
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 695
+          "line": 604
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VERIFICATIONSECTIONS",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 676
+          "line": 585
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--VIEWSECTION",
           "path": "internal/asciidoc/asciidoc.go",
-          "line": 339
+          "line": 248
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--RENDERSDESPITE",
@@ -44553,47 +44657,47 @@
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EMITMATRIX",
           "path": "cmd/engtrace/main.go",
-          "line": 129
+          "line": 152
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--ENCODEMATRIX",
           "path": "cmd/engtrace/main.go",
-          "line": 108
+          "line": 131
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EXITONCODE",
           "path": "cmd/engtrace/main.go",
-          "line": 79
+          "line": 95
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EXITONFAILURE",
           "path": "cmd/engtrace/main.go",
-          "line": 69
+          "line": 85
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--GATEMODEL",
           "path": "cmd/engtrace/main.go",
-          "line": 90
+          "line": 107
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--MAIN",
           "path": "cmd/engtrace/main.go",
-          "line": 20
+          "line": 21
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--PRINTTIERGAP",
           "path": "cmd/engtrace/main.go",
-          "line": 155
+          "line": 178
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DIGESTMODULEDIRECTORY",
           "path": "internal/composition/composition.go",
-          "line": 1307
+          "line": 1340
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--MODULEFILEPATHS",
           "path": "internal/composition/composition.go",
-          "line": 1331
+          "line": 1364
         },
         {
           "symbol": "CODE-INTERNAL-MCP-COMPOSITION-GO--TIERGAP",
@@ -54416,32 +54520,32 @@
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EMITMATRIX",
           "path": "cmd/engtrace/main.go",
-          "line": 129
+          "line": 152
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--ENCODEMATRIX",
           "path": "cmd/engtrace/main.go",
-          "line": 108
+          "line": 131
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EXITONCODE",
           "path": "cmd/engtrace/main.go",
-          "line": 79
+          "line": 95
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EXITONFAILURE",
           "path": "cmd/engtrace/main.go",
-          "line": 69
+          "line": 85
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--GATEMODEL",
           "path": "cmd/engtrace/main.go",
-          "line": 90
+          "line": 107
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--MAIN",
           "path": "cmd/engtrace/main.go",
-          "line": 20
+          "line": 21
         },
         {
           "symbol": "CODE-CMD-ENGTRLC-MAIN-GO--ANYBLANK",
@@ -54464,9 +54568,14 @@
           "line": 102
         },
         {
+          "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-VALIDATION-GO--VALIDATECOMPOSED",
+          "path": "internal/composition/composition_validation.go",
+          "line": 25
+        },
+        {
           "symbol": "CODE-INTERNAL-EXPORT-EXPORTGATE-GATE-GO--VALIDATIONGATE",
           "path": "internal/export/exportgate/gate.go",
-          "line": 24
+          "line": 27
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-SYSML-SYSML-EXPORT-GO--DIAGNOSEERROR",
@@ -54824,7 +54933,7 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--APPENDUNIQUE",
           "path": "internal/codemap/scan.go",
-          "line": 796
+          "line": 797
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-MACHINE-QUERY-GO--MACHINETRANSITIONS",
@@ -56345,12 +56454,12 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--FRIENDLYKIND",
           "path": "internal/codemap/declarations.go",
-          "line": 233
+          "line": 234
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--GOFACTS",
           "path": "internal/codemap/declarations.go",
-          "line": 340
+          "line": 341
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--GOFURTHERNAMES",
@@ -56370,7 +56479,7 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--READ",
           "path": "internal/codemap/declarations.go",
-          "line": 272
+          "line": 273
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--READS",
@@ -59583,7 +59692,7 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--RUSTFACTS",
           "path": "internal/codemap/declarations.go",
-          "line": 328
+          "line": 329
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-KANI-GO--ADD",
