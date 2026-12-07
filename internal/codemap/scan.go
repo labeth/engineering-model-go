@@ -639,7 +639,8 @@ var specBuilders = map[string]func() languageSpec{
 	".tsx": func() languageSpec { return typescriptSpec(tstypescript.LanguageTSX()) },
 	".rs": func() languageSpec {
 		return declarationSpec(tsrust.Language(),
-			[]string{"function_item", "struct_item", "impl_item"},
+			[]string{"function_item", "struct_item", "enum_item", "union_item", "trait_item", "impl_item",
+				"static_item", "const_item", "type_item"},
 			[]string{"function_item"})
 	},
 }

@@ -471,7 +471,10 @@ its transitions are `transition` edges and the events they wait for `on_event` e
 
 ### Code trace markers
 
-Source files link back to the model with two comment markers, scanned under `--code-root`:
+Source files link back to the model with two comment markers, scanned under `--code-root` (default: the module
+root). On the command line (`engdoc`, `engtrace`, `engoscal`, `enggemara`) a relative `--code-root` is relative to the
+current directory, and one that does not exist stops the command with status 2; the library options (`CodeRoot`)
+resolve a relative path against the directory of the model:
 
 - `TRLC-LINKS:` lists requirement IDs (`REQ-*`) implemented or exercised by the code
 - `ENGMODEL-LINKS:` lists model element IDs (functional units, interfaces, controls, flows,
@@ -563,7 +566,7 @@ Generate architecture AsciiDoc:
 ```bash
 go run ./cmd/engdoc \
   --model examples/payments-engineering-sample/engmod.yml \
-  --code-root ./src \
+  --code-root examples/payments-engineering-sample/src \
   --view VIEW-ARCHITECTURE-INTENT \
   --view VIEW-TRACEABILITY \
   --decisions-out examples/payments-engineering-sample/generated/DECISIONS.adoc \
@@ -1596,8 +1599,14 @@ one, or set `CUE_REGISTRY` to a registry engws can reach. When HEAD carries a re
 reason names the tag it is at: a consumer that pins that tag composes the published module, not the checkout, so set
 `module.version` to the released version or tag `v<module.version>`.
 
-Replacement paths must remain inside the workspace and their
-`cue.mod/module.cue` identity must match. Composition rejects floating or
+Replacement paths must remain inside the workspace (the directory of `engmod.work.yml`), checked on the path with
+its symlinks followed, and their `cue.mod/module.cue` identity must match. This is deliberate (REQ-EMG-049): a
+workspace file redirects every dependency, so it may only name directories below its own. A workspace file in `/tmp`
+that names checkouts under your home, or a checkout reached through a symlink that points out of the workspace, is
+refused with `composition.workspace_path_escape`; the message names the path as written, where it resolves and the
+workspace directory. Put `engmod.work.yml` in a common parent of the checkouts instead. The upward search also refuses
+a workspace file that is world-writable or owned by another user (REQ-EMG-108, a shared `/tmp`); name a file you trust
+with `ENGMOD_WORK=<path>`. Composition rejects floating or
 invalid versions, path escapes, cycles, missing manifests, unpublished targets,
 and unsatisfied requirements.
 
