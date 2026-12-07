@@ -122,6 +122,7 @@ func newActivityScan(root string, options Options) activityScan {
 
 var lobsterSourceExtensions = map[string]bool{
 	".go": true, ".ts": true, ".tsx": true, ".rs": true, ".py": true, ".js": true, ".yaml": true, ".yml": true,
+	".c": true, ".h": true, ".cc": true, ".cpp": true, ".cxx": true, ".hh": true, ".hpp": true, ".hxx": true,
 }
 
 // collectItems walks the tests directory and returns one activity item per
