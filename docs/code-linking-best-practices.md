@@ -214,16 +214,16 @@ Markers go in `//` or `/* */` comments directly above the definition (a `templat
 Prototypes in headers are not definitions: link the definition in the `.c`/`.cpp` file.
 
 ```cpp
-// ENGMODEL-OWNER-UNIT: FU-FAUST-SIR
-namespace sir {
+// ENGMODEL-OWNER-UNIT: FU-EVENT-BUS
+namespace bus {
 
-// ENGMODEL-LINKS: IF-SIR-EVENT
+// ENGMODEL-LINKS: IF-BUS-EVENT
 // TRLC-LINKS: REQ-TC-012
 template <typename T>
 void EventQueue<T>::push(const T &event) {
 }
 
-}  // namespace sir
+}  // namespace bus
 ```
 
 ## APIs, Interfaces, and Schemas

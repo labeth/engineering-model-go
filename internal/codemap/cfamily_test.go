@@ -8,13 +8,13 @@ import (
 	"github.com/labeth/engineering-model-go/internal/validate"
 )
 
-const cppSource = `// ENGMODEL-OWNER-UNIT: FU-FAUST-SIR
-#include "sir_event.h"
+const cppSource = `// ENGMODEL-OWNER-UNIT: FU-EVENT-BUS
+#include "bus_event.h"
 
-namespace sir::detail {
+namespace bus::detail {
 
 // TRLC-LINKS: REQ-TC-001
-// ENGMODEL-LINKS: FU-FAUST-SIR
+// ENGMODEL-LINKS: FU-EVENT-BUS
 template <typename T>
 [[nodiscard]] static inline T *Pool<T>::take(int n) const {
   return nullptr;
@@ -49,7 +49,7 @@ class Queue : public Base {
   int n_;
 };
 
-}  // namespace sir::detail
+}  // namespace bus::detail
 
 extern "C" {
 // TRLC-LINKS: REQ-TC-008
@@ -61,7 +61,7 @@ int unlinked(void) { return 1; }
 
 // TRLC-LINKS: REQ-EMG-010
 func TestScanCPPAttachesMarkersToFunctionDefinitions(t *testing.T) {
-	symbols, diags := scanSource(t, "tools/faust-sir/src/sir_event.cpp", cppSource)
+	symbols, diags := scanSource(t, "tools/event-bus/src/bus_event.cpp", cppSource)
 	type traced struct {
 		ID    string
 		Line  int
@@ -69,7 +69,7 @@ func TestScanCPPAttachesMarkersToFunctionDefinitions(t *testing.T) {
 	}
 	var got []traced
 	for _, s := range symbols {
-		got = append(got, traced{strings.TrimPrefix(s.TraceID, "CODE-TOOLS-FAUST-SIR-SRC-SIR-EVENT-CPP--"), s.Line, s.Implements})
+		got = append(got, traced{strings.TrimPrefix(s.TraceID, "CODE-TOOLS-EVENT-BUS-SRC-BUS-EVENT-CPP--"), s.Line, s.Implements})
 	}
 	// The constructor and the destructor share an automatic identifier, as
 	// overloads do; a TRACE-ID marker names one apart.
@@ -83,16 +83,16 @@ func TestScanCPPAttachesMarkersToFunctionDefinitions(t *testing.T) {
 		{"QUEUEOPERATOR", 34, []string{"REQ-TC-007"}},
 		{"HANDLERFOR", 46, []string{"REQ-TC-008"}},
 	})
-	requireEqual(t, symbols[0].ModelLinks, []string{"FU-FAUST-SIR"})
+	requireEqual(t, symbols[0].ModelLinks, []string{"FU-EVENT-BUS"})
 
 	missing := requireDiag(t, diags, "code.missing_trlc_link")
-	requireEqual(t, missing.Path, "tools/faust-sir/src/sir_event.cpp:49")
+	requireEqual(t, missing.Path, "tools/event-bus/src/bus_event.cpp:49")
 	requireEqual(t, len(diags), 1)
 }
 
 // TRLC-LINKS: REQ-EMG-010, REQ-EMG-192
 func TestCPPDeclarationNames(t *testing.T) {
-	decls, err := DeclarationsOf("src/sir_event.cpp", []byte(cppSource))
+	decls, err := DeclarationsOf("src/bus_event.cpp", []byte(cppSource))
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -21,12 +21,12 @@ func checkCFamilyInference(t *testing.T, ext string) {
 	if err := os.Mkdir(filepath.Join(root, "tests"), 0o700); err != nil {
 		t.Fatal(err)
 	}
-	impl := "sir_event." + ext
+	impl := "bus_event." + ext
 	writeSourceFiles(t, root, map[string]string{
-		impl:                          "/* ENGMODEL-OWNER-UNIT: FU-FAUST-SIR */\n/* TRLC-LINKS: REQ-TC-001 */\nint emit(void) { return 1; }\n",
-		"tests/sir_event_test." + ext: "// ENGMODEL-OWNER-UNIT: FU-TEST\n// TRLC-LINKS: REQ-TC-001, REQ-TC-002\nint check(void) { return 0; }\n",
+		impl:                          "/* ENGMODEL-OWNER-UNIT: FU-EVENT-BUS */\n/* TRLC-LINKS: REQ-TC-001 */\nint emit(void) { return 1; }\n",
+		"tests/bus_event_test." + ext: "// ENGMODEL-OWNER-UNIT: FU-TEST\n// TRLC-LINKS: REQ-TC-001, REQ-TC-002\nint check(void) { return 0; }\n",
 	})
-	if metadata := scanCodeMetadata(root, nil); metadata[impl].Owner != "FU-FAUST-SIR" {
+	if metadata := scanCodeMetadata(root, nil); metadata[impl].Owner != "FU-EVENT-BUS" {
 		t.Fatalf("ownership lost: %+v", metadata)
 	}
 	assertCleanInference(t, root, "REQ-TC-001", "REQ-TC-002")
