@@ -3009,6 +3009,46 @@
     "path": "requirements[9].status",
     "deferred": true,
     "requiredFrom": "operational"
+   },
+   {
+    "code": "behavior.requirement_unmodeled",
+    "severity": "warning",
+    "message": "complex requirement REQ-COF-001 is modeled by no machine: no invariant lists it and its appliesTo names no machine, state, transition, event or flow",
+    "path": "requirements[REQ-COF-001]",
+    "requiredFrom": "operational",
+    "remedy": "run the ef-behavior skill (engineering-flow) to model the requirement as a state, transition or event of a machine, or add an invariant that lists it in requirements, or name the element in the requirement's appliesTo"
+   },
+   {
+    "code": "behavior.requirement_unmodeled",
+    "severity": "warning",
+    "message": "complex requirement REQ-COF-002 is modeled by no machine: no invariant lists it and its appliesTo names no machine, state, transition, event or flow",
+    "path": "requirements[REQ-COF-002]",
+    "requiredFrom": "operational",
+    "remedy": "run the ef-behavior skill (engineering-flow) to model the requirement as a state, transition or event of a machine, or add an invariant that lists it in requirements, or name the element in the requirement's appliesTo"
+   },
+   {
+    "code": "behavior.requirement_unmodeled",
+    "severity": "warning",
+    "message": "complex requirement REQ-COF-004 is modeled by no machine: no invariant lists it and its appliesTo names no machine, state, transition, event or flow",
+    "path": "requirements[REQ-COF-004]",
+    "requiredFrom": "operational",
+    "remedy": "run the ef-behavior skill (engineering-flow) to model the requirement as a state, transition or event of a machine, or add an invariant that lists it in requirements, or name the element in the requirement's appliesTo"
+   },
+   {
+    "code": "behavior.requirement_unmodeled",
+    "severity": "warning",
+    "message": "complex requirement REQ-COF-007 is modeled by no machine: no invariant lists it and its appliesTo names no machine, state, transition, event or flow",
+    "path": "requirements[REQ-COF-007]",
+    "requiredFrom": "operational",
+    "remedy": "run the ef-behavior skill (engineering-flow) to model the requirement as a state, transition or event of a machine, or add an invariant that lists it in requirements, or name the element in the requirement's appliesTo"
+   },
+   {
+    "code": "behavior.requirement_unmodeled",
+    "severity": "warning",
+    "message": "complex requirement REQ-COF-009 is modeled by no machine: no invariant lists it and its appliesTo names no machine, state, transition, event or flow",
+    "path": "requirements[REQ-COF-009]",
+    "requiredFrom": "operational",
+    "remedy": "run the ef-behavior skill (engineering-flow) to model the requirement as a state, transition or event of a machine, or add an invariant that lists it in requirements, or name the element in the requirement's appliesTo"
    }
   ],
   "trace": [
