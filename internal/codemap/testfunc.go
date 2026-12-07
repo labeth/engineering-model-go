@@ -19,18 +19,14 @@ import (
 	sitter "github.com/tree-sitter/go-tree-sitter"
 )
 
-// markTestContext marks declarations in Rust and Python files under a tests/
+// markTestContext marks declarations in Rust, Python, C and C++ files under a tests/
 // directory as test-only, and drops the TRLC-LINKS requirement from test-only
 // declarations that are not tests: a helper or fake verifies nothing, so its
 // link is optional (and reported as verification.helper_link when present).
 // Languages without test detection keep their requirement unchanged.
 // TRLC-LINKS: REQ-EMG-010, REQ-EMG-061
 func markTestContext(relPath string, decls []declaration) []declaration {
-	ext := strings.ToLower(filepath.Ext(relPath))
-	inTestsDir := slices.ContainsFunc(strings.Split(filepath.ToSlash(relPath), "/"), func(part string) bool {
-		return strings.EqualFold(part, "tests")
-	})
-	testsOnly := (ext == ".rs" || ext == ".py") && inTestsDir
+	testsOnly := testsDirIsTestOnly(relPath)
 	for i := range decls {
 		if testsOnly {
 			decls[i].TestOnly = true
@@ -40,6 +36,25 @@ func markTestContext(relPath string, decls []declaration) []declaration {
 		}
 	}
 	return decls
+}
+
+// testsDirIsTestOnly reports whether a file is test-only because it lies
+// under a tests/ directory: Rust, Python, C and C++ files there are.
+// TRLC-LINKS: REQ-EMG-010, REQ-EMG-061
+func testsDirIsTestOnly(relPath string) bool {
+	ext := strings.ToLower(filepath.Ext(relPath))
+	return (testsDirExtensions[ext] || isCFamily(ext)) && inTestsDir(relPath)
+}
+
+// testsDirExtensions are the extensions, besides C and C++, whose files under tests/ are test-only.
+var testsDirExtensions = map[string]bool{".rs": true, ".py": true}
+
+// inTestsDir reports whether a scan-relative path has a tests/ directory component.
+// TRLC-LINKS: REQ-EMG-010, REQ-EMG-061
+func inTestsDir(relPath string) bool {
+	return slices.ContainsFunc(strings.Split(filepath.ToSlash(relPath), "/"), func(part string) bool {
+		return strings.EqualFold(part, "tests")
+	})
 }
 
 // TRLC-LINKS: REQ-EMG-010, REQ-EMG-061

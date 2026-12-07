@@ -110,6 +110,14 @@ var supportedExt = map[string]bool{
 	".rs":  true,
 	".v":   true,
 	".py":  true,
+	".c":   true,
+	".h":   true,
+	".cc":  true,
+	".cpp": true,
+	".hpp": true,
+	".cxx": true,
+	".hh":  true,
+	".hxx": true,
 }
 
 // ScanOptions controls identifier derivation and path filtering for ScanWithOptions.
@@ -293,7 +301,7 @@ func scanFile(root, idBase, path string) ([]Symbol, []validate.Diagnostic, error
 		return nil, nil, err
 	}
 	scan := newFileScan(symbolSite{relPath: relPath, idPath: idPath}, markTestContext(relPath, decls), commentLines)
-	scan.diags = append([]validate.Diagnostic(nil), parseDiags...)
+	scan.diags = append([]validate.Diagnostic(nil), withoutTestFixtureWarnings(relPath, parseDiags)...)
 	if err := scan.scanLines(src); err != nil {
 		return nil, nil, fmt.Errorf("scan %s: %w", path, err)
 	}
@@ -602,12 +610,15 @@ func (r declarationReader) collect(root *sitter.Node) ([]declaration, map[int]bo
 	return out, commentLines
 }
 
-// diagnostics reports the syntax problems of a JavaScript or Python tree.
+// diagnostics reports the syntax problems of a JavaScript, Python, C or C++ tree.
 // ENGMODEL-LINKS: FU-CODEMAP-INFERENCE, CTRL-TRACEABILITY-COVERAGE, DEP-LOCAL-WORKSPACE
 // TRLC-LINKS: REQ-EMG-010
 func (r declarationReader) diagnostics(root *sitter.Node, out []declaration) []validate.Diagnostic {
 	if isJavaScript(r.ext) {
 		return javascriptDiagnostics(r.path, root, out)
+	}
+	if isCFamily(r.ext) {
+		return cFamilyDiagnostics(r.path, root)
 	}
 	if r.ext == ".py" && root.HasError() {
 		return []validate.Diagnostic{{Code: "code.parse_error", Severity: validate.SeverityError, Path: r.path, Message: "Python syntax tree contains errors; declaration coverage is incomplete"}}
@@ -636,6 +647,9 @@ var specBuilders = map[string]func() languageSpec{
 // ENGMODEL-LINKS: FU-CODEMAP-INFERENCE, CTRL-TRACEABILITY-COVERAGE, DEP-LOCAL-WORKSPACE
 // TRLC-LINKS: REQ-EMG-010
 func treeSitterSpec(ext string) (languageSpec, bool) {
+	if isCFamily(ext) {
+		return cFamilySpec(ext)
+	}
 	build, ok := specBuilders[ext]
 	if !ok {
 		return languageSpec{}, false
@@ -759,7 +773,8 @@ func markerValue(line, marker string) (string, bool) {
 	if idx < 0 {
 		return "", false
 	}
-	return strings.TrimSpace(line[idx+len(marker):]), true
+	// A marker in a one-line block comment ends where the comment closes: drop the closing */.
+	return strings.TrimSpace(strings.TrimSuffix(strings.TrimSpace(line[idx+len(marker):]), "*/")), true
 }
 
 // TRLC-LINKS: REQ-EMG-010
@@ -833,7 +848,7 @@ func FileID(relPath string) string {
 }
 
 var nonAlnum = regexp.MustCompile(`[^A-Za-z0-9]+`)
-var requirementIDPattern = regexp.MustCompile(`^REQ-[A-Z0-9]+-[0-9]+$`)
+var requirementIDPattern = regexp.MustCompile(`^REQ-[A-Z0-9]+(?:-[A-Z0-9]+)*-[0-9]+$`)
 
 // TRLC-LINKS: REQ-EMG-010
 func slugUpper(s string) string {
