@@ -1,0 +1,64 @@
+schemaVersion: 3
+behavior:
+  events:
+  - id: EVT-FW-BLOCK-ARRIVED
+    name: Block Arrived
+    description: An audio block arrives.
+  - id: EVT-FW-BLOCK-DELIVERED
+    name: Block Delivered
+    description: The processed block is delivered.
+  - id: EVT-FW-PATCH-LOADED
+    name: Patch Loaded
+    description: A patch image is loaded.
+  - id: EVT-FW-IMAGE-VERIFIED
+    name: Image Verified
+    description: The loaded image is verified.
+  machines:
+  - id: SM-FW-AUDIO
+    name: Audio firmware
+    owner: FU-FW-AUDIO
+    initial: STATE-FW-IDLE
+    variables:
+    - name: blocks
+      type: Integer
+      initial: 0
+    states:
+    - id: STATE-FW-IDLE
+      name: Idle
+    - id: STATE-FW-PROCESSING
+      name: Processing
+    - id: STATE-FW-UPDATING
+      name: Updating
+    - id: STATE-FW-VERIFIED
+      name: Verified
+    transitions:
+    - id: TR-FW-001
+      from: STATE-FW-IDLE
+      to: STATE-FW-PROCESSING
+      on: EVT-FW-BLOCK-ARRIVED
+      guard: blocks < 3
+    - id: TR-FW-002
+      from: STATE-FW-PROCESSING
+      to: STATE-FW-IDLE
+      on: EVT-FW-BLOCK-DELIVERED
+      effect: blocks := blocks + 1
+      requirements: [REQ-FW-002, REQ-FW-003]
+    - id: TR-FW-003
+      from: STATE-FW-IDLE
+      to: STATE-FW-UPDATING
+      on: EVT-FW-PATCH-LOADED
+      requirements: [REQ-FW-005]
+    - id: TR-FW-004
+      from: STATE-FW-UPDATING
+      to: STATE-FW-VERIFIED
+      on: EVT-FW-IMAGE-VERIFIED
+    - id: TR-FW-005
+      from: STATE-FW-VERIFIED
+      to: STATE-FW-IDLE
+    invariants:
+    - id: INV-FW-001
+      requirements: [REQ-FW-001]
+      expr: blocks >= 0 and blocks <= 3
+    - id: INV-FW-002
+      requirements: [REQ-FW-004]
+      expr: in_state(STATE-FW-UPDATING)

@@ -8,6 +8,39 @@ semantic versioning.
 
 ### Added
 
+- **Requirement kinds beyond EARS reactions (ADR-EMG-275, REQ-EMG-275 to REQ-EMG-279, issue #36).** A requirement takes the
+  optional fields `kind` (`reaction`, the default when absent, `invariant`, `bounded-response`, `liveness` or `relational`),
+  `forEach` (a catalog term), `deadline {bound, unit, clock}` (a positive number, a catalog term and an `Integer` machine
+  variable, `MACHINE-ID.variable` or the bare name of the one machine variable that has it), `until` and `after` (catalog or
+  behavior events) and `evidence` (`test`, `translation-validation`, `analysis`). The EARS text stays the source and
+  ears-lint-go is unchanged; every field is optional, so every existing model stays valid. See
+  [docs/requirement-kinds.md](docs/requirement-kinds.md).
+- **Seven requirement kind rules, in rollout at `warn` in v0.16.** `requirement.kind_unknown`, `requirement.deadline_missing`,
+  `requirement.deadline_invalid`, `requirement.order_unresolved`, `requirement.foreach_unresolved`,
+  `requirement.relational_evidence_missing` and `requirement.kind_mismatch_hint` (a requirement without `kind` whose text says
+  always, never, shall not, eventually or within; `kind: reaction` answers it). Their tier row is W W W E E; while at `warn`
+  they are warnings at every tier (`lifecycle.raise` lifts the cap), and v0.17 is planned to promote them to `enforce-new`,
+  which makes them errors at product and operational. A model whose texts say one of the hint words gets the hint as a
+  warning in this release.
+- **`behavior.requirement_unmodeled` knows the kinds.** A `kind: invariant` requirement needs a machine invariant that lists it
+  (`appliesTo` does not count, and a model without a machine is asked too); a `kind: relational` requirement is exempt.
+- **Outputs.** `requirements.get` returns the fields and the effective `kind`; the architecture document lists them in the
+  requirement section; `TRACE-MATRIX.json` rows carry `kind`, `forEach`, `deadline`, `until`, `after` and `evidence`; each is
+  left out when the requirement does not write it. Go API: `engmodel.RequirementDeadline`, `engmodel.RequirementKindOf` and the
+  `RequirementKind*` and `RequirementEvidence*` constants; `internal/model` adds `ResolveMachineVariable` for the Quint
+  generator.
+- **Quint checks for the requirement kinds (issue #36, REQ-EMG-285 to REQ-EMG-291).** `engquint` generates a check for
+  each requirement kind (the fields come with the core change of the requirement kinds; docs/requirement-kinds.md):
+  `kind: invariant` is checked by the `inv_` val of the machine invariant that lists it; `kind: bounded-response` adds
+  the clock its `deadline.clock` names (a step counter when the machine has no such variable), a deadline monitor
+  `dl_<req>` and the check `deadline_<req>`, run and verified like an invariant; `kind: liveness` becomes the temporal
+  property `live_<req>` under weak fairness of `step`, which `engquint check` verifies with `quint verify
+  --backend=tlc` (TLC from the jar of the pinned Apalache distribution, no download; Apalache cannot check fairness)
+  and reports as `not checked in run mode` in run mode; `forEach` quantifies the checks over its catalog set;
+  `until` and `after` add the scope history `sc_<req>`, and the requirement's invariants hold inside the scope only;
+  `kind: relational` generates no Quint and is reported as such. `engquint generate` and `engquint check` print what
+  covers each such requirement (`QuintRequirementCheck`). A model whose requirements use none of these fields
+  generates byte-identical modules.
 - **C and C++ trace markers (REQ-EMG-010).** The code scan reads `.c` with the C grammar and `.h`, `.hh`, `.hpp`,
   `.hxx`, `.cc`, `.cpp`, `.cxx` with the C++ grammar: `TRLC-LINKS`, `ENGMODEL-LINKS`, `TRACE-ID`, `TRACE-PART-OF` and
   `ENGMODEL-OWNER-UNIT` in `//` and `/* */` comments attach to the following function definition (`Class::method`,
@@ -16,6 +49,11 @@ semantic versioning.
   file-level verification sources. Syntax the grammar cannot read outside a function body (macros, compiler
   extensions) is the warning `code.parse_error` at its line. Declarations carry the language `c` or `cpp` (`DeclarationLanguageForPath`). `enghealth` does
   not read C or C++ (`LanguageForPath` is unchanged).
+
+### Changed
+
+- The authoring contract is `engineering-model.authoring.v11`: the requirement field set gains the kind fields, the field set
+  `requirementDeadline` and the enums `requirement.kind` and `requirement.evidence` are new.
 
 ### Fixed
 
@@ -58,6 +96,12 @@ semantic versioning.
   such as `<u8 as core::ops::Add>::add.arithmetic_overflow.1` did not match the check line pattern, so its
   `Status: UNREACHABLE` line was read as the status of the check before it, and a passing harness assertion was
   reported as vacuous. The check name now runs to the end of the line.
+
+### Model
+
+- REQ-EMG-275 to REQ-EMG-279 and REQ-EMG-285 to REQ-EMG-291 are implemented and deferred for the human review by
+  POAM-HUMAN-REVIEW-2026-12-07, recorded by the accepted policy decision DEC-HEALTH-HUMAN-REVIEW-2026-12-07, which
+  `health.policyDecision` names.
 
 ## [0.15.1] — 2026-12-04: deferral fixes
 

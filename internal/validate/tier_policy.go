@@ -73,6 +73,15 @@ const (
 	// operational apply the same engineering rules; operational adds only
 	// deployment and operation (ADR-EMG-263).
 	rowStaleEntry = "WWWEE"
+	// rowRequirementKind is a warning up to mvp and an error at product and
+	// operational: the kind fields of a requirement (ADR-EMG-275) that do
+	// not resolve or that a kind needs. The rules are in rollout at warn
+	// first (engineRollouts), so they are warnings at every tier until a
+	// release promotes them.
+	rowRequirementKind = "WWWEE"
+	// rowHint is a warning at every tier: a text heuristic that suggests a
+	// field, never an error (ADR-EMG-275).
+	rowHint = "WWWWW"
 )
 
 // requirementLinkCodes are the strictness-dependent rules of ADR-EMG-022:
@@ -113,7 +122,14 @@ var tierTable = map[string]tierRow{
 	"code.owner_unresolved":                       {base: rowStrictCoverage, note: "a source file whose ENGMODEL-OWNER-UNIT marker is missing or names no functional unit (test and generated files excepted)"},
 	"code.model_link_kind_mismatch":               {base: rowStrictCoverage, note: "an ENGMODEL-LINKS target that exists but is a requirement or a catalog term, not a model element"},
 	"code.trace_unattached":                       {base: rowStrictCoverage, note: "a trace marker block not attached to any declaration"},
-	"behavior.requirement_unmodeled":              {base: rowHygiene, note: "an event-driven or state-driven requirement that no machine invariant lists and whose appliesTo names no machine, state, transition, event or flow (only in a model with a machine; retired, rejected and derived requirements excepted)"},
+	"behavior.requirement_unmodeled":              {base: rowHygiene, note: "an event-driven or state-driven requirement that no machine invariant lists and whose appliesTo names no machine, state, transition, event or flow (only in a model with a machine; retired, rejected and derived requirements excepted), and a requirement of kind invariant that no machine invariant lists; a relational requirement is not asked (ADR-EMG-275)"},
+	"requirement.kind_unknown":                    {base: rowRequirementKind, note: "a requirement kind that is not reaction, invariant, bounded-response, liveness or relational (ADR-EMG-275)"},
+	"requirement.deadline_missing":                {base: rowRequirementKind, note: "a bounded-response requirement without deadline (ADR-EMG-275)"},
+	"requirement.deadline_invalid":                {base: rowRequirementKind, note: "a requirement deadline whose bound is not positive, whose unit is not a catalog term or whose clock is not an Integer variable of a local machine (ADR-EMG-275)"},
+	"requirement.order_unresolved":                {base: rowRequirementKind, note: "a requirement until or after that names no catalog or behavior event (ADR-EMG-275)"},
+	"requirement.foreach_unresolved":              {base: rowRequirementKind, note: "a requirement forEach that names no catalog term (ADR-EMG-275)"},
+	"requirement.relational_evidence_missing":     {base: rowRequirementKind, note: "a relational requirement without evidence (test, translation-validation or analysis; ADR-EMG-275)"},
+	"requirement.kind_mismatch_hint":              {base: rowHint, note: "a requirement without kind whose text says always, never, shall not, eventually or within; an explicit kind, reaction included, answers it (ADR-EMG-275)"},
 	"behavior.machine_unverified":                 {base: rowHygiene, note: "a machine with no invariant, or an invariant with no current formal result when a formal evidence file exists"},
 	"behavior.state_unlinked":                     {base: rowHygiene, note: "a state of a machine that lists no requirement in its own requirements (only in a model with a machine; imported alias::ID machines excepted)"},
 	"behavior.transition_unlinked":                {base: rowHygiene, note: "a transition of a machine that lists no requirement in its own requirements (only in a model with a machine; imported alias::ID machines excepted)"},

@@ -18,6 +18,17 @@ type QuintFile = quint.File
 // requirements it protects.
 type QuintInvariant = quint.Invariant
 
+// QuintRequirementCheck says which generated Quint checks cover a requirement
+// that uses a requirement kind field, or why none does.
+type QuintRequirementCheck = quint.RequirementCheck
+
+// QuintCheckKindDeadline and QuintCheckKindLiveness are the kinds of the
+// checks the requirement kinds generate.
+const (
+	QuintCheckKindDeadline = quint.CheckKindDeadline
+	QuintCheckKindLiveness = quint.CheckKindLiveness
+)
+
 // QuintGeneratedHeader starts the first line of every generated Quint module;
 // the machine ID follows. Tools use it to tell generated files from
 // hand-written ones.

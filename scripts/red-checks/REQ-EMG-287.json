@@ -1,0 +1,12 @@
+{
+  "requirement": "REQ-EMG-287",
+  "checks": [
+    {
+      "file": "internal/export/quint/check/temporal.go",
+      "find": "m.Temporal[i].Run = &StepResult{Status: StatusNotChecked",
+      "replace": "m.Temporal[i].Run = &StepResult{Status: StatusPass",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/export/quint/...", "./cmd/engquint/", "-run", "Kinds|Invariant|Bounded|Liveness|ForEach|Until|Scope|Relational|Unknown|Default|Deadline|Requirement"],
+      "expected": { "verdict": "RED", "assertion": "TestLivenessIsNotCheckedInRunMode" }
+    }
+  ]
+}

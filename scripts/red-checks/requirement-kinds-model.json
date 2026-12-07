@@ -1,0 +1,42 @@
+[
+ {
+  "file": "internal/model/types.go",
+  "find": "Deadline *RequirementDeadline `yaml:\"deadline,omitempty\"",
+  "replace": "Deadline *RequirementDeadline `yaml:\"deadlines,omitempty\"",
+  "req": [
+   "REQ-EMG-275"
+  ]
+ },
+ {
+  "file": "internal/model/schema/requirements.cue",
+  "find": "evidence?: [...(\"test\" | \"translation-validation\" | \"analysis\")]",
+  "replace": "evidence?: [...string]",
+  "req": [
+   "REQ-EMG-275"
+  ]
+ },
+ {
+  "file": "internal/model/requirement_kind.go",
+  "find": "\treturn RequirementKindReaction\n}",
+  "replace": "\treturn \"\"\n}",
+  "req": [
+   "REQ-EMG-275"
+  ]
+ },
+ {
+  "file": "internal/model/requirement_kind.go",
+  "find": "\tcase 1:\n\t\treturn found[0], nil",
+  "replace": "\tcase 1, 2:\n\t\treturn found[0], nil",
+  "req": [
+   "REQ-EMG-275"
+  ]
+ },
+ {
+  "file": "internal/model/requirement_kind.go",
+  "find": "out += \", clock \" + clock",
+  "replace": "out += \" clock \" + clock",
+  "req": [
+   "REQ-EMG-278"
+  ]
+ }
+]

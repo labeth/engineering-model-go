@@ -1,0 +1,18 @@
+[
+ {
+  "file": "internal/trace/trace_matrix.go",
+  "find": "\trow.addKindFields(r)\n",
+  "replace": "\t_ = row.addKindFields\n",
+  "req": [
+   "REQ-EMG-278"
+  ]
+ },
+ {
+  "file": "internal/trace/requirement_kind.go",
+  "find": "\t\trow.Deadline = &d\n",
+  "replace": "\t\t_ = d\n",
+  "req": [
+   "REQ-EMG-278"
+  ]
+ }
+]

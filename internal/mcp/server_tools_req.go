@@ -8,8 +8,11 @@ import (
 	"github.com/labeth/engineering-model-go/internal/model"
 )
 
-// toolRequirementsGet is the requirements.get card with its trace.
-// TRLC-LINKS: REQ-EMG-007, REQ-EMG-045, REQ-EMG-069, REQ-EMG-106, REQ-EMG-148
+// toolRequirementsGet is the requirements.get card with its trace. The
+// requirement carries the kind fields it authors (kind, forEach, deadline,
+// until, after, evidence) and kind is its effective kind: reaction when it
+// writes none (ADR-EMG-275).
+// TRLC-LINKS: REQ-EMG-007, REQ-EMG-045, REQ-EMG-069, REQ-EMG-106, REQ-EMG-148, REQ-EMG-279
 // ENGMODEL-LINKS: FU-MCP-SERVER, DO-MCP-TOOL-RESULT, CTRL-MCP-PATH-BOUNDARY, CTRL-STRICT-MCP-INPUT-SCHEMA, EVT-MCP-TOOL-CALL-RECEIVED, FU-THREAT-EXPORTER, CTRL-TRACEABILITY-COVERAGE, DEP-LOCAL-WORKSPACE, DEP-CI-PIPELINE, FU-VIEW-PROJECTION, FU-CODEMAP-INFERENCE
 func (s *Server) toolRequirementsGet(c toolCall) (map[string]any, error) {
 	if err := c.needReqID(); err != nil {
@@ -25,6 +28,7 @@ func (s *Server) toolRequirementsGet(c toolCall) (map[string]any, error) {
 		return nil, err
 	}
 	card["parents"], card["links"], card["children"] = parents, links, children
+	card["kind"] = model.RequirementKindOf(*r)
 	return card, nil
 }
 

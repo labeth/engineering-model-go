@@ -101,6 +101,16 @@ type Row struct {
 	SatisfiedBy      string `json:"satisfiedBy,omitempty"`
 	LinksImplemented bool   `json:"linksImplemented,omitempty"`
 	LinksTestLinked  bool   `json:"linksTestLinked,omitempty"`
+
+	// Kind, ForEach, Deadline, Until, After and Evidence are the kind fields
+	// the requirement authors (ADR-EMG-275), each omitted when it is not
+	// written: an omitted kind is a reaction.
+	Kind     string                     `json:"kind,omitempty"`
+	ForEach  string                     `json:"forEach,omitempty"`
+	Deadline *model.RequirementDeadline `json:"deadline,omitempty"`
+	Until    string                     `json:"until,omitempty"`
+	After    string                     `json:"after,omitempty"`
+	Evidence []string                   `json:"evidence,omitempty"`
 }
 
 // LinkRef is one requirement link of a trace row: its id, child item, the
@@ -885,6 +895,7 @@ func (s rowSources) addCode(it codescan.CodeItem, reqIDs map[string]bool) {
 func (s rowSources) row(r model.Requirement) Row {
 	id := strings.TrimSpace(r.ID)
 	row := Row{ID: id, Text: strings.TrimSpace(r.Text), Units: textutil.UniqueSorted(r.AppliesTo), Parents: requirementParents(r)}
+	row.addKindFields(r)
 	row.Code = s.code[id]
 	row.Verifications = textutil.UniqueSorted(s.verifications[id])
 	if len(row.Verifications) > 0 {

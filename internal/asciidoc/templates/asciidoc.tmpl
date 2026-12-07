@@ -668,7 +668,8 @@ What this section shows: per-requirement result mapping inferred from test-resul
 
 {{ .Text }}
 
-{{ if .Notes }}
+{{ range .KindFields }}{{ .Label }}:: {{ .Value }}
+{{ end }}{{ if .Notes }}
 NOTE: {{ .Notes }}
 
 {{ end }}

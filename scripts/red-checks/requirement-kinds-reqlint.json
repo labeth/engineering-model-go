@@ -1,0 +1,26 @@
+[
+ {
+  "file": "internal/reqlint/ears_preflight.go",
+  "find": "\tdiags = append(diags, lintInvariantsModeled(bundle, requirements)...)\n",
+  "replace": "\t_ = lintInvariantsModeled\n",
+  "req": [
+   "REQ-EMG-277"
+  ]
+ },
+ {
+  "file": "internal/reqlint/requirement_modeling.go",
+  "find": "\tcase model.RequirementKindRelational, model.RequirementKindInvariant:",
+  "replace": "\tcase model.RequirementKindInvariant:",
+  "req": [
+   "REQ-EMG-277"
+  ]
+ },
+ {
+  "file": "internal/reqlint/requirement_modeling.go",
+  "find": "|| lifecycleExempt(r) || modeling.invariantRequirements[strings.TrimSpace(r.ID)] {",
+  "replace": "|| lifecycleExempt(r) || modeling.modeled(r) {",
+  "req": [
+   "REQ-EMG-277"
+  ]
+ }
+]

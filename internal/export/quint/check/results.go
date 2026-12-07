@@ -299,6 +299,7 @@ func evidenceEntries(modules []ModuleResult) []EvidenceEntry {
 	for _, m := range modules {
 		if conclusive(m.Status) {
 			entries = append(entries, moduleEvidence(m)...)
+			entries = append(entries, temporalEvidence(m)...)
 		}
 	}
 	sort.SliceStable(entries, func(i, j int) bool {

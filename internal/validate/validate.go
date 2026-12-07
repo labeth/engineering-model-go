@@ -396,6 +396,7 @@ func (v *bundleValidator) appendPackageDiagnostics(asOf time.Time) {
 	v.diags = append(v.diags, healthDiagnostics(b)...)
 	v.diags = append(v.diags, aviationTierDiagnostics(b)...)
 	v.diags = append(v.diags, ProcessDiagnostics(b)...)
+	v.diags = append(v.diags, requirementKindDiagnostics(b)...)
 }
 
 // requirementIDs is the set of the trimmed requirement ids.

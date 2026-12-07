@@ -1,0 +1,44 @@
+[
+ {
+  "file": "internal/export/quint/scope.go",
+  "find": "p.checks = append(p.checks, name)",
+  "replace": "p.checks = append(p.checks[:0:0])",
+  "req": "REQ-EMG-285"
+ },
+ {
+  "file": "internal/export/quint/monitors.go",
+  "find": "return p.closes[t.ID] || p.responses[t.ID] || p.states[t.To]",
+  "replace": "return p.closes[t.ID]",
+  "req": "REQ-EMG-286"
+ },
+ {
+  "file": "internal/export/quint/check/temporal.go",
+  "find": "m.Temporal[i].Run = &StepResult{Status: StatusNotChecked",
+  "replace": "m.Temporal[i].Run = &StepResult{Status: StatusPass",
+  "req": "REQ-EMG-287"
+ },
+ {
+  "file": "internal/export/quint/monitors.go",
+  "find": "if p == nil || p.req.ForEach == \"\" {",
+  "replace": "if p == nil || p.req.ForEach != \"-\" {",
+  "req": "REQ-EMG-288"
+ },
+ {
+  "file": "internal/export/quint/monitors.go",
+  "find": "case p.closes[t.ID]:",
+  "replace": "case p.closes[t.ID] && p.opens[t.ID]:",
+  "req": "REQ-EMG-289"
+ },
+ {
+  "file": "internal/export/quint/kinds.go",
+  "find": "case kind == kindRelational:",
+  "replace": "case kind == kindRelational && r.ID == \"\":",
+  "req": "REQ-EMG-290"
+ },
+ {
+  "file": "internal/export/quint/kinds.go",
+  "find": "return model.RequirementKindOf(r) != kindReaction || usesCheckFields(r)",
+  "replace": "return model.RequirementKindOf(r) != kindRelational || usesCheckFields(r)",
+  "req": "REQ-EMG-291"
+ }
+]

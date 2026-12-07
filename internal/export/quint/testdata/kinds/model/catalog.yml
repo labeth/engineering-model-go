@@ -1,0 +1,45 @@
+schemaVersion: 3
+catalog:
+  systems:
+  - id: SYS-FW
+    name: firmware
+    definition: Firmware that processes audio blocks.
+    aliases:
+    - the firmware
+  events:
+  - id: EVT-FW-BLOCK-ARRIVED
+    name: an audio block arrives
+    definition: Raised when an audio block arrives.
+    aliases:
+    - block arrival
+  - id: EVT-FW-BLOCK-DELIVERED
+    name: the block is delivered
+    definition: Raised when the processed block is delivered.
+    aliases:
+    - block delivery
+  - id: EVT-FW-PATCH-LOADED
+    name: a patch is loaded
+    definition: Raised when a patch image is loaded.
+    aliases:
+    - patch load
+  - id: EVT-FW-IMAGE-VERIFIED
+    name: the image is verified
+    definition: Raised when the loaded image is verified.
+    aliases:
+    - image verification
+  - id: EVT-FW-MAP-REQUESTED
+    name: the user requests a map file
+    definition: Raised when the user requests a map file.
+    aliases:
+    - map file request
+  dataTerms:
+  - id: TERM-FW-MEMORY-BLOCK
+    name: memory block
+    definition: One internal memory block of the processor.
+    aliases:
+    - memory blocks
+  - id: TERM-FW-SAMPLE-PERIOD
+    name: sample period
+    definition: The time between two audio samples.
+    aliases:
+    - sample periods

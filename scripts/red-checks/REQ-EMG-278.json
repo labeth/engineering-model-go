@@ -1,0 +1,40 @@
+{
+  "requirement": "REQ-EMG-278",
+  "checks": [
+    {
+      "file": "internal/model/requirement_kind.go",
+      "find": "out += \", clock \" + clock",
+      "replace": "out += \" clock \" + clock",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/model", "-run", "TestRequirementLoadsItsKindFields|TestRequirementEvidenceIsAClosedList|TestResolveMachineVariable|TestRequirementDeadlineString"],
+      "expected": { "verdict": "RED", "assertion": "TestRequirementDeadlineString" }
+    },
+    {
+      "file": "internal/trace/trace_matrix.go",
+      "find": "\trow.addKindFields(r)\n",
+      "replace": "\t_ = row.addKindFields\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/trace", "-run", "TestTraceRowsCarryTheKindFields"],
+      "expected": { "verdict": "RED", "assertion": "TestTraceRowsCarryTheKindFields" }
+    },
+    {
+      "file": "internal/trace/requirement_kind.go",
+      "find": "\t\trow.Deadline = &d\n",
+      "replace": "\t\t_ = d\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/trace", "-run", "TestTraceRowsCarryTheKindFields"],
+      "expected": { "verdict": "RED", "assertion": "TestTraceRowsCarryTheKindFields" }
+    },
+    {
+      "file": "internal/asciidoc/asciidoc.go",
+      "find": "\t\t\tKindFields:           requirementKindFields(r),\n",
+      "replace": "\t\t\tKindFields:           nil,\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/asciidoc", "-run", "TestRequirementSectionsShowTheKindFields"],
+      "expected": { "verdict": "RED", "assertion": "TestRequirementSectionsShowTheKindFields" }
+    },
+    {
+      "file": "internal/asciidoc/templates/asciidoc.tmpl",
+      "find": "{{ range .KindFields }}{{ .Label }}:: {{ .Value }}",
+      "replace": "{{ range .KindFields }}{{ .Label }}: {{ .Value }}",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/asciidoc", "-run", "TestRequirementSectionsShowTheKindFields"],
+      "expected": { "verdict": "RED", "assertion": "TestRequirementSectionsShowTheKindFields" }
+    }
+  ]
+}

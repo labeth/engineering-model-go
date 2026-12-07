@@ -24,6 +24,10 @@ type Invariant struct {
 	ID string `json:"id"`
 	// Requirements are the REQ-* IDs the invariant protects, as authored.
 	Requirements []string `json:"requirements,omitempty"`
+	// Kind is empty for an authored machine invariant and names the check a
+	// requirement kind generated otherwise (CheckKindDeadline,
+	// CheckKindLiveness); ID is then the val name.
+	Kind string `json:"kind,omitempty"`
 }
 
 // File is one generated Quint module.
@@ -45,6 +49,9 @@ type File struct {
 	// not count the initial state as visited by a witness, so the runner must
 	// not report it as unreachable.
 	Initial string `json:"initial,omitempty"`
+	// Temporal are the temporal properties of liveness requirements, which
+	// only verify mode checks.
+	Temporal []Invariant `json:"temporal,omitempty"`
 }
 
 // Result is the generated modules plus every diagnostic found. Files holds
@@ -53,6 +60,9 @@ type File struct {
 type Result struct {
 	Files       []File                     `json:"files"`
 	Diagnostics []model.SemanticDiagnostic `json:"diagnostics"`
+	// Requirements say, for every requirement that uses a requirement kind
+	// field, which generated checks cover it or why none does.
+	Requirements []RequirementCheck `json:"requirements,omitempty"`
 }
 
 const machinesPath = "authoredArchitecture.machines"
@@ -77,16 +87,19 @@ func GenerateFromFile(manifestPath string) (Result, error) {
 // produces no file, and Generate returns a non-nil error. A bundle without
 // machines yields no files and no error.
 //
-// TRLC-LINKS: REQ-EMG-141
+// TRLC-LINKS: REQ-EMG-141, REQ-EMG-285, REQ-EMG-290
 // ENGMODEL-LINKS: FU-QUINT-EXPORTER, IF-CLI-ENGQUINT, DO-QUINT-SPECIFICATION
 func Generate(bundle model.Bundle) (Result, error) {
 	g := generation{
 		result:  Result{Files: []File{}, Diagnostics: []model.SemanticDiagnostic{}},
 		modules: map[string]string{},
+		checked: map[string]bool{},
 	}
+	reqs := newRequirementSet(bundle)
 	for i, machine := range bundle.Architecture.AuthoredArchitecture.Machines {
-		g.add(fmt.Sprintf("%s[%d]", machinesPath, i), machine)
+		g.add(fmt.Sprintf("%s[%d]", machinesPath, i), machine, reqs)
 	}
+	g.checkKinds(reqs)
 	if g.errorCount > 0 {
 		return g.result, fmt.Errorf("quint generation failed with %d error(s)", g.errorCount)
 	}
@@ -98,14 +111,16 @@ type generation struct {
 	result     Result
 	modules    map[string]string
 	errorCount int
+	// checked holds the requirements a machine generated something for.
+	checked map[string]bool
 }
 
 // add generates the module of one machine, reports a module name that an
 // earlier machine already took and keeps the file when it has no error.
 //
-// TRLC-LINKS: REQ-EMG-141
-func (g *generation) add(path string, machine model.Machine) {
-	file, diagnostics := generateMachine(path, machine)
+// TRLC-LINKS: REQ-EMG-141, REQ-EMG-285
+func (g *generation) add(path string, machine model.Machine, reqs *requirementSet) {
+	file, checks, diagnostics := generateMachine(path, machine, reqs)
 	if previous, taken := g.modules[file.Module]; file.Module != "" && taken {
 		diagnostics = append(diagnostics, errorDiagnostic(at("quint.name_collision", path+".id"),
 			"machine %q and machine %q both map to Quint module %q", previous, machine.ID, file.Module))
@@ -116,6 +131,10 @@ func (g *generation) add(path string, machine model.Machine) {
 	g.result.Diagnostics = append(g.result.Diagnostics, diagnostics...)
 	if errs == 0 {
 		g.result.Files = append(g.result.Files, file)
+	}
+	for _, c := range checks {
+		g.checked[c.Requirement] = true
+		g.report(c)
 	}
 }
 
@@ -208,6 +227,18 @@ type machineBuild struct {
 	renderer    exprRenderer
 	actions     []action
 	invariants  []invariant
+
+	// The requirement kinds: the requirements of the bundle, the plans of
+	// those linked to this machine, the generated clocks and monitor
+	// variables, the catalog sets quantified over and the temporal properties.
+	reqs      *requirementSet
+	plans     []*reqPlan
+	planByID  map[string]*reqPlan
+	clocks    []*clockPlan
+	monitors  []monitor
+	sets      []string
+	setNames  map[string]string
+	temporals []invariant
 }
 
 // fail is part of the Quint module generation.
@@ -242,9 +273,9 @@ func (b *machineBuild) claim(ns nameSpace, key string, who element) {
 // generateMachine renders one machine. The returned file is only meaningful
 // when no diagnostic has error severity.
 //
-// TRLC-LINKS: REQ-EMG-141
+// TRLC-LINKS: REQ-EMG-141, REQ-EMG-285
 // ENGMODEL-LINKS: FU-QUINT-EXPORTER
-func generateMachine(path string, m model.Machine) (File, []model.SemanticDiagnostic) {
+func generateMachine(path string, m model.Machine, reqs *requirementSet) (File, []RequirementCheck, []model.SemanticDiagnostic) {
 	b := &machineBuild{
 		machine:   m.ID,
 		m:         m,
@@ -253,6 +284,9 @@ func generateMachine(path string, m model.Machine) (File, []model.SemanticDiagno
 		stateCtor: map[string]string{},
 		ctors:     newNameSpace("states"),
 		snakes:    newNameSpace("states"),
+		reqs:      reqs,
+		planByID:  map[string]*reqPlan{},
+		setNames:  map[string]string{},
 	}
 	file := File{Machine: m.ID}
 	b.module = b.moduleName()
@@ -261,13 +295,16 @@ func generateMachine(path string, m model.Machine) (File, []model.SemanticDiagno
 	b.declareVariables()
 	b.declareStates()
 	b.renderer = exprRenderer{variables: b.variables, stateCtor: b.stateCtor}
+	b.planRequirements()
+	b.buildMonitors()
 	b.buildTransitions()
 	b.buildInvariants()
+	b.buildKindChecks()
 	if countErrors(b.diagnostics) > 0 {
-		return file, b.diagnostics
+		return file, nil, b.diagnostics
 	}
 	b.render(&file)
-	return file, b.diagnostics
+	return file, b.requirementChecks(), b.diagnostics
 }
 
 // moduleName derives the Quint module name from the machine ID.
@@ -453,6 +490,9 @@ func (b *machineBuild) buildAction(tpath string, t model.MachineTransition, name
 		}
 		lines = append(lines, varIdent(v.name)+"' = "+value)
 	}
+	for _, mon := range b.monitors {
+		lines = append(lines, mon.ident+"' = "+mon.next(t, assigned))
+	}
 	lines = append(lines, "lastTransition' = "+tid)
 	return action{name: name, comment: b.transitionComment(t), lines: lines}
 }
@@ -531,8 +571,9 @@ func (b *machineBuild) buildInvariants() {
 		}
 		b.claim(names, invName, element{id: inv.ID, path: ipath + ".id"})
 		if text, ok := b.invariantText(ipath, inv); ok {
+			text, reqs := b.scopeInvariant(invariantRef{path: ipath, name: invName, inv: inv}, text)
 			b.invariants = append(b.invariants, invariant{
-				Invariant: Invariant{Name: invName, ID: inv.ID, Requirements: append([]string(nil), inv.Requirements...)},
+				Invariant: Invariant{Name: invName, ID: inv.ID, Requirements: reqs},
 				comment:   invariantComment(inv), expr: text,
 			})
 		}
@@ -595,10 +636,16 @@ func (b *machineBuild) render(file *File) {
 	w.line(0, "module %s {", b.module)
 	b.writeDeclarations(w)
 	b.writeActions(w)
+	b.writeSets(w)
 	for _, inv := range b.invariants {
 		w.line(1, "// %s", inv.comment)
 		w.line(1, "val %s = %s", inv.Name, inv.expr)
 		file.Invariants = append(file.Invariants, inv.Invariant)
+	}
+	for _, prop := range b.temporals {
+		w.line(1, "// %s", prop.comment)
+		w.line(1, "temporal %s = %s", prop.Name, prop.expr)
+		file.Temporal = append(file.Temporal, prop.Invariant)
 	}
 	w.line(1, "// Reachability witnesses, one per state")
 	for _, s := range b.m.States {
@@ -631,11 +678,18 @@ func (b *machineBuild) writeDeclarations(w *moduleWriter) {
 	for _, v := range b.vars {
 		w.line(1, "var %s: %s", varIdent(v.name), quintType(v.typ))
 	}
+	for _, mon := range b.monitors {
+		w.line(1, "// %s", mon.comment)
+		w.line(1, "var %s: %s", mon.ident, mon.typ)
+	}
 	w.line(1, "var lastTransition: str")
 	w.line(1, "action init = all {")
 	w.line(2, "state' = %s,", b.initialCtor)
 	for _, v := range b.vars {
 		w.line(2, "%s' = %s,", varIdent(v.name), v.initial)
+	}
+	for _, mon := range b.monitors {
+		w.line(2, "%s' = %s,", mon.ident, mon.initial)
 	}
 	w.line(2, `lastTransition' = "init",`)
 	w.line(1, "}")
@@ -672,6 +726,9 @@ func (b *machineBuild) writeIdleStep(w *moduleWriter) {
 	w.line(2, "state' = state,")
 	for _, v := range b.vars {
 		w.line(2, "%s' = %s,", varIdent(v.name), varIdent(v.name))
+	}
+	for _, mon := range b.monitors {
+		w.line(2, "%s' = %s,", mon.ident, mon.ident)
 	}
 	w.line(2, "lastTransition' = lastTransition,")
 	w.line(1, "}")
