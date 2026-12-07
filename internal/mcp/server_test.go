@@ -143,7 +143,7 @@ func TestModelAuthoringContractIsCompactAndActionable(t *testing.T) {
 	if !ok {
 		t.Fatalf("missing authoring contract: %+v", payload)
 	}
-	if contract["contractVersion"] != "engineering-model.authoring.v10" {
+	if contract["contractVersion"] != "engineering-model.authoring.v11" {
 		t.Fatalf("unexpected contract version: %v", contract["contractVersion"])
 	}
 	assertContractHealthGuide(t, contract)

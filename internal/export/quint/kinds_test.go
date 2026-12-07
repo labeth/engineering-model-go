@@ -219,6 +219,27 @@ func TestBoundedResponseOnAnAuthoredClockCountsItsIncrease(t *testing.T) {
 	requireError(t, bundle, failure("quint.type_mismatch", "requirements[1].deadline.clock", "not an Integer"))
 }
 
+// A clock is resolved like the model resolves it: MACHINE-ID.variable names
+// the variable of that machine, and a variable of another machine is an
+// error because this machine cannot count it.
+//
+// TRLC-LINKS: REQ-EMG-286
+func TestBoundedResponseClockIsResolvedLikeTheModel(t *testing.T) {
+	bundle := loadKinds(t)
+	m := machine(&bundle)
+	m.Variables = append(m.Variables, model.MachineVariable{Name: "ticks", Type: "Integer", Initial: 0})
+	requirement(t, &bundle, "REQ-FW-002").Deadline.Clock = "SM-FW-AUDIO.ticks"
+	text := generateBundle(t, bundle).Files[0].Text
+	if strings.Contains(text, "var v_cycles") || !strings.Contains(text, "  var v_ticks: int\n") {
+		t.Fatalf("the qualified clock must be the authored variable:\n%s", text)
+	}
+	other := model.Machine{ID: "SM-FW-TIMER", Initial: "STATE-T", States: []model.MachineState{{ID: "STATE-T"}},
+		Variables: []model.MachineVariable{{Name: "period", Type: "Integer", Initial: 0}}}
+	bundle.Architecture.AuthoredArchitecture.Machines = append(bundle.Architecture.AuthoredArchitecture.Machines, other)
+	requirement(t, &bundle, "REQ-FW-002").Deadline.Clock = "period"
+	requireError(t, bundle, failure("quint.clock_elsewhere", "requirements[1].deadline.clock", `machine "SM-FW-TIMER"`))
+}
+
 // A bounded-response requirement without a usable deadline or response is an
 // error, not a check that passes without checking.
 //

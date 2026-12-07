@@ -9,18 +9,15 @@ import (
 	"github.com/labeth/engineering-model-go/internal/model"
 )
 
-// The requirement kinds. A requirement without a kind is a reaction, which
-// generates what it always did.
+// The requirement kinds of the model (ADR-EMG-275). A requirement without a
+// kind is a reaction, which generates what it always did.
 const (
-	kindReaction        = "reaction"
-	kindInvariant       = "invariant"
-	kindBoundedResponse = "bounded-response"
-	kindLiveness        = "liveness"
-	kindRelational      = "relational"
+	kindReaction        = model.RequirementKindReaction
+	kindInvariant       = model.RequirementKindInvariant
+	kindBoundedResponse = model.RequirementKindBoundedResponse
+	kindLiveness        = model.RequirementKindLiveness
+	kindRelational      = model.RequirementKindRelational
 )
-
-// knownKinds are the values of the kind field.
-var knownKinds = map[string]bool{kindReaction: true, kindInvariant: true, kindBoundedResponse: true, kindLiveness: true, kindRelational: true}
 
 // machineKinds are the kinds a machine can check; a relational requirement
 // compares two runs and is never planned into one.
@@ -47,18 +44,21 @@ type indexedRequirement struct {
 }
 
 // requirementSet is the requirements of the bundle in authored order and by
-// ID, with the IDs of the catalog entries a forEach may name.
+// ID, with the IDs of the catalog entries a forEach may name and the machines
+// a deadline clock is resolved among.
 type requirementSet struct {
-	ordered []indexedRequirement
-	byID    map[string]indexedRequirement
-	catalog map[string]bool
+	ordered  []indexedRequirement
+	byID     map[string]indexedRequirement
+	catalog  map[string]bool
+	machines []model.Machine
 }
 
 // newRequirementSet indexes the requirements and catalog entries of a bundle.
 //
 // TRLC-LINKS: REQ-EMG-285
 func newRequirementSet(bundle model.Bundle) *requirementSet {
-	set := &requirementSet{byID: map[string]indexedRequirement{}, catalog: catalogIDs(bundle.Catalog.Catalog)}
+	set := &requirementSet{byID: map[string]indexedRequirement{}, catalog: catalogIDs(bundle.Catalog.Catalog),
+		machines: bundle.Architecture.AuthoredArchitecture.Machines}
 	for i, r := range bundle.Requirements.Requirements {
 		entry := indexedRequirement{Requirement: r, path: fmt.Sprintf("requirements[%d]", i)}
 		set.ordered = append(set.ordered, entry)
@@ -81,23 +81,13 @@ func catalogIDs(c model.CatalogGroups) map[string]bool {
 	return ids
 }
 
-// kindOf is the kind of a requirement, reaction when it names none.
-//
-// TRLC-LINKS: REQ-EMG-285
-func kindOf(r model.Requirement) string {
-	if strings.TrimSpace(r.Kind) == "" {
-		return kindReaction
-	}
-	return strings.TrimSpace(r.Kind)
-}
-
 // usesKindFields reports whether a requirement uses a field that changes the
 // generated Quint. A requirement without one generates exactly what it did
 // before the kinds existed.
 //
 // TRLC-LINKS: REQ-EMG-291
 func usesKindFields(r model.Requirement) bool {
-	return kindOf(r) != kindReaction || usesCheckFields(r)
+	return model.RequirementKindOf(r) != kindReaction || usesCheckFields(r)
 }
 
 // usesCheckFields reports whether a requirement sets forEach, deadline, until
@@ -122,9 +112,9 @@ func hasScope(r model.Requirement) bool {
 // TRLC-LINKS: REQ-EMG-290
 func (g *generation) checkKinds(reqs *requirementSet) {
 	for _, r := range reqs.ordered {
-		kind := kindOf(r.Requirement)
+		kind := model.RequirementKindOf(r.Requirement)
 		switch {
-		case !knownKinds[kind]:
+		case !model.KnownRequirementKind(kind):
 			g.errorCount++
 			g.result.Diagnostics = append(g.result.Diagnostics, errorDiagnostic(at("quint.invalid_requirement", r.path+".kind"),
 				"requirement %q has the unknown kind %q (reaction, invariant, bounded-response, liveness or relational)", r.ID, r.Kind))
@@ -206,7 +196,7 @@ func (b *machineBuild) planRequirements() {
 		if !b.plannable(r.Requirement) {
 			continue
 		}
-		p := &reqPlan{req: r, kind: kindOf(r.Requirement), snake: snakeCase(r.ID)}
+		p := &reqPlan{req: r, kind: model.RequirementKindOf(r.Requirement), snake: snakeCase(r.ID)}
 		b.claim(names, p.snake, element{id: r.ID, path: r.path + ".id"})
 		b.planScope(p)
 		b.planLinks(p)
@@ -222,7 +212,7 @@ func (b *machineBuild) planRequirements() {
 //
 // TRLC-LINKS: REQ-EMG-285, REQ-EMG-290
 func (b *machineBuild) plannable(r model.Requirement) bool {
-	return usesKindFields(r) && machineKinds[kindOf(r)] && b.linked(r)
+	return usesKindFields(r) && machineKinds[model.RequirementKindOf(r)] && b.linked(r)
 }
 
 // linked reports whether a requirement is linked to this machine: its
@@ -407,15 +397,64 @@ func (b *machineBuild) planDeadline(p *reqPlan) {
 	clock.limit = max(clock.limit, p.deadline.bound+1)
 }
 
-// resolveClock finds the clock a deadline names: an authored Integer
-// variable of that name, or else a step counter added to the machine, shared
-// by every deadline that names it.
+// resolveClock finds the clock a deadline names, written like the model
+// resolves it (model.ResolveMachineVariable): an Integer variable of this
+// machine, by name or as MACHINE-ID.variable. A variable of another machine
+// cannot be counted here, which is an error. A clock no machine declares is a
+// step counter added to the machine, shared by every deadline that names it
+// (the model's requirement.deadline_invalid warns about such a clock).
 //
 // TRLC-LINKS: REQ-EMG-286
 func (b *machineBuild) resolveClock(path, name string) *clockPlan {
-	if typ, authored := b.variables[name]; authored {
-		return b.authoredClock(path, name, typ)
+	local := strings.TrimPrefix(name, b.m.ID+".")
+	if typ, authored := b.variables[local]; authored {
+		return b.authoredClock(path, local, typ)
 	}
+	if owner := b.reqs.clockOwner(name); owner != "" && owner != b.m.ID {
+		b.fail(at("quint.clock_elsewhere", path), "machine %q cannot count clock %q: it is a variable of machine %q", b.machine, name, owner)
+		return nil
+	}
+	return b.sharedClock(path, local)
+}
+
+// clockOwner is the machine that declares the clock a deadline names, when
+// another machine than the one asking does: the one it resolves to, the
+// machine a qualified name names, or one of several that declare a bare name.
+// It is empty when no machine declares it.
+//
+// TRLC-LINKS: REQ-EMG-286
+func (s *requirementSet) clockOwner(name string) string {
+	if ref, err := model.ResolveMachineVariable(s.machines, name); err == nil {
+		return ref.Machine
+	}
+	if machine, _, qualified := strings.Cut(name, "."); qualified {
+		return machine
+	}
+	for _, m := range s.machines {
+		if declaresVariable(m, name) {
+			return m.ID
+		}
+	}
+	return ""
+}
+
+// declaresVariable reports whether machine m has a variable of that name.
+//
+// TRLC-LINKS: REQ-EMG-286
+func declaresVariable(m model.Machine, name string) bool {
+	for _, v := range m.Variables {
+		if v.Name == name {
+			return true
+		}
+	}
+	return false
+}
+
+// sharedClock is the generated step counter of a clock name, added on first
+// use.
+//
+// TRLC-LINKS: REQ-EMG-286
+func (b *machineBuild) sharedClock(path, name string) *clockPlan {
 	for _, c := range b.clocks {
 		if c.name == name {
 			return c

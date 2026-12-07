@@ -1,0 +1,33 @@
+{
+  "requirement": "REQ-EMG-275",
+  "checks": [
+    {
+      "file": "internal/model/types.go",
+      "find": "Deadline *RequirementDeadline `yaml:\"deadline,omitempty\"",
+      "replace": "Deadline *RequirementDeadline `yaml:\"deadlines,omitempty\"",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/model", "-run", "TestRequirementLoadsItsKindFields|TestRequirementEvidenceIsAClosedList|TestResolveMachineVariable|TestRequirementDeadlineString"],
+      "expected": { "verdict": "RED", "assertion": "TestRequirementLoadsItsKindFields" }
+    },
+    {
+      "file": "internal/model/schema/requirements.cue",
+      "find": "evidence?: [...(\"test\" | \"translation-validation\" | \"analysis\")]",
+      "replace": "evidence?: [...string]",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/model", "-run", "TestRequirementLoadsItsKindFields|TestRequirementEvidenceIsAClosedList|TestResolveMachineVariable|TestRequirementDeadlineString"],
+      "expected": { "verdict": "RED", "assertion": "TestRequirementEvidenceIsAClosedList" }
+    },
+    {
+      "file": "internal/model/requirement_kind.go",
+      "find": "\treturn RequirementKindReaction\n}",
+      "replace": "\treturn \"\"\n}",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/model", "-run", "TestRequirementLoadsItsKindFields|TestRequirementEvidenceIsAClosedList|TestResolveMachineVariable|TestRequirementDeadlineString"],
+      "expected": { "verdict": "RED", "assertion": "TestRequirementLoadsItsKindFields" }
+    },
+    {
+      "file": "internal/model/requirement_kind.go",
+      "find": "\tcase 1:\n\t\treturn found[0], nil",
+      "replace": "\tcase 1, 2:\n\t\treturn found[0], nil",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/model", "-run", "TestRequirementLoadsItsKindFields|TestRequirementEvidenceIsAClosedList|TestResolveMachineVariable|TestRequirementDeadlineString"],
+      "expected": { "verdict": "RED", "assertion": "TestResolveMachineVariableRefusesUnresolvedReferences" }
+    }
+  ]
+}

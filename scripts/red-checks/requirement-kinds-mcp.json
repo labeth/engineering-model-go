@@ -1,0 +1,26 @@
+[
+ {
+  "file": "internal/mcp/server_tools_req.go",
+  "find": "\tcard[\"kind\"] = model.RequirementKindOf(*r)\n",
+  "replace": "\t_ = model.RequirementKindOf\n",
+  "req": [
+   "REQ-EMG-279"
+  ]
+ },
+ {
+  "file": "internal/validate/authoring_rules.go",
+  "find": "\t\"requirementDeadline\": model.RequirementDeadline{},\n",
+  "replace": "",
+  "req": [
+   "REQ-EMG-279"
+  ]
+ },
+ {
+  "file": "internal/validate/authoring_rules.go",
+  "find": "\t\"requirement.kind\":                       setOf(model.RequirementKinds),\n",
+  "replace": "",
+  "req": [
+   "REQ-EMG-279"
+  ]
+ }
+]

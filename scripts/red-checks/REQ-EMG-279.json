@@ -1,0 +1,26 @@
+{
+  "requirement": "REQ-EMG-279",
+  "checks": [
+    {
+      "file": "internal/mcp/server_tools_req.go",
+      "find": "\tcard[\"kind\"] = model.RequirementKindOf(*r)\n",
+      "replace": "\t_ = model.RequirementKindOf\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/mcp", "-run", "TestRequirementsGetReturnsTheKindFields|TestAuthoringContractListsTheKindFields"],
+      "expected": { "verdict": "RED", "assertion": "TestRequirementsGetReturnsTheKindFields" }
+    },
+    {
+      "file": "internal/validate/authoring_rules.go",
+      "find": "\t\"requirementDeadline\": model.RequirementDeadline{},\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/mcp", "-run", "TestRequirementsGetReturnsTheKindFields|TestAuthoringContractListsTheKindFields"],
+      "expected": { "verdict": "RED", "assertion": "TestAuthoringContractListsTheKindFields" }
+    },
+    {
+      "file": "internal/validate/authoring_rules.go",
+      "find": "\t\"requirement.kind\":                       setOf(model.RequirementKinds),\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/mcp", "-run", "TestRequirementsGetReturnsTheKindFields|TestAuthoringContractListsTheKindFields"],
+      "expected": { "verdict": "RED", "assertion": "TestAuthoringContractListsTheKindFields" }
+    }
+  ]
+}

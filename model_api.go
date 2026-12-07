@@ -135,6 +135,7 @@ type (
 	ReqLinksDocument            = model.ReqLinksDocument
 	Requirement                 = model.Requirement
 	RequirementAssurance        = model.RequirementAssurance
+	RequirementDeadline         = model.RequirementDeadline
 	RequirementsDocument        = model.RequirementsDocument
 	Risk                        = model.Risk
 	AcceptanceRecord            = model.AcceptanceRecord
@@ -212,6 +213,27 @@ const (
 	BundleSafety     = model.BundleSafety
 	BundleSecurity   = model.BundleSecurity
 )
+
+// Requirement kinds (Requirement.Kind, ADR-EMG-275; an empty kind is a
+// reaction) and the evidence kinds of Requirement.Evidence.
+const (
+	RequirementKindReaction                  = model.RequirementKindReaction
+	RequirementKindInvariant                 = model.RequirementKindInvariant
+	RequirementKindBoundedResponse           = model.RequirementKindBoundedResponse
+	RequirementKindLiveness                  = model.RequirementKindLiveness
+	RequirementKindRelational                = model.RequirementKindRelational
+	RequirementEvidenceTest                  = model.RequirementEvidenceTest
+	RequirementEvidenceTranslationValidation = model.RequirementEvidenceTranslationValidation
+	RequirementEvidenceAnalysis              = model.RequirementEvidenceAnalysis
+)
+
+// RequirementKindOf returns the kind of a requirement: its trimmed kind, or
+// RequirementKindReaction when it writes none.
+// ENGMODEL-LINKS: FU-MODEL-LOADER
+// TRLC-LINKS: REQ-EMG-275
+func RequirementKindOf(r Requirement) string {
+	return model.RequirementKindOf(r)
+}
 
 // TierRank returns the rank 1..5 of a life-cycle tier, 0 for an unknown one.
 // ENGMODEL-LINKS: FU-MODEL-LOADER

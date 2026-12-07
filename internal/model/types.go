@@ -63,25 +63,24 @@ type Requirement struct {
 	// CAP-* or contract.assumptions AOU-*) this requirement exists to deliver
 	// or make true: the child half of an upward requirement trace.
 	Realizes []string `yaml:"realizes,omitempty"`
-	// Kind, ForEach, Deadline, Until, After and Evidence are the optional
-	// requirement kind fields (shared with feat/requirement-kinds). Kind is
-	// reaction (the default), invariant, bounded-response, liveness or
-	// relational.
-	Kind     string               `yaml:"kind,omitempty" json:"kind,omitempty"`
-	ForEach  string               `yaml:"forEach,omitempty" json:"forEach,omitempty"`
+	// Kind is the property the requirement states (ADR-EMG-275):
+	// reaction (the default when empty), invariant, bounded-response,
+	// liveness or relational (RequirementKinds, RequirementKindOf).
+	Kind string `yaml:"kind,omitempty" json:"kind,omitempty"`
+	// ForEach names the catalog term the requirement quantifies over (for
+	// every memory block): a catalog entry ID.
+	ForEach string `yaml:"forEach,omitempty" json:"forEach,omitempty"`
+	// Deadline is the bound of a bounded-response requirement.
 	Deadline *RequirementDeadline `yaml:"deadline,omitempty" json:"deadline,omitempty"`
-	Until    string               `yaml:"until,omitempty" json:"until,omitempty"`
-	After    string               `yaml:"after,omitempty" json:"after,omitempty"`
-	Evidence []string             `yaml:"evidence,omitempty" json:"evidence,omitempty"`
-}
-
-// RequirementDeadline is the bound of a bounded-response requirement: the
-// response comes within Bound ticks of the machine variable Clock, counted in
-// the catalog term Unit (shared with feat/requirement-kinds).
-type RequirementDeadline struct {
-	Bound float64 `yaml:"bound" json:"bound"`
-	Unit  string  `yaml:"unit" json:"unit"`
-	Clock string  `yaml:"clock" json:"clock"`
+	// Until names the event that ends the While scope of the requirement and
+	// After the event that has to happen before it applies: catalog or
+	// behavior event IDs.
+	Until string `yaml:"until,omitempty" json:"until,omitempty"`
+	After string `yaml:"after,omitempty" json:"after,omitempty"`
+	// Evidence names where the engine looks for the verification of a
+	// requirement no machine models: test, translation-validation or
+	// analysis (RequirementEvidenceKinds); a relational requirement needs one.
+	Evidence []string `yaml:"evidence,omitempty" json:"evidence,omitempty"`
 }
 
 // LintWaiver records an accepted EARS lint warning for one requirement, with

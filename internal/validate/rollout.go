@@ -66,6 +66,23 @@ var engineRollouts = []RuleRollout{
 		Note: "an unsafe fn of a crate with harnesses that no harness reaches and no proof_for_contract names (ADR-EMG-252); a warning in v0.14, enforce-new from v0.15; enforce planned for v0.16"},
 	{Code: "verification.proof_contract_unchecked", Maturity: MaturityEnforceNew, Since: "v0.15",
 		Note: "a function with Kani contracts that no proof_for_contract harness checks (ADR-EMG-252); a warning in v0.14, enforce-new from v0.15; enforce planned for v0.16"},
+	// The requirement kind rules (ADR-EMG-275): warnings first, so the models
+	// that adopt the kind fields can clean up before their tier rows (an error
+	// at product and operational) apply.
+	{Code: "requirement.kind_unknown", Maturity: MaturityWarn, Since: "v0.16",
+		Note: "a requirement kind that is not one of the five kinds (ADR-EMG-275); a warning in v0.16, enforce-new (an error at product and operational) planned for v0.17"},
+	{Code: "requirement.deadline_missing", Maturity: MaturityWarn, Since: "v0.16",
+		Note: "a bounded-response requirement without deadline (ADR-EMG-275); a warning in v0.16, enforce-new (an error at product and operational) planned for v0.17"},
+	{Code: "requirement.deadline_invalid", Maturity: MaturityWarn, Since: "v0.16",
+		Note: "a requirement deadline whose bound is not positive, whose unit is not a catalog term or whose clock is not an Integer machine variable (ADR-EMG-275); a warning in v0.16, enforce-new (an error at product and operational) planned for v0.17"},
+	{Code: "requirement.order_unresolved", Maturity: MaturityWarn, Since: "v0.16",
+		Note: "a requirement until or after that names no event (ADR-EMG-275); a warning in v0.16, enforce-new (an error at product and operational) planned for v0.17"},
+	{Code: "requirement.foreach_unresolved", Maturity: MaturityWarn, Since: "v0.16",
+		Note: "a requirement forEach that names no catalog term (ADR-EMG-275); a warning in v0.16, enforce-new (an error at product and operational) planned for v0.17"},
+	{Code: "requirement.relational_evidence_missing", Maturity: MaturityWarn, Since: "v0.16",
+		Note: "a relational requirement without evidence (ADR-EMG-275); a warning in v0.16, enforce-new (an error at product and operational) planned for v0.17"},
+	{Code: "requirement.kind_mismatch_hint", Maturity: MaturityWarn, Since: "v0.16",
+		Note: "a requirement without kind whose text says always, never, shall not, eventually or within (ADR-EMG-275); a warning in v0.16, enforce-new (an error at product and operational) planned for v0.17"},
 }
 
 // RuleRollouts returns the engine rollout table, sorted by code.

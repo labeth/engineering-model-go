@@ -107,7 +107,7 @@ func (b *machineBuild) lookup(id string) (model.Requirement, bool) {
 // TRLC-LINKS: REQ-EMG-290
 func (b *machineBuild) isRelational(id string) bool {
 	r, ok := b.lookup(id)
-	return ok && kindOf(r) == kindRelational
+	return ok && model.RequirementKindOf(r) == kindRelational
 }
 
 // requirementChecks reports what the machine generated for each planned

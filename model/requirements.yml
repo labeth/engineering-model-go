@@ -2834,6 +2834,62 @@ requirements:
       - EVT-GO-API-CALL-RECEIVED
       - FLOW-GO-COMPOSE-AND-LINK
     realizes: [CAP-EMG-GO-API]
+  - id: REQ-EMG-275
+    status: implemented
+    text: When model check is requested, the engineering model go shall load the optional kind fields of each requirement.
+    notes: 'ADR-EMG-275. The kind fields are kind (reaction, the default when absent, invariant, bounded-response, liveness or relational), forEach (a catalog term), deadline {bound, unit, clock}, until and after (events) and evidence (test, translation-validation or analysis). model.Requirement and CUE #Requirement carry them, #RequirementDeadline is the deadline; kind is any text in the schema, so an unknown kind loads and requirement.kind_unknown reports it, while evidence is a closed list the schema checks. model.RequirementKindOf gives the effective kind and model.ResolveMachineVariable resolves a clock written MACHINE-ID.variable or as the bare name of the one machine variable that has it. Every field is optional, so a model without them loads unchanged.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a requirements document has a requirement with kind bounded-response, forEach TERM-BLOCK, deadline {bound 1, unit TERM-PERIOD, clock SM-AUDIO.cycles}, until EVT-DONE, after EVT-START and evidence test and analysis, then it loads with those values and a requirement without them has kind reaction; evidence proof fails the load naming evidence and kind temporal loads; SM-AUDIO.cycles and cycles resolve to the variable cycles of SM-AUDIO and a bare name two machines declare does not resolve.'
+    appliesTo:
+      - FU-MODEL-LOADER
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-AUTHORING]
+  - id: REQ-EMG-276
+    status: implemented
+    text: When model check is requested, the engineering model go shall report each requirement whose kind fields break a requirement kind rule.
+    notes: 'ADR-EMG-275. requirement.kind_unknown (a kind none of the five), requirement.deadline_missing (bounded-response without deadline), requirement.deadline_invalid (a bound that is not positive, a unit that is not a catalog term, a clock that is not an Integer variable of a local machine), requirement.order_unresolved (until or after names no catalog or behavior event), requirement.foreach_unresolved (forEach names no catalog term), requirement.relational_evidence_missing (relational without evidence) and requirement.kind_mismatch_hint (no kind, and the text says always, never, shall not, eventually or within; an explicit kind, reaction included, answers it; retired and rejected requirements are not asked). Each is a warning of validate.Bundle with the tier row WWWEE and in rollout at warn since v0.16, so it is a warning at every tier until v0.17 promotes it or lifecycle.raise names it. Imported alias::REQ-* requirements and alias::ID references are not asked.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a model has a requirement with kind temporal, a bounded-response requirement without deadline, one with deadline bound 0, unit TERM-NONE and clock SM-AUDIO.busy, one with until EVT-NONE, one with forEach TERM-NONE, a relational one without evidence and one without kind whose text says never, then requirement.kind_unknown, requirement.deadline_missing, requirement.deadline_invalid at the bound, the unit and the clock, requirement.order_unresolved, requirement.foreach_unresolved, requirement.relational_evidence_missing and requirement.kind_mismatch_hint are reported as warnings, and nothing for a valid bounded response, a never text with kind reaction or a relational requirement with evidence; each code has the tier row warning, warning, warning, error, error, is a warning at maturity warn at mvp, product and operational, and an error once lifecycle.raise names it.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-VALIDATION]
+  - id: REQ-EMG-277
+    status: implemented
+    text: When model check is requested, the engineering model go shall report each requirement of kind invariant that no machine invariant lists.
+    notes: 'ADR-EMG-275, wired into behavior.requirement_unmodeled (REQ-EMG-172, row DDWWE). A requirement of kind invariant holds in every state, so only a behavior machine invariant whose requirements list it models it; appliesTo does not count, and a model without a machine is asked too, since the author opted in with the kind. A relational requirement relates two runs, so no single machine models it and it is exempt from the check; its evidence verifies it (REQ-EMG-276). Retired, rejected and derived requirements stay exempt; a bounded-response or liveness requirement is asked like a reaction.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a model with a machine has an event-driven requirement of kind invariant whose appliesTo names the machine, or a model without a machine has a ubiquitous requirement of kind invariant, then behavior.requirement_unmodeled is reported for it; a requirement of kind invariant that a machine invariant lists, a retired one and an event-driven relational requirement that nothing models are not reported, and an event-driven bounded-response requirement that nothing models is.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-VALIDATION]
+  - id: REQ-EMG-278
+    status: implemented
+    text: When generation run is requested, the engineering model go shall show the kind fields of each requirement in the architecture document and the trace matrix.
+    notes: 'ADR-EMG-275. The section of a requirement in the traceability appendix of the architecture document lists the kind fields it writes as an AsciiDoc labeled list after its text (Kind, For each, Deadline as within bound unit, clock clock, Until, After, Evidence); a trace matrix row carries kind, forEach, deadline {bound, unit, clock}, until, after and evidence. A field the requirement does not write is left out of both, so the documents of a model without kind fields do not change.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a requirement has kind bounded-response, deadline {bound 1, unit TERM-PERIOD, clock SM-AUDIO.cycles} and evidence test and analysis, then its section has the lines Kind:: bounded-response, Deadline:: within 1 TERM-PERIOD, clock SM-AUDIO.cycles and Evidence:: test, analysis after its text and its trace row has those fields; a requirement without kind fields has no labeled list and no kind field in its row.'
+    appliesTo:
+      - FU-ASCIIDOC-GENERATOR
+      - FU-ALLOCATION-TRACE
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-TRACEABILITY]
+  - id: REQ-EMG-279
+    status: implemented
+    text: When mcp tool call is received, the engineering model go shall return the kind fields of a requirement and their authoring rules.
+    notes: 'ADR-EMG-275. requirements.get returns the requirement with the kind fields it writes and kind, its effective kind (reaction when it writes none). model.authoringContract (engineering-model.authoring.v11) lists kind, forEach, deadline, until, after and evidence in the requirement field set, the requirementDeadline field set (bound, unit, clock), the enums requirement.kind and requirement.evidence, a field rule for the kinds and the tier and rollout rows of the seven codes.'
+    verificationMethods: [test]
+    verificationCriteria: 'When requirements.get is called for a requirement with kind relational and evidence test, then the card has kind relational and the requirement has kind relational and evidence test; for a requirement without kind the card kind is reaction; model.authoringContract lists kind, forEach, deadline, until, after and evidence in the requirement field set, bound, unit and clock as the requirementDeadline field set, the enum requirement.kind bounded-response, invariant, liveness, reaction, relational and the enum requirement.evidence analysis, test, translation-validation.'
+    appliesTo:
+      - FU-MCP-SERVER
+      - EVT-MCP-TOOL-CALL-RECEIVED
+      - FLOW-MCP-TOOL-CALL
+    realizes: [CAP-EMG-MCP-INTEGRATION]
   - id: REQ-EMG-285
     status: implemented
     text: 'When generation run is requested, the engineering model go shall report the generated Quint checks that cover each requirement that uses a requirement kind field.'
@@ -2848,7 +2904,7 @@ requirements:
   - id: REQ-EMG-286
     status: implemented
     text: 'When generation run is requested, the engineering model go shall check that the response of a bounded-response requirement comes within the bound of its deadline clock.'
-    notes: 'Issue #36. The clock is the machine variable deadline.clock names: an authored Integer variable is used as it is (a step advances the deadline by its increase, a decrease is no tick); any other name adds the step counter v_<clock> to the machine, counted up to one more than the largest bound so the state space stays finite. The monitor dl_<requirement> holds the clock ticks since the obligation opened, -1 when none is open, and stops one past the bound. A transition on an event the requirement''s appliesTo names is a trigger and opens the obligation at 0 (without such an event the obligation opens with the scope: in the initial state or on the after event); entering a linked state or taking a linked non-trigger transition is the response and closes it, and so does the until event. A trigger is never its own response. The check val deadline_<requirement> = dl_<requirement> <= bound is in File.Invariants with kind deadline, so run and verify mode check it and its result is formal evidence for the requirement. A missing deadline (quint.deadline_missing), a bound that is not a whole number from 1 (quint.invalid_deadline), a clock that is not an Integer variable (quint.type_mismatch) and a requirement with no response in its machine (quint.response_missing) are errors.'
+    notes: 'Issue #36. The clock is the machine variable deadline.clock names, resolved like model.ResolveMachineVariable (MACHINE-ID.variable or a bare name): an Integer variable of the machine is used as it is (a step advances the deadline by its increase, a decrease is no tick); a variable of another machine is the error quint.clock_elsewhere; a clock no machine declares adds the step counter v_<clock> to the machine (requirement.deadline_invalid warns about it), counted up to one more than the largest bound so the state space stays finite. The monitor dl_<requirement> holds the clock ticks since the obligation opened, -1 when none is open, and stops one past the bound. A transition on an event the requirement''s appliesTo names is a trigger and opens the obligation at 0 (without such an event the obligation opens with the scope: in the initial state or on the after event); entering a linked state or taking a linked non-trigger transition is the response and closes it, and so does the until event. A trigger is never its own response. The check val deadline_<requirement> = dl_<requirement> <= bound is in File.Invariants with kind deadline, so run and verify mode check it and its result is formal evidence for the requirement. A missing deadline (quint.deadline_missing), a bound that is not a whole number from 1 (quint.invalid_deadline), a clock that is not an Integer variable (quint.type_mismatch) and a requirement with no response in its machine (quint.response_missing) are errors.'
     verificationMethods: [test]
     verificationCriteria: 'When the kinds fixture is generated, then the module declares var v_cycles and var dl_req_fw_002, TR-FW-001 opens the monitor at 0, TR-FW-002 sets it to -1 and val deadline_req_fw_002 = dl_req_fw_002 <= 2 is a deadline check for REQ-FW-002; with an authored clock the monitor advances by its increase; a missing deadline, a bound of 1.5 or no response is an error; with a transition that drops the block the real quint verify finds a counterexample of four steps starting TR-FW-001, TR-FW-006.'
     appliesTo:

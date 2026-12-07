@@ -8,6 +8,27 @@ semantic versioning.
 
 ### Added
 
+- **Requirement kinds beyond EARS reactions (ADR-EMG-275, REQ-EMG-275 to REQ-EMG-279, issue #36).** A requirement takes the
+  optional fields `kind` (`reaction`, the default when absent, `invariant`, `bounded-response`, `liveness` or `relational`),
+  `forEach` (a catalog term), `deadline {bound, unit, clock}` (a positive number, a catalog term and an `Integer` machine
+  variable, `MACHINE-ID.variable` or the bare name of the one machine variable that has it), `until` and `after` (catalog or
+  behavior events) and `evidence` (`test`, `translation-validation`, `analysis`). The EARS text stays the source and
+  ears-lint-go is unchanged; every field is optional, so every existing model stays valid. See
+  [docs/requirement-kinds.md](docs/requirement-kinds.md).
+- **Seven requirement kind rules, in rollout at `warn` in v0.16.** `requirement.kind_unknown`, `requirement.deadline_missing`,
+  `requirement.deadline_invalid`, `requirement.order_unresolved`, `requirement.foreach_unresolved`,
+  `requirement.relational_evidence_missing` and `requirement.kind_mismatch_hint` (a requirement without `kind` whose text says
+  always, never, shall not, eventually or within; `kind: reaction` answers it). Their tier row is W W W E E; while at `warn`
+  they are warnings at every tier (`lifecycle.raise` lifts the cap), and v0.17 is planned to promote them to `enforce-new`,
+  which makes them errors at product and operational. A model whose texts say one of the hint words gets the hint as a
+  warning in this release.
+- **`behavior.requirement_unmodeled` knows the kinds.** A `kind: invariant` requirement needs a machine invariant that lists it
+  (`appliesTo` does not count, and a model without a machine is asked too); a `kind: relational` requirement is exempt.
+- **Outputs.** `requirements.get` returns the fields and the effective `kind`; the architecture document lists them in the
+  requirement section; `TRACE-MATRIX.json` rows carry `kind`, `forEach`, `deadline`, `until`, `after` and `evidence`; each is
+  left out when the requirement does not write it. Go API: `engmodel.RequirementDeadline`, `engmodel.RequirementKindOf` and the
+  `RequirementKind*` and `RequirementEvidence*` constants; `internal/model` adds `ResolveMachineVariable` for the Quint
+  generator.
 - **Quint checks for the requirement kinds (issue #36, REQ-EMG-285 to REQ-EMG-291).** `engquint` generates a check for
   each requirement kind (the fields come with the core change of the requirement kinds; docs/requirement-kinds.md):
   `kind: invariant` is checked by the `inv_` val of the machine invariant that lists it; `kind: bounded-response` adds
@@ -29,12 +50,23 @@ semantic versioning.
   extensions) is the warning `code.parse_error` at its line. Declarations carry the language `c` or `cpp` (`DeclarationLanguageForPath`). `enghealth` does
   not read C or C++ (`LanguageForPath` is unchanged).
 
+### Changed
+
+- The authoring contract is `engineering-model.authoring.v11`: the requirement field set gains the kind fields, the field set
+  `requirementDeadline` and the enums `requirement.kind` and `requirement.evidence` are new.
+
 ### Fixed
 
 - A marker in a one-line block comment (`/* TRLC-LINKS: REQ-X-1 */`) no longer keeps the closing `*/` in its last value.
 - A `TRLC-LINKS` value may have several segments before its number (`REQ-YD-HLR-001`), as model requirement ids and
   the verification scan already allow; before, the code scan reported it as `code.invalid_trlc_link`. The C source
   of the DAL-C example is now scanned and links its two requirements this way.
+
+### Model
+
+- REQ-EMG-275 to REQ-EMG-279 are implemented and deferred for the human review by POAM-HUMAN-REVIEW-2026-12-07. Its policy
+  decision DEC-HEALTH-HUMAN-REVIEW-2026-12-07 is proposed: until the owner accepts it and `health.policyDecision` names it,
+  `enghealth check` against a base without the item reports `health.policy_weakened`.
 
 ## [0.15.1] — 2026-12-04: deferral fixes
 

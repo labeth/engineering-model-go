@@ -323,13 +323,23 @@ assurance:
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-01-31'
-    reason: 'The requirements of the Quint checks of the requirement kinds are implemented and tested, but only AI agents reviewed them; a requirement is never verified without a person''s review (an AI review does not count as one), so they stay implemented until the owner or another person reviews the change and records verified (engws status-suggest).'
+    reason: 'The requirements of the requirement kinds are implemented and tested, but only AI agents reviewed them; a requirement is never verified without a person''s review (an AI review does not count as one), so they stay implemented until the owner or another person reviews the change and records verified (engws status-suggest).'
     status: planned
     responsibleRole: ACT-ARCHITECTURE-AUTHOR
     artifacts:
     - path: model/requirements.yml
-      description: 'Human review debt of the Quint checks of the requirement kinds (issue #36): 7 requirements implemented with linked tests and RED checks of their mutations, reviewed by AI agents only. Requirements: REQ-EMG-285 to REQ-EMG-291.'
+      description: 'Human review debt of the requirement kinds (ADR-EMG-275) and their Quint checks (issue #36): 12 requirements implemented with linked tests and RED checks of their mutations, reviewed by AI agents only. Requirements: REQ-EMG-275 to REQ-EMG-279 and REQ-EMG-285 to REQ-EMG-291.'
     defers:
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-275
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-276
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-277
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-278
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-279
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-285
     - code: lifecycle.requirement_unverified

@@ -3,10 +3,10 @@
   "checks": [
     {
       "file": "internal/export/quint/kinds.go",
-      "find": "return kindReaction",
-      "replace": "return kindLiveness",
+      "find": "return model.RequirementKindOf(r) != kindReaction || usesCheckFields(r)",
+      "replace": "return model.RequirementKindOf(r) != kindRelational || usesCheckFields(r)",
       "command": ["go", "test", "-count=1", "-p", "1", "./internal/export/quint/...", "./cmd/engquint/", "-run", "Kinds|Invariant|Bounded|Liveness|ForEach|Until|Scope|Relational|Unknown|Default|Deadline|Requirement"],
-      "expected": { "verdict": "RED", "assertion": "TestGoldenModuleOfKindsFixture" }
+      "expected": { "verdict": "RED", "assertion": "TestDefaultKindFieldsKeepTheModuleByteIdentical" }
     }
   ]
 }

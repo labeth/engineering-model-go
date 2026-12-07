@@ -656,6 +656,12 @@ package 'engineering-model-go' {
     attribute 'ADR-EMG-264';
 
     @EngineeringElement {
+        sourceId = "ADR-EMG-275";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-275';
+
+    @EngineeringElement {
         sourceId = "AV-COMPOSED-MODEL-CONTENT";
         conceptKind = "engineering_extension";
     }
@@ -6576,66 +6582,48 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
-        sourceId = "REQ-EMG-285";
+        sourceId = "REQ-EMG-275";
         conceptKind = "requirement_definition";
     }
-    requirement def 'REQ-EMG-285' {
-        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall report the generated Quint checks that cover each requirement that uses a requirement kind field.";
-        attribute 'notes' : 'String' = "Issue #36, Quint half. A requirement with kind invariant is checked in every state by the inv_ val of each machine invariant that lists it (the existing naming), which engquint check runs and verifies like any invariant. A requirement uses a kind field when its kind is not reaction or it sets forEach, deadline, until or after; it belongs to a machine when its appliesTo names the machine, a state or a transition of it, or a state, transition or invariant of the machine lists it. The result of the generator (Result.Requirements, the facade QuintRequirementCheck) holds one entry per requirement and machine with the kind, the val and temporal names that check it and a note; engquint generate and engquint check print them. An unknown kind is the error quint.invalid_requirement; a requirement with a kind field that belongs to no machine is reported as generating nothing.";
+    requirement def 'REQ-EMG-275' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall load the optional kind fields of each requirement.";
+        attribute 'notes' : 'String' = "ADR-EMG-275. The kind fields are kind (reaction, the default when absent, invariant, bounded-response, liveness or relational), forEach (a catalog term), deadline {bound, unit, clock}, until and after (events) and evidence (test, translation-validation or analysis). model.Requirement and CUE #Requirement carry them, #RequirementDeadline is the deadline; kind is any text in the schema, so an unknown kind loads and requirement.kind_unknown reports it, while evidence is a closed list the schema checks. model.RequirementKindOf gives the effective kind and model.ResolveMachineVariable resolves a clock written MACHINE-ID.variable or as the bare name of the one machine variable that has it. Every field is optional, so a model without them loads unchanged.";
     }
 
     @EngineeringElement {
-        sourceId = "REQ-EMG-286";
+        sourceId = "REQ-EMG-276";
         conceptKind = "requirement_definition";
     }
-    requirement def 'REQ-EMG-286' {
-        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall check that the response of a bounded-response requirement comes within the bound of its deadline clock.";
-        attribute 'notes' : 'String' = "Issue #36. The clock is the machine variable deadline.clock names: an authored Integer variable is used as it is (a step advances the deadline by its increase, a decrease is no tick); any other name adds the step counter v_<clock> to the machine, counted up to one more than the largest bound so the state space stays finite. The monitor dl_<requirement> holds the clock ticks since the obligation opened, -1 when none is open, and stops one past the bound. A transition on an event the requirement's appliesTo names is a trigger and opens the obligation at 0 (without such an event the obligation opens with the scope: in the initial state or on the after event); entering a linked state or taking a linked non-trigger transition is the response and closes it, and so does the until event. A trigger is never its own response. The check val deadline_<requirement> = dl_<requirement> <= bound is in File.Invariants with kind deadline, so run and verify mode check it and its result is formal evidence for the requirement. A missing deadline (quint.deadline_missing), a bound that is not a whole number from 1 (quint.invalid_deadline), a clock that is not an Integer variable (quint.type_mismatch) and a requirement with no response in its machine (quint.response_missing) are errors.";
+    requirement def 'REQ-EMG-276' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each requirement whose kind fields break a requirement kind rule.";
+        attribute 'notes' : 'String' = "ADR-EMG-275. requirement.kind_unknown (a kind none of the five), requirement.deadline_missing (bounded-response without deadline), requirement.deadline_invalid (a bound that is not positive, a unit that is not a catalog term, a clock that is not an Integer variable of a local machine), requirement.order_unresolved (until or after names no catalog or behavior event), requirement.foreach_unresolved (forEach names no catalog term), requirement.relational_evidence_missing (relational without evidence) and requirement.kind_mismatch_hint (no kind, and the text says always, never, shall not, eventually or within; an explicit kind, reaction included, answers it; retired and rejected requirements are not asked). Each is a warning of validate.Bundle with the tier row WWWEE and in rollout at warn since v0.16, so it is a warning at every tier until v0.17 promotes it or lifecycle.raise names it. Imported alias::REQ-* requirements and alias::ID references are not asked.";
     }
 
     @EngineeringElement {
-        sourceId = "REQ-EMG-287";
+        sourceId = "REQ-EMG-277";
         conceptKind = "requirement_definition";
     }
-    requirement def 'REQ-EMG-287' {
-        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall check a liveness requirement as a temporal property under weak fairness in verify mode only.";
-        attribute 'notes' : 'String' = "Issue #36. The temporal property live_<requirement> = weakFair(step, <all variables>) implies always(<trigger> implies eventually(<response or the until event>)), or eventually(<response>) when the obligation opens in the initial state; triggers and responses are those of a bounded-response requirement. The declared fairness is weak fairness of step: in a state where some transition is enabled, one is eventually taken. Apalache cannot check fairness (\"Handling fairness is not supported yet\"), so engquint check verifies each temporal property with quint verify --backend=tlc, which runs TLC from the jar of the pinned Apalache distribution under QUINT_HOME without a download; TLC explores the whole state space and writes no ITF file, so the counterexample is read from its text output. Run mode cannot check a temporal property: its run step has the status not-checked and the message not checked in run mode, it is no evidence and it does not fail the check. Under fairness a self-loop that changes no variable is a stuttering step.";
+    requirement def 'REQ-EMG-277' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each requirement of kind invariant that no machine invariant lists.";
+        attribute 'notes' : 'String' = "ADR-EMG-275, wired into behavior.requirement_unmodeled (REQ-EMG-172, row DDWWE). A requirement of kind invariant holds in every state, so only a behavior machine invariant whose requirements list it models it; appliesTo does not count, and a model without a machine is asked too, since the author opted in with the kind. A relational requirement relates two runs, so no single machine models it and it is exempt from the check; its evidence verifies it (REQ-EMG-276). Retired, rejected and derived requirements stay exempt; a bounded-response or liveness requirement is asked like a reaction.";
     }
 
     @EngineeringElement {
-        sourceId = "REQ-EMG-288";
+        sourceId = "REQ-EMG-278";
         conceptKind = "requirement_definition";
     }
-    requirement def 'REQ-EMG-288' {
-        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall quantify the checks of a forEach requirement over its catalog set.";
-        attribute 'notes' : 'String' = "Issue #36. The machine invariants that list the requirement, its deadline val and its temporal property become each_<set>.forall(elem => ...). The catalog lists no members of a set, so pure val each_<set> = Set(\"<forEach ID>\") holds one representative element; no machine variable depends on the element, so the check of that element is the check of every element. Per-element checks need a member list in the catalog, which this change does not add. A forEach that is no catalog entry is quint.unresolved_reference; two set IDs with one val name are quint.name_collision.";
+    requirement def 'REQ-EMG-278' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall show the kind fields of each requirement in the architecture document and the trace matrix.";
+        attribute 'notes' : 'String' = "ADR-EMG-275. The section of a requirement in the traceability appendix of the architecture document lists the kind fields it writes as an AsciiDoc labeled list after its text (Kind, For each, Deadline as within bound unit, clock clock, Until, After, Evidence); a trace matrix row carries kind, forEach, deadline {bound, unit, clock}, until, after and evidence. A field the requirement does not write is left out of both, so the documents of a model without kind fields do not change.";
     }
 
     @EngineeringElement {
-        sourceId = "REQ-EMG-289";
+        sourceId = "REQ-EMG-279";
         conceptKind = "requirement_definition";
     }
-    requirement def 'REQ-EMG-289' {
-        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall add a scope history variable to the machine of a requirement with until or after.";
-        attribute 'notes' : 'String' = "Issue #36. The history variable sc_<requirement> is true while the scope is open: false at the start when after is set (true otherwise), true after a transition on the after event, false after a transition on the until event (the scope exit), unchanged after any other step. The invariants that list the requirement become sc_<requirement> implies (<expression>); the deadline and liveness obligations only open inside the scope and the until event ends them. All requirements one machine invariant lists must have the same after, until and forEach (quint.scope_conflict otherwise: one val holds in one scope). An after event no transition of the machine is on would keep the scope closed and every scoped check vacuous, so it is the error quint.scope_event_missing. A reaction requirement with a scope gets the history variable and no check of its own.";
-    }
-
-    @EngineeringElement {
-        sourceId = "REQ-EMG-290";
-        conceptKind = "requirement_definition";
-    }
-    requirement def 'REQ-EMG-290' {
-        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall report a relational requirement as having no Quint output.";
-        attribute 'notes' : 'String' = "Issue #36. A relational requirement compares two runs, which no single machine can express (no hyperproperty checking in Quint). It is never planned into a machine; the generator report (and engquint generate and check) says relational: no Quint output, a relation between two runs is not a property of one machine; verified by <evidence>. A machine invariant that lists a relational requirement is no evidence for it: the requirement is left out of the invariant's requirements and the warning quint.relational_not_modeled says so.";
-    }
-
-    @EngineeringElement {
-        sourceId = "REQ-EMG-291";
-        conceptKind = "requirement_definition";
-    }
-    requirement def 'REQ-EMG-291' {
-        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall generate a byte-identical Quint module for a model whose requirements use no requirement kind field.";
-        attribute 'notes' : 'String' = "Issue #36. A requirement without kind is a reaction. kind reaction and evidence change no generated Quint; only another kind, forEach, deadline, until or after do. The golden module of the payments fixture is unchanged by the requirement kinds.";
+    requirement def 'REQ-EMG-279' {
+        attribute 'text' : 'String' = "When mcp tool call is received, the engineering model go shall return the kind fields of a requirement and their authoring rules.";
+        attribute 'notes' : 'String' = "ADR-EMG-275. requirements.get returns the requirement with the kind fields it writes and kind, its effective kind (reaction when it writes none). model.authoringContract (engineering-model.authoring.v11) lists kind, forEach, deadline, until, after and evidence in the requirement field set, the requirementDeadline field set (bound, unit, clock), the enums requirement.kind and requirement.evidence, a field rule for the kinds and the tier and rollout rows of the seven codes.";
     }
 
     @EngineeringElement {

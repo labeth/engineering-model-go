@@ -28,19 +28,28 @@ package model
 	appliesTo?:            #StringList
 	lintWaivers?: [...#LintWaiver]
 	realizes?:    #StringList
-	// The requirement kind fields (shared with feat/requirement-kinds).
-	kind?:     "reaction" | "invariant" | "bounded-response" | "liveness" | "relational"
-	forEach?:  string & !=""
+	// The kind fields (ADR-EMG-275). kind is any text here: an unknown kind
+	// is requirement.kind_unknown, reported by the validator at the severity
+	// of its rollout, so a model written for a later kind still loads. The
+	// references of forEach, deadline, until and after are resolved by the
+	// validator too (requirement.foreach_unresolved,
+	// requirement.deadline_invalid, requirement.order_unresolved).
+	kind?:     string
+	forEach?:  string
 	deadline?: #RequirementDeadline
-	until?:    string & !=""
-	after?:    string & !=""
+	until?:    string
+	after?:    string
 	evidence?: [...("test" | "translation-validation" | "analysis")]
 }
 
+// #RequirementDeadline is the bound of a bounded-response requirement:
+// within bound units (a catalog term ID), counted on the machine variable
+// clock (MACHINE-ID.variable, or the variable name of the one machine that
+// declares it).
 #RequirementDeadline: {
-	bound: number & >0
-	unit:  string & !=""
-	clock: string & !=""
+	bound?: number
+	unit?:  string
+	clock?: string
 }
 
 #LintWaiver: {

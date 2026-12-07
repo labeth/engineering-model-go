@@ -26,13 +26,14 @@ func lintRequirementsEARS(requirements model.RequirementsDocument, catalogDoc mo
 // authored model text other than its own entry, is in use even when no
 // requirement text names it.
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE, CTRL-TRACEABILITY-COVERAGE, STATE-MODEL-VALID, STATE-MODEL-INVALID, EVT-VALIDATION-FAILED
-// TRLC-LINKS: REQ-EMG-001, REQ-EMG-009
+// TRLC-LINKS: REQ-EMG-001, REQ-EMG-009, REQ-EMG-277
 func LintModelRequirementsEARS(bundle model.Bundle, requirements model.RequirementsDocument) []validate.Diagnostic {
 	used := modelReferencedIDs(bundle)
 	for id := range catalogTermsNamedInModel(bundle, requirements) {
 		used[id] = true
 	}
 	diags := append(lintRequirementsEARSWithUsage(requirements, bundle.Catalog, used), lintRequirementsModeled(bundle, requirements)...)
+	diags = append(diags, lintInvariantsModeled(bundle, requirements)...)
 	for i, d := range diags {
 		if d.Code == "catalog.term_unreferenced" {
 			diags[i].Message = strings.Replace(d.Message, "is not referenced by any requirement text", "is not referenced anywhere in the model", 1)

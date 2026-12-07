@@ -197,7 +197,7 @@ func TestAuthoringRulesListTheRollouts(t *testing.T) {
 	for _, r := range AuthoringRules().RuleRollouts {
 		codes = append(codes, r.Code+"="+string(r.Maturity))
 	}
-	if got := strings.Join(codes, ","); got != "acceptance.independence_missing=enforce-new,decision.acceptance_unrecorded=enforce-new,verification.proof_contract_unchecked=enforce-new,verification.proof_failed=enforce-new,verification.proof_missing=enforce-new,verification.proof_stale=enforce-new,verification.proof_stub_unreasoned=enforce-new,verification.proof_unbounded=enforce-new,verification.proof_unrecorded=enforce-new,verification.proof_unsafe_unproved=enforce-new,verification.proof_vacuous=enforce-new" {
+	if got := strings.Join(codes, ","); got != "acceptance.independence_missing=enforce-new,decision.acceptance_unrecorded=enforce-new,requirement.deadline_invalid=warn,requirement.deadline_missing=warn,requirement.foreach_unresolved=warn,requirement.kind_mismatch_hint=warn,requirement.kind_unknown=warn,requirement.order_unresolved=warn,requirement.relational_evidence_missing=warn,verification.proof_contract_unchecked=enforce-new,verification.proof_failed=enforce-new,verification.proof_missing=enforce-new,verification.proof_stale=enforce-new,verification.proof_stub_unreasoned=enforce-new,verification.proof_unbounded=enforce-new,verification.proof_unrecorded=enforce-new,verification.proof_unsafe_unproved=enforce-new,verification.proof_vacuous=enforce-new" {
 		t.Fatalf("AuthoringRules().RuleRollouts = %s", got)
 	}
 }

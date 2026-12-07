@@ -37,8 +37,8 @@
  },
  {
   "file": "internal/export/quint/kinds.go",
-  "find": "return kindReaction",
-  "replace": "return kindLiveness",
+  "find": "return model.RequirementKindOf(r) != kindReaction || usesCheckFields(r)",
+  "replace": "return model.RequirementKindOf(r) != kindRelational || usesCheckFields(r)",
   "req": "REQ-EMG-291"
  }
 ]
