@@ -329,11 +329,7 @@ func requireLastOptionalDocument(t *testing.T, contract AuthoringContract, want 
 // TRLC-LINKS: REQ-EMG-044, REQ-EMG-046, REQ-EMG-051
 func writeV2Fixture(t *testing.T, manifest string) string {
 	t.Helper()
-	dir, err := os.MkdirTemp(".", ".loader-test-")
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { _ = os.RemoveAll(dir) })
+	dir := t.TempDir()
 	files := map[string]string{
 		"engmod.yml":             manifest,
 		"model/catalog.yml":      "schemaVersion: 3\ncatalog: {}\n",
