@@ -5,8 +5,6 @@ package check
 
 import (
 	"context"
-	"errors"
-	"io/fs"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -24,11 +22,10 @@ func processAlive(pid int) bool {
 		return false
 	}
 	stat, err := os.ReadFile("/proc/" + strconv.Itoa(pid) + "/stat")
-	if errors.Is(err, fs.ErrNotExist) {
-		return false
-	}
 	if err != nil {
-		return true
+		// The stat file goes away, or a read fails with ESRCH, while init
+		// reaps the process: either way it is no longer running.
+		return false
 	}
 	fields := strings.Fields(string(stat[strings.LastIndexByte(string(stat), ')')+1:]))
 	return len(fields) == 0 || fields[0] != "Z"
@@ -92,11 +89,11 @@ func readPid(path string) (int, error) {
 // running it is killed and true is returned.
 func waitForExit(pid int) bool {
 	deadline := time.Now().Add(2 * time.Second)
-	for processAlive(pid) && time.Now().Before(deadline) {
+	for time.Now().Before(deadline) {
+		if !processAlive(pid) {
+			return false
+		}
 		time.Sleep(20 * time.Millisecond)
-	}
-	if !processAlive(pid) {
-		return false
 	}
 	syscall.Kill(pid, syscall.SIGKILL)
 	return true
