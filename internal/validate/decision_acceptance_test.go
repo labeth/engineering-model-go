@@ -30,7 +30,7 @@ func decision(id, status string, rec *model.AcceptanceRecord) model.Decision {
 // acceptedBy is decision.acceptance_unrecorded at its acceptedBy, naming the
 // missing parts: an error, the severity of the rule, which Bundle and the
 // tier policy cap at a warning while the rule is at warn (v0.13 and v0.14),
-// an error at enforce-new since v0.15, and
+// an error at enforce-new in v0.15 and an enforced error since v0.16, and
 // lifecycle.raise keeps an error. A proposed tier decision, another accepted decision and a tier
 // decision with a complete record are not reported.
 // Mutation: dropping the DEC-INFO-CLASS case misses decisions[2]; dropping
@@ -49,7 +49,7 @@ func TestAcceptedTierAndInformationClassDecisionsNeedAcceptedBy(t *testing.T) {
 		decision("DEC-TIER-PRODUCT", "accepted", ownerRecord()),
 		decision("DEC-TIER-PROTOTYPE", "accepted", partial),
 	)
-	assertAllAtEnforceNew(t, behaviorDiags(b, "decision.acceptance_unrecorded"))
+	assertAllEnforced(t, behaviorDiags(b, "decision.acceptance_unrecorded"))
 	stagedAtWarn(t, "decision.acceptance_unrecorded")
 	got := behaviorDiags(b, "decision.acceptance_unrecorded")
 	if want := "decisions[1].acceptedBy,decisions[2].acceptedBy,decisions[6].acceptedBy"; pathList(got) != want {
@@ -69,8 +69,8 @@ func TestAcceptedTierAndInformationClassDecisionsNeedAcceptedBy(t *testing.T) {
 // An accepted risk whose record has no independence is the error
 // acceptance.independence_missing at its acceptedBy.independence, not
 // risk.acceptance_unrecorded (whose rank-0 error it would make of every
-// accepted risk of an existing model): a rule in rollout, an error at
-// enforce-new since v0.15; at warn (v0.13 and v0.14) Bundle reports it as a
+// accepted risk of an existing model): an error at enforce-new in v0.15 and
+// enforced since v0.16; at warn (v0.13 and v0.14) Bundle reports it as a
 // warning with maturity warn. An independence
 // outside author and other-person and a revision that is no full git SHA are
 // model.invalid_acceptance at the field; a full SHA-1 and SHA-256 revision
@@ -115,16 +115,17 @@ func TestAcceptanceRecordNeedsIndependenceAndAFullRevision(t *testing.T) {
 	}
 }
 
-// assertAllAtEnforceNew checks that every finding is an error at
-// enforce-new, the maturity of the acceptance rules since v0.15.
-func assertAllAtEnforceNew(t *testing.T, diags []Diagnostic) {
+// assertAllEnforced checks that every finding is an error with no rollout
+// maturity: the acceptance rules are enforced since v0.16 (at enforce-new in
+// v0.15).
+func assertAllEnforced(t *testing.T, diags []Diagnostic) {
 	t.Helper()
 	if len(diags) == 0 {
-		t.Fatal("no finding at enforce-new")
+		t.Fatal("no finding of the enforced rule")
 	}
 	for _, d := range diags {
-		if d.Severity != SeverityError || d.Maturity != string(MaturityEnforceNew) {
-			t.Fatalf("must be an error at enforce-new since v0.15: %+v", d)
+		if d.Severity != SeverityError || d.Maturity != "" {
+			t.Fatalf("must be an enforced error since v0.16: %+v", d)
 		}
 	}
 }

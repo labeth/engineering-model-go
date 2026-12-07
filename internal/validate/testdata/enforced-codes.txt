@@ -3,6 +3,7 @@
 # the engine emits that is not listed here has to be in the rollout table (engineRollouts, at warn
 # for one minor release) or in optInCodes (a rule that fires only on a field a model opts into).
 # Add a code here only when a release promotes it to enforce and removes it from the table.
+acceptance.independence_missing
 architecture.actors
 architecture.composition
 architecture.contract
@@ -165,6 +166,7 @@ contract.realizer_unpublished
 contract.requires
 contract.semver_too_small
 contract.unrealized
+decision.acceptance_unrecorded
 decision.status
 gemara.control_needs_review
 gemara.enforcement_unjustified
@@ -444,6 +446,15 @@ verification.gaps
 verification.gated_only
 verification.helper_link
 verification.no_artifacts_found
+verification.proof_contract_unchecked
+verification.proof_failed
+verification.proof_missing
+verification.proof_stale
+verification.proof_stub_unreasoned
+verification.proof_unbounded
+verification.proof_unrecorded
+verification.proof_unsafe_unproved
+verification.proof_vacuous
 verification.recommend
 verification.result_walk_failed
 verification.status

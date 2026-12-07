@@ -139,8 +139,8 @@ its tests.
 ## The rules
 
 All are deterministic: they read the syntax tree and the record, never run Kani. All are new in v0.14, at `warn` in
-v0.14 and at `enforce-new` from v0.15 (`RuleRollouts()`, docs/rule-rollout.md): a finding is an error at its tier severity
-unless a located POA&M defers entry defers it.
+v0.14, at `enforce-new` in v0.15 and enforced from v0.16 (they left `RuleRollouts()`, docs/rule-rollout.md): a finding
+has the severity its rule emits, a warning, and a located POA&M defers entry defers it as it defers any warning.
 
 | Code | Where | Reports |
 | --- | --- | --- |

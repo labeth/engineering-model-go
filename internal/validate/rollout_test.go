@@ -197,7 +197,7 @@ func TestAuthoringRulesListTheRollouts(t *testing.T) {
 	for _, r := range AuthoringRules().RuleRollouts {
 		codes = append(codes, r.Code+"="+string(r.Maturity))
 	}
-	if got := strings.Join(codes, ","); got != "acceptance.independence_missing=enforce-new,decision.acceptance_unrecorded=enforce-new,requirement.deadline_invalid=warn,requirement.deadline_missing=warn,requirement.foreach_unresolved=warn,requirement.kind_mismatch_hint=warn,requirement.kind_unknown=warn,requirement.order_unresolved=warn,requirement.relational_evidence_missing=warn,verification.proof_contract_unchecked=enforce-new,verification.proof_failed=enforce-new,verification.proof_missing=enforce-new,verification.proof_stale=enforce-new,verification.proof_stub_unreasoned=enforce-new,verification.proof_unbounded=enforce-new,verification.proof_unrecorded=enforce-new,verification.proof_unsafe_unproved=enforce-new,verification.proof_vacuous=enforce-new" {
+	if got := strings.Join(codes, ","); got != "requirement.deadline_invalid=warn,requirement.deadline_missing=warn,requirement.foreach_unresolved=warn,requirement.kind_mismatch_hint=warn,requirement.kind_unknown=warn,requirement.order_unresolved=warn,requirement.relational_evidence_missing=warn" {
 		t.Fatalf("AuthoringRules().RuleRollouts = %s", got)
 	}
 }
@@ -242,8 +242,9 @@ func TestBundleReportsRulesInRolloutAtTheirMaturity(t *testing.T) {
 
 // Bundle applies the deferred set of a rule at enforce-new as the tier policy
 // does, so an exporter that gates on Bundle does not fail on a finding the
-// model check accepts: an accepted tier decision without acceptedBy is a
-// decision.acceptance_unrecorded error at enforce-new, a deferred warning
+// model check accepts: with decision.acceptance_unrecorded staged at
+// enforce-new (its maturity in v0.15; enforced since v0.16), an accepted tier
+// decision without acceptedBy is an error at enforce-new, a deferred warning
 // naming the item when an open item of the tier defers it at its path, and an
 // error again when lifecycle.raise names the code or the item is overdue.
 // Mutation: dropping the applyDefer call of withRolloutMaturity leaves the
@@ -253,6 +254,7 @@ func TestBundleReportsRulesInRolloutAtTheirMaturity(t *testing.T) {
 func TestBundleDefersAFindingOfARuleAtEnforceNew(t *testing.T) {
 	pinAsOf(t, "2026-12-03")
 	const code = "decision.acceptance_unrecorded"
+	stagedAtEnforceNew(t, code)
 	b := completeBundleAt(model.TierProduct)
 	b.Architecture.Decisions[0].AcceptedBy = nil
 	requireOneAt(t, codesOf(Bundle(b), code), Diagnostic{Code: code, Severity: SeverityError, Maturity: "enforce-new"})

@@ -44,28 +44,6 @@ type RuleRollout struct {
 // TestEveryNewRuleStartsInRollout). A rule it does not list is enforced. Tests
 // swap it.
 var engineRollouts = []RuleRollout{
-	{Code: "acceptance.independence_missing", Maturity: MaturityEnforceNew, Since: "v0.15",
-		Note: "an accepted risk or threat scenario whose acceptedBy has no independence (ADR-EMG-230, REQ-EMG-238); a warning in v0.13 and v0.14 (ADR-EMG-261), an error at enforce-new from v0.15 unless a located defers entry defers it; enforce planned for v0.16"},
-	{Code: "decision.acceptance_unrecorded", Maturity: MaturityEnforceNew, Since: "v0.15",
-		Note: "an accepted DEC-TIER-* or DEC-INFO-CLASS decision without a complete acceptedBy (ADR-EMG-230); a warning in v0.13 and v0.14 (ADR-EMG-261), an error at enforce-new from v0.15 unless a located defers entry defers it; enforce planned for v0.16"},
-	{Code: "verification.proof_missing", Maturity: MaturityEnforceNew, Since: "v0.15",
-		Note: "a requirement with analysis realized in Rust that no Kani harness links, whether or not a machine invariant lists it (ADR-EMG-252); a warning in v0.14, enforce-new from v0.15; enforce planned for v0.16"},
-	{Code: "verification.proof_unrecorded", Maturity: MaturityEnforceNew, Since: "v0.15",
-		Note: "a Kani harness without a row in generated/kani/results.json (ADR-EMG-252); a warning in v0.14, enforce-new from v0.15; enforce planned for v0.16"},
-	{Code: "verification.proof_stale", Maturity: MaturityEnforceNew, Since: "v0.15",
-		Note: "a recorded Kani run of other crate sources than the current ones (ADR-EMG-252); a warning in v0.14, enforce-new from v0.15; enforce planned for v0.16"},
-	{Code: "verification.proof_failed", Maturity: MaturityEnforceNew, Since: "v0.15",
-		Note: "a Kani harness whose current recorded run failed (ADR-EMG-252); a warning in v0.14, enforce-new from v0.15 (the requirement already fails as verification.failed); enforce planned for v0.16"},
-	{Code: "verification.proof_vacuous", Maturity: MaturityEnforceNew, Since: "v0.15",
-		Note: "a Kani harness with no assertion or cover, or whose recorded run has unreachable own assertions or unsatisfiable covers (ADR-EMG-252); a warning in v0.14, enforce-new from v0.15; enforce planned for v0.16"},
-	{Code: "verification.proof_unbounded", Maturity: MaturityEnforceNew, Since: "v0.15",
-		Note: "a Kani harness that runs a loop without #[kani::unwind] or a recorded unwind bound (ADR-EMG-252); a warning in v0.14, enforce-new from v0.15; enforce planned for v0.16"},
-	{Code: "verification.proof_stub_unreasoned", Maturity: MaturityEnforceNew, Since: "v0.15",
-		Note: "a #[kani::stub] without a comment that says why it is sound (ADR-EMG-252); a warning in v0.14, enforce-new from v0.15; enforce planned for v0.16"},
-	{Code: "verification.proof_unsafe_unproved", Maturity: MaturityEnforceNew, Since: "v0.15",
-		Note: "an unsafe fn of a crate with harnesses that no harness reaches and no proof_for_contract names (ADR-EMG-252); a warning in v0.14, enforce-new from v0.15; enforce planned for v0.16"},
-	{Code: "verification.proof_contract_unchecked", Maturity: MaturityEnforceNew, Since: "v0.15",
-		Note: "a function with Kani contracts that no proof_for_contract harness checks (ADR-EMG-252); a warning in v0.14, enforce-new from v0.15; enforce planned for v0.16"},
 	// The requirement kind rules (ADR-EMG-275): warnings first, so the models
 	// that adopt the kind fields can clean up before their tier rows (an error
 	// at product and operational) apply.

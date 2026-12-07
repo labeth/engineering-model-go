@@ -201,9 +201,9 @@ func acceptanceExpected(d model.Decision) bool {
 //     acceptedBy of an accepted DEC-TIER-* or DEC-INFO-CLASS decision whose
 //     acceptedBy is missing or lacks actor, date, statement or decisionRef, or
 //     independence. Its rule was at warn in v0.13 and v0.14 (ADR-EMG-095,
-//     ADR-EMG-261) and is at enforce-new from v0.15, as is
-//     acceptance.independence_missing: an error unless a located POA&M defers
-//     entry defers it.
+//     ADR-EMG-261) and at enforce-new in v0.15, and is enforced from v0.16, as
+//     is acceptance.independence_missing: an error at every tier that no POA&M
+//     defers entry defers.
 //   - model.invalid_acceptance and acceptance.actor_not_person (errors) at
 //     the fields of the acceptedBy of any decision, as for risks.
 //

@@ -6,6 +6,8 @@ semantic versioning.
 
 ## [Unreleased]
 
+## [0.16.0] — 2026-12-07: requirement kinds and C/C++ trace markers
+
 ### Added
 
 - **Requirement kinds beyond EARS reactions (ADR-EMG-275, REQ-EMG-275 to REQ-EMG-279, issue #36).** A requirement takes the
@@ -30,7 +32,7 @@ semantic versioning.
   `RequirementKind*` and `RequirementEvidence*` constants; `internal/model` adds `ResolveMachineVariable` for the Quint
   generator.
 - **Quint checks for the requirement kinds (issue #36, REQ-EMG-285 to REQ-EMG-291).** `engquint` generates a check for
-  each requirement kind (the fields come with the core change of the requirement kinds; docs/requirement-kinds.md):
+  each requirement kind (the fields of the entry above; docs/requirement-kinds.md):
   `kind: invariant` is checked by the `inv_` val of the machine invariant that lists it; `kind: bounded-response` adds
   the clock its `deadline.clock` names (a step counter when the machine has no such variable), a deadline monitor
   `dl_<req>` and the check `deadline_<req>`, run and verified like an invariant; `kind: liveness` becomes the temporal
@@ -54,6 +56,17 @@ semantic versioning.
 
 - The authoring contract is `engineering-model.authoring.v11`: the requirement field set gains the kind fields, the field set
   `requirementDeadline` and the enums `requirement.kind` and `requirement.evidence` are new.
+- **Breaking: the two acceptance rules and the nine Kani proof rules are enforced (ADR-EMG-230, ADR-EMG-252,
+  docs/rule-rollout.md).** `decision.acceptance_unrecorded`, `acceptance.independence_missing`,
+  `verification.proof_unrecorded`, `verification.proof_stale`, `verification.proof_failed`, `verification.proof_missing`,
+  `verification.proof_vacuous`, `verification.proof_unbounded`, `verification.proof_stub_unreasoned`,
+  `verification.proof_unsafe_unproved` and `verification.proof_contract_unchecked`, at `enforce-new` in v0.15, left the
+  rollout table and are listed in `testdata/enforced-codes.txt`, as the v0.15 notes planned. None of them has a tier row.
+  The two acceptance rules are errors at every tier, poc to operational, and a located POA&M defers entry no longer defers
+  them: a model with an accepted `DEC-TIER-*` or `DEC-INFO-CLASS` decision without a complete `acceptedBy`, or an accepted
+  risk or threat scenario whose `acceptedBy` has no `independence`, now fails the model check until the owner records the
+  acceptance. The nine Kani proof rules emit warnings at every tier, which a located defers entry still defers, so their
+  findings do not fail a model. Findings no longer carry `maturity: enforce-new`.
 
 ### Fixed
 

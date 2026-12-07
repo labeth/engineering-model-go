@@ -95,6 +95,23 @@ func stagedAtWarn(t *testing.T, codes ...string) {
 	engineRollouts = rows
 }
 
+// stagedAtEnforceNew stages the codes at enforce-new for the test, as
+// stagedAtWarn does at warn: the deferred set of enforce-new is tested on a
+// rule the engine has promoted since.
+func stagedAtEnforceNew(t *testing.T, codes ...string) {
+	t.Helper()
+	stagedAtWarn(t, codes...)
+	staged := map[string]bool{}
+	for _, code := range codes {
+		staged[code] = true
+	}
+	for i := range engineRollouts {
+		if staged[engineRollouts[i].Code] {
+			engineRollouts[i].Maturity = MaturityEnforceNew
+		}
+	}
+}
+
 // Once lifecycle.poam_defers_pattern is enforced (v0.15), an entry names
 // findings, never a rule (ADR-EMG-095): a code pattern or an entry without a
 // path or ref defers no finding of a tier-keyed code, even one it would
