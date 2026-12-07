@@ -115,35 +115,45 @@ func TestBundleReportsTheRequirementKindRules(t *testing.T) {
 	}
 }
 
-// The kind rules have the tier row W W W E E (an error at product and
-// operational) and are warnings at every tier while they are at warn in the
-// rollout table, until lifecycle.raise names the code.
-// Mutation: a rule out of the rollout table is an error at product; a row
-// with E at mvp, or W at product, breaks the row.
+// The kind rules have the tier row W W W E E: an error at product and
+// operational.
+// Mutation: a row with E at mvp, or W at product, fails this test.
 // TRLC-LINKS: REQ-EMG-276
-func TestRequirementKindRulesAreWarningsUntilRaised(t *testing.T) {
+func TestRequirementKindRulesHaveTheProductRow(t *testing.T) {
 	rows := map[string][5]string{}
 	for _, r := range TierPolicy() {
 		rows[r.Code] = r.Severities
 	}
-	for _, finding := range kindFindings {
-		code := finding[:strings.IndexByte(finding, ' ')]
+	for code := range kindCodes {
 		row := rows[code]
 		if got := strings.Join(row[:], ","); got != "warning,warning,warning,error,error" {
 			t.Errorf("tier row of %s = %s, want warning,warning,warning,error,error", code, got)
 		}
 	}
+}
+
+// The kind rules are warnings at every tier while they are at warn in the
+// rollout table, and an error once lifecycle.raise names the code.
+// Mutation: a rule at enforce-new is an error at product.
+// TRLC-LINKS: REQ-EMG-276
+func TestRequirementKindRulesAreWarningsUntilRaised(t *testing.T) {
 	for _, tier := range []string{"mvp", "product", "operational"} {
 		b := kindTestBundle(tier, brokenKindRequirements()...)
-		for _, d := range ApplyTierPolicy(b, requirementKindDiagnostics(b)) {
-			if d.Severity != SeverityWarning || d.Maturity != "warn" {
-				t.Errorf("%s at %s: %s, maturity %q; want a warning at warn", d.Code, tier, d.Severity, d.Maturity)
-			}
-		}
+		assertKindWarningsAtWarn(t, tier, ApplyTierPolicy(b, requirementKindDiagnostics(b)))
 		b.Manifest.Lifecycle.Raise = []string{"requirement.deadline_missing"}
 		raised := codesOf(ApplyTierPolicy(b, requirementKindDiagnostics(b)), "requirement.deadline_missing")
 		if len(raised) != 1 || raised[0].Severity != SeverityError {
 			t.Errorf("raised requirement.deadline_missing at %s: %+v, want an error", tier, raised)
+		}
+	}
+}
+
+// assertKindWarningsAtWarn checks that every diagnostic is a warning of a rule at warn.
+func assertKindWarningsAtWarn(t *testing.T, tier string, diags []Diagnostic) {
+	t.Helper()
+	for _, d := range diags {
+		if d.Severity != SeverityWarning || d.Maturity != "warn" {
+			t.Errorf("%s at %s: %s, maturity %q; want a warning at warn", d.Code, tier, d.Severity, d.Maturity)
 		}
 	}
 }

@@ -9,9 +9,8 @@ import (
 	"github.com/labeth/engineering-model-go/internal/model"
 )
 
-// kindReq is a requirement of the fixture with a kind and its appliesTo.
-func kindReq(id, text, kind string, appliesTo ...string) model.Requirement {
-	r := req(id, text, appliesTo...)
+// withKind is the requirement with the kind.
+func withKind(r model.Requirement, kind string) model.Requirement {
 	r.Kind = kind
 	return r
 }
@@ -27,12 +26,13 @@ func unmodeledPaths(t *testing.T, setup func(*model.AuthoredArchitecture), reqs 
 	}
 	got := []string{}
 	for _, d := range LintModelRequirementsEARS(bundle, model.RequirementsDocument{Requirements: reqs}) {
-		if d.Code == "behavior.requirement_unmodeled" {
-			if d.Remedy == "" || d.Severity != "warning" {
-				t.Errorf("%+v", d)
-			}
-			got = append(got, d.Path)
+		if d.Code != "behavior.requirement_unmodeled" {
+			continue
 		}
+		if d.Remedy == "" || d.Severity != "warning" {
+			t.Errorf("%+v", d)
+		}
+		got = append(got, d.Path)
 	}
 	sort.Strings(got)
 	return got
@@ -47,7 +47,7 @@ func unmodeledPaths(t *testing.T, setup func(*model.AuthoredArchitecture), reqs 
 // TRLC-LINKS: REQ-EMG-277
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func TestRequirementKindsInTheModeledCheck(t *testing.T) {
-	retired := kindReq("REQ-RETIRED", textUbiq, "invariant")
+	retired := withKind(req("REQ-RETIRED", textUbiq), "invariant")
 	retired.Status = "retired"
 	cases := []struct {
 		name  string
@@ -55,12 +55,12 @@ func TestRequirementKindsInTheModeledCheck(t *testing.T) {
 		reqs  []model.Requirement
 		want  []string
 	}{
-		{"invariant appliesTo a machine", withMachine, []model.Requirement{kindReq("REQ-INV", textEvent, "invariant", "SM-A")}, []string{"requirements[REQ-INV]"}},
-		{"ubiquitous invariant without a machine", nil, []model.Requirement{kindReq("REQ-INV", textUbiq, "invariant")}, []string{"requirements[REQ-INV]"}},
-		{"invariant listed by a machine invariant", withMachine, []model.Requirement{kindReq("REQ-LISTED", textEvent, "invariant")}, []string{}},
+		{"invariant appliesTo a machine", withMachine, []model.Requirement{withKind(req("REQ-INV", textEvent, "SM-A"), "invariant")}, []string{"requirements[REQ-INV]"}},
+		{"ubiquitous invariant without a machine", nil, []model.Requirement{withKind(req("REQ-INV", textUbiq), "invariant")}, []string{"requirements[REQ-INV]"}},
+		{"invariant listed by a machine invariant", withMachine, []model.Requirement{withKind(req("REQ-LISTED", textEvent), "invariant")}, []string{}},
 		{"retired invariant", nil, []model.Requirement{retired}, []string{}},
-		{"relational is not asked", withMachine, []model.Requirement{kindReq("REQ-REL", textEvent, "relational")}, []string{}},
-		{"bounded response is a reaction", withMachine, []model.Requirement{kindReq("REQ-BR", textEvent, "bounded-response")}, []string{"requirements[REQ-BR]"}},
+		{"relational is not asked", withMachine, []model.Requirement{withKind(req("REQ-REL", textEvent), "relational")}, []string{}},
+		{"bounded response is a reaction", withMachine, []model.Requirement{withKind(req("REQ-BR", textEvent), "bounded-response")}, []string{"requirements[REQ-BR]"}},
 	}
 	for _, c := range cases {
 		if got := unmodeledPaths(t, c.setup, c.reqs...); !reflect.DeepEqual(got, c.want) {

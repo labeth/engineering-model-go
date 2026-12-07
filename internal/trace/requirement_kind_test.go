@@ -22,15 +22,26 @@ func TestTraceRowsCarryTheKindFields(t *testing.T) {
 		{ID: "REQ-PLAIN", Text: "y"},
 	}}
 	m := buildTraceMatrix(model.Bundle{}, Evidence{reqs, nil, nil})
-	kind, plain := mustJSON(t, m.Requirements[0]), mustJSON(t, m.Requirements[1])
-	for _, want := range []string{`"kind":"bounded-response"`, `"deadline":{"bound":1,"unit":"TERM-PERIOD","clock":"SM-AUDIO.cycles"}`, `"forEach":"TERM-BLOCK"`, `"until":"EVT-DONE"`, `"after":"EVT-START"`, `"evidence":["test"]`} {
-		if !strings.Contains(kind, want) {
-			t.Errorf("row %s lacks %s", kind, want)
+	assertJSONHas(t, mustJSON(t, m.Requirements[0]), `"kind":"bounded-response"`, `"deadline":{"bound":1,"unit":"TERM-PERIOD","clock":"SM-AUDIO.cycles"}`, `"forEach":"TERM-BLOCK"`, `"until":"EVT-DONE"`, `"after":"EVT-START"`, `"evidence":["test"]`)
+	assertJSONLacks(t, mustJSON(t, m.Requirements[1]), `"kind"`, `"deadline"`, `"forEach"`, `"until"`, `"after"`, `"evidence"`)
+}
+
+// assertJSONHas checks that the JSON of a row holds each fragment.
+func assertJSONHas(t *testing.T, data string, fragments ...string) {
+	t.Helper()
+	for _, f := range fragments {
+		if !strings.Contains(data, f) {
+			t.Errorf("row %s lacks %s", data, f)
 		}
 	}
-	for _, field := range []string{`"kind"`, `"deadline"`, `"forEach"`, `"until"`, `"after"`, `"evidence"`} {
-		if strings.Contains(plain, field) {
-			t.Errorf("row without kind fields has %s: %s", field, plain)
+}
+
+// assertJSONLacks checks that the JSON of a row holds none of the fragments.
+func assertJSONLacks(t *testing.T, data string, fragments ...string) {
+	t.Helper()
+	for _, f := range fragments {
+		if strings.Contains(data, f) {
+			t.Errorf("row %s has %s", data, f)
 		}
 	}
 }

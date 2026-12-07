@@ -69,24 +69,33 @@ func TestRequirementEvidenceIsAClosedList(t *testing.T) {
 	}
 }
 
+// kindMachines are two machines that both declare busy.
+var kindMachines = []Machine{
+	{ID: "SM-AUDIO", Variables: []MachineVariable{{Name: "cycles", Type: "Integer"}, {Name: "busy", Type: "Boolean"}}},
+	{ID: "SM-UPDATE", Variables: []MachineVariable{{Name: "busy", Type: "Boolean"}}},
+}
+
 // ResolveMachineVariable resolves MACHINE-ID.variable and the bare name of a
-// variable one machine declares, and says why another reference does not.
-// Mutation: resolving a bare name to the first machine that has it accepts
-// an ambiguous name.
+// variable one machine declares.
+// Mutation: dropping the qualified form resolves SM-UPDATE.busy to nothing.
 // TRLC-LINKS: REQ-EMG-275
 func TestResolveMachineVariable(t *testing.T) {
-	machines := []Machine{
-		{ID: "SM-AUDIO", Variables: []MachineVariable{{Name: "cycles", Type: "Integer"}, {Name: "busy", Type: "Boolean"}}},
-		{ID: "SM-UPDATE", Variables: []MachineVariable{{Name: "busy", Type: "Boolean"}}},
-	}
 	for ref, want := range map[string]string{"SM-AUDIO.cycles": "SM-AUDIO/cycles", "cycles": "SM-AUDIO/cycles", "SM-UPDATE.busy": "SM-UPDATE/busy"} {
-		got, err := ResolveMachineVariable(machines, ref)
+		got, err := ResolveMachineVariable(kindMachines, ref)
 		if err != nil || got.Machine+"/"+got.Variable.Name != want {
 			t.Errorf("%s resolves to %+v, %v; want %s", ref, got, err, want)
 		}
 	}
+}
+
+// ResolveMachineVariable says why a reference does not resolve: a bare name
+// two machines declare, an unknown variable or machine.
+// Mutation: resolving a bare name to the first machine that has it accepts
+// an ambiguous name.
+// TRLC-LINKS: REQ-EMG-275
+func TestResolveMachineVariableRefusesUnresolvedReferences(t *testing.T) {
 	for ref, want := range map[string]string{"busy": "2 machines declare", "SM-AUDIO.ticks": "declares no variable", "SM-NONE.cycles": "no machine SM-NONE", "ticks": "no machine declares"} {
-		if _, err := ResolveMachineVariable(machines, ref); err == nil || !strings.Contains(err.Error(), want) {
+		if _, err := ResolveMachineVariable(kindMachines, ref); err == nil || !strings.Contains(err.Error(), want) {
 			t.Errorf("%s: error %v, want one containing %q", ref, err, want)
 		}
 	}

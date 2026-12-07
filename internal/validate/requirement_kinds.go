@@ -107,9 +107,9 @@ func (c *kindChecker) check(path string, r model.Requirement) {
 		c.warn(codeKindUnknown, path+".kind", fmt.Sprintf("requirement %q has kind %q; a kind is one of %s", r.ID, kind, strings.Join(model.RequirementKinds, ", ")))
 	}
 	c.checkDeadline(path, r, kind)
-	c.checkReference(path+".forEach", r.ForEach, refRule{c.catalog, codeForEachUnresolved, "forEach", "a catalog term"}, r.ID)
-	c.checkReference(path+".until", r.Until, refRule{c.events, codeOrderUnresolved, "until", "a catalog or behavior event"}, r.ID)
-	c.checkReference(path+".after", r.After, refRule{c.events, codeOrderUnresolved, "after", "a catalog or behavior event"}, r.ID)
+	c.checkReference(fieldAt{r.ID, path + ".forEach", r.ForEach}, refRule{c.catalog, codeForEachUnresolved, "forEach", "a catalog term"})
+	c.checkReference(fieldAt{r.ID, path + ".until", r.Until}, refRule{c.events, codeOrderUnresolved, "until", "a catalog or behavior event"})
+	c.checkReference(fieldAt{r.ID, path + ".after", r.After}, refRule{c.events, codeOrderUnresolved, "after", "a catalog or behavior event"})
 	if kind == model.RequirementKindRelational && len(r.Evidence) == 0 {
 		c.warn(codeRelationalEvidenceMissed, path, fmt.Sprintf("relational requirement %q names no evidence: no single machine models it, so list where it is verified in evidence (%s)", r.ID, strings.Join(model.RequirementEvidenceKinds, ", ")))
 	}
@@ -142,15 +142,22 @@ type refRule struct {
 	names string
 }
 
+// fieldAt is the value of one field of a requirement and its path.
+type fieldAt struct {
+	reqID string
+	path  string
+	value string
+}
+
 // checkReference reports a reference that names none of the IDs of its rule;
 // an empty reference and an alias::ID are not asked.
 // TRLC-LINKS: REQ-EMG-276
-func (c *kindChecker) checkReference(path, ref string, rule refRule, reqID string) {
-	ref = strings.TrimSpace(ref)
+func (c *kindChecker) checkReference(at fieldAt, rule refRule) {
+	ref := strings.TrimSpace(at.value)
 	if ref == "" || strings.Contains(ref, "::") || rule.ids[ref] {
 		return
 	}
-	c.warn(rule.code, path, fmt.Sprintf("requirement %q %s %q is not %s of the model", reqID, rule.field, ref, rule.names))
+	c.warn(rule.code, at.path, fmt.Sprintf("requirement %q %s %q is not %s of the model", at.reqID, rule.field, ref, rule.names))
 }
 
 // checkDeadline reports a bounded-response requirement without a deadline and
@@ -164,16 +171,39 @@ func (c *kindChecker) checkDeadline(path string, r model.Requirement, kind strin
 		}
 		return
 	}
-	d := *r.Deadline
-	if d.Bound <= 0 {
-		c.warn(codeDeadlineInvalid, path+".deadline.bound", fmt.Sprintf("requirement %q deadline bound %g is not a positive number", r.ID, d.Bound))
+	for _, p := range deadlineProblems(*r.Deadline, c) {
+		c.warn(codeDeadlineInvalid, path+".deadline."+p.field, fmt.Sprintf("requirement %q deadline %s", r.ID, p.problem))
 	}
-	if unit := strings.TrimSpace(d.Unit); unit == "" || !(strings.Contains(unit, "::") || c.catalog[unit]) {
-		c.warn(codeDeadlineInvalid, path+".deadline.unit", fmt.Sprintf("requirement %q deadline unit %q is not a catalog term of the model", r.ID, unit))
+}
+
+// deadlineProblem is why one field of a deadline is not valid.
+type deadlineProblem struct {
+	field   string
+	problem string
+}
+
+// deadlineProblems lists the problems of the bound, the unit and the clock of
+// a deadline, in that order.
+// TRLC-LINKS: REQ-EMG-276
+func deadlineProblems(d model.RequirementDeadline, c *kindChecker) []deadlineProblem {
+	var out []deadlineProblem
+	if d.Bound <= 0 {
+		out = append(out, deadlineProblem{"bound", fmt.Sprintf("bound %g is not a positive number", d.Bound)})
+	}
+	if unit := strings.TrimSpace(d.Unit); !c.resolvesTerm(unit) {
+		out = append(out, deadlineProblem{"unit", fmt.Sprintf("unit %q is not a catalog term of the model", unit)})
 	}
 	if problem := c.clockProblem(d.Clock); problem != "" {
-		c.warn(codeDeadlineInvalid, path+".deadline.clock", fmt.Sprintf("requirement %q deadline clock %q: %s", r.ID, strings.TrimSpace(d.Clock), problem))
+		out = append(out, deadlineProblem{"clock", fmt.Sprintf("clock %q: %s", strings.TrimSpace(d.Clock), problem)})
 	}
+	return out
+}
+
+// resolvesTerm reports whether a reference names a catalog term of the model
+// or is an alias::ID; an empty reference resolves nothing.
+// TRLC-LINKS: REQ-EMG-276
+func (c *kindChecker) resolvesTerm(ref string) bool {
+	return ref != "" && (strings.Contains(ref, "::") || c.catalog[ref])
 }
 
 // clockProblem returns why a deadline clock is not an Integer variable of a
