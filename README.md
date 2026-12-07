@@ -423,6 +423,14 @@ but not wired. Warnings do not fail `engdoc`; the rows marked (error) do:
 | `controlVerification.risk_control_unlinked` | `…controlVerifications[i].riskRefs[j]` | the verification names a risk whose `relatedControls` omit the verification's `controlRef` (trace both ways) |
 | `threat.attack_vector_missing` | `…threatScenarios[i].attackVectorRef` | the scenario names no attack vector while other threat scenarios of the model name theirs |
 | `gemara.control_needs_review` | `…controls[i]` | the Gemara evaluation log marks the control Needs Review: no control verification names it (the message names another control's verification when that is its only evidence), or its verifications need review (for example `partial`) and none failed |
+| `requirement.kind_unknown` | `requirements[i].kind` | a requirement `kind` that is not `reaction`, `invariant`, `bounded-response`, `liveness` or `relational` (ADR-EMG-275, [docs/requirement-kinds.md](docs/requirement-kinds.md)). The seven `requirement.*` kind rows have the tier row W W W E E and are in rollout at `warn` in v0.16: warnings at every tier until v0.17 promotes them or `lifecycle.raise` names them |
+| `requirement.deadline_missing` | `requirements[i]` | a `kind: bounded-response` requirement without `deadline {bound, unit, clock}` |
+| `requirement.deadline_invalid` | `requirements[i].deadline.bound`, `.unit`, `.clock` | a `deadline` whose `bound` is not a positive number, whose `unit` is not a catalog term, or whose `clock` is not an `Integer` variable of a local machine (`MACHINE-ID.variable`, or the bare name when one machine declares it) |
+| `requirement.order_unresolved` | `requirements[i].until`, `requirements[i].after` | an `until` or `after` that names neither a catalog event nor a behavior event |
+| `requirement.foreach_unresolved` | `requirements[i].forEach` | a `forEach` that names no catalog term |
+| `requirement.relational_evidence_missing` | `requirements[i]` | a `kind: relational` requirement without `evidence` (`test`, `translation-validation` or `analysis`); a relational requirement is never `behavior.requirement_unmodeled` |
+| `requirement.kind_mismatch_hint` | `requirements[i].text` | a requirement without `kind` whose text says *always*, *never*, *shall not*, *eventually* or *within*; set the kind it states, or `kind: reaction` to keep it a reaction (retired and rejected requirements are not asked) |
+| `behavior.requirement_unmodeled` (kind invariant) | `requirements[REQ-ID]` | a `kind: invariant` requirement that no machine invariant lists in `requirements`; `appliesTo` does not count and a model without a machine is asked too (ADR-EMG-275). Remedy: the `ef-behavior` skill |
 
 State behavior is modeled with `behavior.machines` only (v0.11.0, ADR-EMG-037, ADR-EMG-038).
 Every state belongs to one machine and keeps its `STATE-*` ID. The four advisory machine rows
@@ -1032,7 +1040,7 @@ minor release, then moves to `enforce-new` or `enforce` (`TestEngineRolloutsFoll
 `decision.acceptance_unrecorded` and `acceptance.independence_missing` (at `warn` in v0.13 and v0.14, ADR-EMG-261) and the
 nine Kani proof rules `verification.proof_*` (at `warn` in v0.14) at `enforce-new`; `lifecycle.poam_defers_undated`,
 `lifecycle.poam_defers_unreasoned` and `lifecycle.poam_defers_pattern` (gate codes) went from `warn` to `enforce` and left the
-table; `acceptance.actor_not_person` is rank 0 and enforced from its first release (docs/rule-rollout.md). A wrapper with rules of its own (the check tool of engineering-flow)
+table; `acceptance.actor_not_person` is rank 0 and enforced from its first release (docs/rule-rollout.md). The seven requirement kind rules (`requirement.kind_unknown`, `requirement.deadline_missing`, `requirement.deadline_invalid`, `requirement.order_unresolved`, `requirement.foreach_unresolved`, `requirement.relational_evidence_missing`, `requirement.kind_mismatch_hint`, ADR-EMG-275) enter the table at `warn` in v0.16. A wrapper with rules of its own (the check tool of engineering-flow)
 passes them to `ApplyTierPolicyWith(bundle, diags, rules)`.
 
 The deferred set is the POA&M `defers` entries; there is no second baseline format. An entry names findings,
@@ -1178,8 +1186,15 @@ with `requirementLinks: strict`):
 | `lifecycle.software_level_missing` (safety bundle) | D | D | E | E | E |
 | `link.aou_unverified` | D | D | E | E | E |
 | `link.claimed_only` | D | D | W | E | E |
+| `requirement.deadline_invalid` | W | W | W | E | E |
+| `requirement.deadline_missing` | W | W | W | E | E |
+| `requirement.foreach_unresolved` | W | W | W | E | E |
+| `requirement.kind_mismatch_hint` | W | W | W | E | E |
+| `requirement.kind_unknown` | W | W | W | E | E |
 | `requirement.no_parent` | D | D | E | E | E |
+| `requirement.order_unresolved` | W | W | W | E | E |
 | `requirement.orphan` | D | D | W | E | E |
+| `requirement.relational_evidence_missing` | W | W | W | E | E |
 | `requirement.unsatisfied` | D | D | E | E | E |
 | `threat.verification_missing` | D | D | W | E | E |
 | `verification.failed` | D | D | D | W | E |

@@ -260,8 +260,11 @@ func addCodeLiterals(codes map[string]bool, path string) error {
 }
 
 // notCodeLiterals are literals of the code form that are YAML paths of the
-// process and method documents or MCP tool names, not diagnostic codes.
+// process and method documents, MCP tool names or enum keys of the authoring
+// rules (requirement.kind and requirement.evidence, ADR-EMG-275), not
+// diagnostic codes.
 var notCodeLiterals = map[string]bool{
+	"requirement.kind": true, "requirement.evidence": true,
 	"process.flows": true, "process.roles": true, "process.tools": true, "process.phases": true, "process.standards": true,
 	"process.applicability": true, "method.bindings": true,
 	"process.flow": true, "process.step": true, "process.criteria": true, "process.clauses": true, "process.coverage": true,

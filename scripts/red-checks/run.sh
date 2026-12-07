@@ -6,7 +6,8 @@
 # v0.14.0 fixes REQ-EMG-250, REQ-EMG-251 and REQ-EMG-261 (the engine's own CUE module source, the sync notes), of the Kani proof
 # evidence REQ-EMG-252 to REQ-EMG-260 (ADR-EMG-252), of the code index of the facade LoadBundle (REQ-EMG-262) and of the
 # stale exception rows at product (REQ-EMG-161, REQ-EMG-176 and REQ-EMG-188, ADR-EMG-263) and of the process and method
-# documents REQ-EMG-263 to REQ-EMG-274 (ADR-EMG-264) and of the POA&M defers compared as sets of findings (REQ-EMG-223).
+# documents REQ-EMG-263 to REQ-EMG-274 (ADR-EMG-264), of the POA&M defers compared as sets of findings (REQ-EMG-223) and
+# of the requirement kinds REQ-EMG-275 to REQ-EMG-279 (ADR-EMG-275).
 #
 # Every file here is a list of mutations of the engine's own source for red-check.mjs of engineering-flow: the
 # requirement the mutation is evidence for, the file, the text to find and the text to put in its place. A mutation is
@@ -86,4 +87,12 @@ check process-documents-root.json . -run 'TestFacadeReexportsEngine'
 # REQ-EMG-222 and REQ-EMG-223: enghealth check compares the POA&M defers of the head with the base by the findings they
 # name; a defers path is never a folder prefix, and the weakening says that a replaced folder entry named no finding.
 check poam-defers-sets.json ./internal/validate ./internal/health ./cmd/enghealth -run 'TestDeferCoversNamesEveryFindingOfTheInnerEntry|TestPoamDefersAreComparedByTheFindingsTheyName|TestCheckComparesPoamDefersByTheFindingsTheyName|TestCheckReportsAFolderReplacedByItsFiles'
+# REQ-EMG-275 to REQ-EMG-279: the requirement kind fields, their rules, the invariant and relational cases of
+# behavior.requirement_unmodeled, the architecture document, the trace matrix and the MCP tools (ADR-EMG-275).
+check requirement-kinds-model.json ./internal/model -run 'TestRequirementLoadsItsKindFields|TestRequirementEvidenceIsAClosedList|TestResolveMachineVariable|TestRequirementDeadlineString'
+check requirement-kinds-validate.json ./internal/validate -run 'TestRequirementKind|TestBundleReportsTheRequirementKindRules'
+check requirement-kinds-reqlint.json ./internal/reqlint -run 'TestRequirementKindsInTheModeledCheck'
+check requirement-kinds-trace.json ./internal/trace -run 'TestTraceRowsCarryTheKindFields'
+check requirement-kinds-asciidoc.json ./internal/asciidoc -run 'TestRequirementSectionsShowTheKindFields'
+check requirement-kinds-mcp.json ./internal/mcp -run 'TestRequirementsGetReturnsTheKindFields|TestAuthoringContractListsTheKindFields'
 exit $status

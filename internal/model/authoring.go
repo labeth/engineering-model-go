@@ -35,8 +35,11 @@ import (
 // v10 (ADR-EMG-264) adds the optional process and method documents, module
 // kind process (which requires only the catalog, decisions and process
 // documents), the process and method publication facets and the PROC, ROLE,
-// ATY, TOOL, MB, STD and PH prefixes.
-const AuthoringContractVersion = "engineering-model.authoring.v10"
+// ATY, TOOL, MB, STD and PH prefixes. v11 (ADR-EMG-275) adds the requirement
+// kind fields kind, forEach, deadline (the requirementDeadline field set),
+// until, after and evidence, the enums requirement.kind and
+// requirement.evidence and the requirement.* kind codes.
+const AuthoringContractVersion = "engineering-model.authoring.v11"
 
 // AuthoringContract is compact machine context for editing the canonical YAML set.
 type AuthoringContract struct {

@@ -105,11 +105,57 @@ func behaviorPattern(pattern string) bool {
 }
 
 // behaviorExempt reports whether a requirement is not expected to have
-// behavior behind it: retired, rejected or derived.
-// TRLC-LINKS: REQ-EMG-172
+// behavior behind it: retired, rejected or derived (lifecycleExempt), or of a
+// kind the reaction check does not ask (kindExempt).
+// TRLC-LINKS: REQ-EMG-172, REQ-EMG-277
 func behaviorExempt(r model.Requirement) bool {
+	return lifecycleExempt(r) || kindExempt(r)
+}
+
+// lifecycleExempt reports whether a requirement is retired, rejected or
+// derived.
+// TRLC-LINKS: REQ-EMG-172
+func lifecycleExempt(r model.Requirement) bool {
 	status := strings.ToLower(strings.TrimSpace(r.Status))
 	return r.Derived || status == "retired" || status == "rejected"
+}
+
+// kindExempt reports whether the kind of a requirement takes it out of the
+// reaction check (ADR-EMG-275): a relational requirement relates two runs,
+// so no single machine models it and its evidence verifies it, and an
+// invariant has a check of its own (lintInvariantsModeled).
+// TRLC-LINKS: REQ-EMG-277
+func kindExempt(r model.Requirement) bool {
+	switch model.RequirementKindOf(r) {
+	case model.RequirementKindRelational, model.RequirementKindInvariant:
+		return true
+	}
+	return false
+}
+
+// lintInvariantsModeled reports behavior.requirement_unmodeled (warning; the
+// tier policy sets the severity) at each requirement of kind invariant that
+// no machine invariant lists in its requirements (ADR-EMG-275): an invariant
+// holds in every state, so a machine invariant models it and an appliesTo
+// element does not. The author opted in with the kind, so a model without a
+// machine is asked too; retired, rejected and derived requirements are
+// exempt.
+// TRLC-LINKS: REQ-EMG-277
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func lintInvariantsModeled(bundle model.Bundle, requirements model.RequirementsDocument) []validate.Diagnostic {
+	modeling := modelingOf(bundle.Architecture.AuthoredArchitecture)
+	var diags []validate.Diagnostic
+	for _, r := range requirements.Requirements {
+		if model.RequirementKindOf(r) != model.RequirementKindInvariant || lifecycleExempt(r) || modeling.invariantRequirements[strings.TrimSpace(r.ID)] {
+			continue
+		}
+		diags = append(diags, validate.Diagnostic{
+			Code: "behavior.requirement_unmodeled", Severity: validate.SeverityWarning, Path: requirementPath(r.ID),
+			Message: fmt.Sprintf("invariant requirement %s is modeled by no machine: no machine invariant lists it in its requirements (for a requirement of kind invariant, appliesTo does not count)", r.ID),
+			Remedy:  validate.ConsistencyRemedy("behavior.requirement_unmodeled"),
+		})
+	}
+	return diags
 }
 
 // lintRequirementsModeled reports behavior.requirement_unmodeled (warning;

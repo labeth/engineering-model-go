@@ -1,0 +1,18 @@
+[
+ {
+  "file": "internal/asciidoc/asciidoc.go",
+  "find": "\t\t\tKindFields:           requirementKindFields(r),\n",
+  "replace": "\t\t\tKindFields:           nil,\n",
+  "req": [
+   "REQ-EMG-278"
+  ]
+ },
+ {
+  "file": "internal/asciidoc/templates/asciidoc.tmpl",
+  "find": "{{ range .KindFields }}{{ .Label }}:: {{ .Value }}",
+  "replace": "{{ range .KindFields }}{{ .Label }}: {{ .Value }}",
+  "req": [
+   "REQ-EMG-278"
+  ]
+ }
+]

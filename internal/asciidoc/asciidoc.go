@@ -663,6 +663,7 @@ func (g *generation) requirementSections() []asciidocRequirementSection {
 			CoverageMermaid:      buildRequirementCoverageMermaid([]model.Requirement{r}, coverageSources{g.inferredRuntime, g.inferredCode, g.inferredVerification, g.labelByID}),
 			AlignmentExplanation: "What this diagram shows: direct authored mapping from this requirement to the functional units it applies to.",
 			CoverageExplanation:  "What this diagram shows: this requirement-to-unit mapping extended with inferred runtime/code plus verification evidence attached to each requirement and unit.",
+			KindFields:           requirementKindFields(r),
 		})
 	}
 	sort.SliceStable(out, func(i, j int) bool { return out[i].ID < out[j].ID })

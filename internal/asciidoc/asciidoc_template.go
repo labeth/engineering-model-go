@@ -408,6 +408,16 @@ type asciidocRequirementSection struct {
 	CoverageMermaid      string
 	AlignmentExplanation string
 	CoverageExplanation  string
+	// KindFields are the kind fields the requirement authors (ADR-EMG-275),
+	// in field order; none for a requirement without them.
+	KindFields []asciidocLabeledValue
+}
+
+// asciidocLabeledValue is one entry of an AsciiDoc labeled list.
+// ENGMODEL-LINKS: FU-ASCIIDOC-GENERATOR
+type asciidocLabeledValue struct {
+	Label string
+	Value string
 }
 
 // ENGMODEL-LINKS: FU-ASCIIDOC-GENERATOR, CTRL-TRACEABILITY-COVERAGE
