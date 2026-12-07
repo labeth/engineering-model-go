@@ -2836,7 +2836,7 @@ requirements:
     realizes: [CAP-EMG-GO-API]
   - id: REQ-EMG-285
     status: implemented
-    text: 'When generation run is requested, the engineering model go shall check an invariant requirement with the machine invariant that lists it and report which generated checks cover each requirement that uses a requirement kind field.'
+    text: 'When generation run is requested, the engineering model go shall report the generated Quint checks that cover each requirement that uses a requirement kind field.'
     notes: 'Issue #36, Quint half. A requirement with kind invariant is checked in every state by the inv_ val of each machine invariant that lists it (the existing naming), which engquint check runs and verifies like any invariant. A requirement uses a kind field when its kind is not reaction or it sets forEach, deadline, until or after; it belongs to a machine when its appliesTo names the machine, a state or a transition of it, or a state, transition or invariant of the machine lists it. The result of the generator (Result.Requirements, the facade QuintRequirementCheck) holds one entry per requirement and machine with the kind, the val and temporal names that check it and a note; engquint generate and engquint check print them. An unknown kind is the error quint.invalid_requirement; a requirement with a kind field that belongs to no machine is reported as generating nothing.'
     verificationMethods: [test]
     verificationCriteria: 'When the kinds fixture is generated, then REQ-FW-001 of kind invariant is reported in SM-FW-AUDIO with the check inv_fw_001 and the module defines val inv_fw_001; when no invariant lists it, then its report entry has no check and says nothing checks it; engquint generate prints requirement REQ-FW-001 (invariant) in SM-FW-AUDIO [inv_fw_001]; an unknown kind is quint.invalid_requirement at requirements[5].kind.'
@@ -2858,7 +2858,7 @@ requirements:
     realizes: [CAP-EMG-FORMAL-BEHAVIOR]
   - id: REQ-EMG-287
     status: implemented
-    text: 'When generation run is requested, the engineering model go shall check a liveness requirement as a temporal property under weak fairness in verify mode only and report it as not checked in run mode.'
+    text: 'When generation run is requested, the engineering model go shall check a liveness requirement as a temporal property under weak fairness in verify mode only.'
     notes: 'Issue #36. The temporal property live_<requirement> = weakFair(step, <all variables>) implies always(<trigger> implies eventually(<response or the until event>)), or eventually(<response>) when the obligation opens in the initial state; triggers and responses are those of a bounded-response requirement. The declared fairness is weak fairness of step: in a state where some transition is enabled, one is eventually taken. Apalache cannot check fairness ("Handling fairness is not supported yet"), so engquint check verifies each temporal property with quint verify --backend=tlc, which runs TLC from the jar of the pinned Apalache distribution under QUINT_HOME without a download; TLC explores the whole state space and writes no ITF file, so the counterexample is read from its text output. Run mode cannot check a temporal property: its run step has the status not-checked and the message not checked in run mode, it is no evidence and it does not fail the check. Under fairness a self-loop that changes no variable is a stuttering step.'
     verificationMethods: [test]
     verificationCriteria: 'When the kinds fixture is generated, then the module defines temporal live_req_fw_003 with weakFair(step, ...) implies always(lastTransition == "TR-FW-001" implies eventually(lastTransition == "TR-FW-002")) and it is not an invariant; in run mode its result is not-checked with the message not checked in run mode and no evidence entry, and engquint check prints run: not checked in run mode and passes; in verify mode quint verify runs once with --backend=tlc --temporal=live_req_fw_003 and the pass is verify evidence; a violation names the TR-* IDs of the TLC counterexample.'
@@ -2869,7 +2869,7 @@ requirements:
     realizes: [CAP-EMG-FORMAL-BEHAVIOR]
   - id: REQ-EMG-288
     status: implemented
-    text: 'When generation run is requested, the engineering model go shall quantify the invariant and the checks of a forEach requirement over its catalog set.'
+    text: 'When generation run is requested, the engineering model go shall quantify the checks of a forEach requirement over its catalog set.'
     notes: 'Issue #36. The machine invariants that list the requirement, its deadline val and its temporal property become each_<set>.forall(elem => ...). The catalog lists no members of a set, so pure val each_<set> = Set("<forEach ID>") holds one representative element; no machine variable depends on the element, so the check of that element is the check of every element. Per-element checks need a member list in the catalog, which this change does not add. A forEach that is no catalog entry is quint.unresolved_reference; two set IDs with one val name are quint.name_collision.'
     verificationMethods: [test]
     verificationCriteria: 'When the kinds fixture is generated, then the module defines pure val each_term_fw_memory_block = Set("TERM-FW-MEMORY-BLOCK") once and val inv_fw_001 = each_term_fw_memory_block.forall(elem => (v_blocks >= 0) and (v_blocks <= 3)); a forEach on the bounded-response and liveness requirements quantifies their deadline val and temporal property; a forEach TERM-NOPE is quint.unresolved_reference at requirements[1].forEach.'
@@ -2880,7 +2880,7 @@ requirements:
     realizes: [CAP-EMG-FORMAL-BEHAVIOR]
   - id: REQ-EMG-289
     status: implemented
-    text: 'When generation run is requested, the engineering model go shall add a scope history variable to the machine of a requirement with until or after and check its invariants inside the scope only.'
+    text: 'When generation run is requested, the engineering model go shall add a scope history variable to the machine of a requirement with until or after.'
     notes: 'Issue #36. The history variable sc_<requirement> is true while the scope is open: false at the start when after is set (true otherwise), true after a transition on the after event, false after a transition on the until event (the scope exit), unchanged after any other step. The invariants that list the requirement become sc_<requirement> implies (<expression>); the deadline and liveness obligations only open inside the scope and the until event ends them. All requirements one machine invariant lists must have the same after, until and forEach (quint.scope_conflict otherwise: one val holds in one scope). An after event no transition of the machine is on would keep the scope closed and every scoped check vacuous, so it is the error quint.scope_event_missing. A reaction requirement with a scope gets the history variable and no check of its own.'
     verificationMethods: [test]
     verificationCriteria: 'When the kinds fixture is generated, then the module declares var sc_req_fw_004 and var sc_req_fw_005, init sets them to false and true, TR-FW-003 sets sc_req_fw_004 to true, TR-FW-004 sets both to false and val inv_fw_002 = sc_req_fw_004 implies (state == StateFwUpdating); the real quint passes it in run and verify mode; an after event no transition is on and an invariant that lists REQ-FW-004 and REQ-FW-005 are errors.'
@@ -2891,7 +2891,7 @@ requirements:
     realizes: [CAP-EMG-FORMAL-BEHAVIOR]
   - id: REQ-EMG-290
     status: implemented
-    text: 'When generation run is requested, the engineering model go shall generate no Quint for a relational requirement and report it with its evidence.'
+    text: 'When generation run is requested, the engineering model go shall report a relational requirement as having no Quint output.'
     notes: 'Issue #36. A relational requirement compares two runs, which no single machine can express (no hyperproperty checking in Quint). It is never planned into a machine; the generator report (and engquint generate and check) says relational: no Quint output, a relation between two runs is not a property of one machine; verified by <evidence>. A machine invariant that lists a relational requirement is no evidence for it: the requirement is left out of the invariant''s requirements and the warning quint.relational_not_modeled says so.'
     verificationMethods: [test]
     verificationCriteria: 'When the kinds fixture is generated, then REQ-FW-006 has a report entry without machine or checks whose note is relational: no Quint output, a relation between two runs is not a property of one machine; verified by test, translation-validation, and the module holds no req_fw_006; when an invariant lists it, then the invariant has no requirements and the warning quint.relational_not_modeled is reported.'
