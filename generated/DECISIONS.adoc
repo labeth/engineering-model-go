@@ -3506,7 +3506,7 @@ accepted this one.
 
 === Decision
 
-The 5 requirements stay implemented and POAM-HUMAN-REVIEW-2026-12-07 (due 2027-01-31, with a reason) defers their
+The 12 requirements (REQ-EMG-275 to REQ-EMG-279 and REQ-EMG-285 to REQ-EMG-291) stay implemented and POAM-HUMAN-REVIEW-2026-12-07 (due 2027-01-31, with a reason) defers their
 lifecycle.requirement_unverified until a person reviews the change and records verified. When the owner accepts this decision,
 health.policyDecision of engmod.yml names it, which records the growth of the deferred set for enghealth check.
 
