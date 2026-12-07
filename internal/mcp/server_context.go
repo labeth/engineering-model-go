@@ -52,7 +52,10 @@ func (s *Server) repoIndexVisitor(skip func(string, bool) bool) filepath.WalkFun
 var repoIndexIgnoredDirs = map[string]bool{".git": true, "node_modules": true, ".opencode": true, ".idea": true, ".vscode": true, ".engflow": true}
 
 // repoIndexExtensions are the file types the repo index reads.
-var repoIndexExtensions = map[string]bool{".go": true, ".ts": true, ".tsx": true, ".rs": true, ".py": true, ".js": true, ".yaml": true, ".yml": true, ".md": true}
+var repoIndexExtensions = map[string]bool{
+	".go": true, ".ts": true, ".tsx": true, ".rs": true, ".py": true, ".js": true, ".yaml": true, ".yml": true, ".md": true,
+	".c": true, ".h": true, ".cc": true, ".cpp": true, ".cxx": true, ".hh": true, ".hpp": true, ".hxx": true,
+}
 
 // TRLC-LINKS: REQ-EMG-007
 // ENGMODEL-LINKS: FU-MCP-SERVER, DO-MCP-TOOL-RESULT, CTRL-MCP-PATH-BOUNDARY, CTRL-STRICT-MCP-INPUT-SCHEMA, EVT-MCP-TOOL-CALL-RECEIVED, FU-CODEMAP-INFERENCE, CTRL-TRACEABILITY-COVERAGE, DEP-LOCAL-WORKSPACE
