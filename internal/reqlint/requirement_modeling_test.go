@@ -15,6 +15,7 @@ func modelingCatalog() model.CatalogDocument {
 		Systems:   []model.CatalogEntry{{ID: "SYS-ACME", Name: "acme system"}},
 		Events:    []model.CatalogEntry{{ID: "EVT-PING", Name: "ping event"}},
 		States:    []model.CatalogEntry{{ID: "STATE-READY", Name: "ready"}},
+		Features:  []model.CatalogEntry{{ID: "FEAT-ECHO", Name: "echo"}, {ID: "FEAT-TRACE", Name: "trace"}},
 		DataTerms: []model.CatalogEntry{{ID: "DATA-PONG", Name: "pong"}},
 	}}
 }
@@ -24,18 +25,29 @@ const (
 	textState    = "While ready is active, the acme system shall publish pong."
 	textUbiq     = "The acme system shall publish pong."
 	textUnwanted = "If ping event is received, then the acme system shall publish pong."
+	// Complex forms: a While or a When/If clause makes them behavior; Where clauses alone do not.
+	textWhileWhen = "While ready is active, when ping event is received, the acme system shall publish pong."
+	textWhereWhen = "Where echo is included, when ping event is received, the acme system shall publish pong."
+	textWhereIf   = "Where echo is included, if ping event is received, then the acme system shall publish pong."
+	textWhereOnly = "Where echo is included, where trace is included, the acme system shall publish pong."
 )
 
-// requirementPatterns names the EARS pattern of each requirement.
-// Mutation: dropping the pattern from the result map empties it.
+// requirementPatterns names the EARS pattern of each requirement and whether
+// it has a While, When or If clause.
+// Mutation: dropping the pattern from the result map empties it; ignoring the
+// precondition or the trigger of the parse changes a complex entry.
 // TRLC-LINKS: REQ-EMG-009, REQ-EMG-172
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func TestRequirementPatterns(t *testing.T) {
 	reqs := model.RequirementsDocument{Requirements: []model.Requirement{
 		{ID: "REQ-EVENT", Text: textEvent}, {ID: "REQ-STATE", Text: textState}, {ID: "REQ-UBIQ", Text: textUbiq},
+		{ID: "REQ-WHILE-WHEN", Text: textWhileWhen}, {ID: "REQ-WHERE-IF", Text: textWhereIf}, {ID: "REQ-WHERE-ONLY", Text: textWhereOnly},
 	}}
 	got := requirementPatterns(reqs, modelingCatalog())
-	want := map[string]string{"REQ-EVENT": "event-driven", "REQ-STATE": "state-driven", "REQ-UBIQ": "ubiquitous"}
+	want := map[string]earsForm{
+		"REQ-EVENT": {"event-driven", true}, "REQ-STATE": {"state-driven", true}, "REQ-UBIQ": {"ubiquitous", false},
+		"REQ-WHILE-WHEN": {"complex", true}, "REQ-WHERE-IF": {"complex", true}, "REQ-WHERE-ONLY": {"complex", false},
+	}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("patterns %v, want %v", got, want)
 	}
@@ -87,6 +99,9 @@ func modeledCases() []modeledCase {
 		{"no machine, no check", nil, []model.Requirement{req("REQ-1", textEvent)}, none},
 		{"event and state driven are reported", withMachine, []model.Requirement{req("REQ-1", textEvent), req("REQ-2", textState)}, []string{"requirements[REQ-1]", "requirements[REQ-2]"}},
 		{"ubiquitous and unwanted are not behavior", withMachine, []model.Requirement{req("REQ-1", textUbiq), req("REQ-2", textUnwanted)}, none},
+		{"complex with While, When or If is behavior", withMachine, []model.Requirement{req("REQ-1", textWhileWhen), req("REQ-2", textWhereWhen), req("REQ-3", textWhereIf)}, []string{"requirements[REQ-1]", "requirements[REQ-2]", "requirements[REQ-3]"}},
+		{"complex of Where clauses only is not behavior", withMachine, []model.Requirement{req("REQ-1", textWhereOnly)}, none},
+		{"complex listed by an invariant", withMachine, []model.Requirement{req("REQ-LISTED", textWhereIf)}, none},
 		{"listed by an invariant", withMachine, []model.Requirement{req("REQ-LISTED", textEvent)}, none},
 		{"appliesTo a machine", withMachine, []model.Requirement{req("REQ-1", textEvent, "SM-A")}, none},
 		{"appliesTo a state", withMachine, []model.Requirement{req("REQ-1", textState, "STATE-A")}, none},
@@ -117,7 +132,8 @@ func reportedPaths(t *testing.T, c modeledCase) []string {
 	return got
 }
 
-// lintRequirementsModeled reports an event-driven or state-driven requirement
+// lintRequirementsModeled reports an event-driven, state-driven or complex
+// While/When/If requirement
 // that no invariant lists and whose appliesTo names no behavior element, only
 // in a model with a machine; retired, rejected and derived requirements and
 // other patterns are exempt.

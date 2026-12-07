@@ -5681,7 +5681,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-172' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report an event-driven or state-driven requirement that no machine invariant or applies-to element models.";
-        attribute 'notes' : 'String' = "ADR-EMG-069. behavior.requirement_unmodeled, row DDWWE. The requirement pattern comes from the EARS lint. Only a model that declares at least one machine is asked, and retired, rejected and derived requirements are exempt.";
+        attribute 'notes' : 'String' = "ADR-EMG-069. behavior.requirement_unmodeled, row DDWWE. The requirement pattern comes from the EARS lint; a complex requirement that has a While clause (precondition) or a When or If clause (trigger) in the parse counts as event-driven or state-driven, one of Where clauses only does not. Only a model that declares at least one machine is asked, and retired, rejected and derived requirements are exempt.";
     }
 
     @EngineeringElement {

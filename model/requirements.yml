@@ -1771,7 +1771,7 @@ requirements:
   - id: REQ-EMG-172
     status: implemented
     text: When model check is requested, the engineering model go shall report an event-driven or state-driven requirement that no machine invariant or applies-to element models.
-    notes: 'ADR-EMG-069. behavior.requirement_unmodeled, row DDWWE. The requirement pattern comes from the EARS lint. Only a model that declares at least one machine is asked, and retired, rejected and derived requirements are exempt.'
+    notes: 'ADR-EMG-069. behavior.requirement_unmodeled, row DDWWE. The requirement pattern comes from the EARS lint; a complex requirement that has a While clause (precondition) or a When or If clause (trigger) in the parse counts as event-driven or state-driven, one of Where clauses only does not. Only a model that declares at least one machine is asked, and retired, rejected and derived requirements are exempt.'
     verificationMethods: [test]
     verificationCriteria: When a model has a machine and an event-driven requirement that no invariant lists and whose appliesTo names no machine, state, transition, event or flow, then behavior.requirement_unmodeled is reported for it; a model without machines, a retired requirement and a requirement listed by an invariant are not reported.
     appliesTo:
@@ -2396,6 +2396,8 @@ requirements:
     verificationCriteria: 'When the payments sample has DEC-TIER-MVP accepted by @payments-owner with independence author and role decide, and RISK-PAYMENTS-SSO-MFA-GAP accepts pr.human_review_missing for a full SHA revision, then model.entity returns DEC-TIER-MVP as a decision with that AcceptedBy and the risk with its AcceptsFindings, Revision and Independence.'
     appliesTo:
       - FU-MCP-SERVER
+      - EVT-MCP-TOOL-CALL-RECEIVED
+      - FLOW-MCP-TOOL-CALL
     realizes: [CAP-EMG-MCP-INTEGRATION]
   - id: REQ-EMG-236
     status: implemented

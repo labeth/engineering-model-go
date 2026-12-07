@@ -10,14 +10,21 @@ import (
 	"github.com/labeth/engineering-model-go/internal/validate"
 )
 
-// requirementPatterns returns the EARS pattern the lint classifies each
-// requirement text as (ubiquitous, state-driven, event-driven, optional-feature,
-// unwanted-behaviour or complex), by requirement ID; a text the lint cannot
-// parse has no entry. It runs the same lint as the EARS preflight and leaves
-// its diagnostics to it.
+// earsForm is what the EARS lint parsed from a requirement text: its pattern
+// (ubiquitous, state-driven, event-driven, optional-feature,
+// unwanted-behaviour or complex) and whether it has a While clause (a
+// precondition) or a When or If clause (a trigger).
+type earsForm struct {
+	pattern  string
+	stateful bool
+}
+
+// requirementPatterns returns the EARS form the lint parses each requirement
+// text as, by requirement ID; a text the lint cannot parse has no entry. It
+// runs the same lint as the EARS preflight and leaves its diagnostics to it.
 // TRLC-LINKS: REQ-EMG-009, REQ-EMG-172
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
-func requirementPatterns(requirements model.RequirementsDocument, catalogDoc model.CatalogDocument) map[string]string {
+func requirementPatterns(requirements model.RequirementsDocument, catalogDoc model.CatalogDocument) map[string]earsForm {
 	items := make([][2]string, 0, len(requirements.Requirements))
 	for _, req := range requirements.Requirements {
 		items = append(items, [2]string{req.ID, req.Text})
@@ -27,10 +34,10 @@ func requirementPatterns(requirements model.RequirementsDocument, catalogDoc mod
 		mode = earslint.ModeGuided
 	}
 	results := earslint.LintEarsBatch(items, toEarsCatalog(catalogDoc), &earslint.Options{Mode: mode, CommaAsAnd: requirements.LintRun.CommaAsAnd})
-	patterns := map[string]string{}
+	patterns := map[string]earsForm{}
 	for _, r := range results {
 		if r.Pattern != "" {
-			patterns[r.ID] = string(r.Pattern)
+			patterns[r.ID] = earsForm{pattern: string(r.Pattern), stateful: r.AST != nil && (r.AST.Preconditions != nil || r.AST.Trigger != nil)}
 		}
 	}
 	return patterns
@@ -97,11 +104,19 @@ func (m modeledElements) modeled(r model.Requirement) bool {
 	return false
 }
 
-// behaviorPattern reports whether an EARS pattern describes behavior a machine
-// models: event-driven or state-driven.
+// behaviorPattern reports whether an EARS form describes behavior a machine
+// models: event-driven, state-driven, or complex with a While, When or If
+// clause ("While ..., when ...", "Where ..., if ..."), which is at least as
+// stateful. A complex form of Where clauses only is a feature, not behavior.
 // TRLC-LINKS: REQ-EMG-172
-func behaviorPattern(pattern string) bool {
-	return pattern == string(earslint.PatternEventDriven) || pattern == string(earslint.PatternStateDriven)
+func behaviorPattern(form earsForm) bool {
+	switch form.pattern {
+	case string(earslint.PatternEventDriven), string(earslint.PatternStateDriven):
+		return true
+	case string(earslint.PatternComplex):
+		return form.stateful
+	}
+	return false
 }
 
 // behaviorExempt reports whether a requirement is not expected to have
@@ -113,8 +128,8 @@ func behaviorExempt(r model.Requirement) bool {
 }
 
 // lintRequirementsModeled reports behavior.requirement_unmodeled (warning;
-// the tier policy sets the severity) at each event-driven or state-driven
-// requirement that no machine invariant lists and whose appliesTo names no
+// the tier policy sets the severity) at each event-driven, state-driven or
+// complex While/When/If requirement (behaviorPattern) that no machine invariant lists and whose appliesTo names no
 // machine, state, transition, event or flow. A model that declares no machine
 // is not asked to model behavior, and retired, rejected and derived
 // requirements are exempt.
@@ -129,13 +144,13 @@ func lintRequirementsModeled(bundle model.Bundle, requirements model.Requirement
 	modeling := modelingOf(a)
 	var diags []validate.Diagnostic
 	for _, r := range requirements.Requirements {
-		pattern := patterns[r.ID]
-		if !behaviorPattern(pattern) || behaviorExempt(r) || modeling.modeled(r) {
+		form := patterns[r.ID]
+		if !behaviorPattern(form) || behaviorExempt(r) || modeling.modeled(r) {
 			continue
 		}
 		diags = append(diags, validate.Diagnostic{
 			Code: "behavior.requirement_unmodeled", Severity: validate.SeverityWarning, Path: requirementPath(r.ID),
-			Message: fmt.Sprintf("%s requirement %s is modeled by no machine: no invariant lists it and its appliesTo names no machine, state, transition, event or flow", pattern, r.ID),
+			Message: fmt.Sprintf("%s requirement %s is modeled by no machine: no invariant lists it and its appliesTo names no machine, state, transition, event or flow", form.pattern, r.ID),
 			Remedy:  validate.ConsistencyRemedy("behavior.requirement_unmodeled"),
 		})
 	}

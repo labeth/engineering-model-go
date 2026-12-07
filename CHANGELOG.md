@@ -23,6 +23,12 @@ semantic versioning.
 - A `TRLC-LINKS` value may have several segments before its number (`REQ-YD-HLR-001`), as model requirement ids and
   the verification scan already allow; before, the code scan reported it as `code.invalid_trlc_link`. The C source
   of the DAL-C example is now scanned and links its two requirements this way.
+- **`behavior.requirement_unmodeled` also asks complex EARS requirements (REQ-EMG-172).** A requirement the EARS lint
+  classifies as complex and whose parse has a While clause (precondition) or a When or If clause (trigger), such as
+  `While ..., when ...`, `Where ..., when ...` or `Where ..., if ...`, is at least as stateful as an event-driven or
+  state-driven one and must now be modeled by a machine too. A complex requirement of Where clauses only is a feature
+  and stays exempt; a lone `If ..., then ...` (unwanted behaviour) is unchanged. Models with such requirements and no
+  machine coverage get new warnings (errors at the top tier).
 - **`engtrace`, `engview` and the exporters validate the model composed, as `engdoc` does (REQ-EMG-065,
   REQ-EMG-066).** The validation gate of `engtrace`, `engair`, `englobster`, `engquint` and `engtrlc`
   (`exportgate.ValidationGate`) and the view generation of `engview` validated the bundle without its dependencies,
