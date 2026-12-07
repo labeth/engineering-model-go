@@ -656,6 +656,12 @@ package 'engineering-model-go' {
     attribute 'ADR-EMG-264';
 
     @EngineeringElement {
+        sourceId = "ADR-EMG-275";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-275';
+
+    @EngineeringElement {
         sourceId = "AV-COMPOSED-MODEL-CONTENT";
         conceptKind = "engineering_extension";
     }
@@ -2322,6 +2328,12 @@ package 'engineering-model-go' {
     attribute 'DEC-HEALTH-HUMAN-REVIEW-2026-12-03';
 
     @EngineeringElement {
+        sourceId = "DEC-HEALTH-HUMAN-REVIEW-2026-12-07";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'DEC-HEALTH-HUMAN-REVIEW-2026-12-07';
+
+    @EngineeringElement {
         sourceId = "DEC-REQUIREMENT-REVIEW-2026-12-03";
         conceptKind = "engineering_extension";
     }
@@ -2689,6 +2701,24 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
+        sourceId = "EVIDENCE-0275CAE75A7CE615";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-0275CAE75A7CE615';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-09AECCCB55445ACE";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-09AECCCB55445ACE';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-0EBFD6766F840BFF";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-0EBFD6766F840BFF';
+
+    @EngineeringElement {
         sourceId = "EVIDENCE-139EC30ED19D5D0E";
         conceptKind = "engineering_extension";
     }
@@ -2701,34 +2731,46 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-1F759AEA9CF11C3A';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-293FB69BB64F477B";
+        sourceId = "EVIDENCE-27757D641C9E6334";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-293FB69BB64F477B';
+    attribute 'EVIDENCE-27757D641C9E6334';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-2957DE7F1E56EC89";
+        sourceId = "EVIDENCE-2AC1BCD6610F9C92";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-2957DE7F1E56EC89';
+    attribute 'EVIDENCE-2AC1BCD6610F9C92';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-352582B4C9C07E60";
+        sourceId = "EVIDENCE-2B3051089D343BF6";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-352582B4C9C07E60';
+    attribute 'EVIDENCE-2B3051089D343BF6';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-4B6121F6C8972925";
+        sourceId = "EVIDENCE-3A140DDE8A704D92";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-4B6121F6C8972925';
+    attribute 'EVIDENCE-3A140DDE8A704D92';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-4BC262F62AA63FD9";
+        sourceId = "EVIDENCE-3C1D9DA947950D64";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-4BC262F62AA63FD9';
+    attribute 'EVIDENCE-3C1D9DA947950D64';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-483F9D4913336708";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-483F9D4913336708';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-4B85FC6FAE60C3C3";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-4B85FC6FAE60C3C3';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-50D15D4C9AB1DB2D";
@@ -2743,22 +2785,10 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-5737A7EFE782046F';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-57A771453E41DA3B";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-57A771453E41DA3B';
-
-    @EngineeringElement {
         sourceId = "EVIDENCE-6928AC0C3411FE08";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-6928AC0C3411FE08';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-6C0D1E3BC683BF0D";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-6C0D1E3BC683BF0D';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-73A27A3950E0B1C9";
@@ -2767,28 +2797,16 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-73A27A3950E0B1C9';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-73E5E7DD3D07E878";
+        sourceId = "EVIDENCE-84F72C57A3A90F67";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-73E5E7DD3D07E878';
+    attribute 'EVIDENCE-84F72C57A3A90F67';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-77693D85D00A4A11";
+        sourceId = "EVIDENCE-91882E40ED30648D";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-77693D85D00A4A11';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-7F874ED4AAF1747B";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-7F874ED4AAF1747B';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-80D015DEA130F327";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-80D015DEA130F327';
+    attribute 'EVIDENCE-91882E40ED30648D';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-95186CA263D4A74D";
@@ -2797,40 +2815,34 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-95186CA263D4A74D';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-A112C15516256FD2";
+        sourceId = "EVIDENCE-A29C09045E16B7E5";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-A112C15516256FD2';
+    attribute 'EVIDENCE-A29C09045E16B7E5';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-A2C667F46CF84D9A";
+        sourceId = "EVIDENCE-AE516F165850C103";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-A2C667F46CF84D9A';
+    attribute 'EVIDENCE-AE516F165850C103';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-A66D739A2B8A543B";
+        sourceId = "EVIDENCE-BD5BC2B3A7DF782E";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-A66D739A2B8A543B';
+    attribute 'EVIDENCE-BD5BC2B3A7DF782E';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-AB689EA6D0EE6100";
+        sourceId = "EVIDENCE-BED8023FBDE98D71";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-AB689EA6D0EE6100';
+    attribute 'EVIDENCE-BED8023FBDE98D71';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-AE0699900D7D8B5A";
+        sourceId = "EVIDENCE-C501CE23FE0B02C7";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-AE0699900D7D8B5A';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-BFF478FEB3416A6D";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-BFF478FEB3416A6D';
+    attribute 'EVIDENCE-C501CE23FE0B02C7';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-D1A0C0EF613B1206";
@@ -2839,10 +2851,10 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-D1A0C0EF613B1206';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-DBD83E2FAAEC2315";
+        sourceId = "EVIDENCE-D5906DEC190EAB1E";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-DBD83E2FAAEC2315';
+    attribute 'EVIDENCE-D5906DEC190EAB1E';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-E4E9DF285AEBDD56";
@@ -2851,22 +2863,28 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-E4E9DF285AEBDD56';
 
     @EngineeringElement {
+        sourceId = "EVIDENCE-E6CB2DF0456F688B";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-E6CB2DF0456F688B';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-E940CE8737552893";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-E940CE8737552893';
+
+    @EngineeringElement {
         sourceId = "EVIDENCE-EF5710F27BBD8EC7";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-EF5710F27BBD8EC7';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-F2DA31389548B713";
+        sourceId = "EVIDENCE-FDBA45A964868706";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-F2DA31389548B713';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-F4587706FC5E4ABA";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-F4587706FC5E4ABA';
+    attribute 'EVIDENCE-FDBA45A964868706';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-FEACEF702B8F0028";
@@ -4036,6 +4054,12 @@ package 'engineering-model-go' {
         conceptKind = "engineering_extension";
     }
     attribute 'POAM-HUMAN-REVIEW-2026-12-03';
+
+    @EngineeringElement {
+        sourceId = "POAM-HUMAN-REVIEW-2026-12-07";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'POAM-HUMAN-REVIEW-2026-12-07';
 
     @EngineeringElement {
         sourceId = "POAM-MCP-PATH-FUZZING";
@@ -6555,6 +6579,51 @@ package 'engineering-model-go' {
     requirement def 'REQ-EMG-274' {
         attribute 'text' : 'String' = "When go api call is received, the engineering model go shall provide the process projection through the Go API.";
         attribute 'notes' : 'String' = "ADR-EMG-264. The Go API gives the process projection, the standards coverage, the flow version check and the Gemara mapping documents. api_process.go: LoadProcessProjection, ProjectProcessBundle, BuildProcessProjection, BuildProcessProjectionFromBundle, EncodeProcessProjection, ProcessCoverage, DiffProcessFlow, DiffProcessFlows, CheckProcessFlowVersions, LargestProcessBump and ProcessGemaraMappingDocuments, with the ProcessProjection* types; the model types of the documents are aliases in model_api.go (ProcessDocument, ProcessFlow, ProcessStep, MethodBinding, StandardMapping and the others).";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-275";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-275' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall load the optional kind fields of each requirement.";
+        attribute 'notes' : 'String' = "ADR-EMG-275. The kind fields are kind (reaction, the default when absent, invariant, bounded-response, liveness or relational), forEach (a catalog term), deadline {bound, unit, clock}, until and after (events) and evidence (test, translation-validation or analysis). model.Requirement and CUE #Requirement carry them, #RequirementDeadline is the deadline; kind is any text in the schema, so an unknown kind loads and requirement.kind_unknown reports it, while evidence is a closed list the schema checks. model.RequirementKindOf gives the effective kind and model.ResolveMachineVariable resolves a clock written MACHINE-ID.variable or as the bare name of the one machine variable that has it. Every field is optional, so a model without them loads unchanged.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-276";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-276' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each requirement whose kind fields break a requirement kind rule.";
+        attribute 'notes' : 'String' = "ADR-EMG-275. requirement.kind_unknown (a kind none of the five), requirement.deadline_missing (bounded-response without deadline), requirement.deadline_invalid (a bound that is not positive, a unit that is not a catalog term, a clock that is not an Integer variable of a local machine), requirement.order_unresolved (until or after names no catalog or behavior event), requirement.foreach_unresolved (forEach names no catalog term), requirement.relational_evidence_missing (relational without evidence) and requirement.kind_mismatch_hint (no kind, and the text says always, never, shall not, eventually or within; an explicit kind, reaction included, answers it; retired and rejected requirements are not asked). Each is a warning of validate.Bundle with the tier row WWWEE and in rollout at warn since v0.16, so it is a warning at every tier until v0.17 promotes it or lifecycle.raise names it. Imported alias::REQ-* requirements and alias::ID references are not asked.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-277";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-277' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each requirement of kind invariant that no machine invariant lists.";
+        attribute 'notes' : 'String' = "ADR-EMG-275, wired into behavior.requirement_unmodeled (REQ-EMG-172, row DDWWE). A requirement of kind invariant holds in every state, so only a behavior machine invariant whose requirements list it models it; appliesTo does not count, and a model without a machine is asked too, since the author opted in with the kind. A relational requirement relates two runs, so no single machine models it and it is exempt from the check; its evidence verifies it (REQ-EMG-276). Retired, rejected and derived requirements stay exempt; a bounded-response or liveness requirement is asked like a reaction.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-278";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-278' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall show the kind fields of each requirement in the architecture document and the trace matrix.";
+        attribute 'notes' : 'String' = "ADR-EMG-275. The section of a requirement in the traceability appendix of the architecture document lists the kind fields it writes as an AsciiDoc labeled list after its text (Kind, For each, Deadline as within bound unit, clock clock, Until, After, Evidence); a trace matrix row carries kind, forEach, deadline {bound, unit, clock}, until, after and evidence. A field the requirement does not write is left out of both, so the documents of a model without kind fields do not change.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-279";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-279' {
+        attribute 'text' : 'String' = "When mcp tool call is received, the engineering model go shall return the kind fields of a requirement and their authoring rules.";
+        attribute 'notes' : 'String' = "ADR-EMG-275. requirements.get returns the requirement with the kind fields it writes and kind, its effective kind (reaction when it writes none). model.authoringContract (engineering-model.authoring.v11) lists kind, forEach, deadline, until, after and evidence in the requirement field set, the requirementDeadline field set (bound, unit, clock), the enums requirement.kind and requirement.evidence, a field rule for the kinds and the tier and rollout rows of the seven codes.";
     }
 
     @EngineeringElement {

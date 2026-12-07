@@ -1,0 +1,68 @@
+{
+  "requirement": "REQ-EMG-276",
+  "checks": [
+    {
+      "file": "internal/validate/validate.go",
+      "find": "\tv.diags = append(v.diags, requirementKindDiagnostics(b)...)\n",
+      "replace": "\t_ = requirementKindDiagnostics\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestRequirementKind|TestBundleReportsTheRequirementKindRules"],
+      "expected": { "verdict": "RED", "assertion": "TestBundleReportsTheRequirementKindRules" }
+    },
+    {
+      "file": "internal/validate/requirement_kinds.go",
+      "find": "\tcase kind == \"\":\n\t\tc.checkHint(path, r)",
+      "replace": "\tcase kind == \"never\":\n\t\tc.checkHint(path, r)",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestRequirementKind|TestBundleReportsTheRequirementKindRules"],
+      "expected": { "verdict": "RED", "assertion": "TestRequirementKindRulesReportEachBrokenField" }
+    },
+    {
+      "file": "internal/validate/requirement_kinds.go",
+      "find": "t != string(model.MachineTypeInteger)",
+      "replace": "t == \"Never\"",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestRequirementKind|TestBundleReportsTheRequirementKindRules"],
+      "expected": { "verdict": "RED", "assertion": "TestRequirementKindRulesReportEachBrokenField" }
+    },
+    {
+      "file": "internal/validate/requirement_kinds.go",
+      "find": "if kind == model.RequirementKindRelational && len(r.Evidence) == 0 {",
+      "replace": "if kind == model.RequirementKindRelational && len(r.Evidence) < 0 {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestRequirementKind|TestBundleReportsTheRequirementKindRules"],
+      "expected": { "verdict": "RED", "assertion": "TestRequirementKindRulesReportEachBrokenField" }
+    },
+    {
+      "file": "internal/validate/requirement_kinds.go",
+      "find": "\t\tif kind == model.RequirementKindBoundedResponse {",
+      "replace": "\t\tif kind == \"none\" {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestRequirementKind|TestBundleReportsTheRequirementKindRules"],
+      "expected": { "verdict": "RED", "assertion": "TestRequirementKindRulesReportEachBrokenField" }
+    },
+    {
+      "file": "internal/validate/requirement_kinds.go",
+      "find": "\tif d.Bound <= 0 {",
+      "replace": "\tif d.Bound < 0 {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestRequirementKind|TestBundleReportsTheRequirementKindRules"],
+      "expected": { "verdict": "RED", "assertion": "TestRequirementKindRulesReportEachBrokenField" }
+    },
+    {
+      "file": "internal/validate/requirement_kinds.go",
+      "find": "\tif ref == \"\" || strings.Contains(ref, \"::\") || rule.ids[ref] {",
+      "replace": "\tif ref == \"\" || strings.Contains(ref, \"::\") || len(rule.ids) > 0 {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestRequirementKind|TestBundleReportsTheRequirementKindRules"],
+      "expected": { "verdict": "RED", "assertion": "TestRequirementKindRulesReportEachBrokenField" }
+    },
+    {
+      "file": "internal/validate/rollout.go",
+      "find": "{Code: \"requirement.deadline_missing\", Maturity: MaturityWarn,",
+      "replace": "{Code: \"requirement.deadline_missing\", Maturity: MaturityEnforceNew,",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestRequirementKind|TestBundleReportsTheRequirementKindRules"],
+      "expected": { "verdict": "RED", "assertion": "TestRequirementKindRulesAreWarningsUntilRaised" }
+    },
+    {
+      "file": "internal/validate/tier_policy.go",
+      "find": "\trowRequirementKind = \"WWWEE\"",
+      "replace": "\trowRequirementKind = \"WWWWE\"",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestRequirementKind|TestBundleReportsTheRequirementKindRules"],
+      "expected": { "verdict": "RED", "assertion": "TestRequirementKindRulesHaveTheProductRow" }
+    }
+  ]
+}
