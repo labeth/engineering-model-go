@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"path/filepath"
 	"sort"
-	"strconv"
 	"strings"
 
 	"github.com/labeth/engineering-model-go/internal/codescan"
@@ -96,96 +95,6 @@ func hasBlockingErrors(bundle model.Bundle, diags []validate.Diagnostic) bool {
 // TRLC-LINKS: REQ-EMG-107, REQ-EMG-130
 func blocksRender(bundle model.Bundle, code string) bool {
 	return !strings.HasPrefix(code, "link.") && !traceFindingCodes[code] && !validate.RendersDespite(bundle, code)
-}
-
-// validationBundle enriches the bundle with the dependencies' published
-// architecture, behavior, assurance and compliance entities, so
-// alias::ID references validate. Requirements are not imported. It returns the
-// composition diagnostics to report: those of the resolution, or, without
-// composition, an unpublished_reference for every alias::ID reference.
-// TRLC-LINKS: REQ-EMG-065, REQ-EMG-066
-// ENGMODEL-LINKS: FU-ASCIIDOC-GENERATOR, FU-SYSTEM-COMPOSITION, FU-VALIDATION-ENGINE
-func validationBundle(bundle model.Bundle, composed composition.CompositionResult, compositionErr error) (model.Bundle, []validate.Diagnostic) {
-	if !composition.HasComposition(bundle) {
-		return bundle, composition.QualifiedReferenceDiagnostics(bundle, composition.CompositionResult{})
-	}
-	if compositionErr != nil {
-		return bundle, []validate.Diagnostic{{
-			Code: "composition.resolve_failed", Severity: validate.SeverityError,
-			Message: fmt.Sprintf("composition could not be resolved: %v", compositionErr),
-			Path:    bundle.ManifestPath,
-		}}
-	}
-	projection := composition.BuildCompositionProjection(composed)
-	enriched := projection.EnrichBundle(bundle, "architecture", "behavior", "assurance", "compliance")
-	return enriched, composed.Diagnostics
-}
-
-// excludeUnpublishedReferenceEchoes drops the generic validation errors that
-// repeat a composition.unpublished_reference (the same alias::ID reported as a
-// broken reference, unknown flow target, unknown owner, ...), so each
-// unpublished reference is reported once with its field path.
-// TRLC-LINKS: REQ-EMG-065
-// ENGMODEL-LINKS: FU-VALIDATION-ENGINE, FU-SYSTEM-COMPOSITION
-func excludeUnpublishedReferenceEchoes(diags, compositionDiags []validate.Diagnostic) []validate.Diagnostic {
-	unpublished := unpublishedReferences(compositionDiags)
-	if len(unpublished) == 0 {
-		return diags
-	}
-	out := diags[:0:0]
-	for _, d := range diags {
-		if !echoesUnpublishedReference(d, unpublished) {
-			out = append(out, d)
-		}
-	}
-	return out
-}
-
-// unpublishedReferences is the set of alias::ID references that the
-// composition diagnostics report as unpublished.
-// TRLC-LINKS: REQ-EMG-065
-func unpublishedReferences(compositionDiags []validate.Diagnostic) map[string]bool {
-	unpublished := map[string]bool{}
-	for _, d := range compositionDiags {
-		if d.Code != "composition.unpublished_reference" {
-			continue
-		}
-		if ref, ok := firstQuoted(d.Message); ok {
-			unpublished[ref] = true
-		}
-	}
-	return unpublished
-}
-
-// echoesUnpublishedReference reports whether a generic validation error
-// repeats one of the unpublished references.
-// TRLC-LINKS: REQ-EMG-065
-func echoesUnpublishedReference(d validate.Diagnostic, unpublished map[string]bool) bool {
-	if d.Severity != validate.SeverityError || strings.HasPrefix(d.Code, "composition.") {
-		return false
-	}
-	for ref := range unpublished {
-		if strings.Contains(d.Message, strconv.Quote(ref)) {
-			return true
-		}
-	}
-	return false
-}
-
-// firstQuoted returns the first Go-quoted string in a diagnostic message.
-// TRLC-LINKS: REQ-EMG-065
-func firstQuoted(message string) (string, bool) {
-	start := strings.Index(message, `"`)
-	if start < 0 {
-		return "", false
-	}
-	for end := start + 1; end < len(message); end++ {
-		if message[end] == '"' && message[end-1] != '\\' {
-			value, err := strconv.Unquote(message[start : end+1])
-			return value, err == nil
-		}
-	}
-	return "", false
 }
 
 // generation carries what one Generate call threads through its stages: the
@@ -292,8 +201,8 @@ func (g *generation) canonicalize() error {
 // TRLC-LINKS: REQ-EMG-001, REQ-EMG-003, REQ-EMG-014, REQ-EMG-035, REQ-EMG-036, REQ-EMG-065, REQ-EMG-066, REQ-EMG-107, REQ-EMG-125, REQ-EMG-130
 func (g *generation) validateModel() error {
 	g.composed, g.compositionErr = composition.ComposeForGeneration(g.bundle, g.options.Composition, g.options.Resolution)
-	g.validated, g.compositionDiags = validationBundle(g.bundle, g.composed, g.compositionErr)
-	diags := excludeUnpublishedReferenceEchoes(validate.Bundle(g.validated), g.compositionDiags)
+	g.validated, g.compositionDiags = composition.ValidationBundle(g.bundle, g.composed, g.compositionErr)
+	diags := composition.ExcludeUnpublishedReferenceEchoes(validate.Bundle(g.validated), g.compositionDiags)
 	diags = append(diags, g.compositionDiags...)
 	diags = append(diags, reqlint.ValidateCatalogDescriptions(g.bundle.Catalog)...)
 	diags = append(diags, reqlint.LintModelRequirementsEARS(g.bundle, g.requirements)...)
@@ -323,7 +232,7 @@ func (g *generation) projectViews() error {
 	g.views = make([]asciidocViewSection, 0, len(viewIDs))
 	for _, viewID := range viewIDs {
 		res, err := generate.Generate(g.validated, viewID)
-		g.diags = append(g.diags, excludeUnpublishedReferenceEchoes(res.Diagnostics, g.compositionDiags)...)
+		g.diags = append(g.diags, composition.ExcludeUnpublishedReferenceEchoes(res.Diagnostics, g.compositionDiags)...)
 		if err != nil {
 			return fmt.Errorf("generate view %s: %w", viewID, err)
 		}

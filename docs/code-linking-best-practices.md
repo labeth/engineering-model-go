@@ -379,7 +379,7 @@ The scanner should define required and optional declaration kinds per supported 
 | Go | Functions, methods, behavior tests, API handlers (helpers in `*_test.go` exempt) | Type declarations, API/schema structs, interfaces |
 | TypeScript | Function declarations, methods, exported function variables, handlers | Classes, interfaces, type aliases, components |
 | TSX | Function declarations, methods, exported function variables, components, hooks | Props types, interfaces, type aliases |
-| Rust | Free functions, impl methods, trait methods, behavior tests (helpers under `#[cfg(test)]` exempt) | Structs, enums, traits, type aliases |
+| Rust | Free functions, impl methods, trait methods, behavior tests (helpers under `#[cfg(test)]` exempt) | Structs, enums, unions, traits, impl blocks, type aliases, statics, consts (the marker block above or below the item's attributes such as `#[derive(..)]`) |
 | Python | Functions and methods (helpers in test-path files exempt) | Classes |
 | C, C++ | Function definitions with a body (files under `tests/` exempt): free functions, out-of-class `Class::method` definitions, in-class member functions, constructors, destructors, operators, function templates | Defaulted or deleted functions; named classes, structs, unions and enums with a body |
 

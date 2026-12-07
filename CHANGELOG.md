@@ -29,6 +29,35 @@ semantic versioning.
   state-driven one and must now be modeled by a machine too. A complex requirement of Where clauses only is a feature
   and stays exempt; a lone `If ..., then ...` (unwanted behaviour) is unchanged. Models with such requirements and no
   machine coverage get new warnings (errors at the top tier).
+- **`engtrace`, `engview` and the exporters validate the model composed, as `engdoc` does (REQ-EMG-065,
+  REQ-EMG-066).** The validation gate of `engtrace`, `engair`, `englobster`, `engquint` and `engtrlc`
+  (`exportgate.ValidationGate`) and the view generation of `engview` validated the bundle without its dependencies,
+  so a reference to a published dependency element (`sdk::IF-SDK-HAL` in a relationship such as `depends_on` or
+  a flow step, also through a workspace replacement) was a
+  `model.broken_reference` and `engtrace` exited 1 before writing the matrix, while `engdoc` accepted the same model.
+  They now resolve the composition and validate against the dependencies' published entities
+  (`composition.ValidateComposed`, moved out of the AsciiDoc generator); an unpublished reference is reported once,
+  as `composition.unpublished_reference`.
+- **A relative `--code-root` is relative to the current directory (REQ-EMG-010).** The CLIs passed it to the library,
+  which resolves a relative code root against the model directory, so `engdoc --model model/engmod.yml --code-root .`
+  scanned `model/` only and silently reported none of the code findings (`code.owner_unresolved`,
+  `code.unit_unlinked`, ...), and a code root that did not exist fell back to the module root. `engdoc`, `engtrace`,
+  `engoscal` and `enggemara` now resolve it against the current directory and stop with status 2 when it does not
+  exist. The library options keep their model-relative meaning.
+- **`composition.workspace_path_escape` explains itself (REQ-EMG-049).** A workspace replacement must stay inside the
+  directory of `engmod.work.yml`, with symlinks followed; this is deliberate, since the workspace file redirects every
+  dependency. The message now names the path as written, where it resolves, the workspace directory and the fix (put
+  the workspace file in a common parent of the checkouts), and the README says why a workspace file in `/tmp` or a
+  checkout reached through a symlink out of the workspace is refused.
+- **A marker block attaches to every named Rust item (REQ-EMG-010).** The Rust scanner knew functions, structs and
+  impl blocks only, so `TRLC-LINKS`/`ENGMODEL-LINKS` above an `enum` (above or below its `#[derive(..)]`), a `static`,
+  a `const`, a `type` alias, a `union` or a `trait` was reported as `code.trace_unattached` and linked nothing. These
+  items are now declarations a marker attaches to (none of them requires `TRLC-LINKS`), as
+  docs/code-linking-best-practices.md already listed.
+- **`engkani` reads a check whose name holds spaces (REQ-EMG-254, REQ-EMG-257).** A check of the code under proof
+  such as `<u8 as core::ops::Add>::add.arithmetic_overflow.1` did not match the check line pattern, so its
+  `Status: UNREACHABLE` line was read as the status of the check before it, and a passing harness assertion was
+  reported as vacuous. The check name now runs to the end of the line.
 
 ## [0.15.1] — 2026-12-04: deferral fixes
 

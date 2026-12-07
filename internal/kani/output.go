@@ -72,7 +72,7 @@ var (
 	kaniVersionRe    = regexp.MustCompile(`^Kani Rust Verifier (\S+)`)
 	cbmcVersionRe    = regexp.MustCompile(`^CBMC (\d+\.\d+\.\d+)\s*$`)
 	checkingRe       = regexp.MustCompile(`^Checking harness (.+?)\.\.\.\s*$`)
-	checkRe          = regexp.MustCompile(`^Check \d+: (\S+)\s*$`)
+	checkRe          = regexp.MustCompile(`^Check \d+: (\S.*?)\s*$`)
 	statusRe         = regexp.MustCompile(`^\s*- Status: (\S+)`)
 	descriptionRe    = regexp.MustCompile(`^\s*- Description: "(.*)"\s*$`)
 	failedSummaryRe  = regexp.MustCompile(`^\s*\*\* (\d+) of (\d+) failed(?: \((\d+) unreachable\))?`)
