@@ -997,7 +997,7 @@ Architecture decision records are generated separately and linked here as a comp
 |2026-12-03
 |xref:DECISIONS.adoc#DEC-HEALTH-HUMAN-REVIEW-2026-12-07[DEC-HEALTH-HUMAN-REVIEW-2026-12-07]
 |The requirements of the requirement kinds stay implemented, deferred by one POA&M item, until a person reviews them
-|proposed
+|accepted
 |2026-12-07
 |xref:DECISIONS.adoc#DEC-REQUIREMENT-REVIEW-2026-12-03[DEC-REQUIREMENT-REVIEW-2026-12-03]
 |The owner reviewed and approved the clean batches of the requirement review pack of 2026-12-03

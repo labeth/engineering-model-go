@@ -3441,8 +3441,8 @@ REQ-EMG-260 (Kani proof harnesses as proof evidence, the run record of engkani r
 REQ-EMG-261 (engws names a release tag at HEAD that is not the model version) are new in v0.14.0. A requirement is never verified without a person's review; an AI review does not count as one. At the operational
 tier a requirement that is not verified is lifecycle.requirement_unverified, an error, so the model check fails unless a POA&M
 item defers it. The new item POAM-HUMAN-REVIEW-2026-12-01 grows the deferred set against the base revision, which enghealth
-check reports as health.policy_weakened until health.policyDecision names an accepted decision that records it. Recommended by
-the implementing agent, to be accepted by the owner.
+check reports as health.policy_weakened until health.policyDecision names an accepted decision that records it; the owner
+accepted this one.
 
 === Decision
 
@@ -3488,8 +3488,10 @@ health.policyDecision of engmod.yml names it, which records the growth of the de
 [[DEC-HEALTH-HUMAN-REVIEW-2026-12-07]]
 == DEC-HEALTH-HUMAN-REVIEW-2026-12-07: The requirements of the requirement kinds stay implemented, deferred by one POA&M item, until a person reviews them
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-07
+Accepted by:: @labeth, on 2026-12-07, role owner, independence author
+Acceptance statement:: Accepted by the repository owner.
 
 === Context
 
@@ -3498,8 +3500,8 @@ behavior.requirement_unmodeled, the architecture document and trace matrix and t
 requirement is never verified without a person's review; an AI review does not count as one. At the operational tier a
 requirement that is not verified is lifecycle.requirement_unverified, an error, so the model check fails unless a POA&M item
 defers it. The new item POAM-HUMAN-REVIEW-2026-12-07 grows the deferred set against the base revision, which enghealth check
-reports as health.policy_weakened until health.policyDecision names an accepted decision that records it. Recommended by
-the implementing agent, to be accepted by the owner.
+reports as health.policy_weakened until health.policyDecision names an accepted decision that records it; the owner
+accepted this one.
 
 === Decision
 
