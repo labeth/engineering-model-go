@@ -1277,9 +1277,10 @@ tools such as `trace.matrix`, `requirements.impact` or `model.patch`.
 - [Process and method documents](docs/process.md), [requirement kinds](docs/requirement-kinds.md),
   [requirement links](docs/requirement-links.md), [rule rollout](docs/rule-rollout.md) and
   [Kani proofs](docs/kani-proofs.md).
-- Exports: [SysML v2](docs/sysml-v2-superset-plan.md). Each export command (`engoscal`, `enggemara`,
-  `engstruct`, `engdragon`, `engtrlc`, `englobster`) says with `-h` what it writes and how to
-  check its output; the Gemara field mapping is `go doc ./internal/export/gemara`.
+- Exports: each export command (`engdoc`, `engoscal`, `enggemara`, `engstruct`, `engdragon`,
+  `engtrlc`, `englobster`) says with `-h` what it writes and how to check its output; the
+  Gemara field mapping is `go doc ./internal/export/gemara`, and the SysML v2 rules are the
+  decisions ADR-EMG-015 and ADR-EMG-017.
 - [The agent workflow](docs/skills/architecture-mcp-workflow.md) for AI agents using the MCP server.
 - Examples: [payments](examples/payments-engineering-sample),
   [coffee fleet](examples/coffee-fleet-ota-cloud-sample),

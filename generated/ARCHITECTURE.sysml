@@ -3533,7 +3533,7 @@ package 'engineering-model-go' {
         end port 'target' : EngineeringPort;
         attribute 'protocol' : 'String' = "cli";
         attribute 'endpoint' : 'String' = "cmd/engdoc";
-        attribute 'schemaRef' : 'String' = "docs/asciidoc-architecture-generator-design.md";
+        attribute 'schemaRef' : 'String' = "cmd/engdoc/main.go";
     }
 
     @EngineeringElement {

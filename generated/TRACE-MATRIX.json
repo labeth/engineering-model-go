@@ -93,12 +93,12 @@
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--COMPLETE",
           "path": "cmd/engdoc/main.go",
-          "line": 80
+          "line": 99
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--GENERATE",
           "path": "cmd/engdoc/main.go",
-          "line": 102
+          "line": 122
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--MAIN",
@@ -108,17 +108,17 @@
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--PARSEARGS",
           "path": "cmd/engdoc/main.go",
-          "line": 86
+          "line": 105
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--PRINTDIAGNOSTICS",
           "path": "cmd/engdoc/main.go",
-          "line": 133
+          "line": 153
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--WRITEOUTPUTS",
           "path": "cmd/engdoc/main.go",
-          "line": 117
+          "line": 137
         },
         {
           "symbol": "CODE-CMD-ENGVIEW-MAIN-GO--MAIN",
@@ -1345,12 +1345,12 @@
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--COMPLETE",
           "path": "cmd/engdoc/main.go",
-          "line": 80
+          "line": 99
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--GENERATE",
           "path": "cmd/engdoc/main.go",
-          "line": 102
+          "line": 122
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--MAIN",
@@ -1360,7 +1360,7 @@
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--PARSEARGS",
           "path": "cmd/engdoc/main.go",
-          "line": 86
+          "line": 105
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--SET",
@@ -1375,7 +1375,7 @@
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--WRITEOUTPUTS",
           "path": "cmd/engdoc/main.go",
-          "line": 117
+          "line": 137
         },
         {
           "symbol": "CODE-CMD-ENGVIEW-MAIN-GO--MAIN",
@@ -4062,6 +4062,7 @@
         "VER-INF-TEST-BOUNDARY_TEST-CD8716",
         "VER-INF-TEST-CODE_LABELS_TEST-DB8E6F",
         "VER-INF-TEST-HARDWARE_TEST-3EE34B",
+        "VER-INF-TEST-HELP_TEST-7D09D8",
         "VER-INF-TEST-LIFECYCLE_GATE_TEST-435C36",
         "VER-INF-TEST-OUTPUT_TEST-7BFA4E",
         "VER-INF-TEST-PROJECT_TEST-65BD53",
@@ -6191,12 +6192,12 @@
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--COMPLETE",
           "path": "cmd/engdoc/main.go",
-          "line": 80
+          "line": 99
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--GENERATE",
           "path": "cmd/engdoc/main.go",
-          "line": 102
+          "line": 122
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--MAIN",
@@ -6206,17 +6207,17 @@
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--PARSEARGS",
           "path": "cmd/engdoc/main.go",
-          "line": 86
+          "line": 105
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--PRINTDIAGNOSTICS",
           "path": "cmd/engdoc/main.go",
-          "line": 133
+          "line": 153
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--WRITEOUTPUTS",
           "path": "cmd/engdoc/main.go",
-          "line": 117
+          "line": 137
         },
         {
           "symbol": "CODE-INTERNAL-REQLINT-CATALOG-DESCRIPTION-VALIDATION-GO--MISSINGDESCRIPTIONS",
@@ -10537,12 +10538,12 @@
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--COMPLETE",
           "path": "cmd/engdoc/main.go",
-          "line": 80
+          "line": 99
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--GENERATE",
           "path": "cmd/engdoc/main.go",
-          "line": 102
+          "line": 122
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--MAIN",
@@ -10552,12 +10553,12 @@
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--PARSEARGS",
           "path": "cmd/engdoc/main.go",
-          "line": 86
+          "line": 105
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--WRITEOUTPUTS",
           "path": "cmd/engdoc/main.go",
-          "line": 117
+          "line": 137
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-BACKLINKS-GO--ADDBACKLINK",
@@ -26387,12 +26388,12 @@
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--COMPLETE",
           "path": "cmd/engdoc/main.go",
-          "line": 80
+          "line": 99
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--GENERATE",
           "path": "cmd/engdoc/main.go",
-          "line": 102
+          "line": 122
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--MAIN",
@@ -26402,12 +26403,12 @@
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--PARSEARGS",
           "path": "cmd/engdoc/main.go",
-          "line": 86
+          "line": 105
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--WRITEOUTPUTS",
           "path": "cmd/engdoc/main.go",
-          "line": 117
+          "line": 137
         },
         {
           "symbol": "CODE-CMD-ENGGEMARA-MAIN-GO--ARTIFACTFILES",
@@ -26744,12 +26745,12 @@
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--COMPLETE",
           "path": "cmd/engdoc/main.go",
-          "line": 80
+          "line": 99
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--GENERATE",
           "path": "cmd/engdoc/main.go",
-          "line": 102
+          "line": 122
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--MAIN",
@@ -26759,12 +26760,12 @@
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--PARSEARGS",
           "path": "cmd/engdoc/main.go",
-          "line": 86
+          "line": 105
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--WRITEOUTPUTS",
           "path": "cmd/engdoc/main.go",
-          "line": 117
+          "line": 137
         },
         {
           "symbol": "CODE-CMD-ENGGEMARA-MAIN-GO--ARTIFACTFILES",

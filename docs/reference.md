@@ -24,8 +24,8 @@ syntax, with typed `Engineering::` extensions. This is evidenced by exhaustive
 inventory coverage, official-parser validation, and semantic project-interchange
 round trip. It does not claim execution/simulation semantics or graphical
 concrete syntax. SysML textual DSL is generated output, not another source
-model. See
-[`docs/sysml-v2-superset-plan.md`](sysml-v2-superset-plan.md).
+model. The rules of the canonical model and of the claim are the consequences of
+ADR-EMG-015 and ADR-EMG-017.
 
 Each model directory has one schema-v2 manifest entry point and eight required
 domain documents. An optional `documents.aviation` document adds an

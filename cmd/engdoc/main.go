@@ -39,7 +39,7 @@ func (v *viewFlags) Set(value string) error {
 func main() {
 	args := parseArgs()
 	if !args.complete() {
-		fmt.Fprintln(os.Stderr, usageLine)
+		flag.Usage()
 		os.Exit(2)
 	}
 
@@ -61,7 +61,26 @@ func main() {
 	}
 }
 
-const usageLine = "usage: engdoc --model <engmod.yml> [--code-root <dir>] [--view <id> ...] [--out <file>] [--decisions-out <file>] [--used-by]"
+// synopsis is the command line of engdoc.
+const synopsis = "engdoc --model <engmod.yml> [--code-root <dir>] [--view <id> ...] [--out <file>] [--decisions-out <file>] [--used-by]"
+
+// docGuide says what engdoc writes and how it is built.
+const docGuide = `engdoc writes the architecture document of a model as AsciiDoc, and with
+--decisions-out its architecture decision records.
+
+It validates the model, infers the runtime and code evidence of the code root,
+builds the selected views with their diagrams, the functional groups and units
+of each view with their narratives (views.yml), the coverage and gaps of each
+view, the document health snapshot, the requirement alignment and the reference
+index. The document has an introduction, how to read it, the health snapshot,
+the terms, one chapter per view (architecture intent, communication,
+deployment, security, traceability), a traceability appendix and the reference
+index. The same model gives the same file: ordering, IDs and anchors are
+stable.
+
+  engdoc --model engmod.yml --out generated/ARCHITECTURE.adoc --decisions-out generated/DECISIONS.adoc
+  proven-docs render generated/ARCHITECTURE.adoc --output generated/ARCHITECTURE.proven.pdf
+`
 
 // docArgs holds the parsed engdoc command line.
 type docArgs struct {
@@ -92,6 +111,7 @@ func parseArgs() *docArgs {
 	flag.BoolVar(&a.usedBy, "used-by", false, "add a Used By section listing the requirement links of the other checkouts of the active workspace onto this model's contract items (render-time only; do not commit the output into the child)")
 	flag.Var(&a.views, "view", "optional viewpoint ID; repeat to include multiple views")
 	modelEnv := cliflags.Register(nil)
+	flag.Usage = cliflags.Usage(flag.CommandLine, synopsis, docGuide)
 	flag.Parse()
 	modelEnv.MustApply()
 	return a

@@ -2420,7 +2420,7 @@ requirements:
       - FU-MODEL-LOADER
       - FU-CLI-ORCHESTRATION
     derived: true
-    derivedRationale: 'Owner decision, 2026-11-27: no backwards compatibility (docs/no-backwards-compatibility-plan.md, ADR-EMG-063).'
+    derivedRationale: 'Owner decision, 2026-11-27: no backwards compatibility (ADR-EMG-063).'
   - id: REQ-EMG-238
     status: implemented
     text: When model check is requested, the engineering model go shall report each accepted risk or threat scenario whose acceptance record has no independence.
