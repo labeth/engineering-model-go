@@ -6,6 +6,13 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Changed
+
+- **A short, approachable README.** The README now explains the project in pictures: the data model by family, how
+  it fits a larger agentic engineering ecosystem, what you get and a verified quick start. The full technical
+  reference moved, with its section headings and anchors, to [docs/reference.md](docs/reference.md). The tests that
+  hold the required-switch table, the tier policy table and the schema version remedy read `docs/reference.md`.
+
 ## [0.16.0] — 2026-12-07: requirement kinds and C/C++ trace markers
 
 ### Added
