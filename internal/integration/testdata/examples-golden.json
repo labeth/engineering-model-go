@@ -351,6 +351,59 @@
   "decisions": "84aed182556ae919c078ad89e0395e848d439952fd25ffa34246d8cd55c704d3",
   "matrix": "a6d34d26e7c9b449a14cfd67ad4fad8eb2130f29469767b43dbba387e9b91614"
  },
+ "examples/atlas-industries/repos/company-strategy/engmod.yml": {
+  "tier": "prototype",
+  "bundles": [
+   "foundation"
+  ],
+  "validate": [
+   {
+    "code": "strategy.link_claimed_only",
+    "severity": "warning",
+    "message": "link LNK-ATLAS-002 is claimed, not yet reviewed; review it and set status accepted",
+    "path": "traceLinks.traceLinks[1].status",
+    "remedy": "have a person review the link and set status accepted with reviewedBy and reviewedOn"
+   }
+  ],
+  "generate": [
+   {
+    "code": "verification.no_artifacts_found",
+    "severity": "warning",
+    "message": "no verification artifacts found under inferred tests/ or test-results/ directories",
+    "path": "\u003croot\u003e/examples/atlas-industries/repos/company-strategy"
+   },
+   {
+    "code": "composition.lock_check_skipped",
+    "severity": "warning",
+    "message": "workspace replacements active; the committed engmod.lock.yml is checked only with ENGMOD_WORK=off",
+    "path": "\u003croot\u003e/examples/atlas-industries/repos/company-strategy/engmod.lock.yml"
+   },
+   {
+    "code": "strategy.link_claimed_only",
+    "severity": "warning",
+    "message": "link LNK-ATLAS-002 is claimed, not yet reviewed; review it and set status accepted",
+    "path": "traceLinks.traceLinks[1].status",
+    "remedy": "have a person review the link and set status accepted with reviewedBy and reviewedOn"
+   }
+  ],
+  "trace": [
+   {
+    "code": "verification.no_artifacts_found",
+    "severity": "warning",
+    "message": "no verification artifacts found under inferred tests/ or test-results/ directories",
+    "path": "\u003croot\u003e/examples/atlas-industries/repos/company-strategy"
+   },
+   {
+    "code": "composition.lock_check_skipped",
+    "severity": "warning",
+    "message": "workspace replacements active; the committed engmod.lock.yml is checked only with ENGMOD_WORK=off",
+    "path": "\u003croot\u003e/examples/atlas-industries/repos/company-strategy/engmod.lock.yml"
+   }
+  ],
+  "document": "6801b290ec6608475fd66f24e888c56c4ce6ac1faa313c953a86411e723f2d84",
+  "decisions": "cb97384cce8f5842c7399c9545ae7c6715b001bee716a4ab635c4b4b9b862810",
+  "matrix": "05b8b7e175cf3620f1d1178cf8143ed347476e8970ffa0ca1b7872b799298fb9"
+ },
  "examples/atlas-industries/repos/orion-relay/engmod.yml": {
   "tier": "mvp",
   "bundles": [

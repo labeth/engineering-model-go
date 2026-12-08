@@ -53,6 +53,17 @@ var optInCodes = map[string]string{
 	"process.step_unknown":                    "documents.process",
 	"process.target_missing":                  "documents.process",
 	"process.tool_unknown":                    "documents.process",
+	// The strategy rules (ADR-EMG-292) fire only on the strategy documents.
+	"strategy.duplicate_id":           "documents.strategy",
+	"strategy.reference_unknown":      "documents.strategy",
+	"strategy.dependency_undeclared":  "documents.strategy",
+	"strategy.reference_unpublished":  "documents.strategy",
+	"strategy.link_type_mismatch":     "documents.traceLinks",
+	"strategy.link_version_mismatch":  "documents.traceLinks",
+	"strategy.link_claimed_only":      "documents.traceLinks",
+	"strategy.link_review_unrecorded": "documents.traceLinks",
+	"statement.verb_first":            "documents.strategy",
+	"coherence.means_end":             "documents.strategy",
 }
 
 // enforcedFromStart are the new rank-0 codes that ship enforced, with no warn

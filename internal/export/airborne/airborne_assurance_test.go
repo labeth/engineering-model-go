@@ -36,7 +36,7 @@ func TestGenerateAirborneAssuranceExample(t *testing.T) {
 			t.Fatalf("%s lacks disclaimer", name)
 		}
 	}
-	if !bytes.Contains(first.Files["OPEN-GAPS.json"], []byte("GAP-COVERAGE-001")) {
+	if !bytes.Contains(first.Files["OPEN-GAPS.json"], []byte("CGAP-COVERAGE-001")) {
 		t.Fatal("open coverage gap is absent")
 	}
 	if bytes.Contains(first.Files["OBJECTIVE-EVIDENCE-MATRIX.csv"], []byte("objectiveText")) {

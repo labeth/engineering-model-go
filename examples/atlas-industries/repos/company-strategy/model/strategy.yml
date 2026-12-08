@@ -1,0 +1,86 @@
+schemaVersion: 3
+visions:
+- id: VIS-ATLAS
+  statement: Keep every customer site secure and running without anyone driving out to it.
+  infoClass: {level: internal}
+  status: approved
+missions:
+- id: MSN-ATLAS
+  statement: Deliver perimeter sensing and secure relays that customers operate, update and audit remotely.
+  serves: VIS-ATLAS
+  pillars:
+  - {verb: Trust, choice: CH-ATLAS-SIGNED-UPDATES}
+  infoClass: {level: internal}
+  status: approved
+diagnoses:
+- id: DIAG-ATLAS-SITE-VISITS
+  statement: Site visits for updates make our products expensive to run, and customers start to choose remotely managed devices.
+  crux: The products update differently and none keeps an audit trail.
+  uncertainty: 2
+  motivatedBy: [SN-ATLAS-REMOTE-UPDATE, TRD-ATLAS-REMOTE-OPERATIONS, EVD-ATLAS-PANEL-NOTES]
+  infoClass: {level: internal}
+  status: approved
+policies:
+- id: GPOL-ATLAS-ONE-UPDATE-PATH
+  statement: Give both products one signed, audited update path before adding features.
+  will: [one update path for both products]
+  willNot: [a new product line in 2027]
+  addresses: [DIAG-ATLAS-SITE-VISITS]
+  serves: MSN-ATLAS
+  choices:
+  - id: CH-ATLAS-SIGNED-UPDATES
+    title: Signed updates on every device
+    statement: Every field update is signed and recorded.
+  infoClass: {level: internal}
+  status: approved
+options:
+- id: OPT-ATLAS-NEW-LINE
+  statement: Start a new product line for remote management.
+  infoClass: {level: internal}
+  status: rejected
+assessments:
+- id: ASMT-ATLAS-RADIO-BANDWIDTH
+  statement: The relay radio has bandwidth for signed update images.
+  kind: assumption
+  about: [orion::CAP-ORION-MISSION]
+  infoClass: {level: internal}
+  status: proposed
+strategies:
+- id: STRAT-ATLAS-2027
+  statement: Make field updates trusted across the portfolio.
+  level: enterprise
+  serves: MSN-ATLAS
+  diagnosis: DIAG-ATLAS-SITE-VISITS
+  policy: GPOL-ATLAS-ONE-UPDATE-PATH
+  choices: [CH-ATLAS-SIGNED-UPDATES]
+  actions: [INI-ATLAS-EDGE-TRUST]
+  decision: DEC-ATLAS-STRATEGY-2027
+  tier: 1
+  infoClass: {level: internal}
+  status: approved
+goals:
+- id: GOAL-ATLAS-TRUSTED-EDGE
+  statement: Make every field update trusted, so customers stop sending people to site.
+  kind: outcome
+  drives: [{to: MSN-ATLAS, strength: 3}]
+  motivatedBy: [SN-ATLAS-REMOTE-UPDATE]
+  infoClass: {level: internal}
+  status: approved
+objectives:
+- id: OBJ-ATLAS-FIELD-UPDATES
+  statement: Ship signed remote updates on both products by the end of 2027.
+  drives: [{to: GOAL-ATLAS-TRUSTED-EDGE, strength: 3}]
+  targets:
+  - {capability: aegis::CAP-AEGIS-MISSION, fit: direct, status: proposed}
+  - {capability: orion::CAP-ORION-MISSION, fit: partial, status: proposed}
+  due: 2027-12
+  infoClass: {level: internal}
+  status: approved
+keyResults:
+- id: KR-ATLAS-SITE-VISITS
+  title: Halve the site visits for updates
+  of: OBJ-ATLAS-FIELD-UPDATES
+  baseline: {value: 4, when: 2026-12, evidence: EVD-ATLAS-PANEL-NOTES}
+  target: {measure: MEAS-ATLAS-SITE-VISITS, op: "<=", threshold: 2, due: 2027-12}
+  infoClass: {level: internal}
+  status: approved

@@ -418,6 +418,9 @@ func (s *Server) authoredEntity(id string) (string, any, bool) {
 	if entity, ok := entityByID(s.bundle.Architecture.Decisions, id); ok {
 		return "decision", entity, true
 	}
+	if r, ok := model.NewStrategyIndex(*s.bundle).Record(id); ok {
+		return r.Kind, r.Value, true
+	}
 	return "", nil, false
 }
 
@@ -471,6 +474,7 @@ func (s *Server) graphNodes(query string, max int) []map[string]any {
 	for _, k := range authoredKinds {
 		out = append(out, k.nodes(a, query)...)
 	}
+	out = append(out, strategyNodes(model.NewStrategyIndex(*s.bundle), query)...)
 	sort.SliceStable(out, func(i, j int) bool { return out[i]["id"].(string) < out[j]["id"].(string) })
 	if len(out) > max {
 		out = out[:max]
@@ -531,6 +535,7 @@ func (s *Server) graphEdges(query string, max int) []map[string]any {
 			out = append(out, map[string]any{"type": m.Type, "from": m.From, "to": m.To, "description": m.Description})
 		}
 	}
+	out = append(out, strategyEdges(*s.bundle, strings.ToLower(query))...)
 	if len(out) > max {
 		out = out[:max]
 	}

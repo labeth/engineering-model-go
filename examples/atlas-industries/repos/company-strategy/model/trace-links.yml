@@ -1,0 +1,20 @@
+schemaVersion: 3
+traceLinks:
+- id: LNK-ATLAS-001
+  title: The edge trust initiative delivers the portfolio capability
+  type: delivers
+  from: INI-ATLAS-EDGE-TRUST
+  to: portfolio::CAP-ATLAS-PORTFOLIO
+  fit: partial
+  status: accepted
+  pinned: {version: v0.1.0}
+  reviewedBy: STK-ATLAS-OPERATOR
+  reviewedOn: 2026-12-08
+- id: LNK-ATLAS-002
+  title: The Aegis mission capability provides remote updates
+  type: providedBy
+  from: SN-ATLAS-REMOTE-UPDATE
+  to: aegis::CAP-AEGIS-MISSION
+  fit: direct
+  status: claimed
+  pinned: {version: v0.1.0}

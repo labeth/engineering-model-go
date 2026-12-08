@@ -1,0 +1,23 @@
+schemaVersion: 3
+teams:
+- id: TEAM-ATLAS-AEGIS
+  title: Aegis product team
+  infoClass: {level: internal}
+skills:
+- id: SKILL-ATLAS-FIRMWARE
+  title: Firmware engineering
+  infoClass: {level: internal}
+intervals:
+- id: PI-ATLAS-2027-H1
+  title: First half of 2027
+  from: 2027-01
+  to: 2027-06
+  column: Next
+  infoClass: {level: internal}
+plans:
+- id: CAPP-ATLAS-AEGIS-2027-H1
+  title: Aegis capacity, first half of 2027
+  unit: TEAM-ATLAS-AEGIS
+  interval: PI-ATLAS-2027-H1
+  hours: {SKILL-ATLAS-FIRMWARE: 600}
+  infoClass: {level: internal}

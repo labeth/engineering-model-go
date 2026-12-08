@@ -1,0 +1,26 @@
+schemaVersion: 3
+stakeholders:
+- id: STK-ATLAS-OPERATOR
+  title: Site security operator
+  statement: Runs perimeter sensors and relays at customer sites.
+  infoClass: {level: internal}
+  status: approved
+needs:
+- id: SN-ATLAS-REMOTE-UPDATE
+  said: We lose a day every time a sensor needs a firmware fix, because someone has to drive out to the site.
+  source: SRC-ATLAS-CUSTOMER-PANEL
+  when: 2026-10
+  heldBy: STK-ATLAS-OPERATOR
+  statement: Update field devices remotely without a site visit.
+  contributesTo: [GOAL-ATLAS-TRUSTED-EDGE]
+  measuredBy:
+  - {measure: MEAS-ATLAS-SITE-VISITS, op: "<=", threshold: 2, unit: visits per quarter}
+  infoClass: {level: internal}
+  status: validated
+gaps:
+- id: GAP-ATLAS-UPDATE-AUDIT
+  title: No audit trail of field updates across products
+  capability: portfolio::CAP-ATLAS-PORTFOLIO
+  needs: [SN-ATLAS-REMOTE-UPDATE]
+  infoClass: {level: internal}
+  status: proposed

@@ -25,7 +25,7 @@ func requiredSwitchDiagnostics(b model.Bundle) []Diagnostic {
 	atMVP := hasTier && rank >= model.TierRank(model.TierMVP)
 	atProduct := hasTier && rank >= model.TierRank(model.TierProduct)
 
-	if !processOnly(b) {
+	if hasRequirementSwitches(b) {
 		s.requirementSwitches(b, atMVP)
 	}
 	if atProduct && b.Manifest.Health == nil {
@@ -72,4 +72,20 @@ func (s *diagSink) lintModeSwitch(b model.Bundle, atMVP bool) {
 	default:
 		s.fail("lint.mode_invalid", "lintRun.mode", fmt.Sprintf("lintRun.mode %q must be strict or guided", b.Requirements.LintRun.Mode))
 	}
+}
+
+// strategyOnly reports whether b is a module of kind strategy without a
+// requirements document: like a process module it has no requirement
+// switches (ADR-EMG-292).
+// TRLC-LINKS: REQ-EMG-292
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func strategyOnly(b model.Bundle) bool {
+	return strings.TrimSpace(b.Manifest.Module.Kind) == model.ModuleKindStrategy && !b.Sources.Has("requirements")
+}
+
+// hasRequirementSwitches reports whether b asks the requirement switches:
+// every module but a process or strategy module without requirements.
+// TRLC-LINKS: REQ-EMG-263, REQ-EMG-292
+func hasRequirementSwitches(b model.Bundle) bool {
+	return !processOnly(b) && !strategyOnly(b)
 }

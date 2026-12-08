@@ -37,30 +37,41 @@ import (
 )
 
 // DocumentKinds are the document kinds of a manifest, in manifest order.
-var DocumentKinds = []string{"catalog", "requirements", "architecture", "behavior", "assurance", "compliance", "views", "decisions", "aviation", "reqLinks", "process", "method"}
+var DocumentKinds = []string{"catalog", "requirements", "architecture", "behavior", "assurance", "compliance", "views", "decisions", "aviation", "reqLinks", "process", "method", "needs", "intelligence", "strategy", "measures", "roadmap", "capacity", "traceLinks"}
+
+// StrategyDocumentKinds are the optional strategy documents (ADR-EMG-292),
+// in manifest order.
+var StrategyDocumentKinds = []string{"needs", "intelligence", "strategy", "measures", "roadmap", "capacity", "traceLinks"}
 
 // optionalDocumentKinds are the kinds a manifest of any module kind may
 // leave out.
-var optionalDocumentKinds = map[string]bool{"aviation": true, "reqLinks": true, "process": true, "method": true}
+var optionalDocumentKinds = map[string]bool{
+	"aviation": true, "reqLinks": true, "process": true, "method": true,
+	"needs": true, "intelligence": true, "strategy": true, "measures": true, "roadmap": true, "capacity": true, "traceLinks": true,
+}
 
-// systemDocumentKinds are the kinds every module but one of kind process
-// requires; a process module requires the catalog, decisions and process
-// documents only (ADR-EMG-264).
+// systemDocumentKinds are the kinds every module but one of kind process or
+// strategy requires; a process module requires the catalog, decisions and
+// process documents only (ADR-EMG-264), a strategy module the catalog,
+// decisions and strategy documents (ADR-EMG-292).
 var systemDocumentKinds = map[string]bool{"requirements": true, "architecture": true, "behavior": true, "assurance": true, "compliance": true, "views": true}
 
 // DocumentRequired reports whether a module of moduleKind must name the
 // document kind.
-// TRLC-LINKS: REQ-EMG-263
+// TRLC-LINKS: REQ-EMG-263, REQ-EMG-292
 // ENGMODEL-LINKS: FU-MODEL-LOADER
 func DocumentRequired(moduleKind, kind string) bool {
-	if strings.TrimSpace(moduleKind) == ModuleKindProcess {
+	switch strings.TrimSpace(moduleKind) {
+	case ModuleKindProcess:
 		return kind == "catalog" || kind == "decisions" || kind == "process"
+	case ModuleKindStrategy:
+		return kind == "catalog" || kind == "decisions" || kind == "strategy"
 	}
 	return !optionalDocumentKinds[kind]
 }
 
 // IsSystemDocumentKind reports whether kind is one of the six documents
-// that a module of kind process may leave out.
+// that a module of kind process or strategy may leave out.
 // TRLC-LINKS: REQ-EMG-263
 func IsSystemDocumentKind(kind string) bool {
 	return systemDocumentKinds[kind]
@@ -74,6 +85,8 @@ func documentField(r *DocumentReferences, kind string) *[]string {
 		"behavior": &r.Behavior, "assurance": &r.Assurance, "compliance": &r.Compliance,
 		"views": &r.Views, "decisions": &r.Decisions, "aviation": &r.Aviation, "reqLinks": &r.ReqLinks,
 		"process": &r.Process, "method": &r.Method,
+		"needs": &r.Needs, "intelligence": &r.Intelligence, "strategy": &r.Strategy, "measures": &r.Measures,
+		"roadmap": &r.Roadmap, "capacity": &r.Capacity, "traceLinks": &r.TraceLinks,
 	}
 	return fields[kind]
 }

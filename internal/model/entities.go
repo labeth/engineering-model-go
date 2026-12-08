@@ -92,7 +92,31 @@ var listKinds = map[string]string{
 
 // documentOrder is the order documents are read in. The catalog is last, so a catalog entry for an ID
 // that another document defines joins that entity instead of defining a second one.
-var documentOrder = []string{"requirements", "architecture", "behavior", "assurance", "compliance", "views", "decisions", "reqLinks", "aviation", "catalog"}
+var documentOrder = []string{"requirements", "architecture", "behavior", "assurance", "compliance", "views", "decisions", "reqLinks", "aviation",
+	"needs", "intelligence", "strategy", "measures", "roadmap", "capacity", "traceLinks", "catalog"}
+
+// documentListKinds are the kinds of the lists of a strategy document whose key another document uses for
+// another kind (needs stakeholders are not NAF stakeholders) or that a plain singular would misname.
+var documentListKinds = map[string]map[string]string{
+	"needs":        {"stakeholders": "stakeholder", "needs": "need", "gaps": "gap"},
+	"intelligence": {"sources": "source", "evidence": "evidence", "signals": "signal", "trends": "trend", "scenarios": "scenario"},
+	"strategy": {"visions": "vision", "missions": "mission", "diagnoses": "diagnosis", "policies": "guiding_policy",
+		"choices": "strategic_choice", "options": "option", "assessments": "assessment", "strategies": "strategy",
+		"goals": "goal", "objectives": "objective", "keyResults": "key_result", "increments": "capability_increment",
+		"phases": "capability_phase"},
+	"roadmap": {"buckets": "bucket", "initiatives": "initiative", "bets": "bet", "milestones": "milestone",
+		"workPackages": "work_package", "handoffs": "handoff"},
+	"capacity":   {"teams": "team", "skills": "skill", "intervals": "planning_interval", "plans": "capacity_plan"},
+	"traceLinks": {"traceLinks": "trace_link"},
+}
+
+// fieldLists are the lists of IDs that are local to their record (the acceptance criteria AC-1 of a work
+// package): they stay fields of the record and are no entities.
+var fieldLists = map[string]bool{"acceptance": true}
+
+// EdgeTraceLink is a typed trace link of the traceLinks document: Via is the link type (delivers,
+// providedBy, ...) and Description the link ID.
+const EdgeTraceLink = "trace_link"
 
 var idToken = regexp.MustCompile(`\b[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+\b`)
 
@@ -106,6 +130,7 @@ func BuildEntityIndex(b Bundle) (EntityIndex, error) {
 		"requirements": b.Requirements, "architecture": b.Architecture, "behavior": b.Behavior, "assurance": b.Assurance,
 		"compliance": b.Compliance, "views": b.Views, "decisions": b.Decisions, "reqLinks": b.ReqLinks, "catalog": b.Catalog,
 	}
+	addStrategyDocuments(docs, b)
 	if b.Aviation != nil {
 		docs["aviation"] = *b.Aviation
 	}
@@ -131,8 +156,34 @@ func BuildEntityIndex(b Bundle) (EntityIndex, error) {
 		idx.Entities = append(idx.Entities, *e)
 	}
 	sort.Slice(idx.Entities, func(i, j int) bool { return idx.Entities[i].ID < idx.Entities[j].ID })
+	w.traceLinks(b.TraceLinks.TraceLinks)
 	w.references(&idx)
 	return idx, nil
+}
+
+// addStrategyDocuments adds the strategy documents the bundle has.
+// TRLC-LINKS: REQ-EMG-298
+func addStrategyDocuments(docs map[string]any, b Bundle) {
+	for name, doc := range map[string]any{
+		"needs": b.Needs, "intelligence": b.Intelligence, "strategy": b.Strategy, "measures": b.Measures,
+		"roadmap": b.Roadmap, "capacity": b.Capacity, "traceLinks": b.TraceLinks,
+	} {
+		if b.Sources.Has(name) {
+			docs[name] = doc
+		}
+	}
+}
+
+// traceLinks adds the trace links as typed edges from their from to their to. The from is an entity of the
+// index; the to may name a dependency (alias::CAP-...), which the index keeps as written.
+// TRLC-LINKS: REQ-EMG-298
+func (w *entityWalker) traceLinks(links []TraceLink) {
+	for _, l := range links {
+		from, to := strings.TrimSpace(l.From), strings.TrimSpace(l.To)
+		if w.known(from) && (w.known(to) || strings.Contains(to, "::")) {
+			w.edges[EntityReference{From: from, To: to, Via: strings.TrimSpace(l.Type), Type: EdgeTraceLink, Description: l.ID}] = struct{}{}
+		}
+	}
 }
 
 type entityWalker struct {
@@ -167,7 +218,7 @@ func (w *entityWalker) walkMap(m map[string]any, parent string) {
 // TRLC-LINKS: REQ-EMG-189
 func (w *entityWalker) walkList(list []any, key, parent string) {
 	items, ok := entityItems(list)
-	if !ok {
+	if !ok || fieldLists[key] {
 		for _, e := range list {
 			w.walk(e, key, parent)
 		}
@@ -219,7 +270,7 @@ func splitEntityFields(m map[string]any) (fields map[string]any, children []stri
 	for _, k := range sortedKeys(m) {
 		switch {
 		case k == "id":
-		case isEntityList(m[k]):
+		case isEntityList(m[k]) && !fieldLists[k]:
 			children = append(children, k)
 		default:
 			fields[k] = m[k]
@@ -235,7 +286,7 @@ func (w *entityWalker) add(m map[string]any, key, parent string) {
 	if e, ok := w.byID[id]; ok {
 		w.join(e, fields, parent)
 	} else {
-		e := &Entity{ID: id, Kind: kindFor(key, m), Documents: []string{w.document}, Parent: parent, Fields: fields}
+		e := &Entity{ID: id, Kind: kindIn(w.document, key, m), Documents: []string{w.document}, Parent: parent, Fields: fields}
 		e.Title = titleOf(id, fields)
 		w.byID[id] = e
 	}
@@ -400,6 +451,16 @@ func kindFor(key string, m map[string]any) string {
 		return k
 	}
 	return singular(snake(key))
+}
+
+// kindIn is the kind of an item of the list key of a document: the document's own kind for the list, else
+// kindFor.
+// TRLC-LINKS: REQ-EMG-189, REQ-EMG-298
+func kindIn(document, key string, m map[string]any) string {
+	if k, ok := documentListKinds[document][key]; ok {
+		return k
+	}
+	return kindFor(key, m)
 }
 
 // TRLC-LINKS: REQ-EMG-189

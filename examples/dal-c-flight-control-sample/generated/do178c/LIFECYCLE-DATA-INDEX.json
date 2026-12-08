@@ -24,7 +24,7 @@
       "state": "planned",
       "approvals": null,
       "objectiveRefs": [
-        "OBJ-CUSTOMER-001"
+        "AOBJ-CUSTOMER-001"
       ]
     },
     {

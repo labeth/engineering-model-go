@@ -99,7 +99,7 @@ func loadBundle(manifestPath string, published bool) (Bundle, error) {
 	if err := loader.loadAviation(&bundle, architectureInput); err != nil {
 		return Bundle{}, err
 	}
-	for _, slot := range []documentSlot{{"reqLinks", &bundle.ReqLinks}, {"process", &bundle.Process}, {"method", &bundle.Method}} {
+	for _, slot := range optionalSlots(&bundle) {
 		if err := loader.loadOptional(slot.kind, slot.out); err != nil {
 			return Bundle{}, err
 		}
@@ -107,6 +107,19 @@ func loadBundle(manifestPath string, published bool) (Bundle, error) {
 	bundle.Architecture = assembleArchitecture(manifest, architectureInput, bundle)
 	bundle.Design = DesignDocument{SchemaVersion: CurrentSchemaVersion, Design: bundle.Views.Design}
 	return bundle, nil
+}
+
+// optionalSlots are the optional documents a bundle decodes when the
+// manifest names them: requirement links, process and method (ADR-EMG-264)
+// and the strategy documents (ADR-EMG-292).
+// TRLC-LINKS: REQ-EMG-053, REQ-EMG-263, REQ-EMG-292
+func optionalSlots(b *Bundle) []documentSlot {
+	return []documentSlot{
+		{"reqLinks", &b.ReqLinks}, {"process", &b.Process}, {"method", &b.Method},
+		{"needs", &b.Needs}, {"intelligence", &b.Intelligence}, {"strategy", &b.Strategy},
+		{"measures", &b.Measures}, {"roadmap", &b.Roadmap}, {"capacity", &b.Capacity},
+		{"traceLinks", &b.TraceLinks},
+	}
 }
 
 // loadManifest resolves the manifest path and decodes the manifest at the
@@ -212,8 +225,8 @@ func (l documentLoader) loadCore(b *Bundle) (ArchitectureInputDocument, error) {
 }
 
 // decodeCore decodes a core document; a system document that a module of
-// kind process leaves out stays empty (ADR-EMG-264).
-// TRLC-LINKS: REQ-EMG-001, REQ-EMG-263
+// kind process or strategy leaves out stays empty (ADR-EMG-264, ADR-EMG-292).
+// TRLC-LINKS: REQ-EMG-001, REQ-EMG-263, REQ-EMG-292
 func (l documentLoader) decodeCore(slot documentSlot) error {
 	if len(l.files[slot.kind]) == 0 && IsSystemDocumentKind(slot.kind) {
 		return nil
