@@ -2291,6 +2291,7 @@ flowchart LR
       CODE_ASCIIDOC_REQUIREMENT_KIND_GO["asciidoc_requirement_kind.go"]:::code_element
       CODE_ASCIIDOC_TEMPLATE_GO["asciidoc_template.go"]:::code_element
       CODE_ASCIIDOC_VIEWS_GO["asciidoc_views.go"]:::code_element
+      CODE_CATEGORIES_GO["categories.go"]:::code_element
       CODE_DATAMODEL_GO["datamodel.go"]:::code_element
       CODE_DATAMODEL_MERMAID_GO["datamodel/mermaid.go"]:::code_element
       CODE_DERIVED_GO["derived.go"]:::code_element
@@ -46572,10 +46573,13 @@ flowchart TB
   REQC_REQ_EMG_292 -->|applies_to| FU_FU_ASCIIDOC_GENERATOR
   RTC_FU_ASCIIDOC_GENERATOR_RUNTIME["AsciiDoc Generator runtime (inferred)"]:::runtime_element
   FU_FU_ASCIIDOC_GENERATOR -->|runtime evidence| RTC_FU_ASCIIDOC_GENERATOR_RUNTIME
+  CODE_REQ_EMG_292_CATEGORIES_GO["categories.go: 17, 22, 33, 43, 64, 82, 89, 100"]:::code_element
+  RTC_FU_ASCIIDOC_GENERATOR_RUNTIME --->|implemented_by| CODE_REQ_EMG_292_CATEGORIES_GO
+  REQC_REQ_EMG_292 -->|code trace| CODE_REQ_EMG_292_CATEGORIES_GO
   CODE_REQ_EMG_292_DATAMODEL_GO["datamodel.go: 69, 78, 101, 109, 125, 136, 161, 171, 177, 193, 207, 215, 225, 235, 245, 264, 276, 290, 299, 314, 332, 343, 362, 371, 387, 395, 415, 428, 443, 455, 469, 481, 487"]:::code_element
   RTC_FU_ASCIIDOC_GENERATOR_RUNTIME --->|implemented_by| CODE_REQ_EMG_292_DATAMODEL_GO
   REQC_REQ_EMG_292 -->|code trace| CODE_REQ_EMG_292_DATAMODEL_GO
-  CODE_REQ_EMG_292_DATAMODEL_MERMAID_GO["datamodel/mermaid.go: 21, 39, 48, 61, 93, 105, 117, 134, 146, 158, 171, 184, 191, 201, 208, 215, 222, 230, 239, 245, 255, 274, 290, 318, 333, 355, 371, 380, 391, 401, 417, 428, 444, 454, 460, 477, 495, 502, 513, 533, 546, 565, 576, 588, 597"]:::code_element
+  CODE_REQ_EMG_292_DATAMODEL_MERMAID_GO["datamodel/mermaid.go: 21, 41, 51, 66, 98, 110, 122, 139, 151, 163, 176, 189, 196, 206, 213, 220, 227, 235, 244, 250, 260, 279, 295, 323, 338, 360, 376, 385, 396, 406, 422, 433, 449, 459, 465, 482, 500, 507, 518, 538, 551, 570, 581, 593, 602"]:::code_element
   RTC_FU_ASCIIDOC_GENERATOR_RUNTIME --->|implemented_by| CODE_REQ_EMG_292_DATAMODEL_MERMAID_GO
   REQC_REQ_EMG_292 -->|code trace| CODE_REQ_EMG_292_DATAMODEL_MERMAID_GO
   CODE_REQ_EMG_292_DATAMODEL_SCHEMA_GO["datamodel/schema.go: 40, 78, 104, 137, 160, 180, 199, 205, 213, 234, 250, 269, 285, 304, 313"]:::code_element
@@ -46584,13 +46588,13 @@ flowchart TB
   CODE_REQ_EMG_292_DERIVED_GO["derived.go: 27, 95"]:::code_element
   RTC_FU_ASCIIDOC_GENERATOR_RUNTIME --->|implemented_by| CODE_REQ_EMG_292_DERIVED_GO
   REQC_REQ_EMG_292 -->|code trace| CODE_REQ_EMG_292_DERIVED_GO
-  CODE_REQ_EMG_292_DOCS_GO["docs.go: 27, 31, 37, 58, 72, 89, 105, 122, 132, 146, 169, 178, 193, 212, 230"]:::code_element
+  CODE_REQ_EMG_292_DOCS_GO["docs.go: 30, 34, 40, 61, 75, 92, 108, 125, 135, 149, 172, 181, 196, 211, 230, 249"]:::code_element
   RTC_FU_ASCIIDOC_GENERATOR_RUNTIME --->|implemented_by| CODE_REQ_EMG_292_DOCS_GO
   REQC_REQ_EMG_292 -->|code trace| CODE_REQ_EMG_292_DOCS_GO
   CODE_REQ_EMG_292_ENGDATAMODEL_MAIN_GO["engdatamodel/main.go: 17, 29"]:::code_element
   RTC_FU_ASCIIDOC_GENERATOR_RUNTIME --->|implemented_by| CODE_REQ_EMG_292_ENGDATAMODEL_MAIN_GO
   REQC_REQ_EMG_292 -->|code trace| CODE_REQ_EMG_292_ENGDATAMODEL_MAIN_GO
-  CODE_REQ_EMG_292_FAMILIES_GO["families.go: 99, 105, 112"]:::code_element
+  CODE_REQ_EMG_292_FAMILIES_GO["families.go: 100, 106, 113"]:::code_element
   RTC_FU_ASCIIDOC_GENERATOR_RUNTIME --->|implemented_by| CODE_REQ_EMG_292_FAMILIES_GO
   REQC_REQ_EMG_292 -->|code trace| CODE_REQ_EMG_292_FAMILIES_GO
   CODE_REQ_EMG_292_REFS_GO["refs.go: 111, 117, 124, 375"]:::code_element
@@ -46602,7 +46606,7 @@ flowchart TB
   VERC_VER_INF_TEST_DATAMODEL_TEST_98D46B --->|implemented_by| VERCODE_REQ_EMG_292_VER_INF_TEST_DATAMODEL_TEST_98D46B_DATAMODEL_TEST_GO
   VERC_VER_INF_TEST_DIAGRAMS_TEST_F67A74["VER-INF-TEST-DIAGRAMS_TEST-F67A74 (not-run)"]:::verification
   VERC_VER_INF_TEST_DIAGRAMS_TEST_F67A74 -->|verifies| REQC_REQ_EMG_292
-  VERCODE_REQ_EMG_292_VER_INF_TEST_DIAGRAMS_TEST_F67A74_DIAGRAMS_TEST_GO["diagrams_test.go: 13, 32, 83, 120"]:::code_element
+  VERCODE_REQ_EMG_292_VER_INF_TEST_DIAGRAMS_TEST_F67A74_DIAGRAMS_TEST_GO["diagrams_test.go: 13, 32, 57, 109, 146"]:::code_element
   VERC_VER_INF_TEST_DIAGRAMS_TEST_F67A74 --->|implemented_by| VERCODE_REQ_EMG_292_VER_INF_TEST_DIAGRAMS_TEST_F67A74_DIAGRAMS_TEST_GO
   VERC_VER_INF_TEST_FIELDS_TEST_97EFF9["VER-INF-TEST-FIELDS_TEST-97EFF9 (not-run)"]:::verification
   VERC_VER_INF_TEST_FIELDS_TEST_97EFF9 -->|verifies| REQC_REQ_EMG_292
@@ -48710,7 +48714,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |test
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_292,REQ-EMG-292>>
-|Test Code Elements |diagrams_test.go:13, 32, 83, 120
+|Test Code Elements |diagrams_test.go:13, 32, 57, 109, 146
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_GENERATION_RUN_REQUESTED,EVT-GENERATION-RUN-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MODEL_CHANGE_TO_VERIFIED_ARTIFACTS,FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS>>, <<REF_IDX-CATALOG_FU_ASCIIDOC_GENERATOR,FU-ASCIIDOC-GENERATOR>>
 |Result Summary |not-run:1
 |Evidence |internal/datamodel/diagrams_test.go

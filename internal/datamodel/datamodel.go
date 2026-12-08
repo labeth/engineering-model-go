@@ -248,7 +248,7 @@ func (b *builder) addDocumentNodes() {
 	b.addNode(&Node{Key: workspaceKey, Family: "composition", Picture: "composition", Label: "Workspace file", Where: "engmod.work.yml"})
 	for _, name := range docs.Fields {
 		key := docKey(name)
-		b.addNode(&Node{Key: key, Family: "composition", Label: humanize(name) + " document", Where: "engmod.yml: documents." + name})
+		b.addNode(&Node{Key: key, Family: "documents", Label: humanize(name) + " document", Where: "engmod.yml: documents." + name})
 		b.m.Edges = append(b.m.Edges, Edge{From: manifestKey, To: key, Label: "documents." + name, Style: StyleContains})
 	}
 	for _, s := range b.shapes {

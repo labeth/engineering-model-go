@@ -15,23 +15,25 @@ type Block struct {
 	Content string
 }
 
-// Blocks renders the overview and one block per picture of every family, in
-// README order. A picture without kinds renders an empty block.
+// Blocks renders the category overview and one block per picture of every
+// family, in README order. A picture without kinds renders an empty block.
 // TRLC-LINKS: REQ-EMG-292
 func (m Model) Blocks() []Block {
 	var blocks []Block
 	for _, v := range m.views() {
-		blocks = append(blocks, Block{Name: v.name, Content: fence(v.render())})
+		blocks = append(blocks, Block{Name: v.name, Content: fence(v.render()) + v.note})
 	}
 	return blocks
 }
 
 // view is one generated diagram: its block name, the diagram (nil for a
-// picture without kinds) and the family subgraphs it groups nodes in.
+// picture without kinds), the family subgraphs it groups nodes in and a
+// note written under it.
 type view struct {
 	name   string
 	d      *diagram
 	groups []Family
+	note   string
 }
 
 // render writes the diagram of a view, "" when it has none.
@@ -43,10 +45,13 @@ func (v view) render() string {
 	return v.d.render("flowchart LR", v.groups)
 }
 
-// views builds the overview and the picture diagrams, in README order.
+// views builds the category overview and the picture diagrams, in README
+// order.
 // TRLC-LINKS: REQ-EMG-292
 func (m Model) views() []view {
-	out := []view{{name: "overview", d: m.overview(), groups: m.Families}}
+	note := fmt.Sprintf("\nSee the full data model, all %d kinds and %d links between them: [%s](%s).\n",
+		len(m.Nodes), len(m.linkPairs()), FullFile, FullFile)
+	out := []view{{name: "overview", d: m.categoryDiagram(), note: note}}
 	for _, f := range m.Families {
 		for _, p := range f.Pictures {
 			out = append(out, view{name: f.ID + "/" + p.ID, d: m.picture(f, p)})
@@ -75,7 +80,7 @@ type diagram struct {
 	order   []edgeKey
 	family  string
 	present map[string]bool
-	// compact draws a node with its name and ID prefix only (the overview).
+	// compact draws a node with its name and ID prefix only (the full and the category diagram).
 	compact bool
 	// selfLinks are the labels of the links of a kind to itself in a
 	// compact diagram.
@@ -110,7 +115,7 @@ func (d *diagram) addNode(key string) {
 }
 
 // addEdge adds an edge and its ends; a parallel edge joins its label. In a
-// compact diagram (the overview, drawn in subgraphs) a link of a kind to
+// compact diagram (the full diagram, drawn in subgraphs) a link of a kind to
 // itself is a line of the kind's label, because Mermaid cannot lay out a
 // self-loop inside a subgraph.
 // TRLC-LINKS: REQ-EMG-292
@@ -179,7 +184,7 @@ func (d *diagram) drawsInPicture(e Edge, p Picture) bool {
 }
 
 // hiddenEnd reports whether a picture never draws a node as an edge end:
-// a requirement kind of another family or an overview-only node.
+// a requirement kind of another family or a node drawn in the full diagram only.
 // TRLC-LINKS: REQ-EMG-292
 func (d *diagram) hiddenEnd(key string) bool {
 	return d.foreignKind(key) || d.overviewOnly(key)
@@ -223,11 +228,11 @@ func (d *diagram) foreignKind(key string) bool {
 	return strings.HasPrefix(key, "kind:") && !d.local[key]
 }
 
-// overview builds the complete diagram: every kind, in family subgraphs,
+// full builds the complete diagram of docs/data-model-full.md: every kind, in family subgraphs,
 // and every link between two kinds (a reference, a containment, a derived
 // or same-ID link); only the links to the any-element targets are left out.
 // TRLC-LINKS: REQ-EMG-292
-func (m Model) overview() *diagram {
+func (m Model) full() *diagram {
 	d := newDiagram(m, "", m.keysWhere(func(*Node) bool { return true }))
 	d.compact = true
 	d.addEdgesWhere(m.betweenKinds)

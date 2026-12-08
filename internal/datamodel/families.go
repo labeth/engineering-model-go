@@ -54,6 +54,7 @@ type kindSpec struct {
 
 // families lists the families in README order.
 var families = []Family{
+	{ID: "documents", Title: "Model documents"},
 	{ID: "vocabulary", Title: "Vocabulary", Pictures: []Picture{
 		{ID: "terms", Title: "Catalog terms", Incoming: true, Holders: []string{docKey("catalog")},
 			Also: []string{kREQ + ".forEach", kREQ + ".deadline.unit", kREQ + "->" + AnyTerm}}}},

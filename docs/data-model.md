@@ -8,6 +8,23 @@ others are conventions. A reference marked *checked* is resolved by the validato
 is a convention nothing resolves, and *alias::ID* names a record of a dependency that composition
 resolves. Derived kinds are found or produced by the tools, not written in YAML.
 
+## Model documents
+
+| Kind | Where | ID prefix | References |
+|---|---|---|---|
+| Catalog document | `engmod.yml: documents.catalog` | - | - |
+| Requirements document | `engmod.yml: documents.requirements` | - | - |
+| Architecture document | `engmod.yml: documents.architecture` | - | - |
+| Behavior document | `engmod.yml: documents.behavior` | - | - |
+| Assurance document | `engmod.yml: documents.assurance` | - | - |
+| Compliance document | `engmod.yml: documents.compliance` | - | - |
+| Views document | `engmod.yml: documents.views` | - | - |
+| Decisions document | `engmod.yml: documents.decisions` | - | - |
+| Aviation document | `engmod.yml: documents.aviation` | - | - |
+| Req links document | `engmod.yml: documents.reqLinks` | - | - |
+| Process document | `engmod.yml: documents.process` | - | - |
+| Method document | `engmod.yml: documents.method` | - | - |
+
 ## Vocabulary
 
 | Kind | Where | ID prefix | References |
@@ -150,18 +167,6 @@ resolves. Derived kinds are found or produced by the tools, not written in YAML.
 | Requirement link | `reqLinks: reqLinks[]` | LNK-… | `parent` → Requirement (checked)<br>`child` → Provided item (capability), Assumption of use (checked)<br>`evidence` → Requirement, Control, Control verification, Test (checked)<br>`reviewedBy` → Actor (checked) |
 | Manifest | `engmod.yml` | - | - |
 | Workspace file | `engmod.work.yml` | - | - |
-| Catalog document | `engmod.yml: documents.catalog` | - | - |
-| Requirements document | `engmod.yml: documents.requirements` | - | - |
-| Architecture document | `engmod.yml: documents.architecture` | - | - |
-| Behavior document | `engmod.yml: documents.behavior` | - | - |
-| Assurance document | `engmod.yml: documents.assurance` | - | - |
-| Compliance document | `engmod.yml: documents.compliance` | - | - |
-| Views document | `engmod.yml: documents.views` | - | - |
-| Decisions document | `engmod.yml: documents.decisions` | - | - |
-| Aviation document | `engmod.yml: documents.aviation` | - | - |
-| Req links document | `engmod.yml: documents.reqLinks` | - | - |
-| Process document | `engmod.yml: documents.process` | - | - |
-| Method document | `engmod.yml: documents.method` | - | - |
 | Lock file | engws, engmod.lock.yml (derived) | - | `pins` → Dependency |
 
 ## Views and documents
