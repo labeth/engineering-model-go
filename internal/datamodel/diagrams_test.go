@@ -98,17 +98,26 @@ func TestOnlyTheOverviewDrawsFamilyBoxes(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	d := m.categoryDiagram()
-	for _, key := range d.nodes {
-		if got := d.class(key); got != "family" {
-			t.Errorf("overview node %s has class %q, want family", key, got)
-		}
+	for _, key := range nodesWithout(m.categoryDiagram(), "family") {
+		t.Errorf("overview node %s does not have the family class", key)
 	}
 	for _, b := range append(m.Blocks(), Block{Name: FullFile, Content: m.Full()}) {
 		if uses := strings.Contains(b.Content, "classDef family "); uses != (b.Name == "overview") {
 			t.Errorf("diagram %s: uses the family class = %v, want %v", b.Name, uses, b.Name == "overview")
 		}
 	}
+}
+
+// nodesWithout lists the nodes of a diagram whose style class is not the
+// given one.
+func nodesWithout(d *diagram, class string) []string {
+	var out []string
+	for _, key := range d.nodes {
+		if d.class(key) != class {
+			out = append(out, key)
+		}
+	}
+	return out
 }
 
 // drawnPairs is every ordered node pair a diagram links, a self-link
