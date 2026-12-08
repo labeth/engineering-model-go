@@ -1956,7 +1956,7 @@ Core files:
 ├── cmd/                        command-line tools (engdoc, engview, engtrace, engchange, engspec,
 │                               enggemara, engoscal, engsysml, engstruct, engdragon, engnaf,
 │                               engtrlc, englobster, engair, engquint, engkani, enghealth, engprocess, engmcp, engws,
-│                               sysmlmetamodel)
+│                               engdatamodel, sysmlmetamodel)
 ├── internal/
 │   ├── model/                  model types, loader, canonical bundle, embedded CUE schema (schema/)
 │   ├── validate/               diagnostics and bundle validation rules
@@ -1981,6 +1981,7 @@ Core files:
 │   ├── mcp/                    MCP server
 │   ├── engws/                  engmod.work.yml workspace tool
 │   ├── cliflags/               shared command-line flags
+│   ├── datamodel/              data model diagrams of README.md and docs/data-model.md, read from the CUE schema
 │   ├── sysmlmetamodel/         SysML v2 metamodel inventory tooling
 │   ├── textutil/               shared string helpers
 │   └── testutil/               shared test fixtures and helpers
@@ -1995,7 +1996,7 @@ Package layering: imports point down only. `textutil` and `model` import nothing
 module; `validate` builds on `model`; `codemap` and `view` on those; `render/*` on `view`;
 `composition` on `model`, `validate` and `textutil`; `kani` on nothing in the module; `codescan` on `composition`,
 `codemap` and `kani`; `health` on `validate`, `codescan` and `codemap` (it never imports an engine);
-`health/engine/treesitter` on `health` and `codemap`; `health/scan` on `health`, the engine and
+`health/engine/treesitter` on `health` and `codemap`; `datamodel` on `model`; `health/scan` on `health`, the engine and
 `codescan`; `trace` on `codescan`; `reqlint` on `model` and `validate`; `reqdelta` on
 `reqlint` and `trace`; `generate` on `view`, `render/*` and `codescan`; `export/*` on the
 layers below `trace`; `asciidoc` on all of these, never on `mcp` or `engws`; `cmd/enghealth` uses the
@@ -2014,6 +2015,12 @@ Unit checks:
 go test ./...
 go vet ./...
 ```
+
+The data model diagrams in `README.md` and the tables in `docs/data-model.md` are generated
+from the CUE schema by `go run ./cmd/engdatamodel` (`-check` reports stale files).
+`internal/datamodel` fails its tests when a schema kind has no family, a reference field is
+missing from its table, a field marked checked is not reported by the validator, or the
+committed files are out of date.
 
 The canonical validation gauntlet is `scripts/validate-all.sh` — the single source of truth for
 both local development and CI:

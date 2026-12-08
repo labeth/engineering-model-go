@@ -2969,3 +2969,14 @@ requirements:
       - EVT-GENERATION-RUN-REQUESTED
       - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
     realizes: [CAP-EMG-FORMAL-BEHAVIOR]
+  - id: REQ-EMG-292
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall generate the data model diagrams of the README and the data model reference from the canonical CUE schema.'
+    notes: 'go run ./cmd/engdatamodel reads the record shapes of every document definition of the embedded CUE schema (internal/datamodel). A node is a record kind with its YAML list and ID prefix; a prefix is required when the schema id pattern enforces it. An edge is a reference field from the reference table, which says whether the validator resolves the field, it is a convention, or composition resolves it. Every shape is in exactly one family or is a detail or container of one; a new shape, a stale table entry or an unknown target fails the build with its path. The diagrams are written between markers in README.md, one block per picture, and the tables to docs/data-model.md.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the internal/datamodel tests run, then every schema shape is classified, every requirement kind is described, the README blocks and docs/data-model.md equal a fresh generation, and writing an unknown ID into each checked reference field of a fixture model gives a finding that reports it while each convention field gives none.'
+    appliesTo:
+      - FU-ASCIIDOC-GENERATOR
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-PUBLICATION]

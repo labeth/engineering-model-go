@@ -30,6 +30,7 @@ var layerRules = map[string][]string{
 	"internal/render/diagramstyle": {},
 	"internal/validate":            {"internal/model"},
 	"internal/cliflags":            {"internal/model"},
+	"internal/datamodel":           {"internal/model"},
 	"internal/testutil":            {"internal/model", "internal/validate"},
 	"internal/codemap":             {"internal/model", "internal/validate"},
 	"internal/view":                {"internal/model", "internal/validate"},
