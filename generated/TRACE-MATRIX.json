@@ -64213,32 +64213,32 @@
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--ADDEDGE",
           "path": "internal/datamodel/mermaid.go",
-          "line": 122
+          "line": 125
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--ADDEDGESWHERE",
           "path": "internal/datamodel/mermaid.go",
-          "line": 163
+          "line": 166
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--ADDNODE",
           "path": "internal/datamodel/mermaid.go",
-          "line": 110
+          "line": 113
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--APPENDNEW",
           "path": "internal/datamodel/mermaid.go",
-          "line": 593
+          "line": 601
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--APPENDWORD",
           "path": "internal/datamodel/mermaid.go",
-          "line": 433
+          "line": 441
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--BETWEENKINDS",
           "path": "internal/datamodel/mermaid.go",
-          "line": 244
+          "line": 247
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--BLOCKS",
@@ -64248,47 +64248,47 @@
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--CLASS",
           "path": "internal/datamodel/mermaid.go",
-          "line": 323
+          "line": 329
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--COMPONENTS",
           "path": "internal/datamodel/mermaid.go",
-          "line": 551
+          "line": 559
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--DETAILLINE",
           "path": "internal/datamodel/mermaid.go",
-          "line": 465
+          "line": 473
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--DRAWSINPICTURE",
           "path": "internal/datamodel/mermaid.go",
-          "line": 176
+          "line": 179
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--DRAWSLOCAL",
           "path": "internal/datamodel/mermaid.go",
-          "line": 196
+          "line": 199
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--EDGEDECL",
           "path": "internal/datamodel/mermaid.go",
-          "line": 518
+          "line": 526
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--ENUMLINE",
           "path": "internal/datamodel/mermaid.go",
-          "line": 396
+          "line": 404
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--FAMILYOF",
           "path": "internal/datamodel/mermaid.go",
-          "line": 250
+          "line": 253
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--FAMILYTITLE",
           "path": "internal/datamodel/mermaid.go",
-          "line": 507
+          "line": 515
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--FENCE",
@@ -64298,92 +64298,92 @@
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--FOREIGNKIND",
           "path": "internal/datamodel/mermaid.go",
-          "line": 227
+          "line": 230
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--FULL",
           "path": "internal/datamodel/mermaid.go",
-          "line": 235
+          "line": 238
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--HELD",
           "path": "internal/datamodel/mermaid.go",
-          "line": 206
+          "line": 209
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--HIDDENEND",
           "path": "internal/datamodel/mermaid.go",
-          "line": 189
+          "line": 192
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--IDLINE",
           "path": "internal/datamodel/mermaid.go",
-          "line": 376
+          "line": 384
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--KEYSWHERE",
           "path": "internal/datamodel/mermaid.go",
-          "line": 151
+          "line": 154
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--LASTSEGMENT",
           "path": "internal/datamodel/mermaid.go",
-          "line": 500
+          "line": 508
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--LINKPAIRS",
           "path": "internal/datamodel/mermaid.go",
-          "line": 602
+          "line": 610
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--MERMAIDID",
           "path": "internal/datamodel/mermaid.go",
-          "line": 538
+          "line": 546
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--NAMES",
           "path": "internal/datamodel/mermaid.go",
-          "line": 213
+          "line": 216
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--NEWDIAGRAM",
           "path": "internal/datamodel/mermaid.go",
-          "line": 98
+          "line": 101
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--NODEDECL",
           "path": "internal/datamodel/mermaid.go",
-          "line": 338
+          "line": 346
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--NODELABEL",
           "path": "internal/datamodel/mermaid.go",
-          "line": 360
+          "line": 368
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--OVERVIEWONLY",
           "path": "internal/datamodel/mermaid.go",
-          "line": 220
+          "line": 223
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--PICTURE",
           "path": "internal/datamodel/mermaid.go",
-          "line": 139
+          "line": 142
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--PREFIXTEXT",
           "path": "internal/datamodel/mermaid.go",
-          "line": 482
+          "line": 490
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--REACH",
           "path": "internal/datamodel/mermaid.go",
-          "line": 570
+          "line": 578
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--RENDER",
           "path": "internal/datamodel/mermaid.go",
-          "line": 260
+          "line": 263
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--RENDER",
@@ -64393,32 +64393,32 @@
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--RENDERCLASSES",
           "path": "internal/datamodel/mermaid.go",
-          "line": 295
+          "line": 298
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--RENDERGROUPS",
           "path": "internal/datamodel/mermaid.go",
-          "line": 279
+          "line": 282
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--RUNELEN",
           "path": "internal/datamodel/mermaid.go",
-          "line": 459
+          "line": 467
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--SELFLINE",
           "path": "internal/datamodel/mermaid.go",
-          "line": 385
+          "line": 393
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--SHOWSFAMILY",
           "path": "internal/datamodel/mermaid.go",
-          "line": 406
+          "line": 414
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--SPLITPOINT",
           "path": "internal/datamodel/mermaid.go",
-          "line": 449
+          "line": 457
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--VIEWS",
@@ -64428,12 +64428,12 @@
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--VISIT",
           "path": "internal/datamodel/mermaid.go",
-          "line": 581
+          "line": 589
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--WRAP",
           "path": "internal/datamodel/mermaid.go",
-          "line": 422
+          "line": 430
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-REFS-GO--ALLREFERENCES",
