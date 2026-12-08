@@ -76,10 +76,10 @@ requirements are not asked for the hint.
 Each is a warning of `validate.Bundle`. The tier row is `W W W E E`: a warning up to mvp and an error at
 product and operational, so at tier product an invariant or bounded-response requirement has to be covered
 by a machine invariant or a deadline and a relational one by evidence. The rules roll out in stages
-(ADR-EMG-095, [rule-rollout.md](rule-rollout.md)): they were at `warn` in v0.16, warnings at every tier
-while downstream models tagged their requirements, and are at `enforce-new` since v0.17, which makes them
-errors at product and operational unless a located POA&M `defers` entry names the finding. The hint keeps
-its row and stays a warning at every tier.
+(ADR-EMG-095, [rule-rollout.md](rule-rollout.md)): they are at `warn` in v0.16, so they are warnings at
+every tier while downstream models tag their requirements, and `lifecycle.raise` lifts the cap at once.
+v0.17 promotes them to `enforce-new`, which makes them errors at product and operational unless a POA&M
+`defers` entry names the finding.
 
 The invariant branch of `behavior.requirement_unmodeled` keeps that code's row (`D D W W E`) and is not in
 rollout: it fires only on `kind: invariant`, a field a model opts into.
@@ -139,9 +139,8 @@ resolvable `forEach`, `until`, `after`, `deadline.unit` and `deadline.clock` ref
 2. The trace's timing evidence and the coverage per `forEach` element, which needs a members list in the catalog.
 3. Downstream models tag their invariants and relational requirements and add deadlines to their real-time
    requirements.
-4. v0.17 promotes the seven codes to `enforce-new`: the six resolution codes are errors at product and
-   operational (no downstream model had a finding of them when v0.17 promoted them).
-   `requirement.kind_mismatch_hint` is a text heuristic and stays a warning at every tier by its row.
+4. v0.17 promotes the six resolution codes to `enforce-new`: errors at product once the downstream models are
+   clean. `requirement.kind_mismatch_hint` is a text heuristic and stays a warning at every tier.
 
 Not part of this design: new EARS sentence patterns or changes to ears-lint-go (the structured field says the
 same thing once, machine-readably, with IDs the engine resolves), hyperproperty checking in Quint (relational

@@ -94,14 +94,12 @@ evidence first. v0.15 promotes them as that decision says.
   they are tier keyed or warnings. None of them has a tier row: `decision.acceptance_unrecorded` and
   `acceptance.independence_missing` are errors at every tier that no defers entry defers, and the nine
   `verification.proof_*` rules emit warnings, which a located defers entry still defers.
-- The requirement kind rules (ADR-EMG-275, [requirement-kinds.md](requirement-kinds.md)) were at `warn` in v0.16:
+- The requirement kind rules (ADR-EMG-275, [requirement-kinds.md](requirement-kinds.md)) are at `warn` in v0.16:
   `requirement.kind_unknown`, `requirement.deadline_missing`, `requirement.deadline_invalid`,
   `requirement.order_unresolved`, `requirement.foreach_unresolved`, `requirement.relational_evidence_missing` and
   `requirement.kind_mismatch_hint`. All but the hint fire only on the new opt-in fields, but they are staged all the same so
   that the models adopting the fields can clean up before their tier row (an error at product and operational) applies; the
-  hint can fire on any existing requirement text. v0.17 promotes them to `enforce-new`: the six resolution codes are
-  errors at product and operational unless a located defers entry defers the finding, and the hint, whose row is a
-  warning at every tier, stays a warning. A later minor release enforces them (they leave the table).
+  hint can fire on any existing requirement text. v0.17 is planned to promote them to `enforce-new`.
 - The rules of the process and method documents (`process.*`, `method.*`, ADR-EMG-264, docs/process.md) fire only on
   `documents.process` and `documents.method`, which a model opts into, so they are opt-in codes and ship enforced.
 - The value checks of a field that is new in the release (the `independence` and `revision` of `acceptedBy`, an
