@@ -2891,7 +2891,7 @@ decisions:
     health.policyDecision of engmod.yml names it, which records the growth of the deferred set for enghealth check.
   consequences:
   - 'Extended on 2026-12-02 to REQ-EMG-262 (the facade LoadBundle attaches the code index), which POAM-HUMAN-REVIEW-2026-12-01 also defers; confirmed by the repository owner.'
-  - 'Until the owner accepts this decision and engmod.yml names it in health.policyDecision, enghealth check against a base without the item fails with health.policy_weakened (the model check itself passes); an agent does not accept it.'
+  - 'engmod.yml names this decision in health.policyDecision, so enghealth check against a base without the item records the larger deferred set instead of failing with health.policy_weakened.'
   - 'Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.'
 - id: ADR-EMG-263
   title: A stale exception entry is an error at product as at operational, because product and operational apply the same engineering rules
@@ -2980,7 +2980,7 @@ decisions:
     lifecycle.requirement_unverified until a person reviews the change and records verified. When the owner accepts this decision,
     health.policyDecision of engmod.yml names it, which records the growth of the deferred set for enghealth check.
   consequences:
-  - 'Until the owner accepts this decision and engmod.yml names it in health.policyDecision, enghealth check against a base without the item fails with health.policy_weakened (the model check itself passes); an agent does not accept it.'
+  - 'engmod.yml names this decision in health.policyDecision, so enghealth check against a base without the item records the larger deferred set instead of failing with health.policy_weakened.'
   - 'Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.'
 - id: DEC-HEALTH-HUMAN-REVIEW-2026-12-07
   title: The requirements of the requirement kinds stay implemented, deferred by one POA&M item, until a person reviews them
@@ -3010,7 +3010,13 @@ decisions:
   - 'Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.'
 - id: DEC-HEALTH-HUMAN-REVIEW-2026-12-08
   title: The requirement of the generated data model diagrams stays implemented, deferred by one POA&M item, until a person reviews it
-  status: proposed
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-08"
+    statement: 'Accepted by the repository owner, verbatim: "accept DEC-HEALTH-HUMAN-REVIEW-2026-12-08".'
+    role: owner
+    independence: author
   date: 2026-12-08
   context: |-
     REQ-EMG-292 (the data model diagrams of the README and docs/data-model.md, generated from the canonical CUE schema by
@@ -3018,13 +3024,13 @@ decisions:
     At the operational tier a requirement that is not verified is lifecycle.requirement_unverified, an error, so the model
     check fails unless a POA&M item defers it. The new item POAM-HUMAN-REVIEW-2026-12-08 grows the deferred set against the
     base revision, which enghealth check reports as health.policy_weakened until health.policyDecision names an accepted
-    decision that records it. Recommended by the implementing agent, to be accepted by the owner.
+    decision that records it. Recommended by the implementing agent; the owner accepted it on 2026-12-08.
   decision: |-
     REQ-EMG-292 stays implemented and POAM-HUMAN-REVIEW-2026-12-08 (due 2027-01-31, with a reason) defers its
-    lifecycle.requirement_unverified until a person reviews the change and records verified. When the owner accepts this
-    decision, health.policyDecision of engmod.yml names it, which records the growth of the deferred set for enghealth check.
+    lifecycle.requirement_unverified until a person reviews the change and records verified. The owner accepted this
+    decision, so health.policyDecision of engmod.yml names it, which records the growth of the deferred set for enghealth check.
   consequences:
-  - 'Until the owner accepts this decision and engmod.yml names it in health.policyDecision, enghealth check against a base without the item fails with health.policy_weakened (the model check itself passes); an agent does not accept it.'
+  - 'engmod.yml names this decision in health.policyDecision, so enghealth check against a base without the item records the larger deferred set instead of failing with health.policy_weakened.'
   - 'The requirement leaves the item when a person has reviewed it and engws status-suggest records verified; the entry then matches nothing, which is lifecycle.poam_defers_unused, so the item is removed with the review.'
 - id: DEC-REQUIREMENT-REVIEW-2026-12-03
   title: The owner reviewed and approved the clean batches of the requirement review pack of 2026-12-03
