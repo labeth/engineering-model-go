@@ -162,7 +162,7 @@ func assertAtlasAssuranceExports(t *testing.T, manifest string) {
 // TRLC-LINKS: REQ-EMG-049, REQ-EMG-017
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, CTRL-MCP-PATH-BOUNDARY, REF-CUE-OCI-MODULE-REGISTRY
 func TestRegistryDependencyPathsAreConfinedToTheModule(t *testing.T) {
-	t.Setenv(model.WorkspaceEnv, "")
+	testutil.NoWorkspace(t) // the fixture has no workspace, whatever lies above TMPDIR
 	t.Setenv(composition.LockEnv, "")
 	t.Setenv(composition.ModuleCacheEnv, "")
 	root := t.TempDir()

@@ -46,7 +46,9 @@ go vet ./...
 
    The GitHub Actions `validate` job runs this script, so PRs that fail any strict gate will be blocked.
 
-3. Update tests for behavior changes.
+3. Update tests for behavior changes. A test must not depend on what lies above `TMPDIR` (a git work tree or an
+   `engmod.work.yml`): use `testutil.NoGitAbove`, `testutil.NoWorkspace` or `testutil.WorkspaceBoundary`
+   (`internal/testutil/hermetic.go`).
 4. Update `docs/reference.md` if API behavior changed, and the README if the change is visible to a new user.
 5. Keep sample outputs reproducible from the example project.
 
