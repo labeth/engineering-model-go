@@ -12,6 +12,12 @@ semantic versioning.
   it fits a larger agentic engineering ecosystem, what you get and a verified quick start. The full technical
   reference moved, with its section headings and anchors, to [docs/reference.md](docs/reference.md). The tests that
   hold the required-switch table, the tier policy table and the schema version remedy read `docs/reference.md`.
+- **The model names `docs/reference.md` where it named the README for reference content.** The notes of REQ-EMG-125,
+  REQ-EMG-168, REQ-EMG-242, REQ-EMG-250 and REQ-EMG-251 and the decisions ADR-EMG-066 and ADR-EMG-069 now point to the
+  section of `docs/reference.md` that holds the table or example (the tier policy, the required switches, the module and
+  `engmod.work.yml` examples). The two tests that check those tables are named for the reference
+  (`TestTierPolicyMarkdownIsInTheReference`, `TestRequiredSwitchesAreInTheContractAndTheReference`). Decision contexts
+  that describe the README as it was when they were taken are history and unchanged.
 
 ## [0.16.0] — 2026-12-07: requirement kinds and C/C++ trace markers
 

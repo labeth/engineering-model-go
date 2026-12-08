@@ -2089,7 +2089,7 @@ lint.mode_invalid, lint.mode_guided_at_tier (guided only below mvp), health.bloc
 model.id_missing, and model.unsupported_schema_version; a decision's Bundles line is required (the default of Foundation is
 removed). (2) validate.Diagnostic has a remedy field filled from one table (internal/validate/remedies.go); the command line
 tools print a fix line from one helper; JSON and MCP outputs carry the field; the authoring contract is v7 and lists the
-required switches; the README table is generated from the table and tested. The remedy for tier, bundles, links, lint mode
+required switches; the reference table (the Required model switches section of docs/reference.md, in the README until v0.16) is generated from the table and tested. The remedy for tier, bundles, links, lint mode
 and health is the ef-tier-up skill; for the schema version it is setting schemaVersion 2 by hand, because engflow upgrade does not exist yet and is built in
 phase 1 of the flow part of the plan. (3) The library functions (LoadBundle, ApplyTierPolicy without lifecycle, EffectiveTier,
 the projection defaults) stay lenient until phases 6 and 7 of the plan, because embedding tools still call them; only the
@@ -2212,7 +2212,7 @@ prototype, which is a flagged warning, not silence.
 === Consequences
 
 - A model that was clean at the previous release may report new warnings at lower tiers and new errors at operational.
-- Each check lands with a red check, an independent review and a README row; none is enabled by default before its tier row is accepted.
+- Each check lands with a red check, an independent review and a row of the reference tier table (docs/reference.md, in the README until v0.16); none is enabled by default before its tier row is accepted.
 - The CI gate of the engineering-flow template runs the same codes, so a mismatch cannot pass a pull request whatever the agent did locally.
 - Supersedes the claims of ADR-EMG-056 that the fact check found too strong; the rest of ADR-EMG-056 stands.
 
