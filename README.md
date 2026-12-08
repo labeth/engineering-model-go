@@ -578,7 +578,7 @@ flowchart LR
   catalog_catalog_referencedElements["<b>Referenced element term</b><br/>referencedElements[] · REF-…"]
   catalog_catalog_states["<b>State term</b><br/>states[] · STATE-…"]
   catalog_catalog_systems["<b>System term</b><br/>systems[] · SYS-…"]
-  doc_catalog["<b>Catalog document</b><br/>catalog<br/><i>Composition across<br/>repositories</i>"]
+  doc_catalog["<b>Catalog document</b><br/>catalog"]
   requirements_requirements["<b>Requirement</b><br/>requirements[] · REQ-…<br/><i>Needs and requirements</i>"]
   ANY_TERM[["Any catalog term"]]
   architecture_architecture_dataObjects["<b>Data object</b><br/>dataObjects[] · DO-…<br/><i>Architecture</i>"]
@@ -656,8 +656,7 @@ flowchart LR
   requirements_expected["<b>Expected requirement</b><br/>expected[]"]
   requirements_lintRun["<b>Lint run</b><br/>lintRun"]
   requirements_requirements["<b>Requirement</b><br/>requirements[] · REQ-…"]
-  doc_architecture["<b>Architecture document</b><br/>architecture<br/><i>Composition across<br/>repositories</i>"]
-  doc_requirements["<b>Requirements document</b><br/>requirements<br/><i>Composition across<br/>repositories</i>"]
+  doc_requirements["<b>Requirements document</b><br/>requirements"]
   architecture_architecture_functionalUnits["<b>Functional unit</b><br/>functionalUnits[] · FU-…<br/><i>Architecture</i>"]
   ANY_ELEMENT[["Any model element"]]
   architecture_architecture_referencedElements["<b>Referenced element</b><br/>referencedElements[] · REF-…<br/><i>Architecture</i>"]
@@ -665,9 +664,7 @@ flowchart LR
   behavior_behavior_machines_variables["<b>Machine variable</b><br/>variables[]<br/><i>Behavior and formal<br/>verification</i>"]
   behavior_behavior_events["<b>Event</b><br/>events[] · EVT-…<br/><i>Behavior and formal<br/>verification</i>"]
   catalog_catalog_events["<b>Event term</b><br/>events[] · EVT-…<br/><i>Vocabulary</i>"]
-  doc_architecture --o|"architecture.contract.<br/>assumptions[]"| architecture_architecture_contract_assumptions
-  doc_architecture --o|"architecture.contract.<br/>provides[]"| architecture_architecture_contract_provides
-  doc_architecture --o|"architecture.contract.<br/>requires[]"| architecture_architecture_contract_requires
+  architecture_architecture_composition_satisfactions["<b>Satisfaction</b><br/>satisfactions[]<br/><i>Composition across<br/>repositories</i>"]
   doc_requirements --o|"expected[]"| requirements_expected
   doc_requirements --o|"lintRun"| requirements_lintRun
   doc_requirements --o|"requirements[]"| requirements_requirements
@@ -680,11 +677,13 @@ flowchart LR
   requirements_requirements -->|"deadline.clock"| behavior_behavior_machines_variables
   requirements_requirements -->|"until, after"| behavior_behavior_events
   requirements_requirements -->|"until, after"| catalog_catalog_events
+  architecture_architecture_composition_satisfactions -->|"need (alias::ID)"| architecture_architecture_contract_requires
+  architecture_architecture_composition_satisfactions -->|"by (alias::ID)"| architecture_architecture_contract_provides
   requirements_requirements -->|"text names terms (EARS lint)"| ANY_TERM
   classDef any fill:#ffffff,stroke:#888888,color:#444444
   class ANY_ELEMENT,ANY_TERM any
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class doc_architecture,doc_requirements,architecture_architecture_functionalUnits,architecture_architecture_referencedElements,behavior_behavior_machines_variables,behavior_behavior_events,catalog_catalog_events other
+  class doc_requirements,architecture_architecture_functionalUnits,architecture_architecture_referencedElements,behavior_behavior_machines_variables,behavior_behavior_events,catalog_catalog_events,architecture_architecture_composition_satisfactions other
 ```
 <!-- END GENERATED: data-model requirements/requirements -->
 
@@ -704,20 +703,18 @@ flowchart LR
   architecture_architecture_functionalUnits["<b>Functional unit</b><br/>functionalUnits[] · FU-…"]
   architecture_architecture_interfaces["<b>Interface</b><br/>interfaces[] · IF-…"]
   architecture_architecture_referencedElements["<b>Referenced element</b><br/>referencedElements[] · REF-…"]
-  doc_architecture["<b>Architecture document</b><br/>architecture<br/><i>Composition across<br/>repositories</i>"]
   catalog_catalog_dataTerms["<b>Data term</b><br/>dataTerms[] · DATA-…<br/><i>Vocabulary</i>"]
-  doc_architecture --o|"architecture.actors[]"| architecture_architecture_actors
-  doc_architecture --o|"architecture.dataObjects[]"| architecture_architecture_dataObjects
-  doc_architecture --o|"architecture.<br/>functionalGroups[]"| architecture_architecture_functionalGroups
-  doc_architecture --o|"architecture.<br/>functionalUnits[]"| architecture_architecture_functionalUnits
-  doc_architecture --o|"architecture.interfaces[]"| architecture_architecture_interfaces
-  doc_architecture --o|"architecture.<br/>referencedElements[]"| architecture_architecture_referencedElements
+  behavior_behavior_relationships["<b>Typed relationship</b><br/>relationships[]<br/><i>Behavior and formal<br/>verification</i>"]
   architecture_architecture_functionalUnits -->|"group"| architecture_architecture_functionalGroups
   architecture_architecture_interfaces -->|"owner"| architecture_architecture_functionalUnits
   architecture_architecture_interfaces -->|"owner"| architecture_architecture_referencedElements
   architecture_architecture_dataObjects -.->|"termRef (not checked)"| catalog_catalog_dataTerms
+  behavior_behavior_relationships -->|"from"| architecture_architecture_functionalUnits
+  behavior_behavior_relationships -->|"from"| architecture_architecture_actors
+  behavior_behavior_relationships -->|"to"| architecture_architecture_interfaces
+  behavior_behavior_relationships -->|"to"| architecture_architecture_dataObjects
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class doc_architecture,catalog_catalog_dataTerms other
+  class catalog_catalog_dataTerms,behavior_behavior_relationships other
 ```
 <!-- END GENERATED: data-model architecture/structure -->
 
@@ -729,13 +726,9 @@ flowchart LR
   architecture_architecture_deploymentTargets["<b>Deployment target</b><br/>deploymentTargets[] · DEP-…"]
   architecture_architecture_hardwareInterfaces["<b>Hardware interface</b><br/>hardwareInterfaces[] ·<br/>HWIF-…"]
   architecture_architecture_hardwareItems["<b>Hardware item</b><br/>hardwareItems[] · HW-…"]
-  doc_architecture["<b>Architecture document</b><br/>architecture<br/><i>Composition across<br/>repositories</i>"]
   architecture_architecture_functionalUnits["<b>Functional unit</b><br/>functionalUnits[] · FU-…"]
   ANY_ELEMENT[["Any model element"]]
   architecture_architecture_interfaces["<b>Interface</b><br/>interfaces[] · IF-…"]
-  doc_architecture --o|"architecture.<br/>deploymentTargets[]"| architecture_architecture_deploymentTargets
-  doc_architecture --o|"architecture.<br/>hardwareInterfaces[]"| architecture_architecture_hardwareInterfaces
-  doc_architecture --o|"architecture.hardwareItems[]"| architecture_architecture_hardwareItems
   architecture_architecture_hardwareItems -->|"hosts"| architecture_architecture_functionalUnits
   architecture_architecture_hardwareItems -->|"hosts"| architecture_architecture_deploymentTargets
   architecture_architecture_hardwareItems -->|"hosts"| ANY_ELEMENT
@@ -744,7 +737,7 @@ flowchart LR
   classDef any fill:#ffffff,stroke:#888888,color:#444444
   class ANY_ELEMENT any
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class doc_architecture,architecture_architecture_functionalUnits,architecture_architecture_interfaces other
+  class architecture_architecture_functionalUnits,architecture_architecture_interfaces other
 ```
 <!-- END GENERATED: data-model architecture/deployment -->
 
@@ -756,7 +749,7 @@ flowchart LR
   architecture_architecture_semantics_elements["<b>Semantic element</b><br/>elements[]"]
   architecture_architecture_semantics_imports["<b>Semantic import</b><br/>imports[]"]
   architecture_architecture_semantics_relationships["<b>Semantic relationship</b><br/>relationships[]"]
-  doc_architecture["<b>Architecture document</b><br/>architecture<br/><i>Composition across<br/>repositories</i>"]
+  doc_architecture["<b>Architecture document</b><br/>architecture"]
   ANY_ELEMENT[["Any model element"]]
   behavior_behavior_events["<b>Event</b><br/>events[] · EVT-…<br/><i>Behavior and formal<br/>verification</i>"]
   doc_architecture --o|"architecture.semantics.<br/>elements[]"| architecture_architecture_semantics_elements
@@ -792,7 +785,6 @@ flowchart LR
   behavior_behavior_events["<b>Event</b><br/>events[] · EVT-…"]
   behavior_behavior_flows["<b>Flow</b><br/>flows[] · FLOW-…"]
   behavior_behavior_flows_steps["<b>Flow step</b><br/>steps[]"]
-  doc_behavior["<b>Behavior document</b><br/>behavior<br/><i>Composition across<br/>repositories</i>"]
   requirements_requirements["<b>Requirement</b><br/>requirements[] · REQ-…<br/><i>Needs and requirements</i>"]
   architecture_architecture_actors["<b>Actor</b><br/>actors[] · ACT-…<br/><i>Architecture</i>"]
   architecture_architecture_functionalUnits["<b>Functional unit</b><br/>functionalUnits[] · FU-…<br/><i>Architecture</i>"]
@@ -801,8 +793,6 @@ flowchart LR
   assurance_assurance_threatScenarios["<b>Threat scenario</b><br/>threatScenarios[] · TS-…<br/><i>Assurance and security</i>"]
   architecture_architecture_interfaces["<b>Interface</b><br/>interfaces[] · IF-…<br/><i>Architecture</i>"]
   assurance_assurance_trustBoundaries["<b>Trust boundary</b><br/>trustBoundaries[] · TB-…<br/><i>Assurance and security</i>"]
-  doc_behavior --o|"behavior.events[]"| behavior_behavior_events
-  doc_behavior --o|"behavior.flows[]"| behavior_behavior_flows
   behavior_behavior_flows --o|"steps[]"| behavior_behavior_flows_steps
   behavior_behavior_events -->|"requirements"| requirements_requirements
   behavior_behavior_flows -->|"sourceRef"| architecture_architecture_actors
@@ -822,7 +812,7 @@ flowchart LR
   classDef any fill:#ffffff,stroke:#888888,color:#444444
   class ANY_ELEMENT any
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class doc_behavior,requirements_requirements,architecture_architecture_actors,architecture_architecture_functionalUnits,architecture_architecture_dataObjects,assurance_assurance_threatScenarios,architecture_architecture_interfaces,assurance_assurance_trustBoundaries other
+  class requirements_requirements,architecture_architecture_actors,architecture_architecture_functionalUnits,architecture_architecture_dataObjects,assurance_assurance_threatScenarios,architecture_architecture_interfaces,assurance_assurance_trustBoundaries other
 ```
 <!-- END GENERATED: data-model behavior/flows -->
 
@@ -832,7 +822,6 @@ flowchart LR
 ```mermaid
 flowchart LR
   behavior_behavior_relationships["<b>Typed relationship</b><br/>relationships[]<br/>type: contains, calls,<br/>publishes, subscribes,<br/>reads, writes, streams,<br/>allocated_to, deployed_to,<br/>satisfies, verified_by,<br/>depends_on, interacts_with,<br/>targets, implements,<br/>guarded_by, mitigated_by,<br/>bounded_by"]
-  doc_behavior["<b>Behavior document</b><br/>behavior<br/><i>Composition across<br/>repositories</i>"]
   architecture_architecture_functionalUnits["<b>Functional unit</b><br/>functionalUnits[] · FU-…<br/><i>Architecture</i>"]
   architecture_architecture_actors["<b>Actor</b><br/>actors[] · ACT-…<br/><i>Architecture</i>"]
   assurance_assurance_attackVectors["<b>Attack vector</b><br/>attackVectors[] · AV-…<br/><i>Assurance and security</i>"]
@@ -842,7 +831,6 @@ flowchart LR
   architecture_architecture_dataObjects["<b>Data object</b><br/>dataObjects[] · DO-…<br/><i>Architecture</i>"]
   assurance_assurance_controls["<b>Control</b><br/>controls[] · CTRL-…<br/><i>Assurance and security</i>"]
   assurance_assurance_trustBoundaries["<b>Trust boundary</b><br/>trustBoundaries[] · TB-…<br/><i>Assurance and security</i>"]
-  doc_behavior --o|"behavior.relationships[]"| behavior_behavior_relationships
   behavior_behavior_relationships -->|"from"| architecture_architecture_functionalUnits
   behavior_behavior_relationships -->|"from"| architecture_architecture_actors
   behavior_behavior_relationships -->|"from"| assurance_assurance_attackVectors
@@ -855,7 +843,7 @@ flowchart LR
   classDef any fill:#ffffff,stroke:#888888,color:#444444
   class ANY_ELEMENT any
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class doc_behavior,architecture_architecture_functionalUnits,architecture_architecture_actors,assurance_assurance_attackVectors,behavior_behavior_machines_states,architecture_architecture_interfaces,architecture_architecture_dataObjects,assurance_assurance_controls,assurance_assurance_trustBoundaries other
+  class architecture_architecture_functionalUnits,architecture_architecture_actors,assurance_assurance_attackVectors,behavior_behavior_machines_states,architecture_architecture_interfaces,architecture_architecture_dataObjects,assurance_assurance_controls,assurance_assurance_trustBoundaries other
 ```
 <!-- END GENERATED: data-model behavior/relationships -->
 
@@ -869,14 +857,12 @@ flowchart LR
   behavior_behavior_machines_states["<b>State</b><br/>states[] · STATE-…"]
   behavior_behavior_machines_transitions["<b>Transition</b><br/>transitions[] · TR-…"]
   behavior_behavior_machines_variables["<b>Machine variable</b><br/>variables[]<br/>type: Integer, Boolean,<br/>String"]
-  doc_behavior["<b>Behavior document</b><br/>behavior<br/><i>Composition across<br/>repositories</i>"]
   requirements_requirements["<b>Requirement</b><br/>requirements[] · REQ-…<br/><i>Needs and requirements</i>"]
   behavior_behavior_relationships["<b>Typed relationship</b><br/>relationships[]"]
   architecture_architecture_functionalUnits["<b>Functional unit</b><br/>functionalUnits[] · FU-…<br/><i>Architecture</i>"]
   behavior_behavior_events["<b>Event</b><br/>events[] · EVT-…"]
   derived_quint_module(["<b>Quint module</b><br/>engquint generate,<br/>generated/quint/"])
   catalog_catalog_states["<b>State term</b><br/>states[] · STATE-…<br/><i>Vocabulary</i>"]
-  doc_behavior --o|"behavior.machines[]"| behavior_behavior_machines
   behavior_behavior_machines --o|"invariants[]"| behavior_behavior_machines_invariants
   behavior_behavior_machines --o|"states[]"| behavior_behavior_machines_states
   behavior_behavior_machines --o|"transitions[]"| behavior_behavior_machines_transitions
@@ -896,7 +882,7 @@ flowchart LR
   derived_quint_module -->|"checks (invariant val)"| behavior_behavior_machines_invariants
   catalog_catalog_states -.-|"same ID"| behavior_behavior_machines_states
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class doc_behavior,requirements_requirements,behavior_behavior_relationships,architecture_architecture_functionalUnits,behavior_behavior_events,derived_quint_module,catalog_catalog_states other
+  class requirements_requirements,behavior_behavior_relationships,architecture_architecture_functionalUnits,behavior_behavior_events,derived_quint_module,catalog_catalog_states other
 ```
 <!-- END GENERATED: data-model behavior/machines -->
 
@@ -1013,7 +999,6 @@ flowchart LR
   assurance_assurance_threatMitigations["<b>Threat mitigation</b><br/>threatMitigations[] · MIT-…"]
   assurance_assurance_threatOutOfScope["<b>Threat out of scope</b><br/>threatOutOfScope[] · OOS-…"]
   assurance_assurance_threatScenarios["<b>Threat scenario</b><br/>threatScenarios[] · TS-…"]
-  doc_assurance["<b>Assurance document</b><br/>assurance<br/><i>Composition across<br/>repositories</i>"]
   architecture_architecture_interfaces["<b>Interface</b><br/>interfaces[] · IF-…<br/><i>Architecture</i>"]
   ANY_ELEMENT[["Any model element"]]
   architecture_architecture_functionalUnits["<b>Functional unit</b><br/>functionalUnits[] · FU-…<br/><i>Architecture</i>"]
@@ -1023,13 +1008,6 @@ flowchart LR
   decisions_decisions["<b>Decision</b><br/>decisions[] · ADR-…, DEC-…<br/><i>Decisions and governance</i>"]
   requirements_requirements["<b>Requirement</b><br/>requirements[] · REQ-…<br/><i>Needs and requirements</i>"]
   derived_test(["<b>Test</b><br/>code scan, CODE-PATH--NAME<br/><i>Code and verification<br/>evidence</i>"])
-  doc_assurance --o|"assurance.attackVectors[]"| assurance_assurance_attackVectors
-  doc_assurance --o|"assurance.<br/>controlVerifications[]"| assurance_assurance_controlVerifications
-  doc_assurance --o|"assurance.controls[]"| assurance_assurance_controls
-  doc_assurance --o|"assurance.<br/>threatAssumptions[]"| assurance_assurance_threatAssumptions
-  doc_assurance --o|"assurance.<br/>threatMitigations[]"| assurance_assurance_threatMitigations
-  doc_assurance --o|"assurance.threatOutOfScope[]"| assurance_assurance_threatOutOfScope
-  doc_assurance --o|"assurance.threatScenarios[]"| assurance_assurance_threatScenarios
   assurance_assurance_threatScenarios -->|"attackVectorRef"| assurance_assurance_attackVectors
   assurance_assurance_threatScenarios -.->|"entryPoint (not checked)"| architecture_architecture_interfaces
   assurance_assurance_threatScenarios -.->|"entryPoint (not checked)"| ANY_ELEMENT
@@ -1061,7 +1039,7 @@ flowchart LR
   classDef any fill:#ffffff,stroke:#888888,color:#444444
   class ANY_ELEMENT any
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class doc_assurance,architecture_architecture_interfaces,architecture_architecture_functionalUnits,behavior_behavior_flows,assurance_assurance_risks,architecture_architecture_actors,decisions_decisions,requirements_requirements,derived_test other
+  class architecture_architecture_interfaces,architecture_architecture_functionalUnits,behavior_behavior_flows,assurance_assurance_risks,architecture_architecture_actors,decisions_decisions,requirements_requirements,derived_test other
 ```
 <!-- END GENERATED: data-model assurance/threats -->
 
@@ -1073,7 +1051,6 @@ flowchart LR
   assurance_assurance_poamItems["<b>POA&M item</b><br/>poamItems[] · POAM-…"]
   assurance_assurance_risks["<b>Risk</b><br/>risks[] · RISK-…"]
   assurance_assurance_trustBoundaries["<b>Trust boundary</b><br/>trustBoundaries[] · TB-…"]
-  doc_assurance["<b>Assurance document</b><br/>assurance<br/><i>Composition across<br/>repositories</i>"]
   ANY_ELEMENT[["Any model element"]]
   assurance_assurance_controls["<b>Control</b><br/>controls[] · CTRL-…"]
   assurance_assurance_attackVectors["<b>Attack vector</b><br/>attackVectors[] · AV-…"]
@@ -1082,9 +1059,6 @@ flowchart LR
   architecture_architecture_actors["<b>Actor</b><br/>actors[] · ACT-…<br/><i>Architecture</i>"]
   decisions_decisions["<b>Decision</b><br/>decisions[] · ADR-…, DEC-…<br/><i>Decisions and governance</i>"]
   architecture_architecture_functionalUnits["<b>Functional unit</b><br/>functionalUnits[] · FU-…<br/><i>Architecture</i>"]
-  doc_assurance --o|"assurance.poamItems[]"| assurance_assurance_poamItems
-  doc_assurance --o|"assurance.risks[]"| assurance_assurance_risks
-  doc_assurance --o|"assurance.trustBoundaries[]"| assurance_assurance_trustBoundaries
   assurance_assurance_risks -->|"appliesTo"| ANY_ELEMENT
   assurance_assurance_risks -->|"relatedControls"| assurance_assurance_controls
   assurance_assurance_risks -->|"attackVectors"| assurance_assurance_attackVectors
@@ -1101,7 +1075,7 @@ flowchart LR
   classDef any fill:#ffffff,stroke:#888888,color:#444444
   class ANY_ELEMENT any
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class doc_assurance,assurance_assurance_controls,assurance_assurance_attackVectors,assurance_assurance_threatScenarios,engmod_yml_dependencies,architecture_architecture_actors,decisions_decisions,architecture_architecture_functionalUnits other
+  class assurance_assurance_controls,assurance_assurance_attackVectors,assurance_assurance_threatScenarios,engmod_yml_dependencies,architecture_architecture_actors,decisions_decisions,architecture_architecture_functionalUnits other
 ```
 <!-- END GENERATED: data-model assurance/risks -->
 
@@ -1115,12 +1089,9 @@ Compliance mappings tie the model's controls to the controls of a profile, such 
 flowchart LR
   compliance_compliance_mappings["<b>Compliance mapping</b><br/>mappings[] · MAP-…"]
   compliance_compliance_profiles["<b>Compliance profile</b><br/>profiles[] · PROF-…"]
-  doc_compliance["<b>Compliance document</b><br/>compliance<br/><i>Composition across<br/>repositories</i>"]
   assurance_assurance_controls["<b>Control</b><br/>controls[] · CTRL-…<br/><i>Assurance and security</i>"]
   ANY_ELEMENT[["Any model element"]]
   architecture_architecture_actors["<b>Actor</b><br/>actors[] · ACT-…<br/><i>Architecture</i>"]
-  doc_compliance --o|"compliance.mappings[]"| compliance_compliance_mappings
-  doc_compliance --o|"compliance.profiles[]"| compliance_compliance_profiles
   compliance_compliance_mappings -->|"profileRef"| compliance_compliance_profiles
   compliance_compliance_mappings -->|"modelControlRef"| assurance_assurance_controls
   compliance_compliance_mappings -->|"appliesTo"| ANY_ELEMENT
@@ -1128,7 +1099,7 @@ flowchart LR
   classDef any fill:#ffffff,stroke:#888888,color:#444444
   class ANY_ELEMENT any
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class doc_compliance,assurance_assurance_controls,architecture_architecture_actors other
+  class assurance_assurance_controls,architecture_architecture_actors other
 ```
 <!-- END GENERATED: data-model compliance/compliance -->
 
@@ -1147,12 +1118,10 @@ flowchart LR
   engmod_yml_health["<b>Code health policy</b><br/>health"]
   engmod_yml_health_waivers["<b>Health waiver</b><br/>waivers[]"]
   engmod_yml_lifecycle["<b>Life-cycle tier</b><br/>lifecycle<br/>tier: poc, prototype, mvp,<br/>product, operational"]
-  doc_decisions["<b>Decisions document</b><br/>decisions<br/><i>Composition across<br/>repositories</i>"]
   file_engmod_yml["<b>Manifest</b><br/>yml<br/><i>Composition across<br/>repositories</i>"]
   assurance_assurance_threatScenarios["<b>Threat scenario</b><br/>threatScenarios[] · TS-…<br/><i>Assurance and security</i>"]
   assurance_assurance_risks["<b>Risk</b><br/>risks[] · RISK-…<br/><i>Assurance and security</i>"]
   ANY_ELEMENT[["Any model element"]]
-  doc_decisions --o|"decisions[]"| decisions_decisions
   file_engmod_yml --o|"codeCoverage.exempt[]"| engmod_yml_codeCoverage_exempt
   file_engmod_yml --o|"health"| engmod_yml_health
   file_engmod_yml --o|"lifecycle"| engmod_yml_lifecycle
@@ -1168,7 +1137,7 @@ flowchart LR
   classDef any fill:#ffffff,stroke:#888888,color:#444444
   class ANY_ELEMENT any
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class doc_decisions,file_engmod_yml,assurance_assurance_threatScenarios,assurance_assurance_risks other
+  class file_engmod_yml,assurance_assurance_threatScenarios,assurance_assurance_risks other
 ```
 <!-- END GENERATED: data-model governance/governance -->
 
@@ -1189,13 +1158,7 @@ flowchart LR
   process_process_phases["<b>Phase</b><br/>phases[] · PH-… (required)"]
   process_process_roles["<b>Role</b><br/>roles[] · ROLE-… (required)<br/>kind: person, agent, ci"]
   process_process_tools["<b>Tool</b><br/>tools[] · TOOL-… (required)"]
-  doc_process["<b>Process document</b><br/>process<br/><i>Composition across<br/>repositories</i>"]
   process_process_flows_steps_standards["<b>Standard mapping</b><br/>standards[]"]
-  doc_process --o|"process.artifactTypes[]"| process_process_artifactTypes
-  doc_process --o|"process.flows[]"| process_process_flows
-  doc_process --o|"process.phases[]"| process_process_phases
-  doc_process --o|"process.roles[]"| process_process_roles
-  doc_process --o|"process.tools[]"| process_process_tools
   process_process_flows --o|"steps[]"| process_process_flows_steps
   process_process_flows_steps --o|"entry[], exit[]"| process_process_flows_steps_entry
   process_process_flows_steps --o|"standards[]"| process_process_flows_steps_standards
@@ -1209,7 +1172,7 @@ flowchart LR
   process_process_flows_steps_entry -->|"evidence,<br/>process:process.flows.steps.<br/>exit.evidence"| process_process_artifactTypes
   process_process_artifactTypes -->|"owner, openIn.tool"| process_process_tools
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class doc_process,process_process_flows_steps_standards other
+  class process_process_flows_steps_standards other
 ```
 <!-- END GENERATED: data-model process/flows -->
 
@@ -1223,16 +1186,11 @@ flowchart LR
   process_process_flows_steps_standards["<b>Standard mapping</b><br/>standards[]<br/>relation: satisfies,<br/>contributes, evidences"]
   process_process_standards["<b>Standard</b><br/>standards[] · STD-…<br/>(required)"]
   process_process_standards_clauses["<b>Standard clause</b><br/>clauses[]"]
-  doc_method["<b>Method document</b><br/>method<br/><i>Composition across<br/>repositories</i>"]
-  doc_process["<b>Process document</b><br/>process<br/><i>Composition across<br/>repositories</i>"]
   process_process_flows_steps["<b>Process step</b><br/>steps[]"]
   process_process_artifactTypes["<b>Artifact type</b><br/>artifactTypes[] · ATY-…<br/>(required)"]
   process_process_roles["<b>Role</b><br/>roles[] · ROLE-… (required)"]
   process_process_flows["<b>Process flow</b><br/>flows[] · PROC-… (required)"]
   process_process_tools["<b>Tool</b><br/>tools[] · TOOL-… (required)"]
-  doc_method --o|"method.bindings[]"| method_method_bindings
-  doc_process --o|"process.applicability[]"| process_process_applicability
-  doc_process --o|"process.standards[]"| process_process_standards
   method_method_bindings --o|"standards[]"| process_process_flows_steps_standards
   process_process_flows_steps --o|"standards[]"| process_process_flows_steps_standards
   process_process_standards --o|"clauses[]"| process_process_standards_clauses
@@ -1248,7 +1206,7 @@ flowchart LR
   method_method_bindings -->|"guidance.tool"| process_process_tools
   method_method_bindings -->|"guidance.type"| process_process_artifactTypes
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class doc_method,doc_process,process_process_flows_steps,process_process_artifactTypes,process_process_roles,process_process_flows,process_process_tools other
+  class process_process_flows_steps,process_process_artifactTypes,process_process_roles,process_process_flows,process_process_tools other
 ```
 <!-- END GENERATED: data-model process/standards -->
 
@@ -1271,11 +1229,9 @@ flowchart LR
   file_engmod_yml["<b>Manifest</b><br/>yml"]
   file_engmod_work_yml["<b>Workspace file</b><br/>yml"]
   derived_lock(["<b>Lock file</b><br/>engws, engmod.lock.yml"])
-  doc_architecture["<b>Architecture document</b><br/>architecture"]
   engmod_yml_codeCoverage_exempt["<b>Code coverage exemption</b><br/>exempt[]<br/><i>Decisions and governance</i>"]
   engmod_yml_health["<b>Code health policy</b><br/>health<br/><i>Decisions and governance</i>"]
   engmod_yml_lifecycle["<b>Life-cycle tier</b><br/>lifecycle<br/><i>Decisions and governance</i>"]
-  doc_reqLinks["<b>Req links document</b><br/>reqLinks"]
   architecture_architecture_contract_requires["<b>Required item</b><br/>requires[] · NEED-…<br/><i>Needs and requirements</i>"]
   architecture_architecture_contract_provides["<b>Provided item (capability)</b><br/>provides[] · CAP-…<br/><i>Needs and requirements</i>"]
   architecture_architecture_hardwareItems["<b>Hardware item</b><br/>hardwareItems[] · HW-…<br/><i>Architecture</i>"]
@@ -1289,8 +1245,6 @@ flowchart LR
   assurance_assurance_controlVerifications["<b>Control verification</b><br/>controlVerifications[] ·<br/>CV-…<br/><i>Assurance and security</i>"]
   derived_test(["<b>Test</b><br/>code scan, CODE-PATH--NAME<br/><i>Code and verification<br/>evidence</i>"])
   architecture_architecture_actors["<b>Actor</b><br/>actors[] · ACT-…<br/><i>Architecture</i>"]
-  doc_architecture --o|"architecture.composition.<br/>satisfactions[]"| architecture_architecture_composition_satisfactions
-  doc_architecture --o|"architecture.composition.<br/>subsystems[]"| architecture_architecture_composition_subsystems
   file_engmod_work_yml --o|"replacements[]"| engmod_work_yml_replacements
   file_engmod_yml --o|"codeCoverage.exempt[]"| engmod_yml_codeCoverage_exempt
   file_engmod_yml --o|"dependencies[]"| engmod_yml_dependencies
@@ -1298,7 +1252,6 @@ flowchart LR
   file_engmod_yml --o|"lifecycle"| engmod_yml_lifecycle
   file_engmod_yml --o|"module"| engmod_yml_module
   file_engmod_yml --o|"publications[]"| engmod_yml_publications
-  doc_reqLinks --o|"reqLinks[]"| reqLinks_reqLinks
   architecture_architecture_composition_subsystems -->|"dependency (alias::ID)"| engmod_yml_dependencies
   architecture_architecture_composition_subsystems -->|"publication (alias::ID)"| engmod_yml_publications
   architecture_architecture_composition_satisfactions -->|"need (alias::ID)"| architecture_architecture_contract_requires
@@ -1324,7 +1277,7 @@ flowchart LR
   classDef derived fill:#e3eefb,stroke:#3d6fb0,color:#111111
   class derived_lock derived
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class doc_architecture,engmod_yml_codeCoverage_exempt,engmod_yml_health,engmod_yml_lifecycle,doc_reqLinks,architecture_architecture_contract_requires,architecture_architecture_contract_provides,architecture_architecture_hardwareItems,requirements_requirements,views_views,process_process_flows,method_method_bindings,architecture_architecture_contract_assumptions,assurance_assurance_controls,assurance_assurance_controlVerifications,derived_test,architecture_architecture_actors other
+  class engmod_yml_codeCoverage_exempt,engmod_yml_health,engmod_yml_lifecycle,architecture_architecture_contract_requires,architecture_architecture_contract_provides,architecture_architecture_hardwareItems,requirements_requirements,views_views,process_process_flows,method_method_bindings,architecture_architecture_contract_assumptions,assurance_assurance_controls,assurance_assurance_controlVerifications,derived_test,architecture_architecture_actors other
 ```
 <!-- END GENERATED: data-model composition/composition -->
 
@@ -1342,17 +1295,11 @@ flowchart LR
   views_naf_products["<b>NAF product</b><br/>products[] · NAF-…"]
   views_naf_stakeholders["<b>NAF stakeholder</b><br/>stakeholders[]"]
   views_views["<b>View</b><br/>views[] · VIEW-…"]
-  doc_views["<b>Views document</b><br/>views<br/><i>Composition across<br/>repositories</i>"]
   architecture_architecture_functionalUnits["<b>Functional unit</b><br/>functionalUnits[] · FU-…<br/><i>Architecture</i>"]
   ANY_ELEMENT[["Any model element"]]
   architecture_architecture_actors["<b>Actor</b><br/>actors[] · ACT-…<br/><i>Architecture</i>"]
   architecture_architecture_functionalGroups["<b>Functional group</b><br/>functionalGroups[] · FG-…<br/><i>Architecture</i>"]
   architecture_architecture_referencedElements["<b>Referenced element</b><br/>referencedElements[] · REF-…<br/><i>Architecture</i>"]
-  doc_views --o|"design.functionalGroups[]"| views_design_functionalGroups
-  doc_views --o|"design.functionalUnits[]"| views_design_functionalUnits
-  doc_views --o|"documents[]"| views_documents
-  doc_views --o|"naf"| views_naf
-  doc_views --o|"views[]"| views_views
   views_documents --o|"sections[]"| views_documents_sections
   views_naf --o|"concerns[]"| views_naf_concerns
   views_naf --o|"products[]"| views_naf_products
@@ -1373,7 +1320,7 @@ flowchart LR
   classDef any fill:#ffffff,stroke:#888888,color:#444444
   class ANY_ELEMENT any
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class doc_views,architecture_architecture_functionalUnits,architecture_architecture_actors,architecture_architecture_functionalGroups,architecture_architecture_referencedElements other
+  class architecture_architecture_functionalUnits,architecture_architecture_actors,architecture_architecture_functionalGroups,architecture_architecture_referencedElements other
 ```
 <!-- END GENERATED: data-model views/views -->
 
@@ -1396,7 +1343,6 @@ flowchart LR
   aviation_aviation_requirementAssurance["<b>Requirement assurance</b><br/>requirementAssurance[]"]
   aviation_aviation_tools["<b>Tool assessment</b><br/>tools[]"]
   aviation_aviation_verificationCases["<b>Verification case</b><br/>verificationCases[]"]
-  doc_aviation["<b>Aviation document</b><br/>aviation<br/><i>Composition across<br/>repositories</i>"]
   requirements_requirements["<b>Requirement</b><br/>requirements[] · REQ-…<br/><i>Needs and requirements</i>"]
   architecture_architecture_functionalUnits["<b>Functional unit</b><br/>functionalUnits[] · FU-…<br/><i>Architecture</i>"]
   ANY_ELEMENT[["Any model element"]]
@@ -1404,14 +1350,6 @@ flowchart LR
   aviation_aviation_approvals["<b>Approval</b><br/>approvals[]"]
   architecture_architecture_hardwareItems["<b>Hardware item</b><br/>hardwareItems[] · HW-…<br/><i>Architecture</i>"]
   aviation_aviation_lifecycleData["<b>Life-cycle data item</b><br/>lifecycleData[]"]
-  doc_aviation --o|"aviation.baselines[]"| aviation_aviation_baselines
-  doc_aviation --o|"aviation.builds[]"| aviation_aviation_builds
-  doc_aviation --o|"aviation.coverage[]"| aviation_aviation_coverage
-  doc_aviation --o|"aviation.executions[]"| aviation_aviation_executions
-  doc_aviation --o|"aviation.procedures[]"| aviation_aviation_procedures
-  doc_aviation --o|"aviation.<br/>requirementAssurance[]"| aviation_aviation_requirementAssurance
-  doc_aviation --o|"aviation.tools[]"| aviation_aviation_tools
-  doc_aviation --o|"aviation.verificationCases[]"| aviation_aviation_verificationCases
   aviation_aviation_coverage --o|"dispositions[]"| aviation_aviation_coverage_dispositions
   aviation_aviation_requirementAssurance -->|"requirementId, parentRefs"| requirements_requirements
   aviation_aviation_requirementAssurance -->|"architectureRefs"| architecture_architecture_functionalUnits
@@ -1445,7 +1383,7 @@ flowchart LR
   classDef any fill:#ffffff,stroke:#888888,color:#444444
   class ANY_ELEMENT any
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class doc_aviation,requirements_requirements,architecture_architecture_functionalUnits,derived_source_file,aviation_aviation_approvals,architecture_architecture_hardwareItems,aviation_aviation_lifecycleData other
+  class requirements_requirements,architecture_architecture_functionalUnits,derived_source_file,aviation_aviation_approvals,architecture_architecture_hardwareItems,aviation_aviation_lifecycleData other
 ```
 <!-- END GENERATED: data-model aviation/verification -->
 
@@ -1463,7 +1401,7 @@ flowchart LR
   aviation_aviation_profile["<b>Aviation profile</b><br/>profile"]
   aviation_aviation_reviews["<b>Review</b><br/>reviews[]"]
   aviation_aviation_sqaAudits["<b>SQA audit</b><br/>sqaAudits[]"]
-  doc_aviation["<b>Aviation document</b><br/>aviation<br/><i>Composition across<br/>repositories</i>"]
+  doc_aviation["<b>Aviation document</b><br/>aviation"]
   ANY_ELEMENT[["Any model element"]]
   aviation_aviation_baselines["<b>Configuration baseline</b><br/>baselines[]"]
   doc_aviation --o|"aviation.approvals[]"| aviation_aviation_approvals

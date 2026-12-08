@@ -50,6 +50,8 @@ const (
 	kHW     = "architecture:architecture.hardwareItems[]"
 	kSEMEL  = "architecture:architecture.semantics.elements[]"
 	kSUB    = "architecture:architecture.composition.subsystems[]"
+	kSAT    = "architecture:architecture.composition.satisfactions[]"
+	kREL    = "behavior:behavior.relationships[]"
 	kEVT    = "behavior:behavior.events[]"
 	kFLOW   = "behavior:behavior.flows[]"
 	kSTEP   = "behavior:behavior.flows[].steps[]"

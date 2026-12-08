@@ -262,22 +262,36 @@ func (b *builder) addDocumentNodes() {
 // top (no enclosing node); ok is false for any other shape.
 // TRLC-LINKS: REQ-EMG-292
 func (b *builder) documentContainment(s Shape) (Edge, bool) {
-	spec, _ := classify(s.Path)
-	if spec.Role != RoleNode || spec.Same != "" {
-		return Edge{}, false
-	}
-	if parent, ok := b.nodeOf(s.Parent); ok && s.Parent != "" && parent != s.Path {
-		return Edge{}, false
-	}
-	from := map[string]string{"engmod.yml": manifestKey, "engmod.work.yml": workspaceKey}[s.Document]
-	if from == "" {
-		from = docKey(s.Document)
-	}
-	if !b.knownEnd(from) {
+	from := documentKey(s.Document)
+	if !b.atDocumentTop(s) || !b.knownEnd(from) {
 		return Edge{}, false
 	}
 	_, yamlPath, _ := strings.Cut(s.Path, ":")
 	return Edge{From: from, To: s.Path, Label: yamlPath, Style: StyleContains}, true
+}
+
+// atDocumentTop reports whether a shape is a kind with no node enclosing
+// it.
+// TRLC-LINKS: REQ-EMG-292
+func (b *builder) atDocumentTop(s Shape) bool {
+	spec, _ := classify(s.Path)
+	if spec.Role != RoleNode || spec.Same != "" {
+		return false
+	}
+	parent, ok := b.nodeOf(s.Parent)
+	return !ok || s.Parent == "" || parent == s.Path
+}
+
+// fileKeys are the node keys of the files that are no model document.
+var fileKeys = map[string]string{"engmod.yml": manifestKey, "engmod.work.yml": workspaceKey}
+
+// documentKey is the node key of a model document or file.
+// TRLC-LINKS: REQ-EMG-292
+func documentKey(document string) string {
+	if key, ok := fileKeys[document]; ok {
+		return key
+	}
+	return docKey(document)
 }
 
 // addDerivedNodes adds the derived kinds and one node per requirement kind.

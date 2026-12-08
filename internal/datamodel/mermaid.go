@@ -169,13 +169,37 @@ func (d *diagram) addEdgesWhere(keep func(Edge) bool) {
 // the picture that holds the kinds.
 // TRLC-LINKS: REQ-EMG-292
 func (d *diagram) drawsInPicture(e Edge, p Picture) bool {
-	switch {
-	case d.foreignKind(e.From) || d.foreignKind(e.To), d.overviewOnly(e.To):
-		return false
-	case d.local[e.From], d.local[e.To] && (p.Incoming || e.Style == StyleContains):
+	if d.held(e, p) {
 		return true
 	}
-	return p.names(e)
+	if d.hiddenEnd(e.From) || d.hiddenEnd(e.To) {
+		return false
+	}
+	return d.drawsLocal(e, p) || p.names(e)
+}
+
+// hiddenEnd reports whether a picture never draws a node as an edge end:
+// a requirement kind of another family or an overview-only node.
+// TRLC-LINKS: REQ-EMG-292
+func (d *diagram) hiddenEnd(key string) bool {
+	return d.foreignKind(key) || d.overviewOnly(key)
+}
+
+// drawsLocal reports whether an edge leaves a kind of the picture, or
+// enters one as a containment or in a picture of incoming links.
+// TRLC-LINKS: REQ-EMG-292
+func (d *diagram) drawsLocal(e Edge, p Picture) bool {
+	if d.local[e.From] {
+		return true
+	}
+	return d.local[e.To] && (p.Incoming || e.Style == StyleContains)
+}
+
+// held reports whether the edge is the containment of a kind of the picture
+// in one of its holder documents.
+// TRLC-LINKS: REQ-EMG-292
+func (d *diagram) held(e Edge, p Picture) bool {
+	return e.Style == StyleContains && d.local[e.To] && contains(p.Holders, e.From)
 }
 
 // names reports whether a picture's Also list names an edge, by reference
@@ -186,7 +210,7 @@ func (p Picture) names(e Edge) bool {
 }
 
 // overviewOnly reports whether a key is a node no picture holds (a model
-// document): a picture draws only its containment of the picture's kinds.
+// document): pictures leave it and its links out.
 // TRLC-LINKS: REQ-EMG-292
 func (d *diagram) overviewOnly(key string) bool {
 	n, ok := d.m.byKey[key]
@@ -330,22 +354,55 @@ var anyLabels = map[string]string{AnyElement: "Any model element", AnyTerm: "Any
 // TRLC-LINKS: REQ-EMG-292
 func (d *diagram) nodeLabel(n *Node) string {
 	parts := []string{"<b>" + wrap(n.Label) + "</b>"}
-	if line := n.detailLine(); line != "" && !d.compact {
-		parts = append(parts, wrap(line))
+	for _, line := range []string{d.idLine(n), d.selfLine(n), d.enumLine(n)} {
+		if line != "" {
+			parts = append(parts, wrap(line))
+		}
 	}
-	if p := n.PrefixText(); p != "" && d.compact {
-		parts = append(parts, wrap(p))
-	}
-	if self := d.selfLinks[n.Key]; len(self) > 0 {
-		parts = append(parts, wrap("↻ "+strings.Join(self, ", ")))
-	}
-	if len(n.Enum) > 0 && d.local[n.Key] && d.family != "" {
-		parts = append(parts, wrap(n.EnumField+": "+strings.Join(n.Enum, ", ")))
-	}
-	if d.family != "" && n.Family != d.family {
+	if d.showsFamily(n) {
 		parts = append(parts, "<i>"+wrap(familyTitle(n.Family))+"</i>")
 	}
 	return strings.Join(parts, "<br/>")
+}
+
+// idLine is the list name and ID prefix of a node: the prefix alone in a
+// compact diagram.
+// TRLC-LINKS: REQ-EMG-292
+func (d *diagram) idLine(n *Node) string {
+	if d.compact {
+		return n.PrefixText()
+	}
+	return n.detailLine()
+}
+
+// selfLine names the links of a kind to itself, or is "".
+// TRLC-LINKS: REQ-EMG-292
+func (d *diagram) selfLine(n *Node) string {
+	self := d.selfLinks[n.Key]
+	if len(self) == 0 {
+		return ""
+	}
+	return "↻ " + strings.Join(self, ", ")
+}
+
+// enumLine lists the allowed values of the enum field of a kind of the
+// family picture, or is "".
+// TRLC-LINKS: REQ-EMG-292
+func (d *diagram) enumLine(n *Node) string {
+	if len(n.Enum) == 0 || !d.local[n.Key] || d.family == "" {
+		return ""
+	}
+	return n.EnumField + ": " + strings.Join(n.Enum, ", ")
+}
+
+// showsFamily reports whether a node of another family carries the title
+// of its family; a model document does not.
+// TRLC-LINKS: REQ-EMG-292
+func (d *diagram) showsFamily(n *Node) bool {
+	if d.family == "" || n.Family == d.family {
+		return false
+	}
+	return !d.overviewOnly(n.Key)
 }
 
 // WrapWidth is the most characters a line of a generated label holds;
@@ -509,11 +566,18 @@ func reach(start string, adj map[string][]string, seen map[string]bool) []string
 	seen[start] = true
 	queue := []string{start}
 	for i := 0; i < len(queue); i++ {
-		for _, next := range adj[queue[i]] {
-			if !seen[next] {
-				seen[next] = true
-				queue = append(queue, next)
-			}
+		queue = visit(queue, adj[queue[i]], seen)
+	}
+	return queue
+}
+
+// visit appends the nodes not seen yet to the queue, marking them seen.
+// TRLC-LINKS: REQ-EMG-292
+func visit(queue, next []string, seen map[string]bool) []string {
+	for _, key := range next {
+		if !seen[key] {
+			seen[key] = true
+			queue = append(queue, key)
 		}
 	}
 	return queue

@@ -13,13 +13,15 @@ type Family struct {
 
 // Picture is one diagram of a family; a large family is split in several.
 // A picture draws the links of its kinds; Incoming adds the links into its
-// kinds from elsewhere, and Also adds links by reference field path or by
-// from->to key.
+// kinds from elsewhere, Also adds links by reference field path or by
+// from->to key, and Holders names the documents drawn with the kinds of the
+// picture they contain (the catalog that lists the terms).
 type Picture struct {
 	ID       string
 	Title    string
 	Incoming bool
 	Also     []string
+	Holders  []string
 }
 
 // Role says how a schema shape appears in the data model.
@@ -53,13 +55,17 @@ type kindSpec struct {
 // families lists the families in README order.
 var families = []Family{
 	{ID: "vocabulary", Title: "Vocabulary", Pictures: []Picture{
-		{ID: "terms", Title: "Catalog terms", Incoming: true, Also: []string{kREQ + ".forEach", kREQ + ".deadline.unit", kREQ + "->" + AnyTerm}}}},
+		{ID: "terms", Title: "Catalog terms", Incoming: true, Holders: []string{docKey("catalog")},
+			Also: []string{kREQ + ".forEach", kREQ + ".deadline.unit", kREQ + "->" + AnyTerm}}}},
 	{ID: "strategy", Title: "Strategy", Pictures: []Picture{{ID: "strategy", Title: "Strategy"}}, Documents: []string{"strategy"}},
-	{ID: "requirements", Title: "Needs and requirements", Pictures: []Picture{{ID: "requirements", Title: "Requirements and contract"}}},
+	{ID: "requirements", Title: "Needs and requirements", Pictures: []Picture{
+		{ID: "requirements", Title: "Requirements and contract", Holders: []string{docKey("requirements")},
+			Also: []string{kSAT + "->" + kNEED, kSAT + "->" + kCAP}}}},
 	{ID: "architecture", Title: "Architecture", Pictures: []Picture{
-		{ID: "structure", Title: "Structure, interfaces and data"},
+		{ID: "structure", Title: "Structure, interfaces and data",
+			Also: []string{kREL + "->" + kACT, kREL + "->" + kFU, kREL + "->" + kIF, kREL + "->" + kDO}},
 		{ID: "deployment", Title: "Deployment and hardware"},
-		{ID: "semantics", Title: "SysML v2 semantic content"}}},
+		{ID: "semantics", Title: "SysML v2 semantic content", Holders: []string{docKey("architecture")}}}},
 	{ID: "behavior", Title: "Behavior and formal verification", Pictures: []Picture{
 		{ID: "flows", Title: "Events, flows and steps"},
 		{ID: "relationships", Title: "Typed relationships"},
@@ -81,7 +87,7 @@ var families = []Family{
 	{ID: "views", Title: "Views and documents", Pictures: []Picture{{ID: "views", Title: "Views, NAF and documents"}}},
 	{ID: "aviation", Title: "Airborne evidence", Pictures: []Picture{
 		{ID: "verification", Title: "Requirements to verification"},
-		{ID: "oversight", Title: "Life-cycle data and oversight"}}},
+		{ID: "oversight", Title: "Life-cycle data and oversight", Holders: []string{docKey("aviation")}}}},
 }
 
 // at is where a kind is drawn: its family and the picture of that family.
