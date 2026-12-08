@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	engmodel "github.com/labeth/engineering-model-go"
+	"github.com/labeth/engineering-model-go/internal/cliflags"
 	"github.com/labeth/engineering-model-go/internal/export/exportgate"
 )
 
@@ -18,6 +19,16 @@ import (
 func main() {
 	os.Exit(run(os.Args[1:], os.Stdout, os.Stderr))
 }
+
+// trlcGuide says what engtrlc writes and how to check it.
+const trlcGuide = `engtrlc writes the requirements of the model as a TRLC package: model.rsl and
+requirements.trlc in --out-dir.
+
+  engtrlc --model engmod.yml --out-dir generated/trlc --package EngineeringModelRequirements
+
+Check a written package with scripts/validate-trlc.sh <out-dir>; it needs TRLC
+(python3 -m pip install --user trlc).
+`
 
 // run validates the model, then exports its requirements: a model with
 // errors (a missing lifecycle among them) is refused with its diagnostics and
@@ -31,12 +42,13 @@ func run(args []string, stdout, stderr io.Writer) int {
 	modelPath := flags.String("model", "", "path to engmod.yml manifest; its documents.requirements are exported")
 	outDir := flags.String("out-dir", "", "output directory for model.rsl and requirements.trlc")
 	packageName := flags.String("package", "", "optional TRLC package name")
+	flags.Usage = cliflags.Usage(flags, "engtrlc --model <engmod.yml> --out-dir <dir> [--package <Name>]", trlcGuide)
 	if err := flags.Parse(args); err != nil {
 		return 2
 	}
 
 	if anyBlank(*modelPath, *outDir) || flags.NArg() != 0 {
-		fmt.Fprintln(stderr, "usage: engtrlc --model <engmod.yml> --out-dir <dir> [--package <Name>]")
+		flags.Usage()
 		return 2
 	}
 

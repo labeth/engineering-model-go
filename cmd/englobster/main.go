@@ -20,6 +20,20 @@ func main() {
 	os.Exit(run(os.Args[1:], os.Stdout, os.Stderr))
 }
 
+// lobsterGuide says what englobster writes and how the full LOBSTER report
+// is made.
+const lobsterGuide = `englobster writes the LOBSTER activities of the tests: one activity per test
+that carries a TRLC-LINKS: REQ-* marker, traced to the TRLC requirements package.
+
+scripts/generate-lobster-report.sh <model-dir> <TRLC package> makes the whole
+report: it runs engtrlc and englobster and the LOBSTER tools, and writes
+requirements.lobster, activities.lobster, lobster.conf, report.lobster and
+report.html to <model-dir>/generated/lobster. It needs
+python3 -m pip install --user trlc bmw-lobster-core bmw-lobster-tool-trlc.
+A requirement without a linked test is a coverage gap of the report, not a
+failure of the tools.
+`
+
 // run validates the model, then exports the activity trace of the tests: a
 // model with errors (a missing lifecycle among them) is refused with its
 // diagnostics and the fix of each required-switch error, and nothing is
@@ -35,12 +49,13 @@ func run(args []string, stdout, stderr io.Writer) int {
 	reqPackage := flags.String("requirements-package", "Requirements", "TRLC requirements package name")
 	activityNamespace := flags.String("activity-namespace", "tests", "activity tag namespace")
 	outPath := flags.String("out", "", "output .lobster JSON file")
+	flags.Usage = cliflags.Usage(flags, "englobster --model <engmod.yml> --tests-dir <dir> --out <activity.lobster> [--requirements-package <pkg>] [--activity-namespace <ns>]", lobsterGuide)
 	if err := flags.Parse(args); err != nil {
 		return 2
 	}
 
 	if anyBlank(*modelPath, *testsDir, *outPath) {
-		fmt.Fprintln(stderr, "usage: englobster --model <engmod.yml> --tests-dir <dir> --out <activity.lobster> [--requirements-package <pkg>] [--activity-namespace <ns>]")
+		flags.Usage()
 		return 2
 	}
 

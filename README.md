@@ -1277,10 +1277,9 @@ tools such as `trace.matrix`, `requirements.impact` or `model.patch`.
 - [Process and method documents](docs/process.md), [requirement kinds](docs/requirement-kinds.md),
   [requirement links](docs/requirement-links.md), [rule rollout](docs/rule-rollout.md) and
   [Kani proofs](docs/kani-proofs.md).
-- Exports: [OSCAL](docs/oscal-compliance-mapping.md), [Gemara](docs/gemara-rendering.md),
-  [SysML v2](docs/sysml-v2-superset-plan.md), [Structurizr](docs/structurizr-export-testing.md),
-  [Threat Dragon](docs/threat-dragon-export-testing.md), [TRLC](docs/trlc-export-testing.md)
-  and [LOBSTER](docs/lobster-traceability.md).
+- Exports: [SysML v2](docs/sysml-v2-superset-plan.md). Each export command (`engoscal`, `enggemara`,
+  `engstruct`, `engdragon`, `engtrlc`, `englobster`) says with `-h` what it writes and how to
+  check its output; the Gemara field mapping is `go doc ./internal/export/gemara`.
 - [The agent workflow](docs/skills/architecture-mcp-workflow.md) for AI agents using the MCP server.
 - Examples: [payments](examples/payments-engineering-sample),
   [coffee fleet](examples/coffee-fleet-ota-cloud-sample),

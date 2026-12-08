@@ -850,11 +850,8 @@ It exposes 60+ tools grouped into families, including:
 Additional export/validation docs:
 
 - MCP-first agent workflow and tagging contract: `docs/skills/architecture-mcp-workflow.md`
-- OSCAL profile/catalog and compliance mapping workflow: `docs/oscal-compliance-mapping.md`
-- Threat Dragon export and schema checks: `docs/threat-dragon-export-testing.md`
-- Structurizr export and validation: `docs/structurizr-export-testing.md`
-- TRLC requirements export and validation: `docs/trlc-export-testing.md`
-- TRLC + LOBSTER traceability report pipeline: `docs/lobster-traceability.md`
+- OSCAL, Threat Dragon, Structurizr, TRLC and LOBSTER: `-h` of `engoscal`, `engdragon`,
+  `engstruct`, `engtrlc` and `englobster` says what each writes and how to check it.
 
 ## Formal behavior verification (engquint)
 
@@ -1888,7 +1885,8 @@ exposes a `gemara.*` tool per artifact type (`gemara.controlCatalog`, `gemara.th
 `gemara.guidanceCatalog`, `gemara.policy`, `gemara.lexicon`, `gemara.mappingDocument`,
 `gemara.auditLog`, `gemara.enforcementLog`, `gemara.evaluationLog`) plus `gemara.validate`.
 
-See `docs/gemara-rendering.md` for the field-by-field mapping and the OSCAL decision.
+The field-by-field mapping and the OSCAL decision are the package documentation of
+`internal/export/gemara` (`go doc ./internal/export/gemara`).
 
 ## Process and method documents
 
