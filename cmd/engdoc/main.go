@@ -117,11 +117,11 @@ func generate(a *docArgs) (engmodel.AsciiDocResult, error) {
 func writeOutputs(a *docArgs, res engmodel.AsciiDocResult) error {
 	if strings.TrimSpace(a.outPath) == "" {
 		_, _ = os.Stdout.WriteString(res.Document)
-	} else if err := os.WriteFile(a.outPath, []byte(res.Document), 0o644); err != nil {
+	} else if err := cliflags.WriteOutputFile(a.outPath, []byte(res.Document)); err != nil {
 		return fmt.Errorf("error writing output: %w", err)
 	}
 	if strings.TrimSpace(a.decisionsOut) != "" {
-		if err := os.WriteFile(a.decisionsOut, []byte(res.DecisionsDocument), 0o644); err != nil {
+		if err := cliflags.WriteOutputFile(a.decisionsOut, []byte(res.DecisionsDocument)); err != nil {
 			return fmt.Errorf("error writing decisions output: %w", err)
 		}
 	}

@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	engmodel "github.com/labeth/engineering-model-go"
+	"github.com/labeth/engineering-model-go/internal/cliflags"
 	"github.com/labeth/engineering-model-go/internal/validate"
 )
 
@@ -34,7 +35,7 @@ func main() {
 	if strings.TrimSpace(*outPath) == "" {
 		_, _ = os.Stdout.WriteString(res.JSON)
 	} else {
-		if err := os.WriteFile(*outPath, []byte(res.JSON), 0o644); err != nil {
+		if err := cliflags.WriteOutputFile(*outPath, []byte(res.JSON)); err != nil {
 			fmt.Fprintln(os.Stderr, "error writing output:", err)
 			os.Exit(1)
 		}

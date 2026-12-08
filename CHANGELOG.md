@@ -12,6 +12,49 @@ semantic versioning.
   it fits a larger agentic engineering ecosystem, what you get and a verified quick start. The full technical
   reference moved, with its section headings and anchors, to [docs/reference.md](docs/reference.md). The tests that
   hold the required-switch table, the tier policy table and the schema version remedy read `docs/reference.md`.
+- **`engmcp` works with common MCP clients without a bridge (REQ-EMG-007).** It reads newline-delimited JSON-RPC, the
+  stdio transport of the MCP specification, besides `Content-Length` framed messages, and answers each message in the
+  framing it came in (the 8 MiB limit applies to both). An `initialize` request without
+  `initializationOptions.modelPath` loads `engmod.yml` of the directory the server was started in when it is a regular
+  file (not a symlink); an explicit `modelPath` still wins, and without either the server has no model as before. Go
+  API: `mcp.Server.SetDefaultModelPath`.
+- **The seven requirement kind rules are at `enforce-new` (ADR-EMG-275, ADR-EMG-095).** `requirement.kind_unknown`,
+  `requirement.deadline_missing`, `requirement.deadline_invalid`, `requirement.order_unresolved`,
+  `requirement.foreach_unresolved` and `requirement.relational_evidence_missing`, at `warn` in v0.16, are errors at product and
+  operational unless a located POA&M defers entry defers the finding (`{code: requirement.deadline_missing, ref:
+  REQ-…}`), as the v0.16 notes planned. They fire only on the opt-in kind fields, so a model that writes
+  none is unchanged. `requirement.kind_mismatch_hint` is at `enforce-new` too, but its tier row is a warning at every tier,
+  so it stays a warning: set the kind the text states, or `kind: reaction`. Findings carry `maturity: enforce-new`.
+- **`enghealth` passes `GIT_CEILING_DIRECTORIES` to git (REQ-EMG-156).** The git child of the code health check still gets
+  an allow-listed environment only; the ceiling is added because it can only stop git from searching above the
+  directories it lists, never point it at another repository. A model directory below a home directory that is itself
+  a git work tree is then reported as not a git repository when the ceiling says so.
+
+### Fixed
+- **`engdoc` creates its output directory (REQ-EMG-003).** `--out generated/ARCHITECTURE.adoc` failed in a fresh checkout
+  until `generated/` existed. `engdoc` (`--out`, `--decisions-out`) and `engtrace`, `engnaf`, `engoscal`, `engsysml`,
+  `engstruct`, `engdragon` and `englobster` now create the directories above an output file
+  (`cliflags.WriteOutputFile`); `engview`, `engtrlc`, `engair`, `enggemara`, `engquint` and `engprocess` already did.
+- **A schema error names the record and the field (REQ-EMG-046).** A missing required field in one list item, such as
+  a `#Standard` without `edition`, was reported as `#ProcessDocument.process.standards.1.edition: incomplete value`
+  with schema positions only. The load error now starts with one line per field in error inside a list item with an `id`: the
+  file and line (of the field, or of the item for a field it does not write), the item path and id and what is wrong
+  (a value that none of the values of an enumeration matches is one line with that value, not one per branch),
+  `model/process.yml:18:5: process.standards[1] (STD-EXSEC): required field edition is missing; add it to the
+  record`, above the CUE details. The load stays strict: a document that does not decode is still not loaded, as the
+  schema is closed and the runtime types have no partial record to report findings on.
+- **The tests no longer depend on what lies above `TMPDIR`.** Fifteen tests in `cmd/enghealth`, `internal/composition`,
+  `internal/engws`, `internal/health`, `internal/integration` and `internal/mcp` failed when `TMPDIR` was inside a git work
+  tree or below an `engmod.work.yml`, and the composition tests among them wrote their module caches into that
+  workspace's `.engmod/modules`. They now say what they need with `testutil.NoGitAbove` (`GIT_CEILING_DIRECTORIES`),
+  `testutil.NoWorkspace` (`ENGMOD_WORK=off`) and `testutil.WorkspaceBoundary` (an `engmod.work.yml` without
+  replacements in the model directory, for the tests of an unset `ENGMOD_WORK`), or set `HOME` for the `engws` root
+  search. `go test ./...` passes with `TMPDIR` set to a directory of a checkout inside a model workspace.
+
+### Model
+
+- REQ-EMG-286 writes `kind: reaction`: it says *within* about the deadline checks it generates, not about its own response
+  time, so it no longer gets `requirement.kind_mismatch_hint`.
 
 ## [0.16.0] — 2026-12-07: requirement kinds and C/C++ trace markers
 

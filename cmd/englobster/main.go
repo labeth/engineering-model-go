@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	engmodel "github.com/labeth/engineering-model-go"
+	"github.com/labeth/engineering-model-go/internal/cliflags"
 	"github.com/labeth/engineering-model-go/internal/export/exportgate"
 )
 
@@ -59,7 +60,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return 1
 	}
 
-	if err := os.WriteFile(strings.TrimSpace(*outPath), []byte(res.JSON), 0o644); err != nil {
+	if err := cliflags.WriteOutputFile(strings.TrimSpace(*outPath), []byte(res.JSON)); err != nil {
 		fmt.Fprintln(stderr, "error writing output:", err)
 		return 1
 	}

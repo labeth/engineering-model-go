@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	engmodel "github.com/labeth/engineering-model-go"
+	"github.com/labeth/engineering-model-go/internal/cliflags"
 	"github.com/labeth/engineering-model-go/internal/validate"
 )
 
@@ -33,7 +34,7 @@ func main() {
 	if strings.TrimSpace(*outPath) == "" {
 		_, _ = os.Stdout.WriteString(res.DSL)
 	} else {
-		if err := os.WriteFile(*outPath, []byte(res.DSL), 0o644); err != nil {
+		if err := cliflags.WriteOutputFile(*outPath, []byte(res.DSL)); err != nil {
 			fmt.Fprintln(os.Stderr, "error writing output:", err)
 			os.Exit(1)
 		}

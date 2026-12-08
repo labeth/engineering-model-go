@@ -154,7 +154,7 @@ func emitMatrix(data []byte, matrix engmodel.TraceMatrix, out string) int {
 		os.Stdout.Write(data)
 		return 0
 	}
-	if err := os.WriteFile(out, data, 0o644); err != nil {
+	if err := cliflags.WriteOutputFile(out, data); err != nil {
 		fmt.Fprintln(os.Stderr, "error writing output:", err)
 		return 1
 	}
@@ -192,7 +192,7 @@ func printTierGap(a tierGapArgs) int {
 	}
 	data = append(data, '\n')
 	if o := strings.TrimSpace(a.out); o != "" {
-		if err := os.WriteFile(o, data, 0o644); err != nil {
+		if err := cliflags.WriteOutputFile(o, data); err != nil {
 			fmt.Fprintln(os.Stderr, "error writing output:", err)
 			return 1
 		}

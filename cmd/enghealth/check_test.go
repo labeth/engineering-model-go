@@ -407,6 +407,7 @@ func TestCheckSetupErrorsExitTwo(t *testing.T) {
 func requireNotARepository(t *testing.T) {
 	t.Helper()
 	plain := project(t, "lifecycle:\n  tier: product\n")
+	testutil.NoGitAbove(t, filepath.Dir(plain))
 	code, _, stderr := runCLI("check", "--model", plain)
 	wantEqual(t, code, exitUsage)
 	wantContains(t, stderr, "not a git repository")

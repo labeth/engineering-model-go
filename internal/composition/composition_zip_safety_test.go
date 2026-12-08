@@ -14,7 +14,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/labeth/engineering-model-go/internal/model"
 	"github.com/labeth/engineering-model-go/internal/testutil"
 )
 
@@ -145,7 +144,7 @@ func validModuleEntries() []rawZipEntry {
 // TRLC-LINKS: REQ-EMG-047, REQ-EMG-049
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, REF-CUE-OCI-MODULE-REGISTRY
 func TestCraftedModuleZipIsRejected(t *testing.T) {
-	t.Setenv(model.WorkspaceEnv, "")
+	testutil.NoWorkspace(t) // the fixture has no workspace, whatever lies above TMPDIR
 	t.Setenv(LockEnv, "")
 	t.Setenv(ModuleCacheEnv, "")
 	for name, tc := range map[string]struct {

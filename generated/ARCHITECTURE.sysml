@@ -4256,7 +4256,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-003' {
         attribute 'text' : 'String' = "While model is valid, when generation run is requested, the engineering model go shall produce AsciiDoc architecture publication output without whitespace-only lines.";
-        attribute 'notes' : 'String' = "Human-readable architecture output remains required and shall be clean for version control and downstream processing.";
+        attribute 'notes' : 'String' = "Human-readable architecture output remains required and shall be clean for version control and downstream processing. engdoc and the other generators that take an output file (engtrace, engnaf, engoscal, engsysml, engstruct, engdragon, englobster) create the directories above it (cliflags.WriteOutputFile), so --out generated/ARCHITECTURE.adoc works in a fresh checkout.";
     }
 
     @EngineeringElement {
@@ -4292,7 +4292,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-007' {
         attribute 'text' : 'String' = "While mcp server is enabled, when mcp tool call is received and catalog references resolve successfully, the engineering model go shall return mcp tool result with schema version and structured error fields.";
-        attribute 'notes' : 'String' = "MCP response contract stability requirement.";
+        attribute 'notes' : 'String' = "MCP response contract stability requirement. engmcp reads newline-delimited JSON-RPC (the MCP stdio transport) and Content-Length framed messages and answers each in its own framing, with the same 8 MiB limit; an initialize request without initializationOptions.modelPath loads engmod.yml of the working directory when it is a regular file (Server.SetDefaultModelPath), and an explicit modelPath wins.";
     }
 
     @EngineeringElement {
@@ -4643,7 +4643,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-046' {
         attribute 'text' : 'String' = "While ci validation mode is active, when generation run is requested, the engineering model go shall reject model input that violates the schema version 2 manifest or any referenced domain document contract before artifact generated event is raised.";
-        attribute 'notes' : 'String' = "Missing documents, unsupported versions, unknown fields, duplicate concepts, invalid document-control values, incomplete derived requirement rationale, unresolved document content selections, unresolved local or qualified references, dependency publication violations, and cross-domain ownership violations are blocking.";
+        attribute 'notes' : 'String' = "Missing documents, unsupported versions, unknown fields, duplicate concepts, invalid document-control values, incomplete derived requirement rationale, unresolved document content selections, unresolved local or qualified references, dependency publication violations, and cross-domain ownership violations are blocking. A CUE schema error inside a list item with an id is summarized first with the file and line, the item path and id and the field (required field edition is missing, field colour is not allowed, one line for a value no branch of an enumeration allows); the load stays strict, since a document that does not decode has no runtime representation to report findings on.";
     }
 
     @EngineeringElement {
@@ -5579,7 +5579,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-156' {
         attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall classify each code health finding against a base revision of the working tree.";
-        attribute 'notes' : 'String' = "ADR-EMG-053. Findings are keyed by (path, qualified name, code). The base file is read with git show as raw bytes, never a checkout; renames come from git diff -M --name-status, and a renamed function with the same body hash is not new. New means absent at base; worsened means the metric grew past a higher severity or by at least 20 percent; otherwise existing. Existing debt never fails enghealth check (enghealth scan --fail-on-error does fail on an error finding that is neither waived nor baselined). In an empty repository (no base commit) every finding is new and the check warns. In a shallow clone whose base revision is missing the check fails with a setup error (exit 2), because a silent pass would hide regressions.";
+        attribute 'notes' : 'String' = "ADR-EMG-053. Findings are keyed by (path, qualified name, code). The base file is read with git show as raw bytes, never a checkout; renames come from git diff -M --name-status, and a renamed function with the same body hash is not new. New means absent at base; worsened means the metric grew past a higher severity or by at least 20 percent; otherwise existing. Existing debt never fails enghealth check (enghealth scan --fail-on-error does fail on an error finding that is neither waived nor baselined). In an empty repository (no base commit) every finding is new and the check warns. In a shallow clone whose base revision is missing the check fails with a setup error (exit 2), because a silent pass would hide regressions. git runs with an allow-listed environment (PATH, HOME, LANG, LC_ALL, TMPDIR and GIT_CEILING_DIRECTORIES, which only stops the repository search above the directories it lists) and the user and system configuration off.";
     }
 
     @EngineeringElement {
@@ -6614,7 +6614,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-276' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each requirement whose kind fields break a requirement kind rule.";
-        attribute 'notes' : 'String' = "ADR-EMG-275. requirement.kind_unknown (a kind none of the five), requirement.deadline_missing (bounded-response without deadline), requirement.deadline_invalid (a bound that is not positive, a unit that is not a catalog term, a clock that is not an Integer variable of a local machine), requirement.order_unresolved (until or after names no catalog or behavior event), requirement.foreach_unresolved (forEach names no catalog term), requirement.relational_evidence_missing (relational without evidence) and requirement.kind_mismatch_hint (no kind, and the text says always, never, shall not, eventually or within; an explicit kind, reaction included, answers it; retired and rejected requirements are not asked). Each is a warning of validate.Bundle with the tier row WWWEE and in rollout at warn since v0.16, so it is a warning at every tier until v0.17 promotes it or lifecycle.raise names it. Imported alias::REQ-* requirements and alias::ID references are not asked.";
+        attribute 'notes' : 'String' = "ADR-EMG-275. requirement.kind_unknown (a kind none of the five), requirement.deadline_missing (bounded-response without deadline), requirement.deadline_invalid (a bound that is not positive, a unit that is not a catalog term, a clock that is not an Integer variable of a local machine), requirement.order_unresolved (until or after names no catalog or behavior event), requirement.foreach_unresolved (forEach names no catalog term), requirement.relational_evidence_missing (relational without evidence) and requirement.kind_mismatch_hint (no kind, and the text says always, never, shall not, eventually or within; an explicit kind, reaction included, answers it; retired and rejected requirements are not asked). Each is a warning of validate.Bundle with the tier row WWWEE (the hint WWWWW); the rules were in rollout at warn in v0.16 and are at enforce-new since v0.17, so a finding is an error at product and operational unless a located POA&M defers entry defers it. Imported alias::REQ-* requirements and alias::ID references are not asked.";
     }
 
     @EngineeringElement {
