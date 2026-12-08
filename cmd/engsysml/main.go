@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	engmodel "github.com/labeth/engineering-model-go"
+	"github.com/labeth/engineering-model-go/internal/cliflags"
 	"github.com/labeth/engineering-model-go/internal/validate"
 )
 
@@ -199,7 +200,7 @@ func (c *sysmlCLI) writeOutput(path string, data []byte) int {
 		_, _ = c.stdout.Write(data)
 		return 0
 	}
-	if err := os.WriteFile(path, data, 0o644); err != nil {
+	if err := cliflags.WriteOutputFile(path, data); err != nil {
 		fmt.Fprintln(c.stderr, "error writing output:", err)
 		return 1
 	}

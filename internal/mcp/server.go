@@ -37,6 +37,9 @@ type Server struct {
 	design       *model.DesignDocument
 	modelPath    string
 	repoRoot     string
+	// defaultModelPath is the model an initialize request without
+	// initializationOptions.modelPath loads (SetDefaultModelPath).
+	defaultModelPath string
 
 	indexOnce sync.Once
 	indexErr  error
