@@ -98,7 +98,10 @@ documents:
   key and their lists concatenate. A key whose value is not a mapping or a list in both
   files (`lintRun.mode`) is set in one file only, and an `id` is defined in one file only:
   both are load errors that name `file:line:column` of both places. The merged document
-  is validated against the CUE schema once, and a schema error names the file and line.
+  is validated against the CUE schema once, and a schema error names the file and line. An
+  error inside a list item with an `id` also names the item and the field first, at the line of
+  the field or, for a required field the item does not write, of the item:
+  `model/process.yml:18:5: process.standards[1] (STD-EXSEC): required field edition is missing`.
 - `Bundle.Sources` holds the files of each document and the file and line of every
   stable ID, key and list item. `model.diagnose` takes the path of one file of a split
   document (its kind names no single file) and reports the diagnostics that file writes;
@@ -578,7 +581,9 @@ go run ./cmd/engdoc \
 
 `--view` is repeatable to scope the document to specific viewpoint IDs (omit to include all
 configured views). When `--decisions-out` is set, `engdoc` emits the architecture decision
-records (from `model/decisions.yml`) as a separate `DECISIONS.adoc` document.
+records (from `model/decisions.yml`) as a separate `DECISIONS.adoc` document. `engdoc` and the
+other generators that take an output file (`engtrace`, `engnaf`, `engoscal`, `engsysml`,
+`engstruct`, `engdragon`, `englobster`) create the directories above it.
 
 Each authored view and each requirement coverage graph is published as one complete
 diagram. Large diagrams scale to fit the page instead of being split into repeated
@@ -823,12 +828,19 @@ The traceability appendix includes:
 
 Machine-oriented development context is exposed through the MCP server.
 
-Run the MCP server (Model Context Protocol, stdio JSON-RPC over `Content-Length`-framed
-messages on stdin/stdout):
+Run the MCP server (Model Context Protocol, stdio JSON-RPC on stdin/stdout):
 
 ```bash
 go run ./cmd/engmcp
 ```
+
+It reads newline-delimited JSON-RPC messages (the stdio transport of the MCP specification,
+which most clients use) and `Content-Length`-framed messages, and answers each message in the
+framing it came in. The model is `initializationOptions.modelPath` of the `initialize` request
+(`repoRoot` optionally sets the repository root, default the model directory); without one the
+server loads `engmod.yml` of the directory it was started in when that is a regular file (not a
+symlink), so a client that cannot send initialization options works when it starts `engmcp` in
+the project root.
 
 It exposes 60+ tools grouped into families, including:
 

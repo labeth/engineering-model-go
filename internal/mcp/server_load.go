@@ -42,7 +42,8 @@ func absPathOrSelf(path string) string {
 }
 
 // applyInitOptions takes the model path and repo root of the
-// initializationOptions of an initialize request over the current ones. The
+// initializationOptions of an initialize request over the current ones; a
+// server without a model path then takes its default model path. The
 // requirements and design documents are the ones the manifest names.
 // TRLC-LINKS: REQ-EMG-007, REQ-EMG-035, REQ-EMG-036, REQ-EMG-044
 // ENGMODEL-LINKS: FU-MCP-SERVER, DO-MCP-TOOL-RESULT, CTRL-MCP-PATH-BOUNDARY, CTRL-STRICT-MCP-INPUT-SCHEMA, EVT-MCP-TOOL-CALL-RECEIVED, FU-CODEMAP-INFERENCE, CTRL-TRACEABILITY-COVERAGE, DEP-LOCAL-WORKSPACE
@@ -53,7 +54,19 @@ func (s *Server) applyInitOptions(params any) {
 		init = map[string]any{}
 	}
 	s.modelPath = nonEmptyString(init["modelPath"], s.modelPath)
+	if s.modelPath == "" {
+		s.modelPath = s.defaultModelPath
+	}
 	s.repoRoot = nonEmptyString(init["repoRoot"], s.repoRoot)
+}
+
+// SetDefaultModelPath names the model an initialize request loads when its
+// initializationOptions name no modelPath (engmcp passes ./engmod.yml when
+// the working directory has one); "" keeps the server without a model.
+// TRLC-LINKS: REQ-EMG-007
+// ENGMODEL-LINKS: FU-MCP-SERVER, CTRL-MCP-PATH-BOUNDARY
+func (s *Server) SetDefaultModelPath(path string) {
+	s.defaultModelPath = path
 }
 
 // loadModelBundle loads the canonical bundle of modelPath, when set, and

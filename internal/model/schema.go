@@ -6,14 +6,12 @@ import (
 	"fmt"
 	"io/fs"
 	"reflect"
-	"strings"
 	"sync"
 
 	"cuelang.org/go/cue"
 	"cuelang.org/go/cue/ast"
 	"cuelang.org/go/cue/build"
 	"cuelang.org/go/cue/cuecontext"
-	cueerrors "cuelang.org/go/cue/errors"
 	cueyaml "cuelang.org/go/encoding/yaml"
 )
 
@@ -52,8 +50,7 @@ func validateCanonicalParts(parts []DocumentPart, out any) error {
 	}
 	validated := schema.Unify(instance)
 	if err := validated.Validate(cue.Concrete(true), cue.Final()); err != nil {
-		details := strings.TrimSpace(cueerrors.Details(err, nil))
-		return fmt.Errorf("validate %s: CUE schema validation failed:\n%s", describeParts(parts), details)
+		return fmt.Errorf("validate %s: CUE schema validation failed:\n%s", describeParts(parts), schemaErrorDetails(instance, err))
 	}
 	return nil
 }

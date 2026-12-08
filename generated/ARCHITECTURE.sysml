@@ -4238,7 +4238,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-003' {
         attribute 'text' : 'String' = "While model is valid, when generation run is requested, the engineering model go shall produce AsciiDoc architecture publication output without whitespace-only lines.";
-        attribute 'notes' : 'String' = "Human-readable architecture output remains required and shall be clean for version control and downstream processing.";
+        attribute 'notes' : 'String' = "Human-readable architecture output remains required and shall be clean for version control and downstream processing. engdoc and the other generators that take an output file (engtrace, engnaf, engoscal, engsysml, engstruct, engdragon, englobster) create the directories above it (cliflags.WriteOutputFile), so --out generated/ARCHITECTURE.adoc works in a fresh checkout.";
     }
 
     @EngineeringElement {
@@ -4274,7 +4274,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-007' {
         attribute 'text' : 'String' = "While mcp server is enabled, when mcp tool call is received and catalog references resolve successfully, the engineering model go shall return mcp tool result with schema version and structured error fields.";
-        attribute 'notes' : 'String' = "MCP response contract stability requirement.";
+        attribute 'notes' : 'String' = "MCP response contract stability requirement. engmcp reads newline-delimited JSON-RPC (the MCP stdio transport) and Content-Length framed messages and answers each in its own framing, with the same 8 MiB limit; an initialize request without initializationOptions.modelPath loads engmod.yml of the working directory when it is a regular file (Server.SetDefaultModelPath), and an explicit modelPath wins.";
     }
 
     @EngineeringElement {
@@ -4625,7 +4625,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-046' {
         attribute 'text' : 'String' = "While ci validation mode is active, when generation run is requested, the engineering model go shall reject model input that violates the schema version 2 manifest or any referenced domain document contract before artifact generated event is raised.";
-        attribute 'notes' : 'String' = "Missing documents, unsupported versions, unknown fields, duplicate concepts, invalid document-control values, incomplete derived requirement rationale, unresolved document content selections, unresolved local or qualified references, dependency publication violations, and cross-domain ownership violations are blocking.";
+        attribute 'notes' : 'String' = "Missing documents, unsupported versions, unknown fields, duplicate concepts, invalid document-control values, incomplete derived requirement rationale, unresolved document content selections, unresolved local or qualified references, dependency publication violations, and cross-domain ownership violations are blocking. A CUE schema error inside a list item with an id is summarized first with the file and line, the item path and id and the field (required field edition is missing, field colour is not allowed, one line for a value no branch of an enumeration allows); the load stays strict, since a document that does not decode has no runtime representation to report findings on.";
     }
 
     @EngineeringElement {

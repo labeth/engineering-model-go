@@ -183,7 +183,7 @@ func (r *oscalRun) emitFile(spec outputSpec, generate func() (generated, error))
 		_, _ = os.Stdout.WriteString("\n")
 		return false
 	}
-	if err := os.WriteFile(spec.path, []byte(res.json), 0o644); err != nil {
+	if err := cliflags.WriteOutputFile(spec.path, []byte(res.json)); err != nil {
 		fmt.Fprintln(os.Stderr, "error writing "+spec.label+" output:", err)
 		os.Exit(1)
 	}

@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	engmodel "github.com/labeth/engineering-model-go"
+	"github.com/labeth/engineering-model-go/internal/cliflags"
 	"github.com/labeth/engineering-model-go/internal/validate"
 )
 
@@ -43,7 +44,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 		_, _ = io.WriteString(stdout, result.Document)
 		return 0
 	}
-	if err := os.WriteFile(strings.TrimSpace(*outPath), []byte(result.Document), 0o644); err != nil {
+	if err := cliflags.WriteOutputFile(strings.TrimSpace(*outPath), []byte(result.Document)); err != nil {
 		fmt.Fprintln(stderr, "error writing output:", err)
 		return 1
 	}
