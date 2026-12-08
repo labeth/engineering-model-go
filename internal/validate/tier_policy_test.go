@@ -393,7 +393,7 @@ func TestTierPolicyRequirementLinkRows(t *testing.T) {
 // TierPolicyMarkdown renders the table the reference (docs/reference.md)
 // "Life-cycle tier" section shows; the reference copy is current.
 // TRLC-LINKS: REQ-EMG-125
-func TestTierPolicyMarkdownIsInTheReference(t *testing.T) {
+func TestTierPolicyMarkdownIsInReadme(t *testing.T) {
 	table := TierPolicyMarkdown()
 	if !strings.Contains(table, "| `requirement.orphan` | D | D | W | E | E |") {
 		t.Fatalf("table lacks the requirement.orphan row:\n%s", table)

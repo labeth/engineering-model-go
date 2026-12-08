@@ -706,7 +706,7 @@ func assertRequiredRowsComplete(t *testing.T, rows []RequiredSwitch) {
 // The authoring contract rules list the required switches, and the reference
 // (docs/reference.md) "Required model switches" table is the current one.
 // TRLC-LINKS: REQ-EMG-045, REQ-EMG-124, REQ-EMG-125
-func TestRequiredSwitchesAreInTheContractAndTheReference(t *testing.T) {
+func TestRequiredSwitchesAreInTheContractAndTheReadme(t *testing.T) {
 	rules := AuthoringRules()
 	if !reflect.DeepEqual(rules.Required, RequiredSwitches()) || len(rules.Required) == 0 {
 		t.Fatalf("rules.required = %+v", rules.Required)
