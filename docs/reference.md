@@ -1443,7 +1443,7 @@ warnings. `health.file_below_floor` (a file below 10.0 that no baseline entry co
 excess_arguments 4 and 6, large_assertion_block 5 and 8; ADR-EMG-059); below product the defaults apply
 (10 and 20, 70 and 120, 4 and 5, 2 and 3, 3 and 5, 5 and 7, 6 and 10). A `health.thresholds` entry or an
 override still replaces the limits of its code. The strict limits are calibrated by the dogfood report
-(`docs/code-health-dogfood.md`); the project owner confirms or moves them.
+(kept in git at `c0ee5a0:docs/code-health-dogfood.md`); the project owner confirms or moves them.
 
 **Waiving.** To keep a finding at product or operational, add a decision with status `accepted` that
 explains why, and a waiver for the code, file and qualified function name (`Type.Method`) in the

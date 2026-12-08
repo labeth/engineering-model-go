@@ -38690,7 +38690,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_GENERATION_RUN_REQUESTED,generation run is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall cache the <<REF_IDX-CATALOG_FU_CODE_HEALTH,code health>> result of each file by content hash and produce deterministic output.
 
 
-NOTE: ADR-EMG-054. The cache lives under .engmod/cache/health, keyed by the sha256 of the file content, the language, the thresholds and scoringVersion; a changed key is a miss. Output is sorted, and a committed report holds no timestamps and no absolute paths. The cache key also holds the path, the engine name and version and a key-layout version. The cache is used by check and by scan (--no-cache turns it off), it is off by default when CI is set, and it is refused when files under .engmod are tracked by git (an unprotected cache entry could hide a finding). Target: a check of one changed file under 1 s when warm (measured 0.2 to 0.4 s in docs/code-health-dogfood.md).
+NOTE: ADR-EMG-054. The cache lives under .engmod/cache/health, keyed by the sha256 of the file content, the language, the thresholds and scoringVersion; a changed key is a miss. Output is sorted, and a committed report holds no timestamps and no absolute paths. The cache key also holds the path, the engine name and version and a key-layout version. The cache is used by check and by scan (--no-cache turns it off), it is off by default when CI is set, and it is refused when files under .engmod are tracked by git (an unprotected cache entry could hide a finding). Target: a check of one changed file under 1 s when warm (measured 0.2 to 0.4 s in the dogfood report, in git at c0ee5a0:docs/code-health-dogfood.md).
 
 
 
@@ -46606,7 +46606,7 @@ flowchart TB
   VERC_VER_INF_TEST_DATAMODEL_TEST_98D46B --->|implemented_by| VERCODE_REQ_EMG_292_VER_INF_TEST_DATAMODEL_TEST_98D46B_DATAMODEL_TEST_GO
   VERC_VER_INF_TEST_DIAGRAMS_TEST_F67A74["VER-INF-TEST-DIAGRAMS_TEST-F67A74 (not-run)"]:::verification
   VERC_VER_INF_TEST_DIAGRAMS_TEST_F67A74 -->|verifies| REQC_REQ_EMG_292
-  VERCODE_REQ_EMG_292_VER_INF_TEST_DIAGRAMS_TEST_F67A74_DIAGRAMS_TEST_GO["diagrams_test.go: 13, 32, 57, 109, 146"]:::code_element
+  VERCODE_REQ_EMG_292_VER_INF_TEST_DIAGRAMS_TEST_F67A74_DIAGRAMS_TEST_GO["diagrams_test.go: 13, 32, 55, 123, 160"]:::code_element
   VERC_VER_INF_TEST_DIAGRAMS_TEST_F67A74 --->|implemented_by| VERCODE_REQ_EMG_292_VER_INF_TEST_DIAGRAMS_TEST_F67A74_DIAGRAMS_TEST_GO
   VERC_VER_INF_TEST_FIELDS_TEST_97EFF9["VER-INF-TEST-FIELDS_TEST-97EFF9 (not-run)"]:::verification
   VERC_VER_INF_TEST_FIELDS_TEST_97EFF9 -->|verifies| REQC_REQ_EMG_292
@@ -48714,7 +48714,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |test
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_292,REQ-EMG-292>>
-|Test Code Elements |diagrams_test.go:13, 32, 57, 109, 146
+|Test Code Elements |diagrams_test.go:13, 32, 55, 123, 160
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_GENERATION_RUN_REQUESTED,EVT-GENERATION-RUN-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MODEL_CHANGE_TO_VERIFIED_ARTIFACTS,FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS>>, <<REF_IDX-CATALOG_FU_ASCIIDOC_GENERATOR,FU-ASCIIDOC-GENERATOR>>
 |Result Summary |not-run:1
 |Evidence |internal/datamodel/diagrams_test.go

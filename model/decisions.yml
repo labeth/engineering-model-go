@@ -1678,7 +1678,7 @@ decisions:
   status: proposed
   date: 2026-11-12
   context: |-
-    The dogfood scan of ADR-EMG-057 (docs/code-health-dogfood.md) showed that the limits first proposed for product and
+    The dogfood scan of ADR-EMG-057 (report in git at c0ee5a0:docs/code-health-dogfood.md) showed that the limits first proposed for product and
     operational are not livable: 55 percent of the production functions of this repository and 54 percent of engineering-flow
     carry a finding, bumpy_road at 1 produces about a fifth of the findings, the code written for the feature itself scores red, and
     the tail of the score has no cap so file size alone decides the band. The owner wants a really high bar at the two highest
@@ -1709,7 +1709,7 @@ decisions:
   - A project raises its tier to product by writing a baseline with an accepted decision and then paying it down; a new or worsened high finding fails enghealth check at once, and a new finding at warn level is an error in enghealth scan at product and operational unless it is waived or baselined.
   - The calibrated limits are the starting point; the dogfood report is re-run after the change and the owner confirms or moves them before the release.
   - Scores of version 1 and version 2 are not comparable; a report carries the version.
-  - The second dogfood run (docs/code-health-dogfood.md) shows that the calibrated limits did almost all of the improvement (flagged production functions in this repository fell from 55 to 35 percent, bumpy_road findings from 889 to 261) and that the capped tail changed the band of no file; the cap stays because it removes the size bias, but it is not what makes the strict tier livable.
+  - The second dogfood run (report in git at c0ee5a0:docs/code-health-dogfood.md) shows that the calibrated limits did almost all of the improvement (flagged production functions in this repository fell from 55 to 35 percent, bumpy_road findings from 889 to 261) and that the capped tail changed the band of no file; the cap stays because it removes the size bias, but it is not what makes the strict tier livable.
   - Covers REQ-EMG-151, REQ-EMG-155 and REQ-EMG-161.
   - 'Amended by ADR-EMG-263 (proposed): health.baseline_stale has the row WWWEE, an error at product as at operational, because product and operational apply the same engineering rules.'
 
@@ -2024,7 +2024,7 @@ decisions:
   status: proposed
   date: 2026-11-13
   context: |-
-    ADR-EMG-056 asked for every missing check in every direction. The fact check of 2026-11-13 (docs/consistency-fact-check.md)
+    ADR-EMG-056 asked for every missing check in every direction. The fact check of 2026-11-13 (in git at c0ee5a0:docs/consistency-fact-check.md)
     confirmed that no check ties a state, transition, event, flow, interface, data object or unit to code or to a requirement,
     that code naming a state is not compared with the machine, and that a behavior requirement need not have a state, a
     transition or an invariant behind it. It also corrected ADR-EMG-056: only TRLC-LINKS is required on functions and only as a
@@ -2062,7 +2062,7 @@ decisions:
   date: 2026-11-13
   context: |-
     ADR-EMG-058 required a spike over this repository and engineering-flow before the error levels are set. The spike
-    (docs/state-discovery-spike.md, 2026-11-13) found 20 Go candidates (an enum-like type with two or more constants) in the
+    (in git at c0ee5a0:docs/state-discovery-spike.md, 2026-11-13) found 20 Go candidates (an enum-like type with two or more constants) in the
     own trees and none in Rust, TypeScript or Python, because neither repository has own code in those languages. Exactly one
     Go candidate is a real state (reqlinks.State, with 6 code values against 5 model states in SM-LINK-LIFECYCLE); the rest are
     enumerations. A sample of 60 third-party TypeScript candidates had one real state. Precision: declaration plus switch is
@@ -2563,7 +2563,7 @@ decisions:
     BuildTraceMatrixFromFilesWith(m, r, c, o) -> (TraceFiles{ModelPath: m, RequirementsPath: r, CodeRoot: c}, o); TierGapFromFiles(m, r, c, t) ->
     (TraceFiles{...}, t); TierGapFromFilesWith(m, r, c, t, o) -> (TraceFiles{...}, t, o).
   consequences:
-  - 'BREAKING public API change of the root package, allowed because the engine is below v1 and v0.12.0 is unreleased; it is recorded in the CHANGELOG of v0.12.0 and in docs/release-v0.12.0.md. engws contract-diff compares published model items, not Go symbols, so it reports no extra impact and the minor bump is what carries the change.'
+  - 'BREAKING public API change of the root package, allowed because the engine is below v1 and v0.12.0 is unreleased; it is recorded in the CHANGELOG of v0.12.0 and in the release checklist (in git at c0ee5a0:docs/release-v0.12.0.md). engws contract-diff compares published model items, not Go symbols, so it reports no extra impact and the minor bump is what carries the change.'
   - 'Affected: every caller of the eleven functions. In this repository cmd/engdoc, cmd/enggemara, cmd/engsysml, cmd/engtrace, internal/mcp, internal/engws and the integration tests were adapted. Outside it, the check tool of the flow (cicd/engmod-check main.go and docs.go in engineering-flow, which call GenerateAsciiDoc, BuildTraceMatrixFromFilesWith and TierGapFromFilesWith) and the engineering tool (internal/server/api_flow.go, which calls TierGapFromFiles, and the .github/engmod-check template, a copy of the flow tool) do not compile against v0.12.0 until they adapt; they have to move their engine pin to v0.12.0 anyway (engine.pin_outdated).'
   - 'The four api files, the callers in this repository and facade_test.go score 10.0; the baseline entries of the eleven functions in model/health-baseline.json no longer match a finding; the baseline was written again (enghealth baseline write) and has no entry.'
   - 'The facade is no longer positional for these eleven functions while BuildTraceMatrixFromFiles and ReopenSysMLV2Project still are; a later change can give them the same structs for consistency, at the price of another break.'
