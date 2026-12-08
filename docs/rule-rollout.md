@@ -3,8 +3,8 @@
 A rule that is new in a release, or an existing rule whose severity a release raises, must not turn
 every existing project red at once (ADR-EMG-095). The engine rolls such a rule out through the
 maturities `off`, `warn`, `enforce-new` and `enforce`, and existing findings are accepted with POA&M
-defers, the one baseline of the model. The behaviour is described in the README section
-[Rule rollout and the deferred set](../README.md#rule-rollout-and-the-deferred-set); this page is the
+defers, the one baseline of the model. The behaviour is described in the reference section
+[Rule rollout and the deferred set](reference.md#rule-rollout-and-the-deferred-set); this page is the
 convention a release follows.
 
 ## The convention
@@ -28,7 +28,7 @@ convention a release follows.
    `enforcedFromStart` of `internal/validate/rollout_convention_test.go` with the reason. The only one is
    `acceptance.actor_not_person` (ADR-EMG-230): an acceptance by an AI model, bot or agent is never a person's
    decision, and a warning would leave it recorded in the model as one. `acceptsFindings` is no gate input: it
-   records, after the merge, an acceptance the owner gave where the block was raised (README, Validation).
+   records, after the merge, an acceptance the owner gave where the block was raised (reference, Validation).
 
 `off` is for a rule that is merged but not ready to report; it has the same one-minor limit as `warn`.
 

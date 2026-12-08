@@ -1,4 +1,7 @@
-# engineering-model-go
+# engineering-model-go reference
+
+The full technical reference of the engine: the model documents, the commands, the rules and the
+outputs. New here? Start with the [README](../README.md).
 
 `engineering-model-go` is a Go library and CLI for generating architecture views and AsciiDoc documentation from a typed engineering model.
 
@@ -22,7 +25,7 @@ inventory coverage, official-parser validation, and semantic project-interchange
 round trip. It does not claim execution/simulation semantics or graphical
 concrete syntax. SysML textual DSL is generated output, not another source
 model. See
-[`docs/sysml-v2-superset-plan.md`](docs/sysml-v2-superset-plan.md).
+[`docs/sysml-v2-superset-plan.md`](sysml-v2-superset-plan.md).
 
 Each model directory has one schema-v2 manifest entry point and eight required
 domain documents. An optional `documents.aviation` document adds an
@@ -424,7 +427,7 @@ but not wired. Warnings do not fail `engdoc`; the rows marked (error) do:
 | `controlVerification.risk_control_unlinked` | `…controlVerifications[i].riskRefs[j]` | the verification names a risk whose `relatedControls` omit the verification's `controlRef` (trace both ways) |
 | `threat.attack_vector_missing` | `…threatScenarios[i].attackVectorRef` | the scenario names no attack vector while other threat scenarios of the model name theirs |
 | `gemara.control_needs_review` | `…controls[i]` | the Gemara evaluation log marks the control Needs Review: no control verification names it (the message names another control's verification when that is its only evidence), or its verifications need review (for example `partial`) and none failed |
-| `requirement.kind_unknown` | `requirements[i].kind` | a requirement `kind` that is not `reaction`, `invariant`, `bounded-response`, `liveness` or `relational` (ADR-EMG-275, [docs/requirement-kinds.md](docs/requirement-kinds.md)). The seven `requirement.*` kind rows have the tier row W W W E E and are in rollout at `warn` in v0.16: warnings at every tier until v0.17 promotes them or `lifecycle.raise` names them |
+| `requirement.kind_unknown` | `requirements[i].kind` | a requirement `kind` that is not `reaction`, `invariant`, `bounded-response`, `liveness` or `relational` (ADR-EMG-275, [docs/requirement-kinds.md](requirement-kinds.md)). The seven `requirement.*` kind rows have the tier row W W W E E and are in rollout at `warn` in v0.16: warnings at every tier until v0.17 promotes them or `lifecycle.raise` names them |
 | `requirement.deadline_missing` | `requirements[i]` | a `kind: bounded-response` requirement without `deadline {bound, unit, clock}` |
 | `requirement.deadline_invalid` | `requirements[i].deadline.bound`, `.unit`, `.clock` | a `deadline` whose `bound` is not a positive number, whose `unit` is not a catalog term, or whose `clock` is not an `Integer` variable of a local machine (`MACHINE-ID.variable`, or the bare name when one machine declares it) |
 | `requirement.order_unresolved` | `requirements[i].until`, `requirements[i].after` | an `until` or `after` that names neither a catalog event nor a behavior event |
@@ -932,7 +935,7 @@ go run ./cmd/engkani record --model engmod.yml --crate crates/pay --log kani.log
 
 How to write a harness the trace counts (`TRLC-LINKS` on the harness, `assert!` for the property, `kani::cover!`
 against vacuity, `#[kani::unwind]` for loops, a reason on each stub), the record format and the rules are in
-[docs/kani-proofs.md](docs/kani-proofs.md).
+[docs/kani-proofs.md](kani-proofs.md).
 
 ## Required model switches
 
@@ -1026,7 +1029,7 @@ entry (`ValidateBundle`, `GenerateAsciiDoc`, the trace builders, `engws check`, 
 
 ### Rule rollout and the deferred set
 
-A new rule reaches existing models in stages (ADR-EMG-095, [docs/rule-rollout.md](docs/rule-rollout.md)).
+A new rule reaches existing models in stages (ADR-EMG-095, [docs/rule-rollout.md](rule-rollout.md)).
 Each rule has a **maturity**; a rule that the rollout table (`RuleRollouts()`) does not list is enforced:
 
 | Maturity | Effect on a finding of the rule |
@@ -1908,7 +1911,7 @@ go run ./cmd/engprocess versions --model <engmod.yml> --base v0.3.0             
 
 The rules (`process.*`, `method.*`), the projection format (`engmod-process-projection/1`), the coverage, the flow
 version rules (also run by `engws release-check`), the Go API and the MCP tools `process.flow`, `process.step`,
-`process.criteria`, `process.clauses` and `process.coverage` are described in [`docs/process.md`](docs/process.md);
+`process.criteria`, `process.clauses` and `process.coverage` are described in [`docs/process.md`](process.md);
 `examples/process-family` is a four-module example.
 
 ## Agent Skills
@@ -2043,9 +2046,9 @@ artifacts and commit them alongside the model change.
 
 ## Contributing
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md).
+See [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## License
 
 This project is licensed under the MIT License.
-See [LICENSE](./LICENSE).
+See [LICENSE](../LICENSE).

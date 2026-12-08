@@ -33,7 +33,7 @@ var remedyUpgrade = model.SchemaVersionRemedy
 
 // RequiredSwitch is one row of the required-switch table: the switch, the
 // code reported when it is absent or invalid, and the remedy. The table is
-// in the order the authoring contract and the README show it.
+// in the order the authoring contract and docs/reference.md show it.
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE, DO-MODEL-AUTHORING-CONTRACT
 type RequiredSwitch struct {
 	Switch string `json:"switch"`
@@ -69,7 +69,7 @@ var requiredSwitches = []RequiredSwitch{
 
 // RequiredSwitches returns the table of required model switches with the
 // code reported when one is absent and its remedy, for the authoring
-// contract and the README.
+// contract and docs/reference.md.
 // TRLC-LINKS: REQ-EMG-124, REQ-EMG-125, REQ-EMG-168, REQ-EMG-169
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE, DO-MODEL-AUTHORING-CONTRACT
 func RequiredSwitches() []RequiredSwitch {
@@ -77,7 +77,7 @@ func RequiredSwitches() []RequiredSwitch {
 }
 
 // RequiredSwitchesMarkdown renders RequiredSwitches as the Markdown table of
-// the README: the switch, the error code and the remedy.
+// docs/reference.md: the switch, the error code and the remedy.
 // TRLC-LINKS: REQ-EMG-124, REQ-EMG-125, REQ-EMG-168, REQ-EMG-169
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE, DO-MODEL-AUTHORING-CONTRACT
 func RequiredSwitchesMarkdown() string {

@@ -1,4 +1,4 @@
-> Paths before the v0.5.0 restructure; see README for the current layout.
+> Paths before the v0.5.0 restructure; see [Repository layout](reference.md#repository-layout) for the current layout.
 
 # Engineering-Model-Go Repository Model Alignment Plan
 

@@ -703,8 +703,8 @@ func assertRequiredRowsComplete(t *testing.T, rows []RequiredSwitch) {
 	}
 }
 
-// The authoring contract rules list the required switches, and the README
-// "Required model switches" table is the current one.
+// The authoring contract rules list the required switches, and the reference
+// (docs/reference.md) "Required model switches" table is the current one.
 // TRLC-LINKS: REQ-EMG-045, REQ-EMG-124, REQ-EMG-125
 func TestRequiredSwitchesAreInTheContractAndTheReadme(t *testing.T) {
 	rules := AuthoringRules()
@@ -716,11 +716,11 @@ func TestRequiredSwitchesAreInTheContractAndTheReadme(t *testing.T) {
 	if err != nil || !strings.Contains(string(data), `"required":[{"switch":"engmod.yml lifecycle","code":"lifecycle.missing","remedy":"run the ef-tier-up skill`) {
 		t.Fatalf("rules json lacks the required section: %v", err)
 	}
-	readme, err := os.ReadFile(filepath.Join("..", "..", "README.md"))
+	reference, err := os.ReadFile(filepath.Join("..", "..", "docs", "reference.md"))
 	if err != nil {
 		t.Fatal(err)
 	}
-	if table := RequiredSwitchesMarkdown(); !strings.Contains(string(readme), table) {
-		t.Fatalf("README.md does not contain the current RequiredSwitchesMarkdown() table:\n%s", table)
+	if table := RequiredSwitchesMarkdown(); !strings.Contains(string(reference), table) {
+		t.Fatalf("docs/reference.md does not contain the current RequiredSwitchesMarkdown() table:\n%s", table)
 	}
 }
