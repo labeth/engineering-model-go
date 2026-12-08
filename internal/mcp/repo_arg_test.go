@@ -26,7 +26,9 @@ import (
 func TestRepoArgumentAnswersForFamilyMembers(t *testing.T) {
 	f := newRepoArgFixture(t)
 	f.withoutWorkspace(t)
-	// engws sync writes the workspace after the server started.
+	// engws sync writes the workspace after the server started; the upward
+	// search finds it first.
+	t.Setenv("ENGMOD_WORK", "")
 	if err := os.WriteFile(f.work, f.workData, 0o644); err != nil {
 		t.Fatal(err)
 	}
@@ -60,6 +62,7 @@ func newRepoArgFixture(t *testing.T) *repoArgFixture {
 	if err := os.Remove(work); err != nil {
 		t.Fatal(err)
 	}
+	t.Setenv("ENGMOD_WORK", "off") // until the test writes the workspace, none above TMPDIR reaches the fixture
 	return &repoArgFixture{s: linksServer(t, root, "system"), root: root, work: work, workData: workData}
 }
 

@@ -77,7 +77,8 @@ func (p *publishedChildren) publish(child, version string) {
 	editFile(p.t, filepath.Join(dst, "engmod.yml"), textEdit{from: "  version: v0.1.0\n", to: "  version: " + version + "\n"})
 }
 
-// serve starts the registry and leaves the workspace.
+// serve starts the registry and leaves the workspace: the fixture's
+// engmod.work.yml is removed and the workspace is off for the rest of the test.
 func (p *publishedChildren) serve() {
 	p.t.Helper()
 	registry, err := modregistrytest.New(os.DirFS(p.dir), "")
@@ -89,6 +90,7 @@ func (p *publishedChildren) serve() {
 	if err := os.Remove(filepath.Join(p.root, "engmod.work.yml")); err != nil && !os.IsNotExist(err) {
 		p.t.Fatal(err)
 	}
+	testutil.NoWorkspace(p.t) // and no workspace above TMPDIR either
 }
 
 // childPin is the version a dependency alias (encoder or bridge) is pinned to.

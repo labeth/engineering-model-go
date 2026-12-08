@@ -72,10 +72,13 @@ type ChangedFile struct {
 func NewGitRepo(dir string) GitRepo { return GitRepo{Dir: dir} }
 
 // gitEnvNames is the allow-list of the git child's environment; nothing else
-// of the caller's environment (tokens, GIT_* overrides) reaches git. The user
-// and system configuration are switched off (see gitEnv), so a repository
-// cannot be steered by them either.
-var gitEnvNames = []string{"PATH", "HOME", "LANG", "LC_ALL", "TMPDIR"}
+// of the caller's environment (tokens, other GIT_* overrides) reaches git. The
+// user and system configuration are switched off (see gitEnv), so a repository
+// cannot be steered by them either. GIT_CEILING_DIRECTORIES only stops git
+// from searching above the directories it lists, so it can make git find no
+// repository but never another one: a model directory below a home directory
+// that is itself a git work tree is then reported as not a git repository.
+var gitEnvNames = []string{"PATH", "HOME", "LANG", "LC_ALL", "TMPDIR", "GIT_CEILING_DIRECTORIES"}
 
 // gitEnvNamesWindows are added on Windows, where git cannot start without
 // them: the system directory, the command interpreter and the temp
