@@ -58367,27 +58367,27 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--APPLYMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 133
+          "line": 134
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--APPLYTIERPOLICYWITH",
           "path": "internal/validate/rollout.go",
-          "line": 177
+          "line": 178
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--ROLLOUTINDEX",
           "path": "internal/validate/rollout.go",
-          "line": 78
+          "line": 79
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--RULEROLLOUTS",
           "path": "internal/validate/rollout.go",
-          "line": 69
+          "line": 70
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--WITHROLLOUTMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 100
+          "line": 101
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLY",
@@ -58516,27 +58516,27 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--APPLYMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 133
+          "line": 134
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--APPLYTIERPOLICYWITH",
           "path": "internal/validate/rollout.go",
-          "line": 177
+          "line": 178
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--ENFORCENEWHINT",
           "path": "internal/validate/rollout.go",
-          "line": 151
+          "line": 152
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--WITHENFORCENEWHINT",
           "path": "internal/validate/rollout.go",
-          "line": 162
+          "line": 163
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--WITHROLLOUTMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 100
+          "line": 101
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYDEFER",
@@ -59735,12 +59735,12 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--DEFERSINBUNDLE",
           "path": "internal/validate/rollout.go",
-          "line": 121
+          "line": 122
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--WITHROLLOUTMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 100
+          "line": 101
         }
       ],
       "verifications": [
@@ -63571,7 +63571,8 @@
       "status": "implemented",
       "parents": [
         "CAP-EMG-FORMAL-BEHAVIOR"
-      ]
+      ],
+      "kind": "reaction"
     },
     {
       "id": "REQ-EMG-287",

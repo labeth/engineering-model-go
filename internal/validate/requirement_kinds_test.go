@@ -155,28 +155,49 @@ func TestRequirementKindDeadlineBoundIsAWholeNumber(t *testing.T) {
 	}
 }
 
-// The kind rules are warnings at every tier while they are at warn in the
-// rollout table, and an error once lifecycle.raise names the code.
-// Mutation: a rule at enforce-new is an error at product.
+// The kind rules are at enforce-new since v0.17: a finding has its tier
+// severity (a warning up to mvp, an error at product and operational, the hint
+// a warning at every tier), and a located defers entry of an open POA&M item
+// of the tier defers it to a warning.
+// Mutation: keeping a rule at warn (a warning at product), or not applying the
+// deferred set to a rule at enforce-new, fails this test.
 // TRLC-LINKS: REQ-EMG-276
-func TestRequirementKindRulesAreWarningsUntilRaised(t *testing.T) {
+func TestRequirementKindRulesAreEnforcedForNewFindings(t *testing.T) {
 	for _, tier := range []string{"mvp", "product", "operational"} {
 		b := kindTestBundle(tier, brokenKindRequirements()...)
-		assertKindWarningsAtWarn(t, tier, ApplyTierPolicy(b, requirementKindDiagnostics(b)))
-		b.Manifest.Lifecycle.Raise = []string{"requirement.deadline_missing"}
-		raised := codesOf(ApplyTierPolicy(b, requirementKindDiagnostics(b)), "requirement.deadline_missing")
-		if len(raised) != 1 || raised[0].Severity != SeverityError {
-			t.Errorf("raised requirement.deadline_missing at %s: %+v, want an error", tier, raised)
-		}
+		assertKindTierSeverities(t, tier, ApplyTierPolicy(b, requirementKindDiagnostics(b)))
+	}
+	b := kindTestBundle(model.TierProduct, brokenKindRequirements()...)
+	b.Architecture.AuthoredArchitecture.Risks = []model.Risk{{ID: "RISK-A", Title: "existing findings"}}
+	b.Architecture.AuthoredArchitecture.POAMItems = []model.POAMItem{{ID: "POAM-A", RiskRef: "RISK-A",
+		Milestone: "tier:" + model.TierProduct, DueDate: "2999-01-01", Status: "planned", Reason: "existing findings",
+		Defers: []model.POAMDefer{{Code: "requirement.deadline_missing", Path: "requirements[1]"}}}}
+	deferred := codesOf(ApplyTierPolicy(b, requirementKindDiagnostics(b)), "requirement.deadline_missing")
+	if !deferredBy(deferred, "POAM-A") {
+		t.Errorf("deferred requirement.deadline_missing at product: %+v, want a warning deferred by POAM-A", deferred)
 	}
 }
 
-// assertKindWarningsAtWarn checks that every diagnostic is a warning of a rule at warn.
-func assertKindWarningsAtWarn(t *testing.T, tier string, diags []Diagnostic) {
+// deferredBy reports whether diags is one warning that the POA&M item defers.
+func deferredBy(diags []Diagnostic, item string) bool {
+	if len(diags) != 1 {
+		return false
+	}
+	d := diags[0]
+	return d.Severity == SeverityWarning && d.Deferred && d.PoamRef == item
+}
+
+// assertKindTierSeverities checks that every diagnostic is at enforce-new
+// with the severity of its tier row.
+func assertKindTierSeverities(t *testing.T, tier string, diags []Diagnostic) {
 	t.Helper()
 	for _, d := range diags {
-		if d.Severity != SeverityWarning || d.Maturity != "warn" {
-			t.Errorf("%s at %s: %s, maturity %q; want a warning at warn", d.Code, tier, d.Severity, d.Maturity)
+		want := SeverityWarning
+		if tier != "mvp" && d.Code != "requirement.kind_mismatch_hint" {
+			want = SeverityError
+		}
+		if d.Severity != want || d.Maturity != string(MaturityEnforceNew) {
+			t.Errorf("%s at %s: %s, maturity %q; want %s at enforce-new", d.Code, tier, d.Severity, d.Maturity, want)
 		}
 	}
 }
