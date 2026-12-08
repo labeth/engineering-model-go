@@ -19,6 +19,20 @@ semantic versioning.
   REQ-…}`), as the v0.16 notes planned. They fire only on the opt-in kind fields, so a model that writes
   none is unchanged. `requirement.kind_mismatch_hint` is at `enforce-new` too, but its tier row is a warning at every tier,
   so it stays a warning: set the kind the text states, or `kind: reaction`. Findings carry `maturity: enforce-new`.
+- **`enghealth` passes `GIT_CEILING_DIRECTORIES` to git (REQ-EMG-156).** The git child of the code health check still gets
+  an allow-listed environment only; the ceiling is added because it can only stop git from searching above the
+  directories it lists, never point it at another repository. A model directory below a home directory that is itself
+  a git work tree is then reported as not a git repository when the ceiling says so.
+
+### Fixed
+
+- **The tests no longer depend on what lies above `TMPDIR`.** Fifteen tests in `cmd/enghealth`, `internal/composition`,
+  `internal/engws`, `internal/health`, `internal/integration` and `internal/mcp` failed when `TMPDIR` was inside a git work
+  tree or below an `engmod.work.yml`, and the composition tests among them wrote their module caches into that
+  workspace's `.engmod/modules`. They now say what they need with `testutil.NoGitAbove` (`GIT_CEILING_DIRECTORIES`),
+  `testutil.NoWorkspace` (`ENGMOD_WORK=off`) and `testutil.WorkspaceBoundary` (an `engmod.work.yml` without
+  replacements in the model directory, for the tests of an unset `ENGMOD_WORK`), or set `HOME` for the `engws` root
+  search. `go test ./...` passes with `TMPDIR` set to a directory of a checkout inside a model workspace.
 
 ### Model
 

@@ -288,6 +288,7 @@ func assertAppliesToTail(t *testing.T, byTail map[string]any) {
 // ENGMODEL-LINKS: FU-MCP-SERVER, FU-SYSTEM-COMPOSITION
 func TestModelCompleteDegradesWhenImportsUnresolved(t *testing.T) {
 	t.Setenv("CUE_REGISTRY", "none")
+	t.Setenv("ENGMOD_WORK", "off") // no workspace, whatever lies above TMPDIR
 	parent := writeAuthoringCompositionFixture(t, false)
 	s := initializedServerAt(t, parent)
 	payload := s.callToolPayload(t, "model.complete", map[string]any{"prefix": "FU-"})

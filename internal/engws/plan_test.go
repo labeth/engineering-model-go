@@ -260,6 +260,7 @@ func TestPinAndUnpinForceLocal(t *testing.T) {
 // TRLC-LINKS: REQ-EMG-068
 func TestFindRootSearchesAncestors(t *testing.T) {
 	root := t.TempDir()
+	t.Setenv("HOME", filepath.Dir(root)) // no marker above TMPDIR counts
 	deep := filepath.Join(root, "a", "b")
 	if err := os.MkdirAll(deep, 0o755); err != nil {
 		t.Fatal(err)
