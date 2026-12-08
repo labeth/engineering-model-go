@@ -22,7 +22,7 @@ package model
 // decisions are required of every module; #ManifestDocument requires the
 // six system documents of a module of any kind but process and strategy,
 // the process document of a module of kind process (ADR-EMG-264) and the
-// strategy document of a module of kind strategy (ADR-EMG-292). The seven
+// strategy document of a module of kind strategy (ADR-EMG-293). The seven
 // strategy documents are optional for every other kind.
 #DocumentReferences: {
 	catalog:       #DocumentFiles

@@ -662,10 +662,10 @@ package 'engineering-model-go' {
     attribute 'ADR-EMG-275';
 
     @EngineeringElement {
-        sourceId = "ADR-EMG-292";
+        sourceId = "ADR-EMG-293";
         conceptKind = "engineering_extension";
     }
-    attribute 'ADR-EMG-292';
+    attribute 'ADR-EMG-293';
 
     @EngineeringElement {
         sourceId = "AV-COMPOSED-MODEL-CONTENT";
@@ -2340,10 +2340,10 @@ package 'engineering-model-go' {
     attribute 'DEC-HEALTH-HUMAN-REVIEW-2026-12-07';
 
     @EngineeringElement {
-        sourceId = "DEC-HEALTH-HUMAN-REVIEW-2026-12-08";
+        sourceId = "DEC-HEALTH-STRATEGY-2026-12-08";
         conceptKind = "engineering_extension";
     }
-    attribute 'DEC-HEALTH-HUMAN-REVIEW-2026-12-08';
+    attribute 'DEC-HEALTH-STRATEGY-2026-12-08';
 
     @EngineeringElement {
         sourceId = "DEC-REQUIREMENT-REVIEW-2026-12-03";
@@ -2821,6 +2821,12 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-981ADB585EFFA727';
 
     @EngineeringElement {
+        sourceId = "EVIDENCE-B6EEE8A37CCDA59F";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-B6EEE8A37CCDA59F';
+
+    @EngineeringElement {
         sourceId = "EVIDENCE-B795605913BB80D1";
         conceptKind = "engineering_extension";
     }
@@ -2867,12 +2873,6 @@ package 'engineering-model-go' {
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-E4E9DF285AEBDD56';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-EB0641291172FD31";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-EB0641291172FD31';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-EF5710F27BBD8EC7";
@@ -4080,10 +4080,10 @@ package 'engineering-model-go' {
     attribute 'POAM-HUMAN-REVIEW-2026-12-07';
 
     @EngineeringElement {
-        sourceId = "POAM-HUMAN-REVIEW-2026-12-08";
+        sourceId = "POAM-HUMAN-REVIEW-STRATEGY-2026-12-08";
         conceptKind = "engineering_extension";
     }
-    attribute 'POAM-HUMAN-REVIEW-2026-12-08';
+    attribute 'POAM-HUMAN-REVIEW-STRATEGY-2026-12-08';
 
     @EngineeringElement {
         sourceId = "POAM-MCP-PATH-FUZZING";
@@ -6714,21 +6714,12 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
-        sourceId = "REQ-EMG-292";
-        conceptKind = "requirement_definition";
-    }
-    requirement def 'REQ-EMG-292' {
-        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall load the optional strategy documents of each module.";
-        attribute 'notes' : 'String' = "ADR-EMG-292. The strategy documents are needs, intelligence, strategy, measures, roadmap, capacity and traceLinks, each optional for every module kind and decoded strictly into the Bundle (model.NeedsDocument and the other strategy types); internal/model/schema/needs.cue, intelligence.cue, strategy.cue, measures.cue, roadmap.cue, capacity.cue and tracelinks.cue are closed definitions over the common blocks #RecordCore (id and infoClass required), #InfoClass, #Provenance, #Target, #Scope and #PeriodDate. A module of kind strategy names only the catalog, decisions and strategy documents and has no requirement switches. The authoring contract is engineering-model.authoring.v12.";
-    }
-
-    @EngineeringElement {
         sourceId = "REQ-EMG-293";
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-293' {
-        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each strategy reference that names no record of the prefix its field takes.";
-        attribute 'notes' : 'String' = "ADR-EMG-292. model.NewStrategyIndex lists every record and reference of the strategy documents with the prefixes the field takes (drives to VIS-, MSN-, GOAL-, OBJ-; capability to CAP-; horizon to a roadmap bucket; decision to a decision). The local pass of validate.Bundle reports strategy.reference_unknown for a wrong prefix or an ID no document of the model defines, strategy.dependency_undeclared for an alias:: that names no declared dependency and strategy.duplicate_id for a record ID defined twice; the horizon is judged only when the roadmap has buckets. The codes are opt-in: they fire only on the strategy documents.";
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall load the optional strategy documents of each module.";
+        attribute 'notes' : 'String' = "ADR-EMG-293. The strategy documents are needs, intelligence, strategy, measures, roadmap, capacity and traceLinks, each optional for every module kind and decoded strictly into the Bundle (model.NeedsDocument and the other strategy types); internal/model/schema/needs.cue, intelligence.cue, strategy.cue, measures.cue, roadmap.cue, capacity.cue and tracelinks.cue are closed definitions over the common blocks #RecordCore (id and infoClass required), #InfoClass, #Provenance, #Target, #Scope and #PeriodDate. A module of kind strategy names only the catalog, decisions and strategy documents and has no requirement switches. The authoring contract is engineering-model.authoring.v12.";
     }
 
     @EngineeringElement {
@@ -6736,8 +6727,8 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-294' {
-        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall resolve each strategy reference to a dependency through the publications that the dependency selects.";
-        attribute 'notes' : 'String' = "ADR-EMG-292. A module with strategy documents resolves, as imports without a subsystem, the dependencies its references name (alias::CAP-X); a module of kind strategy resolves every dependency it declares. The composed pass reports strategy.reference_unknown for an ID the dependency does not define and strategy.reference_unpublished for one no selected publication exposes. Publications gain the strategy facet, which exposes records of the strategy documents. The atlas industries example adds the company strategy module, which composes over the portfolio and the two products.";
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each strategy reference that names no record of the prefix its field takes.";
+        attribute 'notes' : 'String' = "ADR-EMG-293. model.NewStrategyIndex lists every record and reference of the strategy documents with the prefixes the field takes (drives to VIS-, MSN-, GOAL-, OBJ-; capability to CAP-; horizon to a roadmap bucket; decision to a decision). The local pass of validate.Bundle reports strategy.reference_unknown for a wrong prefix or an ID no document of the model defines, strategy.dependency_undeclared for an alias:: that names no declared dependency and strategy.duplicate_id for a record ID defined twice; the horizon is judged only when the roadmap has buckets. The codes are opt-in: they fire only on the strategy documents.";
     }
 
     @EngineeringElement {
@@ -6745,8 +6736,8 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-295' {
-        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each stable ID whose prefix the prefix registry gives to another document or reserves.";
-        attribute 'notes' : 'String' = "ADR-EMG-292. The prefix registry (model.StrategyPrefixes, the authoring contract stableIdentifiers.registry) gives each strategy record kind its prefix and the documents that may define it, and reserves NSET-, MIS-, CRD-, CMP-, CMO-, TEC-, OPP-, THEME-, PRIN-, POL-, INT- and WS- for planned records. The prefixes of other documents (PH-, ROLE-, ASM-) are not taken: strategy phases are CPH-, assessments ASMT-. model.prefix_reserved can fire on an existing model, so it enters the rollout table at warn (v0.17).";
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall resolve each strategy reference to a dependency through the publications that the dependency selects.";
+        attribute 'notes' : 'String' = "ADR-EMG-293. A module with strategy documents resolves, as imports without a subsystem, the dependencies its references name (alias::CAP-X); a module of kind strategy resolves every dependency it declares. The composed pass reports strategy.reference_unknown for an ID the dependency does not define and strategy.reference_unpublished for one no selected publication exposes. Publications gain the strategy facet, which exposes records of the strategy documents. The atlas industries example adds the company strategy module, which composes over the portfolio and the two products.";
     }
 
     @EngineeringElement {
@@ -6754,8 +6745,8 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-296' {
-        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each trace link whose type, version pin or review record is not consistent.";
-        attribute 'notes' : 'String' = "ADR-EMG-292. A trace link (LNK-) joins a record to an entity of the model or to a dependency (alias::CAP-X) by a type. delivers joins an initiative or bet to a capability and providedBy a need to a capability (strategy.link_type_mismatch); a link to a dependency is pinned to the dependency version (strategy.link_version_mismatch); an accepted link records reviewedBy (an actor or stakeholder of the model) and reviewedOn (strategy.link_review_unrecorded); a claimed link is strategy.link_claimed_only, a warning. The rules mirror those of the requirement links.";
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each stable ID whose prefix the prefix registry gives to another document or reserves.";
+        attribute 'notes' : 'String' = "ADR-EMG-293. The prefix registry (model.StrategyPrefixes, the authoring contract stableIdentifiers.registry) gives each strategy record kind its prefix and the documents that may define it, and reserves NSET-, MIS-, CRD-, CMP-, CMO-, TEC-, OPP-, THEME-, PRIN-, POL-, INT- and WS- for planned records. The prefixes of other documents (PH-, ROLE-, ASM-) are not taken: strategy phases are CPH-, assessments ASMT-. model.prefix_reserved can fire on an existing model, so it enters the rollout table at warn (v0.17).";
     }
 
     @EngineeringElement {
@@ -6763,8 +6754,8 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-297' {
-        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall warn about each strategy statement that does not start with a verb or that reverses its means-end link.";
-        attribute 'notes' : 'String' = "ADR-EMG-292. statement.verb_first is a heuristic (validate.VerbFirst): the statement of a vision, mission, goal or objective, and the title of an initiative, bet, work package or hand-off, starts with a word that is no determiner, number, gerund, past form or plural. coherence.means_end: a goal or objective drives a record that is not broader on the ladder (vision and mission 1, goal 2, objective 3) or says the same. Both are warnings.";
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each trace link whose type, version pin or review record is not consistent.";
+        attribute 'notes' : 'String' = "ADR-EMG-293. A trace link (LNK-) joins a record to an entity of the model or to a dependency (alias::CAP-X) by a type. delivers joins an initiative or bet to a capability and providedBy a need to a capability (strategy.link_type_mismatch); a link to a dependency is pinned to the dependency version (strategy.link_version_mismatch); an accepted link records reviewedBy (an actor or stakeholder of the model) and reviewedOn (strategy.link_review_unrecorded); a claimed link is strategy.link_claimed_only, a warning. The rules mirror those of the requirement links.";
     }
 
     @EngineeringElement {
@@ -6772,8 +6763,17 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-298' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall warn about each strategy statement that does not start with a verb or that reverses its means-end link.";
+        attribute 'notes' : 'String' = "ADR-EMG-293. statement.verb_first is a heuristic (validate.VerbFirst): the statement of a vision, mission, goal or objective, and the title of an initiative, bet, work package or hand-off, starts with a word that is no determiner, number, gerund, past form or plural. coherence.means_end: a goal or objective drives a record that is not broader on the ladder (vision and mission 1, goal 2, objective 3) or says the same. Both are warnings.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-299";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-299' {
         attribute 'text' : 'String' = "When mcp tool call is received, the engineering model go shall return each strategy record as an entity of its kind and each trace link as an edge of its type.";
-        attribute 'notes' : 'String' = "ADR-EMG-292. BuildEntityIndex reads the strategy documents with their own kinds (a needs stakeholder is stakeholder, not naf_stakeholder), keeps acceptance criteria as fields and adds each trace link as an edge of type trace_link whose via is the link type, also to a dependency capability. graph.search lists the records as nodes and the trace links and record references as edges; model.entity and model.list return a record by ID and kind.";
+        attribute 'notes' : 'String' = "ADR-EMG-293. BuildEntityIndex reads the strategy documents with their own kinds (a needs stakeholder is stakeholder, not naf_stakeholder), keeps acceptance criteria as fields and adds each trace link as an edge of type trace_link whose via is the link type, also to a dependency capability. graph.search lists the records as nodes and the trace links and record references as edges; model.entity and model.list return a record by ID and kind.";
     }
 
     @EngineeringElement {

@@ -38,7 +38,7 @@ import (
 // ATY, TOOL, MB, STD and PH prefixes. v11 (ADR-EMG-275) adds the requirement
 // kind fields kind, forEach, deadline (the requirementDeadline field set),
 // until, after and evidence, the enums requirement.kind and
-// requirement.evidence and the requirement.* kind codes. v12 (ADR-EMG-292)
+// requirement.evidence and the requirement.* kind codes. v12 (ADR-EMG-293)
 // adds the optional strategy documents needs, intelligence, strategy,
 // measures, roadmap, capacity and traceLinks, module kind strategy (which
 // requires only the catalog, decisions and strategy documents), the strategy
@@ -365,7 +365,7 @@ func healthGuide() HealthGuide {
 
 // authoringPrefixes are the ID prefixes of the contract: the system and
 // process documents and the records of the strategy registry.
-// TRLC-LINKS: REQ-EMG-044, REQ-EMG-295
+// TRLC-LINKS: REQ-EMG-044, REQ-EMG-296
 func authoringPrefixes() map[string]string {
 	out := map[string]string{
 		"REQ": "requirement", "FU": "functional unit", "FG": "functional group",

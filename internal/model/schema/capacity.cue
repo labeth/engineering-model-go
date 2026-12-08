@@ -1,6 +1,6 @@
 // capacity.cue validates the optional capacity document, documents.capacity
 // in engmod.yml (#CapacityDocument): teams, the skill taxonomy, planning
-// intervals and the capacity plan of each unit per interval (ADR-EMG-292).
+// intervals and the capacity plan of each unit per interval (ADR-EMG-293).
 // There are no person records: a team declares its hours, a parent unit
 // rolls them up.
 package model

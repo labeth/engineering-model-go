@@ -354,7 +354,7 @@ assurance:
       ref: REQ-EMG-290
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-291
-  - id: POAM-HUMAN-REVIEW-2026-12-08
+  - id: POAM-HUMAN-REVIEW-STRATEGY-2026-12-08
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
     dueDate: '2027-01-31'
@@ -363,10 +363,8 @@ assurance:
     responsibleRole: ACT-ARCHITECTURE-AUTHOR
     artifacts:
     - path: model/requirements.yml
-      description: 'Human review debt of the strategy documents (ADR-EMG-292): 7 requirements implemented with linked tests, reviewed by AI agents only. Requirements: REQ-EMG-292 to REQ-EMG-298.'
+      description: 'Human review debt of the strategy documents (ADR-EMG-293): 7 requirements implemented with linked tests, reviewed by AI agents only. Requirements: REQ-EMG-293 to REQ-EMG-299.'
     defers:
-    - code: lifecycle.requirement_unverified
-      ref: REQ-EMG-292
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-293
     - code: lifecycle.requirement_unverified
@@ -379,6 +377,8 @@ assurance:
       ref: REQ-EMG-297
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-298
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-299
   - id: POAM-TIER-OPERATIONAL-01
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational

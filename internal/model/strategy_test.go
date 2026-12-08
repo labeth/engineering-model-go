@@ -52,7 +52,7 @@ var strategyRecordKinds = map[string]string{
 
 // A module of kind strategy loads with the catalog, decisions and the seven
 // strategy documents and no system document; every record is indexed.
-// TRLC-LINKS: REQ-EMG-292
+// TRLC-LINKS: REQ-EMG-293
 func TestLoadStrategyModule(t *testing.T) {
 	b, err := LoadBundle(copyStrategyExample(t))
 	if err != nil {
@@ -95,7 +95,7 @@ func strategySourcesLoaded(b Bundle) string {
 // The CUE schema of every strategy document refuses what it does not
 // define: each case breaks one document and the error names the field.
 // Mutation: making infoClass optional in #RecordCore fails the needs case.
-// TRLC-LINKS: REQ-EMG-292
+// TRLC-LINKS: REQ-EMG-293
 func TestStrategySchemaRejects(t *testing.T) {
 	cases := []struct {
 		name string
@@ -130,7 +130,7 @@ func TestStrategySchemaRejects(t *testing.T) {
 
 // A module of kind system may hold strategy documents and still needs its
 // six system documents.
-// TRLC-LINKS: REQ-EMG-292
+// TRLC-LINKS: REQ-EMG-293
 func TestStrategyDocumentsInSystemModule(t *testing.T) {
 	_, err := LoadBundle(copyStrategyExample(t, [3]string{"engmod.yml", "  kind: strategy", "  kind: system"}))
 	if err == nil || !strings.Contains(err.Error(), "requirements") {
@@ -139,7 +139,7 @@ func TestStrategyDocumentsInSystemModule(t *testing.T) {
 }
 
 // DocumentRequired of kind strategy is catalog, decisions and strategy.
-// TRLC-LINKS: REQ-EMG-292
+// TRLC-LINKS: REQ-EMG-293
 func TestDocumentRequiredByStrategyKind(t *testing.T) {
 	for _, kind := range DocumentKinds {
 		want := kind == "catalog" || kind == "decisions" || kind == "strategy"
@@ -156,7 +156,7 @@ func TestDocumentRequiredByStrategyKind(t *testing.T) {
 // reserves the planned prefixes and keeps the prefixes of other documents
 // free (PH- of the process phases, ROLE-, ASM-).
 // Mutation: registering PH- for capability phases fails this test.
-// TRLC-LINKS: REQ-EMG-295
+// TRLC-LINKS: REQ-EMG-296
 func TestStrategyPrefixRegistry(t *testing.T) {
 	seen := registryPrefixes(t)
 	if taken := takenPrefixes(seen, "PH-", "ROLE-", "ASM-", "REQ-", "CAP-"); taken != "" {
@@ -217,7 +217,7 @@ func prefixRuleProblem(r PrefixRule, seen map[string]bool) string {
 
 // The strategy index records each reference with the prefixes its field
 // takes, and a duplicate ID as a duplicate.
-// TRLC-LINKS: REQ-EMG-293
+// TRLC-LINKS: REQ-EMG-294
 func TestStrategyIndexReferences(t *testing.T) {
 	var b Bundle
 	b.Strategy.Goals = []Goal{{RecordCore: RecordCore{ID: "GOAL-A", Horizon: "H1"}, Drives: []Drive{{To: "VIS-A"}}}}
@@ -246,7 +246,7 @@ func TestStrategyIndexReferences(t *testing.T) {
 // The entity index holds every strategy record under its own kind (a needs
 // stakeholder is no NAF stakeholder), keeps acceptance criteria as fields
 // and makes a trace link an edge of its type, also to a dependency.
-// TRLC-LINKS: REQ-EMG-298
+// TRLC-LINKS: REQ-EMG-299
 func TestEntityIndexStrategyRecords(t *testing.T) {
 	index := strategyEntityIndex(t)
 	for id, kind := range map[string]string{"STK-ATLAS-OPERATOR": "stakeholder", "GPOL-ATLAS-ONE-UPDATE-PATH": "guiding_policy",

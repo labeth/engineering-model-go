@@ -1,7 +1,7 @@
 // ENGMODEL-OWNER-UNIT: FU-VALIDATION-ENGINE
 package validate
 
-// The rules of the strategy documents (ADR-EMG-292, docs/strategy.md). Like
+// The rules of the strategy documents (ADR-EMG-293). Like
 // the process rules they run in two passes: the local pass
 // (StrategyDiagnostics, part of Bundle) judges the references to the
 // module's own records and entities, that every alias:: names a declared
@@ -41,7 +41,7 @@ type strategyChecker struct {
 // that the module itself decides: duplicate IDs, references to its own
 // records and entities, undeclared aliases, the trace links and the
 // statement and coherence warnings.
-// TRLC-LINKS: REQ-EMG-293, REQ-EMG-296, REQ-EMG-297
+// TRLC-LINKS: REQ-EMG-294, REQ-EMG-297, REQ-EMG-298
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func StrategyDiagnostics(b model.Bundle) []Diagnostic {
 	if !model.HasStrategyDocuments(b) {
@@ -60,7 +60,7 @@ func StrategyDiagnostics(b model.Bundle) []Diagnostic {
 // of b to its resolved dependencies: an ID the dependency does not define
 // (strategy.reference_unknown) or that no selected publication exposes
 // (strategy.reference_unpublished).
-// TRLC-LINKS: REQ-EMG-294
+// TRLC-LINKS: REQ-EMG-295
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE, FU-SYSTEM-COMPOSITION
 func StrategyImportDiagnostics(b model.Bundle, imports map[string]StrategyImport) []Diagnostic {
 	if !model.HasStrategyDocuments(b) {
@@ -72,7 +72,7 @@ func StrategyImportDiagnostics(b model.Bundle, imports map[string]StrategyImport
 }
 
 // newStrategyChecker prepares a pass; imports nil is the local pass.
-// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294
+// TRLC-LINKS: REQ-EMG-294, REQ-EMG-295
 func newStrategyChecker(b model.Bundle, imports map[string]StrategyImport) *strategyChecker {
 	c := &strategyChecker{b: b, index: model.NewStrategyIndex(b), versions: map[string]string{}, buckets: map[string]bool{},
 		imports: imports, composed: imports != nil}
@@ -91,7 +91,7 @@ func newStrategyChecker(b model.Bundle, imports map[string]StrategyImport) *stra
 // localStrategyIDs are the IDs a local reference may name: the strategy
 // records, every entity of the other documents (a capability of the
 // contract, an actor, a requirement) and the decisions.
-// TRLC-LINKS: REQ-EMG-293
+// TRLC-LINKS: REQ-EMG-294
 func localStrategyIDs(b model.Bundle, index model.StrategyIndex) map[string]bool {
 	known := map[string]bool{}
 	for _, r := range index.Records {
@@ -106,7 +106,7 @@ func localStrategyIDs(b model.Bundle, index model.StrategyIndex) map[string]bool
 }
 
 // report adds a finding with its severity and remedy.
-// TRLC-LINKS: REQ-EMG-293
+// TRLC-LINKS: REQ-EMG-294
 func (c *strategyChecker) report(code, path, message string) {
 	c.diags = append(c.diags, Diagnostic{Code: code, Severity: strategySeverity(code), Path: path, Message: message, Remedy: strategyRemedies[code]})
 }
@@ -118,7 +118,7 @@ var strategyWarnings = map[string]bool{
 }
 
 // strategySeverity is the severity of a strategy code.
-// TRLC-LINKS: REQ-EMG-296, REQ-EMG-297
+// TRLC-LINKS: REQ-EMG-297, REQ-EMG-298
 func strategySeverity(code string) Severity {
 	if strategyWarnings[code] {
 		return SeverityWarning
@@ -127,7 +127,7 @@ func strategySeverity(code string) Severity {
 }
 
 // checkDuplicates reports a record whose ID an earlier record defined.
-// TRLC-LINKS: REQ-EMG-293
+// TRLC-LINKS: REQ-EMG-294
 func (c *strategyChecker) checkDuplicates() {
 	for _, r := range c.index.Duplicates {
 		first, _ := c.index.Record(r.ID)
@@ -137,7 +137,7 @@ func (c *strategyChecker) checkDuplicates() {
 
 // checkReferences checks every reference of the strategy documents that
 // this pass decides.
-// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294
+// TRLC-LINKS: REQ-EMG-294, REQ-EMG-295
 func (c *strategyChecker) checkReferences() {
 	for _, ref := range c.index.Refs {
 		c.checkReference(c.refPath(ref), ref)
@@ -145,7 +145,7 @@ func (c *strategyChecker) checkReferences() {
 }
 
 // refPath is the diagnostic path of a reference: its document and YAML path.
-// TRLC-LINKS: REQ-EMG-293
+// TRLC-LINKS: REQ-EMG-294
 func (c *strategyChecker) refPath(ref model.StrategyRef) string {
 	if r, ok := c.index.Record(ref.From); ok {
 		return r.Document + "." + ref.Path
@@ -155,7 +155,7 @@ func (c *strategyChecker) refPath(ref model.StrategyRef) string {
 
 // checkReference judges one reference: its prefix, then its target in this
 // module or in the dependency it names.
-// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294
+// TRLC-LINKS: REQ-EMG-294, REQ-EMG-295
 func (c *strategyChecker) checkReference(path string, ref model.StrategyRef) {
 	alias, id := splitStrategyRef(ref.Target)
 	switch {
@@ -172,14 +172,14 @@ func (c *strategyChecker) checkReference(path string, ref model.StrategyRef) {
 }
 
 // declared reports whether alias is a declared dependency.
-// TRLC-LINKS: REQ-EMG-293
+// TRLC-LINKS: REQ-EMG-294
 func (c *strategyChecker) declared(alias string) bool {
 	_, ok := c.versions[alias]
 	return ok
 }
 
 // reportUndeclared reports an alias no dependency declares, in the local pass.
-// TRLC-LINKS: REQ-EMG-293
+// TRLC-LINKS: REQ-EMG-294
 func (c *strategyChecker) reportUndeclared(path string, ref model.StrategyRef, alias string) {
 	if !c.composed {
 		c.report("strategy.dependency_undeclared", path, fmt.Sprintf("%s %s names alias %q, which engmod.yml does not declare as a dependency", ref.From, ref.Field, alias))
@@ -187,7 +187,7 @@ func (c *strategyChecker) reportUndeclared(path string, ref model.StrategyRef, a
 }
 
 // splitStrategyRef splits alias::ID; a local reference has no alias.
-// TRLC-LINKS: REQ-EMG-293
+// TRLC-LINKS: REQ-EMG-294
 func splitStrategyRef(target string) (string, string) {
 	if alias, id, err := model.ParseQualifiedReference(target); err == nil && strings.Contains(target, "::") {
 		return alias, id
@@ -198,7 +198,7 @@ func splitStrategyRef(target string) (string, string) {
 // checkLocal judges a reference to this module: a horizon names a bucket,
 // a decision a decision, anything else a record of its prefix that a
 // document of the model defines.
-// TRLC-LINKS: REQ-EMG-293
+// TRLC-LINKS: REQ-EMG-294
 func (c *strategyChecker) checkLocal(path string, ref model.StrategyRef, id string) {
 	if problem := c.localProblem(ref, id); problem != "" {
 		c.report("strategy.reference_unknown", path, fmt.Sprintf("%s %s %q %s", ref.From, ref.Field, id, problem))
@@ -211,13 +211,13 @@ func (c *strategyChecker) checkLocal(path string, ref model.StrategyRef, id stri
 
 // namesNoRecord reports a reference to a bucket or a decision, which name
 // no strategy record.
-// TRLC-LINKS: REQ-EMG-293
+// TRLC-LINKS: REQ-EMG-294
 func namesNoRecord(ref model.StrategyRef) bool {
 	return containsString(ref.Want, model.WantBucket) || containsString(ref.Want, model.WantDecision)
 }
 
 // localProblem says why a horizon or decision reference is unknown, or "".
-// TRLC-LINKS: REQ-EMG-293
+// TRLC-LINKS: REQ-EMG-294
 func (c *strategyChecker) localProblem(ref model.StrategyRef, id string) string {
 	switch {
 	case containsString(ref.Want, model.WantBucket) && len(c.buckets) > 0 && !c.buckets[id]:
@@ -229,7 +229,7 @@ func (c *strategyChecker) localProblem(ref model.StrategyRef, id string) string 
 }
 
 // isDecision reports whether id is a decision of the decisions document.
-// TRLC-LINKS: REQ-EMG-293
+// TRLC-LINKS: REQ-EMG-294
 func (c *strategyChecker) isDecision(id string) bool {
 	for _, d := range c.b.Decisions.Decisions {
 		if strings.TrimSpace(d.ID) == id {
@@ -241,7 +241,7 @@ func (c *strategyChecker) isDecision(id string) bool {
 
 // checkWant reports a reference whose ID has none of the prefixes the field
 // takes; it returns whether the prefix fits.
-// TRLC-LINKS: REQ-EMG-293
+// TRLC-LINKS: REQ-EMG-294
 func (c *strategyChecker) checkWant(path string, ref model.StrategyRef, id string) bool {
 	if len(ref.Want) == 0 || hasAnyPrefix(id, ref.Want) {
 		return true
@@ -251,7 +251,7 @@ func (c *strategyChecker) checkWant(path string, ref model.StrategyRef, id strin
 }
 
 // hasAnyPrefix reports whether id starts with one of the prefixes.
-// TRLC-LINKS: REQ-EMG-293
+// TRLC-LINKS: REQ-EMG-294
 func hasAnyPrefix(id string, prefixes []string) bool {
 	for _, p := range prefixes {
 		if strings.HasPrefix(id, p) {
@@ -262,7 +262,7 @@ func hasAnyPrefix(id string, prefixes []string) bool {
 }
 
 // checkImported judges a reference to a resolved dependency.
-// TRLC-LINKS: REQ-EMG-294
+// TRLC-LINKS: REQ-EMG-295
 func (c *strategyChecker) checkImported(path string, ref model.StrategyRef) {
 	alias, id := splitStrategyRef(ref.Target)
 	imp, ok := c.imports[alias]

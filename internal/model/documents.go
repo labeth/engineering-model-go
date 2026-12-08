@@ -39,7 +39,7 @@ import (
 // DocumentKinds are the document kinds of a manifest, in manifest order.
 var DocumentKinds = []string{"catalog", "requirements", "architecture", "behavior", "assurance", "compliance", "views", "decisions", "aviation", "reqLinks", "process", "method", "needs", "intelligence", "strategy", "measures", "roadmap", "capacity", "traceLinks"}
 
-// StrategyDocumentKinds are the optional strategy documents (ADR-EMG-292),
+// StrategyDocumentKinds are the optional strategy documents (ADR-EMG-293),
 // in manifest order.
 var StrategyDocumentKinds = []string{"needs", "intelligence", "strategy", "measures", "roadmap", "capacity", "traceLinks"}
 
@@ -53,12 +53,12 @@ var optionalDocumentKinds = map[string]bool{
 // systemDocumentKinds are the kinds every module but one of kind process or
 // strategy requires; a process module requires the catalog, decisions and
 // process documents only (ADR-EMG-264), a strategy module the catalog,
-// decisions and strategy documents (ADR-EMG-292).
+// decisions and strategy documents (ADR-EMG-293).
 var systemDocumentKinds = map[string]bool{"requirements": true, "architecture": true, "behavior": true, "assurance": true, "compliance": true, "views": true}
 
 // DocumentRequired reports whether a module of moduleKind must name the
 // document kind.
-// TRLC-LINKS: REQ-EMG-263, REQ-EMG-292
+// TRLC-LINKS: REQ-EMG-263, REQ-EMG-293
 // ENGMODEL-LINKS: FU-MODEL-LOADER
 func DocumentRequired(moduleKind, kind string) bool {
 	switch strings.TrimSpace(moduleKind) {

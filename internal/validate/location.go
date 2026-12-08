@@ -60,7 +60,7 @@ func locatorDocuments(b model.Bundle) []any {
 // strategyLocatorRoot holds the strategy documents under their kind, the
 // first segment of a strategy diagnostic path ("strategy.goals[0]"), since
 // their own top-level keys are plain lists.
-// TRLC-LINKS: REQ-EMG-221, REQ-EMG-293
+// TRLC-LINKS: REQ-EMG-221, REQ-EMG-294
 func strategyLocatorRoot(b model.Bundle) map[string]any {
 	return map[string]any{
 		"needs": b.Needs, "intelligence": b.Intelligence, "strategy": b.Strategy, "measures": b.Measures,

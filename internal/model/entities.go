@@ -162,7 +162,7 @@ func BuildEntityIndex(b Bundle) (EntityIndex, error) {
 }
 
 // addStrategyDocuments adds the strategy documents the bundle has.
-// TRLC-LINKS: REQ-EMG-298
+// TRLC-LINKS: REQ-EMG-299
 func addStrategyDocuments(docs map[string]any, b Bundle) {
 	for name, doc := range map[string]any{
 		"needs": b.Needs, "intelligence": b.Intelligence, "strategy": b.Strategy, "measures": b.Measures,
@@ -176,7 +176,7 @@ func addStrategyDocuments(docs map[string]any, b Bundle) {
 
 // traceLinks adds the trace links as typed edges from their from to their to. The from is an entity of the
 // index; the to may name a dependency (alias::CAP-...), which the index keeps as written.
-// TRLC-LINKS: REQ-EMG-298
+// TRLC-LINKS: REQ-EMG-299
 func (w *entityWalker) traceLinks(links []TraceLink) {
 	for _, l := range links {
 		from, to := strings.TrimSpace(l.From), strings.TrimSpace(l.To)
@@ -455,7 +455,7 @@ func kindFor(key string, m map[string]any) string {
 
 // kindIn is the kind of an item of the list key of a document: the document's own kind for the list, else
 // kindFor.
-// TRLC-LINKS: REQ-EMG-189, REQ-EMG-298
+// TRLC-LINKS: REQ-EMG-189, REQ-EMG-299
 func kindIn(document, key string, m map[string]any) string {
 	if k, ok := documentListKinds[document][key]; ok {
 		return k

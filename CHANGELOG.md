@@ -8,13 +8,13 @@ semantic versioning.
 
 ### Added
 
-- **Strategy documents (ADR-EMG-292, REQ-EMG-292 to REQ-EMG-298).** Seven optional documents hold the strategy of a module
+- **Strategy documents (ADR-EMG-293, REQ-EMG-293 to REQ-EMG-299).** Seven optional documents hold the strategy of a module
   as checked records: `needs`, `intelligence`, `strategy`, `measures`, `roadmap`, `capacity` and `traceLinks`, each with
   its CUE schema and Go types (`model.NeedsDocument` and the others), over the common blocks `#RecordCore` (every record
   has `id` and `infoClass`), `#InfoClass`, `#Provenance`, `#Target`, `#Scope` and `#PeriodDate`. A module of
   `kind: strategy` needs only `catalog`, `decisions` and `strategy`, has no requirement switches and composes over the
-  system models it links to; publications gain the `strategy:` facet. See [docs/strategy.md](docs/strategy.md) and the
-  new fictional module `examples/atlas-industries/repos/company-strategy`.
+  system models it links to; publications gain the `strategy:` facet. The schema comments in `internal/model/schema/` describe the
+  records and rules; see the new fictional module `examples/atlas-industries/repos/company-strategy`.
 - **Strategy rules, opt-in.** `strategy.duplicate_id`, `strategy.reference_unknown` (a wrong prefix or an ID nothing
   defines), `strategy.dependency_undeclared`, `strategy.reference_unpublished` (composed pass), `strategy.link_type_mismatch`,
   `strategy.link_version_mismatch` and `strategy.link_review_unrecorded` are errors; `strategy.link_claimed_only`,

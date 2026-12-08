@@ -1914,23 +1914,6 @@ version rules (also run by `engws release-check`), the Go API and the MCP tools 
 `process.criteria`, `process.clauses` and `process.coverage` are described in [`docs/process.md`](process.md);
 `examples/process-family` is a four-module example.
 
-## Strategy documents
-
-A module can hold its strategy as seven optional documents (ADR-EMG-292): `documents.needs` (stakeholders `STK-`,
-needs `SN-` in the stakeholder's own words, capability gaps `GAP-`), `intelligence` (sources `SRC-`, evidence `EVD-`,
-signals `SIG-`, trends `TRD-`, scenarios `SCN-`), `strategy` (vision `VIS-`, missions `MSN-`, diagnoses `DIAG-`, guiding
-policies `GPOL-` with their choices `CH-`, options `OPT-`, assessments `ASMT-`, strategies `STRAT-`, goals `GOAL-`,
-objectives `OBJ-`, key results `KR-`, capability increments `CINC-` and phases `CPH-`), `measures` (`MEAS-`),
-`roadmap` (horizon buckets, initiatives `INI-`, bets `BET-`, milestones `MS-`, work packages `WP-`, hand-offs `HO-`),
-`capacity` (teams `TEAM-`, skills `SKILL-`, planning intervals `PI-`, capacity plans `CAPP-`) and `traceLinks` (`LNK-`,
-typed links down to the capabilities of system models, pinned to their version). Every record has an `infoClass`. A
-module of `kind: strategy` needs only `catalog`, `decisions` and `strategy` and resolves every dependency it declares;
-publications gain the `strategy:` facet. The prefix registry is in the authoring contract (`stableIdentifiers.registry`);
-an ID with a registry prefix outside its document is `model.prefix_reserved`.
-
-The rules (`strategy.*`, `statement.verb_first`, `coherence.means_end`), the record fields and the example
-`examples/atlas-industries/repos/company-strategy` are described in [`docs/strategy.md`](strategy.md).
-
 ## Agent Skills
 
 Use these docs to drive AI-agent development workflows and tagging conventions:

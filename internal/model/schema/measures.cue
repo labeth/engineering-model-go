@@ -1,7 +1,7 @@
 // measures.cue validates the optional measures document, documents.measures
 // in engmod.yml (#MeasuresDocument): the definitions of the measures that
 // key results, leading indicators and need targets bind a #Target to
-// (ADR-EMG-292). Observed values (a KPI series) stay outside the model.
+// (ADR-EMG-293). Observed values (a KPI series) stay outside the model.
 package model
 
 #Measure: {

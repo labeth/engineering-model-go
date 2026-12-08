@@ -46,7 +46,7 @@ func applyStrategyEdit(t *testing.T, path string, edit strategyEdit) {
 // strategy.reference_unknown, one it defines but does not publish
 // strategy.reference_unpublished.
 // Mutation: not appending strategyReferenceDiagnostics in resolveSystem fails this test.
-// TRLC-LINKS: REQ-EMG-294
+// TRLC-LINKS: REQ-EMG-295
 func TestStrategyReferencesResolveAgainstImports(t *testing.T) {
 	cases := []struct {
 		name string
@@ -79,7 +79,7 @@ func TestStrategyReferencesResolveAgainstImports(t *testing.T) {
 
 // The strategy publication facet exposes the records of the strategy
 // documents and refuses an ID they do not own.
-// TRLC-LINKS: REQ-EMG-294
+// TRLC-LINKS: REQ-EMG-295
 func TestStrategyPublicationFacet(t *testing.T) {
 	b, err := model.LoadBundle(copyAtlasStrategy(t, strategyEdit{}))
 	if err != nil {

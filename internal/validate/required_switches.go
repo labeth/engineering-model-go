@@ -76,8 +76,8 @@ func (s *diagSink) lintModeSwitch(b model.Bundle, atMVP bool) {
 
 // strategyOnly reports whether b is a module of kind strategy without a
 // requirements document: like a process module it has no requirement
-// switches (ADR-EMG-292).
-// TRLC-LINKS: REQ-EMG-292
+// switches (ADR-EMG-293).
+// TRLC-LINKS: REQ-EMG-293
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func strategyOnly(b model.Bundle) bool {
 	return strings.TrimSpace(b.Manifest.Module.Kind) == model.ModuleKindStrategy && !b.Sources.Has("requirements")
@@ -85,7 +85,7 @@ func strategyOnly(b model.Bundle) bool {
 
 // hasRequirementSwitches reports whether b asks the requirement switches:
 // every module but a process or strategy module without requirements.
-// TRLC-LINKS: REQ-EMG-263, REQ-EMG-292
+// TRLC-LINKS: REQ-EMG-263, REQ-EMG-293
 func hasRequirementSwitches(b model.Bundle) bool {
 	return !processOnly(b) && !strategyOnly(b)
 }

@@ -3342,8 +3342,8 @@ names.
 - Go API: engmodel.RequirementDeadline, the RequirementKind* and RequirementEvidence* constants and engmodel.RequirementKindOf; internal/model exports RequirementKinds, RequirementEvidenceKinds, KnownRequirementKind, ResolveMachineVariable and MachineVariableRef for the Quint generator.
 - Not in this decision: changes to the EARS grammar or ears-lint-go, hyperproperty checking in Quint, and the trace coverage per forEach element (it needs parameterised tests to report).
 
-[[ADR-EMG-292]]
-== ADR-EMG-292: Strategy is a set of optional documents of the engineering model, with module kind strategy and a prefix registry
+[[ADR-EMG-293]]
+== ADR-EMG-293: Strategy is a set of optional documents of the engineering model, with module kind strategy and a prefix registry
 
 Status:: proposed
 Date:: 2026-12-08
@@ -3557,25 +3557,25 @@ health.policyDecision of engmod.yml names it, which records the growth of the de
 - engmod.yml names this decision in health.policyDecision, so enghealth check against a base without the item records the larger deferred set instead of failing with health.policy_weakened.
 - Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.
 
-[[DEC-HEALTH-HUMAN-REVIEW-2026-12-08]]
-== DEC-HEALTH-HUMAN-REVIEW-2026-12-08: The requirements of the strategy documents stay implemented, deferred by one POA&M item, until a person reviews them
+[[DEC-HEALTH-STRATEGY-2026-12-08]]
+== DEC-HEALTH-STRATEGY-2026-12-08: The requirements of the strategy documents stay implemented, deferred by one POA&M item, until a person reviews them
 
 Status:: proposed
 Date:: 2026-12-08
 
 === Context
 
-REQ-EMG-292 to REQ-EMG-298 (the strategy documents, their references, composition, prefix registry, trace links,
-statement warnings and the entity index and MCP tools, ADR-EMG-292) are new. A requirement is never verified without a
+REQ-EMG-293 to REQ-EMG-299 (the strategy documents, their references, composition, prefix registry, trace links,
+statement warnings and the entity index and MCP tools, ADR-EMG-293) are new. A requirement is never verified without a
 person's review; an AI review does not count as one. At the operational tier a requirement that is not verified is
 lifecycle.requirement_unverified, an error, so the model check fails unless a POA&M item defers it. The new item
-POAM-HUMAN-REVIEW-2026-12-08 grows the deferred set against the base revision, which enghealth check reports as
+POAM-HUMAN-REVIEW-STRATEGY-2026-12-08 grows the deferred set against the base revision, which enghealth check reports as
 health.policy_weakened until health.policyDecision names an accepted decision that records it. Recommended by the
 implementing agent, to be accepted by the owner.
 
 === Decision
 
-The 7 requirements (REQ-EMG-292 to REQ-EMG-298) stay implemented and POAM-HUMAN-REVIEW-2026-12-08 (due 2027-01-31, with a
+The 7 requirements (REQ-EMG-293 to REQ-EMG-299) stay implemented and POAM-HUMAN-REVIEW-STRATEGY-2026-12-08 (due 2027-01-31, with a
 reason) defers their lifecycle.requirement_unverified until a person reviews the change and records verified. When the
 owner accepts this decision, health.policyDecision of engmod.yml names it, which records the growth of the deferred set
 for enghealth check.

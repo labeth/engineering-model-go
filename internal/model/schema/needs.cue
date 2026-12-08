@@ -1,7 +1,7 @@
 // needs.cue validates the optional needs document, documents.needs in
 // engmod.yml (#NeedsDocument): the stakeholders of a module, what they need
 // in their own words, and the capability gaps those needs show
-// (ADR-EMG-292). Any model may hold needs at its own level. References
+// (ADR-EMG-293). Any model may hold needs at its own level. References
 // (heldBy, contributesTo, capability, ...) are resolved by internal/validate.
 package model
 

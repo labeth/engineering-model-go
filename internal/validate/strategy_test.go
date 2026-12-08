@@ -33,7 +33,7 @@ func strategyCodes(b model.Bundle) []string {
 }
 
 // The example has one finding: its claimed trace link, a warning.
-// TRLC-LINKS: REQ-EMG-293, REQ-EMG-296
+// TRLC-LINKS: REQ-EMG-294, REQ-EMG-297
 func TestStrategyExampleIsClean(t *testing.T) {
 	b := strategyBundle(t)
 	diags := StrategyDiagnostics(b)
@@ -100,7 +100,7 @@ var strategyRuleCases = []struct {
 // Each local rule fires on its mutation of the example, with the severity
 // of its code and a remedy.
 // Mutation: dropping the horizon case of localProblem fails "unknown horizon bucket".
-// TRLC-LINKS: REQ-EMG-293, REQ-EMG-296, REQ-EMG-297
+// TRLC-LINKS: REQ-EMG-294, REQ-EMG-297, REQ-EMG-298
 func TestStrategyRules(t *testing.T) {
 	for _, tc := range strategyRuleCases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -130,7 +130,7 @@ func findingOf(diags []Diagnostic, code, skip string) (Diagnostic, bool) {
 
 // The heuristic and the means-end codes are warnings; the reference and
 // link codes errors.
-// TRLC-LINKS: REQ-EMG-296, REQ-EMG-297
+// TRLC-LINKS: REQ-EMG-297, REQ-EMG-298
 func TestStrategySeverities(t *testing.T) {
 	for code := range strategyRemedies {
 		want := SeverityError
@@ -145,7 +145,7 @@ func TestStrategySeverities(t *testing.T) {
 
 // VerbFirst accepts an imperative and refuses a determiner, a number, a
 // gerund, a past form and a plural noun.
-// TRLC-LINKS: REQ-EMG-297
+// TRLC-LINKS: REQ-EMG-298
 func TestVerbFirst(t *testing.T) {
 	cases := map[string]bool{
 		"Ship signed updates": true, "Focus on the edge": true, "Access the device remotely": true, "Make it so.": true,
@@ -163,7 +163,7 @@ func TestVerbFirst(t *testing.T) {
 // strategy document, or reserves, is model.prefix_reserved; the rule is in
 // rollout at warn.
 // Mutation: skipping the reserved entries in prefixFinding fails the POL- case.
-// TRLC-LINKS: REQ-EMG-295
+// TRLC-LINKS: REQ-EMG-296
 func TestPrefixReserved(t *testing.T) {
 	for id, want := range map[string]bool{"OBJ-CUSTOMER-001": true, "POL-ACCESS": true, "REQ-A-001": false, "LNK-001": false} {
 		if got := prefixFindingCodes("reqLinks", id); got != want {
@@ -192,7 +192,7 @@ func prefixFindingCodes(document, id string) bool {
 
 // The composed pass reports a reference to a dependency that does not
 // define the ID, or does not publish it, and nothing it cannot decide.
-// TRLC-LINKS: REQ-EMG-294
+// TRLC-LINKS: REQ-EMG-295
 func TestStrategyImportDiagnostics(t *testing.T) {
 	b := strategyBundle(t)
 	known := map[string]bool{"CAP-ATLAS-PORTFOLIO": true, "CAP-AEGIS-MISSION": true, "CAP-ORION-MISSION": true}

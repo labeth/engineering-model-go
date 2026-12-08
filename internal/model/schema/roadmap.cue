@@ -1,6 +1,6 @@
 // roadmap.cue validates the optional roadmap document, documents.roadmap in
 // engmod.yml (#RoadmapDocument): the horizon buckets, initiatives, bets,
-// milestones, work packages and hand-offs (ADR-EMG-292). Task state and
+// milestones, work packages and hand-offs (ADR-EMG-293). Task state and
 // percent done stay outside the model.
 package model
 

@@ -42,7 +42,7 @@ func processImportAliases(bundle model.Bundle) []string {
 // A module of kind process or strategy imports every dependency it declares;
 // any other module the aliases its process, method and strategy documents
 // reference.
-// TRLC-LINKS: REQ-EMG-268, REQ-EMG-294
+// TRLC-LINKS: REQ-EMG-268, REQ-EMG-295
 func candidateImportAliases(bundle model.Bundle) []string {
 	switch strings.TrimSpace(bundle.Manifest.Module.Kind) {
 	case model.ModuleKindProcess, model.ModuleKindStrategy:
@@ -56,7 +56,7 @@ func candidateImportAliases(bundle model.Bundle) []string {
 }
 
 // mergeAliases joins two sorted alias lists without repeats, sorted.
-// TRLC-LINKS: REQ-EMG-294
+// TRLC-LINKS: REQ-EMG-295
 func mergeAliases(a, b []string) []string {
 	seen := map[string]bool{}
 	var out []string
@@ -185,7 +185,7 @@ func processReferenceDiagnostics(sys *ComposedSystem, path string) []validate.Di
 
 // strategyImports returns the resolved dependencies of a system as the
 // strategy references see them: the IDs each defines and publishes, by alias.
-// TRLC-LINKS: REQ-EMG-294
+// TRLC-LINKS: REQ-EMG-295
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION
 func strategyImports(sys *ComposedSystem) map[string]validate.StrategyImport {
 	out := map[string]validate.StrategyImport{}
@@ -201,7 +201,7 @@ func strategyImports(sys *ComposedSystem) map[string]validate.StrategyImport {
 
 // definedIDs are the IDs a bundle defines: its entities and its strategy
 // records.
-// TRLC-LINKS: REQ-EMG-294
+// TRLC-LINKS: REQ-EMG-295
 func definedIDs(b model.Bundle) map[string]bool {
 	out := model.StrategyOwnedIDs(b)
 	if index, err := model.BuildEntityIndex(b); err == nil {
@@ -214,7 +214,7 @@ func definedIDs(b model.Bundle) map[string]bool {
 
 // strategyReferenceDiagnostics checks the strategy references of a system
 // to its resolved dependencies.
-// TRLC-LINKS: REQ-EMG-294
+// TRLC-LINKS: REQ-EMG-295
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, FU-VALIDATION-ENGINE
 func strategyReferenceDiagnostics(sys *ComposedSystem, path string) []validate.Diagnostic {
 	diags := validate.StrategyImportDiagnostics(sys.Bundle, strategyImports(sys))

@@ -12,7 +12,7 @@ import (
 // model entities; a trace link is an edge of its type, also to a dependency
 // capability, and a reference of a record an edge named by its field.
 // Mutation: not appending strategyEdges in graphEdges fails this test.
-// TRLC-LINKS: REQ-EMG-298
+// TRLC-LINKS: REQ-EMG-299
 func TestStrategyRecordsInGraphAndEntity(t *testing.T) {
 	s := strategyServer(t)
 	if nodes := s.graphNodes("trusted", 10); len(nodes) != 1 || nodes[0]["id"] != "GOAL-ATLAS-TRUSTED-EDGE" || nodes[0]["kind"] != "goal" {

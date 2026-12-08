@@ -226,7 +226,7 @@ func splitDiagnosticPath(path string) (string, string, string) {
 // splitStrategyPath splits a strategy diagnostic path, the document kind
 // and the YAML path in it ("strategy.goals[0].drives"): the documents have
 // no root key of their own.
-// TRLC-LINKS: REQ-EMG-069, REQ-EMG-293
+// TRLC-LINKS: REQ-EMG-069, REQ-EMG-294
 func splitStrategyPath(path string) (string, string, string) {
 	for _, kind := range model.StrategyDocumentKinds {
 		if rest, ok := strings.CutPrefix(path, kind+"."); ok && rest != "" {

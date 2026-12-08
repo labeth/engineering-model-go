@@ -53,7 +53,7 @@ var optInCodes = map[string]string{
 	"process.step_unknown":                    "documents.process",
 	"process.target_missing":                  "documents.process",
 	"process.tool_unknown":                    "documents.process",
-	// The strategy rules (ADR-EMG-292) fire only on the strategy documents.
+	// The strategy rules (ADR-EMG-293) fire only on the strategy documents.
 	"strategy.duplicate_id":           "documents.strategy",
 	"strategy.reference_unknown":      "documents.strategy",
 	"strategy.dependency_undeclared":  "documents.strategy",

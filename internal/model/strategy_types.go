@@ -1,7 +1,7 @@
 // ENGMODEL-OWNER-UNIT: FU-MODEL-LOADER
 package model
 
-// The Go types of the strategy documents (ADR-EMG-292): needs, intelligence,
+// The Go types of the strategy documents (ADR-EMG-293): needs, intelligence,
 // strategy, measures, roadmap, capacity and traceLinks. Each document is a
 // set of top-level record lists, validated by its CUE file in schema/ and
 // decoded strictly into these types. A record's references are resolved by
@@ -620,7 +620,7 @@ type TraceLinksDocument struct {
 	TraceLinks    []TraceLink `yaml:"traceLinks,omitempty"`
 }
 
-// Trace link types of a traceLinks entry (ADR-EMG-292).
+// Trace link types of a traceLinks entry (ADR-EMG-293).
 const (
 	TraceLinkDelivers   = "delivers"
 	TraceLinkProvidedBy = "providedBy"

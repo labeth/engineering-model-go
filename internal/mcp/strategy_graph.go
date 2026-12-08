@@ -1,7 +1,7 @@
 // ENGMODEL-OWNER-UNIT: FU-MCP-SERVER
 package mcp
 
-// The records of the strategy documents (ADR-EMG-292) in graph.search and
+// The records of the strategy documents (ADR-EMG-293) in graph.search and
 // model.entity: every record is a node of its kind, every trace link an edge
 // of its link type and every other reference an edge named by its field.
 
@@ -12,7 +12,7 @@ import (
 )
 
 // strategyNodes are the strategy records whose ID or title matches query.
-// TRLC-LINKS: REQ-EMG-298
+// TRLC-LINKS: REQ-EMG-299
 // ENGMODEL-LINKS: FU-MCP-SERVER, DO-MCP-TOOL-RESULT
 func strategyNodes(index model.StrategyIndex, query string) []map[string]any {
 	out := []map[string]any{}
@@ -26,7 +26,7 @@ func strategyNodes(index model.StrategyIndex, query string) []map[string]any {
 
 // strategyEdges are the trace links and the references of the strategy
 // records whose ends or type match the lower-case query.
-// TRLC-LINKS: REQ-EMG-298
+// TRLC-LINKS: REQ-EMG-299
 // ENGMODEL-LINKS: FU-MCP-SERVER, DO-MCP-TOOL-RESULT
 func strategyEdges(b model.Bundle, query string) []map[string]any {
 	out := traceLinkEdges(b.TraceLinks.TraceLinks, query)
@@ -40,7 +40,7 @@ func strategyEdges(b model.Bundle, query string) []map[string]any {
 
 // traceLinkEdges are the trace links that match the lower-case query, as
 // edges of their type.
-// TRLC-LINKS: REQ-EMG-298
+// TRLC-LINKS: REQ-EMG-299
 func traceLinkEdges(links []model.TraceLink, query string) []map[string]any {
 	out := []map[string]any{}
 	for _, l := range links {
@@ -53,7 +53,7 @@ func traceLinkEdges(links []model.TraceLink, query string) []map[string]any {
 
 // edgeMatches reports whether an empty query or one of the fields contains
 // the lower-case query.
-// TRLC-LINKS: REQ-EMG-298
+// TRLC-LINKS: REQ-EMG-299
 func edgeMatches(query string, fields ...string) bool {
 	if query == "" {
 		return true

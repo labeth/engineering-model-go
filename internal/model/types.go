@@ -168,7 +168,7 @@ type DocumentReferences struct {
 	Process []string `yaml:"process,omitempty"`
 	Method  []string `yaml:"method,omitempty"`
 	// Needs, Intelligence, Strategy, Measures, Roadmap, Capacity and
-	// TraceLinks are the optional strategy documents (ADR-EMG-292); a module
+	// TraceLinks are the optional strategy documents (ADR-EMG-293); a module
 	// of kind strategy requires Strategy and needs no system document.
 	Needs        []string `yaml:"needs,omitempty"`
 	Intelligence []string `yaml:"intelligence,omitempty"`
@@ -215,7 +215,7 @@ type ManifestPublication struct {
 	Process []string `yaml:"process,omitempty"`
 	Method  []string `yaml:"method,omitempty"`
 	// Strategy exposes records of the strategy documents that a model above
-	// may link to (ADR-EMG-292).
+	// may link to (ADR-EMG-293).
 	Strategy []string `yaml:"strategy,omitempty"`
 }
 
@@ -1256,7 +1256,7 @@ type Bundle struct {
 	Method  MethodDocument
 	// Needs, Intelligence, Strategy, Measures, Roadmap, Capacity and
 	// TraceLinks are the strategy documents; empty when the manifest names
-	// none (Sources.Has tells, ADR-EMG-292).
+	// none (Sources.Has tells, ADR-EMG-293).
 	Needs        NeedsDocument
 	Intelligence IntelligenceDocument
 	Strategy     StrategyDocument

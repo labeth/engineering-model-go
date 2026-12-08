@@ -975,7 +975,7 @@ Architecture decision records are generated separately and linked here as a comp
 |Requirement kinds beyond EARS reactions are optional structured fields of a requirement, and the EARS text stays the source
 |accepted
 |2026-12-07
-|xref:DECISIONS.adoc#ADR-EMG-292[ADR-EMG-292]
+|xref:DECISIONS.adoc#ADR-EMG-293[ADR-EMG-293]
 |Strategy is a set of optional documents of the engineering model, with module kind strategy and a prefix registry
 |proposed
 |2026-12-08
@@ -1003,7 +1003,7 @@ Architecture decision records are generated separately and linked here as a comp
 |The requirements of the requirement kinds stay implemented, deferred by one POA&M item, until a person reviews them
 |accepted
 |2026-12-07
-|xref:DECISIONS.adoc#DEC-HEALTH-HUMAN-REVIEW-2026-12-08[DEC-HEALTH-HUMAN-REVIEW-2026-12-08]
+|xref:DECISIONS.adoc#DEC-HEALTH-STRATEGY-2026-12-08[DEC-HEALTH-STRATEGY-2026-12-08]
 |The requirements of the strategy documents stay implemented, deferred by one POA&M item, until a person reviews them
 |proposed
 |2026-12-08
@@ -1896,7 +1896,7 @@ none
 [discrete]
 ====== Linked Requirements
 
-<<REF_IDX-REQ_REQ_EMG_001,REQ-EMG-001>>, <<REF_IDX-REQ_REQ_EMG_016,REQ-EMG-016>>, <<REF_IDX-REQ_REQ_EMG_027,REQ-EMG-027>>, <<REF_IDX-REQ_REQ_EMG_031,REQ-EMG-031>>, <<REF_IDX-REQ_REQ_EMG_035,REQ-EMG-035>>, <<REF_IDX-REQ_REQ_EMG_038,REQ-EMG-038>>, <<REF_IDX-REQ_REQ_EMG_041,REQ-EMG-041>>, <<REF_IDX-REQ_REQ_EMG_044,REQ-EMG-044>>, <<REF_IDX-REQ_REQ_EMG_045,REQ-EMG-045>>, <<REF_IDX-REQ_REQ_EMG_046,REQ-EMG-046>>, <<REF_IDX-REQ_REQ_EMG_047,REQ-EMG-047>>, <<REF_IDX-REQ_REQ_EMG_048,REQ-EMG-048>>, <<REF_IDX-REQ_REQ_EMG_051,REQ-EMG-051>>, <<REF_IDX-REQ_REQ_EMG_052,REQ-EMG-052>>, <<REF_IDX-REQ_REQ_EMG_053,REQ-EMG-053>>, <<REF_IDX-REQ_REQ_EMG_063,REQ-EMG-063>>, <<REF_IDX-REQ_REQ_EMG_090,REQ-EMG-090>>, <<REF_IDX-REQ_REQ_EMG_091,REQ-EMG-091>>, <<REF_IDX-REQ_REQ_EMG_094,REQ-EMG-094>>, <<REF_IDX-REQ_REQ_EMG_096,REQ-EMG-096>>, <<REF_IDX-REQ_REQ_EMG_108,REQ-EMG-108>>, <<REF_IDX-REQ_REQ_EMG_124,REQ-EMG-124>>, <<REF_IDX-REQ_REQ_EMG_132,REQ-EMG-132>>, <<REF_IDX-REQ_REQ_EMG_135,REQ-EMG-135>>, <<REF_IDX-REQ_REQ_EMG_136,REQ-EMG-136>>, <<REF_IDX-REQ_REQ_EMG_137,REQ-EMG-137>>, <<REF_IDX-REQ_REQ_EMG_139,REQ-EMG-139>>, <<REF_IDX-REQ_REQ_EMG_153,REQ-EMG-153>>, <<REF_IDX-REQ_REQ_EMG_166,REQ-EMG-166>>, <<REF_IDX-REQ_REQ_EMG_176,REQ-EMG-176>>, <<REF_IDX-REQ_REQ_EMG_177,REQ-EMG-177>>, <<REF_IDX-REQ_REQ_EMG_184,REQ-EMG-184>>, <<REF_IDX-REQ_REQ_EMG_186,REQ-EMG-186>>, <<REF_IDX-REQ_REQ_EMG_189,REQ-EMG-189>>, <<REF_IDX-REQ_REQ_EMG_190,REQ-EMG-190>>, <<REF_IDX-REQ_REQ_EMG_194,REQ-EMG-194>>, <<REF_IDX-REQ_REQ_EMG_196,REQ-EMG-196>>, <<REF_IDX-REQ_REQ_EMG_197,REQ-EMG-197>>, <<REF_IDX-REQ_REQ_EMG_206,REQ-EMG-206>>, <<REF_IDX-REQ_REQ_EMG_212,REQ-EMG-212>>, <<REF_IDX-REQ_REQ_EMG_213,REQ-EMG-213>>, <<REF_IDX-REQ_REQ_EMG_214,REQ-EMG-214>>, <<REF_IDX-REQ_REQ_EMG_215,REQ-EMG-215>>, <<REF_IDX-REQ_REQ_EMG_216,REQ-EMG-216>>, <<REF_IDX-REQ_REQ_EMG_217,REQ-EMG-217>>, <<REF_IDX-REQ_REQ_EMG_218,REQ-EMG-218>>, <<REF_IDX-REQ_REQ_EMG_230,REQ-EMG-230>>, <<REF_IDX-REQ_REQ_EMG_237,REQ-EMG-237>>, <<REF_IDX-REQ_REQ_EMG_240,REQ-EMG-240>>, <<REF_IDX-REQ_REQ_EMG_243,REQ-EMG-243>>, <<REF_IDX-REQ_REQ_EMG_244,REQ-EMG-244>>, <<REF_IDX-REQ_REQ_EMG_245,REQ-EMG-245>>, <<REF_IDX-REQ_REQ_EMG_247,REQ-EMG-247>>, <<REF_IDX-REQ_REQ_EMG_248,REQ-EMG-248>>, <<REF_IDX-REQ_REQ_EMG_262,REQ-EMG-262>>, <<REF_IDX-REQ_REQ_EMG_263,REQ-EMG-263>>, <<REF_IDX-REQ_REQ_EMG_264,REQ-EMG-264>>, <<REF_IDX-REQ_REQ_EMG_275,REQ-EMG-275>>, <<REF_IDX-REQ_REQ_EMG_292,REQ-EMG-292>>, <<REF_IDX-REQ_REQ_EMG_295,REQ-EMG-295>>, <<REF_IDX-REQ_REQ_EMG_298,REQ-EMG-298>>
+<<REF_IDX-REQ_REQ_EMG_001,REQ-EMG-001>>, <<REF_IDX-REQ_REQ_EMG_016,REQ-EMG-016>>, <<REF_IDX-REQ_REQ_EMG_027,REQ-EMG-027>>, <<REF_IDX-REQ_REQ_EMG_031,REQ-EMG-031>>, <<REF_IDX-REQ_REQ_EMG_035,REQ-EMG-035>>, <<REF_IDX-REQ_REQ_EMG_038,REQ-EMG-038>>, <<REF_IDX-REQ_REQ_EMG_041,REQ-EMG-041>>, <<REF_IDX-REQ_REQ_EMG_044,REQ-EMG-044>>, <<REF_IDX-REQ_REQ_EMG_045,REQ-EMG-045>>, <<REF_IDX-REQ_REQ_EMG_046,REQ-EMG-046>>, <<REF_IDX-REQ_REQ_EMG_047,REQ-EMG-047>>, <<REF_IDX-REQ_REQ_EMG_048,REQ-EMG-048>>, <<REF_IDX-REQ_REQ_EMG_051,REQ-EMG-051>>, <<REF_IDX-REQ_REQ_EMG_052,REQ-EMG-052>>, <<REF_IDX-REQ_REQ_EMG_053,REQ-EMG-053>>, <<REF_IDX-REQ_REQ_EMG_063,REQ-EMG-063>>, <<REF_IDX-REQ_REQ_EMG_090,REQ-EMG-090>>, <<REF_IDX-REQ_REQ_EMG_091,REQ-EMG-091>>, <<REF_IDX-REQ_REQ_EMG_094,REQ-EMG-094>>, <<REF_IDX-REQ_REQ_EMG_096,REQ-EMG-096>>, <<REF_IDX-REQ_REQ_EMG_108,REQ-EMG-108>>, <<REF_IDX-REQ_REQ_EMG_124,REQ-EMG-124>>, <<REF_IDX-REQ_REQ_EMG_132,REQ-EMG-132>>, <<REF_IDX-REQ_REQ_EMG_135,REQ-EMG-135>>, <<REF_IDX-REQ_REQ_EMG_136,REQ-EMG-136>>, <<REF_IDX-REQ_REQ_EMG_137,REQ-EMG-137>>, <<REF_IDX-REQ_REQ_EMG_139,REQ-EMG-139>>, <<REF_IDX-REQ_REQ_EMG_153,REQ-EMG-153>>, <<REF_IDX-REQ_REQ_EMG_166,REQ-EMG-166>>, <<REF_IDX-REQ_REQ_EMG_176,REQ-EMG-176>>, <<REF_IDX-REQ_REQ_EMG_177,REQ-EMG-177>>, <<REF_IDX-REQ_REQ_EMG_184,REQ-EMG-184>>, <<REF_IDX-REQ_REQ_EMG_186,REQ-EMG-186>>, <<REF_IDX-REQ_REQ_EMG_189,REQ-EMG-189>>, <<REF_IDX-REQ_REQ_EMG_190,REQ-EMG-190>>, <<REF_IDX-REQ_REQ_EMG_194,REQ-EMG-194>>, <<REF_IDX-REQ_REQ_EMG_196,REQ-EMG-196>>, <<REF_IDX-REQ_REQ_EMG_197,REQ-EMG-197>>, <<REF_IDX-REQ_REQ_EMG_206,REQ-EMG-206>>, <<REF_IDX-REQ_REQ_EMG_212,REQ-EMG-212>>, <<REF_IDX-REQ_REQ_EMG_213,REQ-EMG-213>>, <<REF_IDX-REQ_REQ_EMG_214,REQ-EMG-214>>, <<REF_IDX-REQ_REQ_EMG_215,REQ-EMG-215>>, <<REF_IDX-REQ_REQ_EMG_216,REQ-EMG-216>>, <<REF_IDX-REQ_REQ_EMG_217,REQ-EMG-217>>, <<REF_IDX-REQ_REQ_EMG_218,REQ-EMG-218>>, <<REF_IDX-REQ_REQ_EMG_230,REQ-EMG-230>>, <<REF_IDX-REQ_REQ_EMG_237,REQ-EMG-237>>, <<REF_IDX-REQ_REQ_EMG_240,REQ-EMG-240>>, <<REF_IDX-REQ_REQ_EMG_243,REQ-EMG-243>>, <<REF_IDX-REQ_REQ_EMG_244,REQ-EMG-244>>, <<REF_IDX-REQ_REQ_EMG_245,REQ-EMG-245>>, <<REF_IDX-REQ_REQ_EMG_247,REQ-EMG-247>>, <<REF_IDX-REQ_REQ_EMG_248,REQ-EMG-248>>, <<REF_IDX-REQ_REQ_EMG_262,REQ-EMG-262>>, <<REF_IDX-REQ_REQ_EMG_263,REQ-EMG-263>>, <<REF_IDX-REQ_REQ_EMG_264,REQ-EMG-264>>, <<REF_IDX-REQ_REQ_EMG_275,REQ-EMG-275>>, <<REF_IDX-REQ_REQ_EMG_293,REQ-EMG-293>>, <<REF_IDX-REQ_REQ_EMG_296,REQ-EMG-296>>, <<REF_IDX-REQ_REQ_EMG_299,REQ-EMG-299>>
 
 
 
@@ -1924,7 +1924,7 @@ functional responsibility for <<REF_IDX-CATALOG_FU_SYSTEM_COMPOSITION,system com
 [discrete]
 ====== Linked Requirements
 
-<<REF_IDX-REQ_REQ_EMG_016,REQ-EMG-016>>, <<REF_IDX-REQ_REQ_EMG_017,REQ-EMG-017>>, <<REF_IDX-REQ_REQ_EMG_018,REQ-EMG-018>>, <<REF_IDX-REQ_REQ_EMG_019,REQ-EMG-019>>, <<REF_IDX-REQ_REQ_EMG_027,REQ-EMG-027>>, <<REF_IDX-REQ_REQ_EMG_047,REQ-EMG-047>>, <<REF_IDX-REQ_REQ_EMG_048,REQ-EMG-048>>, <<REF_IDX-REQ_REQ_EMG_049,REQ-EMG-049>>, <<REF_IDX-REQ_REQ_EMG_050,REQ-EMG-050>>, <<REF_IDX-REQ_REQ_EMG_051,REQ-EMG-051>>, <<REF_IDX-REQ_REQ_EMG_063,REQ-EMG-063>>, <<REF_IDX-REQ_REQ_EMG_064,REQ-EMG-064>>, <<REF_IDX-REQ_REQ_EMG_065,REQ-EMG-065>>, <<REF_IDX-REQ_REQ_EMG_066,REQ-EMG-066>>, <<REF_IDX-REQ_REQ_EMG_067,REQ-EMG-067>>, <<REF_IDX-REQ_REQ_EMG_068,REQ-EMG-068>>, <<REF_IDX-REQ_REQ_EMG_080,REQ-EMG-080>>, <<REF_IDX-REQ_REQ_EMG_091,REQ-EMG-091>>, <<REF_IDX-REQ_REQ_EMG_096,REQ-EMG-096>>, <<REF_IDX-REQ_REQ_EMG_097,REQ-EMG-097>>, <<REF_IDX-REQ_REQ_EMG_098,REQ-EMG-098>>, <<REF_IDX-REQ_REQ_EMG_107,REQ-EMG-107>>, <<REF_IDX-REQ_REQ_EMG_108,REQ-EMG-108>>, <<REF_IDX-REQ_REQ_EMG_109,REQ-EMG-109>>, <<REF_IDX-REQ_REQ_EMG_126,REQ-EMG-126>>, <<REF_IDX-REQ_REQ_EMG_134,REQ-EMG-134>>, <<REF_IDX-REQ_REQ_EMG_179,REQ-EMG-179>>, <<REF_IDX-REQ_REQ_EMG_183,REQ-EMG-183>>, <<REF_IDX-REQ_REQ_EMG_187,REQ-EMG-187>>, <<REF_IDX-REQ_REQ_EMG_202,REQ-EMG-202>>, <<REF_IDX-REQ_REQ_EMG_205,REQ-EMG-205>>, <<REF_IDX-REQ_REQ_EMG_243,REQ-EMG-243>>, <<REF_IDX-REQ_REQ_EMG_245,REQ-EMG-245>>, <<REF_IDX-REQ_REQ_EMG_248,REQ-EMG-248>>, <<REF_IDX-REQ_REQ_EMG_268,REQ-EMG-268>>, <<REF_IDX-REQ_REQ_EMG_294,REQ-EMG-294>>
+<<REF_IDX-REQ_REQ_EMG_016,REQ-EMG-016>>, <<REF_IDX-REQ_REQ_EMG_017,REQ-EMG-017>>, <<REF_IDX-REQ_REQ_EMG_018,REQ-EMG-018>>, <<REF_IDX-REQ_REQ_EMG_019,REQ-EMG-019>>, <<REF_IDX-REQ_REQ_EMG_027,REQ-EMG-027>>, <<REF_IDX-REQ_REQ_EMG_047,REQ-EMG-047>>, <<REF_IDX-REQ_REQ_EMG_048,REQ-EMG-048>>, <<REF_IDX-REQ_REQ_EMG_049,REQ-EMG-049>>, <<REF_IDX-REQ_REQ_EMG_050,REQ-EMG-050>>, <<REF_IDX-REQ_REQ_EMG_051,REQ-EMG-051>>, <<REF_IDX-REQ_REQ_EMG_063,REQ-EMG-063>>, <<REF_IDX-REQ_REQ_EMG_064,REQ-EMG-064>>, <<REF_IDX-REQ_REQ_EMG_065,REQ-EMG-065>>, <<REF_IDX-REQ_REQ_EMG_066,REQ-EMG-066>>, <<REF_IDX-REQ_REQ_EMG_067,REQ-EMG-067>>, <<REF_IDX-REQ_REQ_EMG_068,REQ-EMG-068>>, <<REF_IDX-REQ_REQ_EMG_080,REQ-EMG-080>>, <<REF_IDX-REQ_REQ_EMG_091,REQ-EMG-091>>, <<REF_IDX-REQ_REQ_EMG_096,REQ-EMG-096>>, <<REF_IDX-REQ_REQ_EMG_097,REQ-EMG-097>>, <<REF_IDX-REQ_REQ_EMG_098,REQ-EMG-098>>, <<REF_IDX-REQ_REQ_EMG_107,REQ-EMG-107>>, <<REF_IDX-REQ_REQ_EMG_108,REQ-EMG-108>>, <<REF_IDX-REQ_REQ_EMG_109,REQ-EMG-109>>, <<REF_IDX-REQ_REQ_EMG_126,REQ-EMG-126>>, <<REF_IDX-REQ_REQ_EMG_134,REQ-EMG-134>>, <<REF_IDX-REQ_REQ_EMG_179,REQ-EMG-179>>, <<REF_IDX-REQ_REQ_EMG_183,REQ-EMG-183>>, <<REF_IDX-REQ_REQ_EMG_187,REQ-EMG-187>>, <<REF_IDX-REQ_REQ_EMG_202,REQ-EMG-202>>, <<REF_IDX-REQ_REQ_EMG_205,REQ-EMG-205>>, <<REF_IDX-REQ_REQ_EMG_243,REQ-EMG-243>>, <<REF_IDX-REQ_REQ_EMG_245,REQ-EMG-245>>, <<REF_IDX-REQ_REQ_EMG_248,REQ-EMG-248>>, <<REF_IDX-REQ_REQ_EMG_268,REQ-EMG-268>>, <<REF_IDX-REQ_REQ_EMG_295,REQ-EMG-295>>
 
 
 
@@ -2246,7 +2246,7 @@ none
 [discrete]
 ====== Linked Requirements
 
-<<REF_IDX-REQ_REQ_EMG_001,REQ-EMG-001>>, <<REF_IDX-REQ_REQ_EMG_009,REQ-EMG-009>>, <<REF_IDX-REQ_REQ_EMG_011,REQ-EMG-011>>, <<REF_IDX-REQ_REQ_EMG_012,REQ-EMG-012>>, <<REF_IDX-REQ_REQ_EMG_018,REQ-EMG-018>>, <<REF_IDX-REQ_REQ_EMG_021,REQ-EMG-021>>, <<REF_IDX-REQ_REQ_EMG_022,REQ-EMG-022>>, <<REF_IDX-REQ_REQ_EMG_023,REQ-EMG-023>>, <<REF_IDX-REQ_REQ_EMG_026,REQ-EMG-026>>, <<REF_IDX-REQ_REQ_EMG_028,REQ-EMG-028>>, <<REF_IDX-REQ_REQ_EMG_029,REQ-EMG-029>>, <<REF_IDX-REQ_REQ_EMG_032,REQ-EMG-032>>, <<REF_IDX-REQ_REQ_EMG_033,REQ-EMG-033>>, <<REF_IDX-REQ_REQ_EMG_035,REQ-EMG-035>>, <<REF_IDX-REQ_REQ_EMG_036,REQ-EMG-036>>, <<REF_IDX-REQ_REQ_EMG_037,REQ-EMG-037>>, <<REF_IDX-REQ_REQ_EMG_038,REQ-EMG-038>>, <<REF_IDX-REQ_REQ_EMG_039,REQ-EMG-039>>, <<REF_IDX-REQ_REQ_EMG_040,REQ-EMG-040>>, <<REF_IDX-REQ_REQ_EMG_041,REQ-EMG-041>>, <<REF_IDX-REQ_REQ_EMG_043,REQ-EMG-043>>, <<REF_IDX-REQ_REQ_EMG_044,REQ-EMG-044>>, <<REF_IDX-REQ_REQ_EMG_046,REQ-EMG-046>>, <<REF_IDX-REQ_REQ_EMG_049,REQ-EMG-049>>, <<REF_IDX-REQ_REQ_EMG_050,REQ-EMG-050>>, <<REF_IDX-REQ_REQ_EMG_051,REQ-EMG-051>>, <<REF_IDX-REQ_REQ_EMG_053,REQ-EMG-053>>, <<REF_IDX-REQ_REQ_EMG_054,REQ-EMG-054>>, <<REF_IDX-REQ_REQ_EMG_056,REQ-EMG-056>>, <<REF_IDX-REQ_REQ_EMG_059,REQ-EMG-059>>, <<REF_IDX-REQ_REQ_EMG_060,REQ-EMG-060>>, <<REF_IDX-REQ_REQ_EMG_065,REQ-EMG-065>>, <<REF_IDX-REQ_REQ_EMG_070,REQ-EMG-070>>, <<REF_IDX-REQ_REQ_EMG_071,REQ-EMG-071>>, <<REF_IDX-REQ_REQ_EMG_072,REQ-EMG-072>>, <<REF_IDX-REQ_REQ_EMG_073,REQ-EMG-073>>, <<REF_IDX-REQ_REQ_EMG_082,REQ-EMG-082>>, <<REF_IDX-REQ_REQ_EMG_083,REQ-EMG-083>>, <<REF_IDX-REQ_REQ_EMG_085,REQ-EMG-085>>, <<REF_IDX-REQ_REQ_EMG_087,REQ-EMG-087>>, <<REF_IDX-REQ_REQ_EMG_090,REQ-EMG-090>>, <<REF_IDX-REQ_REQ_EMG_092,REQ-EMG-092>>, <<REF_IDX-REQ_REQ_EMG_093,REQ-EMG-093>>, <<REF_IDX-REQ_REQ_EMG_094,REQ-EMG-094>>, <<REF_IDX-REQ_REQ_EMG_099,REQ-EMG-099>>, <<REF_IDX-REQ_REQ_EMG_111,REQ-EMG-111>>, <<REF_IDX-REQ_REQ_EMG_112,REQ-EMG-112>>, <<REF_IDX-REQ_REQ_EMG_114,REQ-EMG-114>>, <<REF_IDX-REQ_REQ_EMG_115,REQ-EMG-115>>, <<REF_IDX-REQ_REQ_EMG_116,REQ-EMG-116>>, <<REF_IDX-REQ_REQ_EMG_117,REQ-EMG-117>>, <<REF_IDX-REQ_REQ_EMG_118,REQ-EMG-118>>, <<REF_IDX-REQ_REQ_EMG_123,REQ-EMG-123>>, <<REF_IDX-REQ_REQ_EMG_124,REQ-EMG-124>>, <<REF_IDX-REQ_REQ_EMG_125,REQ-EMG-125>>, <<REF_IDX-REQ_REQ_EMG_127,REQ-EMG-127>>, <<REF_IDX-REQ_REQ_EMG_128,REQ-EMG-128>>, <<REF_IDX-REQ_REQ_EMG_129,REQ-EMG-129>>, <<REF_IDX-REQ_REQ_EMG_130,REQ-EMG-130>>, <<REF_IDX-REQ_REQ_EMG_131,REQ-EMG-131>>, <<REF_IDX-REQ_REQ_EMG_132,REQ-EMG-132>>, <<REF_IDX-REQ_REQ_EMG_133,REQ-EMG-133>>, <<REF_IDX-REQ_REQ_EMG_138,REQ-EMG-138>>, <<REF_IDX-REQ_REQ_EMG_139,REQ-EMG-139>>, <<REF_IDX-REQ_REQ_EMG_140,REQ-EMG-140>>, <<REF_IDX-REQ_REQ_EMG_153,REQ-EMG-153>>, <<REF_IDX-REQ_REQ_EMG_154,REQ-EMG-154>>, <<REF_IDX-REQ_REQ_EMG_155,REQ-EMG-155>>, <<REF_IDX-REQ_REQ_EMG_160,REQ-EMG-160>>, <<REF_IDX-REQ_REQ_EMG_161,REQ-EMG-161>>, <<REF_IDX-REQ_REQ_EMG_162,REQ-EMG-162>>, <<REF_IDX-REQ_REQ_EMG_163,REQ-EMG-163>>, <<REF_IDX-REQ_REQ_EMG_164,REQ-EMG-164>>, <<REF_IDX-REQ_REQ_EMG_165,REQ-EMG-165>>, <<REF_IDX-REQ_REQ_EMG_166,REQ-EMG-166>>, <<REF_IDX-REQ_REQ_EMG_167,REQ-EMG-167>>, <<REF_IDX-REQ_REQ_EMG_168,REQ-EMG-168>>, <<REF_IDX-REQ_REQ_EMG_169,REQ-EMG-169>>, <<REF_IDX-REQ_REQ_EMG_172,REQ-EMG-172>>, <<REF_IDX-REQ_REQ_EMG_178,REQ-EMG-178>>, <<REF_IDX-REQ_REQ_EMG_183,REQ-EMG-183>>, <<REF_IDX-REQ_REQ_EMG_193,REQ-EMG-193>>, <<REF_IDX-REQ_REQ_EMG_195,REQ-EMG-195>>, <<REF_IDX-REQ_REQ_EMG_201,REQ-EMG-201>>, <<REF_IDX-REQ_REQ_EMG_207,REQ-EMG-207>>, <<REF_IDX-REQ_REQ_EMG_208,REQ-EMG-208>>, <<REF_IDX-REQ_REQ_EMG_218,REQ-EMG-218>>, <<REF_IDX-REQ_REQ_EMG_220,REQ-EMG-220>>, <<REF_IDX-REQ_REQ_EMG_221,REQ-EMG-221>>, <<REF_IDX-REQ_REQ_EMG_222,REQ-EMG-222>>, <<REF_IDX-REQ_REQ_EMG_223,REQ-EMG-223>>, <<REF_IDX-REQ_REQ_EMG_224,REQ-EMG-224>>, <<REF_IDX-REQ_REQ_EMG_225,REQ-EMG-225>>, <<REF_IDX-REQ_REQ_EMG_230,REQ-EMG-230>>, <<REF_IDX-REQ_REQ_EMG_231,REQ-EMG-231>>, <<REF_IDX-REQ_REQ_EMG_232,REQ-EMG-232>>, <<REF_IDX-REQ_REQ_EMG_233,REQ-EMG-233>>, <<REF_IDX-REQ_REQ_EMG_234,REQ-EMG-234>>, <<REF_IDX-REQ_REQ_EMG_238,REQ-EMG-238>>, <<REF_IDX-REQ_REQ_EMG_239,REQ-EMG-239>>, <<REF_IDX-REQ_REQ_EMG_240,REQ-EMG-240>>, <<REF_IDX-REQ_REQ_EMG_241,REQ-EMG-241>>, <<REF_IDX-REQ_REQ_EMG_246,REQ-EMG-246>>, <<REF_IDX-REQ_REQ_EMG_249,REQ-EMG-249>>, <<REF_IDX-REQ_REQ_EMG_262,REQ-EMG-262>>, <<REF_IDX-REQ_REQ_EMG_263,REQ-EMG-263>>, <<REF_IDX-REQ_REQ_EMG_265,REQ-EMG-265>>, <<REF_IDX-REQ_REQ_EMG_266,REQ-EMG-266>>, <<REF_IDX-REQ_REQ_EMG_267,REQ-EMG-267>>, <<REF_IDX-REQ_REQ_EMG_268,REQ-EMG-268>>, <<REF_IDX-REQ_REQ_EMG_276,REQ-EMG-276>>, <<REF_IDX-REQ_REQ_EMG_277,REQ-EMG-277>>, <<REF_IDX-REQ_REQ_EMG_292,REQ-EMG-292>>, <<REF_IDX-REQ_REQ_EMG_293,REQ-EMG-293>>, <<REF_IDX-REQ_REQ_EMG_294,REQ-EMG-294>>, <<REF_IDX-REQ_REQ_EMG_295,REQ-EMG-295>>, <<REF_IDX-REQ_REQ_EMG_296,REQ-EMG-296>>, <<REF_IDX-REQ_REQ_EMG_297,REQ-EMG-297>>
+<<REF_IDX-REQ_REQ_EMG_001,REQ-EMG-001>>, <<REF_IDX-REQ_REQ_EMG_009,REQ-EMG-009>>, <<REF_IDX-REQ_REQ_EMG_011,REQ-EMG-011>>, <<REF_IDX-REQ_REQ_EMG_012,REQ-EMG-012>>, <<REF_IDX-REQ_REQ_EMG_018,REQ-EMG-018>>, <<REF_IDX-REQ_REQ_EMG_021,REQ-EMG-021>>, <<REF_IDX-REQ_REQ_EMG_022,REQ-EMG-022>>, <<REF_IDX-REQ_REQ_EMG_023,REQ-EMG-023>>, <<REF_IDX-REQ_REQ_EMG_026,REQ-EMG-026>>, <<REF_IDX-REQ_REQ_EMG_028,REQ-EMG-028>>, <<REF_IDX-REQ_REQ_EMG_029,REQ-EMG-029>>, <<REF_IDX-REQ_REQ_EMG_032,REQ-EMG-032>>, <<REF_IDX-REQ_REQ_EMG_033,REQ-EMG-033>>, <<REF_IDX-REQ_REQ_EMG_035,REQ-EMG-035>>, <<REF_IDX-REQ_REQ_EMG_036,REQ-EMG-036>>, <<REF_IDX-REQ_REQ_EMG_037,REQ-EMG-037>>, <<REF_IDX-REQ_REQ_EMG_038,REQ-EMG-038>>, <<REF_IDX-REQ_REQ_EMG_039,REQ-EMG-039>>, <<REF_IDX-REQ_REQ_EMG_040,REQ-EMG-040>>, <<REF_IDX-REQ_REQ_EMG_041,REQ-EMG-041>>, <<REF_IDX-REQ_REQ_EMG_043,REQ-EMG-043>>, <<REF_IDX-REQ_REQ_EMG_044,REQ-EMG-044>>, <<REF_IDX-REQ_REQ_EMG_046,REQ-EMG-046>>, <<REF_IDX-REQ_REQ_EMG_049,REQ-EMG-049>>, <<REF_IDX-REQ_REQ_EMG_050,REQ-EMG-050>>, <<REF_IDX-REQ_REQ_EMG_051,REQ-EMG-051>>, <<REF_IDX-REQ_REQ_EMG_053,REQ-EMG-053>>, <<REF_IDX-REQ_REQ_EMG_054,REQ-EMG-054>>, <<REF_IDX-REQ_REQ_EMG_056,REQ-EMG-056>>, <<REF_IDX-REQ_REQ_EMG_059,REQ-EMG-059>>, <<REF_IDX-REQ_REQ_EMG_060,REQ-EMG-060>>, <<REF_IDX-REQ_REQ_EMG_065,REQ-EMG-065>>, <<REF_IDX-REQ_REQ_EMG_070,REQ-EMG-070>>, <<REF_IDX-REQ_REQ_EMG_071,REQ-EMG-071>>, <<REF_IDX-REQ_REQ_EMG_072,REQ-EMG-072>>, <<REF_IDX-REQ_REQ_EMG_073,REQ-EMG-073>>, <<REF_IDX-REQ_REQ_EMG_082,REQ-EMG-082>>, <<REF_IDX-REQ_REQ_EMG_083,REQ-EMG-083>>, <<REF_IDX-REQ_REQ_EMG_085,REQ-EMG-085>>, <<REF_IDX-REQ_REQ_EMG_087,REQ-EMG-087>>, <<REF_IDX-REQ_REQ_EMG_090,REQ-EMG-090>>, <<REF_IDX-REQ_REQ_EMG_092,REQ-EMG-092>>, <<REF_IDX-REQ_REQ_EMG_093,REQ-EMG-093>>, <<REF_IDX-REQ_REQ_EMG_094,REQ-EMG-094>>, <<REF_IDX-REQ_REQ_EMG_099,REQ-EMG-099>>, <<REF_IDX-REQ_REQ_EMG_111,REQ-EMG-111>>, <<REF_IDX-REQ_REQ_EMG_112,REQ-EMG-112>>, <<REF_IDX-REQ_REQ_EMG_114,REQ-EMG-114>>, <<REF_IDX-REQ_REQ_EMG_115,REQ-EMG-115>>, <<REF_IDX-REQ_REQ_EMG_116,REQ-EMG-116>>, <<REF_IDX-REQ_REQ_EMG_117,REQ-EMG-117>>, <<REF_IDX-REQ_REQ_EMG_118,REQ-EMG-118>>, <<REF_IDX-REQ_REQ_EMG_123,REQ-EMG-123>>, <<REF_IDX-REQ_REQ_EMG_124,REQ-EMG-124>>, <<REF_IDX-REQ_REQ_EMG_125,REQ-EMG-125>>, <<REF_IDX-REQ_REQ_EMG_127,REQ-EMG-127>>, <<REF_IDX-REQ_REQ_EMG_128,REQ-EMG-128>>, <<REF_IDX-REQ_REQ_EMG_129,REQ-EMG-129>>, <<REF_IDX-REQ_REQ_EMG_130,REQ-EMG-130>>, <<REF_IDX-REQ_REQ_EMG_131,REQ-EMG-131>>, <<REF_IDX-REQ_REQ_EMG_132,REQ-EMG-132>>, <<REF_IDX-REQ_REQ_EMG_133,REQ-EMG-133>>, <<REF_IDX-REQ_REQ_EMG_138,REQ-EMG-138>>, <<REF_IDX-REQ_REQ_EMG_139,REQ-EMG-139>>, <<REF_IDX-REQ_REQ_EMG_140,REQ-EMG-140>>, <<REF_IDX-REQ_REQ_EMG_153,REQ-EMG-153>>, <<REF_IDX-REQ_REQ_EMG_154,REQ-EMG-154>>, <<REF_IDX-REQ_REQ_EMG_155,REQ-EMG-155>>, <<REF_IDX-REQ_REQ_EMG_160,REQ-EMG-160>>, <<REF_IDX-REQ_REQ_EMG_161,REQ-EMG-161>>, <<REF_IDX-REQ_REQ_EMG_162,REQ-EMG-162>>, <<REF_IDX-REQ_REQ_EMG_163,REQ-EMG-163>>, <<REF_IDX-REQ_REQ_EMG_164,REQ-EMG-164>>, <<REF_IDX-REQ_REQ_EMG_165,REQ-EMG-165>>, <<REF_IDX-REQ_REQ_EMG_166,REQ-EMG-166>>, <<REF_IDX-REQ_REQ_EMG_167,REQ-EMG-167>>, <<REF_IDX-REQ_REQ_EMG_168,REQ-EMG-168>>, <<REF_IDX-REQ_REQ_EMG_169,REQ-EMG-169>>, <<REF_IDX-REQ_REQ_EMG_172,REQ-EMG-172>>, <<REF_IDX-REQ_REQ_EMG_178,REQ-EMG-178>>, <<REF_IDX-REQ_REQ_EMG_183,REQ-EMG-183>>, <<REF_IDX-REQ_REQ_EMG_193,REQ-EMG-193>>, <<REF_IDX-REQ_REQ_EMG_195,REQ-EMG-195>>, <<REF_IDX-REQ_REQ_EMG_201,REQ-EMG-201>>, <<REF_IDX-REQ_REQ_EMG_207,REQ-EMG-207>>, <<REF_IDX-REQ_REQ_EMG_208,REQ-EMG-208>>, <<REF_IDX-REQ_REQ_EMG_218,REQ-EMG-218>>, <<REF_IDX-REQ_REQ_EMG_220,REQ-EMG-220>>, <<REF_IDX-REQ_REQ_EMG_221,REQ-EMG-221>>, <<REF_IDX-REQ_REQ_EMG_222,REQ-EMG-222>>, <<REF_IDX-REQ_REQ_EMG_223,REQ-EMG-223>>, <<REF_IDX-REQ_REQ_EMG_224,REQ-EMG-224>>, <<REF_IDX-REQ_REQ_EMG_225,REQ-EMG-225>>, <<REF_IDX-REQ_REQ_EMG_230,REQ-EMG-230>>, <<REF_IDX-REQ_REQ_EMG_231,REQ-EMG-231>>, <<REF_IDX-REQ_REQ_EMG_232,REQ-EMG-232>>, <<REF_IDX-REQ_REQ_EMG_233,REQ-EMG-233>>, <<REF_IDX-REQ_REQ_EMG_234,REQ-EMG-234>>, <<REF_IDX-REQ_REQ_EMG_238,REQ-EMG-238>>, <<REF_IDX-REQ_REQ_EMG_239,REQ-EMG-239>>, <<REF_IDX-REQ_REQ_EMG_240,REQ-EMG-240>>, <<REF_IDX-REQ_REQ_EMG_241,REQ-EMG-241>>, <<REF_IDX-REQ_REQ_EMG_246,REQ-EMG-246>>, <<REF_IDX-REQ_REQ_EMG_249,REQ-EMG-249>>, <<REF_IDX-REQ_REQ_EMG_262,REQ-EMG-262>>, <<REF_IDX-REQ_REQ_EMG_263,REQ-EMG-263>>, <<REF_IDX-REQ_REQ_EMG_265,REQ-EMG-265>>, <<REF_IDX-REQ_REQ_EMG_266,REQ-EMG-266>>, <<REF_IDX-REQ_REQ_EMG_267,REQ-EMG-267>>, <<REF_IDX-REQ_REQ_EMG_268,REQ-EMG-268>>, <<REF_IDX-REQ_REQ_EMG_276,REQ-EMG-276>>, <<REF_IDX-REQ_REQ_EMG_277,REQ-EMG-277>>, <<REF_IDX-REQ_REQ_EMG_293,REQ-EMG-293>>, <<REF_IDX-REQ_REQ_EMG_294,REQ-EMG-294>>, <<REF_IDX-REQ_REQ_EMG_295,REQ-EMG-295>>, <<REF_IDX-REQ_REQ_EMG_296,REQ-EMG-296>>, <<REF_IDX-REQ_REQ_EMG_297,REQ-EMG-297>>, <<REF_IDX-REQ_REQ_EMG_298,REQ-EMG-298>>
 
 
 
@@ -3112,7 +3112,7 @@ functional responsibility for <<REF_IDX-ENGMODEL_TERM_MCP_SERVER,mcp server>>; i
 [discrete]
 ====== Linked Requirements
 
-<<REF_IDX-REQ_REQ_EMG_007,REQ-EMG-007>>, <<REF_IDX-REQ_REQ_EMG_008,REQ-EMG-008>>, <<REF_IDX-REQ_REQ_EMG_015,REQ-EMG-015>>, <<REF_IDX-REQ_REQ_EMG_045,REQ-EMG-045>>, <<REF_IDX-REQ_REQ_EMG_062,REQ-EMG-062>>, <<REF_IDX-REQ_REQ_EMG_069,REQ-EMG-069>>, <<REF_IDX-REQ_REQ_EMG_087,REQ-EMG-087>>, <<REF_IDX-REQ_REQ_EMG_088,REQ-EMG-088>>, <<REF_IDX-REQ_REQ_EMG_089,REQ-EMG-089>>, <<REF_IDX-REQ_REQ_EMG_099,REQ-EMG-099>>, <<REF_IDX-REQ_REQ_EMG_105,REQ-EMG-105>>, <<REF_IDX-REQ_REQ_EMG_106,REQ-EMG-106>>, <<REF_IDX-REQ_REQ_EMG_113,REQ-EMG-113>>, <<REF_IDX-REQ_REQ_EMG_114,REQ-EMG-114>>, <<REF_IDX-REQ_REQ_EMG_115,REQ-EMG-115>>, <<REF_IDX-REQ_REQ_EMG_120,REQ-EMG-120>>, <<REF_IDX-REQ_REQ_EMG_131,REQ-EMG-131>>, <<REF_IDX-REQ_REQ_EMG_134,REQ-EMG-134>>, <<REF_IDX-REQ_REQ_EMG_148,REQ-EMG-148>>, <<REF_IDX-REQ_REQ_EMG_168,REQ-EMG-168>>, <<REF_IDX-REQ_REQ_EMG_182,REQ-EMG-182>>, <<REF_IDX-REQ_REQ_EMG_214,REQ-EMG-214>>, <<REF_IDX-REQ_REQ_EMG_215,REQ-EMG-215>>, <<REF_IDX-REQ_REQ_EMG_235,REQ-EMG-235>>, <<REF_IDX-REQ_REQ_EMG_242,REQ-EMG-242>>, <<REF_IDX-REQ_REQ_EMG_253,REQ-EMG-253>>, <<REF_IDX-REQ_REQ_EMG_273,REQ-EMG-273>>, <<REF_IDX-REQ_REQ_EMG_279,REQ-EMG-279>>, <<REF_IDX-REQ_REQ_EMG_298,REQ-EMG-298>>
+<<REF_IDX-REQ_REQ_EMG_007,REQ-EMG-007>>, <<REF_IDX-REQ_REQ_EMG_008,REQ-EMG-008>>, <<REF_IDX-REQ_REQ_EMG_015,REQ-EMG-015>>, <<REF_IDX-REQ_REQ_EMG_045,REQ-EMG-045>>, <<REF_IDX-REQ_REQ_EMG_062,REQ-EMG-062>>, <<REF_IDX-REQ_REQ_EMG_069,REQ-EMG-069>>, <<REF_IDX-REQ_REQ_EMG_087,REQ-EMG-087>>, <<REF_IDX-REQ_REQ_EMG_088,REQ-EMG-088>>, <<REF_IDX-REQ_REQ_EMG_089,REQ-EMG-089>>, <<REF_IDX-REQ_REQ_EMG_099,REQ-EMG-099>>, <<REF_IDX-REQ_REQ_EMG_105,REQ-EMG-105>>, <<REF_IDX-REQ_REQ_EMG_106,REQ-EMG-106>>, <<REF_IDX-REQ_REQ_EMG_113,REQ-EMG-113>>, <<REF_IDX-REQ_REQ_EMG_114,REQ-EMG-114>>, <<REF_IDX-REQ_REQ_EMG_115,REQ-EMG-115>>, <<REF_IDX-REQ_REQ_EMG_120,REQ-EMG-120>>, <<REF_IDX-REQ_REQ_EMG_131,REQ-EMG-131>>, <<REF_IDX-REQ_REQ_EMG_134,REQ-EMG-134>>, <<REF_IDX-REQ_REQ_EMG_148,REQ-EMG-148>>, <<REF_IDX-REQ_REQ_EMG_168,REQ-EMG-168>>, <<REF_IDX-REQ_REQ_EMG_182,REQ-EMG-182>>, <<REF_IDX-REQ_REQ_EMG_214,REQ-EMG-214>>, <<REF_IDX-REQ_REQ_EMG_215,REQ-EMG-215>>, <<REF_IDX-REQ_REQ_EMG_235,REQ-EMG-235>>, <<REF_IDX-REQ_REQ_EMG_242,REQ-EMG-242>>, <<REF_IDX-REQ_REQ_EMG_253,REQ-EMG-253>>, <<REF_IDX-REQ_REQ_EMG_273,REQ-EMG-273>>, <<REF_IDX-REQ_REQ_EMG_279,REQ-EMG-279>>, <<REF_IDX-REQ_REQ_EMG_299,REQ-EMG-299>>
 
 
 
@@ -22078,7 +22078,7 @@ What this matrix shows: authored requirement-to-unit mappings in a compact squar
 <rect x="10080" y="8220" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="10260" y="8220" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="0" y="8250" width="180" height="30" fill="#e8f5e9" stroke="#1b5e20"/>
-<text x="90" y="8269" text-anchor="middle" font-family="sans-serif" font-size="12">REQ-EMG-292</text>
+<text x="90" y="8269" text-anchor="middle" font-family="sans-serif" font-size="12">REQ-EMG-293</text>
 <rect x="180" y="8250" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="360" y="8250" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="540" y="8250" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
@@ -22141,7 +22141,7 @@ What this matrix shows: authored requirement-to-unit mappings in a compact squar
 <rect x="10080" y="8250" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="10260" y="8250" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="0" y="8280" width="180" height="30" fill="#e8f5e9" stroke="#1b5e20"/>
-<text x="90" y="8299" text-anchor="middle" font-family="sans-serif" font-size="12">REQ-EMG-293</text>
+<text x="90" y="8299" text-anchor="middle" font-family="sans-serif" font-size="12">REQ-EMG-294</text>
 <rect x="180" y="8280" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="360" y="8280" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="540" y="8280" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
@@ -22203,7 +22203,7 @@ What this matrix shows: authored requirement-to-unit mappings in a compact squar
 <rect x="10080" y="8280" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="10260" y="8280" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="0" y="8310" width="180" height="30" fill="#e8f5e9" stroke="#1b5e20"/>
-<text x="90" y="8329" text-anchor="middle" font-family="sans-serif" font-size="12">REQ-EMG-294</text>
+<text x="90" y="8329" text-anchor="middle" font-family="sans-serif" font-size="12">REQ-EMG-295</text>
 <rect x="180" y="8310" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="360" y="8310" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="540" y="8310" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
@@ -22266,7 +22266,7 @@ What this matrix shows: authored requirement-to-unit mappings in a compact squar
 <rect x="10080" y="8310" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="10260" y="8310" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="0" y="8340" width="180" height="30" fill="#e8f5e9" stroke="#1b5e20"/>
-<text x="90" y="8359" text-anchor="middle" font-family="sans-serif" font-size="12">REQ-EMG-295</text>
+<text x="90" y="8359" text-anchor="middle" font-family="sans-serif" font-size="12">REQ-EMG-296</text>
 <rect x="180" y="8340" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="360" y="8340" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="540" y="8340" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
@@ -22329,7 +22329,7 @@ What this matrix shows: authored requirement-to-unit mappings in a compact squar
 <rect x="10080" y="8340" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="10260" y="8340" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="0" y="8370" width="180" height="30" fill="#e8f5e9" stroke="#1b5e20"/>
-<text x="90" y="8389" text-anchor="middle" font-family="sans-serif" font-size="12">REQ-EMG-296</text>
+<text x="90" y="8389" text-anchor="middle" font-family="sans-serif" font-size="12">REQ-EMG-297</text>
 <rect x="180" y="8370" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="360" y="8370" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="540" y="8370" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
@@ -22391,7 +22391,7 @@ What this matrix shows: authored requirement-to-unit mappings in a compact squar
 <rect x="10080" y="8370" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="10260" y="8370" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="0" y="8400" width="180" height="30" fill="#e8f5e9" stroke="#1b5e20"/>
-<text x="90" y="8419" text-anchor="middle" font-family="sans-serif" font-size="12">REQ-EMG-297</text>
+<text x="90" y="8419" text-anchor="middle" font-family="sans-serif" font-size="12">REQ-EMG-298</text>
 <rect x="180" y="8400" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="360" y="8400" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="540" y="8400" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
@@ -22453,7 +22453,7 @@ What this matrix shows: authored requirement-to-unit mappings in a compact squar
 <rect x="10080" y="8400" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="10260" y="8400" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="0" y="8430" width="180" height="30" fill="#e8f5e9" stroke="#1b5e20"/>
-<text x="90" y="8449" text-anchor="middle" font-family="sans-serif" font-size="12">REQ-EMG-298</text>
+<text x="90" y="8449" text-anchor="middle" font-family="sans-serif" font-size="12">REQ-EMG-299</text>
 <rect x="180" y="8430" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="360" y="8430" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
 <rect x="540" y="8430" width="180" height="30" fill="#ffffff" stroke="#cccccc"/>
@@ -26557,41 +26557,31 @@ What this section shows: per-requirement result mapping inferred from test-resul
 |none; No parsed test-result artifact for this <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> yet.
 
 |<<REF_IDX-VER_VER_INF_TEST_STRATEGY_TEST_F245E8,VER-INF-TEST-STRATEGY_TEST-F245E8>>
-|<<REF_IDX-REQ_REQ_EMG_292,REQ-EMG-292>>
+|<<REF_IDX-REQ_REQ_EMG_293,REQ-EMG-293>>
 |not-run
 |none; No parsed test-result artifact for this <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> yet.
 
 |<<REF_IDX-VER_VER_INF_TEST_STRATEGY_TEST_B7D50C,VER-INF-TEST-STRATEGY_TEST-B7D50C>>
-|<<REF_IDX-REQ_REQ_EMG_293,REQ-EMG-293>>
+|<<REF_IDX-REQ_REQ_EMG_294,REQ-EMG-294>>
 |not-run
 |none; No parsed test-result artifact for this <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> yet.
 
 |<<REF_IDX-VER_VER_INF_TEST_STRATEGY_TEST_F245E8,VER-INF-TEST-STRATEGY_TEST-F245E8>>
-|<<REF_IDX-REQ_REQ_EMG_293,REQ-EMG-293>>
+|<<REF_IDX-REQ_REQ_EMG_294,REQ-EMG-294>>
 |not-run
 |none; No parsed test-result artifact for this <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> yet.
 
 |<<REF_IDX-VER_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E,VER-INF-INTEGRATION-EXAMPLES_COMPANY_TEST-31D77E>>
-|<<REF_IDX-REQ_REQ_EMG_294,REQ-EMG-294>>
-|not-run
-|none; No parsed test-result artifact for this <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> yet.
-
-|<<REF_IDX-VER_VER_INF_TEST_COMPOSITION_STRATEGY_TEST_62B43E,VER-INF-TEST-COMPOSITION_STRATEGY_TEST-62B43E>>
-|<<REF_IDX-REQ_REQ_EMG_294,REQ-EMG-294>>
-|not-run
-|none; No parsed test-result artifact for this <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> yet.
-
-|<<REF_IDX-VER_VER_INF_TEST_STRATEGY_TEST_B7D50C,VER-INF-TEST-STRATEGY_TEST-B7D50C>>
-|<<REF_IDX-REQ_REQ_EMG_294,REQ-EMG-294>>
-|not-run
-|none; No parsed test-result artifact for this <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> yet.
-
-|<<REF_IDX-VER_VER_INF_TEST_STRATEGY_TEST_B7D50C,VER-INF-TEST-STRATEGY_TEST-B7D50C>>
 |<<REF_IDX-REQ_REQ_EMG_295,REQ-EMG-295>>
 |not-run
 |none; No parsed test-result artifact for this <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> yet.
 
-|<<REF_IDX-VER_VER_INF_TEST_STRATEGY_TEST_F245E8,VER-INF-TEST-STRATEGY_TEST-F245E8>>
+|<<REF_IDX-VER_VER_INF_TEST_COMPOSITION_STRATEGY_TEST_62B43E,VER-INF-TEST-COMPOSITION_STRATEGY_TEST-62B43E>>
+|<<REF_IDX-REQ_REQ_EMG_295,REQ-EMG-295>>
+|not-run
+|none; No parsed test-result artifact for this <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> yet.
+
+|<<REF_IDX-VER_VER_INF_TEST_STRATEGY_TEST_B7D50C,VER-INF-TEST-STRATEGY_TEST-B7D50C>>
 |<<REF_IDX-REQ_REQ_EMG_295,REQ-EMG-295>>
 |not-run
 |none; No parsed test-result artifact for this <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> yet.
@@ -26601,23 +26591,33 @@ What this section shows: per-requirement result mapping inferred from test-resul
 |not-run
 |none; No parsed test-result artifact for this <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> yet.
 
+|<<REF_IDX-VER_VER_INF_TEST_STRATEGY_TEST_F245E8,VER-INF-TEST-STRATEGY_TEST-F245E8>>
+|<<REF_IDX-REQ_REQ_EMG_296,REQ-EMG-296>>
+|not-run
+|none; No parsed test-result artifact for this <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> yet.
+
 |<<REF_IDX-VER_VER_INF_TEST_STRATEGY_TEST_B7D50C,VER-INF-TEST-STRATEGY_TEST-B7D50C>>
 |<<REF_IDX-REQ_REQ_EMG_297,REQ-EMG-297>>
 |not-run
 |none; No parsed test-result artifact for this <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> yet.
 
-|<<REF_IDX-VER_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E,VER-INF-INTEGRATION-EXAMPLES_COMPANY_TEST-31D77E>>
+|<<REF_IDX-VER_VER_INF_TEST_STRATEGY_TEST_B7D50C,VER-INF-TEST-STRATEGY_TEST-B7D50C>>
 |<<REF_IDX-REQ_REQ_EMG_298,REQ-EMG-298>>
+|not-run
+|none; No parsed test-result artifact for this <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> yet.
+
+|<<REF_IDX-VER_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E,VER-INF-INTEGRATION-EXAMPLES_COMPANY_TEST-31D77E>>
+|<<REF_IDX-REQ_REQ_EMG_299,REQ-EMG-299>>
 |not-run
 |none; No parsed test-result artifact for this <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> yet.
 
 |<<REF_IDX-VER_VER_INF_TEST_STRATEGY_GRAPH_TEST_C9E27C,VER-INF-TEST-STRATEGY_GRAPH_TEST-C9E27C>>
-|<<REF_IDX-REQ_REQ_EMG_298,REQ-EMG-298>>
+|<<REF_IDX-REQ_REQ_EMG_299,REQ-EMG-299>>
 |not-run
 |none; No parsed test-result artifact for this <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> yet.
 
 |<<REF_IDX-VER_VER_INF_TEST_STRATEGY_TEST_F245E8,VER-INF-TEST-STRATEGY_TEST-F245E8>>
-|<<REF_IDX-REQ_REQ_EMG_298,REQ-EMG-298>>
+|<<REF_IDX-REQ_REQ_EMG_299,REQ-EMG-299>>
 |not-run
 |none; No parsed test-result artifact for this <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> yet.
 
@@ -46969,82 +46969,13 @@ classDef deployment_element fill:#d7ccc8,stroke:#4e342e,stroke-width:1px,color:#
 classDef code_element fill:#eeeeee,stroke:#616161,stroke-width:1px,color:#212121;
 classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 ----
-[[REF_REQ_REQ_EMG_292]]
-==== REQ-EMG-292
+[[REF_REQ_REQ_EMG_293]]
+==== REQ-EMG-293
 
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall load the optional strategy documents of each module.
 
 
-NOTE: ADR-EMG-292. The strategy documents are needs, intelligence, strategy, measures, roadmap, capacity and traceLinks, each optional for every module kind and decoded strictly into the Bundle (<<REF_IDX-ENGMODEL_TERM_MODEL,model>>.NeedsDocument and the other strategy types); internal/<<REF_IDX-ENGMODEL_TERM_MODEL,model>>/schema/needs.cue, intelligence.cue, strategy.cue, measures.cue, roadmap.cue, capacity.cue and tracelinks.cue are closed definitions over the common blocks #RecordCore (id and infoClass required), #InfoClass, #Provenance, #Target, #Scope and #PeriodDate. A module of kind strategy names only the <<REF_IDX-ENGMODEL_TERM_CATALOG,catalog>>, decisions and strategy documents and has no <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> switches. The <<REF_IDX-CATALOG_AUTHORING,authoring>> contract is engineering-model.<<REF_IDX-CATALOG_AUTHORING,authoring>>.v12.
-
-
-
-===== Requirement-to-Unit-to-Evidence Coverage
-
-What this diagram shows: this requirement-to-unit mapping extended with inferred runtime/code plus verification evidence attached to each requirement and unit.
-
-[source,mermaid]
-----
-%%{init: {"flowchart": {"nodeSpacing": 70, "rankSpacing": 100}}}%%
-flowchart TB
-  REQC_REQ_EMG_292["REQ-EMG-292"]:::requirement
-  FU_EVT_MODEL_CHECK_REQUESTED["Model Check Requested"]:::functional_unit
-  REQC_REQ_EMG_292 -->|applies_to| FU_EVT_MODEL_CHECK_REQUESTED
-  FU_FLOW_MODEL_CHECK["Model Check Reports Diagnostics"]:::functional_unit
-  REQC_REQ_EMG_292 -->|applies_to| FU_FLOW_MODEL_CHECK
-  FU_FU_MODEL_LOADER["Model Loader"]:::functional_unit
-  REQC_REQ_EMG_292 -->|applies_to| FU_FU_MODEL_LOADER
-  RTC_FU_MODEL_LOADER_RUNTIME["Model Loader runtime (inferred)"]:::runtime_element
-  FU_FU_MODEL_LOADER -->|runtime evidence| RTC_FU_MODEL_LOADER_RUNTIME
-  CODE_REQ_EMG_292_MODEL_DOCUMENTS_GO["model/documents.go: 63"]:::code_element
-  RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_292_MODEL_DOCUMENTS_GO
-  REQC_REQ_EMG_292 -->|code trace| CODE_REQ_EMG_292_MODEL_DOCUMENTS_GO
-  CODE_REQ_EMG_292_MODEL_LOAD_GO["model/load.go: 116, 230"]:::code_element
-  RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_292_MODEL_LOAD_GO
-  REQC_REQ_EMG_292 -->|code trace| CODE_REQ_EMG_292_MODEL_LOAD_GO
-  CODE_REQ_EMG_292_MODEL_STRATEGY_GO["model/strategy.go: 161, 179, 192, 271, 278, 311, 332, 354, 371, 393, 404, 416, 438, 465, 475, 484, 504, 517, 537, 558, 581"]:::code_element
-  RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_292_MODEL_STRATEGY_GO
-  REQC_REQ_EMG_292 -->|code trace| CODE_REQ_EMG_292_MODEL_STRATEGY_GO
-  FU_FU_VALIDATION_ENGINE["Validation Engine"]:::functional_unit
-  REQC_REQ_EMG_292 -->|applies_to| FU_FU_VALIDATION_ENGINE
-  RTC_FU_VALIDATION_ENGINE_RUNTIME["Validation Engine runtime (inferred)"]:::runtime_element
-  FU_FU_VALIDATION_ENGINE -->|runtime evidence| RTC_FU_VALIDATION_ENGINE_RUNTIME
-  CODE_REQ_EMG_292_REQUIRED_SWITCHES_GO["required_switches.go: 82, 89"]:::code_element
-  RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_292_REQUIRED_SWITCHES_GO
-  REQC_REQ_EMG_292 -->|code trace| CODE_REQ_EMG_292_REQUIRED_SWITCHES_GO
-  VERC_VER_INF_TEST_STRATEGY_TEST_F245E8["VER-INF-TEST-STRATEGY_TEST-F245E8 (not-run)"]:::verification
-  VERC_VER_INF_TEST_STRATEGY_TEST_F245E8 -->|verifies| REQC_REQ_EMG_292
-  VERCODE_REQ_EMG_292_VER_INF_TEST_STRATEGY_TEST_F245E8_STRATEGY_TEST_GO["strategy_test.go: 56, 99, 134, 143, 160, 221, 250"]:::code_element
-  VERC_VER_INF_TEST_STRATEGY_TEST_F245E8 --->|implemented_by| VERCODE_REQ_EMG_292_VER_INF_TEST_STRATEGY_TEST_F245E8_STRATEGY_TEST_GO
-classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
-classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
-classDef functional_unit fill:#e3f2fd,stroke:#0d47a1,stroke-width:1px,color:#0d47a1;
-classDef actor fill:#fff8e1,stroke:#ef6c00,stroke-width:1px,color:#bf360c;
-classDef attack_vector fill:#ffebee,stroke:#b71c1c,stroke-width:1px,color:#7f0000;
-classDef referenced_element fill:#f3e5f5,stroke:#6a1b9a,stroke-width:1px,color:#4a148c;
-classDef interface fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,stroke-dasharray: 6 3,color:#1b5e20;
-classDef data_object fill:#fff3e0,stroke:#ef6c00,stroke-width:2px,stroke-dasharray: 2 2,color:#e65100;
-classDef deployment_target fill:#ede7f6,stroke:#5e35b1,stroke-width:1px,color:#4527a0;
-classDef control fill:#fce4ec,stroke:#ad1457,stroke-width:1px,color:#880e4f;
-classDef trust_boundary fill:#e0f7fa,stroke:#006064,stroke-width:2px,stroke-dasharray: 10 4,color:#004d40;
-classDef state fill:#e1f5fe,stroke:#0277bd,stroke-width:1px,color:#01579b;
-classDef event fill:#fffde7,stroke:#f9a825,stroke-width:1px,color:#f57f17;
-classDef flow fill:#ede7f6,stroke:#4527a0,stroke-width:2px,color:#311b92;
-classDef flow_step fill:#f1f8e9,stroke:#33691e,stroke-width:2px,color:#1b5e20;
-classDef requirement fill:#fffde7,stroke:#f9a825,stroke-width:1px,color:#7f6000;
-classDef verification fill:#fce4ec,stroke:#ad1457,stroke-width:1px,color:#880e4f;
-classDef runtime_element fill:#b2ebf2,stroke:#00838f,stroke-width:1px,color:#006064;
-classDef deployment_element fill:#d7ccc8,stroke:#4e342e,stroke-width:1px,color:#2f1b14;
-classDef code_element fill:#eeeeee,stroke:#616161,stroke-width:1px,color:#212121;
-classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
-----
-[[REF_REQ_REQ_EMG_293]]
-==== REQ-EMG-293
-
-When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report each strategy reference that names no record of the prefix its field takes.
-
-
-NOTE: ADR-EMG-292. <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.NewStrategyIndex lists every record and reference of the strategy documents with the prefixes the field takes (drives to VIS-, MSN-, GOAL-, OBJ-; capability to CAP-; horizon to a roadmap bucket; decision to a decision). The local pass of validate.Bundle reports strategy.reference_unknown for a wrong prefix or an ID no document of the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> defines, strategy.dependency_undeclared for an alias:: that names no declared dependency and strategy.duplicate_id for a record ID defined twice; the horizon is judged only when the roadmap has buckets. The codes are opt-in: they fire only on the strategy documents.
+NOTE: ADR-EMG-293. The strategy documents are needs, intelligence, strategy, measures, roadmap, capacity and traceLinks, each optional for every module kind and decoded strictly into the Bundle (<<REF_IDX-ENGMODEL_TERM_MODEL,model>>.NeedsDocument and the other strategy types); internal/<<REF_IDX-ENGMODEL_TERM_MODEL,model>>/schema/needs.cue, intelligence.cue, strategy.cue, measures.cue, roadmap.cue, capacity.cue and tracelinks.cue are closed definitions over the common blocks #RecordCore (id and infoClass required), #InfoClass, #Provenance, #Target, #Scope and #PeriodDate. A module of kind strategy names only the <<REF_IDX-ENGMODEL_TERM_CATALOG,catalog>>, decisions and strategy documents and has no <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> switches. The <<REF_IDX-CATALOG_AUTHORING,authoring>> contract is engineering-model.<<REF_IDX-CATALOG_AUTHORING,authoring>>.v12.
 
 
 
@@ -47061,23 +46992,29 @@ flowchart TB
   REQC_REQ_EMG_293 -->|applies_to| FU_EVT_MODEL_CHECK_REQUESTED
   FU_FLOW_MODEL_CHECK["Model Check Reports Diagnostics"]:::functional_unit
   REQC_REQ_EMG_293 -->|applies_to| FU_FLOW_MODEL_CHECK
+  FU_FU_MODEL_LOADER["Model Loader"]:::functional_unit
+  REQC_REQ_EMG_293 -->|applies_to| FU_FU_MODEL_LOADER
+  RTC_FU_MODEL_LOADER_RUNTIME["Model Loader runtime (inferred)"]:::runtime_element
+  FU_FU_MODEL_LOADER -->|runtime evidence| RTC_FU_MODEL_LOADER_RUNTIME
+  CODE_REQ_EMG_293_MODEL_DOCUMENTS_GO["model/documents.go: 63"]:::code_element
+  RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_293_MODEL_DOCUMENTS_GO
+  REQC_REQ_EMG_293 -->|code trace| CODE_REQ_EMG_293_MODEL_DOCUMENTS_GO
+  CODE_REQ_EMG_293_MODEL_LOAD_GO["model/load.go: 116, 230"]:::code_element
+  RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_293_MODEL_LOAD_GO
+  REQC_REQ_EMG_293 -->|code trace| CODE_REQ_EMG_293_MODEL_LOAD_GO
+  CODE_REQ_EMG_293_MODEL_STRATEGY_GO["model/strategy.go: 161, 179, 192, 271, 278, 311, 332, 354, 371, 393, 404, 416, 438, 465, 475, 484, 504, 517, 537, 558, 581"]:::code_element
+  RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_293_MODEL_STRATEGY_GO
+  REQC_REQ_EMG_293 -->|code trace| CODE_REQ_EMG_293_MODEL_STRATEGY_GO
   FU_FU_VALIDATION_ENGINE["Validation Engine"]:::functional_unit
   REQC_REQ_EMG_293 -->|applies_to| FU_FU_VALIDATION_ENGINE
   RTC_FU_VALIDATION_ENGINE_RUNTIME["Validation Engine runtime (inferred)"]:::runtime_element
   FU_FU_VALIDATION_ENGINE -->|runtime evidence| RTC_FU_VALIDATION_ENGINE_RUNTIME
-  CODE_REQ_EMG_293_LOCATION_GO["location.go: 64"]:::code_element
-  RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_293_LOCATION_GO
-  REQC_REQ_EMG_293 -->|code trace| CODE_REQ_EMG_293_LOCATION_GO
-  CODE_REQ_EMG_293_VALIDATE_STRATEGY_GO["validate/strategy.go: 46, 76, 95, 110, 131, 141, 149, 159, 176, 183, 191, 202, 215, 221, 233, 245, 255"]:::code_element
-  RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_293_VALIDATE_STRATEGY_GO
-  REQC_REQ_EMG_293 -->|code trace| CODE_REQ_EMG_293_VALIDATE_STRATEGY_GO
-  VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C["VER-INF-TEST-STRATEGY_TEST-B7D50C (not-run)"]:::verification
-  VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C -->|verifies| REQC_REQ_EMG_293
-  VERCODE_REQ_EMG_293_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO["strategy_test.go: 37, 56, 99, 104, 134, 143, 149, 160, 167, 196, 221, 250"]:::code_element
-  VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C --->|implemented_by| VERCODE_REQ_EMG_293_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO
+  CODE_REQ_EMG_293_REQUIRED_SWITCHES_GO["required_switches.go: 82, 89"]:::code_element
+  RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_293_REQUIRED_SWITCHES_GO
+  REQC_REQ_EMG_293 -->|code trace| CODE_REQ_EMG_293_REQUIRED_SWITCHES_GO
   VERC_VER_INF_TEST_STRATEGY_TEST_F245E8["VER-INF-TEST-STRATEGY_TEST-F245E8 (not-run)"]:::verification
   VERC_VER_INF_TEST_STRATEGY_TEST_F245E8 -->|verifies| REQC_REQ_EMG_293
-  VERCODE_REQ_EMG_293_VER_INF_TEST_STRATEGY_TEST_F245E8_STRATEGY_TEST_GO["strategy_test.go: 37, 56, 99, 104, 134, 143, 149, 160, 167, 196, 221, 250"]:::code_element
+  VERCODE_REQ_EMG_293_VER_INF_TEST_STRATEGY_TEST_F245E8_STRATEGY_TEST_GO["strategy_test.go: 56, 99, 134, 143, 160, 221, 250"]:::code_element
   VERC_VER_INF_TEST_STRATEGY_TEST_F245E8 --->|implemented_by| VERCODE_REQ_EMG_293_VER_INF_TEST_STRATEGY_TEST_F245E8_STRATEGY_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -47104,10 +47041,10 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 [[REF_REQ_REQ_EMG_294]]
 ==== REQ-EMG-294
 
-When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall resolve each strategy reference to a dependency through the publications that the dependency selects.
+When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report each strategy reference that names no record of the prefix its field takes.
 
 
-NOTE: ADR-EMG-292. A module with strategy documents resolves, as imports without a subsystem, the dependencies its references name (alias::CAP-X); a module of kind strategy resolves every dependency it declares. The composed pass reports strategy.reference_unknown for an ID the dependency does not define and strategy.reference_unpublished for one no selected publication exposes. Publications gain the strategy facet, which exposes records of the strategy documents. The atlas industries example adds the company strategy module, which composes over the portfolio and the two products.
+NOTE: ADR-EMG-293. <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.NewStrategyIndex lists every record and reference of the strategy documents with the prefixes the field takes (drives to VIS-, MSN-, GOAL-, OBJ-; capability to CAP-; horizon to a roadmap bucket; decision to a decision). The local pass of validate.Bundle reports strategy.reference_unknown for a wrong prefix or an ID no document of the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> defines, strategy.dependency_undeclared for an alias:: that names no declared dependency and strategy.duplicate_id for a record ID defined twice; the horizon is judged only when the roadmap has buckets. The codes are opt-in: they fire only on the strategy documents.
 
 
 
@@ -47124,32 +47061,24 @@ flowchart TB
   REQC_REQ_EMG_294 -->|applies_to| FU_EVT_MODEL_CHECK_REQUESTED
   FU_FLOW_MODEL_CHECK["Model Check Reports Diagnostics"]:::functional_unit
   REQC_REQ_EMG_294 -->|applies_to| FU_FLOW_MODEL_CHECK
-  FU_FU_SYSTEM_COMPOSITION["System Composition"]:::functional_unit
-  REQC_REQ_EMG_294 -->|applies_to| FU_FU_SYSTEM_COMPOSITION
-  RTC_FU_SYSTEM_COMPOSITION_RUNTIME["System Composition runtime (inferred)"]:::runtime_element
-  FU_FU_SYSTEM_COMPOSITION -->|runtime evidence| RTC_FU_SYSTEM_COMPOSITION_RUNTIME
-  CODE_REQ_EMG_294_COMPOSITION_PROCESS_GO["composition_process.go: 46, 60, 190, 205, 219"]:::code_element
-  RTC_FU_SYSTEM_COMPOSITION_RUNTIME --->|implemented_by| CODE_REQ_EMG_294_COMPOSITION_PROCESS_GO
-  REQC_REQ_EMG_294 -->|code trace| CODE_REQ_EMG_294_COMPOSITION_PROCESS_GO
   FU_FU_VALIDATION_ENGINE["Validation Engine"]:::functional_unit
   REQC_REQ_EMG_294 -->|applies_to| FU_FU_VALIDATION_ENGINE
   RTC_FU_VALIDATION_ENGINE_RUNTIME["Validation Engine runtime (inferred)"]:::runtime_element
   FU_FU_VALIDATION_ENGINE -->|runtime evidence| RTC_FU_VALIDATION_ENGINE_RUNTIME
-  CODE_REQ_EMG_294_VALIDATE_STRATEGY_GO["validate/strategy.go: 65, 76, 141, 159, 266"]:::code_element
+  CODE_REQ_EMG_294_LOCATION_GO["location.go: 64"]:::code_element
+  RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_294_LOCATION_GO
+  REQC_REQ_EMG_294 -->|code trace| CODE_REQ_EMG_294_LOCATION_GO
+  CODE_REQ_EMG_294_VALIDATE_STRATEGY_GO["validate/strategy.go: 46, 76, 95, 110, 131, 141, 149, 159, 176, 183, 191, 202, 215, 221, 233, 245, 255"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_294_VALIDATE_STRATEGY_GO
   REQC_REQ_EMG_294 -->|code trace| CODE_REQ_EMG_294_VALIDATE_STRATEGY_GO
-  VERC_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E["VER-INF-INTEGRATION-EXAMPLES_COMPANY_TEST-31D77E (not-run)"]:::verification
-  VERC_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E -->|verifies| REQC_REQ_EMG_294
-  VERCODE_REQ_EMG_294_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E_EXAMPLES_COMPANY_TEST_GO["examples_company_test.go: 21, 223"]:::code_element
-  VERC_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E --->|implemented_by| VERCODE_REQ_EMG_294_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E_EXAMPLES_COMPANY_TEST_GO
-  VERC_VER_INF_TEST_COMPOSITION_STRATEGY_TEST_62B43E["VER-INF-TEST-COMPOSITION_STRATEGY_TEST-62B43E (not-run)"]:::verification
-  VERC_VER_INF_TEST_COMPOSITION_STRATEGY_TEST_62B43E -->|verifies| REQC_REQ_EMG_294
-  VERCODE_REQ_EMG_294_VER_INF_TEST_COMPOSITION_STRATEGY_TEST_62B43E_COMPOSITION_STRATEGY_TEST_GO["composition_strategy_test.go: 50, 83"]:::code_element
-  VERC_VER_INF_TEST_COMPOSITION_STRATEGY_TEST_62B43E --->|implemented_by| VERCODE_REQ_EMG_294_VER_INF_TEST_COMPOSITION_STRATEGY_TEST_62B43E_COMPOSITION_STRATEGY_TEST_GO
   VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C["VER-INF-TEST-STRATEGY_TEST-B7D50C (not-run)"]:::verification
   VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C -->|verifies| REQC_REQ_EMG_294
-  VERCODE_REQ_EMG_294_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO["strategy_test.go: 37, 104, 134, 149, 167, 196"]:::code_element
+  VERCODE_REQ_EMG_294_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO["strategy_test.go: 37, 56, 99, 104, 134, 143, 149, 160, 167, 196, 221, 250"]:::code_element
   VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C --->|implemented_by| VERCODE_REQ_EMG_294_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO
+  VERC_VER_INF_TEST_STRATEGY_TEST_F245E8["VER-INF-TEST-STRATEGY_TEST-F245E8 (not-run)"]:::verification
+  VERC_VER_INF_TEST_STRATEGY_TEST_F245E8 -->|verifies| REQC_REQ_EMG_294
+  VERCODE_REQ_EMG_294_VER_INF_TEST_STRATEGY_TEST_F245E8_STRATEGY_TEST_GO["strategy_test.go: 37, 56, 99, 104, 134, 143, 149, 160, 167, 196, 221, 250"]:::code_element
+  VERC_VER_INF_TEST_STRATEGY_TEST_F245E8 --->|implemented_by| VERCODE_REQ_EMG_294_VER_INF_TEST_STRATEGY_TEST_F245E8_STRATEGY_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
 classDef functional_unit fill:#e3f2fd,stroke:#0d47a1,stroke-width:1px,color:#0d47a1;
@@ -47175,10 +47104,10 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 [[REF_REQ_REQ_EMG_295]]
 ==== REQ-EMG-295
 
-When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report each stable ID whose prefix the prefix registry gives to another document or reserves.
+When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall resolve each strategy reference to a dependency through the publications that the dependency selects.
 
 
-NOTE: ADR-EMG-292. The prefix registry (<<REF_IDX-ENGMODEL_TERM_MODEL,model>>.StrategyPrefixes, the <<REF_IDX-CATALOG_AUTHORING,authoring>> contract stableIdentifiers.registry) gives each strategy record kind its prefix and the documents that may define it, and reserves NSET-, MIS-, CRD-, CMP-, CMO-, TEC-, OPP-, THEME-, PRIN-, POL-, INT- and WS- for planned records. The prefixes of other documents (PH-, ROLE-, ASM-) are not taken: strategy phases are CPH-, assessments ASMT-. <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.prefix_reserved can fire on an existing <<REF_IDX-ENGMODEL_TERM_MODEL,model>>, so it enters the rollout table at warn (v0.17).
+NOTE: ADR-EMG-293. A module with strategy documents resolves, as imports without a subsystem, the dependencies its references name (alias::CAP-X); a module of kind strategy resolves every dependency it declares. The composed pass reports strategy.reference_unknown for an ID the dependency does not define and strategy.reference_unpublished for one no selected publication exposes. Publications gain the strategy facet, which exposes records of the strategy documents. The atlas industries example adds the company strategy module, which composes over the portfolio and the two products.
 
 
 
@@ -47195,31 +47124,32 @@ flowchart TB
   REQC_REQ_EMG_295 -->|applies_to| FU_EVT_MODEL_CHECK_REQUESTED
   FU_FLOW_MODEL_CHECK["Model Check Reports Diagnostics"]:::functional_unit
   REQC_REQ_EMG_295 -->|applies_to| FU_FLOW_MODEL_CHECK
-  FU_FU_MODEL_LOADER["Model Loader"]:::functional_unit
-  REQC_REQ_EMG_295 -->|applies_to| FU_FU_MODEL_LOADER
-  RTC_FU_MODEL_LOADER_RUNTIME["Model Loader runtime (inferred)"]:::runtime_element
-  FU_FU_MODEL_LOADER -->|runtime evidence| RTC_FU_MODEL_LOADER_RUNTIME
-  CODE_REQ_EMG_295_MODEL_AUTHORING_GO["model/authoring.go: 369"]:::code_element
-  RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_295_MODEL_AUTHORING_GO
-  REQC_REQ_EMG_295 -->|code trace| CODE_REQ_EMG_295_MODEL_AUTHORING_GO
-  CODE_REQ_EMG_295_MODEL_STRATEGY_GO["model/strategy.go: 34, 40, 78, 89, 101"]:::code_element
-  RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_295_MODEL_STRATEGY_GO
-  REQC_REQ_EMG_295 -->|code trace| CODE_REQ_EMG_295_MODEL_STRATEGY_GO
+  FU_FU_SYSTEM_COMPOSITION["System Composition"]:::functional_unit
+  REQC_REQ_EMG_295 -->|applies_to| FU_FU_SYSTEM_COMPOSITION
+  RTC_FU_SYSTEM_COMPOSITION_RUNTIME["System Composition runtime (inferred)"]:::runtime_element
+  FU_FU_SYSTEM_COMPOSITION -->|runtime evidence| RTC_FU_SYSTEM_COMPOSITION_RUNTIME
+  CODE_REQ_EMG_295_COMPOSITION_PROCESS_GO["composition_process.go: 46, 60, 190, 205, 219"]:::code_element
+  RTC_FU_SYSTEM_COMPOSITION_RUNTIME --->|implemented_by| CODE_REQ_EMG_295_COMPOSITION_PROCESS_GO
+  REQC_REQ_EMG_295 -->|code trace| CODE_REQ_EMG_295_COMPOSITION_PROCESS_GO
   FU_FU_VALIDATION_ENGINE["Validation Engine"]:::functional_unit
   REQC_REQ_EMG_295 -->|applies_to| FU_FU_VALIDATION_ENGINE
   RTC_FU_VALIDATION_ENGINE_RUNTIME["Validation Engine runtime (inferred)"]:::runtime_element
   FU_FU_VALIDATION_ENGINE -->|runtime evidence| RTC_FU_VALIDATION_ENGINE_RUNTIME
-  CODE_REQ_EMG_295_STRATEGY_RULES_GO["strategy_rules.go: 223, 233, 245, 261"]:::code_element
-  RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_295_STRATEGY_RULES_GO
-  REQC_REQ_EMG_295 -->|code trace| CODE_REQ_EMG_295_STRATEGY_RULES_GO
+  CODE_REQ_EMG_295_VALIDATE_STRATEGY_GO["validate/strategy.go: 65, 76, 141, 159, 266"]:::code_element
+  RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_295_VALIDATE_STRATEGY_GO
+  REQC_REQ_EMG_295 -->|code trace| CODE_REQ_EMG_295_VALIDATE_STRATEGY_GO
+  VERC_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E["VER-INF-INTEGRATION-EXAMPLES_COMPANY_TEST-31D77E (not-run)"]:::verification
+  VERC_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E -->|verifies| REQC_REQ_EMG_295
+  VERCODE_REQ_EMG_295_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E_EXAMPLES_COMPANY_TEST_GO["examples_company_test.go: 21, 223"]:::code_element
+  VERC_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E --->|implemented_by| VERCODE_REQ_EMG_295_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E_EXAMPLES_COMPANY_TEST_GO
+  VERC_VER_INF_TEST_COMPOSITION_STRATEGY_TEST_62B43E["VER-INF-TEST-COMPOSITION_STRATEGY_TEST-62B43E (not-run)"]:::verification
+  VERC_VER_INF_TEST_COMPOSITION_STRATEGY_TEST_62B43E -->|verifies| REQC_REQ_EMG_295
+  VERCODE_REQ_EMG_295_VER_INF_TEST_COMPOSITION_STRATEGY_TEST_62B43E_COMPOSITION_STRATEGY_TEST_GO["composition_strategy_test.go: 50, 83"]:::code_element
+  VERC_VER_INF_TEST_COMPOSITION_STRATEGY_TEST_62B43E --->|implemented_by| VERCODE_REQ_EMG_295_VER_INF_TEST_COMPOSITION_STRATEGY_TEST_62B43E_COMPOSITION_STRATEGY_TEST_GO
   VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C["VER-INF-TEST-STRATEGY_TEST-B7D50C (not-run)"]:::verification
   VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C -->|verifies| REQC_REQ_EMG_295
-  VERCODE_REQ_EMG_295_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO["strategy_test.go: 37, 56, 99, 104, 134, 143, 149, 160, 167, 196, 221, 250"]:::code_element
+  VERCODE_REQ_EMG_295_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO["strategy_test.go: 37, 104, 134, 149, 167, 196"]:::code_element
   VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C --->|implemented_by| VERCODE_REQ_EMG_295_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO
-  VERC_VER_INF_TEST_STRATEGY_TEST_F245E8["VER-INF-TEST-STRATEGY_TEST-F245E8 (not-run)"]:::verification
-  VERC_VER_INF_TEST_STRATEGY_TEST_F245E8 -->|verifies| REQC_REQ_EMG_295
-  VERCODE_REQ_EMG_295_VER_INF_TEST_STRATEGY_TEST_F245E8_STRATEGY_TEST_GO["strategy_test.go: 37, 56, 99, 104, 134, 143, 149, 160, 167, 196, 221, 250"]:::code_element
-  VERC_VER_INF_TEST_STRATEGY_TEST_F245E8 --->|implemented_by| VERCODE_REQ_EMG_295_VER_INF_TEST_STRATEGY_TEST_F245E8_STRATEGY_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
 classDef functional_unit fill:#e3f2fd,stroke:#0d47a1,stroke-width:1px,color:#0d47a1;
@@ -47245,10 +47175,10 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 [[REF_REQ_REQ_EMG_296]]
 ==== REQ-EMG-296
 
-When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report each trace link whose type, version pin or review record is not consistent.
+When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report each stable ID whose prefix the prefix registry gives to another document or reserves.
 
 
-NOTE: ADR-EMG-292. A trace link (LNK-) joins a record to an entity of the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> or to a dependency (alias::CAP-X) by a type. delivers joins an initiative or bet to a capability and providedBy a need to a capability (strategy.link_type_mismatch); a link to a dependency is pinned to the dependency version (strategy.link_version_mismatch); an <<REF_IDX-CATALOG_ACCEPTED_LINK,accepted link>> records reviewedBy (an <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> or stakeholder of the <<REF_IDX-ENGMODEL_TERM_MODEL,model>>) and reviewedOn (strategy.link_review_unrecorded); a <<REF_IDX-CATALOG_CLAIMED_LINK,claimed link>> is strategy.link_claimed_only, a warning. The rules mirror those of the <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> links.
+NOTE: ADR-EMG-293. The prefix registry (<<REF_IDX-ENGMODEL_TERM_MODEL,model>>.StrategyPrefixes, the <<REF_IDX-CATALOG_AUTHORING,authoring>> contract stableIdentifiers.registry) gives each strategy record kind its prefix and the documents that may define it, and reserves NSET-, MIS-, CRD-, CMP-, CMO-, TEC-, OPP-, THEME-, PRIN-, POL-, INT- and WS- for planned records. The prefixes of other documents (PH-, ROLE-, ASM-) are not taken: strategy phases are CPH-, assessments ASMT-. <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.prefix_reserved can fire on an existing <<REF_IDX-ENGMODEL_TERM_MODEL,model>>, so it enters the rollout table at warn (v0.17).
 
 
 
@@ -47265,20 +47195,31 @@ flowchart TB
   REQC_REQ_EMG_296 -->|applies_to| FU_EVT_MODEL_CHECK_REQUESTED
   FU_FLOW_MODEL_CHECK["Model Check Reports Diagnostics"]:::functional_unit
   REQC_REQ_EMG_296 -->|applies_to| FU_FLOW_MODEL_CHECK
+  FU_FU_MODEL_LOADER["Model Loader"]:::functional_unit
+  REQC_REQ_EMG_296 -->|applies_to| FU_FU_MODEL_LOADER
+  RTC_FU_MODEL_LOADER_RUNTIME["Model Loader runtime (inferred)"]:::runtime_element
+  FU_FU_MODEL_LOADER -->|runtime evidence| RTC_FU_MODEL_LOADER_RUNTIME
+  CODE_REQ_EMG_296_MODEL_AUTHORING_GO["model/authoring.go: 369"]:::code_element
+  RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_296_MODEL_AUTHORING_GO
+  REQC_REQ_EMG_296 -->|code trace| CODE_REQ_EMG_296_MODEL_AUTHORING_GO
+  CODE_REQ_EMG_296_MODEL_STRATEGY_GO["model/strategy.go: 34, 40, 78, 89, 101"]:::code_element
+  RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_296_MODEL_STRATEGY_GO
+  REQC_REQ_EMG_296 -->|code trace| CODE_REQ_EMG_296_MODEL_STRATEGY_GO
   FU_FU_VALIDATION_ENGINE["Validation Engine"]:::functional_unit
   REQC_REQ_EMG_296 -->|applies_to| FU_FU_VALIDATION_ENGINE
   RTC_FU_VALIDATION_ENGINE_RUNTIME["Validation Engine runtime (inferred)"]:::runtime_element
   FU_FU_VALIDATION_ENGINE -->|runtime evidence| RTC_FU_VALIDATION_ENGINE_RUNTIME
-  CODE_REQ_EMG_296_STRATEGY_RULES_GO["strategy_rules.go: 29, 48, 63, 80"]:::code_element
+  CODE_REQ_EMG_296_STRATEGY_RULES_GO["strategy_rules.go: 223, 233, 245, 261"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_296_STRATEGY_RULES_GO
   REQC_REQ_EMG_296 -->|code trace| CODE_REQ_EMG_296_STRATEGY_RULES_GO
-  CODE_REQ_EMG_296_VALIDATE_STRATEGY_GO["validate/strategy.go: 46, 122"]:::code_element
-  RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_296_VALIDATE_STRATEGY_GO
-  REQC_REQ_EMG_296 -->|code trace| CODE_REQ_EMG_296_VALIDATE_STRATEGY_GO
   VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C["VER-INF-TEST-STRATEGY_TEST-B7D50C (not-run)"]:::verification
   VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C -->|verifies| REQC_REQ_EMG_296
-  VERCODE_REQ_EMG_296_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO["strategy_test.go: 37, 104, 134, 149, 167, 196"]:::code_element
+  VERCODE_REQ_EMG_296_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO["strategy_test.go: 37, 56, 99, 104, 134, 143, 149, 160, 167, 196, 221, 250"]:::code_element
   VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C --->|implemented_by| VERCODE_REQ_EMG_296_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO
+  VERC_VER_INF_TEST_STRATEGY_TEST_F245E8["VER-INF-TEST-STRATEGY_TEST-F245E8 (not-run)"]:::verification
+  VERC_VER_INF_TEST_STRATEGY_TEST_F245E8 -->|verifies| REQC_REQ_EMG_296
+  VERCODE_REQ_EMG_296_VER_INF_TEST_STRATEGY_TEST_F245E8_STRATEGY_TEST_GO["strategy_test.go: 37, 56, 99, 104, 134, 143, 149, 160, 167, 196, 221, 250"]:::code_element
+  VERC_VER_INF_TEST_STRATEGY_TEST_F245E8 --->|implemented_by| VERCODE_REQ_EMG_296_VER_INF_TEST_STRATEGY_TEST_F245E8_STRATEGY_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
 classDef functional_unit fill:#e3f2fd,stroke:#0d47a1,stroke-width:1px,color:#0d47a1;
@@ -47304,10 +47245,10 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 [[REF_REQ_REQ_EMG_297]]
 ==== REQ-EMG-297
 
-When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall warn about each strategy statement that does not start with a verb or that reverses its means-end link.
+When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report each trace link whose type, version pin or review record is not consistent.
 
 
-NOTE: ADR-EMG-292. statement.verb_first is a heuristic (validate.VerbFirst): the statement of a vision, mission, goal or objective, and the title of an initiative, bet, work package or hand-off, starts with a word that is no determiner, number, gerund, past form or plural. coherence.means_end: a goal or objective drives a record that is not broader on the ladder (vision and mission 1, goal 2, objective 3) or says the same. Both are warnings.
+NOTE: ADR-EMG-293. A trace link (LNK-) joins a record to an entity of the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> or to a dependency (alias::CAP-X) by a type. delivers joins an initiative or bet to a capability and providedBy a need to a capability (strategy.link_type_mismatch); a link to a dependency is pinned to the dependency version (strategy.link_version_mismatch); an <<REF_IDX-CATALOG_ACCEPTED_LINK,accepted link>> records reviewedBy (an <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> or stakeholder of the <<REF_IDX-ENGMODEL_TERM_MODEL,model>>) and reviewedOn (strategy.link_review_unrecorded); a <<REF_IDX-CATALOG_CLAIMED_LINK,claimed link>> is strategy.link_claimed_only, a warning. The rules mirror those of the <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> links.
 
 
 
@@ -47328,7 +47269,7 @@ flowchart TB
   REQC_REQ_EMG_297 -->|applies_to| FU_FU_VALIDATION_ENGINE
   RTC_FU_VALIDATION_ENGINE_RUNTIME["Validation Engine runtime (inferred)"]:::runtime_element
   FU_FU_VALIDATION_ENGINE -->|runtime evidence| RTC_FU_VALIDATION_ENGINE_RUNTIME
-  CODE_REQ_EMG_297_STRATEGY_RULES_GO["strategy_rules.go: 106, 122, 141, 156, 165, 171, 188, 203, 214"]:::code_element
+  CODE_REQ_EMG_297_STRATEGY_RULES_GO["strategy_rules.go: 29, 48, 63, 80"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_297_STRATEGY_RULES_GO
   REQC_REQ_EMG_297 -->|code trace| CODE_REQ_EMG_297_STRATEGY_RULES_GO
   CODE_REQ_EMG_297_VALIDATE_STRATEGY_GO["validate/strategy.go: 46, 122"]:::code_element
@@ -47363,10 +47304,10 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 [[REF_REQ_REQ_EMG_298]]
 ==== REQ-EMG-298
 
-When <<REF_IDX-CATALOG_EVT_MCP_TOOL_CALL_RECEIVED,mcp tool call is received>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall return each strategy record as an entity of its kind and each trace link as an edge of its type.
+When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall warn about each strategy statement that does not start with a verb or that reverses its means-end link.
 
 
-NOTE: ADR-EMG-292. BuildEntityIndex reads the strategy documents with their own kinds (a needs stakeholder is stakeholder, not naf_stakeholder), keeps acceptance criteria as fields and adds each trace link as an edge of type trace_link whose via is the link type, also to a dependency capability. graph.search lists the records as nodes and the trace links and record references as edges; <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.entity and <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.list return a record by ID and kind.
+NOTE: ADR-EMG-293. statement.verb_first is a heuristic (validate.VerbFirst): the statement of a vision, mission, goal or objective, and the title of an initiative, bet, work package or hand-off, starts with a word that is no determiner, number, gerund, past form or plural. coherence.means_end: a goal or objective drives a record that is not broader on the ladder (vision and mission 1, goal 2, objective 3) or says the same. Both are warnings.
 
 
 
@@ -47379,36 +47320,95 @@ What this diagram shows: this requirement-to-unit mapping extended with inferred
 %%{init: {"flowchart": {"nodeSpacing": 70, "rankSpacing": 100}}}%%
 flowchart TB
   REQC_REQ_EMG_298["REQ-EMG-298"]:::requirement
+  FU_EVT_MODEL_CHECK_REQUESTED["Model Check Requested"]:::functional_unit
+  REQC_REQ_EMG_298 -->|applies_to| FU_EVT_MODEL_CHECK_REQUESTED
+  FU_FLOW_MODEL_CHECK["Model Check Reports Diagnostics"]:::functional_unit
+  REQC_REQ_EMG_298 -->|applies_to| FU_FLOW_MODEL_CHECK
+  FU_FU_VALIDATION_ENGINE["Validation Engine"]:::functional_unit
+  REQC_REQ_EMG_298 -->|applies_to| FU_FU_VALIDATION_ENGINE
+  RTC_FU_VALIDATION_ENGINE_RUNTIME["Validation Engine runtime (inferred)"]:::runtime_element
+  FU_FU_VALIDATION_ENGINE -->|runtime evidence| RTC_FU_VALIDATION_ENGINE_RUNTIME
+  CODE_REQ_EMG_298_STRATEGY_RULES_GO["strategy_rules.go: 106, 122, 141, 156, 165, 171, 188, 203, 214"]:::code_element
+  RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_298_STRATEGY_RULES_GO
+  REQC_REQ_EMG_298 -->|code trace| CODE_REQ_EMG_298_STRATEGY_RULES_GO
+  CODE_REQ_EMG_298_VALIDATE_STRATEGY_GO["validate/strategy.go: 46, 122"]:::code_element
+  RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_298_VALIDATE_STRATEGY_GO
+  REQC_REQ_EMG_298 -->|code trace| CODE_REQ_EMG_298_VALIDATE_STRATEGY_GO
+  VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C["VER-INF-TEST-STRATEGY_TEST-B7D50C (not-run)"]:::verification
+  VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C -->|verifies| REQC_REQ_EMG_298
+  VERCODE_REQ_EMG_298_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO["strategy_test.go: 37, 104, 134, 149, 167, 196"]:::code_element
+  VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C --->|implemented_by| VERCODE_REQ_EMG_298_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO
+classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
+classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
+classDef functional_unit fill:#e3f2fd,stroke:#0d47a1,stroke-width:1px,color:#0d47a1;
+classDef actor fill:#fff8e1,stroke:#ef6c00,stroke-width:1px,color:#bf360c;
+classDef attack_vector fill:#ffebee,stroke:#b71c1c,stroke-width:1px,color:#7f0000;
+classDef referenced_element fill:#f3e5f5,stroke:#6a1b9a,stroke-width:1px,color:#4a148c;
+classDef interface fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,stroke-dasharray: 6 3,color:#1b5e20;
+classDef data_object fill:#fff3e0,stroke:#ef6c00,stroke-width:2px,stroke-dasharray: 2 2,color:#e65100;
+classDef deployment_target fill:#ede7f6,stroke:#5e35b1,stroke-width:1px,color:#4527a0;
+classDef control fill:#fce4ec,stroke:#ad1457,stroke-width:1px,color:#880e4f;
+classDef trust_boundary fill:#e0f7fa,stroke:#006064,stroke-width:2px,stroke-dasharray: 10 4,color:#004d40;
+classDef state fill:#e1f5fe,stroke:#0277bd,stroke-width:1px,color:#01579b;
+classDef event fill:#fffde7,stroke:#f9a825,stroke-width:1px,color:#f57f17;
+classDef flow fill:#ede7f6,stroke:#4527a0,stroke-width:2px,color:#311b92;
+classDef flow_step fill:#f1f8e9,stroke:#33691e,stroke-width:2px,color:#1b5e20;
+classDef requirement fill:#fffde7,stroke:#f9a825,stroke-width:1px,color:#7f6000;
+classDef verification fill:#fce4ec,stroke:#ad1457,stroke-width:1px,color:#880e4f;
+classDef runtime_element fill:#b2ebf2,stroke:#00838f,stroke-width:1px,color:#006064;
+classDef deployment_element fill:#d7ccc8,stroke:#4e342e,stroke-width:1px,color:#2f1b14;
+classDef code_element fill:#eeeeee,stroke:#616161,stroke-width:1px,color:#212121;
+classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
+----
+[[REF_REQ_REQ_EMG_299]]
+==== REQ-EMG-299
+
+When <<REF_IDX-CATALOG_EVT_MCP_TOOL_CALL_RECEIVED,mcp tool call is received>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall return each strategy record as an entity of its kind and each trace link as an edge of its type.
+
+
+NOTE: ADR-EMG-293. BuildEntityIndex reads the strategy documents with their own kinds (a needs stakeholder is stakeholder, not naf_stakeholder), keeps acceptance criteria as fields and adds each trace link as an edge of type trace_link whose via is the link type, also to a dependency capability. graph.search lists the records as nodes and the trace links and record references as edges; <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.entity and <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.list return a record by ID and kind.
+
+
+
+===== Requirement-to-Unit-to-Evidence Coverage
+
+What this diagram shows: this requirement-to-unit mapping extended with inferred runtime/code plus verification evidence attached to each requirement and unit.
+
+[source,mermaid]
+----
+%%{init: {"flowchart": {"nodeSpacing": 70, "rankSpacing": 100}}}%%
+flowchart TB
+  REQC_REQ_EMG_299["REQ-EMG-299"]:::requirement
   FU_EVT_MCP_TOOL_CALL_RECEIVED["MCP Tool Call Received"]:::functional_unit
-  REQC_REQ_EMG_298 -->|applies_to| FU_EVT_MCP_TOOL_CALL_RECEIVED
+  REQC_REQ_EMG_299 -->|applies_to| FU_EVT_MCP_TOOL_CALL_RECEIVED
   FU_FLOW_MCP_TOOL_CALL["MCP Tool Call Answers from the Model on Disk"]:::functional_unit
-  REQC_REQ_EMG_298 -->|applies_to| FU_FLOW_MCP_TOOL_CALL
+  REQC_REQ_EMG_299 -->|applies_to| FU_FLOW_MCP_TOOL_CALL
   FU_FU_MCP_SERVER["MCP Server"]:::functional_unit
-  REQC_REQ_EMG_298 -->|applies_to| FU_FU_MCP_SERVER
+  REQC_REQ_EMG_299 -->|applies_to| FU_FU_MCP_SERVER
   RTC_FU_MCP_SERVER_RUNTIME["MCP Server runtime (inferred)"]:::runtime_element
   FU_FU_MCP_SERVER -->|runtime evidence| RTC_FU_MCP_SERVER_RUNTIME
-  CODE_REQ_EMG_298_STRATEGY_GRAPH_GO["strategy_graph.go: 17, 31, 44, 57"]:::code_element
-  RTC_FU_MCP_SERVER_RUNTIME --->|implemented_by| CODE_REQ_EMG_298_STRATEGY_GRAPH_GO
-  REQC_REQ_EMG_298 -->|code trace| CODE_REQ_EMG_298_STRATEGY_GRAPH_GO
+  CODE_REQ_EMG_299_STRATEGY_GRAPH_GO["strategy_graph.go: 17, 31, 44, 57"]:::code_element
+  RTC_FU_MCP_SERVER_RUNTIME --->|implemented_by| CODE_REQ_EMG_299_STRATEGY_GRAPH_GO
+  REQC_REQ_EMG_299 -->|code trace| CODE_REQ_EMG_299_STRATEGY_GRAPH_GO
   FU_FU_MODEL_LOADER["Model Loader"]:::functional_unit
-  REQC_REQ_EMG_298 -->|applies_to| FU_FU_MODEL_LOADER
+  REQC_REQ_EMG_299 -->|applies_to| FU_FU_MODEL_LOADER
   RTC_FU_MODEL_LOADER_RUNTIME["Model Loader runtime (inferred)"]:::runtime_element
   FU_FU_MODEL_LOADER -->|runtime evidence| RTC_FU_MODEL_LOADER_RUNTIME
-  CODE_REQ_EMG_298_ENTITIES_GO["entities.go: 166, 180, 459"]:::code_element
-  RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_298_ENTITIES_GO
-  REQC_REQ_EMG_298 -->|code trace| CODE_REQ_EMG_298_ENTITIES_GO
+  CODE_REQ_EMG_299_ENTITIES_GO["entities.go: 166, 180, 459"]:::code_element
+  RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_299_ENTITIES_GO
+  REQC_REQ_EMG_299 -->|code trace| CODE_REQ_EMG_299_ENTITIES_GO
   VERC_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E["VER-INF-INTEGRATION-EXAMPLES_COMPANY_TEST-31D77E (not-run)"]:::verification
-  VERC_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E -->|verifies| REQC_REQ_EMG_298
-  VERCODE_REQ_EMG_298_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E_EXAMPLES_COMPANY_TEST_GO["examples_company_test.go: 21, 223"]:::code_element
-  VERC_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E --->|implemented_by| VERCODE_REQ_EMG_298_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E_EXAMPLES_COMPANY_TEST_GO
+  VERC_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E -->|verifies| REQC_REQ_EMG_299
+  VERCODE_REQ_EMG_299_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E_EXAMPLES_COMPANY_TEST_GO["examples_company_test.go: 21, 223"]:::code_element
+  VERC_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E --->|implemented_by| VERCODE_REQ_EMG_299_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E_EXAMPLES_COMPANY_TEST_GO
   VERC_VER_INF_TEST_STRATEGY_GRAPH_TEST_C9E27C["VER-INF-TEST-STRATEGY_GRAPH_TEST-C9E27C (not-run)"]:::verification
-  VERC_VER_INF_TEST_STRATEGY_GRAPH_TEST_C9E27C -->|verifies| REQC_REQ_EMG_298
-  VERCODE_REQ_EMG_298_VER_INF_TEST_STRATEGY_GRAPH_TEST_C9E27C_STRATEGY_GRAPH_TEST_GO["strategy_graph_test.go: 16"]:::code_element
-  VERC_VER_INF_TEST_STRATEGY_GRAPH_TEST_C9E27C --->|implemented_by| VERCODE_REQ_EMG_298_VER_INF_TEST_STRATEGY_GRAPH_TEST_C9E27C_STRATEGY_GRAPH_TEST_GO
+  VERC_VER_INF_TEST_STRATEGY_GRAPH_TEST_C9E27C -->|verifies| REQC_REQ_EMG_299
+  VERCODE_REQ_EMG_299_VER_INF_TEST_STRATEGY_GRAPH_TEST_C9E27C_STRATEGY_GRAPH_TEST_GO["strategy_graph_test.go: 16"]:::code_element
+  VERC_VER_INF_TEST_STRATEGY_GRAPH_TEST_C9E27C --->|implemented_by| VERCODE_REQ_EMG_299_VER_INF_TEST_STRATEGY_GRAPH_TEST_C9E27C_STRATEGY_GRAPH_TEST_GO
   VERC_VER_INF_TEST_STRATEGY_TEST_F245E8["VER-INF-TEST-STRATEGY_TEST-F245E8 (not-run)"]:::verification
-  VERC_VER_INF_TEST_STRATEGY_TEST_F245E8 -->|verifies| REQC_REQ_EMG_298
-  VERCODE_REQ_EMG_298_VER_INF_TEST_STRATEGY_TEST_F245E8_STRATEGY_TEST_GO["strategy_test.go: 56, 99, 134, 143, 160, 221, 250"]:::code_element
-  VERC_VER_INF_TEST_STRATEGY_TEST_F245E8 --->|implemented_by| VERCODE_REQ_EMG_298_VER_INF_TEST_STRATEGY_TEST_F245E8_STRATEGY_TEST_GO
+  VERC_VER_INF_TEST_STRATEGY_TEST_F245E8 -->|verifies| REQC_REQ_EMG_299
+  VERCODE_REQ_EMG_299_VER_INF_TEST_STRATEGY_TEST_F245E8_STRATEGY_TEST_GO["strategy_test.go: 56, 99, 134, 143, 160, 221, 250"]:::code_element
+  VERC_VER_INF_TEST_STRATEGY_TEST_F245E8 --->|implemented_by| VERCODE_REQ_EMG_299_VER_INF_TEST_STRATEGY_TEST_F245E8_STRATEGY_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
 classDef functional_unit fill:#e3f2fd,stroke:#0d47a1,stroke-width:1px,color:#0d47a1;
@@ -47546,7 +47546,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |ID |<<REF_IDX-VER_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E,VER-INF-INTEGRATION-EXAMPLES_COMPANY_TEST-31D77E>>
 |Kind |integration
 |Status |not-run
-|Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_050,REQ-EMG-050>>, <<REF_IDX-REQ_REQ_EMG_097,REQ-EMG-097>>, <<REF_IDX-REQ_REQ_EMG_294,REQ-EMG-294>>, <<REF_IDX-REQ_REQ_EMG_298,REQ-EMG-298>>
+|Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_050,REQ-EMG-050>>, <<REF_IDX-REQ_REQ_EMG_097,REQ-EMG-097>>, <<REF_IDX-REQ_REQ_EMG_295,REQ-EMG-295>>, <<REF_IDX-REQ_REQ_EMG_299,REQ-EMG-299>>
 |Test Code Elements |examples_company_test.go:21, 223
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_EXAMPLE_VALIDATION_REQUESTED,EVT-EXAMPLE-VALIDATION-REQUESTED>>, <<REF_IDX-CATALOG_EVT_GENERATION_RUN_REQUESTED,EVT-GENERATION-RUN-REQUESTED>>, <<REF_IDX-CATALOG_EVT_MCP_TOOL_CALL_RECEIVED,EVT-MCP-TOOL-CALL-RECEIVED>>, <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-FLOW_FLOW_EXAMPLE_VALIDATION,FLOW-EXAMPLE-VALIDATION>>, <<REF_IDX-FLOW_FLOW_MCP_TOOL_CALL,FLOW-MCP-TOOL-CALL>>, <<REF_IDX-FLOW_FLOW_MODEL_CHANGE_TO_VERIFIED_ARTIFACTS,FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-CATALOG_FU_ALLOCATION_TRACE,FU-ALLOCATION-TRACE>>, <<REF_IDX-CATALOG_FU_ASCIIDOC_GENERATOR,FU-ASCIIDOC-GENERATOR>>, <<REF_IDX-CATALOG_FU_GEMARA_EXPORTER,FU-GEMARA-EXPORTER>>, <<REF_IDX-CATALOG_FU_MCP_SERVER,FU-MCP-SERVER>>, <<REF_IDX-CATALOG_FU_MODEL_LOADER,FU-MODEL-LOADER>>, <<REF_IDX-CATALOG_FU_OSCAL_EXPORTER,FU-OSCAL-EXPORTER>>, <<REF_IDX-CATALOG_FU_SYSML_EXPORTER,FU-SYSML-EXPORTER>>, <<REF_IDX-CATALOG_FU_SYSTEM_COMPOSITION,FU-SYSTEM-COMPOSITION>>, <<REF_IDX-CATALOG_FU_VALIDATION_ENGINE,FU-VALIDATION-ENGINE>>
 |Result Summary |not-run:4
@@ -49166,7 +49166,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |ID |<<REF_IDX-VER_VER_INF_TEST_COMPOSITION_STRATEGY_TEST_62B43E,VER-INF-TEST-COMPOSITION_STRATEGY_TEST-62B43E>>
 |Kind |test
 |Status |not-run
-|Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_294,REQ-EMG-294>>
+|Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_295,REQ-EMG-295>>
 |Test Code Elements |composition_strategy_test.go:50, 83
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-CATALOG_FU_SYSTEM_COMPOSITION,FU-SYSTEM-COMPOSITION>>, <<REF_IDX-CATALOG_FU_VALIDATION_ENGINE,FU-VALIDATION-ENGINE>>
 |Result Summary |not-run:1
@@ -52866,7 +52866,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |ID |<<REF_IDX-VER_VER_INF_TEST_STRATEGY_GRAPH_TEST_C9E27C,VER-INF-TEST-STRATEGY_GRAPH_TEST-C9E27C>>
 |Kind |test
 |Status |not-run
-|Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_298,REQ-EMG-298>>
+|Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_299,REQ-EMG-299>>
 |Test Code Elements |strategy_graph_test.go:16
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_MCP_TOOL_CALL_RECEIVED,EVT-MCP-TOOL-CALL-RECEIVED>>, <<REF_IDX-FLOW_FLOW_MCP_TOOL_CALL,FLOW-MCP-TOOL-CALL>>, <<REF_IDX-CATALOG_FU_MCP_SERVER,FU-MCP-SERVER>>, <<REF_IDX-CATALOG_FU_MODEL_LOADER,FU-MODEL-LOADER>>
 |Result Summary |not-run:1
@@ -52886,7 +52886,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |ID |<<REF_IDX-VER_VER_INF_TEST_STRATEGY_TEST_B7D50C,VER-INF-TEST-STRATEGY_TEST-B7D50C>>
 |Kind |test
 |Status |not-run
-|Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_293,REQ-EMG-293>>, <<REF_IDX-REQ_REQ_EMG_294,REQ-EMG-294>>, <<REF_IDX-REQ_REQ_EMG_295,REQ-EMG-295>>, <<REF_IDX-REQ_REQ_EMG_296,REQ-EMG-296>>, <<REF_IDX-REQ_REQ_EMG_297,REQ-EMG-297>>
+|Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_294,REQ-EMG-294>>, <<REF_IDX-REQ_REQ_EMG_295,REQ-EMG-295>>, <<REF_IDX-REQ_REQ_EMG_296,REQ-EMG-296>>, <<REF_IDX-REQ_REQ_EMG_297,REQ-EMG-297>>, <<REF_IDX-REQ_REQ_EMG_298,REQ-EMG-298>>
 |Test Code Elements |strategy_test.go:37, 104, 134, 149, 167, 196
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-CATALOG_FU_MODEL_LOADER,FU-MODEL-LOADER>>, <<REF_IDX-CATALOG_FU_SYSTEM_COMPOSITION,FU-SYSTEM-COMPOSITION>>, <<REF_IDX-CATALOG_FU_VALIDATION_ENGINE,FU-VALIDATION-ENGINE>>
 |Result Summary |not-run:5
@@ -52906,7 +52906,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |ID |<<REF_IDX-VER_VER_INF_TEST_STRATEGY_TEST_F245E8,VER-INF-TEST-STRATEGY_TEST-F245E8>>
 |Kind |test
 |Status |not-run
-|Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_292,REQ-EMG-292>>, <<REF_IDX-REQ_REQ_EMG_293,REQ-EMG-293>>, <<REF_IDX-REQ_REQ_EMG_295,REQ-EMG-295>>, <<REF_IDX-REQ_REQ_EMG_298,REQ-EMG-298>>
+|Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_293,REQ-EMG-293>>, <<REF_IDX-REQ_REQ_EMG_294,REQ-EMG-294>>, <<REF_IDX-REQ_REQ_EMG_296,REQ-EMG-296>>, <<REF_IDX-REQ_REQ_EMG_299,REQ-EMG-299>>
 |Test Code Elements |strategy_test.go:56, 99, 134, 143, 160, 221, 250
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_MCP_TOOL_CALL_RECEIVED,EVT-MCP-TOOL-CALL-RECEIVED>>, <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MCP_TOOL_CALL,FLOW-MCP-TOOL-CALL>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-CATALOG_FU_MCP_SERVER,FU-MCP-SERVER>>, <<REF_IDX-CATALOG_FU_MODEL_LOADER,FU-MODEL-LOADER>>, <<REF_IDX-CATALOG_FU_VALIDATION_ENGINE,FU-VALIDATION-ENGINE>>
 |Result Summary |not-run:4
@@ -53755,7 +53755,7 @@ Realized by:
 * `REQ-EMG-242`: While mcp server is enabled, when mcp tool call is received, the engineering model go shall refuse each model entity edit that records an acceptance.
 * `REQ-EMG-273`: When mcp tool call is received, the engineering model go shall return the requested part of the process projection.
 * `REQ-EMG-279`: When mcp tool call is received, the engineering model go shall return the kind fields of a requirement and their authoring rules.
-* `REQ-EMG-298`: When mcp tool call is received, the engineering model go shall return each strategy record as an entity of its kind and each trace link as an edge of its type.
+* `REQ-EMG-299`: When mcp tool call is received, the engineering model go shall return each strategy record as an entity of its kind and each trace link as an edge of its type.
 
 === CAP-EMG-MODEL-AUTHORING (capability)
 
@@ -53777,7 +53777,7 @@ Realized by:
 * `REQ-EMG-263`: When model check is requested, the engineering model go shall load the optional process documents of each module.
 * `REQ-EMG-264`: When model check is requested, the engineering model go shall validate each process document against its CUE schema.
 * `REQ-EMG-275`: When model check is requested, the engineering model go shall load the optional kind fields of each requirement.
-* `REQ-EMG-292`: When model check is requested, the engineering model go shall load the optional strategy documents of each module.
+* `REQ-EMG-293`: When model check is requested, the engineering model go shall load the optional strategy documents of each module.
 
 === CAP-EMG-MODEL-CHANGE (capability)
 
@@ -53833,10 +53833,10 @@ Realized by:
 * `REQ-EMG-267`: When model check is requested, the engineering model go shall report each artifact type that breaks an artifact type rule of the process documents.
 * `REQ-EMG-276`: When model check is requested, the engineering model go shall report each requirement whose kind fields break a requirement kind rule.
 * `REQ-EMG-277`: When model check is requested, the engineering model go shall report each requirement of kind invariant that no machine invariant lists.
-* `REQ-EMG-293`: When model check is requested, the engineering model go shall report each strategy reference that names no record of the prefix its field takes.
-* `REQ-EMG-295`: When model check is requested, the engineering model go shall report each stable ID whose prefix the prefix registry gives to another document or reserves.
-* `REQ-EMG-296`: When model check is requested, the engineering model go shall report each trace link whose type, version pin or review record is not consistent.
-* `REQ-EMG-297`: When model check is requested, the engineering model go shall warn about each strategy statement that does not start with a verb or that reverses its means-end link.
+* `REQ-EMG-294`: When model check is requested, the engineering model go shall report each strategy reference that names no record of the prefix its field takes.
+* `REQ-EMG-296`: When model check is requested, the engineering model go shall report each stable ID whose prefix the prefix registry gives to another document or reserves.
+* `REQ-EMG-297`: When model check is requested, the engineering model go shall report each trace link whose type, version pin or review record is not consistent.
+* `REQ-EMG-298`: When model check is requested, the engineering model go shall warn about each strategy statement that does not start with a verb or that reverses its means-end link.
 
 === CAP-EMG-PUBLICATION (capability)
 
@@ -53923,7 +53923,7 @@ Realized by:
 * `REQ-EMG-251`: When workspace sync is requested, the engineering model go shall name each checkout that it counts as published without a registry check in one line with the fix.
 * `REQ-EMG-261`: When workspace sync is requested, the engineering model go shall name the release tag at the HEAD of a checkout whose model version differs from it with the fix.
 * `REQ-EMG-268`: When model check is requested, the engineering model go shall resolve each process reference to a dependency through the publications that the dependency selects.
-* `REQ-EMG-294`: When model check is requested, the engineering model go shall resolve each strategy reference to a dependency through the publications that the dependency selects.
+* `REQ-EMG-295`: When model check is requested, the engineering model go shall resolve each strategy reference to a dependency through the publications that the dependency selects.
 
 === CAP-EMG-TRACEABILITY (capability)
 
@@ -60208,9 +60208,9 @@ When generation run is requested, the engineering model go shall generate a byte
 |Name |REQ-EMG-291
 |Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_VERIFY_VER_INF_TEST_KINDS_TEST_40C312,Kinds Test>>
 |===
-[[REF_IDX-REQ_REQ_EMG_292]]
+[[REF_IDX-REQ_REQ_EMG_293]]
 [discrete]
-==== REQ-EMG-292
+==== REQ-EMG-293
 
 When model check is requested, the engineering model go shall load the optional strategy documents of each module.
 
@@ -60218,12 +60218,12 @@ When model check is requested, the engineering model go shall load the optional 
 |===
 |Key |Value
 |Kind |Requirement
-|Name |REQ-EMG-292
+|Name |REQ-EMG-293
 |Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_VERIFY_VER_INF_TEST_STRATEGY_TEST_F245E8,Strategy Test>>
 |===
-[[REF_IDX-REQ_REQ_EMG_293]]
+[[REF_IDX-REQ_REQ_EMG_294]]
 [discrete]
-==== REQ-EMG-293
+==== REQ-EMG-294
 
 When model check is requested, the engineering model go shall report each strategy reference that names no record of the prefix its field takes.
 
@@ -60231,12 +60231,12 @@ When model check is requested, the engineering model go shall report each strate
 |===
 |Key |Value
 |Kind |Requirement
-|Name |REQ-EMG-293
+|Name |REQ-EMG-294
 |Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_VERIFY_VER_INF_TEST_STRATEGY_TEST_B7D50C,Strategy Test>>, <<REF_VERIFY_VER_INF_TEST_STRATEGY_TEST_F245E8,Strategy Test>>
 |===
-[[REF_IDX-REQ_REQ_EMG_294]]
+[[REF_IDX-REQ_REQ_EMG_295]]
 [discrete]
-==== REQ-EMG-294
+==== REQ-EMG-295
 
 When model check is requested, the engineering model go shall resolve each strategy reference to a dependency through the publications that the dependency selects.
 
@@ -60244,12 +60244,12 @@ When model check is requested, the engineering model go shall resolve each strat
 |===
 |Key |Value
 |Kind |Requirement
-|Name |REQ-EMG-294
+|Name |REQ-EMG-295
 |Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_VERIFY_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E,Examples Company Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_STRATEGY_TEST_62B43E,Composition Strategy Test>>, <<REF_VERIFY_VER_INF_TEST_STRATEGY_TEST_B7D50C,Strategy Test>>
 |===
-[[REF_IDX-REQ_REQ_EMG_295]]
+[[REF_IDX-REQ_REQ_EMG_296]]
 [discrete]
-==== REQ-EMG-295
+==== REQ-EMG-296
 
 When model check is requested, the engineering model go shall report each stable ID whose prefix the prefix registry gives to another document or reserves.
 
@@ -60257,27 +60257,14 @@ When model check is requested, the engineering model go shall report each stable
 |===
 |Key |Value
 |Kind |Requirement
-|Name |REQ-EMG-295
-|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_VERIFY_VER_INF_TEST_STRATEGY_TEST_B7D50C,Strategy Test>>, <<REF_VERIFY_VER_INF_TEST_STRATEGY_TEST_F245E8,Strategy Test>>
-|===
-[[REF_IDX-REQ_REQ_EMG_296]]
-[discrete]
-==== REQ-EMG-296
-
-When model check is requested, the engineering model go shall report each trace link whose type, version pin or review record is not consistent.
-
-[cols="1,4",options="header"]
-|===
-|Key |Value
-|Kind |Requirement
 |Name |REQ-EMG-296
-|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_VERIFY_VER_INF_TEST_STRATEGY_TEST_B7D50C,Strategy Test>>
+|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_VERIFY_VER_INF_TEST_STRATEGY_TEST_B7D50C,Strategy Test>>, <<REF_VERIFY_VER_INF_TEST_STRATEGY_TEST_F245E8,Strategy Test>>
 |===
 [[REF_IDX-REQ_REQ_EMG_297]]
 [discrete]
 ==== REQ-EMG-297
 
-When model check is requested, the engineering model go shall warn about each strategy statement that does not start with a verb or that reverses its means-end link.
+When model check is requested, the engineering model go shall report each trace link whose type, version pin or review record is not consistent.
 
 [cols="1,4",options="header"]
 |===
@@ -60290,13 +60277,26 @@ When model check is requested, the engineering model go shall warn about each st
 [discrete]
 ==== REQ-EMG-298
 
-When mcp tool call is received, the engineering model go shall return each strategy record as an entity of its kind and each trace link as an edge of its type.
+When model check is requested, the engineering model go shall warn about each strategy statement that does not start with a verb or that reverses its means-end link.
 
 [cols="1,4",options="header"]
 |===
 |Key |Value
 |Kind |Requirement
 |Name |REQ-EMG-298
+|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_VERIFY_VER_INF_TEST_STRATEGY_TEST_B7D50C,Strategy Test>>
+|===
+[[REF_IDX-REQ_REQ_EMG_299]]
+[discrete]
+==== REQ-EMG-299
+
+When mcp tool call is received, the engineering model go shall return each strategy record as an entity of its kind and each trace link as an edge of its type.
+
+[cols="1,4",options="header"]
+|===
+|Key |Value
+|Kind |Requirement
+|Name |REQ-EMG-299
 |Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_VERIFY_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E,Examples Company Test>>, <<REF_VERIFY_VER_INF_TEST_STRATEGY_GRAPH_TEST_C9E27C,Strategy Graph Test>>, <<REF_VERIFY_VER_INF_TEST_STRATEGY_TEST_F245E8,Strategy Test>>
 |===
 [[REF_IDX-STATE_STATE_DELTA_LOCKED]]
@@ -60468,7 +60468,7 @@ State where a requirement link is reviewed at the version its dependency is pinn
 |Key |Value
 |Kind |Catalog Alias
 |Name |accepted link
-|Mentioned In |<<SEC_VIEW_VIEW-SECURITY,Security View>>, <<REF_REQ_REQ_EMG_296,REQ-EMG-296>>
+|Mentioned In |<<SEC_VIEW_VIEW-SECURITY,Security View>>, <<REF_REQ_REQ_EMG_297,REQ-EMG-297>>
 |===
 [[REF_IDX-CATALOG_ADR_DOCUMENT]]
 [discrete]
@@ -60598,7 +60598,7 @@ Authoring and loading of architecture, catalog, requirements, and design inputs.
 |Key |Value
 |Kind |Catalog Alias
 |Name |authoring
-|Mentioned In |<<REF_REQ_REQ_EMG_044,REQ-EMG-044>>, <<REF_REQ_REQ_EMG_045,REQ-EMG-045>>, <<REF_REQ_REQ_EMG_069,REQ-EMG-069>>, <<REF_REQ_REQ_EMG_099,REQ-EMG-099>>, <<REF_REQ_REQ_EMG_115,REQ-EMG-115>>, <<REF_REQ_REQ_EMG_131,REQ-EMG-131>>, <<REF_REQ_REQ_EMG_160,REQ-EMG-160>>, <<REF_REQ_REQ_EMG_168,REQ-EMG-168>>, <<REF_REQ_REQ_EMG_214,REQ-EMG-214>>, <<REF_REQ_REQ_EMG_230,REQ-EMG-230>>, <<REF_REQ_REQ_EMG_239,REQ-EMG-239>>, <<REF_REQ_REQ_EMG_263,REQ-EMG-263>>, <<REF_REQ_REQ_EMG_279,REQ-EMG-279>>, <<REF_REQ_REQ_EMG_292,REQ-EMG-292>>, <<REF_REQ_REQ_EMG_295,REQ-EMG-295>>
+|Mentioned In |<<REF_REQ_REQ_EMG_044,REQ-EMG-044>>, <<REF_REQ_REQ_EMG_045,REQ-EMG-045>>, <<REF_REQ_REQ_EMG_069,REQ-EMG-069>>, <<REF_REQ_REQ_EMG_099,REQ-EMG-099>>, <<REF_REQ_REQ_EMG_115,REQ-EMG-115>>, <<REF_REQ_REQ_EMG_131,REQ-EMG-131>>, <<REF_REQ_REQ_EMG_160,REQ-EMG-160>>, <<REF_REQ_REQ_EMG_168,REQ-EMG-168>>, <<REF_REQ_REQ_EMG_214,REQ-EMG-214>>, <<REF_REQ_REQ_EMG_230,REQ-EMG-230>>, <<REF_REQ_REQ_EMG_239,REQ-EMG-239>>, <<REF_REQ_REQ_EMG_263,REQ-EMG-263>>, <<REF_REQ_REQ_EMG_279,REQ-EMG-279>>, <<REF_REQ_REQ_EMG_293,REQ-EMG-293>>, <<REF_REQ_REQ_EMG_296,REQ-EMG-296>>
 |===
 [[REF_IDX-CATALOG_AUTHORING_MANIFEST]]
 [discrete]
@@ -60793,7 +60793,7 @@ State where a requirement link is recorded but not yet reviewed.
 |Key |Value
 |Kind |Catalog Alias
 |Name |claimed link
-|Mentioned In |<<REF_REQ_REQ_EMG_111,REQ-EMG-111>>, <<REF_REQ_REQ_EMG_296,REQ-EMG-296>>
+|Mentioned In |<<REF_REQ_REQ_EMG_111,REQ-EMG-111>>, <<REF_REQ_REQ_EMG_297,REQ-EMG-297>>
 |===
 [[REF_IDX-CATALOG_CMD_LAYER]]
 [discrete]
@@ -63601,7 +63601,7 @@ Event indicating the MCP server received a tool invocation request.
 |Key |Value
 |Kind |Catalog Event
 |Name |mcp tool call is received
-|Mentioned In |<<REF_REQ_REQ_EMG_007,REQ-EMG-007>>, <<REF_REQ_REQ_EMG_045,REQ-EMG-045>>, <<REF_REQ_REQ_EMG_069,REQ-EMG-069>>, <<REF_REQ_REQ_EMG_087,REQ-EMG-087>>, <<REF_REQ_REQ_EMG_089,REQ-EMG-089>>, <<REF_REQ_REQ_EMG_099,REQ-EMG-099>>, <<REF_REQ_REQ_EMG_106,REQ-EMG-106>>, <<REF_REQ_REQ_EMG_113,REQ-EMG-113>>, <<REF_REQ_REQ_EMG_114,REQ-EMG-114>>, <<REF_REQ_REQ_EMG_115,REQ-EMG-115>>, <<REF_REQ_REQ_EMG_120,REQ-EMG-120>>, <<REF_REQ_REQ_EMG_131,REQ-EMG-131>>, <<REF_REQ_REQ_EMG_134,REQ-EMG-134>>, <<REF_REQ_REQ_EMG_148,REQ-EMG-148>>, <<REF_REQ_REQ_EMG_235,REQ-EMG-235>>, <<REF_REQ_REQ_EMG_242,REQ-EMG-242>>, <<REF_REQ_REQ_EMG_273,REQ-EMG-273>>, <<REF_REQ_REQ_EMG_279,REQ-EMG-279>>, <<REF_REQ_REQ_EMG_298,REQ-EMG-298>>, <<REF_VERIFY_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E,Examples Company Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_TIER_GAP_TEST_761F1C,Tier Gap Test>>, <<REF_VERIFY_VER_INF_TEST_ACCEPTANCE_TEST_7C7831,Acceptance Test>>, <<REF_VERIFY_VER_INF_TEST_ASCIIDOC_TEST_FBEE21,Asciidoc Test>>, <<REF_VERIFY_VER_INF_TEST_AUTHORING_RULES_TEST_1EA88F,Authoring Rules Test>>, <<REF_VERIFY_VER_INF_TEST_AUTHORING_TEST_425E52,Authoring Test>>, <<REF_VERIFY_VER_INF_TEST_CODE_SCOPE_TEST_2A4254,Code Scope Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437,Composition Lock Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_OFFLINE_TEST_661068,Composition Offline Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_TEST_312837,Composition Test>>, <<REF_VERIFY_VER_INF_TEST_DIAGNOSE_COMPOSITION_TEST_BBA37F,Diagnose Composition Test>>, <<REF_VERIFY_VER_INF_TEST_DOCUMENTS_TEST_C6D7D7,Documents Test>>, <<REF_VERIFY_VER_INF_TEST_DOCUMENTS_TEST_F25F03,Documents Test>>, <<REF_VERIFY_VER_INF_TEST_ENTITY_TEST_8FF79B,Entity Test>>, <<REF_VERIFY_VER_INF_TEST_FILES_OWNER_TEST_1C4F5F,Files Owner Test>>, <<REF_VERIFY_VER_INF_TEST_FORMAL_TEST_BFD398,Formal Test>>, <<REF_VERIFY_VER_INF_TEST_LINKREVIEW_TEST_4DF152,Linkreview Test>>, <<REF_VERIFY_VER_INF_TEST_LOAD_TEST_E1FF39,Load Test>>, <<REF_VERIFY_VER_INF_TEST_MAIN_TEST_6B61AE,Main Test>>, <<REF_VERIFY_VER_INF_TEST_PATCH_TEST_6EF473,Patch Test>>, <<REF_VERIFY_VER_INF_TEST_PROCESS_TEST_8ADCBC,Process Test>>, <<REF_VERIFY_VER_INF_TEST_REPO_ARG_TEST_598D0F,Repo Arg Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TEST_493BCD,Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TEST_98C2BD,Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_REQUIRED_SWITCHES_TEST_397B98,Required Switches Test>>, <<REF_VERIFY_VER_INF_TEST_REQUIREMENT_KIND_TEST_50AA71,Requirement Kind Test>>, <<REF_VERIFY_VER_INF_TEST_SCOPE_TEST_F45215,Scope Test>>, <<REF_VERIFY_VER_INF_TEST_SERVER_TEST_79BF84,Server Test>>, <<REF_VERIFY_VER_INF_TEST_STRATEGY_GRAPH_TEST_C9E27C,Strategy Graph Test>>, <<REF_VERIFY_VER_INF_TEST_STRATEGY_TEST_F245E8,Strategy Test>>, <<REF_VERIFY_VER_INF_TEST_TIER_GAP_TEST_6789F6,Tier Gap Test>>
+|Mentioned In |<<REF_REQ_REQ_EMG_007,REQ-EMG-007>>, <<REF_REQ_REQ_EMG_045,REQ-EMG-045>>, <<REF_REQ_REQ_EMG_069,REQ-EMG-069>>, <<REF_REQ_REQ_EMG_087,REQ-EMG-087>>, <<REF_REQ_REQ_EMG_089,REQ-EMG-089>>, <<REF_REQ_REQ_EMG_099,REQ-EMG-099>>, <<REF_REQ_REQ_EMG_106,REQ-EMG-106>>, <<REF_REQ_REQ_EMG_113,REQ-EMG-113>>, <<REF_REQ_REQ_EMG_114,REQ-EMG-114>>, <<REF_REQ_REQ_EMG_115,REQ-EMG-115>>, <<REF_REQ_REQ_EMG_120,REQ-EMG-120>>, <<REF_REQ_REQ_EMG_131,REQ-EMG-131>>, <<REF_REQ_REQ_EMG_134,REQ-EMG-134>>, <<REF_REQ_REQ_EMG_148,REQ-EMG-148>>, <<REF_REQ_REQ_EMG_235,REQ-EMG-235>>, <<REF_REQ_REQ_EMG_242,REQ-EMG-242>>, <<REF_REQ_REQ_EMG_273,REQ-EMG-273>>, <<REF_REQ_REQ_EMG_279,REQ-EMG-279>>, <<REF_REQ_REQ_EMG_299,REQ-EMG-299>>, <<REF_VERIFY_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E,Examples Company Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_TIER_GAP_TEST_761F1C,Tier Gap Test>>, <<REF_VERIFY_VER_INF_TEST_ACCEPTANCE_TEST_7C7831,Acceptance Test>>, <<REF_VERIFY_VER_INF_TEST_ASCIIDOC_TEST_FBEE21,Asciidoc Test>>, <<REF_VERIFY_VER_INF_TEST_AUTHORING_RULES_TEST_1EA88F,Authoring Rules Test>>, <<REF_VERIFY_VER_INF_TEST_AUTHORING_TEST_425E52,Authoring Test>>, <<REF_VERIFY_VER_INF_TEST_CODE_SCOPE_TEST_2A4254,Code Scope Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437,Composition Lock Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_OFFLINE_TEST_661068,Composition Offline Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_TEST_312837,Composition Test>>, <<REF_VERIFY_VER_INF_TEST_DIAGNOSE_COMPOSITION_TEST_BBA37F,Diagnose Composition Test>>, <<REF_VERIFY_VER_INF_TEST_DOCUMENTS_TEST_C6D7D7,Documents Test>>, <<REF_VERIFY_VER_INF_TEST_DOCUMENTS_TEST_F25F03,Documents Test>>, <<REF_VERIFY_VER_INF_TEST_ENTITY_TEST_8FF79B,Entity Test>>, <<REF_VERIFY_VER_INF_TEST_FILES_OWNER_TEST_1C4F5F,Files Owner Test>>, <<REF_VERIFY_VER_INF_TEST_FORMAL_TEST_BFD398,Formal Test>>, <<REF_VERIFY_VER_INF_TEST_LINKREVIEW_TEST_4DF152,Linkreview Test>>, <<REF_VERIFY_VER_INF_TEST_LOAD_TEST_E1FF39,Load Test>>, <<REF_VERIFY_VER_INF_TEST_MAIN_TEST_6B61AE,Main Test>>, <<REF_VERIFY_VER_INF_TEST_PATCH_TEST_6EF473,Patch Test>>, <<REF_VERIFY_VER_INF_TEST_PROCESS_TEST_8ADCBC,Process Test>>, <<REF_VERIFY_VER_INF_TEST_REPO_ARG_TEST_598D0F,Repo Arg Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TEST_493BCD,Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TEST_98C2BD,Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_REQUIRED_SWITCHES_TEST_397B98,Required Switches Test>>, <<REF_VERIFY_VER_INF_TEST_REQUIREMENT_KIND_TEST_50AA71,Requirement Kind Test>>, <<REF_VERIFY_VER_INF_TEST_SCOPE_TEST_F45215,Scope Test>>, <<REF_VERIFY_VER_INF_TEST_SERVER_TEST_79BF84,Server Test>>, <<REF_VERIFY_VER_INF_TEST_STRATEGY_GRAPH_TEST_C9E27C,Strategy Graph Test>>, <<REF_VERIFY_VER_INF_TEST_STRATEGY_TEST_F245E8,Strategy Test>>, <<REF_VERIFY_VER_INF_TEST_TIER_GAP_TEST_6789F6,Tier Gap Test>>
 |===
 [[REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED]]
 [discrete]
@@ -63614,7 +63614,7 @@ Event indicating a caller (a CLI command, the MCP server or a Go consumer) asked
 |Key |Value
 |Kind |Catalog Event
 |Name |model check is requested
-|Mentioned In |<<REF_REQ_REQ_EMG_010,REQ-EMG-010>>, <<REF_REQ_REQ_EMG_035,REQ-EMG-035>>, <<REF_REQ_REQ_EMG_041,REQ-EMG-041>>, <<REF_REQ_REQ_EMG_044,REQ-EMG-044>>, <<REF_REQ_REQ_EMG_053,REQ-EMG-053>>, <<REF_REQ_REQ_EMG_057,REQ-EMG-057>>, <<REF_REQ_REQ_EMG_058,REQ-EMG-058>>, <<REF_REQ_REQ_EMG_059,REQ-EMG-059>>, <<REF_REQ_REQ_EMG_070,REQ-EMG-070>>, <<REF_REQ_REQ_EMG_071,REQ-EMG-071>>, <<REF_REQ_REQ_EMG_072,REQ-EMG-072>>, <<REF_REQ_REQ_EMG_082,REQ-EMG-082>>, <<REF_REQ_REQ_EMG_083,REQ-EMG-083>>, <<REF_REQ_REQ_EMG_084,REQ-EMG-084>>, <<REF_REQ_REQ_EMG_085,REQ-EMG-085>>, <<REF_REQ_REQ_EMG_088,REQ-EMG-088>>, <<REF_REQ_REQ_EMG_090,REQ-EMG-090>>, <<REF_REQ_REQ_EMG_091,REQ-EMG-091>>, <<REF_REQ_REQ_EMG_092,REQ-EMG-092>>, <<REF_REQ_REQ_EMG_093,REQ-EMG-093>>, <<REF_REQ_REQ_EMG_094,REQ-EMG-094>>, <<REF_REQ_REQ_EMG_108,REQ-EMG-108>>, <<REF_REQ_REQ_EMG_111,REQ-EMG-111>>, <<REF_REQ_REQ_EMG_112,REQ-EMG-112>>, <<REF_REQ_REQ_EMG_116,REQ-EMG-116>>, <<REF_REQ_REQ_EMG_117,REQ-EMG-117>>, <<REF_REQ_REQ_EMG_121,REQ-EMG-121>>, <<REF_REQ_REQ_EMG_123,REQ-EMG-123>>, <<REF_REQ_REQ_EMG_124,REQ-EMG-124>>, <<REF_REQ_REQ_EMG_125,REQ-EMG-125>>, <<REF_REQ_REQ_EMG_126,REQ-EMG-126>>, <<REF_REQ_REQ_EMG_127,REQ-EMG-127>>, <<REF_REQ_REQ_EMG_128,REQ-EMG-128>>, <<REF_REQ_REQ_EMG_129,REQ-EMG-129>>, <<REF_REQ_REQ_EMG_132,REQ-EMG-132>>, <<REF_REQ_REQ_EMG_133,REQ-EMG-133>>, <<REF_REQ_REQ_EMG_135,REQ-EMG-135>>, <<REF_REQ_REQ_EMG_136,REQ-EMG-136>>, <<REF_REQ_REQ_EMG_137,REQ-EMG-137>>, <<REF_REQ_REQ_EMG_138,REQ-EMG-138>>, <<REF_REQ_REQ_EMG_140,REQ-EMG-140>>, <<REF_REQ_REQ_EMG_146,REQ-EMG-146>>, <<REF_REQ_REQ_EMG_153,REQ-EMG-153>>, <<REF_REQ_REQ_EMG_154,REQ-EMG-154>>, <<REF_REQ_REQ_EMG_155,REQ-EMG-155>>, <<REF_REQ_REQ_EMG_162,REQ-EMG-162>>, <<REF_REQ_REQ_EMG_165,REQ-EMG-165>>, <<REF_REQ_REQ_EMG_166,REQ-EMG-166>>, <<REF_REQ_REQ_EMG_167,REQ-EMG-167>>, <<REF_REQ_REQ_EMG_170,REQ-EMG-170>>, <<REF_REQ_REQ_EMG_171,REQ-EMG-171>>, <<REF_REQ_REQ_EMG_172,REQ-EMG-172>>, <<REF_REQ_REQ_EMG_173,REQ-EMG-173>>, <<REF_REQ_REQ_EMG_175,REQ-EMG-175>>, <<REF_REQ_REQ_EMG_176,REQ-EMG-176>>, <<REF_REQ_REQ_EMG_178,REQ-EMG-178>>, <<REF_REQ_REQ_EMG_179,REQ-EMG-179>>, <<REF_REQ_REQ_EMG_180,REQ-EMG-180>>, <<REF_REQ_REQ_EMG_181,REQ-EMG-181>>, <<REF_REQ_REQ_EMG_183,REQ-EMG-183>>, <<REF_REQ_REQ_EMG_188,REQ-EMG-188>>, <<REF_REQ_REQ_EMG_207,REQ-EMG-207>>, <<REF_REQ_REQ_EMG_208,REQ-EMG-208>>, <<REF_REQ_REQ_EMG_212,REQ-EMG-212>>, <<REF_REQ_REQ_EMG_220,REQ-EMG-220>>, <<REF_REQ_REQ_EMG_221,REQ-EMG-221>>, <<REF_REQ_REQ_EMG_222,REQ-EMG-222>>, <<REF_REQ_REQ_EMG_223,REQ-EMG-223>>, <<REF_REQ_REQ_EMG_224,REQ-EMG-224>>, <<REF_REQ_REQ_EMG_231,REQ-EMG-231>>, <<REF_REQ_REQ_EMG_232,REQ-EMG-232>>, <<REF_REQ_REQ_EMG_233,REQ-EMG-233>>, <<REF_REQ_REQ_EMG_234,REQ-EMG-234>>, <<REF_REQ_REQ_EMG_238,REQ-EMG-238>>, <<REF_REQ_REQ_EMG_239,REQ-EMG-239>>, <<REF_REQ_REQ_EMG_240,REQ-EMG-240>>, <<REF_REQ_REQ_EMG_245,REQ-EMG-245>>, <<REF_REQ_REQ_EMG_246,REQ-EMG-246>>, <<REF_REQ_REQ_EMG_249,REQ-EMG-249>>, <<REF_REQ_REQ_EMG_252,REQ-EMG-252>>, <<REF_REQ_REQ_EMG_253,REQ-EMG-253>>, <<REF_REQ_REQ_EMG_255,REQ-EMG-255>>, <<REF_REQ_REQ_EMG_256,REQ-EMG-256>>, <<REF_REQ_REQ_EMG_257,REQ-EMG-257>>, <<REF_REQ_REQ_EMG_258,REQ-EMG-258>>, <<REF_REQ_REQ_EMG_259,REQ-EMG-259>>, <<REF_REQ_REQ_EMG_260,REQ-EMG-260>>, <<REF_REQ_REQ_EMG_263,REQ-EMG-263>>, <<REF_REQ_REQ_EMG_264,REQ-EMG-264>>, <<REF_REQ_REQ_EMG_265,REQ-EMG-265>>, <<REF_REQ_REQ_EMG_266,REQ-EMG-266>>, <<REF_REQ_REQ_EMG_267,REQ-EMG-267>>, <<REF_REQ_REQ_EMG_268,REQ-EMG-268>>, <<REF_REQ_REQ_EMG_275,REQ-EMG-275>>, <<REF_REQ_REQ_EMG_276,REQ-EMG-276>>, <<REF_REQ_REQ_EMG_277,REQ-EMG-277>>, <<REF_REQ_REQ_EMG_292,REQ-EMG-292>>, <<REF_REQ_REQ_EMG_293,REQ-EMG-293>>, <<REF_REQ_REQ_EMG_294,REQ-EMG-294>>, <<REF_REQ_REQ_EMG_295,REQ-EMG-295>>, <<REF_REQ_REQ_EMG_296,REQ-EMG-296>>, <<REF_REQ_REQ_EMG_297,REQ-EMG-297>>, <<REF_VERIFY_VER_INF_INTEGRATION_CODE_COVERAGE_TEST_63A621,Code Coverage Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E,Examples Company Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_EXAMPLES_GOLDEN_TEST_6E21D7,Examples Golden Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_LIFECYCLE_TEST_B69CC9,Lifecycle Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_REPOSITORY_MODEL_GATE_TEST_5C5BA0,Repository Model Gate Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_REQUIREMENT_LINKS_DISCLOSURE_TEST_D57A96,Requirement Links Disclosure Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_REQUIREMENT_LINKS_RENDER_TEST_BB7550,Requirement Links Render Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_REQUIREMENT_LINKS_TEST_C095F7,Requirement Links Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_SCHEMA_V2_PROJECTION_TEST_FBFA05,Schema V2 Projection Test>>, <<REF_VERIFY_VER_INF_TEST_ACCEPTANCE_TEST_71CB24,Acceptance Test>>, <<REF_VERIFY_VER_INF_TEST_AIRBORNE_ASSURANCE_TEST_398C8C,Airborne Assurance Test>>, <<REF_VERIFY_VER_INF_TEST_ARTIFACT_TEST_852239,Artifact Test>>, <<REF_VERIFY_VER_INF_TEST_ASCIIDOC_CODE_REFERENCES_TEST_6D3A73,Asciidoc Code References Test>>, <<REF_VERIFY_VER_INF_TEST_ASCIIDOC_TEST_FBEE21,Asciidoc Test>>, <<REF_VERIFY_VER_INF_TEST_ASCIIDOC_TEST_EVIDENCE_TEST_4EBD51,Asciidoc Test Evidence Test>>, <<REF_VERIFY_VER_INF_TEST_ASSURANCE_TEST_EE1618,Assurance Test>>, <<REF_VERIFY_VER_INF_TEST_AUTHORING_RULES_TEST_1EA88F,Authoring Rules Test>>, <<REF_VERIFY_VER_INF_TEST_AVIATION_TEST_ED811A,Aviation Test>>, <<REF_VERIFY_VER_INF_TEST_AVIATION_TIER_TEST_B2B68E,Aviation Tier Test>>, <<REF_VERIFY_VER_INF_TEST_BASELINE_TEST_160260,Baseline Test>>, <<REF_VERIFY_VER_INF_TEST_BASELINE_TEST_6E1D38,Baseline Test>>, <<REF_VERIFY_VER_INF_TEST_BASELINE_TEST_FD5D93,Baseline Test>>, <<REF_VERIFY_VER_INF_TEST_BEHAVIOR_LINKS_TEST_94D5B9,Behavior Links Test>>, <<REF_VERIFY_VER_INF_TEST_BEHAVIOR_TEST_948115,Behavior Test>>, <<REF_VERIFY_VER_INF_TEST_CATALOG_NAMES_TEST_9DFC7E,Catalog Names Test>>, <<REF_VERIFY_VER_INF_TEST_CFAMILY_TEST_D53F41,Cfamily Test>>, <<REF_VERIFY_VER_INF_TEST_CHECK_DEFERS_TEST_5D373C,Check Defers Test>>, <<REF_VERIFY_VER_INF_TEST_CHECK_FLOOR_TEST_EECC31,Check Floor Test>>, <<REF_VERIFY_VER_INF_TEST_CHECK_TEST_38470F,Check Test>>, <<REF_VERIFY_VER_INF_TEST_CHECK_TEST_B63115,Check Test>>, <<REF_VERIFY_VER_INF_TEST_CHECK_TEST_C6CAB5,Check Test>>, <<REF_VERIFY_VER_INF_TEST_CHECK_TEST_E247CD,Check Test>>, <<REF_VERIFY_VER_INF_TEST_CODEROOT_TEST_D267C3,Coderoot Test>>, <<REF_VERIFY_VER_INF_TEST_CODE_COVERAGE_TEST_C1AF3A,Code Coverage Test>>, <<REF_VERIFY_VER_INF_TEST_CODE_LABELS_TEST_DB8E6F,Code Labels Test>>, <<REF_VERIFY_VER_INF_TEST_CODE_SCOPE_TEST_2A4254,Code Scope Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_CONFINEMENT_TEST_A17396,Composition Confinement Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437,Composition Lock Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_PROCESS_TEST_2A9A23,Composition Process Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_PROJECTION_TEST_980A62,Composition Projection Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_STRATEGY_TEST_62B43E,Composition Strategy Test>>, <<REF_VERIFY_VER_INF_TEST_CONFIG_TEST_B6646E,Config Test>>, <<REF_VERIFY_VER_INF_TEST_CONSISTENCY_TEST_2717DD,Consistency Test>>, <<REF_VERIFY_VER_INF_TEST_COVERAGE_TEST_D2C486,Coverage Test>>, <<REF_VERIFY_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD,Decision Acceptance Test>>, <<REF_VERIFY_VER_INF_TEST_DEFER_MATCH_TEST_82F67F,Defer Match Test>>, <<REF_VERIFY_VER_INF_TEST_DELTA_ENGINE_TEST_CB74C7,Delta Engine Test>>, <<REF_VERIFY_VER_INF_TEST_DEPENDENCY_INTERFACE_TEST_867C5F,Dependency Interface Test>>, <<REF_VERIFY_VER_INF_TEST_DOCUMENTS_TEST_C6D7D7,Documents Test>>, <<REF_VERIFY_VER_INF_TEST_EARS_PREFLIGHT_TEST_F8DE08,Ears Preflight Test>>, <<REF_VERIFY_VER_INF_TEST_ENGINECHECK_TEST_21D337,Enginecheck Test>>, <<REF_VERIFY_VER_INF_TEST_ENGINE_TEST_DBE450,Engine Test>>, <<REF_VERIFY_VER_INF_TEST_FACADE_TEST_E17700,Facade Test>>, <<REF_VERIFY_VER_INF_TEST_FILES_OWNER_TEST_1C4F5F,Files Owner Test>>, <<REF_VERIFY_VER_INF_TEST_FIXTURES_TEST_7A96D9,Fixtures Test>>, <<REF_VERIFY_VER_INF_TEST_FLOOR_TEST_76F951,Floor Test>>, <<REF_VERIFY_VER_INF_TEST_FORMAL_EVIDENCE_READ_TEST_D02FF3,Formal Evidence Read Test>>, <<REF_VERIFY_VER_INF_TEST_FORMAL_EVIDENCE_TEST_CCD862,Formal Evidence Test>>, <<REF_VERIFY_VER_INF_TEST_FORMAL_EVIDENCE_TEST_EC770F,Formal Evidence Test>>, <<REF_VERIFY_VER_INF_TEST_FORMAL_TEST_BFD398,Formal Test>>, <<REF_VERIFY_VER_INF_TEST_GATE_TEST_FE8D6A,Gate Test>>, <<REF_VERIFY_VER_INF_TEST_GEMARA_TRUTHFULNESS_TEST_F6F279,Gemara Truthfulness Test>>, <<REF_VERIFY_VER_INF_TEST_GO_STATE_TEST_D74A35,Go State Test>>, <<REF_VERIFY_VER_INF_TEST_HARDENING_TEST_D353C6,Hardening Test>>, <<REF_VERIFY_VER_INF_TEST_HARDEN_TEST_5DA9FE,Harden Test>>, <<REF_VERIFY_VER_INF_TEST_HEALTH_BASELINE_TEST_6C7156,Health Baseline Test>>, <<REF_VERIFY_VER_INF_TEST_HEALTH_BASELINE_TEST_DE6BE9,Health Baseline Test>>, <<REF_VERIFY_VER_INF_TEST_HEALTH_CONFIG_TEST_AF362C,Health Config Test>>, <<REF_VERIFY_VER_INF_TEST_HEALTH_TEST_73229A,Health Test>>, <<REF_VERIFY_VER_INF_TEST_INFERENCE_TRACE_TEST_B704D6,Inference Trace Test>>, <<REF_VERIFY_VER_INF_TEST_INFERRED_CFAMILY_TEST_B37937,Inferred Cfamily Test>>, <<REF_VERIFY_VER_INF_TEST_INFERRED_CODE_TEST_4AAEE5,Inferred Code Test>>, <<REF_VERIFY_VER_INF_TEST_INFERRED_JAVASCRIPT_TEST_9BD52A,Inferred Javascript Test>>, <<REF_VERIFY_VER_INF_TEST_INFERRED_LAYERS_TEST_6F368D,Inferred Layers Test>>, <<REF_VERIFY_VER_INF_TEST_INFERRED_PYTHON_TEST_69DB0E,Inferred Python Test>>, <<REF_VERIFY_VER_INF_TEST_INFERRED_VERIFICATION_TEST_566CE6,Inferred Verification Test>>, <<REF_VERIFY_VER_INF_TEST_INFERRED_VERILOG_TEST_5D59A5,Inferred Verilog Test>>, <<REF_VERIFY_VER_INF_TEST_INTEGRATION_TEST_5AE068,Integration Test>>, <<REF_VERIFY_VER_INF_TEST_JAVASCRIPT_TEST_A0A69C,Javascript Test>>, <<REF_VERIFY_VER_INF_TEST_KANI_TEST_474D89,Kani Test>>, <<REF_VERIFY_VER_INF_TEST_KANI_TEST_80D59A,Kani Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_435C36,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_TEST_785E0D,Lifecycle Test>>, <<REF_VERIFY_VER_INF_TEST_LOAD_TEST_E1FF39,Load Test>>, <<REF_VERIFY_VER_INF_TEST_LOCATION_TEST_19F6F0,Location Test>>, <<REF_VERIFY_VER_INF_TEST_MACHINE_EXPR_TEST_369B14,Machine Expr Test>>, <<REF_VERIFY_VER_INF_TEST_MACHINE_TEST_A54F9F,Machine Test>>, <<REF_VERIFY_VER_INF_TEST_MAIN_TEST_7EC1C0,Main Test>>, <<REF_VERIFY_VER_INF_TEST_MODELPOLICY_TEST_157120,Modelpolicy Test>>, <<REF_VERIFY_VER_INF_TEST_MODELPOLICY_TEST_852B3D,Modelpolicy Test>>, <<REF_VERIFY_VER_INF_TEST_NAF_EXPORT_TEST_A32B0B,Naf Export Test>>, <<REF_VERIFY_VER_INF_TEST_POAM_POLICY_TEST_C32AEA,Poam Policy Test>>, <<REF_VERIFY_VER_INF_TEST_POLICY_TEST_A3CC9E,Policy Test>>, <<REF_VERIFY_VER_INF_TEST_PROCESS_TEST_763339,Process Test>>, <<REF_VERIFY_VER_INF_TEST_PROCESS_TEST_915C88,Process Test>>, <<REF_VERIFY_VER_INF_TEST_PROCESS_TEST_B75E14,Process Test>>, <<REF_VERIFY_VER_INF_TEST_PROJECTION_TEST_56667B,Projection Test>>, <<REF_VERIFY_VER_INF_TEST_PROOFS_TEST_A2F8B7,Proofs Test>>, <<REF_VERIFY_VER_INF_TEST_PROOF_EVIDENCE_TEST_FEEC5B,Proof Evidence Test>>, <<REF_VERIFY_VER_INF_TEST_PROOF_RULES_TEST_54CED2,Proof Rules Test>>, <<REF_VERIFY_VER_INF_TEST_PYTHON_TEST_8A3F4E,Python Test>>, <<REF_VERIFY_VER_INF_TEST_REPORT_TEST_3EF4FF,Report Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TEST_493BCD,Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TEST_EB8F67,Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_REQUIRED_SWITCHES_TEST_397B98,Required Switches Test>>, <<REF_VERIFY_VER_INF_TEST_REQUIREMENT_KINDS_TEST_2B9DC9,Requirement Kinds Test>>, <<REF_VERIFY_VER_INF_TEST_REQUIREMENT_KIND_MODELING_TEST_AD9A46,Requirement Kind Modeling Test>>, <<REF_VERIFY_VER_INF_TEST_REQUIREMENT_KIND_TEST_9F126F,Requirement Kind Test>>, <<REF_VERIFY_VER_INF_TEST_REQUIREMENT_MODELING_TEST_74F22A,Requirement Modeling Test>>, <<REF_VERIFY_VER_INF_TEST_ROLLOUT_TEST_734E6D,Rollout Test>>, <<REF_VERIFY_VER_INF_TEST_SCAN_HARDENING_TEST_BFB136,Scan Hardening Test>>, <<REF_VERIFY_VER_INF_TEST_SCAN_SECOND_PASS_TEST_1C9D1B,Scan Second Pass Test>>, <<REF_VERIFY_VER_INF_TEST_SCAN_TEST_1B1F33,Scan Test>>, <<REF_VERIFY_VER_INF_TEST_SCAN_TEST_EFDB41,Scan Test>>, <<REF_VERIFY_VER_INF_TEST_SCHEMA_TEST_21FC79,Schema Test>>, <<REF_VERIFY_VER_INF_TEST_SCHEMA_VERSIONS_TEST_BCA3F3,Schema Versions Test>>, <<REF_VERIFY_VER_INF_TEST_SCHEMA_VERSION_REQUIRED_TEST_AC7296,Schema Version Required Test>>, <<REF_VERIFY_VER_INF_TEST_SEMANTIC_TEST_3E2CC0,Semantic Test>>, <<REF_VERIFY_VER_INF_TEST_STATE_DISCOVERY_TEST_424EE1,State Discovery Test>>, <<REF_VERIFY_VER_INF_TEST_STRATEGY_TEST_B7D50C,Strategy Test>>, <<REF_VERIFY_VER_INF_TEST_STRATEGY_TEST_F245E8,Strategy Test>>, <<REF_VERIFY_VER_INF_TEST_SYSML_EXPORT_TEST_819D9B,Sysml Export Test>>, <<REF_VERIFY_VER_INF_TEST_TESTFUNC_TEST_612CDF,Testfunc Test>>, <<REF_VERIFY_VER_INF_TEST_TEXTUTIL_TEST_33792B,Textutil Test>>, <<REF_VERIFY_VER_INF_TEST_TIER_POLICY_TEST_D12B71,Tier Policy Test>>, <<REF_VERIFY_VER_INF_TEST_TRACE_DELEGATED_TEST_5F315E,Trace Delegated Test>>, <<REF_VERIFY_VER_INF_TEST_TRACE_MATRIX_TEST_315E77,Trace Matrix Test>>, <<REF_VERIFY_VER_INF_TEST_TYPES_TEST_EF2B08,Types Test>>, <<REF_VERIFY_VER_INF_TEST_VALIDATE_TEST_4C11F0,Validate Test>>, <<REF_VERIFY_VER_INF_TEST_VERILOG_TEST_5CCB98,Verilog Test>>, <<REF_VERIFY_VER_INF_TEST_VOCABULARY_TEST_A9F27B,Vocabulary Test>>, <<REF_VERIFY_VER_INF_TEST_WAIVER_TEST_E71CAE,Waiver Test>>, <<REF_VERIFY_VER_INF_TEST_WORKSPACE_TEST_F6AA18,Workspace Test>>
+|Mentioned In |<<REF_REQ_REQ_EMG_010,REQ-EMG-010>>, <<REF_REQ_REQ_EMG_035,REQ-EMG-035>>, <<REF_REQ_REQ_EMG_041,REQ-EMG-041>>, <<REF_REQ_REQ_EMG_044,REQ-EMG-044>>, <<REF_REQ_REQ_EMG_053,REQ-EMG-053>>, <<REF_REQ_REQ_EMG_057,REQ-EMG-057>>, <<REF_REQ_REQ_EMG_058,REQ-EMG-058>>, <<REF_REQ_REQ_EMG_059,REQ-EMG-059>>, <<REF_REQ_REQ_EMG_070,REQ-EMG-070>>, <<REF_REQ_REQ_EMG_071,REQ-EMG-071>>, <<REF_REQ_REQ_EMG_072,REQ-EMG-072>>, <<REF_REQ_REQ_EMG_082,REQ-EMG-082>>, <<REF_REQ_REQ_EMG_083,REQ-EMG-083>>, <<REF_REQ_REQ_EMG_084,REQ-EMG-084>>, <<REF_REQ_REQ_EMG_085,REQ-EMG-085>>, <<REF_REQ_REQ_EMG_088,REQ-EMG-088>>, <<REF_REQ_REQ_EMG_090,REQ-EMG-090>>, <<REF_REQ_REQ_EMG_091,REQ-EMG-091>>, <<REF_REQ_REQ_EMG_092,REQ-EMG-092>>, <<REF_REQ_REQ_EMG_093,REQ-EMG-093>>, <<REF_REQ_REQ_EMG_094,REQ-EMG-094>>, <<REF_REQ_REQ_EMG_108,REQ-EMG-108>>, <<REF_REQ_REQ_EMG_111,REQ-EMG-111>>, <<REF_REQ_REQ_EMG_112,REQ-EMG-112>>, <<REF_REQ_REQ_EMG_116,REQ-EMG-116>>, <<REF_REQ_REQ_EMG_117,REQ-EMG-117>>, <<REF_REQ_REQ_EMG_121,REQ-EMG-121>>, <<REF_REQ_REQ_EMG_123,REQ-EMG-123>>, <<REF_REQ_REQ_EMG_124,REQ-EMG-124>>, <<REF_REQ_REQ_EMG_125,REQ-EMG-125>>, <<REF_REQ_REQ_EMG_126,REQ-EMG-126>>, <<REF_REQ_REQ_EMG_127,REQ-EMG-127>>, <<REF_REQ_REQ_EMG_128,REQ-EMG-128>>, <<REF_REQ_REQ_EMG_129,REQ-EMG-129>>, <<REF_REQ_REQ_EMG_132,REQ-EMG-132>>, <<REF_REQ_REQ_EMG_133,REQ-EMG-133>>, <<REF_REQ_REQ_EMG_135,REQ-EMG-135>>, <<REF_REQ_REQ_EMG_136,REQ-EMG-136>>, <<REF_REQ_REQ_EMG_137,REQ-EMG-137>>, <<REF_REQ_REQ_EMG_138,REQ-EMG-138>>, <<REF_REQ_REQ_EMG_140,REQ-EMG-140>>, <<REF_REQ_REQ_EMG_146,REQ-EMG-146>>, <<REF_REQ_REQ_EMG_153,REQ-EMG-153>>, <<REF_REQ_REQ_EMG_154,REQ-EMG-154>>, <<REF_REQ_REQ_EMG_155,REQ-EMG-155>>, <<REF_REQ_REQ_EMG_162,REQ-EMG-162>>, <<REF_REQ_REQ_EMG_165,REQ-EMG-165>>, <<REF_REQ_REQ_EMG_166,REQ-EMG-166>>, <<REF_REQ_REQ_EMG_167,REQ-EMG-167>>, <<REF_REQ_REQ_EMG_170,REQ-EMG-170>>, <<REF_REQ_REQ_EMG_171,REQ-EMG-171>>, <<REF_REQ_REQ_EMG_172,REQ-EMG-172>>, <<REF_REQ_REQ_EMG_173,REQ-EMG-173>>, <<REF_REQ_REQ_EMG_175,REQ-EMG-175>>, <<REF_REQ_REQ_EMG_176,REQ-EMG-176>>, <<REF_REQ_REQ_EMG_178,REQ-EMG-178>>, <<REF_REQ_REQ_EMG_179,REQ-EMG-179>>, <<REF_REQ_REQ_EMG_180,REQ-EMG-180>>, <<REF_REQ_REQ_EMG_181,REQ-EMG-181>>, <<REF_REQ_REQ_EMG_183,REQ-EMG-183>>, <<REF_REQ_REQ_EMG_188,REQ-EMG-188>>, <<REF_REQ_REQ_EMG_207,REQ-EMG-207>>, <<REF_REQ_REQ_EMG_208,REQ-EMG-208>>, <<REF_REQ_REQ_EMG_212,REQ-EMG-212>>, <<REF_REQ_REQ_EMG_220,REQ-EMG-220>>, <<REF_REQ_REQ_EMG_221,REQ-EMG-221>>, <<REF_REQ_REQ_EMG_222,REQ-EMG-222>>, <<REF_REQ_REQ_EMG_223,REQ-EMG-223>>, <<REF_REQ_REQ_EMG_224,REQ-EMG-224>>, <<REF_REQ_REQ_EMG_231,REQ-EMG-231>>, <<REF_REQ_REQ_EMG_232,REQ-EMG-232>>, <<REF_REQ_REQ_EMG_233,REQ-EMG-233>>, <<REF_REQ_REQ_EMG_234,REQ-EMG-234>>, <<REF_REQ_REQ_EMG_238,REQ-EMG-238>>, <<REF_REQ_REQ_EMG_239,REQ-EMG-239>>, <<REF_REQ_REQ_EMG_240,REQ-EMG-240>>, <<REF_REQ_REQ_EMG_245,REQ-EMG-245>>, <<REF_REQ_REQ_EMG_246,REQ-EMG-246>>, <<REF_REQ_REQ_EMG_249,REQ-EMG-249>>, <<REF_REQ_REQ_EMG_252,REQ-EMG-252>>, <<REF_REQ_REQ_EMG_253,REQ-EMG-253>>, <<REF_REQ_REQ_EMG_255,REQ-EMG-255>>, <<REF_REQ_REQ_EMG_256,REQ-EMG-256>>, <<REF_REQ_REQ_EMG_257,REQ-EMG-257>>, <<REF_REQ_REQ_EMG_258,REQ-EMG-258>>, <<REF_REQ_REQ_EMG_259,REQ-EMG-259>>, <<REF_REQ_REQ_EMG_260,REQ-EMG-260>>, <<REF_REQ_REQ_EMG_263,REQ-EMG-263>>, <<REF_REQ_REQ_EMG_264,REQ-EMG-264>>, <<REF_REQ_REQ_EMG_265,REQ-EMG-265>>, <<REF_REQ_REQ_EMG_266,REQ-EMG-266>>, <<REF_REQ_REQ_EMG_267,REQ-EMG-267>>, <<REF_REQ_REQ_EMG_268,REQ-EMG-268>>, <<REF_REQ_REQ_EMG_275,REQ-EMG-275>>, <<REF_REQ_REQ_EMG_276,REQ-EMG-276>>, <<REF_REQ_REQ_EMG_277,REQ-EMG-277>>, <<REF_REQ_REQ_EMG_293,REQ-EMG-293>>, <<REF_REQ_REQ_EMG_294,REQ-EMG-294>>, <<REF_REQ_REQ_EMG_295,REQ-EMG-295>>, <<REF_REQ_REQ_EMG_296,REQ-EMG-296>>, <<REF_REQ_REQ_EMG_297,REQ-EMG-297>>, <<REF_REQ_REQ_EMG_298,REQ-EMG-298>>, <<REF_VERIFY_VER_INF_INTEGRATION_CODE_COVERAGE_TEST_63A621,Code Coverage Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_EXAMPLES_COMPANY_TEST_31D77E,Examples Company Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_EXAMPLES_GOLDEN_TEST_6E21D7,Examples Golden Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_LIFECYCLE_TEST_B69CC9,Lifecycle Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_REPOSITORY_MODEL_GATE_TEST_5C5BA0,Repository Model Gate Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_REQUIREMENT_LINKS_DISCLOSURE_TEST_D57A96,Requirement Links Disclosure Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_REQUIREMENT_LINKS_RENDER_TEST_BB7550,Requirement Links Render Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_REQUIREMENT_LINKS_TEST_C095F7,Requirement Links Test>>, <<REF_VERIFY_VER_INF_INTEGRATION_SCHEMA_V2_PROJECTION_TEST_FBFA05,Schema V2 Projection Test>>, <<REF_VERIFY_VER_INF_TEST_ACCEPTANCE_TEST_71CB24,Acceptance Test>>, <<REF_VERIFY_VER_INF_TEST_AIRBORNE_ASSURANCE_TEST_398C8C,Airborne Assurance Test>>, <<REF_VERIFY_VER_INF_TEST_ARTIFACT_TEST_852239,Artifact Test>>, <<REF_VERIFY_VER_INF_TEST_ASCIIDOC_CODE_REFERENCES_TEST_6D3A73,Asciidoc Code References Test>>, <<REF_VERIFY_VER_INF_TEST_ASCIIDOC_TEST_FBEE21,Asciidoc Test>>, <<REF_VERIFY_VER_INF_TEST_ASCIIDOC_TEST_EVIDENCE_TEST_4EBD51,Asciidoc Test Evidence Test>>, <<REF_VERIFY_VER_INF_TEST_ASSURANCE_TEST_EE1618,Assurance Test>>, <<REF_VERIFY_VER_INF_TEST_AUTHORING_RULES_TEST_1EA88F,Authoring Rules Test>>, <<REF_VERIFY_VER_INF_TEST_AVIATION_TEST_ED811A,Aviation Test>>, <<REF_VERIFY_VER_INF_TEST_AVIATION_TIER_TEST_B2B68E,Aviation Tier Test>>, <<REF_VERIFY_VER_INF_TEST_BASELINE_TEST_160260,Baseline Test>>, <<REF_VERIFY_VER_INF_TEST_BASELINE_TEST_6E1D38,Baseline Test>>, <<REF_VERIFY_VER_INF_TEST_BASELINE_TEST_FD5D93,Baseline Test>>, <<REF_VERIFY_VER_INF_TEST_BEHAVIOR_LINKS_TEST_94D5B9,Behavior Links Test>>, <<REF_VERIFY_VER_INF_TEST_BEHAVIOR_TEST_948115,Behavior Test>>, <<REF_VERIFY_VER_INF_TEST_CATALOG_NAMES_TEST_9DFC7E,Catalog Names Test>>, <<REF_VERIFY_VER_INF_TEST_CFAMILY_TEST_D53F41,Cfamily Test>>, <<REF_VERIFY_VER_INF_TEST_CHECK_DEFERS_TEST_5D373C,Check Defers Test>>, <<REF_VERIFY_VER_INF_TEST_CHECK_FLOOR_TEST_EECC31,Check Floor Test>>, <<REF_VERIFY_VER_INF_TEST_CHECK_TEST_38470F,Check Test>>, <<REF_VERIFY_VER_INF_TEST_CHECK_TEST_B63115,Check Test>>, <<REF_VERIFY_VER_INF_TEST_CHECK_TEST_C6CAB5,Check Test>>, <<REF_VERIFY_VER_INF_TEST_CHECK_TEST_E247CD,Check Test>>, <<REF_VERIFY_VER_INF_TEST_CODEROOT_TEST_D267C3,Coderoot Test>>, <<REF_VERIFY_VER_INF_TEST_CODE_COVERAGE_TEST_C1AF3A,Code Coverage Test>>, <<REF_VERIFY_VER_INF_TEST_CODE_LABELS_TEST_DB8E6F,Code Labels Test>>, <<REF_VERIFY_VER_INF_TEST_CODE_SCOPE_TEST_2A4254,Code Scope Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_CONFINEMENT_TEST_A17396,Composition Confinement Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437,Composition Lock Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_PROCESS_TEST_2A9A23,Composition Process Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_PROJECTION_TEST_980A62,Composition Projection Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_STRATEGY_TEST_62B43E,Composition Strategy Test>>, <<REF_VERIFY_VER_INF_TEST_CONFIG_TEST_B6646E,Config Test>>, <<REF_VERIFY_VER_INF_TEST_CONSISTENCY_TEST_2717DD,Consistency Test>>, <<REF_VERIFY_VER_INF_TEST_COVERAGE_TEST_D2C486,Coverage Test>>, <<REF_VERIFY_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD,Decision Acceptance Test>>, <<REF_VERIFY_VER_INF_TEST_DEFER_MATCH_TEST_82F67F,Defer Match Test>>, <<REF_VERIFY_VER_INF_TEST_DELTA_ENGINE_TEST_CB74C7,Delta Engine Test>>, <<REF_VERIFY_VER_INF_TEST_DEPENDENCY_INTERFACE_TEST_867C5F,Dependency Interface Test>>, <<REF_VERIFY_VER_INF_TEST_DOCUMENTS_TEST_C6D7D7,Documents Test>>, <<REF_VERIFY_VER_INF_TEST_EARS_PREFLIGHT_TEST_F8DE08,Ears Preflight Test>>, <<REF_VERIFY_VER_INF_TEST_ENGINECHECK_TEST_21D337,Enginecheck Test>>, <<REF_VERIFY_VER_INF_TEST_ENGINE_TEST_DBE450,Engine Test>>, <<REF_VERIFY_VER_INF_TEST_FACADE_TEST_E17700,Facade Test>>, <<REF_VERIFY_VER_INF_TEST_FILES_OWNER_TEST_1C4F5F,Files Owner Test>>, <<REF_VERIFY_VER_INF_TEST_FIXTURES_TEST_7A96D9,Fixtures Test>>, <<REF_VERIFY_VER_INF_TEST_FLOOR_TEST_76F951,Floor Test>>, <<REF_VERIFY_VER_INF_TEST_FORMAL_EVIDENCE_READ_TEST_D02FF3,Formal Evidence Read Test>>, <<REF_VERIFY_VER_INF_TEST_FORMAL_EVIDENCE_TEST_CCD862,Formal Evidence Test>>, <<REF_VERIFY_VER_INF_TEST_FORMAL_EVIDENCE_TEST_EC770F,Formal Evidence Test>>, <<REF_VERIFY_VER_INF_TEST_FORMAL_TEST_BFD398,Formal Test>>, <<REF_VERIFY_VER_INF_TEST_GATE_TEST_FE8D6A,Gate Test>>, <<REF_VERIFY_VER_INF_TEST_GEMARA_TRUTHFULNESS_TEST_F6F279,Gemara Truthfulness Test>>, <<REF_VERIFY_VER_INF_TEST_GO_STATE_TEST_D74A35,Go State Test>>, <<REF_VERIFY_VER_INF_TEST_HARDENING_TEST_D353C6,Hardening Test>>, <<REF_VERIFY_VER_INF_TEST_HARDEN_TEST_5DA9FE,Harden Test>>, <<REF_VERIFY_VER_INF_TEST_HEALTH_BASELINE_TEST_6C7156,Health Baseline Test>>, <<REF_VERIFY_VER_INF_TEST_HEALTH_BASELINE_TEST_DE6BE9,Health Baseline Test>>, <<REF_VERIFY_VER_INF_TEST_HEALTH_CONFIG_TEST_AF362C,Health Config Test>>, <<REF_VERIFY_VER_INF_TEST_HEALTH_TEST_73229A,Health Test>>, <<REF_VERIFY_VER_INF_TEST_INFERENCE_TRACE_TEST_B704D6,Inference Trace Test>>, <<REF_VERIFY_VER_INF_TEST_INFERRED_CFAMILY_TEST_B37937,Inferred Cfamily Test>>, <<REF_VERIFY_VER_INF_TEST_INFERRED_CODE_TEST_4AAEE5,Inferred Code Test>>, <<REF_VERIFY_VER_INF_TEST_INFERRED_JAVASCRIPT_TEST_9BD52A,Inferred Javascript Test>>, <<REF_VERIFY_VER_INF_TEST_INFERRED_LAYERS_TEST_6F368D,Inferred Layers Test>>, <<REF_VERIFY_VER_INF_TEST_INFERRED_PYTHON_TEST_69DB0E,Inferred Python Test>>, <<REF_VERIFY_VER_INF_TEST_INFERRED_VERIFICATION_TEST_566CE6,Inferred Verification Test>>, <<REF_VERIFY_VER_INF_TEST_INFERRED_VERILOG_TEST_5D59A5,Inferred Verilog Test>>, <<REF_VERIFY_VER_INF_TEST_INTEGRATION_TEST_5AE068,Integration Test>>, <<REF_VERIFY_VER_INF_TEST_JAVASCRIPT_TEST_A0A69C,Javascript Test>>, <<REF_VERIFY_VER_INF_TEST_KANI_TEST_474D89,Kani Test>>, <<REF_VERIFY_VER_INF_TEST_KANI_TEST_80D59A,Kani Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_GATE_TEST_435C36,Lifecycle Gate Test>>, <<REF_VERIFY_VER_INF_TEST_LIFECYCLE_TEST_785E0D,Lifecycle Test>>, <<REF_VERIFY_VER_INF_TEST_LOAD_TEST_E1FF39,Load Test>>, <<REF_VERIFY_VER_INF_TEST_LOCATION_TEST_19F6F0,Location Test>>, <<REF_VERIFY_VER_INF_TEST_MACHINE_EXPR_TEST_369B14,Machine Expr Test>>, <<REF_VERIFY_VER_INF_TEST_MACHINE_TEST_A54F9F,Machine Test>>, <<REF_VERIFY_VER_INF_TEST_MAIN_TEST_7EC1C0,Main Test>>, <<REF_VERIFY_VER_INF_TEST_MODELPOLICY_TEST_157120,Modelpolicy Test>>, <<REF_VERIFY_VER_INF_TEST_MODELPOLICY_TEST_852B3D,Modelpolicy Test>>, <<REF_VERIFY_VER_INF_TEST_NAF_EXPORT_TEST_A32B0B,Naf Export Test>>, <<REF_VERIFY_VER_INF_TEST_POAM_POLICY_TEST_C32AEA,Poam Policy Test>>, <<REF_VERIFY_VER_INF_TEST_POLICY_TEST_A3CC9E,Policy Test>>, <<REF_VERIFY_VER_INF_TEST_PROCESS_TEST_763339,Process Test>>, <<REF_VERIFY_VER_INF_TEST_PROCESS_TEST_915C88,Process Test>>, <<REF_VERIFY_VER_INF_TEST_PROCESS_TEST_B75E14,Process Test>>, <<REF_VERIFY_VER_INF_TEST_PROJECTION_TEST_56667B,Projection Test>>, <<REF_VERIFY_VER_INF_TEST_PROOFS_TEST_A2F8B7,Proofs Test>>, <<REF_VERIFY_VER_INF_TEST_PROOF_EVIDENCE_TEST_FEEC5B,Proof Evidence Test>>, <<REF_VERIFY_VER_INF_TEST_PROOF_RULES_TEST_54CED2,Proof Rules Test>>, <<REF_VERIFY_VER_INF_TEST_PYTHON_TEST_8A3F4E,Python Test>>, <<REF_VERIFY_VER_INF_TEST_REPORT_TEST_3EF4FF,Report Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TEST_493BCD,Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TEST_EB8F67,Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_REQUIRED_SWITCHES_TEST_397B98,Required Switches Test>>, <<REF_VERIFY_VER_INF_TEST_REQUIREMENT_KINDS_TEST_2B9DC9,Requirement Kinds Test>>, <<REF_VERIFY_VER_INF_TEST_REQUIREMENT_KIND_MODELING_TEST_AD9A46,Requirement Kind Modeling Test>>, <<REF_VERIFY_VER_INF_TEST_REQUIREMENT_KIND_TEST_9F126F,Requirement Kind Test>>, <<REF_VERIFY_VER_INF_TEST_REQUIREMENT_MODELING_TEST_74F22A,Requirement Modeling Test>>, <<REF_VERIFY_VER_INF_TEST_ROLLOUT_TEST_734E6D,Rollout Test>>, <<REF_VERIFY_VER_INF_TEST_SCAN_HARDENING_TEST_BFB136,Scan Hardening Test>>, <<REF_VERIFY_VER_INF_TEST_SCAN_SECOND_PASS_TEST_1C9D1B,Scan Second Pass Test>>, <<REF_VERIFY_VER_INF_TEST_SCAN_TEST_1B1F33,Scan Test>>, <<REF_VERIFY_VER_INF_TEST_SCAN_TEST_EFDB41,Scan Test>>, <<REF_VERIFY_VER_INF_TEST_SCHEMA_TEST_21FC79,Schema Test>>, <<REF_VERIFY_VER_INF_TEST_SCHEMA_VERSIONS_TEST_BCA3F3,Schema Versions Test>>, <<REF_VERIFY_VER_INF_TEST_SCHEMA_VERSION_REQUIRED_TEST_AC7296,Schema Version Required Test>>, <<REF_VERIFY_VER_INF_TEST_SEMANTIC_TEST_3E2CC0,Semantic Test>>, <<REF_VERIFY_VER_INF_TEST_STATE_DISCOVERY_TEST_424EE1,State Discovery Test>>, <<REF_VERIFY_VER_INF_TEST_STRATEGY_TEST_B7D50C,Strategy Test>>, <<REF_VERIFY_VER_INF_TEST_STRATEGY_TEST_F245E8,Strategy Test>>, <<REF_VERIFY_VER_INF_TEST_SYSML_EXPORT_TEST_819D9B,Sysml Export Test>>, <<REF_VERIFY_VER_INF_TEST_TESTFUNC_TEST_612CDF,Testfunc Test>>, <<REF_VERIFY_VER_INF_TEST_TEXTUTIL_TEST_33792B,Textutil Test>>, <<REF_VERIFY_VER_INF_TEST_TIER_POLICY_TEST_D12B71,Tier Policy Test>>, <<REF_VERIFY_VER_INF_TEST_TRACE_DELEGATED_TEST_5F315E,Trace Delegated Test>>, <<REF_VERIFY_VER_INF_TEST_TRACE_MATRIX_TEST_315E77,Trace Matrix Test>>, <<REF_VERIFY_VER_INF_TEST_TYPES_TEST_EF2B08,Types Test>>, <<REF_VERIFY_VER_INF_TEST_VALIDATE_TEST_4C11F0,Validate Test>>, <<REF_VERIFY_VER_INF_TEST_VERILOG_TEST_5CCB98,Verilog Test>>, <<REF_VERIFY_VER_INF_TEST_VOCABULARY_TEST_A9F27B,Vocabulary Test>>, <<REF_VERIFY_VER_INF_TEST_WAIVER_TEST_E71CAE,Waiver Test>>, <<REF_VERIFY_VER_INF_TEST_WORKSPACE_TEST_F6AA18,Workspace Test>>
 |===
 [[REF_IDX-CATALOG_EVT_MODEL_UPDATED]]
 [discrete]
@@ -64719,7 +64719,7 @@ Go-based architecture modeling system that generates docs, analysis views, and c
 |Key |Value
 |Kind |Catalog System
 |Name |engineering model go
-|Mentioned In |<<REF_REQ_REQ_EMG_001,REQ-EMG-001>>, <<REF_REQ_REQ_EMG_003,REQ-EMG-003>>, <<REF_REQ_REQ_EMG_004,REQ-EMG-004>>, <<REF_REQ_REQ_EMG_005,REQ-EMG-005>>, <<REF_REQ_REQ_EMG_006,REQ-EMG-006>>, <<REF_REQ_REQ_EMG_007,REQ-EMG-007>>, <<REF_REQ_REQ_EMG_008,REQ-EMG-008>>, <<REF_REQ_REQ_EMG_009,REQ-EMG-009>>, <<REF_REQ_REQ_EMG_010,REQ-EMG-010>>, <<REF_REQ_REQ_EMG_011,REQ-EMG-011>>, <<REF_REQ_REQ_EMG_012,REQ-EMG-012>>, <<REF_REQ_REQ_EMG_013,REQ-EMG-013>>, <<REF_REQ_REQ_EMG_014,REQ-EMG-014>>, <<REF_REQ_REQ_EMG_015,REQ-EMG-015>>, <<REF_REQ_REQ_EMG_016,REQ-EMG-016>>, <<REF_REQ_REQ_EMG_017,REQ-EMG-017>>, <<REF_REQ_REQ_EMG_018,REQ-EMG-018>>, <<REF_REQ_REQ_EMG_019,REQ-EMG-019>>, <<REF_REQ_REQ_EMG_020,REQ-EMG-020>>, <<REF_REQ_REQ_EMG_021,REQ-EMG-021>>, <<REF_REQ_REQ_EMG_022,REQ-EMG-022>>, <<REF_REQ_REQ_EMG_023,REQ-EMG-023>>, <<REF_REQ_REQ_EMG_024,REQ-EMG-024>>, <<REF_REQ_REQ_EMG_025,REQ-EMG-025>>, <<REF_REQ_REQ_EMG_026,REQ-EMG-026>>, <<REF_REQ_REQ_EMG_027,REQ-EMG-027>>, <<REF_REQ_REQ_EMG_028,REQ-EMG-028>>, <<REF_REQ_REQ_EMG_029,REQ-EMG-029>>, <<REF_REQ_REQ_EMG_030,REQ-EMG-030>>, <<REF_REQ_REQ_EMG_031,REQ-EMG-031>>, <<REF_REQ_REQ_EMG_032,REQ-EMG-032>>, <<REF_REQ_REQ_EMG_033,REQ-EMG-033>>, <<REF_REQ_REQ_EMG_034,REQ-EMG-034>>, <<REF_REQ_REQ_EMG_035,REQ-EMG-035>>, <<REF_REQ_REQ_EMG_036,REQ-EMG-036>>, <<REF_REQ_REQ_EMG_037,REQ-EMG-037>>, <<REF_REQ_REQ_EMG_038,REQ-EMG-038>>, <<REF_REQ_REQ_EMG_039,REQ-EMG-039>>, <<REF_REQ_REQ_EMG_040,REQ-EMG-040>>, <<REF_REQ_REQ_EMG_041,REQ-EMG-041>>, <<REF_REQ_REQ_EMG_042,REQ-EMG-042>>, <<REF_REQ_REQ_EMG_043,REQ-EMG-043>>, <<REF_REQ_REQ_EMG_044,REQ-EMG-044>>, <<REF_REQ_REQ_EMG_045,REQ-EMG-045>>, <<REF_REQ_REQ_EMG_046,REQ-EMG-046>>, <<REF_REQ_REQ_EMG_047,REQ-EMG-047>>, <<REF_REQ_REQ_EMG_048,REQ-EMG-048>>, <<REF_REQ_REQ_EMG_049,REQ-EMG-049>>, <<REF_REQ_REQ_EMG_050,REQ-EMG-050>>, <<REF_REQ_REQ_EMG_051,REQ-EMG-051>>, <<REF_REQ_REQ_EMG_052,REQ-EMG-052>>, <<REF_REQ_REQ_EMG_053,REQ-EMG-053>>, <<REF_REQ_REQ_EMG_054,REQ-EMG-054>>, <<REF_REQ_REQ_EMG_055,REQ-EMG-055>>, <<REF_REQ_REQ_EMG_056,REQ-EMG-056>>, <<REF_REQ_REQ_EMG_057,REQ-EMG-057>>, <<REF_REQ_REQ_EMG_058,REQ-EMG-058>>, <<REF_REQ_REQ_EMG_059,REQ-EMG-059>>, <<REF_REQ_REQ_EMG_060,REQ-EMG-060>>, <<REF_REQ_REQ_EMG_061,REQ-EMG-061>>, <<REF_REQ_REQ_EMG_062,REQ-EMG-062>>, <<REF_REQ_REQ_EMG_063,REQ-EMG-063>>, <<REF_REQ_REQ_EMG_064,REQ-EMG-064>>, <<REF_REQ_REQ_EMG_065,REQ-EMG-065>>, <<REF_REQ_REQ_EMG_066,REQ-EMG-066>>, <<REF_REQ_REQ_EMG_067,REQ-EMG-067>>, <<REF_REQ_REQ_EMG_068,REQ-EMG-068>>, <<REF_REQ_REQ_EMG_069,REQ-EMG-069>>, <<REF_REQ_REQ_EMG_070,REQ-EMG-070>>, <<REF_REQ_REQ_EMG_071,REQ-EMG-071>>, <<REF_REQ_REQ_EMG_072,REQ-EMG-072>>, <<REF_REQ_REQ_EMG_073,REQ-EMG-073>>, <<REF_REQ_REQ_EMG_080,REQ-EMG-080>>, <<REF_REQ_REQ_EMG_081,REQ-EMG-081>>, <<REF_REQ_REQ_EMG_082,REQ-EMG-082>>, <<REF_REQ_REQ_EMG_083,REQ-EMG-083>>, <<REF_REQ_REQ_EMG_084,REQ-EMG-084>>, <<REF_REQ_REQ_EMG_085,REQ-EMG-085>>, <<REF_REQ_REQ_EMG_086,REQ-EMG-086>>, <<REF_REQ_REQ_EMG_087,REQ-EMG-087>>, <<REF_REQ_REQ_EMG_088,REQ-EMG-088>>, <<REF_REQ_REQ_EMG_089,REQ-EMG-089>>, <<REF_REQ_REQ_EMG_090,REQ-EMG-090>>, <<REF_REQ_REQ_EMG_091,REQ-EMG-091>>, <<REF_REQ_REQ_EMG_092,REQ-EMG-092>>, <<REF_REQ_REQ_EMG_093,REQ-EMG-093>>, <<REF_REQ_REQ_EMG_094,REQ-EMG-094>>, <<REF_REQ_REQ_EMG_095,REQ-EMG-095>>, <<REF_REQ_REQ_EMG_096,REQ-EMG-096>>, <<REF_REQ_REQ_EMG_097,REQ-EMG-097>>, <<REF_REQ_REQ_EMG_098,REQ-EMG-098>>, <<REF_REQ_REQ_EMG_099,REQ-EMG-099>>, <<REF_REQ_REQ_EMG_100,REQ-EMG-100>>, <<REF_REQ_REQ_EMG_101,REQ-EMG-101>>, <<REF_REQ_REQ_EMG_102,REQ-EMG-102>>, <<REF_REQ_REQ_EMG_103,REQ-EMG-103>>, <<REF_REQ_REQ_EMG_104,REQ-EMG-104>>, <<REF_REQ_REQ_EMG_105,REQ-EMG-105>>, <<REF_REQ_REQ_EMG_106,REQ-EMG-106>>, <<REF_REQ_REQ_EMG_107,REQ-EMG-107>>, <<REF_REQ_REQ_EMG_108,REQ-EMG-108>>, <<REF_REQ_REQ_EMG_109,REQ-EMG-109>>, <<REF_REQ_REQ_EMG_110,REQ-EMG-110>>, <<REF_REQ_REQ_EMG_111,REQ-EMG-111>>, <<REF_REQ_REQ_EMG_112,REQ-EMG-112>>, <<REF_REQ_REQ_EMG_113,REQ-EMG-113>>, <<REF_REQ_REQ_EMG_114,REQ-EMG-114>>, <<REF_REQ_REQ_EMG_115,REQ-EMG-115>>, <<REF_REQ_REQ_EMG_116,REQ-EMG-116>>, <<REF_REQ_REQ_EMG_117,REQ-EMG-117>>, <<REF_REQ_REQ_EMG_118,REQ-EMG-118>>, <<REF_REQ_REQ_EMG_119,REQ-EMG-119>>, <<REF_REQ_REQ_EMG_120,REQ-EMG-120>>, <<REF_REQ_REQ_EMG_121,REQ-EMG-121>>, <<REF_REQ_REQ_EMG_122,REQ-EMG-122>>, <<REF_REQ_REQ_EMG_123,REQ-EMG-123>>, <<REF_REQ_REQ_EMG_124,REQ-EMG-124>>, <<REF_REQ_REQ_EMG_125,REQ-EMG-125>>, <<REF_REQ_REQ_EMG_126,REQ-EMG-126>>, <<REF_REQ_REQ_EMG_127,REQ-EMG-127>>, <<REF_REQ_REQ_EMG_128,REQ-EMG-128>>, <<REF_REQ_REQ_EMG_129,REQ-EMG-129>>, <<REF_REQ_REQ_EMG_130,REQ-EMG-130>>, <<REF_REQ_REQ_EMG_131,REQ-EMG-131>>, <<REF_REQ_REQ_EMG_132,REQ-EMG-132>>, <<REF_REQ_REQ_EMG_133,REQ-EMG-133>>, <<REF_REQ_REQ_EMG_134,REQ-EMG-134>>, <<REF_REQ_REQ_EMG_135,REQ-EMG-135>>, <<REF_REQ_REQ_EMG_136,REQ-EMG-136>>, <<REF_REQ_REQ_EMG_137,REQ-EMG-137>>, <<REF_REQ_REQ_EMG_138,REQ-EMG-138>>, <<REF_REQ_REQ_EMG_139,REQ-EMG-139>>, <<REF_REQ_REQ_EMG_140,REQ-EMG-140>>, <<REF_REQ_REQ_EMG_141,REQ-EMG-141>>, <<REF_REQ_REQ_EMG_142,REQ-EMG-142>>, <<REF_REQ_REQ_EMG_143,REQ-EMG-143>>, <<REF_REQ_REQ_EMG_144,REQ-EMG-144>>, <<REF_REQ_REQ_EMG_145,REQ-EMG-145>>, <<REF_REQ_REQ_EMG_146,REQ-EMG-146>>, <<REF_REQ_REQ_EMG_147,REQ-EMG-147>>, <<REF_REQ_REQ_EMG_148,REQ-EMG-148>>, <<REF_REQ_REQ_EMG_149,REQ-EMG-149>>, <<REF_REQ_REQ_EMG_150,REQ-EMG-150>>, <<REF_REQ_REQ_EMG_151,REQ-EMG-151>>, <<REF_REQ_REQ_EMG_152,REQ-EMG-152>>, <<REF_REQ_REQ_EMG_153,REQ-EMG-153>>, <<REF_REQ_REQ_EMG_154,REQ-EMG-154>>, <<REF_REQ_REQ_EMG_155,REQ-EMG-155>>, <<REF_REQ_REQ_EMG_156,REQ-EMG-156>>, <<REF_REQ_REQ_EMG_157,REQ-EMG-157>>, <<REF_REQ_REQ_EMG_158,REQ-EMG-158>>, <<REF_REQ_REQ_EMG_159,REQ-EMG-159>>, <<REF_REQ_REQ_EMG_160,REQ-EMG-160>>, <<REF_REQ_REQ_EMG_161,REQ-EMG-161>>, <<REF_REQ_REQ_EMG_162,REQ-EMG-162>>, <<REF_REQ_REQ_EMG_163,REQ-EMG-163>>, <<REF_REQ_REQ_EMG_164,REQ-EMG-164>>, <<REF_REQ_REQ_EMG_165,REQ-EMG-165>>, <<REF_REQ_REQ_EMG_166,REQ-EMG-166>>, <<REF_REQ_REQ_EMG_167,REQ-EMG-167>>, <<REF_REQ_REQ_EMG_168,REQ-EMG-168>>, <<REF_REQ_REQ_EMG_169,REQ-EMG-169>>, <<REF_REQ_REQ_EMG_170,REQ-EMG-170>>, <<REF_REQ_REQ_EMG_171,REQ-EMG-171>>, <<REF_REQ_REQ_EMG_172,REQ-EMG-172>>, <<REF_REQ_REQ_EMG_173,REQ-EMG-173>>, <<REF_REQ_REQ_EMG_174,REQ-EMG-174>>, <<REF_REQ_REQ_EMG_175,REQ-EMG-175>>, <<REF_REQ_REQ_EMG_176,REQ-EMG-176>>, <<REF_REQ_REQ_EMG_177,REQ-EMG-177>>, <<REF_REQ_REQ_EMG_178,REQ-EMG-178>>, <<REF_REQ_REQ_EMG_179,REQ-EMG-179>>, <<REF_REQ_REQ_EMG_180,REQ-EMG-180>>, <<REF_REQ_REQ_EMG_181,REQ-EMG-181>>, <<REF_REQ_REQ_EMG_182,REQ-EMG-182>>, <<REF_REQ_REQ_EMG_183,REQ-EMG-183>>, <<REF_REQ_REQ_EMG_184,REQ-EMG-184>>, <<REF_REQ_REQ_EMG_185,REQ-EMG-185>>, <<REF_REQ_REQ_EMG_186,REQ-EMG-186>>, <<REF_REQ_REQ_EMG_187,REQ-EMG-187>>, <<REF_REQ_REQ_EMG_188,REQ-EMG-188>>, <<REF_REQ_REQ_EMG_189,REQ-EMG-189>>, <<REF_REQ_REQ_EMG_190,REQ-EMG-190>>, <<REF_REQ_REQ_EMG_191,REQ-EMG-191>>, <<REF_REQ_REQ_EMG_192,REQ-EMG-192>>, <<REF_REQ_REQ_EMG_193,REQ-EMG-193>>, <<REF_REQ_REQ_EMG_194,REQ-EMG-194>>, <<REF_REQ_REQ_EMG_195,REQ-EMG-195>>, <<REF_REQ_REQ_EMG_196,REQ-EMG-196>>, <<REF_REQ_REQ_EMG_197,REQ-EMG-197>>, <<REF_REQ_REQ_EMG_198,REQ-EMG-198>>, <<REF_REQ_REQ_EMG_199,REQ-EMG-199>>, <<REF_REQ_REQ_EMG_200,REQ-EMG-200>>, <<REF_REQ_REQ_EMG_201,REQ-EMG-201>>, <<REF_REQ_REQ_EMG_202,REQ-EMG-202>>, <<REF_REQ_REQ_EMG_203,REQ-EMG-203>>, <<REF_REQ_REQ_EMG_204,REQ-EMG-204>>, <<REF_REQ_REQ_EMG_205,REQ-EMG-205>>, <<REF_REQ_REQ_EMG_206,REQ-EMG-206>>, <<REF_REQ_REQ_EMG_207,REQ-EMG-207>>, <<REF_REQ_REQ_EMG_208,REQ-EMG-208>>, <<REF_REQ_REQ_EMG_211,REQ-EMG-211>>, <<REF_REQ_REQ_EMG_212,REQ-EMG-212>>, <<REF_REQ_REQ_EMG_213,REQ-EMG-213>>, <<REF_REQ_REQ_EMG_214,REQ-EMG-214>>, <<REF_REQ_REQ_EMG_215,REQ-EMG-215>>, <<REF_REQ_REQ_EMG_216,REQ-EMG-216>>, <<REF_REQ_REQ_EMG_217,REQ-EMG-217>>, <<REF_REQ_REQ_EMG_218,REQ-EMG-218>>, <<REF_REQ_REQ_EMG_220,REQ-EMG-220>>, <<REF_REQ_REQ_EMG_221,REQ-EMG-221>>, <<REF_REQ_REQ_EMG_222,REQ-EMG-222>>, <<REF_REQ_REQ_EMG_223,REQ-EMG-223>>, <<REF_REQ_REQ_EMG_224,REQ-EMG-224>>, <<REF_REQ_REQ_EMG_225,REQ-EMG-225>>, <<REF_REQ_REQ_EMG_230,REQ-EMG-230>>, <<REF_REQ_REQ_EMG_231,REQ-EMG-231>>, <<REF_REQ_REQ_EMG_232,REQ-EMG-232>>, <<REF_REQ_REQ_EMG_233,REQ-EMG-233>>, <<REF_REQ_REQ_EMG_234,REQ-EMG-234>>, <<REF_REQ_REQ_EMG_235,REQ-EMG-235>>, <<REF_REQ_REQ_EMG_236,REQ-EMG-236>>, <<REF_REQ_REQ_EMG_237,REQ-EMG-237>>, <<REF_REQ_REQ_EMG_238,REQ-EMG-238>>, <<REF_REQ_REQ_EMG_239,REQ-EMG-239>>, <<REF_REQ_REQ_EMG_240,REQ-EMG-240>>, <<REF_REQ_REQ_EMG_241,REQ-EMG-241>>, <<REF_REQ_REQ_EMG_242,REQ-EMG-242>>, <<REF_REQ_REQ_EMG_243,REQ-EMG-243>>, <<REF_REQ_REQ_EMG_244,REQ-EMG-244>>, <<REF_REQ_REQ_EMG_245,REQ-EMG-245>>, <<REF_REQ_REQ_EMG_246,REQ-EMG-246>>, <<REF_REQ_REQ_EMG_247,REQ-EMG-247>>, <<REF_REQ_REQ_EMG_248,REQ-EMG-248>>, <<REF_REQ_REQ_EMG_249,REQ-EMG-249>>, <<REF_REQ_REQ_EMG_250,REQ-EMG-250>>, <<REF_REQ_REQ_EMG_251,REQ-EMG-251>>, <<REF_REQ_REQ_EMG_252,REQ-EMG-252>>, <<REF_REQ_REQ_EMG_253,REQ-EMG-253>>, <<REF_REQ_REQ_EMG_254,REQ-EMG-254>>, <<REF_REQ_REQ_EMG_255,REQ-EMG-255>>, <<REF_REQ_REQ_EMG_256,REQ-EMG-256>>, <<REF_REQ_REQ_EMG_257,REQ-EMG-257>>, <<REF_REQ_REQ_EMG_258,REQ-EMG-258>>, <<REF_REQ_REQ_EMG_259,REQ-EMG-259>>, <<REF_REQ_REQ_EMG_260,REQ-EMG-260>>, <<REF_REQ_REQ_EMG_261,REQ-EMG-261>>, <<REF_REQ_REQ_EMG_262,REQ-EMG-262>>, <<REF_REQ_REQ_EMG_263,REQ-EMG-263>>, <<REF_REQ_REQ_EMG_264,REQ-EMG-264>>, <<REF_REQ_REQ_EMG_265,REQ-EMG-265>>, <<REF_REQ_REQ_EMG_266,REQ-EMG-266>>, <<REF_REQ_REQ_EMG_267,REQ-EMG-267>>, <<REF_REQ_REQ_EMG_268,REQ-EMG-268>>, <<REF_REQ_REQ_EMG_269,REQ-EMG-269>>, <<REF_REQ_REQ_EMG_270,REQ-EMG-270>>, <<REF_REQ_REQ_EMG_271,REQ-EMG-271>>, <<REF_REQ_REQ_EMG_272,REQ-EMG-272>>, <<REF_REQ_REQ_EMG_273,REQ-EMG-273>>, <<REF_REQ_REQ_EMG_274,REQ-EMG-274>>, <<REF_REQ_REQ_EMG_275,REQ-EMG-275>>, <<REF_REQ_REQ_EMG_276,REQ-EMG-276>>, <<REF_REQ_REQ_EMG_277,REQ-EMG-277>>, <<REF_REQ_REQ_EMG_278,REQ-EMG-278>>, <<REF_REQ_REQ_EMG_279,REQ-EMG-279>>, <<REF_REQ_REQ_EMG_285,REQ-EMG-285>>, <<REF_REQ_REQ_EMG_286,REQ-EMG-286>>, <<REF_REQ_REQ_EMG_287,REQ-EMG-287>>, <<REF_REQ_REQ_EMG_288,REQ-EMG-288>>, <<REF_REQ_REQ_EMG_289,REQ-EMG-289>>, <<REF_REQ_REQ_EMG_290,REQ-EMG-290>>, <<REF_REQ_REQ_EMG_291,REQ-EMG-291>>, <<REF_REQ_REQ_EMG_292,REQ-EMG-292>>, <<REF_REQ_REQ_EMG_293,REQ-EMG-293>>, <<REF_REQ_REQ_EMG_294,REQ-EMG-294>>, <<REF_REQ_REQ_EMG_295,REQ-EMG-295>>, <<REF_REQ_REQ_EMG_296,REQ-EMG-296>>, <<REF_REQ_REQ_EMG_297,REQ-EMG-297>>, <<REF_REQ_REQ_EMG_298,REQ-EMG-298>>
+|Mentioned In |<<REF_REQ_REQ_EMG_001,REQ-EMG-001>>, <<REF_REQ_REQ_EMG_003,REQ-EMG-003>>, <<REF_REQ_REQ_EMG_004,REQ-EMG-004>>, <<REF_REQ_REQ_EMG_005,REQ-EMG-005>>, <<REF_REQ_REQ_EMG_006,REQ-EMG-006>>, <<REF_REQ_REQ_EMG_007,REQ-EMG-007>>, <<REF_REQ_REQ_EMG_008,REQ-EMG-008>>, <<REF_REQ_REQ_EMG_009,REQ-EMG-009>>, <<REF_REQ_REQ_EMG_010,REQ-EMG-010>>, <<REF_REQ_REQ_EMG_011,REQ-EMG-011>>, <<REF_REQ_REQ_EMG_012,REQ-EMG-012>>, <<REF_REQ_REQ_EMG_013,REQ-EMG-013>>, <<REF_REQ_REQ_EMG_014,REQ-EMG-014>>, <<REF_REQ_REQ_EMG_015,REQ-EMG-015>>, <<REF_REQ_REQ_EMG_016,REQ-EMG-016>>, <<REF_REQ_REQ_EMG_017,REQ-EMG-017>>, <<REF_REQ_REQ_EMG_018,REQ-EMG-018>>, <<REF_REQ_REQ_EMG_019,REQ-EMG-019>>, <<REF_REQ_REQ_EMG_020,REQ-EMG-020>>, <<REF_REQ_REQ_EMG_021,REQ-EMG-021>>, <<REF_REQ_REQ_EMG_022,REQ-EMG-022>>, <<REF_REQ_REQ_EMG_023,REQ-EMG-023>>, <<REF_REQ_REQ_EMG_024,REQ-EMG-024>>, <<REF_REQ_REQ_EMG_025,REQ-EMG-025>>, <<REF_REQ_REQ_EMG_026,REQ-EMG-026>>, <<REF_REQ_REQ_EMG_027,REQ-EMG-027>>, <<REF_REQ_REQ_EMG_028,REQ-EMG-028>>, <<REF_REQ_REQ_EMG_029,REQ-EMG-029>>, <<REF_REQ_REQ_EMG_030,REQ-EMG-030>>, <<REF_REQ_REQ_EMG_031,REQ-EMG-031>>, <<REF_REQ_REQ_EMG_032,REQ-EMG-032>>, <<REF_REQ_REQ_EMG_033,REQ-EMG-033>>, <<REF_REQ_REQ_EMG_034,REQ-EMG-034>>, <<REF_REQ_REQ_EMG_035,REQ-EMG-035>>, <<REF_REQ_REQ_EMG_036,REQ-EMG-036>>, <<REF_REQ_REQ_EMG_037,REQ-EMG-037>>, <<REF_REQ_REQ_EMG_038,REQ-EMG-038>>, <<REF_REQ_REQ_EMG_039,REQ-EMG-039>>, <<REF_REQ_REQ_EMG_040,REQ-EMG-040>>, <<REF_REQ_REQ_EMG_041,REQ-EMG-041>>, <<REF_REQ_REQ_EMG_042,REQ-EMG-042>>, <<REF_REQ_REQ_EMG_043,REQ-EMG-043>>, <<REF_REQ_REQ_EMG_044,REQ-EMG-044>>, <<REF_REQ_REQ_EMG_045,REQ-EMG-045>>, <<REF_REQ_REQ_EMG_046,REQ-EMG-046>>, <<REF_REQ_REQ_EMG_047,REQ-EMG-047>>, <<REF_REQ_REQ_EMG_048,REQ-EMG-048>>, <<REF_REQ_REQ_EMG_049,REQ-EMG-049>>, <<REF_REQ_REQ_EMG_050,REQ-EMG-050>>, <<REF_REQ_REQ_EMG_051,REQ-EMG-051>>, <<REF_REQ_REQ_EMG_052,REQ-EMG-052>>, <<REF_REQ_REQ_EMG_053,REQ-EMG-053>>, <<REF_REQ_REQ_EMG_054,REQ-EMG-054>>, <<REF_REQ_REQ_EMG_055,REQ-EMG-055>>, <<REF_REQ_REQ_EMG_056,REQ-EMG-056>>, <<REF_REQ_REQ_EMG_057,REQ-EMG-057>>, <<REF_REQ_REQ_EMG_058,REQ-EMG-058>>, <<REF_REQ_REQ_EMG_059,REQ-EMG-059>>, <<REF_REQ_REQ_EMG_060,REQ-EMG-060>>, <<REF_REQ_REQ_EMG_061,REQ-EMG-061>>, <<REF_REQ_REQ_EMG_062,REQ-EMG-062>>, <<REF_REQ_REQ_EMG_063,REQ-EMG-063>>, <<REF_REQ_REQ_EMG_064,REQ-EMG-064>>, <<REF_REQ_REQ_EMG_065,REQ-EMG-065>>, <<REF_REQ_REQ_EMG_066,REQ-EMG-066>>, <<REF_REQ_REQ_EMG_067,REQ-EMG-067>>, <<REF_REQ_REQ_EMG_068,REQ-EMG-068>>, <<REF_REQ_REQ_EMG_069,REQ-EMG-069>>, <<REF_REQ_REQ_EMG_070,REQ-EMG-070>>, <<REF_REQ_REQ_EMG_071,REQ-EMG-071>>, <<REF_REQ_REQ_EMG_072,REQ-EMG-072>>, <<REF_REQ_REQ_EMG_073,REQ-EMG-073>>, <<REF_REQ_REQ_EMG_080,REQ-EMG-080>>, <<REF_REQ_REQ_EMG_081,REQ-EMG-081>>, <<REF_REQ_REQ_EMG_082,REQ-EMG-082>>, <<REF_REQ_REQ_EMG_083,REQ-EMG-083>>, <<REF_REQ_REQ_EMG_084,REQ-EMG-084>>, <<REF_REQ_REQ_EMG_085,REQ-EMG-085>>, <<REF_REQ_REQ_EMG_086,REQ-EMG-086>>, <<REF_REQ_REQ_EMG_087,REQ-EMG-087>>, <<REF_REQ_REQ_EMG_088,REQ-EMG-088>>, <<REF_REQ_REQ_EMG_089,REQ-EMG-089>>, <<REF_REQ_REQ_EMG_090,REQ-EMG-090>>, <<REF_REQ_REQ_EMG_091,REQ-EMG-091>>, <<REF_REQ_REQ_EMG_092,REQ-EMG-092>>, <<REF_REQ_REQ_EMG_093,REQ-EMG-093>>, <<REF_REQ_REQ_EMG_094,REQ-EMG-094>>, <<REF_REQ_REQ_EMG_095,REQ-EMG-095>>, <<REF_REQ_REQ_EMG_096,REQ-EMG-096>>, <<REF_REQ_REQ_EMG_097,REQ-EMG-097>>, <<REF_REQ_REQ_EMG_098,REQ-EMG-098>>, <<REF_REQ_REQ_EMG_099,REQ-EMG-099>>, <<REF_REQ_REQ_EMG_100,REQ-EMG-100>>, <<REF_REQ_REQ_EMG_101,REQ-EMG-101>>, <<REF_REQ_REQ_EMG_102,REQ-EMG-102>>, <<REF_REQ_REQ_EMG_103,REQ-EMG-103>>, <<REF_REQ_REQ_EMG_104,REQ-EMG-104>>, <<REF_REQ_REQ_EMG_105,REQ-EMG-105>>, <<REF_REQ_REQ_EMG_106,REQ-EMG-106>>, <<REF_REQ_REQ_EMG_107,REQ-EMG-107>>, <<REF_REQ_REQ_EMG_108,REQ-EMG-108>>, <<REF_REQ_REQ_EMG_109,REQ-EMG-109>>, <<REF_REQ_REQ_EMG_110,REQ-EMG-110>>, <<REF_REQ_REQ_EMG_111,REQ-EMG-111>>, <<REF_REQ_REQ_EMG_112,REQ-EMG-112>>, <<REF_REQ_REQ_EMG_113,REQ-EMG-113>>, <<REF_REQ_REQ_EMG_114,REQ-EMG-114>>, <<REF_REQ_REQ_EMG_115,REQ-EMG-115>>, <<REF_REQ_REQ_EMG_116,REQ-EMG-116>>, <<REF_REQ_REQ_EMG_117,REQ-EMG-117>>, <<REF_REQ_REQ_EMG_118,REQ-EMG-118>>, <<REF_REQ_REQ_EMG_119,REQ-EMG-119>>, <<REF_REQ_REQ_EMG_120,REQ-EMG-120>>, <<REF_REQ_REQ_EMG_121,REQ-EMG-121>>, <<REF_REQ_REQ_EMG_122,REQ-EMG-122>>, <<REF_REQ_REQ_EMG_123,REQ-EMG-123>>, <<REF_REQ_REQ_EMG_124,REQ-EMG-124>>, <<REF_REQ_REQ_EMG_125,REQ-EMG-125>>, <<REF_REQ_REQ_EMG_126,REQ-EMG-126>>, <<REF_REQ_REQ_EMG_127,REQ-EMG-127>>, <<REF_REQ_REQ_EMG_128,REQ-EMG-128>>, <<REF_REQ_REQ_EMG_129,REQ-EMG-129>>, <<REF_REQ_REQ_EMG_130,REQ-EMG-130>>, <<REF_REQ_REQ_EMG_131,REQ-EMG-131>>, <<REF_REQ_REQ_EMG_132,REQ-EMG-132>>, <<REF_REQ_REQ_EMG_133,REQ-EMG-133>>, <<REF_REQ_REQ_EMG_134,REQ-EMG-134>>, <<REF_REQ_REQ_EMG_135,REQ-EMG-135>>, <<REF_REQ_REQ_EMG_136,REQ-EMG-136>>, <<REF_REQ_REQ_EMG_137,REQ-EMG-137>>, <<REF_REQ_REQ_EMG_138,REQ-EMG-138>>, <<REF_REQ_REQ_EMG_139,REQ-EMG-139>>, <<REF_REQ_REQ_EMG_140,REQ-EMG-140>>, <<REF_REQ_REQ_EMG_141,REQ-EMG-141>>, <<REF_REQ_REQ_EMG_142,REQ-EMG-142>>, <<REF_REQ_REQ_EMG_143,REQ-EMG-143>>, <<REF_REQ_REQ_EMG_144,REQ-EMG-144>>, <<REF_REQ_REQ_EMG_145,REQ-EMG-145>>, <<REF_REQ_REQ_EMG_146,REQ-EMG-146>>, <<REF_REQ_REQ_EMG_147,REQ-EMG-147>>, <<REF_REQ_REQ_EMG_148,REQ-EMG-148>>, <<REF_REQ_REQ_EMG_149,REQ-EMG-149>>, <<REF_REQ_REQ_EMG_150,REQ-EMG-150>>, <<REF_REQ_REQ_EMG_151,REQ-EMG-151>>, <<REF_REQ_REQ_EMG_152,REQ-EMG-152>>, <<REF_REQ_REQ_EMG_153,REQ-EMG-153>>, <<REF_REQ_REQ_EMG_154,REQ-EMG-154>>, <<REF_REQ_REQ_EMG_155,REQ-EMG-155>>, <<REF_REQ_REQ_EMG_156,REQ-EMG-156>>, <<REF_REQ_REQ_EMG_157,REQ-EMG-157>>, <<REF_REQ_REQ_EMG_158,REQ-EMG-158>>, <<REF_REQ_REQ_EMG_159,REQ-EMG-159>>, <<REF_REQ_REQ_EMG_160,REQ-EMG-160>>, <<REF_REQ_REQ_EMG_161,REQ-EMG-161>>, <<REF_REQ_REQ_EMG_162,REQ-EMG-162>>, <<REF_REQ_REQ_EMG_163,REQ-EMG-163>>, <<REF_REQ_REQ_EMG_164,REQ-EMG-164>>, <<REF_REQ_REQ_EMG_165,REQ-EMG-165>>, <<REF_REQ_REQ_EMG_166,REQ-EMG-166>>, <<REF_REQ_REQ_EMG_167,REQ-EMG-167>>, <<REF_REQ_REQ_EMG_168,REQ-EMG-168>>, <<REF_REQ_REQ_EMG_169,REQ-EMG-169>>, <<REF_REQ_REQ_EMG_170,REQ-EMG-170>>, <<REF_REQ_REQ_EMG_171,REQ-EMG-171>>, <<REF_REQ_REQ_EMG_172,REQ-EMG-172>>, <<REF_REQ_REQ_EMG_173,REQ-EMG-173>>, <<REF_REQ_REQ_EMG_174,REQ-EMG-174>>, <<REF_REQ_REQ_EMG_175,REQ-EMG-175>>, <<REF_REQ_REQ_EMG_176,REQ-EMG-176>>, <<REF_REQ_REQ_EMG_177,REQ-EMG-177>>, <<REF_REQ_REQ_EMG_178,REQ-EMG-178>>, <<REF_REQ_REQ_EMG_179,REQ-EMG-179>>, <<REF_REQ_REQ_EMG_180,REQ-EMG-180>>, <<REF_REQ_REQ_EMG_181,REQ-EMG-181>>, <<REF_REQ_REQ_EMG_182,REQ-EMG-182>>, <<REF_REQ_REQ_EMG_183,REQ-EMG-183>>, <<REF_REQ_REQ_EMG_184,REQ-EMG-184>>, <<REF_REQ_REQ_EMG_185,REQ-EMG-185>>, <<REF_REQ_REQ_EMG_186,REQ-EMG-186>>, <<REF_REQ_REQ_EMG_187,REQ-EMG-187>>, <<REF_REQ_REQ_EMG_188,REQ-EMG-188>>, <<REF_REQ_REQ_EMG_189,REQ-EMG-189>>, <<REF_REQ_REQ_EMG_190,REQ-EMG-190>>, <<REF_REQ_REQ_EMG_191,REQ-EMG-191>>, <<REF_REQ_REQ_EMG_192,REQ-EMG-192>>, <<REF_REQ_REQ_EMG_193,REQ-EMG-193>>, <<REF_REQ_REQ_EMG_194,REQ-EMG-194>>, <<REF_REQ_REQ_EMG_195,REQ-EMG-195>>, <<REF_REQ_REQ_EMG_196,REQ-EMG-196>>, <<REF_REQ_REQ_EMG_197,REQ-EMG-197>>, <<REF_REQ_REQ_EMG_198,REQ-EMG-198>>, <<REF_REQ_REQ_EMG_199,REQ-EMG-199>>, <<REF_REQ_REQ_EMG_200,REQ-EMG-200>>, <<REF_REQ_REQ_EMG_201,REQ-EMG-201>>, <<REF_REQ_REQ_EMG_202,REQ-EMG-202>>, <<REF_REQ_REQ_EMG_203,REQ-EMG-203>>, <<REF_REQ_REQ_EMG_204,REQ-EMG-204>>, <<REF_REQ_REQ_EMG_205,REQ-EMG-205>>, <<REF_REQ_REQ_EMG_206,REQ-EMG-206>>, <<REF_REQ_REQ_EMG_207,REQ-EMG-207>>, <<REF_REQ_REQ_EMG_208,REQ-EMG-208>>, <<REF_REQ_REQ_EMG_211,REQ-EMG-211>>, <<REF_REQ_REQ_EMG_212,REQ-EMG-212>>, <<REF_REQ_REQ_EMG_213,REQ-EMG-213>>, <<REF_REQ_REQ_EMG_214,REQ-EMG-214>>, <<REF_REQ_REQ_EMG_215,REQ-EMG-215>>, <<REF_REQ_REQ_EMG_216,REQ-EMG-216>>, <<REF_REQ_REQ_EMG_217,REQ-EMG-217>>, <<REF_REQ_REQ_EMG_218,REQ-EMG-218>>, <<REF_REQ_REQ_EMG_220,REQ-EMG-220>>, <<REF_REQ_REQ_EMG_221,REQ-EMG-221>>, <<REF_REQ_REQ_EMG_222,REQ-EMG-222>>, <<REF_REQ_REQ_EMG_223,REQ-EMG-223>>, <<REF_REQ_REQ_EMG_224,REQ-EMG-224>>, <<REF_REQ_REQ_EMG_225,REQ-EMG-225>>, <<REF_REQ_REQ_EMG_230,REQ-EMG-230>>, <<REF_REQ_REQ_EMG_231,REQ-EMG-231>>, <<REF_REQ_REQ_EMG_232,REQ-EMG-232>>, <<REF_REQ_REQ_EMG_233,REQ-EMG-233>>, <<REF_REQ_REQ_EMG_234,REQ-EMG-234>>, <<REF_REQ_REQ_EMG_235,REQ-EMG-235>>, <<REF_REQ_REQ_EMG_236,REQ-EMG-236>>, <<REF_REQ_REQ_EMG_237,REQ-EMG-237>>, <<REF_REQ_REQ_EMG_238,REQ-EMG-238>>, <<REF_REQ_REQ_EMG_239,REQ-EMG-239>>, <<REF_REQ_REQ_EMG_240,REQ-EMG-240>>, <<REF_REQ_REQ_EMG_241,REQ-EMG-241>>, <<REF_REQ_REQ_EMG_242,REQ-EMG-242>>, <<REF_REQ_REQ_EMG_243,REQ-EMG-243>>, <<REF_REQ_REQ_EMG_244,REQ-EMG-244>>, <<REF_REQ_REQ_EMG_245,REQ-EMG-245>>, <<REF_REQ_REQ_EMG_246,REQ-EMG-246>>, <<REF_REQ_REQ_EMG_247,REQ-EMG-247>>, <<REF_REQ_REQ_EMG_248,REQ-EMG-248>>, <<REF_REQ_REQ_EMG_249,REQ-EMG-249>>, <<REF_REQ_REQ_EMG_250,REQ-EMG-250>>, <<REF_REQ_REQ_EMG_251,REQ-EMG-251>>, <<REF_REQ_REQ_EMG_252,REQ-EMG-252>>, <<REF_REQ_REQ_EMG_253,REQ-EMG-253>>, <<REF_REQ_REQ_EMG_254,REQ-EMG-254>>, <<REF_REQ_REQ_EMG_255,REQ-EMG-255>>, <<REF_REQ_REQ_EMG_256,REQ-EMG-256>>, <<REF_REQ_REQ_EMG_257,REQ-EMG-257>>, <<REF_REQ_REQ_EMG_258,REQ-EMG-258>>, <<REF_REQ_REQ_EMG_259,REQ-EMG-259>>, <<REF_REQ_REQ_EMG_260,REQ-EMG-260>>, <<REF_REQ_REQ_EMG_261,REQ-EMG-261>>, <<REF_REQ_REQ_EMG_262,REQ-EMG-262>>, <<REF_REQ_REQ_EMG_263,REQ-EMG-263>>, <<REF_REQ_REQ_EMG_264,REQ-EMG-264>>, <<REF_REQ_REQ_EMG_265,REQ-EMG-265>>, <<REF_REQ_REQ_EMG_266,REQ-EMG-266>>, <<REF_REQ_REQ_EMG_267,REQ-EMG-267>>, <<REF_REQ_REQ_EMG_268,REQ-EMG-268>>, <<REF_REQ_REQ_EMG_269,REQ-EMG-269>>, <<REF_REQ_REQ_EMG_270,REQ-EMG-270>>, <<REF_REQ_REQ_EMG_271,REQ-EMG-271>>, <<REF_REQ_REQ_EMG_272,REQ-EMG-272>>, <<REF_REQ_REQ_EMG_273,REQ-EMG-273>>, <<REF_REQ_REQ_EMG_274,REQ-EMG-274>>, <<REF_REQ_REQ_EMG_275,REQ-EMG-275>>, <<REF_REQ_REQ_EMG_276,REQ-EMG-276>>, <<REF_REQ_REQ_EMG_277,REQ-EMG-277>>, <<REF_REQ_REQ_EMG_278,REQ-EMG-278>>, <<REF_REQ_REQ_EMG_279,REQ-EMG-279>>, <<REF_REQ_REQ_EMG_285,REQ-EMG-285>>, <<REF_REQ_REQ_EMG_286,REQ-EMG-286>>, <<REF_REQ_REQ_EMG_287,REQ-EMG-287>>, <<REF_REQ_REQ_EMG_288,REQ-EMG-288>>, <<REF_REQ_REQ_EMG_289,REQ-EMG-289>>, <<REF_REQ_REQ_EMG_290,REQ-EMG-290>>, <<REF_REQ_REQ_EMG_291,REQ-EMG-291>>, <<REF_REQ_REQ_EMG_293,REQ-EMG-293>>, <<REF_REQ_REQ_EMG_294,REQ-EMG-294>>, <<REF_REQ_REQ_EMG_295,REQ-EMG-295>>, <<REF_REQ_REQ_EMG_296,REQ-EMG-296>>, <<REF_REQ_REQ_EMG_297,REQ-EMG-297>>, <<REF_REQ_REQ_EMG_298,REQ-EMG-298>>, <<REF_REQ_REQ_EMG_299,REQ-EMG-299>>
 |===
 [[REF_IDX-ENGMODEL_TERM_ACTOR]]
 [discrete]
@@ -64732,7 +64732,7 @@ A person or operational role that interacts with functional units.
 |Key |Value
 |Kind |Engineering Model Term
 |Name |actor
-|Mentioned In |<<REF_REQ_REQ_EMG_043,REQ-EMG-043>>, <<REF_REQ_REQ_EMG_071,REQ-EMG-071>>, <<REF_REQ_REQ_EMG_085,REQ-EMG-085>>, <<REF_REQ_REQ_EMG_101,REQ-EMG-101>>, <<REF_REQ_REQ_EMG_106,REQ-EMG-106>>, <<REF_REQ_REQ_EMG_111,REQ-EMG-111>>, <<REF_REQ_REQ_EMG_123,REQ-EMG-123>>, <<REF_REQ_REQ_EMG_175,REQ-EMG-175>>, <<REF_REQ_REQ_EMG_207,REQ-EMG-207>>, <<REF_REQ_REQ_EMG_230,REQ-EMG-230>>, <<REF_REQ_REQ_EMG_232,REQ-EMG-232>>, <<REF_REQ_REQ_EMG_233,REQ-EMG-233>>, <<REF_REQ_REQ_EMG_236,REQ-EMG-236>>, <<REF_REQ_REQ_EMG_238,REQ-EMG-238>>, <<REF_REQ_REQ_EMG_240,REQ-EMG-240>>, <<REF_REQ_REQ_EMG_241,REQ-EMG-241>>, <<REF_REQ_REQ_EMG_296,REQ-EMG-296>>
+|Mentioned In |<<REF_REQ_REQ_EMG_043,REQ-EMG-043>>, <<REF_REQ_REQ_EMG_071,REQ-EMG-071>>, <<REF_REQ_REQ_EMG_085,REQ-EMG-085>>, <<REF_REQ_REQ_EMG_101,REQ-EMG-101>>, <<REF_REQ_REQ_EMG_106,REQ-EMG-106>>, <<REF_REQ_REQ_EMG_111,REQ-EMG-111>>, <<REF_REQ_REQ_EMG_123,REQ-EMG-123>>, <<REF_REQ_REQ_EMG_175,REQ-EMG-175>>, <<REF_REQ_REQ_EMG_207,REQ-EMG-207>>, <<REF_REQ_REQ_EMG_230,REQ-EMG-230>>, <<REF_REQ_REQ_EMG_232,REQ-EMG-232>>, <<REF_REQ_REQ_EMG_233,REQ-EMG-233>>, <<REF_REQ_REQ_EMG_236,REQ-EMG-236>>, <<REF_REQ_REQ_EMG_238,REQ-EMG-238>>, <<REF_REQ_REQ_EMG_240,REQ-EMG-240>>, <<REF_REQ_REQ_EMG_241,REQ-EMG-241>>, <<REF_REQ_REQ_EMG_297,REQ-EMG-297>>
 |===
 [[REF_IDX-ENGMODEL_TERM_ASCIIDOC_DIAGRAM]]
 [discrete]
@@ -64823,7 +64823,7 @@ Controlled vocabulary document used to normalize model, requirement, and generat
 |Key |Value
 |Kind |Engineering Model Term
 |Name |catalog
-|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<REF_REQ_REQ_EMG_032,REQ-EMG-032>>, <<REF_REQ_REQ_EMG_044,REQ-EMG-044>>, <<REF_REQ_REQ_EMG_069,REQ-EMG-069>>, <<REF_REQ_REQ_EMG_070,REQ-EMG-070>>, <<REF_REQ_REQ_EMG_071,REQ-EMG-071>>, <<REF_REQ_REQ_EMG_087,REQ-EMG-087>>, <<REF_REQ_REQ_EMG_115,REQ-EMG-115>>, <<REF_REQ_REQ_EMG_123,REQ-EMG-123>>, <<REF_REQ_REQ_EMG_171,REQ-EMG-171>>, <<REF_REQ_REQ_EMG_175,REQ-EMG-175>>, <<REF_REQ_REQ_EMG_183,REQ-EMG-183>>, <<REF_REQ_REQ_EMG_193,REQ-EMG-193>>, <<REF_REQ_REQ_EMG_201,REQ-EMG-201>>, <<REF_REQ_REQ_EMG_263,REQ-EMG-263>>, <<REF_REQ_REQ_EMG_275,REQ-EMG-275>>, <<REF_REQ_REQ_EMG_276,REQ-EMG-276>>, <<REF_REQ_REQ_EMG_288,REQ-EMG-288>>, <<REF_REQ_REQ_EMG_292,REQ-EMG-292>>
+|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<REF_REQ_REQ_EMG_032,REQ-EMG-032>>, <<REF_REQ_REQ_EMG_044,REQ-EMG-044>>, <<REF_REQ_REQ_EMG_069,REQ-EMG-069>>, <<REF_REQ_REQ_EMG_070,REQ-EMG-070>>, <<REF_REQ_REQ_EMG_071,REQ-EMG-071>>, <<REF_REQ_REQ_EMG_087,REQ-EMG-087>>, <<REF_REQ_REQ_EMG_115,REQ-EMG-115>>, <<REF_REQ_REQ_EMG_123,REQ-EMG-123>>, <<REF_REQ_REQ_EMG_171,REQ-EMG-171>>, <<REF_REQ_REQ_EMG_175,REQ-EMG-175>>, <<REF_REQ_REQ_EMG_183,REQ-EMG-183>>, <<REF_REQ_REQ_EMG_193,REQ-EMG-193>>, <<REF_REQ_REQ_EMG_201,REQ-EMG-201>>, <<REF_REQ_REQ_EMG_263,REQ-EMG-263>>, <<REF_REQ_REQ_EMG_275,REQ-EMG-275>>, <<REF_REQ_REQ_EMG_276,REQ-EMG-276>>, <<REF_REQ_REQ_EMG_288,REQ-EMG-288>>, <<REF_REQ_REQ_EMG_293,REQ-EMG-293>>
 |===
 [[REF_IDX-ENGMODEL_TERM_CATALOG_ENTRY]]
 [discrete]
@@ -65187,7 +65187,7 @@ The authored architecture model root that composes functional structure, relatio
 |Key |Value
 |Kind |Engineering Model Term
 |Name |model
-|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-SECURITY,Security View>>, <<REF_REQ_REQ_EMG_004,REQ-EMG-004>>, <<REF_REQ_REQ_EMG_014,REQ-EMG-014>>, <<REF_REQ_REQ_EMG_015,REQ-EMG-015>>, <<REF_REQ_REQ_EMG_020,REQ-EMG-020>>, <<REF_REQ_REQ_EMG_022,REQ-EMG-022>>, <<REF_REQ_REQ_EMG_027,REQ-EMG-027>>, <<REF_REQ_REQ_EMG_028,REQ-EMG-028>>, <<REF_REQ_REQ_EMG_030,REQ-EMG-030>>, <<REF_REQ_REQ_EMG_035,REQ-EMG-035>>, <<REF_REQ_REQ_EMG_039,REQ-EMG-039>>, <<REF_REQ_REQ_EMG_044,REQ-EMG-044>>, <<REF_REQ_REQ_EMG_046,REQ-EMG-046>>, <<REF_REQ_REQ_EMG_049,REQ-EMG-049>>, <<REF_REQ_REQ_EMG_051,REQ-EMG-051>>, <<REF_REQ_REQ_EMG_053,REQ-EMG-053>>, <<REF_REQ_REQ_EMG_058,REQ-EMG-058>>, <<REF_REQ_REQ_EMG_059,REQ-EMG-059>>, <<REF_REQ_REQ_EMG_062,REQ-EMG-062>>, <<REF_REQ_REQ_EMG_063,REQ-EMG-063>>, <<REF_REQ_REQ_EMG_066,REQ-EMG-066>>, <<REF_REQ_REQ_EMG_069,REQ-EMG-069>>, <<REF_REQ_REQ_EMG_073,REQ-EMG-073>>, <<REF_REQ_REQ_EMG_081,REQ-EMG-081>>, <<REF_REQ_REQ_EMG_082,REQ-EMG-082>>, <<REF_REQ_REQ_EMG_083,REQ-EMG-083>>, <<REF_REQ_REQ_EMG_085,REQ-EMG-085>>, <<REF_REQ_REQ_EMG_087,REQ-EMG-087>>, <<REF_REQ_REQ_EMG_089,REQ-EMG-089>>, <<REF_REQ_REQ_EMG_090,REQ-EMG-090>>, <<REF_REQ_REQ_EMG_093,REQ-EMG-093>>, <<REF_REQ_REQ_EMG_094,REQ-EMG-094>>, <<REF_REQ_REQ_EMG_097,REQ-EMG-097>>, <<REF_REQ_REQ_EMG_098,REQ-EMG-098>>, <<REF_REQ_REQ_EMG_100,REQ-EMG-100>>, <<REF_REQ_REQ_EMG_101,REQ-EMG-101>>, <<REF_REQ_REQ_EMG_104,REQ-EMG-104>>, <<REF_REQ_REQ_EMG_106,REQ-EMG-106>>, <<REF_REQ_REQ_EMG_107,REQ-EMG-107>>, <<REF_REQ_REQ_EMG_111,REQ-EMG-111>>, <<REF_REQ_REQ_EMG_113,REQ-EMG-113>>, <<REF_REQ_REQ_EMG_114,REQ-EMG-114>>, <<REF_REQ_REQ_EMG_115,REQ-EMG-115>>, <<REF_REQ_REQ_EMG_117,REQ-EMG-117>>, <<REF_REQ_REQ_EMG_118,REQ-EMG-118>>, <<REF_REQ_REQ_EMG_119,REQ-EMG-119>>, <<REF_REQ_REQ_EMG_120,REQ-EMG-120>>, <<REF_REQ_REQ_EMG_122,REQ-EMG-122>>, <<REF_REQ_REQ_EMG_123,REQ-EMG-123>>, <<REF_REQ_REQ_EMG_124,REQ-EMG-124>>, <<REF_REQ_REQ_EMG_125,REQ-EMG-125>>, <<REF_REQ_REQ_EMG_126,REQ-EMG-126>>, <<REF_REQ_REQ_EMG_127,REQ-EMG-127>>, <<REF_REQ_REQ_EMG_130,REQ-EMG-130>>, <<REF_REQ_REQ_EMG_132,REQ-EMG-132>>, <<REF_REQ_REQ_EMG_134,REQ-EMG-134>>, <<REF_REQ_REQ_EMG_137,REQ-EMG-137>>, <<REF_REQ_REQ_EMG_139,REQ-EMG-139>>, <<REF_REQ_REQ_EMG_140,REQ-EMG-140>>, <<REF_REQ_REQ_EMG_141,REQ-EMG-141>>, <<REF_REQ_REQ_EMG_142,REQ-EMG-142>>, <<REF_REQ_REQ_EMG_146,REQ-EMG-146>>, <<REF_REQ_REQ_EMG_148,REQ-EMG-148>>, <<REF_REQ_REQ_EMG_152,REQ-EMG-152>>, <<REF_REQ_REQ_EMG_153,REQ-EMG-153>>, <<REF_REQ_REQ_EMG_154,REQ-EMG-154>>, <<REF_REQ_REQ_EMG_158,REQ-EMG-158>>, <<REF_REQ_REQ_EMG_160,REQ-EMG-160>>, <<REF_REQ_REQ_EMG_162,REQ-EMG-162>>, <<REF_REQ_REQ_EMG_164,REQ-EMG-164>>, <<REF_REQ_REQ_EMG_165,REQ-EMG-165>>, <<REF_REQ_REQ_EMG_166,REQ-EMG-166>>, <<REF_REQ_REQ_EMG_167,REQ-EMG-167>>, <<REF_REQ_REQ_EMG_171,REQ-EMG-171>>, <<REF_REQ_REQ_EMG_172,REQ-EMG-172>>, <<REF_REQ_REQ_EMG_174,REQ-EMG-174>>, <<REF_REQ_REQ_EMG_175,REQ-EMG-175>>, <<REF_REQ_REQ_EMG_176,REQ-EMG-176>>, <<REF_REQ_REQ_EMG_178,REQ-EMG-178>>, <<REF_REQ_REQ_EMG_182,REQ-EMG-182>>, <<REF_REQ_REQ_EMG_184,REQ-EMG-184>>, <<REF_REQ_REQ_EMG_186,REQ-EMG-186>>, <<REF_REQ_REQ_EMG_187,REQ-EMG-187>>, <<REF_REQ_REQ_EMG_188,REQ-EMG-188>>, <<REF_REQ_REQ_EMG_189,REQ-EMG-189>>, <<REF_REQ_REQ_EMG_190,REQ-EMG-190>>, <<REF_REQ_REQ_EMG_192,REQ-EMG-192>>, <<REF_REQ_REQ_EMG_194,REQ-EMG-194>>, <<REF_REQ_REQ_EMG_195,REQ-EMG-195>>, <<REF_REQ_REQ_EMG_197,REQ-EMG-197>>, <<REF_REQ_REQ_EMG_198,REQ-EMG-198>>, <<REF_REQ_REQ_EMG_199,REQ-EMG-199>>, <<REF_REQ_REQ_EMG_202,REQ-EMG-202>>, <<REF_REQ_REQ_EMG_206,REQ-EMG-206>>, <<REF_REQ_REQ_EMG_208,REQ-EMG-208>>, <<REF_REQ_REQ_EMG_211,REQ-EMG-211>>, <<REF_REQ_REQ_EMG_212,REQ-EMG-212>>, <<REF_REQ_REQ_EMG_213,REQ-EMG-213>>, <<REF_REQ_REQ_EMG_214,REQ-EMG-214>>, <<REF_REQ_REQ_EMG_215,REQ-EMG-215>>, <<REF_REQ_REQ_EMG_216,REQ-EMG-216>>, <<REF_REQ_REQ_EMG_217,REQ-EMG-217>>, <<REF_REQ_REQ_EMG_218,REQ-EMG-218>>, <<REF_REQ_REQ_EMG_225,REQ-EMG-225>>, <<REF_REQ_REQ_EMG_230,REQ-EMG-230>>, <<REF_REQ_REQ_EMG_231,REQ-EMG-231>>, <<REF_REQ_REQ_EMG_232,REQ-EMG-232>>, <<REF_REQ_REQ_EMG_233,REQ-EMG-233>>, <<REF_REQ_REQ_EMG_235,REQ-EMG-235>>, <<REF_REQ_REQ_EMG_237,REQ-EMG-237>>, <<REF_REQ_REQ_EMG_238,REQ-EMG-238>>, <<REF_REQ_REQ_EMG_239,REQ-EMG-239>>, <<REF_REQ_REQ_EMG_240,REQ-EMG-240>>, <<REF_REQ_REQ_EMG_242,REQ-EMG-242>>, <<REF_REQ_REQ_EMG_244,REQ-EMG-244>>, <<REF_REQ_REQ_EMG_245,REQ-EMG-245>>, <<REF_REQ_REQ_EMG_260,REQ-EMG-260>>, <<REF_REQ_REQ_EMG_261,REQ-EMG-261>>, <<REF_REQ_REQ_EMG_262,REQ-EMG-262>>, <<REF_REQ_REQ_EMG_264,REQ-EMG-264>>, <<REF_REQ_REQ_EMG_270,REQ-EMG-270>>, <<REF_REQ_REQ_EMG_274,REQ-EMG-274>>, <<REF_REQ_REQ_EMG_275,REQ-EMG-275>>, <<REF_REQ_REQ_EMG_277,REQ-EMG-277>>, <<REF_REQ_REQ_EMG_278,REQ-EMG-278>>, <<REF_REQ_REQ_EMG_279,REQ-EMG-279>>, <<REF_REQ_REQ_EMG_286,REQ-EMG-286>>, <<REF_REQ_REQ_EMG_291,REQ-EMG-291>>, <<REF_REQ_REQ_EMG_292,REQ-EMG-292>>, <<REF_REQ_REQ_EMG_293,REQ-EMG-293>>, <<REF_REQ_REQ_EMG_295,REQ-EMG-295>>, <<REF_REQ_REQ_EMG_296,REQ-EMG-296>>, <<REF_REQ_REQ_EMG_298,REQ-EMG-298>>, <<REF_VERIFY_VER_INF_TEST_AVIATION_TEST_ED811A,Aviation Test>>, <<REF_VERIFY_VER_INF_TEST_BEHAVIOR_LINKS_LOAD_TEST_5252D7,Behavior Links Load Test>>, <<REF_VERIFY_VER_INF_TEST_CODE_COVERAGE_TEST_C1AF3A,Code Coverage Test>>, <<REF_VERIFY_VER_INF_TEST_DOCUMENTS_TEST_C6D7D7,Documents Test>>, <<REF_VERIFY_VER_INF_TEST_ENTITIES_TEST_A339C3,Entities Test>>, <<REF_VERIFY_VER_INF_TEST_ENTITY_DIFF_TEST_72BDA0,Entity Diff Test>>, <<REF_VERIFY_VER_INF_TEST_HEALTH_BASELINE_TEST_6C7156,Health Baseline Test>>, <<REF_VERIFY_VER_INF_TEST_HEALTH_TEST_73229A,Health Test>>, <<REF_VERIFY_VER_INF_TEST_LEGACY_STATE_TEST_DD6946,Legacy State Test>>, <<REF_VERIFY_VER_INF_TEST_LOAD_TEST_E1FF39,Load Test>>, <<REF_VERIFY_VER_INF_TEST_MACHINE_EXPR_TEST_369B14,Machine Expr Test>>, <<REF_VERIFY_VER_INF_TEST_MACHINE_TEST_A54F9F,Machine Test>>, <<REF_VERIFY_VER_INF_TEST_METAMODEL_INSTANCE_TEST_B31CD0,Metamodel Instance Test>>, <<REF_VERIFY_VER_INF_TEST_PROCESS_TEST_915C88,Process Test>>, <<REF_VERIFY_VER_INF_TEST_PROJECTION_TEST_56667B,Projection Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TEST_EB8F67,Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_REQUIREMENT_KIND_TEST_9F126F,Requirement Kind Test>>, <<REF_VERIFY_VER_INF_TEST_SCHEMA_TEST_21FC79,Schema Test>>, <<REF_VERIFY_VER_INF_TEST_SCHEMA_VERSION_REQUIRED_TEST_AC7296,Schema Version Required Test>>, <<REF_VERIFY_VER_INF_TEST_SEMANTIC_TEST_3E2CC0,Semantic Test>>, <<REF_VERIFY_VER_INF_TEST_STRATEGY_TEST_F245E8,Strategy Test>>, <<REF_VERIFY_VER_INF_TEST_WORKSPACE_TEST_F6AA18,Workspace Test>>
+|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-SECURITY,Security View>>, <<REF_REQ_REQ_EMG_004,REQ-EMG-004>>, <<REF_REQ_REQ_EMG_014,REQ-EMG-014>>, <<REF_REQ_REQ_EMG_015,REQ-EMG-015>>, <<REF_REQ_REQ_EMG_020,REQ-EMG-020>>, <<REF_REQ_REQ_EMG_022,REQ-EMG-022>>, <<REF_REQ_REQ_EMG_027,REQ-EMG-027>>, <<REF_REQ_REQ_EMG_028,REQ-EMG-028>>, <<REF_REQ_REQ_EMG_030,REQ-EMG-030>>, <<REF_REQ_REQ_EMG_035,REQ-EMG-035>>, <<REF_REQ_REQ_EMG_039,REQ-EMG-039>>, <<REF_REQ_REQ_EMG_044,REQ-EMG-044>>, <<REF_REQ_REQ_EMG_046,REQ-EMG-046>>, <<REF_REQ_REQ_EMG_049,REQ-EMG-049>>, <<REF_REQ_REQ_EMG_051,REQ-EMG-051>>, <<REF_REQ_REQ_EMG_053,REQ-EMG-053>>, <<REF_REQ_REQ_EMG_058,REQ-EMG-058>>, <<REF_REQ_REQ_EMG_059,REQ-EMG-059>>, <<REF_REQ_REQ_EMG_062,REQ-EMG-062>>, <<REF_REQ_REQ_EMG_063,REQ-EMG-063>>, <<REF_REQ_REQ_EMG_066,REQ-EMG-066>>, <<REF_REQ_REQ_EMG_069,REQ-EMG-069>>, <<REF_REQ_REQ_EMG_073,REQ-EMG-073>>, <<REF_REQ_REQ_EMG_081,REQ-EMG-081>>, <<REF_REQ_REQ_EMG_082,REQ-EMG-082>>, <<REF_REQ_REQ_EMG_083,REQ-EMG-083>>, <<REF_REQ_REQ_EMG_085,REQ-EMG-085>>, <<REF_REQ_REQ_EMG_087,REQ-EMG-087>>, <<REF_REQ_REQ_EMG_089,REQ-EMG-089>>, <<REF_REQ_REQ_EMG_090,REQ-EMG-090>>, <<REF_REQ_REQ_EMG_093,REQ-EMG-093>>, <<REF_REQ_REQ_EMG_094,REQ-EMG-094>>, <<REF_REQ_REQ_EMG_097,REQ-EMG-097>>, <<REF_REQ_REQ_EMG_098,REQ-EMG-098>>, <<REF_REQ_REQ_EMG_100,REQ-EMG-100>>, <<REF_REQ_REQ_EMG_101,REQ-EMG-101>>, <<REF_REQ_REQ_EMG_104,REQ-EMG-104>>, <<REF_REQ_REQ_EMG_106,REQ-EMG-106>>, <<REF_REQ_REQ_EMG_107,REQ-EMG-107>>, <<REF_REQ_REQ_EMG_111,REQ-EMG-111>>, <<REF_REQ_REQ_EMG_113,REQ-EMG-113>>, <<REF_REQ_REQ_EMG_114,REQ-EMG-114>>, <<REF_REQ_REQ_EMG_115,REQ-EMG-115>>, <<REF_REQ_REQ_EMG_117,REQ-EMG-117>>, <<REF_REQ_REQ_EMG_118,REQ-EMG-118>>, <<REF_REQ_REQ_EMG_119,REQ-EMG-119>>, <<REF_REQ_REQ_EMG_120,REQ-EMG-120>>, <<REF_REQ_REQ_EMG_122,REQ-EMG-122>>, <<REF_REQ_REQ_EMG_123,REQ-EMG-123>>, <<REF_REQ_REQ_EMG_124,REQ-EMG-124>>, <<REF_REQ_REQ_EMG_125,REQ-EMG-125>>, <<REF_REQ_REQ_EMG_126,REQ-EMG-126>>, <<REF_REQ_REQ_EMG_127,REQ-EMG-127>>, <<REF_REQ_REQ_EMG_130,REQ-EMG-130>>, <<REF_REQ_REQ_EMG_132,REQ-EMG-132>>, <<REF_REQ_REQ_EMG_134,REQ-EMG-134>>, <<REF_REQ_REQ_EMG_137,REQ-EMG-137>>, <<REF_REQ_REQ_EMG_139,REQ-EMG-139>>, <<REF_REQ_REQ_EMG_140,REQ-EMG-140>>, <<REF_REQ_REQ_EMG_141,REQ-EMG-141>>, <<REF_REQ_REQ_EMG_142,REQ-EMG-142>>, <<REF_REQ_REQ_EMG_146,REQ-EMG-146>>, <<REF_REQ_REQ_EMG_148,REQ-EMG-148>>, <<REF_REQ_REQ_EMG_152,REQ-EMG-152>>, <<REF_REQ_REQ_EMG_153,REQ-EMG-153>>, <<REF_REQ_REQ_EMG_154,REQ-EMG-154>>, <<REF_REQ_REQ_EMG_158,REQ-EMG-158>>, <<REF_REQ_REQ_EMG_160,REQ-EMG-160>>, <<REF_REQ_REQ_EMG_162,REQ-EMG-162>>, <<REF_REQ_REQ_EMG_164,REQ-EMG-164>>, <<REF_REQ_REQ_EMG_165,REQ-EMG-165>>, <<REF_REQ_REQ_EMG_166,REQ-EMG-166>>, <<REF_REQ_REQ_EMG_167,REQ-EMG-167>>, <<REF_REQ_REQ_EMG_171,REQ-EMG-171>>, <<REF_REQ_REQ_EMG_172,REQ-EMG-172>>, <<REF_REQ_REQ_EMG_174,REQ-EMG-174>>, <<REF_REQ_REQ_EMG_175,REQ-EMG-175>>, <<REF_REQ_REQ_EMG_176,REQ-EMG-176>>, <<REF_REQ_REQ_EMG_178,REQ-EMG-178>>, <<REF_REQ_REQ_EMG_182,REQ-EMG-182>>, <<REF_REQ_REQ_EMG_184,REQ-EMG-184>>, <<REF_REQ_REQ_EMG_186,REQ-EMG-186>>, <<REF_REQ_REQ_EMG_187,REQ-EMG-187>>, <<REF_REQ_REQ_EMG_188,REQ-EMG-188>>, <<REF_REQ_REQ_EMG_189,REQ-EMG-189>>, <<REF_REQ_REQ_EMG_190,REQ-EMG-190>>, <<REF_REQ_REQ_EMG_192,REQ-EMG-192>>, <<REF_REQ_REQ_EMG_194,REQ-EMG-194>>, <<REF_REQ_REQ_EMG_195,REQ-EMG-195>>, <<REF_REQ_REQ_EMG_197,REQ-EMG-197>>, <<REF_REQ_REQ_EMG_198,REQ-EMG-198>>, <<REF_REQ_REQ_EMG_199,REQ-EMG-199>>, <<REF_REQ_REQ_EMG_202,REQ-EMG-202>>, <<REF_REQ_REQ_EMG_206,REQ-EMG-206>>, <<REF_REQ_REQ_EMG_208,REQ-EMG-208>>, <<REF_REQ_REQ_EMG_211,REQ-EMG-211>>, <<REF_REQ_REQ_EMG_212,REQ-EMG-212>>, <<REF_REQ_REQ_EMG_213,REQ-EMG-213>>, <<REF_REQ_REQ_EMG_214,REQ-EMG-214>>, <<REF_REQ_REQ_EMG_215,REQ-EMG-215>>, <<REF_REQ_REQ_EMG_216,REQ-EMG-216>>, <<REF_REQ_REQ_EMG_217,REQ-EMG-217>>, <<REF_REQ_REQ_EMG_218,REQ-EMG-218>>, <<REF_REQ_REQ_EMG_225,REQ-EMG-225>>, <<REF_REQ_REQ_EMG_230,REQ-EMG-230>>, <<REF_REQ_REQ_EMG_231,REQ-EMG-231>>, <<REF_REQ_REQ_EMG_232,REQ-EMG-232>>, <<REF_REQ_REQ_EMG_233,REQ-EMG-233>>, <<REF_REQ_REQ_EMG_235,REQ-EMG-235>>, <<REF_REQ_REQ_EMG_237,REQ-EMG-237>>, <<REF_REQ_REQ_EMG_238,REQ-EMG-238>>, <<REF_REQ_REQ_EMG_239,REQ-EMG-239>>, <<REF_REQ_REQ_EMG_240,REQ-EMG-240>>, <<REF_REQ_REQ_EMG_242,REQ-EMG-242>>, <<REF_REQ_REQ_EMG_244,REQ-EMG-244>>, <<REF_REQ_REQ_EMG_245,REQ-EMG-245>>, <<REF_REQ_REQ_EMG_260,REQ-EMG-260>>, <<REF_REQ_REQ_EMG_261,REQ-EMG-261>>, <<REF_REQ_REQ_EMG_262,REQ-EMG-262>>, <<REF_REQ_REQ_EMG_264,REQ-EMG-264>>, <<REF_REQ_REQ_EMG_270,REQ-EMG-270>>, <<REF_REQ_REQ_EMG_274,REQ-EMG-274>>, <<REF_REQ_REQ_EMG_275,REQ-EMG-275>>, <<REF_REQ_REQ_EMG_277,REQ-EMG-277>>, <<REF_REQ_REQ_EMG_278,REQ-EMG-278>>, <<REF_REQ_REQ_EMG_279,REQ-EMG-279>>, <<REF_REQ_REQ_EMG_286,REQ-EMG-286>>, <<REF_REQ_REQ_EMG_291,REQ-EMG-291>>, <<REF_REQ_REQ_EMG_293,REQ-EMG-293>>, <<REF_REQ_REQ_EMG_294,REQ-EMG-294>>, <<REF_REQ_REQ_EMG_296,REQ-EMG-296>>, <<REF_REQ_REQ_EMG_297,REQ-EMG-297>>, <<REF_REQ_REQ_EMG_299,REQ-EMG-299>>, <<REF_VERIFY_VER_INF_TEST_AVIATION_TEST_ED811A,Aviation Test>>, <<REF_VERIFY_VER_INF_TEST_BEHAVIOR_LINKS_LOAD_TEST_5252D7,Behavior Links Load Test>>, <<REF_VERIFY_VER_INF_TEST_CODE_COVERAGE_TEST_C1AF3A,Code Coverage Test>>, <<REF_VERIFY_VER_INF_TEST_DOCUMENTS_TEST_C6D7D7,Documents Test>>, <<REF_VERIFY_VER_INF_TEST_ENTITIES_TEST_A339C3,Entities Test>>, <<REF_VERIFY_VER_INF_TEST_ENTITY_DIFF_TEST_72BDA0,Entity Diff Test>>, <<REF_VERIFY_VER_INF_TEST_HEALTH_BASELINE_TEST_6C7156,Health Baseline Test>>, <<REF_VERIFY_VER_INF_TEST_HEALTH_TEST_73229A,Health Test>>, <<REF_VERIFY_VER_INF_TEST_LEGACY_STATE_TEST_DD6946,Legacy State Test>>, <<REF_VERIFY_VER_INF_TEST_LOAD_TEST_E1FF39,Load Test>>, <<REF_VERIFY_VER_INF_TEST_MACHINE_EXPR_TEST_369B14,Machine Expr Test>>, <<REF_VERIFY_VER_INF_TEST_MACHINE_TEST_A54F9F,Machine Test>>, <<REF_VERIFY_VER_INF_TEST_METAMODEL_INSTANCE_TEST_B31CD0,Metamodel Instance Test>>, <<REF_VERIFY_VER_INF_TEST_PROCESS_TEST_915C88,Process Test>>, <<REF_VERIFY_VER_INF_TEST_PROJECTION_TEST_56667B,Projection Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TEST_EB8F67,Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_REQUIREMENT_KIND_TEST_9F126F,Requirement Kind Test>>, <<REF_VERIFY_VER_INF_TEST_SCHEMA_TEST_21FC79,Schema Test>>, <<REF_VERIFY_VER_INF_TEST_SCHEMA_VERSION_REQUIRED_TEST_AC7296,Schema Version Required Test>>, <<REF_VERIFY_VER_INF_TEST_SEMANTIC_TEST_3E2CC0,Semantic Test>>, <<REF_VERIFY_VER_INF_TEST_STRATEGY_TEST_F245E8,Strategy Test>>, <<REF_VERIFY_VER_INF_TEST_WORKSPACE_TEST_F6AA18,Workspace Test>>
 |===
 [[REF_IDX-ENGMODEL_TERM_OPEN_OTM_DOCUMENT]]
 [discrete]
@@ -65304,7 +65304,7 @@ A structured requirement statement that defines expected system behavior and map
 |Key |Value
 |Kind |Engineering Model Term
 |Name |requirement
-|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-SECURITY,Security View>>, <<SEC_VIEW_VIEW-TRACEABILITY,Traceability View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_REQ_REQ_EMG_007,REQ-EMG-007>>, <<REF_REQ_REQ_EMG_010,REQ-EMG-010>>, <<REF_REQ_REQ_EMG_020,REQ-EMG-020>>, <<REF_REQ_REQ_EMG_023,REQ-EMG-023>>, <<REF_REQ_REQ_EMG_025,REQ-EMG-025>>, <<REF_REQ_REQ_EMG_026,REQ-EMG-026>>, <<REF_REQ_REQ_EMG_028,REQ-EMG-028>>, <<REF_REQ_REQ_EMG_029,REQ-EMG-029>>, <<REF_REQ_REQ_EMG_030,REQ-EMG-030>>, <<REF_REQ_REQ_EMG_035,REQ-EMG-035>>, <<REF_REQ_REQ_EMG_041,REQ-EMG-041>>, <<REF_REQ_REQ_EMG_044,REQ-EMG-044>>, <<REF_REQ_REQ_EMG_046,REQ-EMG-046>>, <<REF_REQ_REQ_EMG_050,REQ-EMG-050>>, <<REF_REQ_REQ_EMG_051,REQ-EMG-051>>, <<REF_REQ_REQ_EMG_054,REQ-EMG-054>>, <<REF_REQ_REQ_EMG_055,REQ-EMG-055>>, <<REF_REQ_REQ_EMG_056,REQ-EMG-056>>, <<REF_REQ_REQ_EMG_061,REQ-EMG-061>>, <<REF_REQ_REQ_EMG_065,REQ-EMG-065>>, <<REF_REQ_REQ_EMG_067,REQ-EMG-067>>, <<REF_REQ_REQ_EMG_071,REQ-EMG-071>>, <<REF_REQ_REQ_EMG_072,REQ-EMG-072>>, <<REF_REQ_REQ_EMG_073,REQ-EMG-073>>, <<REF_REQ_REQ_EMG_081,REQ-EMG-081>>, <<REF_REQ_REQ_EMG_082,REQ-EMG-082>>, <<REF_REQ_REQ_EMG_084,REQ-EMG-084>>, <<REF_REQ_REQ_EMG_087,REQ-EMG-087>>, <<REF_REQ_REQ_EMG_088,REQ-EMG-088>>, <<REF_REQ_REQ_EMG_089,REQ-EMG-089>>, <<REF_REQ_REQ_EMG_090,REQ-EMG-090>>, <<REF_REQ_REQ_EMG_091,REQ-EMG-091>>, <<REF_REQ_REQ_EMG_092,REQ-EMG-092>>, <<REF_REQ_REQ_EMG_093,REQ-EMG-093>>, <<REF_REQ_REQ_EMG_094,REQ-EMG-094>>, <<REF_REQ_REQ_EMG_095,REQ-EMG-095>>, <<REF_REQ_REQ_EMG_097,REQ-EMG-097>>, <<REF_REQ_REQ_EMG_098,REQ-EMG-098>>, <<REF_REQ_REQ_EMG_099,REQ-EMG-099>>, <<REF_REQ_REQ_EMG_100,REQ-EMG-100>>, <<REF_REQ_REQ_EMG_101,REQ-EMG-101>>, <<REF_REQ_REQ_EMG_102,REQ-EMG-102>>, <<REF_REQ_REQ_EMG_104,REQ-EMG-104>>, <<REF_REQ_REQ_EMG_105,REQ-EMG-105>>, <<REF_REQ_REQ_EMG_106,REQ-EMG-106>>, <<REF_REQ_REQ_EMG_107,REQ-EMG-107>>, <<REF_REQ_REQ_EMG_109,REQ-EMG-109>>, <<REF_REQ_REQ_EMG_110,REQ-EMG-110>>, <<REF_REQ_REQ_EMG_111,REQ-EMG-111>>, <<REF_REQ_REQ_EMG_112,REQ-EMG-112>>, <<REF_REQ_REQ_EMG_113,REQ-EMG-113>>, <<REF_REQ_REQ_EMG_115,REQ-EMG-115>>, <<REF_REQ_REQ_EMG_118,REQ-EMG-118>>, <<REF_REQ_REQ_EMG_119,REQ-EMG-119>>, <<REF_REQ_REQ_EMG_120,REQ-EMG-120>>, <<REF_REQ_REQ_EMG_121,REQ-EMG-121>>, <<REF_REQ_REQ_EMG_122,REQ-EMG-122>>, <<REF_REQ_REQ_EMG_123,REQ-EMG-123>>, <<REF_REQ_REQ_EMG_125,REQ-EMG-125>>, <<REF_REQ_REQ_EMG_126,REQ-EMG-126>>, <<REF_REQ_REQ_EMG_127,REQ-EMG-127>>, <<REF_REQ_REQ_EMG_128,REQ-EMG-128>>, <<REF_REQ_REQ_EMG_140,REQ-EMG-140>>, <<REF_REQ_REQ_EMG_141,REQ-EMG-141>>, <<REF_REQ_REQ_EMG_146,REQ-EMG-146>>, <<REF_REQ_REQ_EMG_147,REQ-EMG-147>>, <<REF_REQ_REQ_EMG_149,REQ-EMG-149>>, <<REF_REQ_REQ_EMG_152,REQ-EMG-152>>, <<REF_REQ_REQ_EMG_157,REQ-EMG-157>>, <<REF_REQ_REQ_EMG_171,REQ-EMG-171>>, <<REF_REQ_REQ_EMG_172,REQ-EMG-172>>, <<REF_REQ_REQ_EMG_177,REQ-EMG-177>>, <<REF_REQ_REQ_EMG_178,REQ-EMG-178>>, <<REF_REQ_REQ_EMG_185,REQ-EMG-185>>, <<REF_REQ_REQ_EMG_187,REQ-EMG-187>>, <<REF_REQ_REQ_EMG_191,REQ-EMG-191>>, <<REF_REQ_REQ_EMG_193,REQ-EMG-193>>, <<REF_REQ_REQ_EMG_198,REQ-EMG-198>>, <<REF_REQ_REQ_EMG_201,REQ-EMG-201>>, <<REF_REQ_REQ_EMG_203,REQ-EMG-203>>, <<REF_REQ_REQ_EMG_204,REQ-EMG-204>>, <<REF_REQ_REQ_EMG_205,REQ-EMG-205>>, <<REF_REQ_REQ_EMG_211,REQ-EMG-211>>, <<REF_REQ_REQ_EMG_214,REQ-EMG-214>>, <<REF_REQ_REQ_EMG_215,REQ-EMG-215>>, <<REF_REQ_REQ_EMG_222,REQ-EMG-222>>, <<REF_REQ_REQ_EMG_225,REQ-EMG-225>>, <<REF_REQ_REQ_EMG_237,REQ-EMG-237>>, <<REF_REQ_REQ_EMG_253,REQ-EMG-253>>, <<REF_REQ_REQ_EMG_255,REQ-EMG-255>>, <<REF_REQ_REQ_EMG_256,REQ-EMG-256>>, <<REF_REQ_REQ_EMG_257,REQ-EMG-257>>, <<REF_REQ_REQ_EMG_263,REQ-EMG-263>>, <<REF_REQ_REQ_EMG_275,REQ-EMG-275>>, <<REF_REQ_REQ_EMG_276,REQ-EMG-276>>, <<REF_REQ_REQ_EMG_277,REQ-EMG-277>>, <<REF_REQ_REQ_EMG_278,REQ-EMG-278>>, <<REF_REQ_REQ_EMG_279,REQ-EMG-279>>, <<REF_REQ_REQ_EMG_285,REQ-EMG-285>>, <<REF_REQ_REQ_EMG_286,REQ-EMG-286>>, <<REF_REQ_REQ_EMG_287,REQ-EMG-287>>, <<REF_REQ_REQ_EMG_288,REQ-EMG-288>>, <<REF_REQ_REQ_EMG_289,REQ-EMG-289>>, <<REF_REQ_REQ_EMG_290,REQ-EMG-290>>, <<REF_REQ_REQ_EMG_291,REQ-EMG-291>>, <<REF_REQ_REQ_EMG_292,REQ-EMG-292>>, <<REF_REQ_REQ_EMG_296,REQ-EMG-296>>
+|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-SECURITY,Security View>>, <<SEC_VIEW_VIEW-TRACEABILITY,Traceability View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_REQ_REQ_EMG_007,REQ-EMG-007>>, <<REF_REQ_REQ_EMG_010,REQ-EMG-010>>, <<REF_REQ_REQ_EMG_020,REQ-EMG-020>>, <<REF_REQ_REQ_EMG_023,REQ-EMG-023>>, <<REF_REQ_REQ_EMG_025,REQ-EMG-025>>, <<REF_REQ_REQ_EMG_026,REQ-EMG-026>>, <<REF_REQ_REQ_EMG_028,REQ-EMG-028>>, <<REF_REQ_REQ_EMG_029,REQ-EMG-029>>, <<REF_REQ_REQ_EMG_030,REQ-EMG-030>>, <<REF_REQ_REQ_EMG_035,REQ-EMG-035>>, <<REF_REQ_REQ_EMG_041,REQ-EMG-041>>, <<REF_REQ_REQ_EMG_044,REQ-EMG-044>>, <<REF_REQ_REQ_EMG_046,REQ-EMG-046>>, <<REF_REQ_REQ_EMG_050,REQ-EMG-050>>, <<REF_REQ_REQ_EMG_051,REQ-EMG-051>>, <<REF_REQ_REQ_EMG_054,REQ-EMG-054>>, <<REF_REQ_REQ_EMG_055,REQ-EMG-055>>, <<REF_REQ_REQ_EMG_056,REQ-EMG-056>>, <<REF_REQ_REQ_EMG_061,REQ-EMG-061>>, <<REF_REQ_REQ_EMG_065,REQ-EMG-065>>, <<REF_REQ_REQ_EMG_067,REQ-EMG-067>>, <<REF_REQ_REQ_EMG_071,REQ-EMG-071>>, <<REF_REQ_REQ_EMG_072,REQ-EMG-072>>, <<REF_REQ_REQ_EMG_073,REQ-EMG-073>>, <<REF_REQ_REQ_EMG_081,REQ-EMG-081>>, <<REF_REQ_REQ_EMG_082,REQ-EMG-082>>, <<REF_REQ_REQ_EMG_084,REQ-EMG-084>>, <<REF_REQ_REQ_EMG_087,REQ-EMG-087>>, <<REF_REQ_REQ_EMG_088,REQ-EMG-088>>, <<REF_REQ_REQ_EMG_089,REQ-EMG-089>>, <<REF_REQ_REQ_EMG_090,REQ-EMG-090>>, <<REF_REQ_REQ_EMG_091,REQ-EMG-091>>, <<REF_REQ_REQ_EMG_092,REQ-EMG-092>>, <<REF_REQ_REQ_EMG_093,REQ-EMG-093>>, <<REF_REQ_REQ_EMG_094,REQ-EMG-094>>, <<REF_REQ_REQ_EMG_095,REQ-EMG-095>>, <<REF_REQ_REQ_EMG_097,REQ-EMG-097>>, <<REF_REQ_REQ_EMG_098,REQ-EMG-098>>, <<REF_REQ_REQ_EMG_099,REQ-EMG-099>>, <<REF_REQ_REQ_EMG_100,REQ-EMG-100>>, <<REF_REQ_REQ_EMG_101,REQ-EMG-101>>, <<REF_REQ_REQ_EMG_102,REQ-EMG-102>>, <<REF_REQ_REQ_EMG_104,REQ-EMG-104>>, <<REF_REQ_REQ_EMG_105,REQ-EMG-105>>, <<REF_REQ_REQ_EMG_106,REQ-EMG-106>>, <<REF_REQ_REQ_EMG_107,REQ-EMG-107>>, <<REF_REQ_REQ_EMG_109,REQ-EMG-109>>, <<REF_REQ_REQ_EMG_110,REQ-EMG-110>>, <<REF_REQ_REQ_EMG_111,REQ-EMG-111>>, <<REF_REQ_REQ_EMG_112,REQ-EMG-112>>, <<REF_REQ_REQ_EMG_113,REQ-EMG-113>>, <<REF_REQ_REQ_EMG_115,REQ-EMG-115>>, <<REF_REQ_REQ_EMG_118,REQ-EMG-118>>, <<REF_REQ_REQ_EMG_119,REQ-EMG-119>>, <<REF_REQ_REQ_EMG_120,REQ-EMG-120>>, <<REF_REQ_REQ_EMG_121,REQ-EMG-121>>, <<REF_REQ_REQ_EMG_122,REQ-EMG-122>>, <<REF_REQ_REQ_EMG_123,REQ-EMG-123>>, <<REF_REQ_REQ_EMG_125,REQ-EMG-125>>, <<REF_REQ_REQ_EMG_126,REQ-EMG-126>>, <<REF_REQ_REQ_EMG_127,REQ-EMG-127>>, <<REF_REQ_REQ_EMG_128,REQ-EMG-128>>, <<REF_REQ_REQ_EMG_140,REQ-EMG-140>>, <<REF_REQ_REQ_EMG_141,REQ-EMG-141>>, <<REF_REQ_REQ_EMG_146,REQ-EMG-146>>, <<REF_REQ_REQ_EMG_147,REQ-EMG-147>>, <<REF_REQ_REQ_EMG_149,REQ-EMG-149>>, <<REF_REQ_REQ_EMG_152,REQ-EMG-152>>, <<REF_REQ_REQ_EMG_157,REQ-EMG-157>>, <<REF_REQ_REQ_EMG_171,REQ-EMG-171>>, <<REF_REQ_REQ_EMG_172,REQ-EMG-172>>, <<REF_REQ_REQ_EMG_177,REQ-EMG-177>>, <<REF_REQ_REQ_EMG_178,REQ-EMG-178>>, <<REF_REQ_REQ_EMG_185,REQ-EMG-185>>, <<REF_REQ_REQ_EMG_187,REQ-EMG-187>>, <<REF_REQ_REQ_EMG_191,REQ-EMG-191>>, <<REF_REQ_REQ_EMG_193,REQ-EMG-193>>, <<REF_REQ_REQ_EMG_198,REQ-EMG-198>>, <<REF_REQ_REQ_EMG_201,REQ-EMG-201>>, <<REF_REQ_REQ_EMG_203,REQ-EMG-203>>, <<REF_REQ_REQ_EMG_204,REQ-EMG-204>>, <<REF_REQ_REQ_EMG_205,REQ-EMG-205>>, <<REF_REQ_REQ_EMG_211,REQ-EMG-211>>, <<REF_REQ_REQ_EMG_214,REQ-EMG-214>>, <<REF_REQ_REQ_EMG_215,REQ-EMG-215>>, <<REF_REQ_REQ_EMG_222,REQ-EMG-222>>, <<REF_REQ_REQ_EMG_225,REQ-EMG-225>>, <<REF_REQ_REQ_EMG_237,REQ-EMG-237>>, <<REF_REQ_REQ_EMG_253,REQ-EMG-253>>, <<REF_REQ_REQ_EMG_255,REQ-EMG-255>>, <<REF_REQ_REQ_EMG_256,REQ-EMG-256>>, <<REF_REQ_REQ_EMG_257,REQ-EMG-257>>, <<REF_REQ_REQ_EMG_263,REQ-EMG-263>>, <<REF_REQ_REQ_EMG_275,REQ-EMG-275>>, <<REF_REQ_REQ_EMG_276,REQ-EMG-276>>, <<REF_REQ_REQ_EMG_277,REQ-EMG-277>>, <<REF_REQ_REQ_EMG_278,REQ-EMG-278>>, <<REF_REQ_REQ_EMG_279,REQ-EMG-279>>, <<REF_REQ_REQ_EMG_285,REQ-EMG-285>>, <<REF_REQ_REQ_EMG_286,REQ-EMG-286>>, <<REF_REQ_REQ_EMG_287,REQ-EMG-287>>, <<REF_REQ_REQ_EMG_288,REQ-EMG-288>>, <<REF_REQ_REQ_EMG_289,REQ-EMG-289>>, <<REF_REQ_REQ_EMG_290,REQ-EMG-290>>, <<REF_REQ_REQ_EMG_291,REQ-EMG-291>>, <<REF_REQ_REQ_EMG_293,REQ-EMG-293>>, <<REF_REQ_REQ_EMG_297,REQ-EMG-297>>
 |===
 [[REF_IDX-ENGMODEL_TERM_RISK]]
 [discrete]

@@ -63917,7 +63917,7 @@
       ]
     },
     {
-      "id": "REQ-EMG-292",
+      "id": "REQ-EMG-293",
       "text": "When model check is requested, the engineering model go shall load the optional strategy documents of each module.",
       "units": [
         "EVT-MODEL-CHECK-REQUESTED",
@@ -64067,7 +64067,7 @@
       ]
     },
     {
-      "id": "REQ-EMG-293",
+      "id": "REQ-EMG-294",
       "text": "When model check is requested, the engineering model go shall report each strategy reference that names no record of the prefix its field takes.",
       "units": [
         "EVT-MODEL-CHECK-REQUESTED",
@@ -64322,7 +64322,7 @@
       ]
     },
     {
-      "id": "REQ-EMG-294",
+      "id": "REQ-EMG-295",
       "text": "When model check is requested, the engineering model go shall resolve each strategy reference to a dependency through the publications that the dependency selects.",
       "units": [
         "EVT-MODEL-CHECK-REQUESTED",
@@ -64404,7 +64404,7 @@
       ]
     },
     {
-      "id": "REQ-EMG-295",
+      "id": "REQ-EMG-296",
       "text": "When model check is requested, the engineering model go shall report each stable ID whose prefix the prefix registry gives to another document or reserves.",
       "units": [
         "EVT-MODEL-CHECK-REQUESTED",
@@ -64475,7 +64475,7 @@
       ]
     },
     {
-      "id": "REQ-EMG-296",
+      "id": "REQ-EMG-297",
       "text": "When model check is requested, the engineering model go shall report each trace link whose type, version pin or review record is not consistent.",
       "units": [
         "EVT-MODEL-CHECK-REQUESTED",
@@ -64524,7 +64524,7 @@
       ]
     },
     {
-      "id": "REQ-EMG-297",
+      "id": "REQ-EMG-298",
       "text": "When model check is requested, the engineering model go shall warn about each strategy statement that does not start with a verb or that reverses its means-end link.",
       "units": [
         "EVT-MODEL-CHECK-REQUESTED",
@@ -64598,7 +64598,7 @@
       ]
     },
     {
-      "id": "REQ-EMG-298",
+      "id": "REQ-EMG-299",
       "text": "When mcp tool call is received, the engineering model go shall return each strategy record as an entity of its kind and each trace link as an edge of its type.",
       "units": [
         "EVT-MCP-TOOL-CALL-RECEIVED",

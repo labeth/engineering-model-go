@@ -502,9 +502,9 @@ tools such as `trace.matrix`, `requirements.impact` or `model.patch`.
 ## Learn more
 
 - [The full reference](docs/reference.md): every document, field, rule, command and output.
-- [Process and method documents](docs/process.md), [strategy documents](docs/strategy.md),
-  [requirement kinds](docs/requirement-kinds.md), [requirement links](docs/requirement-links.md),
-  [rule rollout](docs/rule-rollout.md) and [Kani proofs](docs/kani-proofs.md).
+- [Process and method documents](docs/process.md), [requirement kinds](docs/requirement-kinds.md),
+  [requirement links](docs/requirement-links.md), [rule rollout](docs/rule-rollout.md) and
+  [Kani proofs](docs/kani-proofs.md).
 - Exports: [OSCAL](docs/oscal-compliance-mapping.md), [Gemara](docs/gemara-rendering.md),
   [SysML v2](docs/sysml-v2-superset-plan.md), [Structurizr](docs/structurizr-export-testing.md),
   [Threat Dragon](docs/threat-dragon-export-testing.md), [TRLC](docs/trlc-export-testing.md)

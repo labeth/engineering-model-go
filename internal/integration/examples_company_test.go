@@ -218,7 +218,7 @@ func assertPeopleMappings(t *testing.T, compliance model.Bundle) {
 // workspace: the composition imports the three dependencies without a
 // subsystem, finds every alias::CAP- the strategy names published, and the
 // trace links are edges of the entity index.
-// TRLC-LINKS: REQ-EMG-294, REQ-EMG-298
+// TRLC-LINKS: REQ-EMG-295, REQ-EMG-299
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, FU-MODEL-LOADER
 func TestAtlasIndustriesStrategyExample(t *testing.T) {
 	root := filepath.Join("examples", "atlas-industries")

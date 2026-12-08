@@ -1,7 +1,7 @@
 // intelligence.cue validates the optional intelligence document,
 // documents.intelligence in engmod.yml (#IntelligenceDocument): the curated
 // sources, the evidence quoted from them, the signals, the trends they form
-// and the scenarios built from the critical uncertainties (ADR-EMG-292). The
+// and the scenarios built from the critical uncertainties (ADR-EMG-293). The
 // raw inbox stays outside the model; a signal is promoted when a person
 // accepts it as relevant.
 package model

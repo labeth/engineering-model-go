@@ -19,7 +19,7 @@ evidence is mapped to NIST SP 800-53 AC-2, AT-2, PS-3, and PS-4 and to ISO/IEC
 tracks incomplete contractor training reporting, demonstrating remediation as
 well as implemented controls; the example is not a certification claim.
 
-The `company-strategy` module (`kind: strategy`, [docs/strategy.md](../../docs/strategy.md))
+The `company-strategy` module (`kind: strategy`, ADR-EMG-293)
 holds the company strategy: needs, intelligence, the strategy kernel, goals and
 measures, the roadmap and the capacity, with trace links pinned to the
 capabilities the portfolio and the products publish. It has no architecture, so

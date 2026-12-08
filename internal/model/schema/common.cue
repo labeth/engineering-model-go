@@ -38,13 +38,35 @@ package model
 	independence?: string
 }
 
-// The building blocks of the strategy documents (ADR-EMG-292): needs,
+// The building blocks of the strategy documents (ADR-EMG-293): needs,
 // intelligence, strategy, measures, roadmap, capacity and traceLinks. They
 // hold durable, reviewable intent; volatile state (a signal inbox, task
 // state, KPI series) stays outside the model and is referenced by ID.
+//
+// Every record ID starts with the prefix of its kind, and the prefix
+// registry of the authoring contract (stableIdentifiers.registry) lists
+// them: needs STK- SN- GAP-; intelligence SRC- EVD- SIG- TRD- SCN-; strategy
+// VIS- MSN- DIAG- GPOL- CH- OPT- ASMT- STRAT- GOAL- OBJ- KR- CINC- CPH-;
+// measures MEAS-; roadmap INI- BET- MS- WP- HO- (buckets by their own id);
+// capacity TEAM- SKILL- PI- CAPP-; traceLinks LNK- (shared with reqLinks).
+// NSET- MIS- CRD- CMP- CMO- TEC- OPP- THEME- PRIN- POL- INT- WS- are reserved
+// for planned kinds. The registry keeps clear of prefixes in use elsewhere:
+// a process phase is PH-, so a capability phase is CPH-; a threat
+// assumption is ASM-, so a strategy assumption is an ASMT- assessment. An ID
+// of any document with a registry prefix that belongs to another document,
+// or is reserved, is model.prefix_reserved (warn in v0.17).
+//
+// The references between records are checked by internal/validate:
+// strategy.duplicate_id, strategy.reference_unknown (a field takes the
+// prefixes of its kind; an ID nothing defines; a bucket not in the roadmap;
+// a decision not in the decisions), strategy.dependency_undeclared and, in
+// the composed pass, strategy.reference_unpublished. statement.verb_first
+// and coherence.means_end are warnings on the wording and the drives ladder.
 
 // #ModelRef is a reference to an entity with a stable ID, of this module
-// (GOAL-X) or of a dependency (alias::CAP-X).
+// (GOAL-X) or of a dependency (alias::CAP-X). A record of this module is
+// referenced without an alias; alias:: names a dependency declared in
+// engmod.yml, whose selected publications expose the ID.
 #ModelRef: #NonEmpty & =~"^([a-z][a-z0-9-]*::)?[A-Z][A-Z0-9-]*$"
 
 // #PeriodDate is a calendar date, a month or a year (YYYY-MM-DD, YYYY-MM,

@@ -2,7 +2,7 @@
 // in engmod.yml (#StrategyDocument): vision, mission, the strategy kernel
 // (diagnosis, guiding policy with its strategic choices, options and
 // assessments), goals, objectives, key results and the capability phasing
-// (ADR-EMG-292). A module of kind strategy requires it. Everything that is
+// (ADR-EMG-293). A module of kind strategy requires it. Everything that is
 // something we do (vision, mission, goal, objective) is a verb phrase whose
 // parent is its end; statement.verb_first and coherence.means_end are
 // reported by internal/validate.
