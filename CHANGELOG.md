@@ -18,9 +18,12 @@ semantic versioning.
   `initializationOptions.modelPath` loads `engmod.yml` of the directory the server was started in when it is a regular
   file (not a symlink); an explicit `modelPath` still wins, and without either the server has no model as before. Go
   API: `mcp.Server.SetDefaultModelPath`.
+- **`enghealth` passes `GIT_CEILING_DIRECTORIES` to git (REQ-EMG-156).** The git child of the code health check still gets
+  an allow-listed environment only; the ceiling is added because it can only stop git from searching above the
+  directories it lists, never point it at another repository. A model directory below a home directory that is itself
+  a git work tree is then reported as not a git repository when the ceiling says so.
 
 ### Fixed
-
 - **`engdoc` creates its output directory (REQ-EMG-003).** `--out generated/ARCHITECTURE.adoc` failed in a fresh checkout
   until `generated/` existed. `engdoc` (`--out`, `--decisions-out`) and `engtrace`, `engnaf`, `engoscal`, `engsysml`,
   `engstruct`, `engdragon` and `englobster` now create the directories above an output file
@@ -33,6 +36,13 @@ semantic versioning.
   `model/process.yml:18:5: process.standards[1] (STD-EXSEC): required field edition is missing; add it to the
   record`, above the CUE details. The load stays strict: a document that does not decode is still not loaded, as the
   schema is closed and the runtime types have no partial record to report findings on.
+- **The tests no longer depend on what lies above `TMPDIR`.** Fifteen tests in `cmd/enghealth`, `internal/composition`,
+  `internal/engws`, `internal/health`, `internal/integration` and `internal/mcp` failed when `TMPDIR` was inside a git work
+  tree or below an `engmod.work.yml`, and the composition tests among them wrote their module caches into that
+  workspace's `.engmod/modules`. They now say what they need with `testutil.NoGitAbove` (`GIT_CEILING_DIRECTORIES`),
+  `testutil.NoWorkspace` (`ENGMOD_WORK=off`) and `testutil.WorkspaceBoundary` (an `engmod.work.yml` without
+  replacements in the model directory, for the tests of an unset `ENGMOD_WORK`), or set `HOME` for the `engws` root
+  search. `go test ./...` passes with `TMPDIR` set to a directory of a checkout inside a model workspace.
 
 ## [0.16.0] — 2026-12-07: requirement kinds and C/C++ trace markers
 

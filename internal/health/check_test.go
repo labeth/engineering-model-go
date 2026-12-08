@@ -10,6 +10,7 @@ import (
 
 	"github.com/labeth/engineering-model-go/internal/health"
 	"github.com/labeth/engineering-model-go/internal/model"
+	"github.com/labeth/engineering-model-go/internal/testutil"
 )
 
 // regressionAt returns the level of health.regression for a tier, with the
@@ -221,7 +222,9 @@ func TestRequireWorkTree(t *testing.T) {
 	if err := health.RequireWorkTree(r.Repo()); err != nil {
 		t.Errorf("a new repository: %v", err)
 	}
-	err := health.RequireWorkTree(health.NewGitRepo(t.TempDir()))
+	plain := t.TempDir()
+	testutil.NoGitAbove(t, plain)
+	err := health.RequireWorkTree(health.NewGitRepo(plain))
 	if !errors.Is(err, health.ErrNotGitRepo) {
 		t.Errorf("a plain directory: %v, want ErrNotGitRepo", err)
 	}

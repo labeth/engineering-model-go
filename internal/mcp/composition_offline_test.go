@@ -15,6 +15,7 @@ import (
 
 	"cuelang.org/go/mod/modregistrytest"
 	engmodel "github.com/labeth/engineering-model-go"
+	"github.com/labeth/engineering-model-go/internal/testutil"
 )
 
 // countingRegistry publishes example.com/child@v1 v1.0.0 behind a proxy that
@@ -79,6 +80,7 @@ func newOfflineFixture(t *testing.T) *offlineFixture {
         dependency: child
         publication: public
 `})
+	testutil.WorkspaceBoundary(t, parent) // no workspace above TMPDIR reaches the fixture
 	manifest := filepath.Join(parent, "engmod.yml")
 	lockPath := filepath.Join(parent, engmodel.CompositionLockFileName)
 	if _, err := engmodel.GenerateCompositionFromFileWith(manifest, engmodel.ResolutionOptions{Lock: engmodel.LockModeCheck}); err != nil {

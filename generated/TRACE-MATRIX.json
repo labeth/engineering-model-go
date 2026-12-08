@@ -22721,6 +22721,11 @@
           "line": 87
         },
         {
+          "symbol": "CODE-INTERNAL-TESTUTIL-HERMETIC-GO--WORKSPACEBOUNDARY",
+          "path": "internal/testutil/hermetic.go",
+          "line": 44
+        },
+        {
           "symbol": "CODE-MODEL-API-GO--BUILDAUTHORINGCONTRACT",
           "path": "model_api.go",
           "line": 329
@@ -26662,6 +26667,16 @@
           "symbol": "CODE-INTERNAL-MODEL-WORKSPACE-GO--WORKSPACEIN",
           "path": "internal/model/workspace.go",
           "line": 149
+        },
+        {
+          "symbol": "CODE-INTERNAL-TESTUTIL-HERMETIC-GO--NOWORKSPACE",
+          "path": "internal/testutil/hermetic.go",
+          "line": 31
+        },
+        {
+          "symbol": "CODE-INTERNAL-TESTUTIL-HERMETIC-GO--WORKSPACEBOUNDARY",
+          "path": "internal/testutil/hermetic.go",
+          "line": 44
         },
         {
           "symbol": "CODE-INTERNAL-TRACE-TRACE-MATRIX-GO--OPTIONS",
@@ -51561,7 +51576,7 @@
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--TREEFILES",
           "path": "internal/health/git.go",
-          "line": 390
+          "line": 393
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--ACCEPTEDPOLICYDECISIONS",
@@ -52452,112 +52467,112 @@
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--ABSOLUTEPATH",
           "path": "internal/health/git.go",
-          "line": 261
+          "line": 264
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--ADDEDFILES",
           "path": "internal/health/git.go",
-          "line": 541
+          "line": 544
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--CHANGEDALL",
           "path": "internal/health/git.go",
-          "line": 476
+          "line": 479
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--CHANGEDFILES",
           "path": "internal/health/git.go",
-          "line": 443
+          "line": 446
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--CHANGEDRANGE",
           "path": "internal/health/git.go",
-          "line": 487
+          "line": 490
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--CHANGEDWORKTREE",
           "path": "internal/health/git.go",
-          "line": 498
+          "line": 501
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--CHECKREV",
           "path": "internal/health/git.go",
-          "line": 208
+          "line": 211
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--CHECKREVS",
           "path": "internal/health/git.go",
-          "line": 528
+          "line": 531
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--COLLECTCHANGED",
           "path": "internal/health/git.go",
-          "line": 461
+          "line": 464
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--ENVKEYMATCHES",
           "path": "internal/health/git.go",
-          "line": 128
+          "line": 131
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--ESCAPINGPATH",
           "path": "internal/health/git.go",
-          "line": 253
+          "line": 256
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--GITARGS",
           "path": "internal/health/git.go",
-          "line": 166
+          "line": 169
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--GITENV",
           "path": "internal/health/git.go",
-          "line": 90
+          "line": 93
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--GITENVFOR",
           "path": "internal/health/git.go",
-          "line": 96
+          "line": 99
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--GITPATH",
           "path": "internal/health/git.go",
-          "line": 268
+          "line": 271
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--HASCOMMITS",
           "path": "internal/health/git.go",
-          "line": 315
+          "line": 318
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--HASCONTROLCHAR",
           "path": "internal/health/git.go",
-          "line": 224
+          "line": 227
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--ISSHALLOW",
           "path": "internal/health/git.go",
-          "line": 329
+          "line": 332
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--LOOKUPENVENTRY",
           "path": "internal/health/git.go",
-          "line": 115
+          "line": 118
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--MALFORMEDPATH",
           "path": "internal/health/git.go",
-          "line": 248
+          "line": 251
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--MERGEBASE",
           "path": "internal/health/git.go",
-          "line": 297
+          "line": 300
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--NAMESTATUS",
           "path": "internal/health/git.go",
-          "line": 517
+          "line": 520
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--NEWGITREPO",
@@ -52567,67 +52582,67 @@
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--NORMALIZEREPOPATH",
           "path": "internal/health/git.go",
-          "line": 237
+          "line": 240
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--NORMALIZESTATUS",
           "path": "internal/health/git.go",
-          "line": 623
+          "line": 626
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--NOTINWORKTREE",
           "path": "internal/health/git.go",
-          "line": 410
+          "line": 413
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--PARSENAMESTATUS",
           "path": "internal/health/git.go",
-          "line": 562
+          "line": 565
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--PARSESTATUSENTRY",
           "path": "internal/health/git.go",
-          "line": 583
+          "line": 586
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--READENTRYPATHS",
           "path": "internal/health/git.go",
-          "line": 608
+          "line": 611
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--RESOLVE",
           "path": "internal/health/git.go",
-          "line": 280
+          "line": 283
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--RUN",
           "path": "internal/health/git.go",
-          "line": 174
+          "line": 177
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--SHOWFILE",
           "path": "internal/health/git.go",
-          "line": 342
+          "line": 345
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--SPLITGITPATHS",
           "path": "internal/health/git.go",
-          "line": 420
+          "line": 423
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--TRACKEDFILES",
           "path": "internal/health/git.go",
-          "line": 369
+          "line": 372
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--WRITE",
           "path": "internal/health/git.go",
-          "line": 139
+          "line": 142
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--WRITE",
           "path": "internal/health/git.go",
-          "line": 154
+          "line": 157
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--GITPOLICYREADER",
@@ -52683,6 +52698,11 @@
           "symbol": "CODE-INTERNAL-HEALTH-SCAN-CHECK-GO--POLICYVERDICT",
           "path": "internal/health/scan/check.go",
           "line": 137
+        },
+        {
+          "symbol": "CODE-INTERNAL-TESTUTIL-HERMETIC-GO--NOGITABOVE",
+          "path": "internal/testutil/hermetic.go",
+          "line": 21
         }
       ],
       "verifications": [
@@ -53725,7 +53745,7 @@
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--TRACKEDFILES",
           "path": "internal/health/git.go",
-          "line": 369
+          "line": 372
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-IMPORT-GO--CANONICALIZE",
@@ -58133,7 +58153,7 @@
         {
           "symbol": "CODE-INTERNAL-HEALTH-GIT-GO--TREEFILES",
           "path": "internal/health/git.go",
-          "line": 390
+          "line": 393
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-MODELPOLICY-GO--GITPOLICYREADER",
