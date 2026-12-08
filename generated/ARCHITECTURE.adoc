@@ -42476,7 +42476,7 @@ flowchart TB
   CODE_REQ_EMG_220_AUTHORING_RULES_GO["authoring_rules.go: 387"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_220_AUTHORING_RULES_GO
   REQC_REQ_EMG_220 -->|code trace| CODE_REQ_EMG_220_AUTHORING_RULES_GO
-  CODE_REQ_EMG_220_ROLLOUT_GO["rollout.go: 69, 78, 100, 133, 177"]:::code_element
+  CODE_REQ_EMG_220_ROLLOUT_GO["rollout.go: 70, 79, 101, 134, 178"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_220_ROLLOUT_GO
   REQC_REQ_EMG_220 -->|code trace| CODE_REQ_EMG_220_ROLLOUT_GO
   CODE_REQ_EMG_220_TIER_POLICY_GO["tier_policy.go: 475, 519, 544, 563"]:::code_element
@@ -42544,7 +42544,7 @@ flowchart TB
   CODE_REQ_EMG_221_LOCATION_GO["location.go: 42, 52, 62, 81, 104, 123, 133, 146, 155, 166, 179, 198"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_221_LOCATION_GO
   REQC_REQ_EMG_221 -->|code trace| CODE_REQ_EMG_221_LOCATION_GO
-  CODE_REQ_EMG_221_ROLLOUT_GO["rollout.go: 100, 133, 151, 162, 177"]:::code_element
+  CODE_REQ_EMG_221_ROLLOUT_GO["rollout.go: 101, 134, 152, 163, 178"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_221_ROLLOUT_GO
   REQC_REQ_EMG_221 -->|code trace| CODE_REQ_EMG_221_ROLLOUT_GO
   CODE_REQ_EMG_221_TIER_POLICY_GO["tier_policy.go: 475, 519, 619"]:::code_element
@@ -43991,7 +43991,7 @@ flowchart TB
   REQC_REQ_EMG_249 -->|applies_to| FU_FU_VALIDATION_ENGINE
   RTC_FU_VALIDATION_ENGINE_RUNTIME["Validation Engine runtime (inferred)"]:::runtime_element
   FU_FU_VALIDATION_ENGINE -->|runtime evidence| RTC_FU_VALIDATION_ENGINE_RUNTIME
-  CODE_REQ_EMG_249_ROLLOUT_GO["rollout.go: 100, 121"]:::code_element
+  CODE_REQ_EMG_249_ROLLOUT_GO["rollout.go: 101, 122"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_249_ROLLOUT_GO
   REQC_REQ_EMG_249 -->|code trace| CODE_REQ_EMG_249_ROLLOUT_GO
   VERC_VER_INF_TEST_ROLLOUT_TEST_734E6D["VER-INF-TEST-ROLLOUT_TEST-734E6D (not-run)"]:::verification
@@ -45743,7 +45743,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report each <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> whose kind fields break a <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> kind rule.
 
 
-NOTE: ADR-EMG-275. <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.kind_unknown (a kind none of the five), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.deadline_missing (bounded-response without deadline), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.deadline_invalid (a bound that is not positive, a unit that is not a <<REF_IDX-ENGMODEL_TERM_CATALOG,catalog>> term, a clock that is not an Integer variable of a local machine), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.order_unresolved (until or after names no <<REF_IDX-ENGMODEL_TERM_CATALOG,catalog>> or behavior <<REF_IDX-ENGMODEL_TERM_EVENT,event>>), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.foreach_unresolved (forEach names no <<REF_IDX-ENGMODEL_TERM_CATALOG,catalog>> term), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.relational_evidence_missing (relational without <<REF_IDX-ENGMODEL_TERM_EVIDENCE,evidence>>) and <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.kind_mismatch_hint (no kind, and the text says always, never, shall not, eventually or within; an explicit kind, reaction included, answers it; retired and rejected <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirements>> are not asked). Each is a warning of validate.Bundle with the tier row WWWEE and in rollout at warn since v0.16, so it is a warning at every tier until v0.17 promotes it or lifecycle.raise names it. Imported alias::REQ-* <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirements>> and alias::ID references are not asked.
+NOTE: ADR-EMG-275. <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.kind_unknown (a kind none of the five), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.deadline_missing (bounded-response without deadline), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.deadline_invalid (a bound that is not positive, a unit that is not a <<REF_IDX-ENGMODEL_TERM_CATALOG,catalog>> term, a clock that is not an Integer variable of a local machine), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.order_unresolved (until or after names no <<REF_IDX-ENGMODEL_TERM_CATALOG,catalog>> or behavior <<REF_IDX-ENGMODEL_TERM_EVENT,event>>), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.foreach_unresolved (forEach names no <<REF_IDX-ENGMODEL_TERM_CATALOG,catalog>> term), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.relational_evidence_missing (relational without <<REF_IDX-ENGMODEL_TERM_EVIDENCE,evidence>>) and <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.kind_mismatch_hint (no kind, and the text says always, never, shall not, eventually or within; an explicit kind, reaction included, answers it; retired and rejected <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirements>> are not asked). Each is a warning of validate.Bundle with the tier row WWWEE (the hint WWWWW); the rules were in rollout at warn in v0.16 and are at enforce-new since v0.17, so a finding is an error at product and operational unless a located POA&M defers entry defers it. Imported alias::REQ-* <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirements>> and alias::ID references are not asked.
 
 
 
@@ -45769,7 +45769,7 @@ flowchart TB
   REQC_REQ_EMG_276 -->|code trace| CODE_REQ_EMG_276_REQUIREMENT_KINDS_GO
   VERC_VER_INF_TEST_REQUIREMENT_KINDS_TEST_2B9DC9["VER-INF-TEST-REQUIREMENT_KINDS_TEST-2B9DC9 (not-run)"]:::verification
   VERC_VER_INF_TEST_REQUIREMENT_KINDS_TEST_2B9DC9 -->|verifies| REQC_REQ_EMG_276
-  VERCODE_REQ_EMG_276_VER_INF_TEST_REQUIREMENT_KINDS_TEST_2B9DC9_REQUIREMENT_KINDS_TEST_GO["requirement_kinds_test.go: 79, 104, 125, 146, 162"]:::code_element
+  VERCODE_REQ_EMG_276_VER_INF_TEST_REQUIREMENT_KINDS_TEST_2B9DC9_REQUIREMENT_KINDS_TEST_GO["requirement_kinds_test.go: 79, 104, 125, 146, 165"]:::code_element
   VERC_VER_INF_TEST_REQUIREMENT_KINDS_TEST_2B9DC9 --->|implemented_by| VERCODE_REQ_EMG_276_VER_INF_TEST_REQUIREMENT_KINDS_TEST_2B9DC9_REQUIREMENT_KINDS_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -46057,6 +46057,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 
 When <<REF_IDX-CATALOG_EVT_GENERATION_RUN_REQUESTED,generation run is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall check that the response of a bounded-response <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> comes within the bound of its deadline clock.
 
+Kind:: reaction
 
 NOTE: Issue #36. The clock is the machine variable deadline.clock names, resolved like <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.ResolveMachineVariable (MACHINE-ID.variable or a bare name): an Integer variable of the machine is used as it is (a step advances the deadline by its increase, a decrease is no tick); a variable of another machine is the error quint.clock_elsewhere; a clock no machine declares adds the step counter v_<clock> to the machine (<<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.deadline_invalid warns about it), counted up to one more than the largest bound so the <<REF_IDX-ENGMODEL_TERM_STATE,state>> space stays finite. The monitor dl_<<<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>> holds the clock ticks since the obligation opened, -1 when none is open, and stops one past the bound. A transition on an <<REF_IDX-ENGMODEL_TERM_EVENT,event>> the <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>'s appliesTo names is a trigger and opens the obligation at 0 (without such an <<REF_IDX-ENGMODEL_TERM_EVENT,event>> the obligation opens with the scope: in the initial <<REF_IDX-ENGMODEL_TERM_STATE,state>> or on the after <<REF_IDX-ENGMODEL_TERM_EVENT,event>>); entering a linked <<REF_IDX-ENGMODEL_TERM_STATE,state>> or taking a linked non-trigger transition is the response and closes it, and so does the until <<REF_IDX-ENGMODEL_TERM_EVENT,event>>. A trigger is never its own response. The check val deadline_<<<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>> = dl_<<<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>> <= bound is in File.Invariants with kind deadline, so run and verify mode check it and its result is formal <<REF_IDX-ENGMODEL_TERM_EVIDENCE,evidence>> for the <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>. A missing deadline (quint.deadline_missing), a bound that is not a whole number from 1 (quint.invalid_deadline), a clock that is not an Integer variable (quint.type_mismatch) and a <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> with no response in its machine (quint.response_missing) are errors.
 
@@ -51291,7 +51292,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |test
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_276,REQ-EMG-276>>
-|Test Code Elements |requirement_kinds_test.go:79, 104, 125, 146, 162
+|Test Code Elements |requirement_kinds_test.go:79, 104, 125, 146, 165
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-CATALOG_FU_VALIDATION_ENGINE,FU-VALIDATION-ENGINE>>
 |Result Summary |not-run:1
 |Evidence |internal/validate/requirement_kinds_test.go

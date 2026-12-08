@@ -12,6 +12,13 @@ semantic versioning.
   it fits a larger agentic engineering ecosystem, what you get and a verified quick start. The full technical
   reference moved, with its section headings and anchors, to [docs/reference.md](docs/reference.md). The tests that
   hold the required-switch table, the tier policy table and the schema version remedy read `docs/reference.md`.
+- **The seven requirement kind rules are at `enforce-new` (ADR-EMG-275, ADR-EMG-095).** `requirement.kind_unknown`,
+  `requirement.deadline_missing`, `requirement.deadline_invalid`, `requirement.order_unresolved`,
+  `requirement.foreach_unresolved` and `requirement.relational_evidence_missing`, at `warn` in v0.16, are errors at product and
+  operational unless a located POA&M defers entry defers the finding (`{code: requirement.deadline_missing, ref:
+  REQ-…}`), as the v0.16 notes planned. They fire only on the opt-in kind fields, so a model that writes
+  none is unchanged. `requirement.kind_mismatch_hint` is at `enforce-new` too, but its tier row is a warning at every tier,
+  so it stays a warning: set the kind the text states, or `kind: reaction`. Findings carry `maturity: enforce-new`.
 - **`enghealth` passes `GIT_CEILING_DIRECTORIES` to git (REQ-EMG-156).** The git child of the code health check still gets
   an allow-listed environment only; the ceiling is added because it can only stop git from searching above the
   directories it lists, never point it at another repository. A model directory below a home directory that is itself
@@ -26,6 +33,11 @@ semantic versioning.
   `testutil.NoWorkspace` (`ENGMOD_WORK=off`) and `testutil.WorkspaceBoundary` (an `engmod.work.yml` without
   replacements in the model directory, for the tests of an unset `ENGMOD_WORK`), or set `HOME` for the `engws` root
   search. `go test ./...` passes with `TMPDIR` set to a directory of a checkout inside a model workspace.
+
+### Model
+
+- REQ-EMG-286 writes `kind: reaction`: it says *within* about the deadline checks it generates, not about its own response
+  time, so it no longer gets `requirement.kind_mismatch_hint`.
 
 ## [0.16.0] — 2026-12-07: requirement kinds and C/C++ trace markers
 
