@@ -49,7 +49,7 @@ func (v view) render() string {
 // order.
 // TRLC-LINKS: REQ-EMG-292
 func (m Model) views() []view {
-	note := fmt.Sprintf("\nSee the full data model, all %d kinds and %d links between them: [%s](%s).\n",
+	note := fmt.Sprintf("\nEach box is a family of record kinds. See the full data model, all %d kinds and %d links between them: [%s](%s).\n",
 		len(m.Nodes), len(m.linkPairs()), FullFile, FullFile)
 	out := []view{{name: "overview", d: m.categoryDiagram(), note: note}}
 	for _, f := range m.Families {
@@ -80,6 +80,9 @@ type diagram struct {
 	order   []edgeKey
 	family  string
 	present map[string]bool
+	// nodeClass, when set, is the style class of every node (the families
+	// of the category overview).
+	nodeClass string
 	// compact draws a node with its name and ID prefix only (the full and the category diagram).
 	compact bool
 	// selfLinks are the labels of the links of a kind to itself in a
@@ -310,9 +313,12 @@ func (d *diagram) renderClasses(b *strings.Builder) {
 	}
 }
 
-// classStyles are the node styles: kinds of another family, derived records
-// and the any-element targets.
+// classStyles are the node styles: kinds of another family, derived records,
+// the any-element targets and the families of the category overview (amber
+// with dark text, so it reads alike in light and dark mode and differs from
+// every kind box).
 var classStyles = map[string]string{
+	"family":  "fill:#fff4d6,stroke:#9a6700,stroke-width:2px,color:#1a1a1a",
 	"other":   "fill:#eeeeee,stroke:#888888,color:#222222",
 	"derived": "fill:#e3eefb,stroke:#3d6fb0,color:#111111",
 	"any":     "fill:#ffffff,stroke:#888888,color:#444444",
@@ -325,6 +331,8 @@ func (d *diagram) class(key string) string {
 	switch {
 	case !ok:
 		return "any"
+	case d.nodeClass != "":
+		return d.nodeClass
 	case !d.local[key]:
 		return "other"
 	case n.Derived:

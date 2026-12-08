@@ -101,6 +101,7 @@ func (m Model) categoryDiagram() *diagram {
 	c := m.categories()
 	d := newDiagram(c, "", c.keysWhere(func(*Node) bool { return true }))
 	d.compact = true
+	d.nodeClass = "family"
 	d.addEdgesWhere(func(Edge) bool { return true })
 	return d
 }

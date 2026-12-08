@@ -61,8 +61,9 @@ How to read the family pictures:
 
 ### Overview
 
-Each box is a family of record kinds. An arrow means a record of one family links to a record
-of the other, labelled with the most common link names; *contains* is nesting in the YAML.
+The amber boxes are families, not record kinds. An arrow means a record of one family links
+to a record of the other, labelled with the most common link names; *contains* is nesting in
+the YAML.
 
 <!-- BEGIN GENERATED: data-model overview -->
 ```mermaid
@@ -127,9 +128,11 @@ flowchart LR
   family_vocabulary -->|"same ID"| family_architecture
   family_vocabulary -->|"same ID"| family_assurance
   family_vocabulary -->|"same ID"| family_behavior
+  classDef family fill:#fff4d6,stroke:#9a6700,stroke-width:2px,color:#1a1a1a
+  class family_documents,family_vocabulary,family_requirements,family_architecture,family_behavior,family_evidence,family_assurance,family_compliance,family_governance,family_process,family_composition,family_views,family_aviation family
 ```
 
-See the full data model, all 133 kinds and 323 links between them: [docs/data-model-full.md](docs/data-model-full.md).
+Each box is a family of record kinds. See the full data model, all 133 kinds and 323 links between them: [docs/data-model-full.md](docs/data-model-full.md).
 <!-- END GENERATED: data-model overview -->
 
 ### Vocabulary

@@ -90,6 +90,27 @@ func missingPairs(want, drawn map[[2]string]bool) [][2]string {
 	return out
 }
 
+// Every box of the category overview carries the family style, and no other
+// diagram uses it, so a family never looks like a record kind.
+// TRLC-LINKS: REQ-EMG-292
+func TestOnlyTheOverviewDrawsFamilyBoxes(t *testing.T) {
+	m, err := Build()
+	if err != nil {
+		t.Fatal(err)
+	}
+	d := m.categoryDiagram()
+	for _, key := range d.nodes {
+		if got := d.class(key); got != "family" {
+			t.Errorf("overview node %s has class %q, want family", key, got)
+		}
+	}
+	for _, b := range append(m.Blocks(), Block{Name: FullFile, Content: m.Full()}) {
+		if uses := strings.Contains(b.Content, "classDef family "); uses != (b.Name == "overview") {
+			t.Errorf("diagram %s: uses the family class = %v, want %v", b.Name, uses, b.Name == "overview")
+		}
+	}
+}
+
 // drawnPairs is every ordered node pair a diagram links, a self-link
 // included.
 func drawnPairs(d *diagram) map[[2]string]bool {
