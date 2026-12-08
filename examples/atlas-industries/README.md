@@ -1,6 +1,6 @@
 # Atlas Industries model workspace
 
-This directory simulates seven independently publishable repositories. Four shared
+This directory simulates eight independently publishable repositories. Four shared
 modules (`shared-edge-platform`, `shared-cloud-platform`, `shared-security-services`,
 and `shared-compliance-baseline`) are reused by both product modules
 (`aegis-sentinel` and `orion-relay`). The `company-portfolio` module composes both
@@ -19,8 +19,15 @@ evidence is mapped to NIST SP 800-53 AC-2, AT-2, PS-3, and PS-4 and to ISO/IEC
 tracks incomplete contractor training reporting, demonstrating remediation as
 well as implemented controls; the example is not a certification claim.
 
+The `company-strategy` module (`kind: strategy`, [docs/strategy.md](../../docs/strategy.md))
+holds the company strategy: needs, intelligence, the strategy kernel, goals and
+measures, the roadmap and the capacity, with trace links pinned to the
+capabilities the portfolio and the products publish. It has no architecture, so
+the generation script below skips it (`publish.sh` publishes it); check it with
+`go test ./internal/integration -run TestAtlasIndustriesStrategyExample`.
+
 For local development, `engmod.work.yml` replaces every authored OCI identity with
-its directory under `repos/`. Generate every supported projection for all seven
+its directory under `repos/`. Generate every supported projection for the seven system
 repositories into the maintained `generated/` directory:
 
 ```sh

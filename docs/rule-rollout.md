@@ -102,6 +102,12 @@ evidence first. v0.15 promotes them as that decision says.
   hint can fire on any existing requirement text. v0.17 is planned to promote them to `enforce-new`.
 - The rules of the process and method documents (`process.*`, `method.*`, ADR-EMG-264, docs/process.md) fire only on
   `documents.process` and `documents.method`, which a model opts into, so they are opt-in codes and ship enforced.
+- The rules of the strategy documents (`strategy.*`, `statement.verb_first`, `coherence.means_end`, ADR-EMG-292,
+  [strategy.md](strategy.md)) fire only on `documents.needs`, `intelligence`, `strategy`, `measures`, `roadmap`,
+  `capacity` and `traceLinks`, so they are opt-in codes and ship enforced; `strategy.link_claimed_only`,
+  `statement.verb_first` and `coherence.means_end` are warnings. `model.prefix_reserved` (an ID whose prefix the
+  strategy prefix registry gives to another document, or reserves) can fire on any existing model, so it is at `warn`
+  in v0.17; v0.18 is planned to enforce it.
 - The value checks of a field that is new in the release (the `independence` and `revision` of `acceptedBy`, an
   actor's `kind`) need no rollout: no released model writes the field.
 - The load errors of the split documents (ADR-EMG-212, ADR-EMG-218) have no rollout for the project's own
