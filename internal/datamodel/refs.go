@@ -23,13 +23,12 @@ const (
 
 // refSpec is one reference field: the full field path (shape path, a dot and
 // the field, through detail shapes), the kinds it may name, who resolves it,
-// whether the overview shows it, and the probe value the validator test
+// and the probe value the validator test
 // writes into it when the default does not fit the field's syntax.
 type refSpec struct {
 	Field string
 	To    []string
 	Check Check
-	Key   bool
 	Probe string
 	// NoProbe says why the validator test cannot probe a checked field.
 	NoProbe string
@@ -111,13 +110,6 @@ func ref(field string, check Check, to ...string) refSpec {
 	return refSpec{Field: field, To: to, Check: check}
 }
 
-// key marks a reference the overview draws.
-// TRLC-LINKS: REQ-EMG-292
-func key(r refSpec) refSpec {
-	r.Key = true
-	return r
-}
-
 // probe sets the value the validator test writes into the field.
 // TRLC-LINKS: REQ-EMG-292
 func probe(r refSpec, value string) refSpec {
@@ -143,12 +135,12 @@ const localStandardOnly = "checked against the standard when the model defines i
 // names most.
 var refTable = []refSpec{
 	// Needs and requirements.
-	key(ref(kREQ+".appliesTo", Checked, kFU, AnyElement)),
+	ref(kREQ+".appliesTo", Checked, kFU, AnyElement),
 	ref(kREQ+".sourceRefs", Checked, kREF, AnyElement),
-	key(ref(kREQ+".realizes", Checked, kCAP, kAOU)),
+	ref(kREQ+".realizes", Checked, kCAP, kAOU),
 	ref(kREQ+".forEach", Checked, AnyTerm),
 	ref(kREQ+".deadline.unit", Checked, AnyTerm),
-	key(ref(kREQ+".deadline.clock", Checked, kVAR)),
+	ref(kREQ+".deadline.clock", Checked, kVAR),
 	ref(kREQ+".until", Checked, kEVT, kCATEVT),
 	ref(kREQ+".after", Checked, kEVT, kCATEVT),
 
@@ -165,6 +157,12 @@ var refTable = []refSpec{
 	ref("architecture:architecture.semantics.relationships[].source", Checked, kSEMEL, AnyElement),
 	ref("architecture:architecture.semantics.relationships[].target", Checked, kSEMEL, AnyElement),
 	ref("architecture:architecture.semantics.relationships[].triggers", Checked, kEVT),
+	ref("architecture:architecture.semantics.relationships[].owner", Checked, kSEMEL, AnyElement),
+	ref("architecture:architecture.semantics.relationships[].itemRef", Checked, kSEMEL, AnyElement),
+	ref(kSEMEL+".specializes", Convention, kSEMEL, AnyElement),
+	ref(kSEMEL+".subsets", Convention, kSEMEL, AnyElement),
+	ref(kSEMEL+".redefines", Convention, kSEMEL, AnyElement),
+	ref(kSEMEL+".references", Checked, kSEMEL, AnyElement),
 
 	// Behavior.
 	ref(kEVT+".requirements", Checked, kREQ),
@@ -177,7 +175,7 @@ var refTable = []refSpec{
 	ref(kSTEP+".ref", Checked, kFU, kEVT, AnyElement),
 	ref(kSTEP+".sourceRef", Checked, AnyElement),
 	ref(kSTEP+".destinationRef", Checked, AnyElement),
-	key(ref(kSTEP+".interfaceRef", Checked, kIF)),
+	ref(kSTEP+".interfaceRef", Checked, kIF),
 	ref(kSTEP+".dataRefs", Checked, kDO),
 	ref(kSTEP+".dataIn", Convention, kDO),
 	ref(kSTEP+".dataOut", Convention, kDO),
@@ -186,22 +184,23 @@ var refTable = []refSpec{
 	ref(kSTEP+".onError", Checked, kSTEP),
 	ref("behavior:behavior.relationships[].from", Checked, kFU, kACT, kAV, kSTATE, AnyElement),
 	ref("behavior:behavior.relationships[].to", Checked, kIF, kDO, kCTRL, kTB, AnyElement),
-	key(ref(kSM+".owner", Checked, kFU)),
+	ref(kSM+".owner", Checked, kFU),
 	ref(kSM+".initial", Checked, kSTATE),
 	ref(kTR+".from", Checked, kSTATE),
 	ref(kTR+".to", Checked, kSTATE),
-	key(ref(kTR+".on", Checked, kEVT)),
+	ref(kTR+".on", Checked, kEVT),
 	probe(ref(kTR+".guard", Checked, kVAR), "PROBE_DANGLING > 0"),
 	probe(ref(kTR+".effect", Checked, kVAR), "PROBE_DANGLING := 1"),
 	probe(ref(kINV+".expr", Checked, kVAR), "PROBE_DANGLING > 0"),
 	ref(kSTATE+".requirements", Checked, kREQ),
-	key(ref(kTR+".requirements", Checked, kREQ)),
-	key(ref(kINV+".requirements", Checked, kREQ)),
+	ref(kTR+".requirements", Checked, kREQ),
+	ref(kINV+".requirements", Checked, kREQ),
 
 	// Assurance and security.
 	ref(kTS+".attackVectorRef", Checked, kAV),
-	key(ref(kTS+".appliesTo", Checked, kFU, AnyElement)),
-	key(ref(kTS+".flowRefs", Checked, kFLOW)),
+	ref(kTS+".entryPoint", Convention, kIF, AnyElement),
+	ref(kTS+".appliesTo", Checked, kFU, AnyElement),
+	ref(kTS+".flowRefs", Checked, kFLOW),
 	ref(kTS+".riskRef", Checked, kRISK),
 	ref(kTS+".relatedControls", Checked, kCTRL),
 	ref(kTS+".assumptionRefs", Checked, kASM),
@@ -221,7 +220,7 @@ var refTable = []refSpec{
 	ref(kCV+".controlRef", Checked, kCTRL),
 	ref(kCV+".threatScenarioRefs", Checked, kTS),
 	ref(kCV+".riskRefs", Checked, kRISK),
-	key(ref(kCV+".verificationRefs", Checked, kREQ, dTest)),
+	ref(kCV+".verificationRefs", Checked, kREQ, dTest),
 	ref(kCV+".owner", Checked, kACT),
 	ref(kRISK+".appliesTo", Checked, AnyElement),
 	ref(kRISK+".relatedControls", Checked, kCTRL),
@@ -229,21 +228,22 @@ var refTable = []refSpec{
 	ref(kRISK+".threatScenarios", Checked, kTS),
 	ref(kRISK+".dependencies", Checked, kDEPEND),
 	ref(kRISK+".owner", Checked, kACT),
-	key(ref(kRISK+".acceptedBy.decisionRef", Checked, kDEC)),
+	ref(kRISK+".acceptedBy.decisionRef", Checked, kDEC),
 	ref(kPOAM+".riskRef", Checked, kRISK),
+	ref(kPOAM+".defers[].ref", Checked, AnyElement),
 	ref(kPOAM+".responsibleRole", Checked, kACT),
 	ref(kTB+".parentRef", Checked, kTB),
 	ref(kTB+".members", Checked, kFU, AnyElement),
 
 	// Compliance.
 	ref(kMAP+".profileRef", Checked, kPROF),
-	key(ref(kMAP+".modelControlRef", Checked, kCTRL)),
+	ref(kMAP+".modelControlRef", Checked, kCTRL),
 	ref(kMAP+".appliesTo", Checked, AnyElement),
 	ref(kMAP+".responsibleRoles", Checked, kACT),
 
 	// Decisions and governance.
 	ref(kDEC+".acceptedBy.decisionRef", Checked, kDEC),
-	key(ref("engmod.yml:lifecycle.tierDecision", Checked, kDEC)),
+	ref("engmod.yml:lifecycle.tierDecision", Checked, kDEC),
 	ref("engmod.yml:health.policyDecision", Checked, kDEC),
 	ref("engmod.yml:health.baseline.decision", Checked, kDEC),
 	noProbe(ref("engmod.yml:health.waivers[].decision", Checked, kDEC), "no fixture has a waiver, and a new one needs code, path and function; validate reports it as model.health_waiver_unjustified (health_config_test.go)"),
@@ -268,7 +268,9 @@ var refTable = []refSpec{
 	ref(kPSTEP+".target", Checked, kPROC, kPSTEP),
 	ref(kCRIT+".check.role", Checked, kROLE),
 	ref(kCRIT+".evidence", Checked, kATY),
-	key(ref(kSTDMAP+".clause", Checked, kCLAUSE)),
+	ref("process:process.flows[].steps[].exit[].evidence", Checked, kATY),
+	ref("process:process.standards[].clauses[].previous", Convention, kCLAUSE),
+	ref(kSTDMAP+".clause", Checked, kCLAUSE),
 	ref(kSTDMAP+".evidence", Checked, kATY),
 	ref(kSTDMAP+".confirmed.by", Checked, kROLE),
 	ref(kSOA+".standard", Checked, kSTD),
@@ -289,13 +291,23 @@ var refTable = []refSpec{
 	ref("architecture:architecture.composition.satisfactions[].need", Composed, kNEED),
 	ref("architecture:architecture.composition.satisfactions[].by", Composed, kCAP, kHW),
 	ref(kDEPEND+".publications", Composed, kPUB),
+	ref("engmod.work.yml:replacements[].module", Composed, kDEPEND),
+	ref("requirements:lintRun.catalogRef", Convention, docKey("catalog")),
 	ref(kPUB+".architecture", Composed, AnyElement),
-	key(ref(kLNK+".parent", Checked, kREQ)),
+	ref(kPUB+".behavior", Composed, AnyElement),
+	ref(kPUB+".assurance", Composed, AnyElement),
+	ref(kPUB+".compliance", Composed, AnyElement),
+	ref(kPUB+".requirements", Composed, kREQ, AnyElement),
+	ref(kPUB+".views", Composed, kVIEW, AnyElement),
+	ref(kPUB+".process", Composed, kPROC, AnyElement),
+	ref(kPUB+".method", Composed, kMB),
+	ref(kLNK+".parent", Checked, kREQ),
 	probe(ref(kLNK+".child", Checked, kCAP, kAOU), "probe::PROBE-DANGLING"),
 	ref(kLNK+".evidence", Checked, kREQ, kCTRL, kCV, dTest),
+	ref(kLNK+".reviewedBy", Checked, kACT),
 
 	// Views and documents.
-	key(ref(kVIEW+".roots", Checked, kFU, AnyElement)),
+	ref(kVIEW+".roots", Checked, kFU, AnyElement),
 	ref(kNAFST+".actorRef", Checked, kACT),
 	ref(kNAFCO+".stakeholderRefs", Checked, kNAFST),
 	ref("views:naf.products[].viewRef", Checked, kVIEW),
@@ -309,7 +321,7 @@ var refTable = []refSpec{
 	ref("views:documents[].sections[].includeRefs", Checked, AnyElement),
 
 	// Airborne evidence.
-	key(ref(kRA+".requirementId", Checked, kREQ)),
+	ref(kRA+".requirementId", Checked, kREQ),
 	ref(kRA+".parentRefs", Checked, kREQ),
 	ref(kRA+".architectureRefs", Checked, kFU, AnyElement),
 	ref(kRA+".codeRefs", Convention, dSourceFile),
@@ -324,6 +336,18 @@ var refTable = []refSpec{
 	ref(kEXEC+".build", Checked, kBUILD),
 	ref(kEXEC+".approvalRefs", Checked, kAPPR),
 	ref(kBUILD+".baseline", Checked, kBASE),
+	ref(kBUILD+".target", Convention, kHW),
+	ref(kEXEC+".target", Convention, kHW),
+	ref(kPROCED+".target", Convention, kHW),
+	ref(kEXEC+".evidence", Checked, kLCD, AnyElement),
+	ref("aviation:aviation.coverage[].evidence", Checked, kLCD, AnyElement),
+	ref("aviation:aviation.reviews[].evidence", Checked, kLCD, AnyElement),
+	ref(kAPPR+".evidence", Checked, kLCD, AnyElement),
+	ref("aviation:aviation.independence[].evidence", Checked, kLCD, AnyElement),
+	ref("aviation:aviation.problemReports[].evidence", Checked, kLCD, AnyElement),
+	ref("aviation:aviation.sqaAudits[].evidence", Checked, kLCD, AnyElement),
+	ref(kAVTOOL+".assessment.evidence", Checked, kLCD, AnyElement),
+	ref(kRA+".safetyFeedbackEvidence", Checked, kLCD, AnyElement),
 	ref("aviation:aviation.coverage[].baseline", Checked, kBASE),
 	ref("aviation:aviation.coverage[].build", Checked, kBUILD),
 	ref("aviation:aviation.coverage[].toolRefs", Checked, kAVTOOL),
@@ -339,3 +363,11 @@ var refTable = []refSpec{
 	ref("aviation:aviation.problemReports[].affectedRefs", Checked, AnyElement),
 	ref("aviation:aviation.liaison[].submissionRefs", Checked, AnyElement),
 }
+
+// notReferences lists the schema fields that hold a string equal to some
+// record ID in a fixture model but are not references, with the reason.
+var notReferences = map[string]string{}
+
+// allReferences is refTable.
+// TRLC-LINKS: REQ-EMG-292
+func allReferences() []refSpec { return refTable }

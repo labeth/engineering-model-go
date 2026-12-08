@@ -8,14 +8,23 @@ import "github.com/labeth/engineering-model-go/internal/model"
 // files, the trace matrix. Where says where it comes from.
 type derivedKind struct {
 	Key, Family, Picture, Label, Where string
-	Headline                           bool
 }
 
 // derivedEdge is a link the tools compute or that a trace marker states.
 type derivedEdge struct {
 	From, To, Label string
-	Key             bool
 }
+
+// The keys of the manifest, the workspace file and the model documents.
+const (
+	manifestKey  = "file:engmod.yml"
+	workspaceKey = "file:engmod.work.yml"
+)
+
+// docKey is the node key of the model document a manifest documents entry
+// names.
+// TRLC-LINKS: REQ-EMG-292
+func docKey(name string) string { return "doc:" + name }
 
 // The keys of the derived kinds.
 const (
@@ -35,43 +44,43 @@ const (
 
 // derivedKinds lists the derived kinds in drawing order.
 var derivedKinds = []derivedKind{
-	{dSourceFile, "evidence", "evidence", "Source file", "code scan, CODE-PATH", true},
-	{dDeclaration, "evidence", "evidence", "Declaration", "code scan, CODE-PATH--NAME", false},
-	{dTest, "evidence", "evidence", "Test", "code scan, CODE-PATH--NAME", false},
-	{dKani, "evidence", "evidence", "Kani proof harness", "code scan, #[kani::proof]", false},
-	{dTestResults, "evidence", "evidence", "Test results", "test-results/", false},
-	{dKaniResults, "evidence", "evidence", "Kani results", "generated/kani/results.json", false},
-	{dTrace, "evidence", "evidence", "Trace matrix", "engtrace", false},
-	{dHealth, "evidence", "evidence", "Code health report", "enghealth", false},
-	{dQuintModule, "behavior", "formal", "Quint module", "engquint generate, generated/quint/", false},
-	{dQuintResults, "behavior", "formal", "Quint check results", "engquint check, generated/quint/results.json", false},
-	{dFormal, "behavior", "formal", "Formal evidence", "engquint check, test-results/quint-formal.json", false},
-	{dLock, "composition", "composition", "Lock file", "engws, engmod.lock.yml", false},
+	{dSourceFile, "evidence", "evidence", "Source file", "code scan, CODE-PATH"},
+	{dDeclaration, "evidence", "evidence", "Declaration", "code scan, CODE-PATH--NAME"},
+	{dTest, "evidence", "evidence", "Test", "code scan, CODE-PATH--NAME"},
+	{dKani, "evidence", "evidence", "Kani proof harness", "code scan, #[kani::proof]"},
+	{dTestResults, "evidence", "evidence", "Test results", "test-results/"},
+	{dKaniResults, "evidence", "evidence", "Kani results", "generated/kani/results.json"},
+	{dTrace, "evidence", "evidence", "Trace matrix", "engtrace"},
+	{dHealth, "evidence", "evidence", "Code health report", "enghealth"},
+	{dQuintModule, "behavior", "formal", "Quint module", "engquint generate, generated/quint/"},
+	{dQuintResults, "behavior", "formal", "Quint check results", "engquint check, generated/quint/results.json"},
+	{dFormal, "behavior", "formal", "Formal evidence", "engquint check, test-results/quint-formal.json"},
+	{dLock, "composition", "composition", "Lock file", "engws, engmod.lock.yml"},
 }
 
 // derivedEdges are the links of the derived kinds: trace markers in code and
 // the inputs and outputs of the tools.
 var derivedEdges = []derivedEdge{
-	{dSourceFile, kFU, "ENGMODEL-OWNER-UNIT", true},
-	{dSourceFile, kREQ, "TRLC-LINKS (implements)", true},
-	{dSourceFile, dDeclaration, "declares", false},
-	{dDeclaration, kREQ, "TRLC-LINKS (implements)", false},
-	{dDeclaration, AnyElement, "ENGMODEL-LINKS", false},
-	{dTest, kREQ, "TRLC-LINKS (verifies)", true},
-	{dKani, kREQ, "TRLC-LINKS (proves)", false},
-	{dTestResults, dTest, "pass or fail of", false},
-	{dKaniResults, dKani, "verdict of", false},
-	{dTrace, kREQ, "one row per", false},
-	{dTrace, dTestResults, "reads", false},
-	{dTrace, dKaniResults, "reads", false},
-	{dTrace, dFormal, "reads", false},
-	{dHealth, dSourceFile, "scores", false},
-	{dQuintModule, kSM, "generated from", true},
-	{dQuintModule, kINV, "checks (invariant val)", false},
-	{dQuintResults, dQuintModule, "verdicts of (qnt sha256)", false},
-	{dFormal, kREQ, "pass or fail per requirement", true},
-	{dFormal, dQuintModule, "qntFile, qntSha256", false},
-	{dLock, kDEPEND, "pins", false},
+	{dSourceFile, kFU, "ENGMODEL-OWNER-UNIT"},
+	{dSourceFile, kREQ, "TRLC-LINKS (implements)"},
+	{dSourceFile, dDeclaration, "declares"},
+	{dDeclaration, kREQ, "TRLC-LINKS (implements)"},
+	{dDeclaration, AnyElement, "ENGMODEL-LINKS"},
+	{dTest, kREQ, "TRLC-LINKS (verifies)"},
+	{dKani, kREQ, "TRLC-LINKS (proves)"},
+	{dTestResults, dTest, "pass or fail of"},
+	{dKaniResults, dKani, "verdict of"},
+	{dTrace, kREQ, "one row per"},
+	{dTrace, dTestResults, "reads"},
+	{dTrace, dKaniResults, "reads"},
+	{dTrace, dFormal, "reads"},
+	{dHealth, dSourceFile, "scores"},
+	{dQuintModule, kSM, "generated from"},
+	{dQuintModule, kINV, "checks (invariant val)"},
+	{dQuintResults, dQuintModule, "verdicts of (qnt sha256)"},
+	{dFormal, kREQ, "pass or fail per requirement"},
+	{dFormal, dQuintModule, "qntFile, qntSha256"},
+	{dLock, kDEPEND, "pins"},
 }
 
 // requirementKindSpec is how one requirement kind (requirement.kind) is
@@ -89,26 +98,26 @@ func requirementKindKey(kind string) string { return "kind:" + kind }
 // without an entry fails TestEveryRequirementKindIsDescribed.
 var requirementKinds = map[string]requirementKindSpec{
 	model.RequirementKindReaction: {Note: "the default", Edges: []derivedEdge{
-		{requirementKindKey(model.RequirementKindReaction), kTR, "modeled by a transition that lists it", false}}},
+		{requirementKindKey(model.RequirementKindReaction), kTR, "modeled by a transition that lists it"}}},
 	model.RequirementKindInvariant: {Note: "always, never", Edges: []derivedEdge{
-		{requirementKindKey(model.RequirementKindInvariant), kINV, "modeled by an invariant that lists it", false}}},
+		{requirementKindKey(model.RequirementKindInvariant), kINV, "modeled by an invariant that lists it"}}},
 	model.RequirementKindBoundedResponse: {Note: "within a bound; needs deadline", Edges: []derivedEdge{
-		{requirementKindKey(model.RequirementKindBoundedResponse), kVAR, "deadline.clock counts on", false},
-		{requirementKindKey(model.RequirementKindBoundedResponse), dQuintModule, "deadline check", false}}},
+		{requirementKindKey(model.RequirementKindBoundedResponse), kVAR, "deadline.clock counts on"},
+		{requirementKindKey(model.RequirementKindBoundedResponse), dQuintModule, "deadline check"}}},
 	model.RequirementKindLiveness: {Note: "eventually", Edges: []derivedEdge{
-		{requirementKindKey(model.RequirementKindLiveness), dQuintModule, "temporal check, verify mode", false}}},
+		{requirementKindKey(model.RequirementKindLiveness), dQuintModule, "temporal check, verify mode"}}},
 	model.RequirementKindRelational: {Note: "two runs; needs evidence", Edges: []derivedEdge{
-		{requirementKindKey(model.RequirementKindRelational), dTest, "evidence, no machine", false}}},
+		{requirementKindKey(model.RequirementKindRelational), dTest, "evidence, no machine"}}},
 }
 
 // sameIDLinks are the catalog groups whose term and an authored record with
 // the same ID are one entity: the loader merges the term into the record.
 var sameIDLinks = []derivedEdge{
-	{"catalog:catalog.functionalGroups[]", kFG, "same ID", false},
-	{"catalog:catalog.functionalUnits[]", kFU, "same ID", false},
-	{"catalog:catalog.referencedElements[]", kREF, "same ID", false},
-	{"catalog:catalog.actors[]", kACT, "same ID", false},
-	{"catalog:catalog.attackVectors[]", kAV, "same ID", false},
-	{kCATEVT, kEVT, "same ID", true},
-	{"catalog:catalog.states[]", kSTATE, "same ID", true},
+	{"catalog:catalog.functionalGroups[]", kFG, "same ID"},
+	{"catalog:catalog.functionalUnits[]", kFU, "same ID"},
+	{"catalog:catalog.referencedElements[]", kREF, "same ID"},
+	{"catalog:catalog.actors[]", kACT, "same ID"},
+	{"catalog:catalog.attackVectors[]", kAV, "same ID"},
+	{kCATEVT, kEVT, "same ID"},
+	{"catalog:catalog.states[]", kSTATE, "same ID"},
 }

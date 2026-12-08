@@ -39,13 +39,12 @@ const (
 // this shape is the same kind as (the same definition used in two places),
 // so both paths are one node.
 type kindSpec struct {
-	Role     Role
-	Family   string
-	Picture  string
-	Label    string
-	Prefix   string
-	Same     string
-	Headline bool
+	Role    Role
+	Family  string
+	Picture string
+	Label   string
+	Prefix  string
+	Same    string
 	// Enum names a field whose allowed values, read from the schema, the
 	// node lists (the type of a typed relationship).
 	Enum string
@@ -95,14 +94,6 @@ func node(where at, label, prefix string) kindSpec {
 	return kindSpec{Role: RoleNode, Family: where.family, Picture: where.picture, Label: label, Prefix: prefix}
 }
 
-// headline is node for a kind the overview shows.
-// TRLC-LINKS: REQ-EMG-292
-func headline(where at, label, prefix string) kindSpec {
-	k := node(where, label, prefix)
-	k.Headline = true
-	return k
-}
-
 // withEnum makes a kind list the allowed values of one of its fields.
 // TRLC-LINKS: REQ-EMG-292
 func withEnum(k kindSpec, field string) kindSpec {
@@ -125,7 +116,7 @@ var (
 var kindTable = map[string]kindSpec{
 	// Vocabulary: the catalog document, one node per group.
 	"catalog:catalog":                      container,
-	"catalog:catalog.systems[]":            headline(at{"vocabulary", "terms"}, "System term", "SYS"),
+	"catalog:catalog.systems[]":            node(at{"vocabulary", "terms"}, "System term", "SYS"),
 	"catalog:catalog.functionalGroups[]":   node(at{"vocabulary", "terms"}, "Functional group term", "FG"),
 	"catalog:catalog.functionalUnits[]":    node(at{"vocabulary", "terms"}, "Functional unit term", "FU"),
 	"catalog:catalog.referencedElements[]": node(at{"vocabulary", "terms"}, "Referenced element term", "REF"),
@@ -139,7 +130,7 @@ var kindTable = map[string]kindSpec{
 	"catalog:catalog.dataTerms[]":          node(at{"vocabulary", "terms"}, "Data term", "DATA"),
 
 	// Needs and requirements.
-	"requirements:requirements[]":                      headline(at{"requirements", "requirements"}, "Requirement", "REQ"),
+	"requirements:requirements[]":                      node(at{"requirements", "requirements"}, "Requirement", "REQ"),
 	"requirements:requirements[].deadline":             detail,
 	"requirements:requirements[].lintWaivers[]":        detail,
 	"requirements:lintRun":                             node(at{"requirements", "requirements"}, "Lint run", ""),
@@ -152,7 +143,7 @@ var kindTable = map[string]kindSpec{
 	// Architecture.
 	"architecture:architecture":                                        container,
 	"architecture:architecture.functionalGroups[]":                     node(at{"architecture", "structure"}, "Functional group", "FG"),
-	"architecture:architecture.functionalUnits[]":                      headline(at{"architecture", "structure"}, "Functional unit", "FU"),
+	"architecture:architecture.functionalUnits[]":                      node(at{"architecture", "structure"}, "Functional unit", "FU"),
 	"architecture:architecture.actors[]":                               node(at{"architecture", "structure"}, "Actor", "ACT"),
 	"architecture:architecture.referencedElements[]":                   node(at{"architecture", "structure"}, "Referenced element", "REF"),
 	"architecture:architecture.interfaces[]":                           node(at{"architecture", "structure"}, "Interface", "IF"),
@@ -178,7 +169,7 @@ var kindTable = map[string]kindSpec{
 	"behavior:behavior.flows[]":                  node(at{"behavior", "flows"}, "Flow", "FLOW"),
 	"behavior:behavior.flows[].steps[]":          node(at{"behavior", "flows"}, "Flow step", ""),
 	"behavior:behavior.relationships[]":          withEnum(node(at{"behavior", "relationships"}, "Typed relationship", ""), "type"),
-	"behavior:behavior.machines[]":               headline(at{"behavior", "machines"}, "State machine", "SM"),
+	"behavior:behavior.machines[]":               node(at{"behavior", "machines"}, "State machine", "SM"),
 	"behavior:behavior.machines[].variables[]":   withEnum(node(at{"behavior", "machines"}, "Machine variable", ""), "type"),
 	"behavior:behavior.machines[].states[]":      node(at{"behavior", "machines"}, "State", "STATE"),
 	"behavior:behavior.machines[].transitions[]": node(at{"behavior", "machines"}, "Transition", "TR"),
@@ -187,7 +178,7 @@ var kindTable = map[string]kindSpec{
 	// Assurance and security.
 	"assurance:assurance":                                   container,
 	"assurance:assurance.attackVectors[]":                   node(at{"assurance", "threats"}, "Attack vector", "AV"),
-	"assurance:assurance.threatScenarios[]":                 headline(at{"assurance", "threats"}, "Threat scenario", "TS"),
+	"assurance:assurance.threatScenarios[]":                 node(at{"assurance", "threats"}, "Threat scenario", "TS"),
 	"assurance:assurance.threatScenarios[].acceptedBy":      detail,
 	"assurance:assurance.threatScenarios[].evidence[]":      detail,
 	"assurance:assurance.threatAssumptions[]":               node(at{"assurance", "threats"}, "Threat assumption", "ASM"),
@@ -210,11 +201,11 @@ var kindTable = map[string]kindSpec{
 	// Compliance.
 	"compliance:compliance":                       container,
 	"compliance:compliance.profiles[]":            node(at{"compliance", "compliance"}, "Compliance profile", "PROF"),
-	"compliance:compliance.mappings[]":            headline(at{"compliance", "compliance"}, "Compliance mapping", "MAP"),
+	"compliance:compliance.mappings[]":            node(at{"compliance", "compliance"}, "Compliance mapping", "MAP"),
 	"compliance:compliance.mappings[].evidence[]": detail,
 
 	// Decisions and governance.
-	"decisions:decisions[]":            headline(at{"governance", "governance"}, "Decision", "ADR, DEC"),
+	"decisions:decisions[]":            node(at{"governance", "governance"}, "Decision", "ADR, DEC"),
 	"decisions:decisions[].acceptedBy": detail,
 	"engmod.yml:lifecycle":             withEnum(node(at{"governance", "governance"}, "Life-cycle tier", ""), "tier"),
 	"engmod.yml:health":                node(at{"governance", "governance"}, "Code health policy", ""),
@@ -233,7 +224,7 @@ var kindTable = map[string]kindSpec{
 	"process:process.tools[]":                               node(at{"process", "flows"}, "Tool", "TOOL"),
 	"process:process.artifactTypes[]":                       node(at{"process", "flows"}, "Artifact type", "ATY"),
 	"process:process.artifactTypes[].openIn[]":              detail,
-	"process:process.flows[]":                               headline(at{"process", "flows"}, "Process flow", "PROC"),
+	"process:process.flows[]":                               node(at{"process", "flows"}, "Process flow", "PROC"),
 	"process:process.flows[].outcomes":                      detail,
 	"process:process.flows[].steps[]":                       node(at{"process", "flows"}, "Process step", ""),
 	"process:process.flows[].steps[].applies":               detail,
@@ -265,7 +256,7 @@ var kindTable = map[string]kindSpec{
 	// Composition across repositories.
 	"engmod.yml:module":                                     node(at{"composition", "composition"}, "Module", ""),
 	"engmod.yml:documents":                                  detail,
-	"engmod.yml:dependencies[]":                             headline(at{"composition", "composition"}, "Dependency", ""),
+	"engmod.yml:dependencies[]":                             node(at{"composition", "composition"}, "Dependency", ""),
 	"engmod.yml:publications[]":                             node(at{"composition", "composition"}, "Publication", ""),
 	"architecture:architecture.composition":                 container,
 	"architecture:architecture.composition.subsystems[]":    node(at{"composition", "composition"}, "Subsystem", "SUB"),
@@ -275,7 +266,7 @@ var kindTable = map[string]kindSpec{
 	"engmod.work.yml:replacements[]":                        node(at{"composition", "composition"}, "Workspace replacement", ""),
 
 	// Views and documents.
-	"views:views[]":                           headline(at{"views", "views"}, "View", "VIEW"),
+	"views:views[]":                           node(at{"views", "views"}, "View", "VIEW"),
 	"views:naf":                               node(at{"views", "views"}, "NAF profile", ""),
 	"views:naf.stakeholders[]":                node(at{"views", "views"}, "NAF stakeholder", ""),
 	"views:naf.concerns[]":                    node(at{"views", "views"}, "NAF concern", "NAF"),
@@ -291,7 +282,7 @@ var kindTable = map[string]kindSpec{
 
 	// Airborne evidence (the optional aviation document).
 	"aviation:aviation":                           container,
-	"aviation:aviation.requirementAssurance[]":    headline(at{"aviation", "verification"}, "Requirement assurance", ""),
+	"aviation:aviation.requirementAssurance[]":    node(at{"aviation", "verification"}, "Requirement assurance", ""),
 	"aviation:aviation.verificationCases[]":       node(at{"aviation", "verification"}, "Verification case", ""),
 	"aviation:aviation.procedures[]":              node(at{"aviation", "verification"}, "Procedure", ""),
 	"aviation:aviation.executions[]":              node(at{"aviation", "verification"}, "Execution", ""),

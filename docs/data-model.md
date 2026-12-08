@@ -33,7 +33,7 @@ resolves. Derived kinds are found or produced by the tools, not written in YAML.
 | Provided item (capability) | `architecture: architecture.contract.provides[]` | CAP-… | - |
 | Required item | `architecture: architecture.contract.requires[]` | NEED-… | - |
 | Expected requirement | `requirements: expected[]` | - | - |
-| Lint run | `requirements: lintRun` | - | - |
+| Lint run | `requirements: lintRun` | - | `catalogRef` → Catalog document (not checked) |
 | Requirement | `requirements: requirements[]` | REQ-… | `kind` → kind: reaction, kind: invariant, kind: bounded-response, kind: liveness, kind: relational<br>`appliesTo` → Functional unit, any model element (checked)<br>`sourceRefs` → Referenced element, any model element (checked)<br>`realizes` → Provided item (capability), Assumption of use (checked)<br>`forEach` → any catalog term (checked)<br>`deadline.unit` → any catalog term (checked)<br>`deadline.clock` → Machine variable (checked)<br>`until` → Event, Event term (checked)<br>`after` → Event, Event term (checked)<br>`text names terms (EARS lint)` → any catalog term |
 
 ## Architecture
@@ -49,9 +49,9 @@ resolves. Derived kinds are found or produced by the tools, not written in YAML.
 | Hardware item | `architecture: architecture.hardwareItems[]` | HW-… | `hosts` → Functional unit, Deployment target, any model element (checked) |
 | Interface | `architecture: architecture.interfaces[]` | IF-… | `owner` → Functional unit, Referenced element (checked) |
 | Referenced element | `architecture: architecture.referencedElements[]` | REF-… | - |
-| Semantic element | `architecture: architecture.semantics.elements[]` | - | `owner` → Semantic element, any model element (checked)<br>`typeRef` → Semantic element, any model element (not checked) |
+| Semantic element | `architecture: architecture.semantics.elements[]` | - | `owner` → Semantic element, any model element (checked)<br>`typeRef` → Semantic element, any model element (not checked)<br>`specializes` → Semantic element, any model element (not checked)<br>`subsets` → Semantic element, any model element (not checked)<br>`redefines` → Semantic element, any model element (not checked)<br>`references` → Semantic element, any model element (checked) |
 | Semantic import | `architecture: architecture.semantics.imports[]` | - | - |
-| Semantic relationship | `architecture: architecture.semantics.relationships[]` | - | `source` → Semantic element, any model element (checked)<br>`target` → Semantic element, any model element (checked)<br>`triggers` → Event (checked) |
+| Semantic relationship | `architecture: architecture.semantics.relationships[]` | - | `source` → Semantic element, any model element (checked)<br>`target` → Semantic element, any model element (checked)<br>`triggers` → Event (checked)<br>`owner` → Semantic element, any model element (checked)<br>`itemRef` → Semantic element, any model element (checked) |
 
 ## Behavior and formal verification
 
@@ -95,12 +95,12 @@ resolves. Derived kinds are found or produced by the tools, not written in YAML.
 | Attack vector | `assurance: assurance.attackVectors[]` | AV-… | - |
 | Control verification | `assurance: assurance.controlVerifications[]` | CV-… | `controlRef` → Control (checked)<br>`threatScenarioRefs` → Threat scenario (checked)<br>`riskRefs` → Risk (checked)<br>`verificationRefs` → Requirement, Test (checked)<br>`owner` → Actor (checked) |
 | Control | `assurance: assurance.controls[]` | CTRL-… | - |
-| POA&M item | `assurance: assurance.poamItems[]` | POAM-… | `riskRef` → Risk (checked)<br>`responsibleRole` → Actor (checked) |
+| POA&M item | `assurance: assurance.poamItems[]` | POAM-… | `riskRef` → Risk (checked)<br>`defers.ref` → any model element (checked)<br>`responsibleRole` → Actor (checked) |
 | Risk | `assurance: assurance.risks[]` | RISK-… | `appliesTo` → any model element (checked)<br>`relatedControls` → Control (checked)<br>`attackVectors` → Attack vector (checked)<br>`threatScenarios` → Threat scenario (checked)<br>`dependencies` → Dependency (checked)<br>`owner` → Actor (checked)<br>`acceptedBy.decisionRef` → Decision (checked) |
 | Threat assumption | `assurance: assurance.threatAssumptions[]` | ASM-… | `appliesTo` → any model element (checked)<br>`owner` → Actor (checked) |
 | Threat mitigation | `assurance: assurance.threatMitigations[]` | MIT-… | `threatScenarioRef` → Threat scenario (checked)<br>`controlRef` → Control (checked)<br>`verificationRefs` → Control verification (checked)<br>`owner` → Actor (checked) |
 | Threat out of scope | `assurance: assurance.threatOutOfScope[]` | OOS-… | `appliesTo` → any model element (checked)<br>`owner` → Actor (checked) |
-| Threat scenario | `assurance: assurance.threatScenarios[]` | TS-… | `attackVectorRef` → Attack vector (checked)<br>`appliesTo` → Functional unit, any model element (checked)<br>`flowRefs` → Flow (checked)<br>`riskRef` → Risk (checked)<br>`relatedControls` → Control (checked)<br>`assumptionRefs` → Threat assumption (checked)<br>`outOfScopeRefs` → Threat out of scope (checked)<br>`mitigationRefs` → Threat mitigation (checked)<br>`verificationRefs` → Control verification (checked)<br>`owner` → Actor (checked)<br>`acceptedBy.decisionRef` → Decision (checked) |
+| Threat scenario | `assurance: assurance.threatScenarios[]` | TS-… | `attackVectorRef` → Attack vector (checked)<br>`entryPoint` → Interface, any model element (not checked)<br>`appliesTo` → Functional unit, any model element (checked)<br>`flowRefs` → Flow (checked)<br>`riskRef` → Risk (checked)<br>`relatedControls` → Control (checked)<br>`assumptionRefs` → Threat assumption (checked)<br>`outOfScopeRefs` → Threat out of scope (checked)<br>`mitigationRefs` → Threat mitigation (checked)<br>`verificationRefs` → Control verification (checked)<br>`owner` → Actor (checked)<br>`acceptedBy.decisionRef` → Decision (checked) |
 | Trust boundary | `assurance: assurance.trustBoundaries[]` | TB-… | `parentRef` → Trust boundary (checked)<br>`members` → Functional unit, any model element (checked) |
 
 ## Compliance
@@ -129,12 +129,12 @@ resolves. Derived kinds are found or produced by the tools, not written in YAML.
 | Artifact type | `process: process.artifactTypes[]` | ATY-… *required* | `owner` → Tool (checked)<br>`openIn.tool` → Tool (checked) |
 | Process flow | `process: process.flows[]` | PROC-… *required* | `owner` → Role (checked)<br>`phases` → Phase (checked) |
 | Process step | `process: process.flows[].steps[]` | - | `performer.role` → Role (checked)<br>`performer.acceptedBy` → Role (checked)<br>`accountable` → Role (checked)<br>`rapid.R` → Role (checked)<br>`rapid.A` → Role (checked)<br>`rapid.P` → Role (checked)<br>`rapid.I` → Role (checked)<br>`rapid.D` → Role (checked)<br>`inputs` → Artifact type (checked)<br>`outputs` → Artifact type (checked)<br>`next` → Process step (checked)<br>`branches.next` → Process step (checked)<br>`target` → Process flow, Process step (checked) |
-| Step criterion | `process: process.flows[].steps[].entry[]`, `process: process.flows[].steps[].exit[]` | - | `check.role` → Role (checked)<br>`evidence` → Artifact type (checked) |
+| Step criterion | `process: process.flows[].steps[].entry[]`, `process: process.flows[].steps[].exit[]` | - | `check.role` → Role (checked)<br>`evidence` → Artifact type (checked)<br>`process:process.flows.steps.exit.evidence` → Artifact type (checked) |
 | Standard mapping | `process: process.flows[].steps[].standards[]`, `method: method.bindings[].standards[]` | - | `clause` → Standard clause (checked)<br>`evidence` → Artifact type (checked)<br>`confirmed.by` → Role (checked)<br>`relation` is one of satisfies, contributes, evidences |
 | Phase | `process: process.phases[]` | PH-… *required* | - |
 | Role | `process: process.roles[]` | ROLE-… *required* | `kind` is one of person, agent, ci |
 | Standard | `process: process.standards[]` | STD-… *required* | - |
-| Standard clause | `process: process.standards[].clauses[]` | - | - |
+| Standard clause | `process: process.standards[].clauses[]` | - | `previous` → Standard clause (not checked) |
 | Tool | `process: process.tools[]` | TOOL-… *required* | - |
 
 ## Composition across repositories
@@ -143,11 +143,25 @@ resolves. Derived kinds are found or produced by the tools, not written in YAML.
 |---|---|---|---|
 | Satisfaction | `architecture: architecture.composition.satisfactions[]` | - | `need` → Required item (alias::ID)<br>`by` → Provided item (capability), Hardware item (alias::ID) |
 | Subsystem | `architecture: architecture.composition.subsystems[]` | SUB-… | `dependency` → Dependency (alias::ID)<br>`publication` → Publication (alias::ID) |
-| Workspace replacement | `engmod.work.yml: replacements[]` | - | - |
+| Workspace replacement | `engmod.work.yml: replacements[]` | - | `module` → Dependency (alias::ID) |
 | Dependency | `engmod.yml: dependencies[]` | - | `publications` → Publication (alias::ID) |
 | Module | `engmod.yml: module` | - | - |
-| Publication | `engmod.yml: publications[]` | - | `architecture` → any model element (alias::ID) |
-| Requirement link | `reqLinks: reqLinks[]` | LNK-… | `parent` → Requirement (checked)<br>`child` → Provided item (capability), Assumption of use (checked)<br>`evidence` → Requirement, Control, Control verification, Test (checked) |
+| Publication | `engmod.yml: publications[]` | - | `architecture` → any model element (alias::ID)<br>`behavior` → any model element (alias::ID)<br>`assurance` → any model element (alias::ID)<br>`compliance` → any model element (alias::ID)<br>`requirements` → Requirement, any model element (alias::ID)<br>`views` → View, any model element (alias::ID)<br>`process` → Process flow, any model element (alias::ID)<br>`method` → Method binding (alias::ID) |
+| Requirement link | `reqLinks: reqLinks[]` | LNK-… | `parent` → Requirement (checked)<br>`child` → Provided item (capability), Assumption of use (checked)<br>`evidence` → Requirement, Control, Control verification, Test (checked)<br>`reviewedBy` → Actor (checked) |
+| Manifest | `engmod.yml` | - | - |
+| Workspace file | `engmod.work.yml` | - | - |
+| Catalog document | `engmod.yml: documents.catalog` | - | - |
+| Requirements document | `engmod.yml: documents.requirements` | - | - |
+| Architecture document | `engmod.yml: documents.architecture` | - | - |
+| Behavior document | `engmod.yml: documents.behavior` | - | - |
+| Assurance document | `engmod.yml: documents.assurance` | - | - |
+| Compliance document | `engmod.yml: documents.compliance` | - | - |
+| Views document | `engmod.yml: documents.views` | - | - |
+| Decisions document | `engmod.yml: documents.decisions` | - | - |
+| Aviation document | `engmod.yml: documents.aviation` | - | - |
+| Req links document | `engmod.yml: documents.reqLinks` | - | - |
+| Process document | `engmod.yml: documents.process` | - | - |
+| Method document | `engmod.yml: documents.method` | - | - |
 | Lock file | engws, engmod.lock.yml (derived) | - | `pins` → Dependency |
 
 ## Views and documents
@@ -168,21 +182,21 @@ resolves. Derived kinds are found or produced by the tools, not written in YAML.
 
 | Kind | Where | ID prefix | References |
 |---|---|---|---|
-| Approval | `aviation: aviation.approvals[]` | - | `subjectRefs` → any model element (checked) |
+| Approval | `aviation: aviation.approvals[]` | - | `evidence` → Life-cycle data item, any model element (checked)<br>`subjectRefs` → any model element (checked) |
 | Configuration baseline | `aviation: aviation.baselines[]` | - | - |
-| Build | `aviation: aviation.builds[]` | - | `baseline` → Configuration baseline (checked) |
-| Structural coverage | `aviation: aviation.coverage[]` | - | `baseline` → Configuration baseline (checked)<br>`build` → Build (checked)<br>`toolRefs` → Tool assessment (checked) |
+| Build | `aviation: aviation.builds[]` | - | `baseline` → Configuration baseline (checked)<br>`target` → Hardware item (not checked) |
+| Structural coverage | `aviation: aviation.coverage[]` | - | `evidence` → Life-cycle data item, any model element (checked)<br>`baseline` → Configuration baseline (checked)<br>`build` → Build (checked)<br>`toolRefs` → Tool assessment (checked) |
 | Coverage disposition | `aviation: aviation.coverage[].dispositions[]` | - | - |
-| Execution | `aviation: aviation.executions[]` | - | `procedureRef` → Procedure (checked)<br>`caseRefs` → Verification case (checked)<br>`baseline` → Configuration baseline (checked)<br>`build` → Build (checked)<br>`approvalRefs` → Approval (checked) |
-| Independence record | `aviation: aviation.independence[]` | - | `subjectRef` → any model element (checked)<br>`approvalRef` → Approval (checked) |
+| Execution | `aviation: aviation.executions[]` | - | `procedureRef` → Procedure (checked)<br>`caseRefs` → Verification case (checked)<br>`baseline` → Configuration baseline (checked)<br>`build` → Build (checked)<br>`approvalRefs` → Approval (checked)<br>`target` → Hardware item (not checked)<br>`evidence` → Life-cycle data item, any model element (checked) |
+| Independence record | `aviation: aviation.independence[]` | - | `evidence` → Life-cycle data item, any model element (checked)<br>`subjectRef` → any model element (checked)<br>`approvalRef` → Approval (checked) |
 | Authority liaison | `aviation: aviation.liaison[]` | - | `submissionRefs` → any model element (checked) |
 | Life-cycle data item | `aviation: aviation.lifecycleData[]` | - | `baseline` → Configuration baseline (checked)<br>`approvals` → Approval (checked)<br>`objectiveRefs` → Objective (checked) |
 | Objective | `aviation: aviation.objectives[]` | - | `evidenceRefs` → Life-cycle data item, any model element (checked) |
-| Problem report | `aviation: aviation.problemReports[]` | - | `affectedRefs` → any model element (checked) |
-| Procedure | `aviation: aviation.procedures[]` | - | `caseRefs` → Verification case (checked)<br>`baseline` → Configuration baseline (checked) |
+| Problem report | `aviation: aviation.problemReports[]` | - | `evidence` → Life-cycle data item, any model element (checked)<br>`affectedRefs` → any model element (checked) |
+| Procedure | `aviation: aviation.procedures[]` | - | `caseRefs` → Verification case (checked)<br>`baseline` → Configuration baseline (checked)<br>`target` → Hardware item (not checked) |
 | Aviation profile | `aviation: aviation.profile` | - | - |
-| Requirement assurance | `aviation: aviation.requirementAssurance[]` | - | `requirementId` → Requirement (checked)<br>`parentRefs` → Requirement (checked)<br>`architectureRefs` → Functional unit, any model element (checked)<br>`codeRefs` → Source file (not checked)<br>`baseline` → Configuration baseline (checked) |
-| Review | `aviation: aviation.reviews[]` | - | `subjectRefs` → any model element (checked) |
-| SQA audit | `aviation: aviation.sqaAudits[]` | - | - |
-| Tool assessment | `aviation: aviation.tools[]` | - | `baseline` → Configuration baseline (checked) |
+| Requirement assurance | `aviation: aviation.requirementAssurance[]` | - | `requirementId` → Requirement (checked)<br>`parentRefs` → Requirement (checked)<br>`architectureRefs` → Functional unit, any model element (checked)<br>`codeRefs` → Source file (not checked)<br>`baseline` → Configuration baseline (checked)<br>`safetyFeedbackEvidence` → Life-cycle data item, any model element (checked) |
+| Review | `aviation: aviation.reviews[]` | - | `evidence` → Life-cycle data item, any model element (checked)<br>`subjectRefs` → any model element (checked) |
+| SQA audit | `aviation: aviation.sqaAudits[]` | - | `evidence` → Life-cycle data item, any model element (checked) |
+| Tool assessment | `aviation: aviation.tools[]` | - | `assessment.evidence` → Life-cycle data item, any model element (checked)<br>`baseline` → Configuration baseline (checked) |
 | Verification case | `aviation: aviation.verificationCases[]` | - | `requirementRefs` → Requirement (checked)<br>`procedureRef` → Procedure (checked) |

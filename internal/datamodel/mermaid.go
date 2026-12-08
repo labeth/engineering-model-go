@@ -19,13 +19,40 @@ type Block struct {
 // README order. A picture without kinds renders an empty block.
 // TRLC-LINKS: REQ-EMG-292
 func (m Model) Blocks() []Block {
-	blocks := []Block{{Name: "overview", Content: fence(m.overview())}}
-	for _, f := range m.Families {
-		for _, p := range f.Pictures {
-			blocks = append(blocks, Block{Name: f.ID + "/" + p.ID, Content: fence(m.picture(f, p))})
-		}
+	var blocks []Block
+	for _, v := range m.views() {
+		blocks = append(blocks, Block{Name: v.name, Content: fence(v.render())})
 	}
 	return blocks
+}
+
+// view is one generated diagram: its block name, the diagram (nil for a
+// picture without kinds) and the family subgraphs it groups nodes in.
+type view struct {
+	name   string
+	d      *diagram
+	groups []Family
+}
+
+// render writes the diagram of a view, "" when it has none.
+// TRLC-LINKS: REQ-EMG-292
+func (v view) render() string {
+	if v.d == nil {
+		return ""
+	}
+	return v.d.render("flowchart LR", v.groups)
+}
+
+// views builds the overview and the picture diagrams, in README order.
+// TRLC-LINKS: REQ-EMG-292
+func (m Model) views() []view {
+	out := []view{{name: "overview", d: m.overview(), groups: m.Families}}
+	for _, f := range m.Families {
+		for _, p := range f.Pictures {
+			out = append(out, view{name: f.ID + "/" + p.ID, d: m.picture(f, p)})
+		}
+	}
+	return out
 }
 
 // fence wraps a Mermaid diagram in a Markdown code fence; no diagram gives
@@ -48,6 +75,11 @@ type diagram struct {
 	order   []edgeKey
 	family  string
 	present map[string]bool
+	// compact draws a node with its name and ID prefix only (the overview).
+	compact bool
+	// selfLinks are the labels of the links of a kind to itself in a
+	// compact diagram.
+	selfLinks map[string][]string
 }
 
 // edgeKey is the ends and style of a drawn edge; parallel edges share one.
@@ -59,7 +91,8 @@ type edgeKey struct {
 // newDiagram starts a diagram whose local nodes are the given keys.
 // TRLC-LINKS: REQ-EMG-292
 func newDiagram(m Model, family string, local []string) *diagram {
-	d := &diagram{m: m, family: family, local: map[string]bool{}, seen: map[string]bool{}, edges: map[edgeKey][]string{}, present: map[string]bool{}}
+	d := &diagram{m: m, family: family, local: map[string]bool{}, seen: map[string]bool{}, edges: map[edgeKey][]string{},
+		present: map[string]bool{}, selfLinks: map[string][]string{}}
 	for _, k := range local {
 		d.local[k] = true
 		d.addNode(k)
@@ -76,31 +109,36 @@ func (d *diagram) addNode(key string) {
 	}
 }
 
-// addEdge adds an edge and its ends; a parallel edge joins its label.
+// addEdge adds an edge and its ends; a parallel edge joins its label. In a
+// compact diagram (the overview, drawn in subgraphs) a link of a kind to
+// itself is a line of the kind's label, because Mermaid cannot lay out a
+// self-loop inside a subgraph.
 // TRLC-LINKS: REQ-EMG-292
 func (d *diagram) addEdge(e Edge) {
 	d.addNode(e.From)
 	d.addNode(e.To)
+	if d.compact && e.From == e.To {
+		d.selfLinks[e.From] = appendNew(d.selfLinks[e.From], e.Label)
+		return
+	}
 	k := edgeKey{e.From, e.To, e.Style}
 	if _, ok := d.edges[k]; !ok {
 		d.order = append(d.order, k)
 	}
-	if !contains(d.edges[k], e.Label) {
-		d.edges[k] = append(d.edges[k], e.Label)
-	}
+	d.edges[k] = appendNew(d.edges[k], e.Label)
 }
 
-// picture renders the diagram of one picture of a family, or "" when the
+// picture builds the diagram of one picture of a family, or nil when the
 // picture has no kinds.
 // TRLC-LINKS: REQ-EMG-292
-func (m Model) picture(f Family, p Picture) string {
+func (m Model) picture(f Family, p Picture) *diagram {
 	local := m.keysWhere(func(n *Node) bool { return n.Family == f.ID && n.Picture == p.ID })
 	if len(local) == 0 {
-		return ""
+		return nil
 	}
 	d := newDiagram(m, f.ID, local)
 	d.addEdgesWhere(func(e Edge) bool { return d.drawsInPicture(e, p) })
-	return d.render("flowchart LR", nil)
+	return d
 }
 
 // keysWhere lists the keys of the nodes a predicate selects, in node order.
@@ -132,14 +170,27 @@ func (d *diagram) addEdgesWhere(keep func(Edge) bool) {
 // TRLC-LINKS: REQ-EMG-292
 func (d *diagram) drawsInPicture(e Edge, p Picture) bool {
 	switch {
-	case d.foreignKind(e.From) || d.foreignKind(e.To):
+	case d.foreignKind(e.From) || d.foreignKind(e.To), d.overviewOnly(e.To):
 		return false
-	case d.local[e.From]:
-		return true
-	case d.local[e.To] && (p.Incoming || e.Style == StyleContains):
+	case d.local[e.From], d.local[e.To] && (p.Incoming || e.Style == StyleContains):
 		return true
 	}
+	return p.names(e)
+}
+
+// names reports whether a picture's Also list names an edge, by reference
+// field path or by from->to.
+// TRLC-LINKS: REQ-EMG-292
+func (p Picture) names(e Edge) bool {
 	return contains(p.Also, e.Field) || contains(p.Also, e.From+"->"+e.To)
+}
+
+// overviewOnly reports whether a key is a node no picture holds (a model
+// document): a picture draws only its containment of the picture's kinds.
+// TRLC-LINKS: REQ-EMG-292
+func (d *diagram) overviewOnly(key string) bool {
+	n, ok := d.m.byKey[key]
+	return ok && n.Picture == ""
 }
 
 // foreignKind reports whether a key is a requirement kind of another picture.
@@ -148,26 +199,21 @@ func (d *diagram) foreignKind(key string) bool {
 	return strings.HasPrefix(key, "kind:") && !d.local[key]
 }
 
-// overview renders the families as subgraphs with the headline kinds and the
-// key edges that cross families, with their ends.
+// overview builds the complete diagram: every kind, in family subgraphs,
+// and every link between two kinds (a reference, a containment, a derived
+// or same-ID link); only the links to the any-element targets are left out.
 // TRLC-LINKS: REQ-EMG-292
-func (m Model) overview() string {
-	d := newDiagram(m, "", m.keysWhere(func(n *Node) bool { return n.Headline }))
-	d.addEdgesWhere(m.crossFamilyKey)
-	for _, k := range d.nodes {
-		d.local[k] = true
-	}
-	return d.render("flowchart LR", m.Families)
+func (m Model) overview() *diagram {
+	d := newDiagram(m, "", m.keysWhere(func(*Node) bool { return true }))
+	d.compact = true
+	d.addEdgesWhere(m.betweenKinds)
+	return d
 }
 
-// crossFamilyKey reports whether the overview draws an edge: a key edge
-// between kinds of two families.
+// betweenKinds reports whether both ends of an edge are kinds.
 // TRLC-LINKS: REQ-EMG-292
-func (m Model) crossFamilyKey(e Edge) bool {
-	if !e.Key {
-		return false
-	}
-	return m.familyOf(e.From) != m.familyOf(e.To) && m.familyOf(e.To) != ""
+func (m Model) betweenKinds(e Edge) bool {
+	return m.familyOf(e.From) != "" && m.familyOf(e.To) != ""
 }
 
 // familyOf is the family of a node, "" for a pseudo target.
@@ -207,7 +253,7 @@ func (d *diagram) renderGroups(b *strings.Builder, groups []Family) {
 		if len(keys) == 0 {
 			continue
 		}
-		fmt.Fprintf(b, "  subgraph %s[\"%s\"]\n", "F_"+mermaidID(f.ID), f.Title)
+		fmt.Fprintf(b, "  subgraph %s[\"%s\"]\n", "F_"+mermaidID(f.ID), wrap(f.Title))
 		for _, k := range keys {
 			b.WriteString("    " + d.nodeDecl(k) + "\n")
 		}
@@ -283,18 +329,72 @@ var anyLabels = map[string]string{AnyElement: "Any model element", AnyTerm: "Any
 // YAML list and ID prefix; a kind of another family names that family.
 // TRLC-LINKS: REQ-EMG-292
 func (d *diagram) nodeLabel(n *Node) string {
-	parts := []string{"<b>" + n.Label + "</b>"}
-	if line := n.detailLine(); line != "" {
-		parts = append(parts, line)
+	parts := []string{"<b>" + wrap(n.Label) + "</b>"}
+	if line := n.detailLine(); line != "" && !d.compact {
+		parts = append(parts, wrap(line))
+	}
+	if p := n.PrefixText(); p != "" && d.compact {
+		parts = append(parts, wrap(p))
+	}
+	if self := d.selfLinks[n.Key]; len(self) > 0 {
+		parts = append(parts, wrap("↻ "+strings.Join(self, ", ")))
 	}
 	if len(n.Enum) > 0 && d.local[n.Key] && d.family != "" {
-		parts = append(parts, n.EnumField+": "+wrapValues(n.Enum, 4))
+		parts = append(parts, wrap(n.EnumField+": "+strings.Join(n.Enum, ", ")))
 	}
 	if d.family != "" && n.Family != d.family {
-		parts = append(parts, "<i>"+familyTitle(n.Family)+"</i>")
+		parts = append(parts, "<i>"+wrap(familyTitle(n.Family))+"</i>")
 	}
 	return strings.Join(parts, "<br/>")
 }
+
+// WrapWidth is the most characters a line of a generated label holds;
+// longer text is broken at spaces (or after a comma or dot) so that GitHub's
+// Mermaid never clips a label.
+const WrapWidth = 28
+
+// wrap breaks text into lines of at most WrapWidth characters joined by
+// <br/>, breaking at a space, else after a comma, dot, slash or hyphen, else
+// hard.
+// TRLC-LINKS: REQ-EMG-292
+func wrap(text string) string {
+	var lines []string
+	for _, word := range strings.Fields(text) {
+		lines = appendWord(lines, word)
+	}
+	return strings.Join(lines, "<br/>")
+}
+
+// appendWord adds a word to wrapped lines: to the last line when it fits,
+// else on new lines, split where it is longer than a line.
+// TRLC-LINKS: REQ-EMG-292
+func appendWord(lines []string, word string) []string {
+	if n := len(lines); n > 0 && runeLen(lines[n-1])+1+runeLen(word) <= WrapWidth {
+		lines[n-1] += " " + word
+		return lines
+	}
+	for runeLen(word) > WrapWidth {
+		cut := splitPoint(word)
+		lines = append(lines, string([]rune(word)[:cut]))
+		word = string([]rune(word)[cut:])
+	}
+	return append(lines, word)
+}
+
+// splitPoint is where a word longer than a line is cut: after the last
+// comma, dot, slash, hyphen or underscore within the width, else at it.
+// TRLC-LINKS: REQ-EMG-292
+func splitPoint(word string) int {
+	r := []rune(word)[:WrapWidth]
+	if i := strings.LastIndexAny(string(r), ",./-_"); i > 0 {
+		return len([]rune(string(r)[:i+1]))
+	}
+	return WrapWidth
+}
+
+// runeLen is the number of characters of a string.
+// TRLC-LINKS: REQ-EMG-292
+func runeLen(s string) int { return len([]rune(s)) }
 
 // detailLine is the second line of a node label: the YAML list and the ID
 // prefix of a schema kind, the source of a derived one, the note of a
@@ -332,16 +432,6 @@ func (n *Node) PrefixText() string {
 	return text
 }
 
-// wrapValues joins values with commas, perRow values to a label line.
-// TRLC-LINKS: REQ-EMG-292
-func wrapValues(values []string, perRow int) string {
-	var rows []string
-	for i := 0; i < len(values); i += perRow {
-		rows = append(rows, strings.Join(values[i:min(i+perRow, len(values))], ", "))
-	}
-	return strings.Join(rows, ",<br/>")
-}
-
 // lastSegment is the YAML list or field of a schema key: states[] for
 // behavior:behavior.machines[].states[].
 // TRLC-LINKS: REQ-EMG-292
@@ -376,7 +466,7 @@ func (d *diagram) edgeDecl(k edgeKey) string {
 	case StyleSameID:
 		arrow = "-.-"
 	}
-	return fmt.Sprintf(`%s %s|"%s"| %s`, mermaidID(k.from), arrow, label, mermaidID(k.to))
+	return fmt.Sprintf(`%s %s|"%s"| %s`, mermaidID(k.from), arrow, wrap(label), mermaidID(k.to))
 }
 
 var nonIdent = regexp.MustCompile(`[^A-Za-z0-9]+`)
@@ -391,4 +481,61 @@ func mermaidID(key string) string {
 		return "ANY_TERM"
 	}
 	return strings.Trim(nonIdent.ReplaceAllString(key, "_"), "_")
+}
+
+// components returns the connected components of the diagram, as node keys,
+// treating every edge as undirected; the largest comes first.
+// TRLC-LINKS: REQ-EMG-292
+func (d *diagram) components() [][]string {
+	adj := map[string][]string{}
+	for _, k := range d.order {
+		adj[k.from] = append(adj[k.from], k.to)
+		adj[k.to] = append(adj[k.to], k.from)
+	}
+	seen := map[string]bool{}
+	var out [][]string
+	for _, start := range d.nodes {
+		if !seen[start] {
+			out = append(out, reach(start, adj, seen))
+		}
+	}
+	sort.SliceStable(out, func(i, j int) bool { return len(out[i]) > len(out[j]) })
+	return out
+}
+
+// reach lists the nodes reachable from start, marking them seen.
+// TRLC-LINKS: REQ-EMG-292
+func reach(start string, adj map[string][]string, seen map[string]bool) []string {
+	seen[start] = true
+	queue := []string{start}
+	for i := 0; i < len(queue); i++ {
+		for _, next := range adj[queue[i]] {
+			if !seen[next] {
+				seen[next] = true
+				queue = append(queue, next)
+			}
+		}
+	}
+	return queue
+}
+
+// appendNew appends a value that the list does not hold yet.
+// TRLC-LINKS: REQ-EMG-292
+func appendNew(list []string, value string) []string {
+	if contains(list, value) {
+		return list
+	}
+	return append(list, value)
+}
+
+// linkPairs is every ordered pair of kinds the model links, by any edge.
+// TRLC-LINKS: REQ-EMG-292
+func (m Model) linkPairs() map[[2]string]bool {
+	pairs := map[[2]string]bool{}
+	for _, e := range m.Edges {
+		if m.betweenKinds(e) {
+			pairs[[2]string{e.From, e.To}] = true
+		}
+	}
+	return pairs
 }

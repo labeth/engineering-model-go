@@ -40,7 +40,6 @@ type Node struct {
 	Prefix   string
 	Enforced bool
 	Derived  bool
-	Headline bool
 	Fields   []string
 	Note     string
 	// EnumField and Enum are a field whose values the schema limits and
@@ -54,7 +53,6 @@ type Node struct {
 type Edge struct {
 	From, To, Label string
 	Style           EdgeStyle
-	Key             bool
 	Field           string
 }
 
@@ -84,6 +82,7 @@ func Build() (Model, error) {
 	}
 	b := newBuilder(shapes)
 	b.addSchemaNodes()
+	b.addDocumentNodes()
 	b.addDerivedNodes()
 	b.addContainment()
 	b.addReferences()
@@ -194,7 +193,7 @@ func (b *builder) addSchemaNodes() {
 func (b *builder) addSchemaNode(s Shape, spec kindSpec) {
 	b.addNode(&Node{Key: s.Path, Family: spec.Family, Picture: spec.Picture, Label: spec.Label,
 		Where: shapeWhere(s), Prefix: nodePrefix(s, spec), Enforced: s.EnforcedPrefix() != "",
-		Headline: spec.Headline, Fields: s.Fields, EnumField: spec.Enum, Enum: s.Enums[spec.Enum]})
+		Fields: s.Fields, EnumField: spec.Enum, Enum: s.Enums[spec.Enum]})
 	if spec.Enum != "" && len(s.Enums[spec.Enum]) == 0 {
 		b.problem("%s: the schema limits field %q to no set of strings", s.Path, spec.Enum)
 	}
@@ -220,10 +219,11 @@ func nodePrefix(s Shape, spec kindSpec) string {
 	return spec.Prefix
 }
 
-// addNode adds a node, reporting a family or picture the tables do not declare.
+// addNode adds a node, reporting a family or picture the tables do not
+// declare; a node without a picture is drawn in the overview only.
 // TRLC-LINKS: REQ-EMG-292
 func (b *builder) addNode(n *Node) {
-	if !hasPicture(n.Family, n.Picture) {
+	if n.Picture != "" && !hasPicture(n.Family, n.Picture) || familyTitle(n.Family) == n.Family {
 		b.problem("%s: family %q has no picture %q", n.Key, n.Family, n.Picture)
 	}
 	b.m.Nodes = append(b.m.Nodes, n)
@@ -238,11 +238,53 @@ func hasPicture(family, picture string) bool {
 	})
 }
 
+// addDocumentNodes adds one node per model document the manifest lists
+// (documents.catalog, documents.requirements, ...), contained in the
+// manifest, and the edge from each document to the kinds at its top.
+// TRLC-LINKS: REQ-EMG-292
+func (b *builder) addDocumentNodes() {
+	docs := b.byPath["engmod.yml:documents"]
+	b.addNode(&Node{Key: manifestKey, Family: "composition", Picture: "composition", Label: "Manifest", Where: "engmod.yml"})
+	b.addNode(&Node{Key: workspaceKey, Family: "composition", Picture: "composition", Label: "Workspace file", Where: "engmod.work.yml"})
+	for _, name := range docs.Fields {
+		key := docKey(name)
+		b.addNode(&Node{Key: key, Family: "composition", Label: humanize(name) + " document", Where: "engmod.yml: documents." + name})
+		b.m.Edges = append(b.m.Edges, Edge{From: manifestKey, To: key, Label: "documents." + name, Style: StyleContains})
+	}
+	for _, s := range b.shapes {
+		if e, ok := b.documentContainment(s); ok {
+			b.m.Edges = append(b.m.Edges, e)
+		}
+	}
+}
+
+// documentContainment is the edge from a model document to a kind at its
+// top (no enclosing node); ok is false for any other shape.
+// TRLC-LINKS: REQ-EMG-292
+func (b *builder) documentContainment(s Shape) (Edge, bool) {
+	spec, _ := classify(s.Path)
+	if spec.Role != RoleNode || spec.Same != "" {
+		return Edge{}, false
+	}
+	if parent, ok := b.nodeOf(s.Parent); ok && s.Parent != "" && parent != s.Path {
+		return Edge{}, false
+	}
+	from := map[string]string{"engmod.yml": manifestKey, "engmod.work.yml": workspaceKey}[s.Document]
+	if from == "" {
+		from = docKey(s.Document)
+	}
+	if !b.knownEnd(from) {
+		return Edge{}, false
+	}
+	_, yamlPath, _ := strings.Cut(s.Path, ":")
+	return Edge{From: from, To: s.Path, Label: yamlPath, Style: StyleContains}, true
+}
+
 // addDerivedNodes adds the derived kinds and one node per requirement kind.
 // TRLC-LINKS: REQ-EMG-292
 func (b *builder) addDerivedNodes() {
 	for _, d := range derivedKinds {
-		b.addNode(&Node{Key: d.Key, Family: d.Family, Picture: d.Picture, Label: d.Label, Where: d.Where, Derived: true, Headline: d.Headline})
+		b.addNode(&Node{Key: d.Key, Family: d.Family, Picture: d.Picture, Label: d.Label, Where: d.Where, Derived: true})
 	}
 	for _, kind := range model.RequirementKinds {
 		spec := requirementKinds[kind]
@@ -322,7 +364,7 @@ func (b *builder) addReference(r refSpec) {
 		if !b.knownEnd(to) {
 			b.problem("reference %s names unknown kind %s", r.Field, to)
 		}
-		b.m.Edges = append(b.m.Edges, Edge{From: owner, To: to, Label: field, Style: refStyle(r.Check), Key: r.Key, Field: r.Field})
+		b.m.Edges = append(b.m.Edges, Edge{From: owner, To: to, Label: field, Style: refStyle(r.Check), Field: r.Field})
 	}
 }
 
@@ -370,7 +412,7 @@ func refStyle(c Check) EdgeStyle {
 // same-ID links.
 // TRLC-LINKS: REQ-EMG-292
 func (b *builder) addDerivedEdges() {
-	edges := append([]derivedEdge{{kREQ, AnyTerm, "text names terms (EARS lint)", false}}, derivedEdges...)
+	edges := append([]derivedEdge{{kREQ, AnyTerm, "text names terms (EARS lint)"}}, derivedEdges...)
 	for _, kind := range model.RequirementKinds {
 		edges = append(edges, requirementKinds[kind].Edges...)
 	}
@@ -390,7 +432,7 @@ func (b *builder) addDerivedEdge(e derivedEdge, style EdgeStyle) {
 			b.problem("derived edge %s -> %s names unknown kind %s", e.From, e.To, end)
 		}
 	}
-	b.m.Edges = append(b.m.Edges, Edge{From: e.From, To: e.To, Label: e.Label, Style: style, Key: e.Key})
+	b.m.Edges = append(b.m.Edges, Edge{From: e.From, To: e.To, Label: e.Label, Style: style})
 }
 
 // checkTables reports table entries that name no schema shape, aliases of
