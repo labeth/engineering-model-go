@@ -8,11 +8,13 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"io"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	engmodel "github.com/labeth/engineering-model-go"
@@ -24,7 +26,39 @@ const usageText = `usage:
   engprocess export   --model <engmod.yml> [--out <file>] [--workspace off|<path>] [--lock check|write]
   engprocess coverage --model <engmod.yml> [--flow <ref>]... [--tier <tier>] [--bundle <bundle>]... [--standard <ref>]... [--confirmed-only] [--out <file>]
   engprocess gemara   --model <engmod.yml> --out-dir <dir> [--author <name>] [--author-id <id>] [--version <v>] [--date <date>]
-  engprocess versions --model <engmod.yml> --base <git ref> [--repo <dir>]`
+  engprocess versions --model <engmod.yml> --base <git ref> [--repo <dir>]
+
+commands:
+  export     write the composed process projection as JSON
+  coverage   count the clauses each standard's flows cover
+  gemara     write one Gemara mapping document per standard
+  versions   fail when a flow bumps its version less than its changes need
+
+` + processGuide
+
+// processGuide says what each subcommand writes and checks.
+const processGuide = `export writes the composed process of the model and its dependencies as the
+process projection, engmod-process-projection/1 JSON. Every reference is
+canonical (<module path>::ID, ::PROC-ID/STEP, ::STD-ID/CLAUSE); one that does
+not resolve keeps its text and has a diagnostic. Only what the selected
+publications expose is exported, lists are sorted and paths are relative to
+the model directory, so the export is reproducible. It exits 1 on an error.
+
+coverage counts, per standard, the clauses covered, partly covered, not
+applicable, handled by an external flow and the gaps, for every flow or the
+flows given with --flow rolled up through their subflows, at --tier and
+--bundle.
+
+gemara writes one OpenSSF Gemara mapping document per standard that has a
+mapping (process-mapping-<standard>.yaml).
+
+versions compares the flows with the model at --base (the previous release
+tag) and fails with process.flow_version_unbumped when a flow bumps less than
+its changes need; engws release-check runs the same check and also needs the
+release tag to bump at least as much as the largest flow change.
+
+The fields and rules of the process and method documents are the comments of
+internal/model/schema/process.cue and method.cue, listed in docs/data-model.md.`
 
 // main runs engprocess and exits with its code: 0 ok, 1 an error
 // diagnostic or a failed check, 2 a usage or input error.
@@ -69,14 +103,27 @@ var subcommands = map[string]func(a args, stdout, stderr io.Writer) int{
 func run(argv []string, stdout, stderr io.Writer) int {
 	if len(argv) == 0 || subcommands[argv[0]] == nil {
 		fmt.Fprintln(stderr, usageText)
-		return 2
+		return helpCode(argv)
 	}
 	a, err := parse(argv[0], argv[1:], stderr)
+	if errors.Is(err, flag.ErrHelp) {
+		return 0
+	}
 	if err != nil {
 		fmt.Fprintln(stderr, "error:", err)
 		return 2
 	}
 	return subcommands[argv[0]](a, stdout, stderr)
+}
+
+// helpCode is the exit code of a command line without a known subcommand: 0
+// when it asked for the help, else 2.
+// TRLC-LINKS: REQ-EMG-270
+func helpCode(argv []string) int {
+	if len(argv) > 0 && slices.Contains([]string{"-h", "--help", "help"}, argv[0]) {
+		return 0
+	}
+	return 2
 }
 
 // parse reads the flags of a subcommand and applies --workspace and --lock.
@@ -100,6 +147,7 @@ func parse(name string, argv []string, stderr io.Writer) (args, error) {
 	fs.StringVar(&a.version, "version", "", "Gemara metadata.version")
 	fs.StringVar(&a.date, "date", "", "Gemara metadata.date (RFC 3339)")
 	env := cliflags.Register(fs)
+	fs.Usage = func() { fmt.Fprintln(stderr, usageText); fs.PrintDefaults() }
 	if err := fs.Parse(argv); err != nil {
 		return a, err
 	}

@@ -11,9 +11,21 @@ import (
 	"strings"
 
 	engmodel "github.com/labeth/engineering-model-go"
+	"github.com/labeth/engineering-model-go/internal/cliflags"
 	"github.com/labeth/engineering-model-go/internal/export/exportgate"
 	"github.com/labeth/engineering-model-go/internal/model"
 )
+
+// airGuide says what engair writes.
+const airGuide = `engair writes the airborne software evidence-readiness package of a model
+that declares documents.aviation; a model without it is skipped. The package
+is visibly marked DRAFT / NOT A COMPLIANCE OR CERTIFICATION DETERMINATION,
+identifies the exact authored baselines and the open gaps, and uses only
+customer-supplied opaque objective references. --date and --version make the
+output reproducible. examples/dal-c-flight-control-sample is a worked example.
+
+  engair --model engmod.yml --out-dir generated/do178c --date 2026-09-19 --version v0.1.0
+`
 
 // TRLC-LINKS: REQ-EMG-055, REQ-EMG-056, REQ-EMG-168
 // ENGMODEL-LINKS: IF-CLI-ENGAIR, FU-AIRBORNE-ASSURANCE-EXPORTER, FLOW-ARTIFACT-EXPORT
@@ -22,9 +34,10 @@ func main() {
 	outDir := flag.String("out-dir", "", "directory for generated readiness outputs")
 	date := flag.String("date", "", "deterministic generated date")
 	version := flag.String("version", "", "deterministic package version")
+	flag.Usage = cliflags.Usage(flag.CommandLine, "engair --model <engmod.yml> --out-dir <dir> [--date <date>] [--version <version>]", airGuide)
 	flag.Parse()
 	if strings.TrimSpace(*modelPath) == "" || strings.TrimSpace(*outDir) == "" {
-		fmt.Fprintln(os.Stderr, "usage: engair --model <engmod.yml> --out-dir <dir> [--date <date>] [--version <version>]")
+		flag.Usage()
 		os.Exit(2)
 	}
 	exitOnFailure(validateModel(*modelPath))

@@ -17,11 +17,20 @@ const modulePath = "github.com/labeth/engineering-model-go"
 // layerRules lists, for every package of the module except the root and
 // cmd/*, the in-module packages it may import directly (production code).
 // A pattern ending in /* matches the packages one level below it. Imports
-// point down the layers only: textutil and model import nothing in-module,
-// validate builds on model, the scanners, views and renderers on those, the
-// composition, code scan and trace on them, then requirement lint, the
-// requirements delta, view generation, the exporters and the AsciiDoc
-// publication; mcp and engws sit on top and may use the root facade.
+// point down the layers only: textutil, model and kani import nothing
+// in-module; validate, cliflags and datamodel build on model; codemap and
+// view on model and validate; render/* on view; composition on model,
+// validate, textutil and reqlinks; codescan on composition, codemap and kani;
+// trace on codescan; health on validate, codescan and codemap and never on an
+// engine; health/engine/treesitter on health and codemap; health/scan on
+// health, the engine and codescan (the one package that builds the engine);
+// reqlint on model and validate; reqdelta on reqlint and trace; generate on
+// view, render/* and codescan; export/* on the layers below trace; asciidoc
+// on all of these, never on mcp or engws. mcp and engws sit on top: they may
+// use the root facade and do not import each other. Only cmd/*, internal/mcp
+// and internal/engws import the root facade (among tests, only
+// internal/integration), and cmd/enghealth uses it together with
+// internal/health for the baseline helpers.
 var layerRules = map[string][]string{
 	"internal/textutil":            {},
 	"internal/kani":                {},
@@ -30,6 +39,7 @@ var layerRules = map[string][]string{
 	"internal/render/diagramstyle": {},
 	"internal/validate":            {"internal/model"},
 	"internal/cliflags":            {"internal/model"},
+	"internal/datamodel":           {"internal/model"},
 	"internal/testutil":            {"internal/model", "internal/validate"},
 	"internal/codemap":             {"internal/model", "internal/validate"},
 	"internal/view":                {"internal/model", "internal/validate"},
@@ -68,6 +78,10 @@ var layerRules = map[string][]string{
 	// Test-only package for cross-package end-to-end tests; its tests may
 	// also drive the public facade and the MCP server.
 	"internal/integration": {},
+	// The engine reference page reads the rule tables of validate and the
+	// format names of the packages that write reports and records.
+	"internal/reference": {"internal/validate", "internal/model", "internal/composition", "internal/health",
+		"internal/kani", "internal/process", "internal/export/quint/check"},
 }
 
 // The top packages may import the root facade and any internal package

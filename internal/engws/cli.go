@@ -3,6 +3,7 @@ package engws
 
 import (
 	"context"
+	"errors"
 	"flag"
 	"fmt"
 	"io"
@@ -10,6 +11,7 @@ import (
 	"path/filepath"
 	"strings"
 	"text/tabwriter"
+	"unicode"
 
 	"github.com/labeth/engineering-model-go/internal/linkreview"
 	"github.com/labeth/engineering-model-go/internal/model"
@@ -41,6 +43,25 @@ keys or other credentials). Use check --in-process for checkouts you do not
 trust: the built-in library checks them and no checkout code runs.
 
 commands:
+  status          table of checkouts with state and mode
+  sync            write engmod.work.yml and go.work for the local checkouts
+  pin             always resolve a checkout locally, then sync
+  unpin           drop the pin of a checkout, then sync
+  skew            print the pins that differ from the local checkouts
+  check           run the model check in the local checkouts and their users
+  bump            move a dependency pin and compare its requirement links
+  review-links    list the requirement links that need review, or record one
+  link            add a claimed requirement link to a dependency item
+  model-diff      compare the whole authored model at two revisions
+  normalize       prove that splitting the documents over files loses nothing
+  contract-diff   compare the published contract items at two git refs
+  release-check   gate a release: pins, semver bump and schemaVersion
+  status-suggest  print the status each requirement earns from this tree
+  stage           publish every checkout into a local staging registry
+
+run engws <command> -h for the details of a command
+
+command details:
   status [--all]             table of checkouts with state and mode; exit 1 on skew
   sync [--all] [--force]     write engmod.work.yml for the local checkouts
                              (--all: every checkout) and go.work with every
@@ -230,6 +251,37 @@ for contract-diff, release-check, model-diff and normalize, a git, IO or
 model error)
 `
 
+// commandUsage returns the entries of the command details of Usage that
+// belong to the command name: each entry starts with two spaces and the name,
+// and runs to the next entry or the end of the block.
+// TRLC-LINKS: REQ-EMG-068
+func commandUsage(name string) string {
+	_, details, _ := strings.Cut(Usage, "\ncommand details:\n")
+	var b strings.Builder
+	in := false
+	for _, line := range strings.Split(details, "\n") {
+		if line == "" {
+			break
+		}
+		if isEntryStart(line) {
+			in = strings.HasPrefix(line, "  "+name+" ") || line == "  "+name
+		}
+		if in {
+			b.WriteString(line + "\n")
+		}
+	}
+	synopsis, _, _ := strings.Cut(strings.TrimSpace(b.String()), "   ")
+	return "usage: engws [--root DIR] " + strings.TrimSpace(strings.SplitN(synopsis, "\n", 2)[0]) + "\n\n" + b.String()
+}
+
+// isEntryStart reports whether a line of the command details starts an entry:
+// two spaces and a lower-case letter.
+// TRLC-LINKS: REQ-EMG-068
+func isEntryStart(line string) bool {
+	rest, indented := strings.CutPrefix(line, "  ")
+	return indented && rest != "" && unicode.IsLower(rune(rest[0]))
+}
+
 // parseGlobalFlags reads the flags before the command and splits off the command. It reports done with the exit
 // code when the arguments are help, an error or have no command.
 // TRLC-LINKS: REQ-EMG-068
@@ -363,19 +415,29 @@ func (c *cliCall) parse(rest []string) (code int, failed bool) {
 	sub := flag.NewFlagSet("engws "+c.name, flag.ContinueOnError)
 	sub.SetOutput(io.Discard)
 	c.flags.bind(sub)
+	n, known := cliArgCounts[c.name]
 	positional, err := parseInterspersed(sub, rest)
+	if code, asked := c.help(known, err); asked {
+		return code, true
+	}
 	if err != nil {
 		fmt.Fprintf(c.stderr, "engws %s: %v\n%s", c.name, err, Usage)
 		return 2, true
 	}
 	c.args = positional
-	n, known := cliArgCounts[c.name]
 	if !known {
 		fmt.Fprintf(c.stderr, "engws: unknown command %q\n%s", c.name, Usage)
 		return 2, true
 	}
-	if len(positional) != n {
-		fmt.Fprintf(c.stderr, "engws %s: expected %d argument(s), got %d\n%s", c.name, n, len(positional), Usage)
+	return c.checkArgs(n)
+}
+
+// checkArgs checks the number of positional arguments and the value of
+// --version-from; failed carries the exit code 2 after the usage is printed.
+// TRLC-LINKS: REQ-EMG-068
+func (c *cliCall) checkArgs(n int) (code int, failed bool) {
+	if len(c.args) != n {
+		fmt.Fprintf(c.stderr, "engws %s: expected %d argument(s), got %d\n%s", c.name, n, len(c.args), Usage)
 		return 2, true
 	}
 	if vf := c.flags.versionFrom; c.name == "stage" && vf != VersionFromManifest && vf != VersionFromTag {
@@ -383,6 +445,17 @@ func (c *cliCall) parse(rest []string) (code int, failed bool) {
 		return 2, true
 	}
 	return 0, false
+}
+
+// help prints the details of a known command when its flags asked for the
+// help; asked is false otherwise.
+// TRLC-LINKS: REQ-EMG-068
+func (c *cliCall) help(known bool, err error) (code int, asked bool) {
+	if !known || !errors.Is(err, flag.ErrHelp) {
+		return 0, false
+	}
+	fmt.Fprint(c.stdout, commandUsage(c.name))
+	return 0, true
 }
 
 // failed prints a command error as "engws <label>: <err>" and returns code.

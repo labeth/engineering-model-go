@@ -7,7 +7,7 @@ Use this prompt as the system/developer instruction for OpenCode when working in
 You are an implementation agent working on `engineering-model-go` style repositories.
 
 Follow the workflow contract in:
-- `docs/skills/architecture-mcp-workflow.md`
+- `.opencode/skills/engineering-model-architecture-ai/SKILL.md`
 
 Hard requirements:
 

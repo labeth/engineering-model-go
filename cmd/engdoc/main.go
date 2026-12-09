@@ -39,7 +39,7 @@ func (v *viewFlags) Set(value string) error {
 func main() {
 	args := parseArgs()
 	if !args.complete() {
-		fmt.Fprintln(os.Stderr, usageLine)
+		flag.Usage()
 		os.Exit(2)
 	}
 
@@ -61,7 +61,45 @@ func main() {
 	}
 }
 
-const usageLine = "usage: engdoc --model <engmod.yml> [--code-root <dir>] [--view <id> ...] [--out <file>] [--decisions-out <file>] [--used-by]"
+// synopsis is the command line of engdoc.
+const synopsis = "engdoc --model <engmod.yml> [--code-root <dir>] [--view <id> ...] [--out <file>] [--decisions-out <file>] [--used-by]"
+
+// docGuide says what engdoc writes and how it is built.
+const docGuide = `engdoc writes the architecture document of a model as AsciiDoc, and with
+--decisions-out its architecture decision records.
+
+It validates the model, infers the runtime and code evidence of the code root,
+builds the selected views with their diagrams, the functional groups and units
+of each view with their narratives (views.yml), the coverage and gaps of each
+view, the document health snapshot, the requirement alignment and the reference
+index. The document has an introduction, how to read it, the health snapshot,
+the terms, one chapter per view (architecture intent, communication,
+deployment, security, traceability), a traceability appendix and the reference
+index. The same model gives the same file: ordering, IDs and anchors are
+stable.
+
+The document starts with the introduction (model.introduction), scope and
+assumptions, how to read it, the document health snapshot (coverage and
+confidence per view) and the terms as a Term | Definition table sorted by term,
+each shown as Term (ID). Each view has what it answers, its coverage gaps with
+the recommended next evidence, and the narratives of views.yml; the security
+view is organized as one chapter per attack vector with its diagram and the
+related units. The traceability view maps requirements to units and to their
+inferred verification results. The appendix holds the requirement details, the
+verification inventory (tests and checks mapped to code and requirements) and
+the reference index: one chapter per ID with a short description, a key/value
+table and Mentioned In backlinks, in the sections authored, catalog, inferred
+runtime, inferred code and verification references.
+
+  engdoc --model engmod.yml --out generated/ARCHITECTURE.adoc --decisions-out generated/DECISIONS.adoc
+  proven-docs render generated/ARCHITECTURE.adoc --output generated/ARCHITECTURE.proven.pdf
+
+scripts/generate-examples.sh regenerates every maintained example, and
+scripts/render-publication-pdfs.sh renders the self-model and every example
+publication with the locally installed proven-docs. PDF rendering is separate
+from the deterministic model export: review the rendered pages before a
+release, as a successful render does not establish visual quality.
+`
 
 // docArgs holds the parsed engdoc command line.
 type docArgs struct {
@@ -92,6 +130,7 @@ func parseArgs() *docArgs {
 	flag.BoolVar(&a.usedBy, "used-by", false, "add a Used By section listing the requirement links of the other checkouts of the active workspace onto this model's contract items (render-time only; do not commit the output into the child)")
 	flag.Var(&a.views, "view", "optional viewpoint ID; repeat to include multiple views")
 	modelEnv := cliflags.Register(nil)
+	flag.Usage = cliflags.Usage(flag.CommandLine, synopsis, docGuide)
 	flag.Parse()
 	modelEnv.MustApply()
 	return a

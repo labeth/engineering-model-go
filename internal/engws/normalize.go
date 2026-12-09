@@ -13,6 +13,7 @@ package engws
 
 import (
 	"bytes"
+	"errors"
 	"flag"
 	"fmt"
 	"io"
@@ -38,6 +39,10 @@ type normalizeRequest struct {
 // ENGMODEL-LINKS: FU-CLI-ORCHESTRATION, FU-MODEL-LOADER
 func runNormalizeCommand(args []string, stdout, stderr io.Writer) int {
 	req, err := parseNormalizeArgs(args)
+	if errors.Is(err, flag.ErrHelp) {
+		fmt.Fprint(stdout, commandUsage("normalize"))
+		return 0
+	}
 	if err != nil {
 		fmt.Fprintf(stderr, "engws normalize: %v\n%s", err, Usage)
 		return 2

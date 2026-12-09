@@ -93,12 +93,12 @@
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--COMPLETE",
           "path": "cmd/engdoc/main.go",
-          "line": 80
+          "line": 118
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--GENERATE",
           "path": "cmd/engdoc/main.go",
-          "line": 102
+          "line": 141
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--MAIN",
@@ -108,57 +108,57 @@
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--PARSEARGS",
           "path": "cmd/engdoc/main.go",
-          "line": 86
+          "line": 124
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--PRINTDIAGNOSTICS",
           "path": "cmd/engdoc/main.go",
-          "line": 133
+          "line": 172
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--WRITEOUTPUTS",
           "path": "cmd/engdoc/main.go",
-          "line": 117
+          "line": 156
         },
         {
           "symbol": "CODE-CMD-ENGVIEW-MAIN-GO--MAIN",
           "path": "cmd/engview/main.go",
-          "line": 18
+          "line": 19
         },
         {
           "symbol": "CODE-CMD-ENGVIEW-MAIN-GO--PARSEARGS",
           "path": "cmd/engview/main.go",
-          "line": 32
+          "line": 48
         },
         {
           "symbol": "CODE-CMD-ENGVIEW-MAIN-GO--PRINTDIAGNOSTICS",
           "path": "cmd/engview/main.go",
-          "line": 145
+          "line": 162
         },
         {
           "symbol": "CODE-CMD-ENGVIEW-MAIN-GO--RENDERALLVIEWS",
           "path": "cmd/engview/main.go",
-          "line": 101
+          "line": 118
         },
         {
           "symbol": "CODE-CMD-ENGVIEW-MAIN-GO--RENDERONE",
           "path": "cmd/engview/main.go",
-          "line": 65
+          "line": 82
         },
         {
           "symbol": "CODE-CMD-ENGVIEW-MAIN-GO--RENDERVIEW",
           "path": "cmd/engview/main.go",
-          "line": 121
+          "line": 138
         },
         {
           "symbol": "CODE-CMD-ENGVIEW-MAIN-GO--RUN",
           "path": "cmd/engview/main.go",
-          "line": 46
+          "line": 63
         },
         {
           "symbol": "CODE-CMD-ENGVIEW-MAIN-GO--WRITEOUTPUT",
           "path": "cmd/engview/main.go",
-          "line": 92
+          "line": 109
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--ADDAUTHOREDCONTENT",
@@ -1345,12 +1345,12 @@
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--COMPLETE",
           "path": "cmd/engdoc/main.go",
-          "line": 80
+          "line": 118
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--GENERATE",
           "path": "cmd/engdoc/main.go",
-          "line": 102
+          "line": 141
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--MAIN",
@@ -1360,7 +1360,7 @@
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--PARSEARGS",
           "path": "cmd/engdoc/main.go",
-          "line": 86
+          "line": 124
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--SET",
@@ -1375,47 +1375,47 @@
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--WRITEOUTPUTS",
           "path": "cmd/engdoc/main.go",
-          "line": 117
+          "line": 156
         },
         {
           "symbol": "CODE-CMD-ENGVIEW-MAIN-GO--MAIN",
           "path": "cmd/engview/main.go",
-          "line": 18
+          "line": 19
         },
         {
           "symbol": "CODE-CMD-ENGVIEW-MAIN-GO--PARSEARGS",
           "path": "cmd/engview/main.go",
-          "line": 32
+          "line": 48
         },
         {
           "symbol": "CODE-CMD-ENGVIEW-MAIN-GO--PRINTDIAGNOSTICS",
           "path": "cmd/engview/main.go",
-          "line": 145
+          "line": 162
         },
         {
           "symbol": "CODE-CMD-ENGVIEW-MAIN-GO--RENDERALLVIEWS",
           "path": "cmd/engview/main.go",
-          "line": 101
+          "line": 118
         },
         {
           "symbol": "CODE-CMD-ENGVIEW-MAIN-GO--RENDERONE",
           "path": "cmd/engview/main.go",
-          "line": 65
+          "line": 82
         },
         {
           "symbol": "CODE-CMD-ENGVIEW-MAIN-GO--RENDERVIEW",
           "path": "cmd/engview/main.go",
-          "line": 121
+          "line": 138
         },
         {
           "symbol": "CODE-CMD-ENGVIEW-MAIN-GO--RUN",
           "path": "cmd/engview/main.go",
-          "line": 46
+          "line": 63
         },
         {
           "symbol": "CODE-CMD-ENGVIEW-MAIN-GO--WRITEOUTPUT",
           "path": "cmd/engview/main.go",
-          "line": 92
+          "line": 109
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-BACKLINKS-GO--ADDBACKLINK",
@@ -4062,6 +4062,8 @@
         "VER-INF-TEST-BOUNDARY_TEST-CD8716",
         "VER-INF-TEST-CODE_LABELS_TEST-DB8E6F",
         "VER-INF-TEST-HARDWARE_TEST-3EE34B",
+        "VER-INF-TEST-HELP_TEST-7D09D8",
+        "VER-INF-TEST-HELP_TEST-89AFCE",
         "VER-INF-TEST-LIFECYCLE_GATE_TEST-435C36",
         "VER-INF-TEST-OUTPUT_TEST-7BFA4E",
         "VER-INF-TEST-PROJECT_TEST-65BD53",
@@ -4097,12 +4099,12 @@
         {
           "symbol": "CODE-CMD-ENGDRAGON-MAIN-GO--MAIN",
           "path": "cmd/engdragon/main.go",
-          "line": 17
+          "line": 28
         },
         {
           "symbol": "CODE-CMD-ENGDRAGON-MAIN-GO--PRINTDIAGNOSTICS",
           "path": "cmd/engdragon/main.go",
-          "line": 52
+          "line": 64
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-THREATMODEL-THREAT-MODEL-EXPORT-GO--ADDTHREAT",
@@ -4321,6 +4323,7 @@
         }
       ],
       "verifications": [
+        "VER-INF-TEST-HELP_TEST-F07CF7",
         "VER-INF-TEST-THREAT_MODEL_EXPORT_TEST-ED4975"
       ],
       "result": "not-run",
@@ -4352,12 +4355,12 @@
         {
           "symbol": "CODE-CMD-ENGSTRUCT-MAIN-GO--MAIN",
           "path": "cmd/engstruct/main.go",
-          "line": 17
+          "line": 26
         },
         {
           "symbol": "CODE-CMD-ENGSTRUCT-MAIN-GO--PRINTDIAGNOSTICS",
           "path": "cmd/engstruct/main.go",
-          "line": 51
+          "line": 61
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-STRUCTURIZR-STRUCTURIZR-EXPORT-GO--ADDACTORS",
@@ -4646,6 +4649,7 @@
         }
       ],
       "verifications": [
+        "VER-INF-TEST-HELP_TEST-CB28E1",
         "VER-INF-TEST-STRUCTURIZR_EXPORT_TEST-36AE65"
       ],
       "result": "not-run",
@@ -4683,12 +4687,12 @@
         {
           "symbol": "CODE-CMD-ENGLOBSTER-MAIN-GO--ANYBLANK",
           "path": "cmd/englobster/main.go",
-          "line": 75
+          "line": 102
         },
         {
           "symbol": "CODE-CMD-ENGLOBSTER-MAIN-GO--GATEEXIT",
           "path": "cmd/englobster/main.go",
-          "line": 89
+          "line": 116
         },
         {
           "symbol": "CODE-CMD-ENGLOBSTER-MAIN-GO--MAIN",
@@ -4696,39 +4700,49 @@
           "line": 19
         },
         {
+          "symbol": "CODE-CMD-ENGLOBSTER-MAIN-GO--PARSEEXIT",
+          "path": "cmd/englobster/main.go",
+          "line": 91
+        },
+        {
           "symbol": "CODE-CMD-ENGLOBSTER-MAIN-GO--RUN",
           "path": "cmd/englobster/main.go",
-          "line": 30
+          "line": 44
         },
         {
           "symbol": "CODE-CMD-ENGLOBSTER-MAIN-GO--SKIPINAPPLICABLE",
           "path": "cmd/englobster/main.go",
-          "line": 106
+          "line": 133
         },
         {
           "symbol": "CODE-CMD-ENGTRLC-MAIN-GO--ANYBLANK",
           "path": "cmd/engtrlc/main.go",
-          "line": 70
+          "line": 95
         },
         {
           "symbol": "CODE-CMD-ENGTRLC-MAIN-GO--GATEEXIT",
           "path": "cmd/engtrlc/main.go",
-          "line": 84
+          "line": 109
         },
         {
           "symbol": "CODE-CMD-ENGTRLC-MAIN-GO--MAIN",
           "path": "cmd/engtrlc/main.go",
-          "line": 18
+          "line": 20
+        },
+        {
+          "symbol": "CODE-CMD-ENGTRLC-MAIN-GO--PARSEEXIT",
+          "path": "cmd/engtrlc/main.go",
+          "line": 84
         },
         {
           "symbol": "CODE-CMD-ENGTRLC-MAIN-GO--RUN",
           "path": "cmd/engtrlc/main.go",
-          "line": 28
+          "line": 40
         },
         {
           "symbol": "CODE-CMD-ENGTRLC-MAIN-GO--WRITETRLC",
           "path": "cmd/engtrlc/main.go",
-          "line": 102
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-LOBSTER-LOBSTER-EXPORT-GO--APPENDNEWREQUIREMENTIDS",
@@ -4842,6 +4856,8 @@
         }
       ],
       "verifications": [
+        "VER-INF-TEST-HELP_TEST-2029EF",
+        "VER-INF-TEST-HELP_TEST-E55F56",
         "VER-INF-TEST-LIFECYCLE_GATE_TEST-3F47C1",
         "VER-INF-TEST-LIFECYCLE_GATE_TEST-9B5FA0",
         "VER-INF-TEST-LOBSTER_EXPORT_TEST-A19CE1",
@@ -4863,52 +4879,52 @@
         {
           "symbol": "CODE-CMD-ENGMCP-MAIN-GO--CONTENTLENGTH",
           "path": "cmd/engmcp/main.go",
-          "line": 180
+          "line": 193
         },
         {
           "symbol": "CODE-CMD-ENGMCP-MAIN-GO--DEFAULTMODELPATH",
           "path": "cmd/engmcp/main.go",
-          "line": 219
+          "line": 232
         },
         {
           "symbol": "CODE-CMD-ENGMCP-MAIN-GO--MAIN",
           "path": "cmd/engmcp/main.go",
-          "line": 24
+          "line": 36
         },
         {
           "symbol": "CODE-CMD-ENGMCP-MAIN-GO--READHEADERMESSAGE",
           "path": "cmd/engmcp/main.go",
-          "line": 142
+          "line": 155
         },
         {
           "symbol": "CODE-CMD-ENGMCP-MAIN-GO--READHEADERS",
           "path": "cmd/engmcp/main.go",
-          "line": 160
+          "line": 173
         },
         {
           "symbol": "CODE-CMD-ENGMCP-MAIN-GO--READLINE",
           "path": "cmd/engmcp/main.go",
-          "line": 121
+          "line": 134
         },
         {
           "symbol": "CODE-CMD-ENGMCP-MAIN-GO--READMESSAGE",
           "path": "cmd/engmcp/main.go",
-          "line": 87
+          "line": 100
         },
         {
           "symbol": "CODE-CMD-ENGMCP-MAIN-GO--SERVEONE",
           "path": "cmd/engmcp/main.go",
-          "line": 48
+          "line": 61
         },
         {
           "symbol": "CODE-CMD-ENGMCP-MAIN-GO--SKIPBLANK",
           "path": "cmd/engmcp/main.go",
-          "line": 104
+          "line": 117
         },
         {
           "symbol": "CODE-CMD-ENGMCP-MAIN-GO--WRITEMESSAGE",
           "path": "cmd/engmcp/main.go",
-          "line": 198
+          "line": 211
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-CALLTOOL-GO--ARG",
@@ -5193,117 +5209,117 @@
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--DIAGNOSTICFILEPATH",
           "path": "internal/mcp/server.go",
-          "line": 776
+          "line": 788
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--DIFFSCHEMAREFS",
           "path": "internal/mcp/server.go",
-          "line": 802
+          "line": 814
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--FILESCONTAINING",
           "path": "internal/mcp/server.go",
-          "line": 274
+          "line": 286
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--FILESFORREQUIREMENT",
           "path": "internal/mcp/server.go",
-          "line": 265
+          "line": 277
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--FILESTATUS",
           "path": "internal/mcp/server.go",
-          "line": 481
+          "line": 493
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--FINDFLOW",
           "path": "internal/mcp/server.go",
-          "line": 745
+          "line": 757
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--FINDINTERFACE",
           "path": "internal/mcp/server.go",
-          "line": 297
+          "line": 309
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--FINDREQUIREMENT",
           "path": "internal/mcp/server.go",
-          "line": 237
+          "line": 249
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--FLOWSTEPSBYID",
           "path": "internal/mcp/server.go",
-          "line": 377
+          "line": 389
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--GENERATEDDIR",
           "path": "internal/mcp/server.go",
-          "line": 435
+          "line": 447
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--GENERATIONARTIFACTS",
           "path": "internal/mcp/server.go",
-          "line": 444
+          "line": 456
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--GENERATIONARTIFACTSTATUS",
           "path": "internal/mcp/server.go",
-          "line": 466
+          "line": 478
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--GENERATIONCOMMANDS",
           "path": "internal/mcp/server.go",
-          "line": 398
+          "line": 410
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--GOVERNANCEPOLICY",
           "path": "internal/mcp/server.go",
-          "line": 494
+          "line": 506
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--ILINE",
           "path": "internal/mcp/server.go",
-          "line": 657
+          "line": 669
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--IMPLEMENTATIONFILESFORMODELLINK",
           "path": "internal/mcp/server.go",
-          "line": 553
+          "line": 565
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--IMPLEMENTATIONSFORMODELLINK",
           "path": "internal/mcp/server.go",
-          "line": 544
+          "line": 556
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--JOINLINENUMBERS",
           "path": "internal/mcp/server.go",
-          "line": 647
+          "line": 659
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--LIMITROWS",
           "path": "internal/mcp/server.go",
-          "line": 664
+          "line": 676
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--MAPKEYS",
           "path": "internal/mcp/server.go",
-          "line": 387
+          "line": 399
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--MAXARG",
           "path": "internal/mcp/server.go",
-          "line": 688
+          "line": 700
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--MODELENTITYKIND",
           "path": "internal/mcp/server.go",
-          "line": 702
+          "line": 714
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--MODELENTITYNODES",
           "path": "internal/mcp/server.go",
-          "line": 709
+          "line": 721
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--NEWSERVER",
@@ -5313,77 +5329,77 @@
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--REQUIREMENTEDITPLAN",
           "path": "internal/mcp/server.go",
-          "line": 348
+          "line": 360
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--REQUIREMENTFILES",
           "path": "internal/mcp/server.go",
-          "line": 339
+          "line": 351
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--REQUIREMENTIDS",
           "path": "internal/mcp/server.go",
-          "line": 251
+          "line": 263
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--REQUIREMENTSFORENTITY",
           "path": "internal/mcp/server.go",
-          "line": 528
+          "line": 540
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--REQUIREMENTSUPPORTPATH",
           "path": "internal/mcp/server.go",
-          "line": 313
+          "line": 325
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--SCANCODESYMBOLS",
           "path": "internal/mcp/server.go",
-          "line": 596
+          "line": 608
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--SCHEMAFILEMETA",
           "path": "internal/mcp/server.go",
-          "line": 822
+          "line": 834
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--SCHEMAREFFORINTERFACE",
           "path": "internal/mcp/server.go",
-          "line": 792
+          "line": 804
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--SHELLPATH",
           "path": "internal/mcp/server.go",
-          "line": 422
+          "line": 434
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--SYMBOLROWS",
           "path": "internal/mcp/server.go",
-          "line": 615
+          "line": 627
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--TASKENTRYPOINTS",
           "path": "internal/mcp/server.go",
-          "line": 514
+          "line": 526
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--TESTSANDPROOFSFORREQUIREMENT",
           "path": "internal/mcp/server.go",
-          "line": 571
+          "line": 583
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--TESTSFORMODELLINK",
           "path": "internal/mcp/server.go",
-          "line": 587
+          "line": 599
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--TESTSFORREQUIREMENT",
           "path": "internal/mcp/server.go",
-          "line": 560
+          "line": 572
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--TOOLERRORRESULT",
           "path": "internal/mcp/server.go",
-          "line": 201
+          "line": 213
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--TOOLNAMES",
@@ -5391,9 +5407,14 @@
           "line": 188
         },
         {
+          "symbol": "CODE-INTERNAL-MCP-SERVER-GO--TOOLS",
+          "path": "internal/mcp/server.go",
+          "line": 201
+        },
+        {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--UNIQUEDIAGNOSTICROWS",
           "path": "internal/mcp/server.go",
-          "line": 760
+          "line": 772
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-LOAD-GO--ABSPATHORSELF",
@@ -5932,6 +5953,7 @@
         "VER-INF-TEST-FILES_OWNER_TEST-1C4F5F",
         "VER-INF-TEST-GEMARA_TEST-DD5C1F",
         "VER-INF-TEST-HARDWARE_TEST-5CDAFE",
+        "VER-INF-TEST-HELP_TEST-CA3032",
         "VER-INF-TEST-MAIN_TEST-6B61AE",
         "VER-INF-TEST-SERVER_TEST-79BF84"
       ],
@@ -5970,42 +5992,42 @@
         {
           "symbol": "CODE-CMD-ENGMCP-MAIN-GO--CONTENTLENGTH",
           "path": "cmd/engmcp/main.go",
-          "line": 180
+          "line": 193
         },
         {
           "symbol": "CODE-CMD-ENGMCP-MAIN-GO--MAIN",
           "path": "cmd/engmcp/main.go",
-          "line": 24
+          "line": 36
         },
         {
           "symbol": "CODE-CMD-ENGMCP-MAIN-GO--READHEADERMESSAGE",
           "path": "cmd/engmcp/main.go",
-          "line": 142
+          "line": 155
         },
         {
           "symbol": "CODE-CMD-ENGMCP-MAIN-GO--READHEADERS",
           "path": "cmd/engmcp/main.go",
-          "line": 160
+          "line": 173
         },
         {
           "symbol": "CODE-CMD-ENGMCP-MAIN-GO--READLINE",
           "path": "cmd/engmcp/main.go",
-          "line": 121
+          "line": 134
         },
         {
           "symbol": "CODE-CMD-ENGMCP-MAIN-GO--READMESSAGE",
           "path": "cmd/engmcp/main.go",
-          "line": 87
+          "line": 100
         },
         {
           "symbol": "CODE-CMD-ENGMCP-MAIN-GO--SERVEONE",
           "path": "cmd/engmcp/main.go",
-          "line": 48
+          "line": 61
         },
         {
           "symbol": "CODE-CMD-ENGMCP-MAIN-GO--WRITEMESSAGE",
           "path": "cmd/engmcp/main.go",
-          "line": 198
+          "line": 211
         },
         {
           "symbol": "CODE-INTERNAL-MCP-DOCUMENTS-GO--CONFINEDOCUMENTS",
@@ -6095,22 +6117,22 @@
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--BOOLARG",
           "path": "internal/mcp/server.go",
-          "line": 675
+          "line": 687
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--CONTAINSSTRING",
           "path": "internal/mcp/server.go",
-          "line": 901
+          "line": 913
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--ENDPOINTFORENV",
           "path": "internal/mcp/server.go",
-          "line": 856
+          "line": 868
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--INPUTSCHEMAFORTOOL",
           "path": "internal/mcp/server.go",
-          "line": 941
+          "line": 953
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--NEWSERVER",
@@ -6120,17 +6142,17 @@
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--NONEMPTYSTRING",
           "path": "internal/mcp/server.go",
-          "line": 868
+          "line": 880
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--REQUIRESTABLEID",
           "path": "internal/mcp/server.go",
-          "line": 1028
+          "line": 1040
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--REQUIREWELLFORMEDSTABLEID",
           "path": "internal/mcp/server.go",
-          "line": 1043
+          "line": 1055
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--TOOLNAMES",
@@ -6140,22 +6162,22 @@
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--TOSTRING",
           "path": "internal/mcp/server.go",
-          "line": 878
+          "line": 890
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--UNEXPECTEDARGUMENTERROR",
           "path": "internal/mcp/server.go",
-          "line": 1011
+          "line": 1023
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--UNIQUESTRINGS",
           "path": "internal/mcp/server.go",
-          "line": 885
+          "line": 897
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--VALIDATETOOLARGUMENTS",
           "path": "internal/mcp/server.go",
-          "line": 990
+          "line": 1002
         }
       ],
       "verifications": [
@@ -6187,12 +6209,12 @@
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--COMPLETE",
           "path": "cmd/engdoc/main.go",
-          "line": 80
+          "line": 118
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--GENERATE",
           "path": "cmd/engdoc/main.go",
-          "line": 102
+          "line": 141
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--MAIN",
@@ -6202,17 +6224,17 @@
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--PARSEARGS",
           "path": "cmd/engdoc/main.go",
-          "line": 86
+          "line": 124
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--PRINTDIAGNOSTICS",
           "path": "cmd/engdoc/main.go",
-          "line": 133
+          "line": 172
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--WRITEOUTPUTS",
           "path": "cmd/engdoc/main.go",
-          "line": 117
+          "line": 156
         },
         {
           "symbol": "CODE-INTERNAL-REQLINT-CATALOG-DESCRIPTION-VALIDATION-GO--MISSINGDESCRIPTIONS",
@@ -8622,12 +8644,12 @@
         {
           "symbol": "CODE-CMD-ENGDRAGON-MAIN-GO--MAIN",
           "path": "cmd/engdragon/main.go",
-          "line": 17
+          "line": 28
         },
         {
           "symbol": "CODE-CMD-ENGDRAGON-MAIN-GO--PRINTDIAGNOSTICS",
           "path": "cmd/engdragon/main.go",
-          "line": 52
+          "line": 64
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-THREATMODEL-THREAT-MODEL-EXPORT-GO--ADDTHREAT",
@@ -9858,47 +9880,47 @@
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--ANYREQUESTED",
           "path": "cmd/engoscal/main.go",
-          "line": 100
+          "line": 128
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--EMITALL",
           "path": "cmd/engoscal/main.go",
-          "line": 131
+          "line": 159
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--EMITFILE",
           "path": "cmd/engoscal/main.go",
-          "line": 168
+          "line": 196
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--EMITPOAM",
           "path": "cmd/engoscal/main.go",
-          "line": 153
+          "line": 181
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--GENERATEAP",
           "path": "cmd/engoscal/main.go",
-          "line": 230
+          "line": 258
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--GENERATEAR",
           "path": "cmd/engoscal/main.go",
-          "line": 242
+          "line": 270
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--GENERATEPOAM",
           "path": "cmd/engoscal/main.go",
-          "line": 255
+          "line": 283
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--GENERATEPROFILE",
           "path": "cmd/engoscal/main.go",
-          "line": 207
+          "line": 235
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--GENERATESSP",
           "path": "cmd/engoscal/main.go",
-          "line": 216
+          "line": 244
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--MAIN",
@@ -9913,22 +9935,22 @@
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--PRINTDIAGNOSTICS",
           "path": "cmd/engoscal/main.go",
-          "line": 265
+          "line": 293
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--REMOVEINAPPLICABLE",
           "path": "cmd/engoscal/main.go",
-          "line": 197
+          "line": 225
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--REQUESTED",
           "path": "cmd/engoscal/main.go",
-          "line": 83
+          "line": 111
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--WANTSSSP",
           "path": "cmd/engoscal/main.go",
-          "line": 92
+          "line": 120
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-EXPORTUTIL-GENERATION-TIME-GO--NORMALIZEGENERATEDTIMESTAMP",
@@ -10497,6 +10519,7 @@
         }
       ],
       "verifications": [
+        "VER-INF-TEST-HELP_TEST-B26C54",
         "VER-INF-TEST-LIFECYCLE_GATE_TEST-B1F21D",
         "VER-INF-TEST-OSCAL_CHAIN_TEST-78C2AE",
         "VER-INF-TEST-OSCAL_PROFILE_TEST-61E10F",
@@ -10532,12 +10555,12 @@
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--COMPLETE",
           "path": "cmd/engdoc/main.go",
-          "line": 80
+          "line": 118
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--GENERATE",
           "path": "cmd/engdoc/main.go",
-          "line": 102
+          "line": 141
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--MAIN",
@@ -10547,12 +10570,12 @@
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--PARSEARGS",
           "path": "cmd/engdoc/main.go",
-          "line": 86
+          "line": 124
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--WRITEOUTPUTS",
           "path": "cmd/engdoc/main.go",
-          "line": 117
+          "line": 156
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-BACKLINKS-GO--ADDBACKLINK",
@@ -10878,17 +10901,17 @@
         {
           "symbol": "CODE-CMD-ENGGEMARA-MAIN-GO--ARTIFACTFILES",
           "path": "cmd/enggemara/main.go",
-          "line": 107
+          "line": 126
         },
         {
           "symbol": "CODE-CMD-ENGGEMARA-MAIN-GO--EVALUATIONLOG",
           "path": "cmd/enggemara/main.go",
-          "line": 133
+          "line": 152
         },
         {
           "symbol": "CODE-CMD-ENGGEMARA-MAIN-GO--EXPORTOPTIONS",
           "path": "cmd/enggemara/main.go",
-          "line": 69
+          "line": 88
         },
         {
           "symbol": "CODE-CMD-ENGGEMARA-MAIN-GO--MAIN",
@@ -10898,27 +10921,27 @@
         {
           "symbol": "CODE-CMD-ENGGEMARA-MAIN-GO--PARSEARGS",
           "path": "cmd/enggemara/main.go",
-          "line": 49
+          "line": 67
         },
         {
           "symbol": "CODE-CMD-ENGGEMARA-MAIN-GO--RUN",
           "path": "cmd/enggemara/main.go",
-          "line": 81
+          "line": 100
         },
         {
           "symbol": "CODE-CMD-ENGGEMARA-MAIN-GO--WRITEARTIFACT",
           "path": "cmd/enggemara/main.go",
-          "line": 143
+          "line": 162
         },
         {
           "symbol": "CODE-CMD-ENGGEMARA-MAIN-GO--WRITEARTIFACTS",
           "path": "cmd/enggemara/main.go",
-          "line": 122
+          "line": 141
         },
         {
           "symbol": "CODE-CMD-ENGGEMARA-MAIN-GO--WRITEOSCALOUTPUTS",
           "path": "cmd/enggemara/main.go",
-          "line": 154
+          "line": 173
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GEMARA-GO--GEMARAROW",
@@ -11817,6 +11840,7 @@
         "VER-INF-TEST-GEMARA_OSCAL_TEST-72A3A1",
         "VER-INF-TEST-GEMARA_TEST-DD5C1F",
         "VER-INF-TEST-GEMARA_TRUTHFULNESS_TEST-F6F279",
+        "VER-INF-TEST-HELP_TEST-F27A18",
         "VER-INF-TEST-TEXTUTIL_TEST-33792B"
       ],
       "result": "not-run",
@@ -12759,37 +12783,37 @@
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EMITMATRIX",
           "path": "cmd/engtrace/main.go",
-          "line": 152
+          "line": 165
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--ENCODEMATRIX",
           "path": "cmd/engtrace/main.go",
-          "line": 131
+          "line": 144
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EXITONCODE",
           "path": "cmd/engtrace/main.go",
-          "line": 95
+          "line": 108
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EXITONFAILURE",
           "path": "cmd/engtrace/main.go",
-          "line": 85
+          "line": 98
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--GATEMODEL",
           "path": "cmd/engtrace/main.go",
-          "line": 107
+          "line": 120
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--MAIN",
           "path": "cmd/engtrace/main.go",
-          "line": 21
+          "line": 34
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--PRINTNEWDIAGNOSTICS",
           "path": "cmd/engtrace/main.go",
-          "line": 73
+          "line": 86
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-LABELS-GO--SPLITSOURCELINE",
@@ -13010,6 +13034,7 @@
       "verifications": [
         "VER-INF-TEST-ASCIIDOC_TEST_EVIDENCE_TEST-4EBD51",
         "VER-INF-TEST-COMPOSITION_TEST-312837",
+        "VER-INF-TEST-HELP_TEST-4015AA",
         "VER-INF-TEST-INFERENCE_TRACE_TEST-B704D6",
         "VER-INF-TEST-INFERRED_CFAMILY_TEST-B37937",
         "VER-INF-TEST-INFERRED_JAVASCRIPT_TEST-9BD52A",
@@ -13043,29 +13068,39 @@
           "line": 30
         },
         {
+          "symbol": "CODE-CMD-ENGCHANGE-MAIN-GO--HELPCODE",
+          "path": "cmd/engchange/main.go",
+          "line": 148
+        },
+        {
+          "symbol": "CODE-CMD-ENGCHANGE-MAIN-GO--ISHELP",
+          "path": "cmd/engchange/main.go",
+          "line": 52
+        },
+        {
           "symbol": "CODE-CMD-ENGCHANGE-MAIN-GO--MAIN",
           "path": "cmd/engchange/main.go",
-          "line": 17
+          "line": 19
         },
         {
           "symbol": "CODE-CMD-ENGCHANGE-MAIN-GO--PARSEENGCHANGEARGS",
           "path": "cmd/engchange/main.go",
-          "line": 31
+          "line": 59
         },
         {
           "symbol": "CODE-CMD-ENGCHANGE-MAIN-GO--PRINTENGCHANGERESULT",
           "path": "cmd/engchange/main.go",
-          "line": 88
+          "line": 115
         },
         {
           "symbol": "CODE-CMD-ENGCHANGE-MAIN-GO--RUNENGCHANGE",
           "path": "cmd/engchange/main.go",
-          "line": 59
+          "line": 86
         },
         {
           "symbol": "CODE-CMD-ENGCHANGE-MAIN-GO--USAGE",
           "path": "cmd/engchange/main.go",
-          "line": 109
+          "line": 137
         },
         {
           "symbol": "CODE-INTERNAL-REQDELTA-REQUIREMENTS-DELTA-GO--APPLYREQUIREMENTUPDATE",
@@ -13204,6 +13239,7 @@
         }
       ],
       "verifications": [
+        "VER-INF-TEST-HELP_TEST-4D9584",
         "VER-INF-TEST-REQUIREMENTS_DELTA_TEST-54E12D"
       ],
       "result": "not-run",
@@ -13233,17 +13269,17 @@
         {
           "symbol": "CODE-CMD-ENGCHANGE-MAIN-GO--PRINTDIAGNOSTICS",
           "path": "cmd/engchange/main.go",
-          "line": 101
+          "line": 128
         },
         {
           "symbol": "CODE-CMD-ENGCHANGE-MAIN-GO--PRINTENGCHANGERESULT",
           "path": "cmd/engchange/main.go",
-          "line": 88
+          "line": 115
         },
         {
           "symbol": "CODE-CMD-ENGCHANGE-MAIN-GO--RUNENGCHANGE",
           "path": "cmd/engchange/main.go",
-          "line": 59
+          "line": 86
         },
         {
           "symbol": "CODE-INTERNAL-REQDELTA-REQUIREMENTS-DELTA-GO--APPLIESTODIAGNOSTICS",
@@ -13462,12 +13498,12 @@
         {
           "symbol": "CODE-CMD-ENGCHANGE-MAIN-GO--PRINTENGCHANGERESULT",
           "path": "cmd/engchange/main.go",
-          "line": 88
+          "line": 115
         },
         {
           "symbol": "CODE-CMD-ENGCHANGE-MAIN-GO--RUNENGCHANGE",
           "path": "cmd/engchange/main.go",
-          "line": 59
+          "line": 86
         },
         {
           "symbol": "CODE-INTERNAL-REQDELTA-REQUIREMENTS-DELTA-GO--COPYMAPPINGPRESENTATION",
@@ -14262,7 +14298,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-SCHEMA-GO--LOADCANONICALSCHEMA",
           "path": "internal/model/schema.go",
-          "line": 182
+          "line": 190
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-SCHEMA-GO--VALIDATECANONICALPARTS",
@@ -15624,67 +15660,67 @@
         {
           "symbol": "CODE-CMD-ENGSYSML-MAIN-GO--CHECKCOVERAGE",
           "path": "cmd/engsysml/main.go",
-          "line": 127
+          "line": 164
         },
         {
           "symbol": "CODE-CMD-ENGSYSML-MAIN-GO--DISPATCH",
           "path": "cmd/engsysml/main.go",
-          "line": 79
+          "line": 116
         },
         {
           "symbol": "CODE-CMD-ENGSYSML-MAIN-GO--EMITCOVERAGE",
           "path": "cmd/engsysml/main.go",
-          "line": 112
+          "line": 149
         },
         {
           "symbol": "CODE-CMD-ENGSYSML-MAIN-GO--ENCODECOVERAGE",
           "path": "cmd/engsysml/main.go",
-          "line": 103
+          "line": 140
         },
         {
           "symbol": "CODE-CMD-ENGSYSML-MAIN-GO--EXPORTPROJECT",
           "path": "cmd/engsysml/main.go",
-          "line": 171
+          "line": 208
         },
         {
           "symbol": "CODE-CMD-ENGSYSML-MAIN-GO--EXPORTSOURCE",
           "path": "cmd/engsysml/main.go",
-          "line": 187
+          "line": 224
         },
         {
           "symbol": "CODE-CMD-ENGSYSML-MAIN-GO--MAIN",
           "path": "cmd/engsysml/main.go",
-          "line": 20
+          "line": 21
         },
         {
           "symbol": "CODE-CMD-ENGSYSML-MAIN-GO--PARSEARGS",
           "path": "cmd/engsysml/main.go",
-          "line": 52
+          "line": 85
         },
         {
           "symbol": "CODE-CMD-ENGSYSML-MAIN-GO--PRINTDIAGNOSTICS",
           "path": "cmd/engsysml/main.go",
-          "line": 212
+          "line": 249
         },
         {
           "symbol": "CODE-CMD-ENGSYSML-MAIN-GO--RUN",
           "path": "cmd/engsysml/main.go",
-          "line": 69
+          "line": 103
         },
         {
           "symbol": "CODE-CMD-ENGSYSML-MAIN-GO--VERIFYROUNDTRIP",
           "path": "cmd/engsysml/main.go",
-          "line": 156
+          "line": 193
         },
         {
           "symbol": "CODE-CMD-ENGSYSML-MAIN-GO--WANTSPROJECT",
           "path": "cmd/engsysml/main.go",
-          "line": 40
+          "line": 41
         },
         {
           "symbol": "CODE-CMD-ENGSYSML-MAIN-GO--WRITEOUTPUT",
           "path": "cmd/engsysml/main.go",
-          "line": 198
+          "line": 235
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--ADDAUTHOREDCONTENT",
@@ -17254,6 +17290,7 @@
       ],
       "verifications": [
         "VER-INF-INTEGRATION-SCHEMA_V2_PROJECTION_TEST-FBFA05",
+        "VER-INF-TEST-HELP_TEST-D4845D",
         "VER-INF-TEST-LIFECYCLE_GATE_TEST-1B3B2F",
         "VER-INF-TEST-LOAD_TEST-E1FF39",
         "VER-INF-TEST-MAIN_TEST-AAEB3C",
@@ -17314,57 +17351,57 @@
         {
           "symbol": "CODE-CMD-ENGSYSML-MAIN-GO--CHECKCOVERAGE",
           "path": "cmd/engsysml/main.go",
-          "line": 127
+          "line": 164
         },
         {
           "symbol": "CODE-CMD-ENGSYSML-MAIN-GO--DISPATCH",
           "path": "cmd/engsysml/main.go",
-          "line": 79
+          "line": 116
         },
         {
           "symbol": "CODE-CMD-ENGSYSML-MAIN-GO--EMITCOVERAGE",
           "path": "cmd/engsysml/main.go",
-          "line": 112
+          "line": 149
         },
         {
           "symbol": "CODE-CMD-ENGSYSML-MAIN-GO--ENCODECOVERAGE",
           "path": "cmd/engsysml/main.go",
-          "line": 103
+          "line": 140
         },
         {
           "symbol": "CODE-CMD-ENGSYSML-MAIN-GO--EXPORTPROJECT",
           "path": "cmd/engsysml/main.go",
-          "line": 171
+          "line": 208
         },
         {
           "symbol": "CODE-CMD-ENGSYSML-MAIN-GO--EXPORTSOURCE",
           "path": "cmd/engsysml/main.go",
-          "line": 187
+          "line": 224
         },
         {
           "symbol": "CODE-CMD-ENGSYSML-MAIN-GO--MAIN",
           "path": "cmd/engsysml/main.go",
-          "line": 20
+          "line": 21
         },
         {
           "symbol": "CODE-CMD-ENGSYSML-MAIN-GO--PARSEARGS",
           "path": "cmd/engsysml/main.go",
-          "line": 52
+          "line": 85
         },
         {
           "symbol": "CODE-CMD-ENGSYSML-MAIN-GO--RUN",
           "path": "cmd/engsysml/main.go",
-          "line": 69
+          "line": 103
         },
         {
           "symbol": "CODE-CMD-ENGSYSML-MAIN-GO--VERIFYROUNDTRIP",
           "path": "cmd/engsysml/main.go",
-          "line": 156
+          "line": 193
         },
         {
           "symbol": "CODE-CMD-ENGSYSML-MAIN-GO--WANTSPROJECT",
           "path": "cmd/engsysml/main.go",
-          "line": 40
+          "line": 41
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-SYSML-SYSML-EXPORT-GO--GENERATEV2FROMFILE",
@@ -18229,6 +18266,7 @@
       ],
       "verifications": [
         "VER-INF-INTEGRATION-SCHEMA_V2_PROJECTION_TEST-FBFA05",
+        "VER-INF-TEST-HELP_TEST-D4845D",
         "VER-INF-TEST-MAIN_TEST-AAEB3C",
         "VER-INF-TEST-SEMANTIC_TEST-3E2CC0",
         "VER-INF-TEST-SYSML_INTERCHANGE_TEST-280926",
@@ -18254,67 +18292,67 @@
         {
           "symbol": "CODE-CMD-SYSMLMETAMODEL-MAIN-GO--BOOTSTRAPCOVERAGE",
           "path": "cmd/sysmlmetamodel/main.go",
-          "line": 190
+          "line": 227
         },
         {
           "symbol": "CODE-CMD-SYSMLMETAMODEL-MAIN-GO--CACHESOURCE",
           "path": "cmd/sysmlmetamodel/main.go",
-          "line": 84
+          "line": 121
         },
         {
           "symbol": "CODE-CMD-SYSMLMETAMODEL-MAIN-GO--CHECKBINDINGS",
           "path": "cmd/sysmlmetamodel/main.go",
-          "line": 208
+          "line": 245
         },
         {
           "symbol": "CODE-CMD-SYSMLMETAMODEL-MAIN-GO--CHECKCURRENT",
           "path": "cmd/sysmlmetamodel/main.go",
-          "line": 249
+          "line": 286
         },
         {
           "symbol": "CODE-CMD-SYSMLMETAMODEL-MAIN-GO--CHECKGENERATED",
           "path": "cmd/sysmlmetamodel/main.go",
-          "line": 232
+          "line": 269
         },
         {
           "symbol": "CODE-CMD-SYSMLMETAMODEL-MAIN-GO--DOWNLOAD",
           "path": "cmd/sysmlmetamodel/main.go",
-          "line": 106
+          "line": 143
         },
         {
           "symbol": "CODE-CMD-SYSMLMETAMODEL-MAIN-GO--FETCHSOURCES",
           "path": "cmd/sysmlmetamodel/main.go",
-          "line": 64
+          "line": 101
         },
         {
           "symbol": "CODE-CMD-SYSMLMETAMODEL-MAIN-GO--GENERATEBINDINGS",
           "path": "cmd/sysmlmetamodel/main.go",
-          "line": 261
+          "line": 298
         },
         {
           "symbol": "CODE-CMD-SYSMLMETAMODEL-MAIN-GO--MAIN",
           "path": "cmd/sysmlmetamodel/main.go",
-          "line": 27
+          "line": 63
         },
         {
           "symbol": "CODE-CMD-SYSMLMETAMODEL-MAIN-GO--READCACHEDSOURCES",
           "path": "cmd/sysmlmetamodel/main.go",
-          "line": 157
+          "line": 194
         },
         {
           "symbol": "CODE-CMD-SYSMLMETAMODEL-MAIN-GO--REBINDCOVERAGE",
           "path": "cmd/sysmlmetamodel/main.go",
-          "line": 171
+          "line": 208
         },
         {
           "symbol": "CODE-CMD-SYSMLMETAMODEL-MAIN-GO--REFRESHINVENTORY",
           "path": "cmd/sysmlmetamodel/main.go",
-          "line": 129
+          "line": 166
         },
         {
           "symbol": "CODE-CMD-SYSMLMETAMODEL-MAIN-GO--RUN",
           "path": "cmd/sysmlmetamodel/main.go",
-          "line": 54
+          "line": 91
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-METAMODEL-INSTANCE-GO--ADDOFFICIALPROPERTY",
@@ -18818,6 +18856,7 @@
         }
       ],
       "verifications": [
+        "VER-INF-TEST-HELP_TEST-4A9156",
         "VER-INF-TEST-METAMODEL_INSTANCE_TEST-B31CD0",
         "VER-INF-TEST-METAMODEL_TEST-81AF9A"
       ],
@@ -18850,67 +18889,67 @@
         {
           "symbol": "CODE-CMD-SYSMLMETAMODEL-MAIN-GO--BOOTSTRAPCOVERAGE",
           "path": "cmd/sysmlmetamodel/main.go",
-          "line": 190
+          "line": 227
         },
         {
           "symbol": "CODE-CMD-SYSMLMETAMODEL-MAIN-GO--CACHESOURCE",
           "path": "cmd/sysmlmetamodel/main.go",
-          "line": 84
+          "line": 121
         },
         {
           "symbol": "CODE-CMD-SYSMLMETAMODEL-MAIN-GO--CHECKBINDINGS",
           "path": "cmd/sysmlmetamodel/main.go",
-          "line": 208
+          "line": 245
         },
         {
           "symbol": "CODE-CMD-SYSMLMETAMODEL-MAIN-GO--CHECKCURRENT",
           "path": "cmd/sysmlmetamodel/main.go",
-          "line": 249
+          "line": 286
         },
         {
           "symbol": "CODE-CMD-SYSMLMETAMODEL-MAIN-GO--CHECKGENERATED",
           "path": "cmd/sysmlmetamodel/main.go",
-          "line": 232
+          "line": 269
         },
         {
           "symbol": "CODE-CMD-SYSMLMETAMODEL-MAIN-GO--DOWNLOAD",
           "path": "cmd/sysmlmetamodel/main.go",
-          "line": 106
+          "line": 143
         },
         {
           "symbol": "CODE-CMD-SYSMLMETAMODEL-MAIN-GO--FETCHSOURCES",
           "path": "cmd/sysmlmetamodel/main.go",
-          "line": 64
+          "line": 101
         },
         {
           "symbol": "CODE-CMD-SYSMLMETAMODEL-MAIN-GO--GENERATEBINDINGS",
           "path": "cmd/sysmlmetamodel/main.go",
-          "line": 261
+          "line": 298
         },
         {
           "symbol": "CODE-CMD-SYSMLMETAMODEL-MAIN-GO--MAIN",
           "path": "cmd/sysmlmetamodel/main.go",
-          "line": 27
+          "line": 63
         },
         {
           "symbol": "CODE-CMD-SYSMLMETAMODEL-MAIN-GO--READCACHEDSOURCES",
           "path": "cmd/sysmlmetamodel/main.go",
-          "line": 157
+          "line": 194
         },
         {
           "symbol": "CODE-CMD-SYSMLMETAMODEL-MAIN-GO--REBINDCOVERAGE",
           "path": "cmd/sysmlmetamodel/main.go",
-          "line": 171
+          "line": 208
         },
         {
           "symbol": "CODE-CMD-SYSMLMETAMODEL-MAIN-GO--REFRESHINVENTORY",
           "path": "cmd/sysmlmetamodel/main.go",
-          "line": 129
+          "line": 166
         },
         {
           "symbol": "CODE-CMD-SYSMLMETAMODEL-MAIN-GO--RUN",
           "path": "cmd/sysmlmetamodel/main.go",
-          "line": 54
+          "line": 91
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-SYSML-SYSML-COVERAGE-GO--APPENDCLASS",
@@ -20512,12 +20551,17 @@
         {
           "symbol": "CODE-CMD-ENGNAF-MAIN-GO--MAIN",
           "path": "cmd/engnaf/main.go",
-          "line": 18
+          "line": 19
+        },
+        {
+          "symbol": "CODE-CMD-ENGNAF-MAIN-GO--PARSEARGS",
+          "path": "cmd/engnaf/main.go",
+          "line": 41
         },
         {
           "symbol": "CODE-CMD-ENGNAF-MAIN-GO--RUN",
           "path": "cmd/engnaf/main.go",
-          "line": 23
+          "line": 61
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-NAF-NAF-EXPORT-GO--ASCIIDOCCELL",
@@ -20561,6 +20605,7 @@
         }
       ],
       "verifications": [
+        "VER-INF-TEST-HELP_TEST-987C1F",
         "VER-INF-TEST-LIFECYCLE_GATE_TEST-C71DC9",
         "VER-INF-TEST-MAIN_TEST-C71B6B",
         "VER-INF-TEST-NAF_EXPORT_TEST-A32B0B"
@@ -20595,12 +20640,17 @@
         {
           "symbol": "CODE-CMD-ENGNAF-MAIN-GO--MAIN",
           "path": "cmd/engnaf/main.go",
-          "line": 18
+          "line": 19
+        },
+        {
+          "symbol": "CODE-CMD-ENGNAF-MAIN-GO--PARSEARGS",
+          "path": "cmd/engnaf/main.go",
+          "line": 41
         },
         {
           "symbol": "CODE-CMD-ENGNAF-MAIN-GO--RUN",
           "path": "cmd/engnaf/main.go",
-          "line": 23
+          "line": 61
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-NAF-NAF-EXPORT-GO--GENERATEV41",
@@ -21209,6 +21259,7 @@
         }
       ],
       "verifications": [
+        "VER-INF-TEST-HELP_TEST-987C1F",
         "VER-INF-TEST-MAIN_TEST-C71B6B",
         "VER-INF-TEST-NAF_EXPORT_TEST-A32B0B",
         "VER-INF-TEST-SCHEMA_TEST-21FC79"
@@ -25610,27 +25661,27 @@
         {
           "symbol": "CODE-CMD-ENGAIR-MAIN-GO--EXITONFAILURE",
           "path": "cmd/engair/main.go",
-          "line": 44
+          "line": 57
         },
         {
           "symbol": "CODE-CMD-ENGAIR-MAIN-GO--MAIN",
           "path": "cmd/engair/main.go",
-          "line": 20
+          "line": 32
         },
         {
           "symbol": "CODE-CMD-ENGAIR-MAIN-GO--REPORTGENERATEERROR",
           "path": "cmd/engair/main.go",
-          "line": 73
+          "line": 86
         },
         {
           "symbol": "CODE-CMD-ENGAIR-MAIN-GO--VALIDATEMODEL",
           "path": "cmd/engair/main.go",
-          "line": 56
+          "line": 69
         },
         {
           "symbol": "CODE-CMD-ENGAIR-MAIN-GO--WRITEOUTPUTS",
           "path": "cmd/engair/main.go",
-          "line": 88
+          "line": 101
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-AIRBORNE-AIRBORNE-ASSURANCE-GO--AIRBORNEGAPS",
@@ -25740,6 +25791,7 @@
       ],
       "verifications": [
         "VER-INF-TEST-AIRBORNE_ASSURANCE_TEST-398C8C",
+        "VER-INF-TEST-HELP_TEST-982150",
         "VER-INF-TEST-LIFECYCLE_GATE_TEST-D442E0"
       ],
       "result": "not-run",
@@ -25762,27 +25814,27 @@
         {
           "symbol": "CODE-CMD-ENGAIR-MAIN-GO--EXITONFAILURE",
           "path": "cmd/engair/main.go",
-          "line": 44
+          "line": 57
         },
         {
           "symbol": "CODE-CMD-ENGAIR-MAIN-GO--MAIN",
           "path": "cmd/engair/main.go",
-          "line": 20
+          "line": 32
         },
         {
           "symbol": "CODE-CMD-ENGAIR-MAIN-GO--REPORTGENERATEERROR",
           "path": "cmd/engair/main.go",
-          "line": 73
+          "line": 86
         },
         {
           "symbol": "CODE-CMD-ENGAIR-MAIN-GO--VALIDATEMODEL",
           "path": "cmd/engair/main.go",
-          "line": 56
+          "line": 69
         },
         {
           "symbol": "CODE-CMD-ENGAIR-MAIN-GO--WRITEOUTPUTS",
           "path": "cmd/engair/main.go",
-          "line": 88
+          "line": 101
         }
       ],
       "verifications": [
@@ -26381,12 +26433,12 @@
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--COMPLETE",
           "path": "cmd/engdoc/main.go",
-          "line": 80
+          "line": 118
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--GENERATE",
           "path": "cmd/engdoc/main.go",
-          "line": 102
+          "line": 141
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--MAIN",
@@ -26396,27 +26448,27 @@
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--PARSEARGS",
           "path": "cmd/engdoc/main.go",
-          "line": 86
+          "line": 124
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--WRITEOUTPUTS",
           "path": "cmd/engdoc/main.go",
-          "line": 117
+          "line": 156
         },
         {
           "symbol": "CODE-CMD-ENGGEMARA-MAIN-GO--ARTIFACTFILES",
           "path": "cmd/enggemara/main.go",
-          "line": 107
+          "line": 126
         },
         {
           "symbol": "CODE-CMD-ENGGEMARA-MAIN-GO--EVALUATIONLOG",
           "path": "cmd/enggemara/main.go",
-          "line": 133
+          "line": 152
         },
         {
           "symbol": "CODE-CMD-ENGGEMARA-MAIN-GO--EXPORTOPTIONS",
           "path": "cmd/enggemara/main.go",
-          "line": 69
+          "line": 88
         },
         {
           "symbol": "CODE-CMD-ENGGEMARA-MAIN-GO--MAIN",
@@ -26426,82 +26478,82 @@
         {
           "symbol": "CODE-CMD-ENGGEMARA-MAIN-GO--PARSEARGS",
           "path": "cmd/enggemara/main.go",
-          "line": 49
+          "line": 67
         },
         {
           "symbol": "CODE-CMD-ENGGEMARA-MAIN-GO--RUN",
           "path": "cmd/enggemara/main.go",
-          "line": 81
+          "line": 100
         },
         {
           "symbol": "CODE-CMD-ENGGEMARA-MAIN-GO--WRITEARTIFACT",
           "path": "cmd/enggemara/main.go",
-          "line": 143
+          "line": 162
         },
         {
           "symbol": "CODE-CMD-ENGGEMARA-MAIN-GO--WRITEARTIFACTS",
           "path": "cmd/enggemara/main.go",
-          "line": 122
+          "line": 141
         },
         {
           "symbol": "CODE-CMD-ENGGEMARA-MAIN-GO--WRITEOSCALOUTPUTS",
           "path": "cmd/enggemara/main.go",
-          "line": 154
+          "line": 173
         },
         {
           "symbol": "CODE-CMD-ENGMCP-MAIN-GO--MAIN",
           "path": "cmd/engmcp/main.go",
-          "line": 24
+          "line": 36
         },
         {
           "symbol": "CODE-CMD-ENGMCP-MAIN-GO--SERVEONE",
           "path": "cmd/engmcp/main.go",
-          "line": 48
+          "line": 61
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--ANYREQUESTED",
           "path": "cmd/engoscal/main.go",
-          "line": 100
+          "line": 128
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--EMITALL",
           "path": "cmd/engoscal/main.go",
-          "line": 131
+          "line": 159
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--EMITFILE",
           "path": "cmd/engoscal/main.go",
-          "line": 168
+          "line": 196
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--EMITPOAM",
           "path": "cmd/engoscal/main.go",
-          "line": 153
+          "line": 181
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--GENERATEAP",
           "path": "cmd/engoscal/main.go",
-          "line": 230
+          "line": 258
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--GENERATEAR",
           "path": "cmd/engoscal/main.go",
-          "line": 242
+          "line": 270
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--GENERATEPOAM",
           "path": "cmd/engoscal/main.go",
-          "line": 255
+          "line": 283
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--GENERATEPROFILE",
           "path": "cmd/engoscal/main.go",
-          "line": 207
+          "line": 235
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--GENERATESSP",
           "path": "cmd/engoscal/main.go",
-          "line": 216
+          "line": 244
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--MAIN",
@@ -26516,52 +26568,52 @@
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--REMOVEINAPPLICABLE",
           "path": "cmd/engoscal/main.go",
-          "line": 197
+          "line": 225
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--REQUESTED",
           "path": "cmd/engoscal/main.go",
-          "line": 83
+          "line": 111
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--WANTSSSP",
           "path": "cmd/engoscal/main.go",
-          "line": 92
+          "line": 120
         },
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--PARSE",
           "path": "cmd/engprocess/main.go",
-          "line": 84
+          "line": 131
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EMITMATRIX",
           "path": "cmd/engtrace/main.go",
-          "line": 152
+          "line": 165
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--ENCODEMATRIX",
           "path": "cmd/engtrace/main.go",
-          "line": 131
+          "line": 144
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EXITONCODE",
           "path": "cmd/engtrace/main.go",
-          "line": 95
+          "line": 108
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EXITONFAILURE",
           "path": "cmd/engtrace/main.go",
-          "line": 85
+          "line": 98
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--GATEMODEL",
           "path": "cmd/engtrace/main.go",
-          "line": 107
+          "line": 120
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--MAIN",
           "path": "cmd/engtrace/main.go",
-          "line": 21
+          "line": 34
         },
         {
           "symbol": "CODE-INTERNAL-CLIFLAGS-CLIFLAGS-GO--APPLY",
@@ -26738,12 +26790,12 @@
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--COMPLETE",
           "path": "cmd/engdoc/main.go",
-          "line": 80
+          "line": 118
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--GENERATE",
           "path": "cmd/engdoc/main.go",
-          "line": 102
+          "line": 141
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--MAIN",
@@ -26753,27 +26805,27 @@
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--PARSEARGS",
           "path": "cmd/engdoc/main.go",
-          "line": 86
+          "line": 124
         },
         {
           "symbol": "CODE-CMD-ENGDOC-MAIN-GO--WRITEOUTPUTS",
           "path": "cmd/engdoc/main.go",
-          "line": 117
+          "line": 156
         },
         {
           "symbol": "CODE-CMD-ENGGEMARA-MAIN-GO--ARTIFACTFILES",
           "path": "cmd/enggemara/main.go",
-          "line": 107
+          "line": 126
         },
         {
           "symbol": "CODE-CMD-ENGGEMARA-MAIN-GO--EVALUATIONLOG",
           "path": "cmd/enggemara/main.go",
-          "line": 133
+          "line": 152
         },
         {
           "symbol": "CODE-CMD-ENGGEMARA-MAIN-GO--EXPORTOPTIONS",
           "path": "cmd/enggemara/main.go",
-          "line": 69
+          "line": 88
         },
         {
           "symbol": "CODE-CMD-ENGGEMARA-MAIN-GO--MAIN",
@@ -26783,82 +26835,82 @@
         {
           "symbol": "CODE-CMD-ENGGEMARA-MAIN-GO--PARSEARGS",
           "path": "cmd/enggemara/main.go",
-          "line": 49
+          "line": 67
         },
         {
           "symbol": "CODE-CMD-ENGGEMARA-MAIN-GO--RUN",
           "path": "cmd/enggemara/main.go",
-          "line": 81
+          "line": 100
         },
         {
           "symbol": "CODE-CMD-ENGGEMARA-MAIN-GO--WRITEARTIFACT",
           "path": "cmd/enggemara/main.go",
-          "line": 143
+          "line": 162
         },
         {
           "symbol": "CODE-CMD-ENGGEMARA-MAIN-GO--WRITEARTIFACTS",
           "path": "cmd/enggemara/main.go",
-          "line": 122
+          "line": 141
         },
         {
           "symbol": "CODE-CMD-ENGGEMARA-MAIN-GO--WRITEOSCALOUTPUTS",
           "path": "cmd/enggemara/main.go",
-          "line": 154
+          "line": 173
         },
         {
           "symbol": "CODE-CMD-ENGMCP-MAIN-GO--MAIN",
           "path": "cmd/engmcp/main.go",
-          "line": 24
+          "line": 36
         },
         {
           "symbol": "CODE-CMD-ENGMCP-MAIN-GO--SERVEONE",
           "path": "cmd/engmcp/main.go",
-          "line": 48
+          "line": 61
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--ANYREQUESTED",
           "path": "cmd/engoscal/main.go",
-          "line": 100
+          "line": 128
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--EMITALL",
           "path": "cmd/engoscal/main.go",
-          "line": 131
+          "line": 159
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--EMITFILE",
           "path": "cmd/engoscal/main.go",
-          "line": 168
+          "line": 196
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--EMITPOAM",
           "path": "cmd/engoscal/main.go",
-          "line": 153
+          "line": 181
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--GENERATEAP",
           "path": "cmd/engoscal/main.go",
-          "line": 230
+          "line": 258
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--GENERATEAR",
           "path": "cmd/engoscal/main.go",
-          "line": 242
+          "line": 270
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--GENERATEPOAM",
           "path": "cmd/engoscal/main.go",
-          "line": 255
+          "line": 283
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--GENERATEPROFILE",
           "path": "cmd/engoscal/main.go",
-          "line": 207
+          "line": 235
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--GENERATESSP",
           "path": "cmd/engoscal/main.go",
-          "line": 216
+          "line": 244
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--MAIN",
@@ -26873,52 +26925,52 @@
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--REMOVEINAPPLICABLE",
           "path": "cmd/engoscal/main.go",
-          "line": 197
+          "line": 225
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--REQUESTED",
           "path": "cmd/engoscal/main.go",
-          "line": 83
+          "line": 111
         },
         {
           "symbol": "CODE-CMD-ENGOSCAL-MAIN-GO--WANTSSSP",
           "path": "cmd/engoscal/main.go",
-          "line": 92
+          "line": 120
         },
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--PARSE",
           "path": "cmd/engprocess/main.go",
-          "line": 84
+          "line": 131
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EMITMATRIX",
           "path": "cmd/engtrace/main.go",
-          "line": 152
+          "line": 165
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--ENCODEMATRIX",
           "path": "cmd/engtrace/main.go",
-          "line": 131
+          "line": 144
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EXITONCODE",
           "path": "cmd/engtrace/main.go",
-          "line": 95
+          "line": 108
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EXITONFAILURE",
           "path": "cmd/engtrace/main.go",
-          "line": 85
+          "line": 98
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--GATEMODEL",
           "path": "cmd/engtrace/main.go",
-          "line": 107
+          "line": 120
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--MAIN",
           "path": "cmd/engtrace/main.go",
-          "line": 21
+          "line": 34
         },
         {
           "symbol": "CODE-INTERNAL-CLIFLAGS-CLIFLAGS-GO--APPLY",
@@ -27163,12 +27215,12 @@
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--GATEMODEL",
           "path": "cmd/engtrace/main.go",
-          "line": 107
+          "line": 120
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--PRINTNEWDIAGNOSTICS",
           "path": "cmd/engtrace/main.go",
-          "line": 73
+          "line": 86
         },
         {
           "symbol": "CODE-INTERNAL-ASCIIDOC-ASCIIDOC-GO--ADDAUTHOREDCONTENT",
@@ -29072,157 +29124,177 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--ANNOUNCEROOT",
           "path": "internal/engws/cli.go",
-          "line": 493
+          "line": 566
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--BIND",
           "path": "internal/engws/cli.go",
-          "line": 267
+          "line": 319
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--BUILDPLAN",
           "path": "internal/engws/cli.go",
-          "line": 504
+          "line": 577
+        },
+        {
+          "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--CHECKARGS",
+          "path": "internal/engws/cli.go",
+          "line": 438
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--CLIROOTED",
           "path": "internal/engws/cli.go",
-          "line": 458
+          "line": 531
+        },
+        {
+          "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--COMMANDUSAGE",
+          "path": "internal/engws/cli.go",
+          "line": 258
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--CONTRACTDIFF",
           "path": "internal/engws/cli.go",
-          "line": 449
+          "line": 522
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--FAILED",
           "path": "internal/engws/cli.go",
-          "line": 390
+          "line": 463
+        },
+        {
+          "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--HELP",
+          "path": "internal/engws/cli.go",
+          "line": 453
+        },
+        {
+          "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--ISENTRYSTART",
+          "path": "internal/engws/cli.go",
+          "line": 280
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--LINKADD",
           "path": "internal/engws/cli.go",
-          "line": 416
+          "line": 489
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--MAIN",
           "path": "internal/engws/cli.go",
-          "line": 342
+          "line": 394
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PARSE",
           "path": "internal/engws/cli.go",
-          "line": 362
+          "line": 414
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PARSEGLOBALFLAGS",
           "path": "internal/engws/cli.go",
-          "line": 237
+          "line": 289
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PARSEINTERSPERSED",
           "path": "internal/engws/cli.go",
-          "line": 511
+          "line": 584
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PINNABLE",
           "path": "internal/engws/cli.go",
-          "line": 679
+          "line": 752
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTBUMPERRORS",
           "path": "internal/engws/cli.go",
-          "line": 779
+          "line": 852
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTBUMPRESULT",
           "path": "internal/engws/cli.go",
-          "line": 793
+          "line": 866
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTCHECKLINES",
           "path": "internal/engws/cli.go",
-          "line": 747
+          "line": 820
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTCHECKS",
           "path": "internal/engws/cli.go",
-          "line": 731
+          "line": 804
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTPLANNOTES",
           "path": "internal/engws/cli.go",
-          "line": 568
+          "line": 641
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTSKEWS",
           "path": "internal/engws/cli.go",
-          "line": 600
+          "line": 673
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTTABLE",
           "path": "internal/engws/cli.go",
-          "line": 542
+          "line": 615
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--RELEASECHECK",
           "path": "internal/engws/cli.go",
-          "line": 441
+          "line": 514
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--RESOLVEROOT",
           "path": "internal/engws/cli.go",
-          "line": 476
+          "line": 549
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--REVIEWLINKS",
           "path": "internal/engws/cli.go",
-          "line": 400
+          "line": 473
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--RUNBUMP",
           "path": "internal/engws/cli.go",
-          "line": 759
+          "line": 832
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--RUNCHECK",
           "path": "internal/engws/cli.go",
-          "line": 702
+          "line": 775
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--RUNPIN",
           "path": "internal/engws/cli.go",
-          "line": 654
+          "line": 727
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--RUNSKEW",
           "path": "internal/engws/cli.go",
-          "line": 689
+          "line": 762
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--RUNSTATUS",
           "path": "internal/engws/cli.go",
-          "line": 528
+          "line": 601
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--RUNSYNC",
           "path": "internal/engws/cli.go",
-          "line": 610
+          "line": 683
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--STATUSSUGGEST",
           "path": "internal/engws/cli.go",
-          "line": 433
+          "line": 506
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--SYNCEDFILES",
           "path": "internal/engws/cli.go",
-          "line": 641
+          "line": 714
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--SYNCROOT",
           "path": "internal/engws/cli.go",
-          "line": 616
+          "line": 689
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-ENGINECHECK-GO--PINNEDEXEC",
@@ -29499,6 +29571,7 @@
         "VER-INF-TEST-ASCIIDOC_TEST-FBEE21",
         "VER-INF-TEST-BUMP_TEST-638DBA",
         "VER-INF-TEST-CHECK_TEST-72E628",
+        "VER-INF-TEST-HELP_TEST-30B7ED",
         "VER-INF-TEST-PLAN_TEST-2CD695",
         "VER-INF-TEST-SYNC_TEST-864483",
         "VER-INF-TEST-WRITEFILE_TEST-7BF459",
@@ -31149,27 +31222,27 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTSTAGEDMODULES",
           "path": "internal/engws/cli.go",
-          "line": 896
+          "line": 969
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTSTAGEENV",
           "path": "internal/engws/cli.go",
-          "line": 912
+          "line": 985
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTSTAGEFAILURES",
           "path": "internal/engws/cli.go",
-          "line": 875
+          "line": 948
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--RUNSTAGE",
           "path": "internal/engws/cli.go",
-          "line": 841
+          "line": 914
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--STAGECURRENTENV",
           "path": "internal/engws/cli.go",
-          "line": 885
+          "line": 958
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--BLOB",
@@ -31418,27 +31491,27 @@
         {
           "symbol": "CODE-CMD-ENGSPEC-MAIN-GO--ENGSPECSELECTIONMISSING",
           "path": "cmd/engspec/main.go",
-          "line": 61
+          "line": 65
         },
         {
           "symbol": "CODE-CMD-ENGSPEC-MAIN-GO--MAIN",
           "path": "cmd/engspec/main.go",
-          "line": 27
+          "line": 31
         },
         {
           "symbol": "CODE-CMD-ENGSPEC-MAIN-GO--PARSEENGSPECARGS",
           "path": "cmd/engspec/main.go",
-          "line": 69
+          "line": 73
         },
         {
           "symbol": "CODE-CMD-ENGSPEC-MAIN-GO--RUN",
           "path": "cmd/engspec/main.go",
-          "line": 34
+          "line": 38
         },
         {
           "symbol": "CODE-CMD-ENGSPEC-MAIN-GO--SPLITENGSPECIDS",
           "path": "cmd/engspec/main.go",
-          "line": 96
+          "line": 104
         },
         {
           "symbol": "CODE-INTERNAL-REQDELTA-SPEC-DELTA-GO--COLLAPSE",
@@ -31502,6 +31575,7 @@
         }
       ],
       "verifications": [
+        "VER-INF-TEST-HELP_TEST-48BEDD",
         "VER-INF-TEST-MAIN_TEST-392945",
         "VER-INF-TEST-SPEC_DELTA_TEST-F60AB7"
       ],
@@ -33747,17 +33821,17 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--RUNSYNC",
           "path": "internal/engws/cli.go",
-          "line": 610
+          "line": 683
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--SYNCEDFILES",
           "path": "internal/engws/cli.go",
-          "line": 641
+          "line": 714
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--SYNCROOT",
           "path": "internal/engws/cli.go",
-          "line": 616
+          "line": 689
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-SYNC-GO--ADD",
@@ -34018,7 +34092,7 @@
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--REFRESHMODEL",
           "path": "internal/mcp/server.go",
-          "line": 225
+          "line": 237
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-LOAD-GO--CURRENTDOCUMENTFILES",
@@ -34125,7 +34199,7 @@
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--REALIZEDITEMS",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 278
+          "line": 320
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
@@ -34859,27 +34933,27 @@
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--ATTACHREALIZER",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 261
+          "line": 303
         },
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--DECLAREDCAPABILITIES",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 248
+          "line": 290
         },
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--DECLAREDITEMS",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 234
+          "line": 276
         },
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--ITEMSFROMBUNDLE",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 222
+          "line": 264
         },
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--REALIZEDITEMS",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 278
+          "line": 320
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-REQLINKS-GO--ADDLOCALASSUMPTIONS",
@@ -34972,17 +35046,17 @@
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--ADDTRIMMED",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 319
+          "line": 361
         },
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--PUBLISHEDITEMS",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 300
+          "line": 342
         },
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--SELECTREALIZERS",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 327
+          "line": 369
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-REQLINKS-GO--CHECKASSUMPTIONS",
@@ -35853,92 +35927,92 @@
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--ADDTRIMMED",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 319
+          "line": 361
         },
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--ATTACHREALIZER",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 261
+          "line": 303
         },
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--DECLAREDCAPABILITIES",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 248
+          "line": 290
         },
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--DECLAREDITEMS",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 234
+          "line": 276
         },
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--ITEM",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 52
+          "line": 94
         },
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--ITEMMEANING",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 111
+          "line": 153
         },
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--ITEMMEANINGCHANGES",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 141
+          "line": 183
         },
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--ITEMSFROMBUNDLE",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 222
+          "line": 264
         },
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--MEANINGCHANGES",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 133
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--MEANINGOF",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 87
+          "line": 129
         },
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--NORMALIZE",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 83
+          "line": 125
         },
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--PUBLISHEDITEMS",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 300
+          "line": 342
         },
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--REALIZER",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 39
+          "line": 81
         },
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--REALIZERDIFF",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 191
+          "line": 233
         },
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--REALIZERINDEX",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 180
+          "line": 222
         },
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--REALIZERMEANINGCHANGES",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 159
+          "line": 201
         },
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--SAMEMEANING",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 123
+          "line": 165
         },
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--SELECTREALIZERS",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 327
+          "line": 369
         },
         {
           "symbol": "CODE-INTERNAL-TEXTUTIL-TEXTUTIL-GO--COLLAPSESPACE",
@@ -36132,7 +36206,7 @@
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--SORTEDREALIZERS",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 210
+          "line": 252
         }
       ],
       "verifications": [
@@ -36473,32 +36547,32 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PARSEINTERSPERSED",
           "path": "internal/engws/cli.go",
-          "line": 511
+          "line": 584
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTBUMPERRORS",
           "path": "internal/engws/cli.go",
-          "line": 779
+          "line": 852
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTBUMPLINK",
           "path": "internal/engws/cli.go",
-          "line": 811
+          "line": 884
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTBUMPLINKDIFF",
           "path": "internal/engws/cli.go",
-          "line": 827
+          "line": 900
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTBUMPRESULT",
           "path": "internal/engws/cli.go",
-          "line": 793
+          "line": 866
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--RUNBUMP",
           "path": "internal/engws/cli.go",
-          "line": 759
+          "line": 832
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-REPIN-GO--REPINFILE",
@@ -36538,32 +36612,32 @@
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--ITEMMEANINGCHANGES",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 141
+          "line": 183
         },
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--MEANINGCHANGES",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 133
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--REALIZERDIFF",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 191
+          "line": 233
         },
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--REALIZERINDEX",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 180
+          "line": 222
         },
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--REALIZERMEANINGCHANGES",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 159
+          "line": 201
         },
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--SAMEMEANING",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 123
+          "line": 165
         },
         {
           "symbol": "CODE-INTERNAL-YAMLEDIT-YAMLEDIT-GO--APPLY",
@@ -37629,7 +37703,7 @@
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--SORTEDREALIZERS",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 210
+          "line": 252
         },
         {
           "symbol": "CODE-INTERNAL-TRACE-REQLINKS-TRACE-GO--ADDREALIZERS",
@@ -38803,7 +38877,7 @@
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--SORTEDREALIZERS",
           "path": "internal/reqlinks/reqlinks.go",
-          "line": 210
+          "line": 252
         },
         {
           "symbol": "CODE-INTERNAL-TRACE-REQLINKS-TRACE-GO--DEPENDENCYREQUIREMENTSTATUS",
@@ -39978,7 +40052,7 @@
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--TOOLERRORRESULT",
           "path": "internal/mcp/server.go",
-          "line": 201
+          "line": 213
         }
       ],
       "verifications": [
@@ -41433,6 +41507,11 @@
           "line": 44
         },
         {
+          "symbol": "CODE-INTERNAL-VALIDATE-RULE-DOCS-GO--RULEDOCS",
+          "path": "internal/validate/rule_docs.go",
+          "line": 23
+        },
+        {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLY",
           "path": "internal/validate/tier_policy.go",
           "line": 563
@@ -41706,7 +41785,7 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--RUNBUMP",
           "path": "internal/engws/cli.go",
-          "line": 759
+          "line": 832
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
@@ -44775,37 +44854,37 @@
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EMITMATRIX",
           "path": "cmd/engtrace/main.go",
-          "line": 152
+          "line": 165
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--ENCODEMATRIX",
           "path": "cmd/engtrace/main.go",
-          "line": 131
+          "line": 144
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EXITONCODE",
           "path": "cmd/engtrace/main.go",
-          "line": 95
+          "line": 108
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EXITONFAILURE",
           "path": "cmd/engtrace/main.go",
-          "line": 85
+          "line": 98
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--GATEMODEL",
           "path": "cmd/engtrace/main.go",
-          "line": 107
+          "line": 120
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--MAIN",
           "path": "cmd/engtrace/main.go",
-          "line": 21
+          "line": 34
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--PRINTTIERGAP",
           "path": "cmd/engtrace/main.go",
-          "line": 178
+          "line": 191
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DIGESTMODULEDIRECTORY",
@@ -47122,37 +47201,37 @@
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--GATEMODEL",
           "path": "cmd/engquint/main.go",
-          "line": 168
+          "line": 183
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--PARSEGENERATEFLAGS",
           "path": "cmd/engquint/main.go",
-          "line": 135
+          "line": 149
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--PRINTDIAGNOSTICS",
           "path": "cmd/engquint/main.go",
-          "line": 313
+          "line": 328
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--REMOVESTALEREPORT",
           "path": "cmd/engquint/main.go",
-          "line": 227
+          "line": 242
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--RUNGENERATE",
           "path": "cmd/engquint/main.go",
-          "line": 92
+          "line": 93
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--WRITEFILES",
           "path": "cmd/engquint/main.go",
-          "line": 202
+          "line": 217
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--WRITEMODULES",
           "path": "cmd/engquint/main.go",
-          "line": 191
+          "line": 206
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-EXPR-GO--BOOLEAN",
@@ -47509,107 +47588,107 @@
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--OPTIONS",
           "path": "cmd/engquint/check.go",
-          "line": 122
+          "line": 177
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PARSECHECKFLAGS",
           "path": "cmd/engquint/check.go",
-          "line": 96
+          "line": 150
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PRINTCHECKED",
           "path": "cmd/engquint/check.go",
-          "line": 154
+          "line": 209
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PRINTMESSAGES",
           "path": "cmd/engquint/check.go",
-          "line": 220
+          "line": 275
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PRINTMODULE",
           "path": "cmd/engquint/check.go",
-          "line": 202
+          "line": 257
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PRINTREPORT",
           "path": "cmd/engquint/check.go",
-          "line": 134
+          "line": 189
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PRINTSTEPPROBLEM",
           "path": "cmd/engquint/check.go",
-          "line": 247
+          "line": 302
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PRINTSTEPPROBLEMS",
           "path": "cmd/engquint/check.go",
-          "line": 236
+          "line": 291
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--REGISTER",
           "path": "cmd/engquint/check.go",
-          "line": 74
+          "line": 75
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--RUNCHECK",
           "path": "cmd/engquint/check.go",
-          "line": 27
+          "line": 28
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--SPLITNAMES",
           "path": "cmd/engquint/check.go",
-          "line": 188
+          "line": 243
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--STEPCOLUMNS",
           "path": "cmd/engquint/check.go",
-          "line": 262
+          "line": 317
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--GATEMODEL",
           "path": "cmd/engquint/main.go",
-          "line": 168
+          "line": 183
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--MAIN",
           "path": "cmd/engquint/main.go",
-          "line": 42
+          "line": 43
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--PARSEGENERATEFLAGS",
           "path": "cmd/engquint/main.go",
-          "line": 135
+          "line": 149
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--REMOVESTALEREPORT",
           "path": "cmd/engquint/main.go",
-          "line": 227
+          "line": 242
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--RUN",
           "path": "cmd/engquint/main.go",
-          "line": 50
+          "line": 51
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--RUNGENERATE",
           "path": "cmd/engquint/main.go",
-          "line": 92
+          "line": 93
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--USAGE",
           "path": "cmd/engquint/main.go",
-          "line": 72
+          "line": 73
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--WRITEFILES",
           "path": "cmd/engquint/main.go",
-          "line": 202
+          "line": 217
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--WRITEMODULES",
           "path": "cmd/engquint/main.go",
-          "line": 191
+          "line": 206
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-EXPORTUTIL-EXTERNALTOOL-GO--RESOLVECONFIGUREDTOOL",
@@ -47762,6 +47841,7 @@
         "VER-INF-TEST-CHECK_TEST-B63115",
         "VER-INF-TEST-EXTERNALTOOL_TEST-77533A",
         "VER-INF-TEST-HARDEN_TEST-5DA9FE",
+        "VER-INF-TEST-HELP_TEST-C67CD0",
         "VER-INF-TEST-MAIN_TEST-CA33B3",
         "VER-INF-TEST-QUINT_EXPORT_TEST-48801A",
         "VER-INF-TEST-VERIFY_TEST-A21DCB"
@@ -47784,52 +47864,52 @@
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--OPTIONS",
           "path": "cmd/engquint/check.go",
-          "line": 122
+          "line": 177
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PARSECHECKFLAGS",
           "path": "cmd/engquint/check.go",
-          "line": 96
+          "line": 150
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PRINTCHECKED",
           "path": "cmd/engquint/check.go",
-          "line": 154
+          "line": 209
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PRINTMESSAGES",
           "path": "cmd/engquint/check.go",
-          "line": 220
+          "line": 275
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PRINTMODULE",
           "path": "cmd/engquint/check.go",
-          "line": 202
+          "line": 257
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PRINTREPORT",
           "path": "cmd/engquint/check.go",
-          "line": 134
+          "line": 189
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PRINTSTEPPROBLEM",
           "path": "cmd/engquint/check.go",
-          "line": 247
+          "line": 302
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PRINTSTEPPROBLEMS",
           "path": "cmd/engquint/check.go",
-          "line": 236
+          "line": 291
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--REGISTER",
           "path": "cmd/engquint/check.go",
-          "line": 74
+          "line": 75
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--RUNCHECK",
           "path": "cmd/engquint/check.go",
-          "line": 27
+          "line": 28
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--ADDWARNING",
@@ -48043,22 +48123,22 @@
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--OPTIONS",
           "path": "cmd/engquint/check.go",
-          "line": 122
+          "line": 177
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PARSECHECKFLAGS",
           "path": "cmd/engquint/check.go",
-          "line": 96
+          "line": 150
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--REGISTER",
           "path": "cmd/engquint/check.go",
-          "line": 74
+          "line": 75
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--RUNCHECK",
           "path": "cmd/engquint/check.go",
-          "line": 27
+          "line": 28
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-CHECK-GO--CHECK",
@@ -48269,37 +48349,37 @@
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--OPTIONS",
           "path": "cmd/engquint/check.go",
-          "line": 122
+          "line": 177
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PARSECHECKFLAGS",
           "path": "cmd/engquint/check.go",
-          "line": 96
+          "line": 150
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PRINTCHECKED",
           "path": "cmd/engquint/check.go",
-          "line": 154
+          "line": 209
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PRINTCLEARED",
           "path": "cmd/engquint/check.go",
-          "line": 179
+          "line": 234
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PRINTREPORT",
           "path": "cmd/engquint/check.go",
-          "line": 134
+          "line": 189
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--REGISTER",
           "path": "cmd/engquint/check.go",
-          "line": 74
+          "line": 75
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--RUNCHECK",
           "path": "cmd/engquint/check.go",
-          "line": 27
+          "line": 28
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-FORMAL-EVIDENCE-GO--FORMALUNREADABLEDIAGNOSTIC",
@@ -48587,27 +48667,27 @@
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--OPTIONS",
           "path": "cmd/engquint/check.go",
-          "line": 122
+          "line": 177
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PARSECHECKFLAGS",
           "path": "cmd/engquint/check.go",
-          "line": 96
+          "line": 150
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--PRINTCLEARED",
           "path": "cmd/engquint/check.go",
-          "line": 179
+          "line": 234
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--REGISTER",
           "path": "cmd/engquint/check.go",
-          "line": 74
+          "line": 75
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-CHECK-GO--RUNCHECK",
           "path": "cmd/engquint/check.go",
-          "line": 27
+          "line": 28
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-FORMAL-EVIDENCE-GO--FORMALUNREADABLEDIAGNOSTIC",
@@ -49513,47 +49593,47 @@
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--GATEMODEL",
           "path": "cmd/engquint/main.go",
-          "line": 168
+          "line": 183
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--PARSEGENERATEFLAGS",
           "path": "cmd/engquint/main.go",
-          "line": 135
+          "line": 149
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--REMOVESTALE",
           "path": "cmd/engquint/main.go",
-          "line": 268
+          "line": 283
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--REMOVESTALEREPORT",
           "path": "cmd/engquint/main.go",
-          "line": 227
+          "line": 242
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--RUNGENERATE",
           "path": "cmd/engquint/main.go",
-          "line": 92
+          "line": 93
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--STALEMODULE",
           "path": "cmd/engquint/main.go",
-          "line": 297
+          "line": 312
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--WRITEFILES",
           "path": "cmd/engquint/main.go",
-          "line": 202
+          "line": 217
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--WRITEIFCHANGED",
           "path": "cmd/engquint/main.go",
-          "line": 251
+          "line": 266
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--WRITEMODULES",
           "path": "cmd/engquint/main.go",
-          "line": 191
+          "line": 206
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-CHECK-RESULTS-GO--COMPAREWITHCOMMITTED",
@@ -50384,12 +50464,12 @@
         {
           "symbol": "CODE-INTERNAL-HEALTH-REPORT-GO--SYNTAXDIAGNOSTIC",
           "path": "internal/health/report.go",
-          "line": 251
+          "line": 252
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-REPORT-GO--SYNTAXDIAGNOSTICS",
           "path": "internal/health/report.go",
-          "line": 207
+          "line": 208
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-SCAN-SCAN-GO--ADDFILE",
@@ -50505,17 +50585,17 @@
         {
           "symbol": "CODE-INTERNAL-HEALTH-REPORT-GO--BUILDREPORT",
           "path": "internal/health/report.go",
-          "line": 145
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-REPORT-GO--FILEREPORTS",
           "path": "internal/health/report.go",
-          "line": 183
+          "line": 184
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-REPORT-GO--NEWREPORT",
           "path": "internal/health/report.go",
-          "line": 167
+          "line": 168
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-SCAN-SCAN-GO--SCAN",
@@ -50623,7 +50703,7 @@
         {
           "symbol": "CODE-INTERNAL-HEALTH-REPORT-GO--BUILDREPORT",
           "path": "internal/health/report.go",
-          "line": 145
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-ROLLUP-GO--ADD",
@@ -51202,7 +51282,7 @@
         {
           "symbol": "CODE-INTERNAL-HEALTH-REPORT-GO--BUILDREPORT",
           "path": "internal/health/report.go",
-          "line": 145
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-SCAN-CHECK-GO--CHECKENGINE",
@@ -51436,22 +51516,22 @@
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--FAILURELINES",
           "path": "cmd/enghealth/check.go",
-          "line": 215
+          "line": 248
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--FAILURESECTION",
           "path": "cmd/enghealth/check.go",
-          "line": 360
+          "line": 393
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--FAILURESUMMARY",
           "path": "cmd/enghealth/check.go",
-          "line": 141
+          "line": 174
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--POLICYERRORS",
           "path": "cmd/enghealth/check.go",
-          "line": 183
+          "line": 216
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-TEXT-GO--FINDINGLEVEL",
@@ -51846,52 +51926,52 @@
         {
           "symbol": "CODE-INTERNAL-HEALTH-REPORT-GO--ADD",
           "path": "internal/health/report.go",
-          "line": 306
+          "line": 307
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-REPORT-GO--ADDFILE",
           "path": "internal/health/report.go",
-          "line": 295
+          "line": 296
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-REPORT-GO--BUILDREPORT",
           "path": "internal/health/report.go",
-          "line": 145
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-REPORT-GO--LEVELOF",
           "path": "internal/health/report.go",
-          "line": 132
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-REPORT-GO--NEWREPORT",
           "path": "internal/health/report.go",
-          "line": 167
+          "line": 168
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-REPORT-GO--STALEDIAGNOSTICS",
           "path": "internal/health/report.go",
-          "line": 220
+          "line": 221
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-REPORT-GO--SUMMARIZE",
           "path": "internal/health/report.go",
-          "line": 269
+          "line": 270
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-REPORT-GO--SYNTAXDIAGNOSTIC",
           "path": "internal/health/report.go",
-          "line": 251
+          "line": 252
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-REPORT-GO--SYNTAXDIAGNOSTICS",
           "path": "internal/health/report.go",
-          "line": 207
+          "line": 208
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-REPORT-GO--UNUSEDWAIVERDIAGNOSTICS",
           "path": "internal/health/report.go",
-          "line": 235
+          "line": 236
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-SCAN-CHECK-GO--BASELIFECYCLE",
@@ -52042,37 +52122,37 @@
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--CHECKVERDICT",
           "path": "cmd/enghealth/check.go",
-          "line": 126
+          "line": 159
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--FAILURELINES",
           "path": "cmd/enghealth/check.go",
-          "line": 215
+          "line": 248
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--FAILURESECTION",
           "path": "cmd/enghealth/check.go",
-          "line": 360
+          "line": 393
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--FAILURESUMMARY",
           "path": "cmd/enghealth/check.go",
-          "line": 141
+          "line": 174
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--REGRESSIONLINES",
           "path": "cmd/enghealth/check.go",
-          "line": 262
+          "line": 295
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--RUNCHECK",
           "path": "cmd/enghealth/check.go",
-          "line": 99
+          "line": 132
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--SKIPPEDERRORS",
           "path": "cmd/enghealth/check.go",
-          "line": 162
+          "line": 195
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-CHECK-GO--ANALYZE",
@@ -52786,42 +52866,42 @@
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--RENDERCHECK",
           "path": "cmd/enghealth/check.go",
-          "line": 77
+          "line": 110
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-MAIN-GO--FINISHSCAN",
           "path": "cmd/enghealth/main.go",
-          "line": 221
+          "line": 253
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-MAIN-GO--IMPORTEDREPORT",
           "path": "cmd/enghealth/main.go",
-          "line": 197
+          "line": 229
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-MAIN-GO--IMPORTREPORT",
           "path": "cmd/enghealth/main.go",
-          "line": 260
+          "line": 292
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-MAIN-GO--PARSESCANARGS",
           "path": "cmd/enghealth/main.go",
-          "line": 117
+          "line": 153
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-MAIN-GO--RENDERSCAN",
           "path": "cmd/enghealth/main.go",
-          "line": 245
+          "line": 277
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-MAIN-GO--REPORT",
           "path": "cmd/enghealth/main.go",
-          "line": 174
+          "line": 206
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-MAIN-GO--RUNSCAN",
           "path": "cmd/enghealth/main.go",
-          "line": 93
+          "line": 94
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-CHECK-GO--APPENDFLOORRESULTS",
@@ -52986,17 +53066,17 @@
         {
           "symbol": "CODE-INTERNAL-HEALTH-REPORT-GO--BUILDREPORT",
           "path": "internal/health/report.go",
-          "line": 145
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-REPORT-GO--ENCODE",
           "path": "internal/health/report.go",
-          "line": 323
+          "line": 324
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-REPORT-GO--ENCODEJSON",
           "path": "internal/health/report.go",
-          "line": 330
+          "line": 331
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-SARIF-GO--ADD",
@@ -53092,6 +53172,11 @@
           "symbol": "CODE-INTERNAL-HEALTH-SCHEMA-GO--VALIDATEREPORTJSON",
           "path": "internal/health/schema.go",
           "line": 57
+        },
+        {
+          "symbol": "CODE-INTERNAL-REFERENCE-REFERENCE-GO--SCHEMA",
+          "path": "internal/reference/reference.go",
+          "line": 139
         }
       ],
       "verifications": [
@@ -53103,6 +53188,7 @@
         "VER-INF-TEST-HARDENING_TEST-D353C6",
         "VER-INF-TEST-IMPORT_TEST-280BD9",
         "VER-INF-TEST-MAIN_TEST-7EC1C0",
+        "VER-INF-TEST-REFERENCE_TEST-728B51",
         "VER-INF-TEST-REPORT_TEST-3EF4FF",
         "VER-INF-TEST-SARIF_TEST-680DA5",
         "VER-INF-TEST-SCHEMA_TEST-D503E6",
@@ -53216,162 +53302,162 @@
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--CHANGEDFILESTEXT",
           "path": "cmd/enghealth/check.go",
-          "line": 274
+          "line": 307
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--CHECKVERDICT",
           "path": "cmd/enghealth/check.go",
-          "line": 126
+          "line": 159
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--FAILURELINES",
           "path": "cmd/enghealth/check.go",
-          "line": 215
+          "line": 248
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--FAILURESECTION",
           "path": "cmd/enghealth/check.go",
-          "line": 360
+          "line": 393
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--FAILURESUMMARY",
           "path": "cmd/enghealth/check.go",
-          "line": 141
+          "line": 174
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--FINDINGKINDS",
           "path": "cmd/enghealth/check.go",
-          "line": 289
+          "line": 322
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--PARSECHECKARGS",
           "path": "cmd/enghealth/check.go",
-          "line": 25
+          "line": 61
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--POLICYERRORS",
           "path": "cmd/enghealth/check.go",
-          "line": 183
+          "line": 216
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--REGRESSIONLINES",
           "path": "cmd/enghealth/check.go",
-          "line": 262
+          "line": 295
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--REGRESSIONSECTION",
           "path": "cmd/enghealth/check.go",
-          "line": 349
+          "line": 382
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--RENDERCHECK",
           "path": "cmd/enghealth/check.go",
-          "line": 77
+          "line": 110
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--RENDERCHECKTEXT",
           "path": "cmd/enghealth/check.go",
-          "line": 325
+          "line": 358
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--RUNCHECK",
           "path": "cmd/enghealth/check.go",
-          "line": 99
+          "line": 132
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--SCORETEXT",
           "path": "cmd/enghealth/check.go",
-          "line": 251
+          "line": 284
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--SHORTREV",
           "path": "cmd/enghealth/check.go",
-          "line": 241
+          "line": 274
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--SKIPPEDERRORS",
           "path": "cmd/enghealth/check.go",
-          "line": 162
+          "line": 195
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--VALIDATE",
           "path": "cmd/enghealth/check.go",
-          "line": 58
+          "line": 91
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--VERDICTTEXT",
           "path": "cmd/enghealth/check.go",
-          "line": 309
+          "line": 342
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--WRITEOUTPUT",
           "path": "cmd/enghealth/check.go",
-          "line": 230
+          "line": 263
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-MAIN-GO--FINISHSCAN",
           "path": "cmd/enghealth/main.go",
-          "line": 221
+          "line": 253
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-MAIN-GO--IMPORTEDREPORT",
           "path": "cmd/enghealth/main.go",
-          "line": 197
+          "line": 229
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-MAIN-GO--IMPORTREPORT",
           "path": "cmd/enghealth/main.go",
-          "line": 260
+          "line": 292
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-MAIN-GO--MAIN",
           "path": "cmd/enghealth/main.go",
-          "line": 42
+          "line": 43
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-MAIN-GO--PARSESCANARGS",
           "path": "cmd/enghealth/main.go",
-          "line": 117
+          "line": 153
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-MAIN-GO--RENDERSCAN",
           "path": "cmd/enghealth/main.go",
-          "line": 245
+          "line": 277
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-MAIN-GO--REPORT",
           "path": "cmd/enghealth/main.go",
-          "line": 174
+          "line": 206
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-MAIN-GO--RUN",
           "path": "cmd/enghealth/main.go",
-          "line": 50
+          "line": 51
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-MAIN-GO--RUNSCAN",
           "path": "cmd/enghealth/main.go",
-          "line": 93
+          "line": 94
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-MAIN-GO--TIERNAME",
           "path": "cmd/enghealth/main.go",
-          "line": 279
+          "line": 311
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-MAIN-GO--USAGE",
           "path": "cmd/enghealth/main.go",
-          "line": 72
+          "line": 73
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-MAIN-GO--VALIDATE",
           "path": "cmd/enghealth/main.go",
-          "line": 158
+          "line": 190
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-MAIN-GO--VALIDFORMAT",
           "path": "cmd/enghealth/main.go",
-          "line": 151
+          "line": 183
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-SAFE-GO--CHECKATOMICTARGET",
@@ -53567,6 +53653,7 @@
         "VER-INF-TEST-CHECK_TEST-E247CD",
         "VER-INF-TEST-FLOOR_TEST-76F951",
         "VER-INF-TEST-HARDENING_TEST-D353C6",
+        "VER-INF-TEST-HELP_TEST-ED9C90",
         "VER-INF-TEST-MAIN_TEST-7EC1C0",
         "VER-INF-TEST-MODELPOLICY_TEST-157120",
         "VER-INF-TEST-POLICY_TEST-A3CC9E",
@@ -53770,32 +53857,32 @@
         {
           "symbol": "CODE-INTERNAL-HEALTH-REPORT-GO--BUILDREPORT",
           "path": "internal/health/report.go",
-          "line": 145
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-REPORT-GO--ENCODE",
           "path": "internal/health/report.go",
-          "line": 323
+          "line": 324
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-REPORT-GO--ENCODEJSON",
           "path": "internal/health/report.go",
-          "line": 330
+          "line": 331
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-REPORT-GO--NEWREPORT",
           "path": "internal/health/report.go",
-          "line": 167
+          "line": 168
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-REPORT-GO--STALEDIAGNOSTICS",
           "path": "internal/health/report.go",
-          "line": 220
+          "line": 221
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-REPORT-GO--UNUSEDWAIVERDIAGNOSTICS",
           "path": "internal/health/report.go",
-          "line": 235
+          "line": 236
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-SARIF-GO--FINDINGFINGERPRINT",
@@ -54563,132 +54650,132 @@
         {
           "symbol": "CODE-CMD-ENGAIR-MAIN-GO--EXITONFAILURE",
           "path": "cmd/engair/main.go",
-          "line": 44
+          "line": 57
         },
         {
           "symbol": "CODE-CMD-ENGAIR-MAIN-GO--MAIN",
           "path": "cmd/engair/main.go",
-          "line": 20
+          "line": 32
         },
         {
           "symbol": "CODE-CMD-ENGAIR-MAIN-GO--REPORTGENERATEERROR",
           "path": "cmd/engair/main.go",
-          "line": 73
+          "line": 86
         },
         {
           "symbol": "CODE-CMD-ENGAIR-MAIN-GO--VALIDATEMODEL",
           "path": "cmd/engair/main.go",
-          "line": 56
+          "line": 69
         },
         {
           "symbol": "CODE-CMD-ENGAIR-MAIN-GO--WRITEOUTPUTS",
           "path": "cmd/engair/main.go",
-          "line": 88
+          "line": 101
         },
         {
           "symbol": "CODE-CMD-ENGLOBSTER-MAIN-GO--ANYBLANK",
           "path": "cmd/englobster/main.go",
-          "line": 75
+          "line": 102
         },
         {
           "symbol": "CODE-CMD-ENGLOBSTER-MAIN-GO--GATEEXIT",
           "path": "cmd/englobster/main.go",
-          "line": 89
+          "line": 116
         },
         {
           "symbol": "CODE-CMD-ENGLOBSTER-MAIN-GO--RUN",
           "path": "cmd/englobster/main.go",
-          "line": 30
+          "line": 44
         },
         {
           "symbol": "CODE-CMD-ENGLOBSTER-MAIN-GO--SKIPINAPPLICABLE",
           "path": "cmd/englobster/main.go",
-          "line": 106
+          "line": 133
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--GATEMODEL",
           "path": "cmd/engquint/main.go",
-          "line": 168
+          "line": 183
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--PARSEGENERATEFLAGS",
           "path": "cmd/engquint/main.go",
-          "line": 135
+          "line": 149
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--REMOVESTALEREPORT",
           "path": "cmd/engquint/main.go",
-          "line": 227
+          "line": 242
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--RUNGENERATE",
           "path": "cmd/engquint/main.go",
-          "line": 92
+          "line": 93
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--WRITEFILES",
           "path": "cmd/engquint/main.go",
-          "line": 202
+          "line": 217
         },
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--WRITEMODULES",
           "path": "cmd/engquint/main.go",
-          "line": 191
+          "line": 206
         },
         {
           "symbol": "CODE-CMD-ENGSYSML-MAIN-GO--PRINTDIAGNOSTICS",
           "path": "cmd/engsysml/main.go",
-          "line": 212
+          "line": 249
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EMITMATRIX",
           "path": "cmd/engtrace/main.go",
-          "line": 152
+          "line": 165
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--ENCODEMATRIX",
           "path": "cmd/engtrace/main.go",
-          "line": 131
+          "line": 144
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EXITONCODE",
           "path": "cmd/engtrace/main.go",
-          "line": 95
+          "line": 108
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EXITONFAILURE",
           "path": "cmd/engtrace/main.go",
-          "line": 85
+          "line": 98
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--GATEMODEL",
           "path": "cmd/engtrace/main.go",
-          "line": 107
+          "line": 120
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--MAIN",
           "path": "cmd/engtrace/main.go",
-          "line": 21
+          "line": 34
         },
         {
           "symbol": "CODE-CMD-ENGTRLC-MAIN-GO--ANYBLANK",
           "path": "cmd/engtrlc/main.go",
-          "line": 70
+          "line": 95
         },
         {
           "symbol": "CODE-CMD-ENGTRLC-MAIN-GO--GATEEXIT",
           "path": "cmd/engtrlc/main.go",
-          "line": 84
+          "line": 109
         },
         {
           "symbol": "CODE-CMD-ENGTRLC-MAIN-GO--RUN",
           "path": "cmd/engtrlc/main.go",
-          "line": 28
+          "line": 40
         },
         {
           "symbol": "CODE-CMD-ENGTRLC-MAIN-GO--WRITETRLC",
           "path": "cmd/engtrlc/main.go",
-          "line": 102
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-VALIDATION-GO--VALIDATECOMPOSED",
@@ -55573,14 +55660,19 @@
       ],
       "code": [
         {
+          "symbol": "CODE-INTERNAL-CLIFLAGS-USAGE-GO--USAGE",
+          "path": "internal/cliflags/usage.go",
+          "line": 16
+        },
+        {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--CANONICALARGFOR",
           "path": "internal/mcp/server.go",
-          "line": 979
+          "line": 991
         },
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--UNEXPECTEDARGUMENTERROR",
           "path": "internal/mcp/server.go",
-          "line": 1011
+          "line": 1023
         }
       ],
       "verifications": [
@@ -55590,7 +55682,8 @@
         "VER-INF-TEST-LIFECYCLE_GATE_TEST-B1F21D",
         "VER-INF-TEST-METAMODEL_INSTANCE_TEST-B31CD0",
         "VER-INF-TEST-SERVER_TEST-79BF84",
-        "VER-INF-TEST-TRACE_MATRIX_TEST-315E77"
+        "VER-INF-TEST-TRACE_MATRIX_TEST-315E77",
+        "VER-INF-TEST-USAGE_TEST-14C55A"
       ],
       "result": "not-run",
       "status": "implemented",
@@ -56254,22 +56347,22 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-MODELDIFF-GO--PRINTENTITYDIFF",
           "path": "internal/engws/modeldiff.go",
-          "line": 32
+          "line": 33
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-MODELDIFF-GO--PRINTMODELDIFF",
           "path": "internal/engws/modeldiff.go",
-          "line": 16
+          "line": 17
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-MODELDIFF-GO--RUNMODELDIFF",
           "path": "internal/engws/modeldiff.go",
-          "line": 58
+          "line": 59
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-MODELDIFF-GO--RUNMODELDIFFCOMMAND",
           "path": "internal/engws/modeldiff.go",
-          "line": 76
+          "line": 77
         },
         {
           "symbol": "CODE-INTERNAL-GITMODEL-GITEXEC-GO--OUTPUT",
@@ -56441,17 +56534,17 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-MODELDIFF-GO--PRINTTRACEDELTA",
           "path": "internal/engws/modeldiff.go",
-          "line": 47
+          "line": 48
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-MODELDIFF-GO--RUNMODELDIFF",
           "path": "internal/engws/modeldiff.go",
-          "line": 58
+          "line": 59
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-MODELDIFF-GO--RUNMODELDIFFCOMMAND",
           "path": "internal/engws/modeldiff.go",
-          "line": 76
+          "line": 77
         },
         {
           "symbol": "CODE-INTERNAL-GITMODEL-GITMODEL-GO--CHECKOUTATREF",
@@ -57341,7 +57434,7 @@
         {
           "symbol": "CODE-INTERNAL-HEALTH-REPORT-GO--BUILDREPORT",
           "path": "internal/health/report.go",
-          "line": 145
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-SCAN-SCAN-GO--SCAN",
@@ -57378,17 +57471,17 @@
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--FLOORERRORS",
           "path": "cmd/enghealth/check.go",
-          "line": 173
+          "line": 206
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--FLOORLINES",
           "path": "cmd/enghealth/check.go",
-          "line": 193
+          "line": 226
         },
         {
           "symbol": "CODE-CMD-ENGHEALTH-CHECK-GO--FLOORSECTION",
           "path": "cmd/enghealth/check.go",
-          "line": 205
+          "line": 238
         },
         {
           "symbol": "CODE-INTERNAL-HEALTH-CHECK-GO--APPENDFLOORRESULTS",
@@ -57458,7 +57551,7 @@
         {
           "symbol": "CODE-CMD-ENGHEALTH-MAIN-GO--FINISHSCAN",
           "path": "cmd/enghealth/main.go",
-          "line": 221
+          "line": 253
         }
       ],
       "verifications": [
@@ -57997,7 +58090,7 @@
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--REQUIREMENTFILES",
           "path": "internal/mcp/server.go",
-          "line": 339
+          "line": 351
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-DOCUMENTS-GO--ENTITYFILE",
@@ -58118,12 +58211,12 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-NORMALIZE-GO--CANONICALMODELATREF",
           "path": "internal/engws/normalize.go",
-          "line": 120
+          "line": 125
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-NORMALIZE-GO--OTHERCANONICALMODEL",
           "path": "internal/engws/normalize.go",
-          "line": 105
+          "line": 110
         },
         {
           "symbol": "CODE-INTERNAL-GITMODEL-GITMODEL-GO--DOCUMENTSATREF",
@@ -58219,32 +58312,32 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-NORMALIZE-GO--CANONICALMODELATREF",
           "path": "internal/engws/normalize.go",
-          "line": 120
+          "line": 125
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-NORMALIZE-GO--COMPARECANONICAL",
           "path": "internal/engws/normalize.go",
-          "line": 145
+          "line": 150
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-NORMALIZE-GO--OTHERCANONICALMODEL",
           "path": "internal/engws/normalize.go",
-          "line": 105
+          "line": 110
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-NORMALIZE-GO--PARSENORMALIZEARGS",
           "path": "internal/engws/normalize.go",
-          "line": 55
+          "line": 60
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-NORMALIZE-GO--RUNNORMALIZE",
           "path": "internal/engws/normalize.go",
-          "line": 77
+          "line": 82
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-NORMALIZE-GO--RUNNORMALIZECOMMAND",
           "path": "internal/engws/normalize.go",
-          "line": 39
+          "line": 40
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-DOCUMENTS-GO--SETPATTERNS",
@@ -58367,27 +58460,27 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--APPLYMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 134
+          "line": 169
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--APPLYTIERPOLICYWITH",
           "path": "internal/validate/rollout.go",
-          "line": 178
+          "line": 213
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--ROLLOUTINDEX",
           "path": "internal/validate/rollout.go",
-          "line": 79
+          "line": 114
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--RULEROLLOUTS",
           "path": "internal/validate/rollout.go",
-          "line": 70
+          "line": 105
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--WITHROLLOUTMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 101
+          "line": 136
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLY",
@@ -58516,27 +58609,27 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--APPLYMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 134
+          "line": 169
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--APPLYTIERPOLICYWITH",
           "path": "internal/validate/rollout.go",
-          "line": 178
+          "line": 213
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--ENFORCENEWHINT",
           "path": "internal/validate/rollout.go",
-          "line": 152
+          "line": 187
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--WITHENFORCENEWHINT",
           "path": "internal/validate/rollout.go",
-          "line": 163
+          "line": 198
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--WITHROLLOUTMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 101
+          "line": 136
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYDEFER",
@@ -59735,12 +59828,12 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--DEFERSINBUNDLE",
           "path": "internal/validate/rollout.go",
-          "line": 122
+          "line": 157
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--WITHROLLOUTMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 101
+          "line": 136
         }
       ],
       "verifications": [
@@ -59788,12 +59881,12 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTPLANNOTES",
           "path": "internal/engws/cli.go",
-          "line": 568
+          "line": 641
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--UNCHECKEDNOTE",
           "path": "internal/engws/cli.go",
-          "line": 585
+          "line": 658
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-PLAN-GO--UNCHECKED",
@@ -60048,7 +60141,7 @@
         {
           "symbol": "CODE-INTERNAL-MCP-SERVER-GO--TESTSANDPROOFSFORREQUIREMENT",
           "path": "internal/mcp/server.go",
-          "line": 571
+          "line": 583
         },
         {
           "symbol": "CODE-INTERNAL-TRACE-PROOF-EVIDENCE-GO--LINKEDSTATUS",
@@ -60159,87 +60252,87 @@
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--ADD",
           "path": "cmd/engkani/main.go",
-          "line": 348
+          "line": 369
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--COMPLETE",
           "path": "cmd/engkani/main.go",
-          "line": 133
+          "line": 154
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--MAIN",
           "path": "cmd/engkani/main.go",
-          "line": 53
+          "line": 54
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--NEWRECORDING",
           "path": "cmd/engkani/main.go",
-          "line": 210
+          "line": 231
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--NOTEROW",
           "path": "cmd/engkani/main.go",
-          "line": 179
+          "line": 200
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--PARSE",
           "path": "cmd/engkani/main.go",
-          "line": 256
+          "line": 277
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--PARSERECORDFLAGS",
           "path": "cmd/engkani/main.go",
-          "line": 109
+          "line": 129
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--RELTOMODEL",
           "path": "cmd/engkani/main.go",
-          "line": 242
+          "line": 263
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--REPORT",
           "path": "cmd/engkani/main.go",
-          "line": 164
+          "line": 185
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--RESULTSREL",
           "path": "cmd/engkani/main.go",
-          "line": 252
+          "line": 273
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--ROWS",
           "path": "cmd/engkani/main.go",
-          "line": 273
+          "line": 294
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--RUN",
           "path": "cmd/engkani/main.go",
-          "line": 60
+          "line": 61
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--RUNRECORD",
           "path": "cmd/engkani/main.go",
-          "line": 141
+          "line": 162
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--SKIPDIR",
           "path": "cmd/engkani/main.go",
-          "line": 333
+          "line": 354
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--USAGE",
           "path": "cmd/engkani/main.go",
-          "line": 81
+          "line": 82
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--WALK",
           "path": "cmd/engkani/main.go",
-          "line": 316
+          "line": 337
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--WRITE",
           "path": "cmd/engkani/main.go",
-          "line": 298
+          "line": 319
         },
         {
           "symbol": "CODE-INTERNAL-KANI-CRATE-GO--CRATESOURCES",
@@ -60338,6 +60431,7 @@
         }
       ],
       "verifications": [
+        "VER-INF-TEST-HELP_TEST-F7E539",
         "VER-INF-TEST-KANI_TEST-80D59A",
         "VER-INF-TEST-MAIN_TEST-75D748"
       ],
@@ -61839,7 +61933,7 @@
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--LOAD",
           "path": "cmd/engprocess/main.go",
-          "line": 114
+          "line": 162
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--HASCOMPOSITION",
@@ -62126,22 +62220,22 @@
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--RUN",
           "path": "cmd/engprocess/main.go",
-          "line": 69
+          "line": 103
         },
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--RUNCOVERAGE",
           "path": "cmd/engprocess/main.go",
-          "line": 157
+          "line": 205
         },
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--SET",
           "path": "cmd/engprocess/main.go",
-          "line": 46
+          "line": 80
         },
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--STRING",
           "path": "cmd/engprocess/main.go",
-          "line": 42
+          "line": 76
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-PROCESS-GO--APPLIES",
@@ -62302,37 +62396,42 @@
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--EXITOF",
           "path": "cmd/engprocess/main.go",
-          "line": 131
+          "line": 179
+        },
+        {
+          "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--HELPCODE",
+          "path": "cmd/engprocess/main.go",
+          "line": 122
         },
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--LOAD",
           "path": "cmd/engprocess/main.go",
-          "line": 114
+          "line": 162
         },
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--MAIN",
           "path": "cmd/engprocess/main.go",
-          "line": 33
+          "line": 67
         },
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--PARSE",
           "path": "cmd/engprocess/main.go",
-          "line": 84
+          "line": 131
         },
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--RUN",
           "path": "cmd/engprocess/main.go",
-          "line": 69
+          "line": 103
         },
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--RUNEXPORT",
           "path": "cmd/engprocess/main.go",
-          "line": 141
+          "line": 189
         },
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--WRITE",
           "path": "cmd/engprocess/main.go",
-          "line": 247
+          "line": 295
         },
         {
           "symbol": "CODE-INTERNAL-PROCESS-BUILD-GO--BINDSTEPS",
@@ -62561,6 +62660,7 @@
         }
       ],
       "verifications": [
+        "VER-INF-TEST-HELP_TEST-B91BC0",
         "VER-INF-TEST-MAIN_TEST-6315DA",
         "VER-INF-TEST-PROCESS_TEST-763339"
       ],
@@ -62602,17 +62702,17 @@
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--REVISIONS",
           "path": "cmd/engprocess/main.go",
-          "line": 233
+          "line": 281
         },
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--RUN",
           "path": "cmd/engprocess/main.go",
-          "line": 69
+          "line": 103
         },
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--RUNVERSIONS",
           "path": "cmd/engprocess/main.go",
-          "line": 210
+          "line": 258
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-RELEASECHECK-GO--CHECKFLOWVERSIONS",
@@ -62768,17 +62868,17 @@
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--RUN",
           "path": "cmd/engprocess/main.go",
-          "line": 69
+          "line": 103
         },
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--RUNGEMARA",
           "path": "cmd/engprocess/main.go",
-          "line": 174
+          "line": 222
         },
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--WRITEDOCUMENTS",
           "path": "cmd/engprocess/main.go",
-          "line": 194
+          "line": 242
         },
         {
           "symbol": "CODE-INTERNAL-PROCESS-GEMARA-GO--CLAUSEID",
@@ -63314,7 +63414,7 @@
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--PRINTREQUIREMENTCHECKS",
           "path": "cmd/engquint/main.go",
-          "line": 116
+          "line": 117
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--CONTAINS",
@@ -63927,7 +64027,7 @@
         {
           "symbol": "CODE-CMD-ENGQUINT-MAIN-GO--PRINTREQUIREMENTCHECKS",
           "path": "cmd/engquint/main.go",
-          "line": 116
+          "line": 117
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-KINDS-GO--CHECKKINDS",
@@ -64004,6 +64104,890 @@
       "parents": [
         "CAP-EMG-FORMAL-BEHAVIOR"
       ]
+    },
+    {
+      "id": "REQ-EMG-292",
+      "text": "When generation run is requested, the engineering model go shall generate the data model diagrams of the README, the data model reference from the canonical CUE schema and the engine reference from the engine code.",
+      "units": [
+        "EVT-GENERATION-RUN-REQUESTED",
+        "FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS",
+        "FU-ASCIIDOC-GENERATOR"
+      ],
+      "code": [
+        {
+          "symbol": "CODE-CMD-ENGDATAMODEL-MAIN-GO--MAIN",
+          "path": "cmd/engdatamodel/main.go",
+          "line": 28
+        },
+        {
+          "symbol": "CODE-CMD-ENGDATAMODEL-MAIN-GO--RUN",
+          "path": "cmd/engdatamodel/main.go",
+          "line": 42
+        },
+        {
+          "symbol": "CODE-CMD-ENGREFERENCE-MAIN-GO--GENERATE",
+          "path": "cmd/engreference/main.go",
+          "line": 88
+        },
+        {
+          "symbol": "CODE-CMD-ENGREFERENCE-MAIN-GO--MAIN",
+          "path": "cmd/engreference/main.go",
+          "line": 32
+        },
+        {
+          "symbol": "CODE-CMD-ENGREFERENCE-MAIN-GO--RUN",
+          "path": "cmd/engreference/main.go",
+          "line": 47
+        },
+        {
+          "symbol": "CODE-CMD-ENGREFERENCE-MAIN-GO--STALE",
+          "path": "cmd/engreference/main.go",
+          "line": 74
+        },
+        {
+          "symbol": "CODE-CMD-ENGREFERENCE-MAIN-GO--TOOLS",
+          "path": "cmd/engreference/main.go",
+          "line": 112
+        },
+        {
+          "symbol": "CODE-CMD-ENGREFERENCE-MAIN-GO--WRITE",
+          "path": "cmd/engreference/main.go",
+          "line": 63
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-CATEGORIES-GO--CATEGORIES",
+          "path": "internal/datamodel/categories.go",
+          "line": 64
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-CATEGORIES-GO--CATEGORYDIAGRAM",
+          "path": "internal/datamodel/categories.go",
+          "line": 100
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-CATEGORIES-GO--CATEGORYKEY",
+          "path": "internal/datamodel/categories.go",
+          "line": 17
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-CATEGORIES-GO--CATEGORYLINKNAME",
+          "path": "internal/datamodel/categories.go",
+          "line": 33
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-CATEGORIES-GO--CATEGORYLINKS",
+          "path": "internal/datamodel/categories.go",
+          "line": 43
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-CATEGORIES-GO--CATEGORYPAIR",
+          "path": "internal/datamodel/categories.go",
+          "line": 22
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-CATEGORIES-GO--HASKINDS",
+          "path": "internal/datamodel/categories.go",
+          "line": 82
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-CATEGORIES-GO--MAINLINKS",
+          "path": "internal/datamodel/categories.go",
+          "line": 89
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--ADDCONTAINMENT",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 336
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--ADDDERIVEDEDGE",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 447
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--ADDDERIVEDEDGES",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 432
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--ADDDERIVEDNODES",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 303
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--ADDDOCUMENTNODES",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 249
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--ADDNODE",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 229
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--ADDREFERENCE",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 375
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--ADDREFERENCES",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 366
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--ADDSCHEMANODE",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 197
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--ADDSCHEMANODES",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 181
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--ATDOCUMENTTOP",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 280
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--BUILD",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 82
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--CHECKKINDENTRY",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 473
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--CHECKTABLES",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 459
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--CLASSIFY",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 113
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--CONTAINMENT",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 347
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--CONTAINS",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 491
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--DESCENDINTO",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 105
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--DOCUMENTCONTAINMENT",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 268
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--DOCUMENTFAMILYSPEC",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 129
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--DOCUMENTKEY",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 294
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--FIELDOWNER",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 399
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--HASPICTURE",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 239
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--HUMANIZE",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 140
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--KNOWNEND",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 391
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--NEWBUILDER",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 165
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--NODE",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 73
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--NODEOF",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 318
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--NODEPREFIX",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 219
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--PROBLEM",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 175
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--REFSTYLE",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 419
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--SAMEFIELDS",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 485
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--SHAPEWHERE",
+          "path": "internal/datamodel/datamodel.go",
+          "line": 211
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DERIVED-GO--DOCKEY",
+          "path": "internal/datamodel/derived.go",
+          "line": 27
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DERIVED-GO--REQUIREMENTKINDKEY",
+          "path": "internal/datamodel/derived.go",
+          "line": 95
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--BEGINMARKER",
+          "path": "internal/datamodel/docs.go",
+          "line": 30
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--CHECKTEXT",
+          "path": "internal/datamodel/docs.go",
+          "line": 222
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--ENDMARKER",
+          "path": "internal/datamodel/docs.go",
+          "line": 34
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--FIELDDOCROWS",
+          "path": "internal/datamodel/docs.go",
+          "line": 136
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--FULL",
+          "path": "internal/datamodel/docs.go",
+          "line": 237
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--GENERATE",
+          "path": "internal/datamodel/docs.go",
+          "line": 252
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--PREFIXCELL",
+          "path": "internal/datamodel/docs.go",
+          "line": 166
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--REFERENCE",
+          "path": "internal/datamodel/docs.go",
+          "line": 75
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--REFERENCEFAMILY",
+          "path": "internal/datamodel/docs.go",
+          "line": 92
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--REFERENCELINES",
+          "path": "internal/datamodel/docs.go",
+          "line": 190
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--REFERENCESCELL",
+          "path": "internal/datamodel/docs.go",
+          "line": 176
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--SPLICEREADME",
+          "path": "internal/datamodel/docs.go",
+          "line": 40
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--STALE",
+          "path": "internal/datamodel/docs.go",
+          "line": 271
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--STRAYBLOCKS",
+          "path": "internal/datamodel/docs.go",
+          "line": 61
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--TARGETLABEL",
+          "path": "internal/datamodel/docs.go",
+          "line": 213
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--WHERECELL",
+          "path": "internal/datamodel/docs.go",
+          "line": 149
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--WRITE",
+          "path": "internal/datamodel/docs.go",
+          "line": 290
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--WRITEFAMILYDOCS",
+          "path": "internal/datamodel/docs.go",
+          "line": 108
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--WRITEKINDDOCS",
+          "path": "internal/datamodel/docs.go",
+          "line": 119
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-FAMILIES-GO--NODE",
+          "path": "internal/datamodel/families.go",
+          "line": 100
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-FAMILIES-GO--SAME",
+          "path": "internal/datamodel/families.go",
+          "line": 113
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-FAMILIES-GO--WITHENUM",
+          "path": "internal/datamodel/families.go",
+          "line": 106
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--ADDEDGE",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 125
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--ADDEDGESWHERE",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 166
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--ADDNODE",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 113
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--APPENDNEW",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 601
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--APPENDWORD",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 441
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--BETWEENKINDS",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 247
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--BLOCKS",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 21
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--CLASS",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 329
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--COMPONENTS",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 559
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--DETAILLINE",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 473
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--DRAWSINPICTURE",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 179
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--DRAWSLOCAL",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 199
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--EDGEDECL",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 526
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--ENUMLINE",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 404
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--FAMILYOF",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 253
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--FAMILYTITLE",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 515
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--FENCE",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 66
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--FOREIGNKIND",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 230
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--FULL",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 238
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--HELD",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 209
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--HIDDENEND",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 192
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--IDLINE",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 384
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--KEYSWHERE",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 154
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--LASTSEGMENT",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 508
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--LINKPAIRS",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 610
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--MERMAIDID",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 546
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--NAMES",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 216
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--NEWDIAGRAM",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 101
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--NODEDECL",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 346
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--NODELABEL",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 368
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--OVERVIEWONLY",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 223
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--PICTURE",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 142
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--PREFIXTEXT",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 490
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--REACH",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 578
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--RENDER",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 263
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--RENDER",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 41
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--RENDERCLASSES",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 298
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--RENDERGROUPS",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 282
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--RUNELEN",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 467
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--SELFLINE",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 393
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--SHOWSFAMILY",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 414
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--SPLITPOINT",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 457
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--VIEWS",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 51
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--VISIT",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 589
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-MERMAID-GO--WRAP",
+          "path": "internal/datamodel/mermaid.go",
+          "line": 430
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-REFS-GO--ALLREFERENCES",
+          "path": "internal/datamodel/refs.go",
+          "line": 375
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-REFS-GO--NOPROBE",
+          "path": "internal/datamodel/refs.go",
+          "line": 124
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-REFS-GO--PROBE",
+          "path": "internal/datamodel/refs.go",
+          "line": 117
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-REFS-GO--REF",
+          "path": "internal/datamodel/refs.go",
+          "line": 111
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--DEFINITIONDOC",
+          "path": "internal/datamodel/schema.go",
+          "line": 348
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--DOCTEXT",
+          "path": "internal/datamodel/schema.go",
+          "line": 322
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--DOCUMENTDEFINITIONS",
+          "path": "internal/datamodel/schema.go",
+          "line": 110
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--ENFORCEDPREFIX",
+          "path": "internal/datamodel/schema.go",
+          "line": 46
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--ENUMFIELDS",
+          "path": "internal/datamodel/schema.go",
+          "line": 242
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--FIELDDOCS",
+          "path": "internal/datamodel/schema.go",
+          "line": 371
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--HASFIELDS",
+          "path": "internal/datamodel/schema.go",
+          "line": 213
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--IDPATTERN",
+          "path": "internal/datamodel/schema.go",
+          "line": 277
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--ISRECORD",
+          "path": "internal/datamodel/schema.go",
+          "line": 207
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--JOINDOCS",
+          "path": "internal/datamodel/schema.go",
+          "line": 358
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--JOINPATH",
+          "path": "internal/datamodel/schema.go",
+          "line": 387
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--PREFERPREFIXED",
+          "path": "internal/datamodel/schema.go",
+          "line": 312
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--RECORDELEMENT",
+          "path": "internal/datamodel/schema.go",
+          "line": 188
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--REGEXOF",
+          "path": "internal/datamodel/schema.go",
+          "line": 293
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--SCALARFIELDS",
+          "path": "internal/datamodel/schema.go",
+          "line": 221
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--SCHEMASHAPES",
+          "path": "internal/datamodel/schema.go",
+          "line": 84
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--STRINGENUM",
+          "path": "internal/datamodel/schema.go",
+          "line": 258
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--WALKFIELD",
+          "path": "internal/datamodel/schema.go",
+          "line": 166
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--WALKSTRUCT",
+          "path": "internal/datamodel/schema.go",
+          "line": 143
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--WITHOUTDEFINITIONNAME",
+          "path": "internal/datamodel/schema.go",
+          "line": 337
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-SCHEMA-GO--CANONICALSCHEMA",
+          "path": "internal/model/schema.go",
+          "line": 185
+        },
+        {
+          "symbol": "CODE-INTERNAL-REFERENCE-CAPTURE-GO--CAPTURE",
+          "path": "internal/reference/capture.go",
+          "line": 41
+        },
+        {
+          "symbol": "CODE-INTERNAL-REFERENCE-CAPTURE-GO--CAPTURECOMMAND",
+          "path": "internal/reference/capture.go",
+          "line": 62
+        },
+        {
+          "symbol": "CODE-INTERNAL-REFERENCE-CAPTURE-GO--COMMANDNAMES",
+          "path": "internal/reference/capture.go",
+          "line": 21
+        },
+        {
+          "symbol": "CODE-INTERNAL-REFERENCE-CAPTURE-GO--HELP",
+          "path": "internal/reference/capture.go",
+          "line": 82
+        },
+        {
+          "symbol": "CODE-INTERNAL-REFERENCE-CAPTURE-GO--ISHELPEXIT",
+          "path": "internal/reference/capture.go",
+          "line": 100
+        },
+        {
+          "symbol": "CODE-INTERNAL-REFERENCE-COMMANDS-GO--FENCE",
+          "path": "internal/reference/commands.go",
+          "line": 71
+        },
+        {
+          "symbol": "CODE-INTERNAL-REFERENCE-COMMANDS-GO--SUBCOMMANDS",
+          "path": "internal/reference/commands.go",
+          "line": 34
+        },
+        {
+          "symbol": "CODE-INTERNAL-REFERENCE-COMMANDS-GO--WRITECOMMANDS",
+          "path": "internal/reference/commands.go",
+          "line": 54
+        },
+        {
+          "symbol": "CODE-INTERNAL-REFERENCE-COMMANDS-GO--WRITETOOLS",
+          "path": "internal/reference/commands.go",
+          "line": 77
+        },
+        {
+          "symbol": "CODE-INTERNAL-REFERENCE-REFERENCE-GO--ANCHOR",
+          "path": "internal/reference/reference.go",
+          "line": 99
+        },
+        {
+          "symbol": "CODE-INTERNAL-REFERENCE-REFERENCE-GO--CELL",
+          "path": "internal/reference/reference.go",
+          "line": 109
+        },
+        {
+          "symbol": "CODE-INTERNAL-REFERENCE-REFERENCE-GO--FILES",
+          "path": "internal/reference/reference.go",
+          "line": 131
+        },
+        {
+          "symbol": "CODE-INTERNAL-REFERENCE-REFERENCE-GO--HEADER",
+          "path": "internal/reference/reference.go",
+          "line": 29
+        },
+        {
+          "symbol": "CODE-INTERNAL-REFERENCE-REFERENCE-GO--PAGE",
+          "path": "internal/reference/reference.go",
+          "line": 63
+        },
+        {
+          "symbol": "CODE-INTERNAL-REFERENCE-REFERENCE-GO--SCHEMA",
+          "path": "internal/reference/reference.go",
+          "line": 139
+        },
+        {
+          "symbol": "CODE-INTERNAL-REFERENCE-REFERENCE-GO--SORTEDCOPY",
+          "path": "internal/reference/reference.go",
+          "line": 115
+        },
+        {
+          "symbol": "CODE-INTERNAL-REFERENCE-REFERENCE-GO--WRITECONTENTS",
+          "path": "internal/reference/reference.go",
+          "line": 90
+        },
+        {
+          "symbol": "CODE-INTERNAL-REFERENCE-TABLES-GO--CODELIST",
+          "path": "internal/reference/tables.go",
+          "line": 87
+        },
+        {
+          "symbol": "CODE-INTERNAL-REFERENCE-TABLES-GO--LETTERS",
+          "path": "internal/reference/tables.go",
+          "line": 29
+        },
+        {
+          "symbol": "CODE-INTERNAL-REFERENCE-TABLES-GO--REMEDYOF",
+          "path": "internal/reference/tables.go",
+          "line": 55
+        },
+        {
+          "symbol": "CODE-INTERNAL-REFERENCE-TABLES-GO--SCHEMAVERSIONS",
+          "path": "internal/reference/tables.go",
+          "line": 141
+        },
+        {
+          "symbol": "CODE-INTERNAL-REFERENCE-TABLES-GO--SEVERITYOF",
+          "path": "internal/reference/tables.go",
+          "line": 40
+        },
+        {
+          "symbol": "CODE-INTERNAL-REFERENCE-TABLES-GO--TIERROWS",
+          "path": "internal/reference/tables.go",
+          "line": 19
+        },
+        {
+          "symbol": "CODE-INTERNAL-REFERENCE-TABLES-GO--WRITEDIAGNOSTICS",
+          "path": "internal/reference/tables.go",
+          "line": 64
+        },
+        {
+          "symbol": "CODE-INTERNAL-REFERENCE-TABLES-GO--WRITEREQUIREDSWITCHES",
+          "path": "internal/reference/tables.go",
+          "line": 97
+        },
+        {
+          "symbol": "CODE-INTERNAL-REFERENCE-TABLES-GO--WRITEROLLOUTS",
+          "path": "internal/reference/tables.go",
+          "line": 122
+        },
+        {
+          "symbol": "CODE-INTERNAL-REFERENCE-TABLES-GO--WRITESCHEMAVERSIONS",
+          "path": "internal/reference/tables.go",
+          "line": 152
+        },
+        {
+          "symbol": "CODE-INTERNAL-REFERENCE-TABLES-GO--WRITETIERPOLICY",
+          "path": "internal/reference/tables.go",
+          "line": 106
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-RULE-DOCS-GO--RULEDOCS",
+          "path": "internal/validate/rule_docs.go",
+          "line": 23
+        }
+      ],
+      "verifications": [
+        "VER-INF-TEST-DATAMODEL_TEST-98D46B",
+        "VER-INF-TEST-DIAGRAMS_TEST-F67A74",
+        "VER-INF-TEST-DOCS_GENERATED_TEST-F9275E",
+        "VER-INF-TEST-FIELDS_TEST-97EFF9",
+        "VER-INF-TEST-REFERENCE_TEST-728B51",
+        "VER-INF-TEST-REFS_PROBE_TEST-8748B8"
+      ],
+      "result": "not-run",
+      "status": "implemented",
+      "parents": [
+        "CAP-EMG-PUBLICATION"
+      ]
     }
   ],
   "danglingLinks": null,
@@ -64013,10 +64997,10 @@
     "REQ-EMG-184"
   ],
   "summary": {
-    "requirements": 274,
-    "implemented": 265,
-    "tested": 258,
-    "testLinked": 258,
+    "requirements": 275,
+    "implemented": 266,
+    "tested": 259,
+    "testLinked": 259,
     "passed": 13,
     "delegated": 0,
     "orphan": 3,

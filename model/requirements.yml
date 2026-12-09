@@ -1628,7 +1628,7 @@ requirements:
   - id: REQ-EMG-159
     status: implemented
     text: When generation run is requested, the engineering model go shall cache the code health result of each file by content hash and produce deterministic output.
-    notes: 'ADR-EMG-054. The cache lives under .engmod/cache/health, keyed by the sha256 of the file content, the language, the thresholds and scoringVersion; a changed key is a miss. Output is sorted, and a committed report holds no timestamps and no absolute paths. The cache key also holds the path, the engine name and version and a key-layout version. The cache is used by check and by scan (--no-cache turns it off), it is off by default when CI is set, and it is refused when files under .engmod are tracked by git (an unprotected cache entry could hide a finding). Target: a check of one changed file under 1 s when warm (measured 0.2 to 0.4 s in docs/code-health-dogfood.md).'
+    notes: 'ADR-EMG-054. The cache lives under .engmod/cache/health, keyed by the sha256 of the file content, the language, the thresholds and scoringVersion; a changed key is a miss. Output is sorted, and a committed report holds no timestamps and no absolute paths. The cache key also holds the path, the engine name and version and a key-layout version. The cache is used by check and by scan (--no-cache turns it off), it is off by default when CI is set, and it is refused when files under .engmod are tracked by git (an unprotected cache entry could hide a finding). Target: a check of one changed file under 1 s when warm (measured 0.2 to 0.4 s in the dogfood report, in git at c0ee5a0:docs/code-health-dogfood.md).'
     verificationMethods: [test]
     verificationCriteria: When a scan runs twice on unchanged files, then the second run reads every file result from the cache and the two reports are byte-identical, and with CI set or a tracked .engmod the cache is not used; when a file or a threshold changes, then only the affected entries are recomputed; the report holds no timestamp and no absolute path and lists files, functions and findings in sorted order.
     appliesTo:
@@ -2327,7 +2327,7 @@ requirements:
   - id: REQ-EMG-225
     status: implemented
     text: The engineering model go shall hold each new rule of its own at maturity warn for one minor release.
-    notes: 'ADR-EMG-095, docs/rule-rollout.md. A requirement of this repository, not of the engine contract, so it is not published. The release convention: a new rule that can fire on an existing model enters engineRollouts at warn with since the next minor release; the release after promotes it to enforce-new, or to enforce for a core or gate code; a later release enforces it, removes it from the table and adds it to internal/validate/testdata/enforced-codes.txt. A rule that fires only on a field a model opts into needs no rollout (optInCodes). TestEngineRolloutsFollowTheReleaseConvention holds every row to off, warn or enforce-new, a since of the latest release in CHANGELOG.md or the next minor and no core or gate code at enforce-new; TestEveryNewRuleStartsInRollout holds every diagnostic code literal of the source to an enforced code, a rollout row or an opt-in code.'
+    notes: 'ADR-EMG-095; the convention is the doc comment of engineRollouts in internal/validate/rollout.go. A requirement of this repository, not of the engine contract, so it is not published. The release convention: a new rule that can fire on an existing model enters engineRollouts at warn with since the next minor release; the release after promotes it to enforce-new, or to enforce for a core or gate code; a later release enforces it, removes it from the table and adds it to internal/validate/testdata/enforced-codes.txt. A rule that fires only on a field a model opts into needs no rollout (optInCodes). TestEngineRolloutsFollowTheReleaseConvention holds every row to off, warn or enforce-new, a since of the latest release in CHANGELOG.md or the next minor and no core or gate code at enforce-new; TestEveryNewRuleStartsInRollout holds every diagnostic code literal of the source to an enforced code, a rollout row or an opt-in code.'
     verificationMethods: [test]
     verificationCriteria: 'When the latest release in CHANGELOG.md is v0.12.0, then every row of engineRollouts has since v0.12 or v0.13 and a maturity of off, warn or enforce-new, a row with since v0.11 is rejected, and every code the engine source emits is in testdata/enforced-codes.txt, in engineRollouts or in optInCodes; removing the lifecycle.poam_defers_undated row fails the build.'
     appliesTo:
@@ -2420,7 +2420,7 @@ requirements:
       - FU-MODEL-LOADER
       - FU-CLI-ORCHESTRATION
     derived: true
-    derivedRationale: 'Owner decision, 2026-11-27: no backwards compatibility (docs/no-backwards-compatibility-plan.md, ADR-EMG-063).'
+    derivedRationale: 'Owner decision, 2026-11-27: no backwards compatibility (ADR-EMG-063).'
   - id: REQ-EMG-238
     status: implemented
     text: When model check is requested, the engineering model go shall report each accepted risk or threat scenario whose acceptance record has no independence.
@@ -2970,3 +2970,14 @@ requirements:
       - EVT-GENERATION-RUN-REQUESTED
       - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
     realizes: [CAP-EMG-FORMAL-BEHAVIOR]
+  - id: REQ-EMG-292
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall generate the data model diagrams of the README, the data model reference from the canonical CUE schema and the engine reference from the engine code.'
+    notes: 'go run ./cmd/engdatamodel reads the record shapes of every document definition of the embedded CUE schema (internal/datamodel). A node is a record kind with its YAML list and ID prefix; a prefix is required when the schema id pattern enforces it. An edge is a reference field from the reference table, which says whether the validator resolves the field, it is a convention, or composition resolves it. Every shape is in exactly one family or is a detail or container of one; a new shape, a stale table entry or an unknown target fails the build with its path. The diagrams are written between markers in README.md, one block per picture, and the tables to docs/data-model.md. go run ./cmd/engreference writes docs/reference.md from the engine code (internal/reference): the described diagnostics of validate.RuleDocs with their tier row and remedy, the required switches, the tier policy, the rule rollout, the schema versions, every command of cmd/ with the text it prints for -h and the MCP tools; and docs/health-report.schema.json, the published copy of the schema internal/health embeds. docs/ holds only generated files.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the internal/datamodel tests run, then every schema shape is classified, every requirement kind is described, the README blocks and docs/data-model.md equal a fresh generation, and writing an unknown ID into each checked reference field of a fixture model gives a finding that reports it while each convention field gives none; when the internal/reference tests run, then the rule table sections of docs/reference.md and docs/health-report.schema.json equal a fresh generation, and engreference -check fails on a stale page; and when the root tests run, then every file in docs/ is one a generator writes and carries its generated-file header.'
+    appliesTo:
+      - FU-ASCIIDOC-GENERATOR
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-PUBLICATION]

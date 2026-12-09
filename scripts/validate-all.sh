@@ -69,6 +69,14 @@ MODELS=(
 section "Build"
 go build ./... && echo "  ok" || fail=1
 
+section "Generated docs (docs/ holds only generated files)"
+if go run ./cmd/engdatamodel -check && go run ./cmd/engreference -check; then
+  echo "  ok   README data model blocks, docs/data-model*.md, docs/reference.md and docs/health-report.schema.json are current"
+else
+  echo "  FAIL generated docs are stale: run go run ./cmd/engdatamodel and go run ./cmd/engreference"
+  fail=1
+fi
+
 section "Code health gate (enghealth scan and check)"
 enghealth_bin="$log_dir/enghealth"
 if ! go build -o "$enghealth_bin" ./cmd/enghealth; then

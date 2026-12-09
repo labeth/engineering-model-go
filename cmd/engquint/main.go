@@ -13,6 +13,7 @@ import (
 	"strings"
 
 	engmodel "github.com/labeth/engineering-model-go"
+	"github.com/labeth/engineering-model-go/internal/cliflags"
 	"github.com/labeth/engineering-model-go/internal/export/exportgate"
 	"github.com/labeth/engineering-model-go/internal/export/quint/check"
 )
@@ -127,6 +128,19 @@ func printRequirementChecks(w io.Writer, checks []engmodel.QuintRequirementCheck
 	}
 }
 
+// generateGuide says what engquint generate writes.
+const generateGuide = `engquint generate projects each behavior machine (behavior.machines) to a
+deterministic Quint module, generated/quint/<machine>.qnt next to the model,
+and prints for every requirement that uses a requirement kind field the vals
+and temporal properties that check it or why none does. It removes only stale
+generated modules and leaves an unchanged module alone. A model without
+machines produces nothing. Commit the modules: engquint check compares them
+with a fresh generation. The requirement kinds are the package documentation
+of internal/export/quint (go doc ./internal/export/quint).
+
+  engquint generate --model engmod.yml
+`
+
 // parseGenerateFlags parses the generate flags and resolves the model path and
 // the output directory. done is true when the command ends with code.
 //
@@ -137,6 +151,7 @@ func parseGenerateFlags(args []string, stderr io.Writer) (modelPath, out string,
 	flags.SetOutput(stderr)
 	model := flags.String("model", "", "path to engmod.yml manifest")
 	outDir := flags.String("out", "", "output directory; defaults to generated/quint next to the model's engmod.yml")
+	flags.Usage = cliflags.Usage(flags, "engquint generate --model <engmod.yml> [--out <dir>]", generateGuide)
 	if err := flags.Parse(args); err != nil {
 		if errors.Is(err, flag.ErrHelp) {
 			return "", "", exitOK, true
@@ -148,7 +163,7 @@ func parseGenerateFlags(args []string, stderr io.Writer) (modelPath, out string,
 		return "", "", exitUsage, true
 	}
 	if strings.TrimSpace(*model) == "" {
-		fmt.Fprintln(stderr, "usage: engquint generate --model <engmod.yml> [--out <dir>]")
+		flags.Usage()
 		return "", "", exitUsage, true
 	}
 	out = strings.TrimSpace(*outDir)

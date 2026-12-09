@@ -18,7 +18,7 @@ import (
 func main() {
 	args := parseArgs()
 	if strings.TrimSpace(args.modelPath) == "" {
-		fmt.Fprintln(os.Stderr, "usage: engoscal --model <engmod.yml> [--profile-out <profile.json>] [--ssp-out <ssp.json>] [--ap-out <ap.json>] [--ar-out <ar.json>] [--poam-out <poam.json>] [--code-root <dir>] [--profile <href>] [--import-profile-href <href>] [--catalog <href>] [--system-name <name>] [--system-description <text>] [--ap-href <assessment-plan.json>] [--ssp-href <ssp.json>]")
+		flag.Usage()
 		os.Exit(2)
 	}
 
@@ -71,10 +71,38 @@ func parseArgs() *oscalArgs {
 	flag.StringVar(&a.catalog, "catalog", "", "optional OSCAL catalog href used with --profile for validation and control selection")
 	flag.StringVar(&a.lastModified, "last-modified", "", "optional RFC3339 timestamp for reproducible OSCAL metadata")
 	modelEnv := cliflags.Register(nil)
+	flag.Usage = cliflags.Usage(flag.CommandLine, oscalSynopsis, oscalGuide)
 	flag.Parse()
 	modelEnv.MustApply()
 	return a
 }
+
+// oscalSynopsis is the command line of engoscal.
+const oscalSynopsis = "engoscal --model <engmod.yml> [--profile-out <profile.json>] [--ssp-out <ssp.json>] [--ap-out <ap.json>] [--ar-out <ar.json>] [--poam-out <poam.json>] [--code-root <dir>] [--profile <href>] [--import-profile-href <href>] [--catalog <href>] [--system-name <name>] [--system-description <text>] [--ap-href <assessment-plan.json>] [--ssp-href <ssp.json>]"
+
+// oscalGuide says what engoscal writes and which model data drives it.
+const oscalGuide = `engoscal writes the OSCAL profile, system security plan, assessment plan,
+assessment results and POA&M of the model from its compliance document.
+
+compliance.profiles[] selects the profile (href) and its catalog (catalogHref).
+compliance.mappings[] maps a model control (modelControlRef, a CTRL-* record) to
+the profile's control IDs (controlIds); a control ID the loaded profile does not
+select is reported. A model control without a mapping is not exported, and an
+out-of-scope control belongs in the assumptions or out-of-scope records, not in
+a mapping.
+
+  engoscal --model examples/payments-engineering-sample/engmod.yml \
+    --code-root examples/payments-engineering-sample/src \
+    --profile examples/payments-engineering-sample/oscal/profile-nist-800-53-low.json \
+    --catalog examples/payments-engineering-sample/oscal/catalog-nist-800-53-rev5-subset.json \
+    --ssp-out ssp.json --ar-out ar.json --poam-out poam.json
+
+Validate the written documents with the containerized OSCAL CLI, for example:
+
+  podman run --rm -v "$PWD":/work:Z -w /work docker.io/matthewruge/oscal-cli:0.2.0 ssp validate --as json ssp.json
+  podman run --rm -v "$PWD":/work:Z -w /work docker.io/matthewruge/oscal-cli:0.2.0 ar validate --as json ar.json
+  podman run --rm -v "$PWD":/work:Z -w /work docker.io/matthewruge/oscal-cli:0.2.0 poam validate --as json poam.json
+`
 
 // requested reports whether an output path flag is set.
 //

@@ -8,7 +8,7 @@
 # stale exception rows at product (REQ-EMG-161, REQ-EMG-176 and REQ-EMG-188, ADR-EMG-263) and of the process and method
 # documents REQ-EMG-263 to REQ-EMG-274 (ADR-EMG-264), of the POA&M defers compared as sets of findings (REQ-EMG-223) and
 # of the requirement kinds REQ-EMG-275 to REQ-EMG-279 (ADR-EMG-275) and of their Quint checks
-# REQ-EMG-285 to REQ-EMG-291.
+# REQ-EMG-285 to REQ-EMG-291, and of the data model diagrams generated from the CUE schema (REQ-EMG-292).
 #
 # Every file here is a list of mutations of the engine's own source for red-check.mjs of engineering-flow: the
 # requirement the mutation is evidence for, the file, the text to find and the text to put in its place. A mutation is
@@ -98,4 +98,7 @@ check requirement-kinds-reqlint.json ./internal/reqlint -run 'TestRequirementKin
 check requirement-kinds-trace.json ./internal/trace -run 'TestTraceRowsCarryTheKindFields'
 check requirement-kinds-asciidoc.json ./internal/asciidoc -run 'TestRequirementSectionsShowTheKindFields'
 check requirement-kinds-mcp.json ./internal/mcp -run 'TestRequirementsGetReturnsTheKindFields|TestAuthoringContractListsTheKindFields'
+# REQ-EMG-292: the data model diagrams of the README generated from the CUE schema; a checked reference marked a
+# convention and a schema shape the kind table does not classify fail the internal/datamodel tests.
+check datamodel.json ./internal/datamodel -run 'TestReferenceChecksMatchTheValidator|TestEveryShapeIsClassified'
 exit $status

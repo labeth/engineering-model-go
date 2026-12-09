@@ -178,6 +178,14 @@ func cueSchemaName(out any) (string, error) {
 	return "", fmt.Errorf("no canonical CUE schema registered for %T", out)
 }
 
+// CanonicalSchema returns the compiled CUE schema the loader validates every
+// document against, so tools can read its definitions (the data model
+// diagrams of internal/datamodel).
+// TRLC-LINKS: REQ-EMG-292
+func CanonicalSchema() (cue.Value, error) {
+	return loadCanonicalSchema()
+}
+
 // TRLC-LINKS: REQ-EMG-035
 func loadCanonicalSchema() (cue.Value, error) {
 	canonicalSchemaOnce.Do(func() {

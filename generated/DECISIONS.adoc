@@ -392,6 +392,11 @@ conformance until executable coverage and round-trip checks cover the normative 
 - Existing document, assurance, traceability, and validation behavior must be preserved through adapters.
 - Exporters migrate to one canonical model instead of maintaining format-specific source models.
 - SysML conformance claims are evidence-based and distinguish subset export from semantic-superset coverage.
+- Non-duplication: a standard SysML or KerML concept has exactly one canonical representation; a format exporter introduces no authored domain entity; an input adapter keeps no second mutable semantic graph; an engineering concept extends a standard element by typed metadata or an explicit external relationship; a concept that cannot be mapped without loss gives a diagnostic and is never flattened into prose or a generic edge; a previous syntax is removed only after every migration fixture passes against the canonical model.
+- Canonical ownership: functional groups and units, subsystems, hardware items and deployment targets are part definitions and usages; a data object is an item or attribute with its schema, classification and lifecycle as typed metadata; interfaces and hardware interfaces are ports, interfaces, connections and flows, not collapsed; flows and steps are actions, parameters, flows and successions, transfer kept apart from order; transitions own their triggers, guards, effects, source and target; requirements keep subject, assumptions, constraints, satisfaction and verification; allocation and satisfaction keep their relationship identity; a view keeps its rendering as presentation data; controls, threats, risks, POA&M, compliance, ADRs, source ownership and code and test evidence are typed engineering metadata addressable by stable IDs.
+- Every output (AsciiDoc and PDF, Mermaid, Structurizr, Threat Dragon and OTM, TRLC and LOBSTER, OSCAL, Gemara, the trace matrix, composition, the MCP tools and the validation) keeps its observable behavior through the migration, measured by normalized golden outputs and diagnostic fixtures; an intended output change needs a model decision and an updated fixture.
+- A semantic-superset claim needs complete normative KerML and SysML feature-family coverage, preserved ownership, typing, relationship, expression, multiplicity, library and derived semantics, project interchange with stable identity, round-trip equivalence tests, no unsupported or lossy mapping diagnostic and validation by the pinned toolchain (ADR-EMG-017). The present claim is bounded to abstract syntax, textual rendering and interchange round trip, with generated/SYSML-COVERAGE.json as the evidence of every metaclass, owned property and relationship; execution semantics and graphical syntax are not claimed.
+- The KPAR holds only native SysML and KerML sources accepted by Sysand: model data with no native target concept is left out rather than encoded in descriptions, metadata payloads, generic properties or sidecar files.
 
 [[ADR-EMG-016]]
 == ADR-EMG-016: Use CUE as the schema contract for canonical YAML
@@ -592,7 +597,7 @@ requirement.no_parent, link.aou_unverified and requirement.unsatisfied are error
 and warnings in guided mode where the model publishes contract items or has links. Every other link rule
 (link.suspect, link.broken, link.version_mismatch, link.parent_unknown, link.child_unpublished, link.review_unrecorded,
 link.fingerprint_outdated, contract.realizer_unpublished, requirement.realizes_unknown) is an error in both modes.
-engflow init writes strict. (docs/requirement-links.md D1.)
+engflow init writes strict. (D1 of the plan, in git at c0ee5a0:docs/requirement-links.md.)
 
 === Consequences
 
@@ -601,6 +606,12 @@ engflow init writes strict. (docs/requirement-links.md D1.)
 - Amended by ADR-EMG-028; no model is exempt from the upward trace as top level.
 - Amended by ADR-EMG-031; with a life-cycle tier the mode is the maximum of requirementLinks and the tier default (strict from mvp), and the strict findings are errors from the tier where the rule is required.
 - Amended by ADR-EMG-061 and ADR-EMG-066, so a lifecycle is required; a model without one is the error lifecycle.missing, not v0.9.0 behaviour.
+- Contract items are the contract.provides entries of kind capability and the contract.assumptions (AOU-*); a kind interface entry wires architecture and is no link target (decision D7 of the plan, in git at c0ee5a0:docs/requirement-links.md).
+- A dependency version is a release tag or a Go-style pseudo-version that carries the commit, and a link's pinned.version equals the dependency pin. A release uses tags only: engws release-check (the release-check job of CI on a tag) fails with dependency.unreleased_pin when any dependency of engmod.yml or engmod.lock.yml is a pseudo-version or another pre-release (D3).
+- engws release-check [--repo DIR] [--tag vX.Y.Z] compares the tag (default the highest release tag at HEAD) with the previous release, the highest release tag merged into it, and diffs the contract between them (to HEAD when the tag does not exist yet). In v0.x a minor bump may break and a patch bump may add, so a breaking change needs at least a minor bump. A first release and a checkout without a tag at HEAD skip the semver gate with a note. Exit 0 ok, 1 findings, 2 usage, git or model error (D11).
+- engws contract-diff compares the published contract items of the model as committed at two git refs. A capability text change, an assumption's verification criteria change and an item kind change are major (the engine cannot tell weakening from rewording); realizer changes are minor; adding an assumption of use is major and removing one minor, because a new one binds every user. Its output may name item and realizer text of any ref, so run it on refs you may disclose (D10, D19).
+- link.* findings and the strict-mode trace findings requirement.no_parent, requirement.unsatisfied and contract.realizer_unpublished do not stop the AsciiDoc render (engdoc still exits 1 on them), because the document is where a reviewer sees them; any other error still stops it (D15).
+- Gemara output carries no requirement link content and names no user; the AsciiDoc chapters (Requirement Links in the user, Contract Items in the child, Used By on opt-in) are the only rendering of links (D20).
 
 [[ADR-EMG-023]]
 == ADR-EMG-023: The using system fingerprints the child item from the content it resolved
@@ -745,7 +756,7 @@ requirement.no_parent iff it realizes a local capability or assumption of use, i
 to a dependency capability, or it is derived with derivedRationale. inferenceHints.topLevel is removed from the
 schema, and sourceRefs stays a field but no longer exempts. The diagnostic names exactly these three options. The
 trace unparented count follows the same rule; trace parents stays the upward trace (realized items) and a link
-parent's links are its children. (docs/requirement-links.md D22.)
+parent's links are its children. (D22 of that plan.)
 
 === Consequences
 
@@ -809,7 +820,7 @@ when it is the same; status, notes, criticality and the other fields are not com
 links that need review one per line and --show prints before and after; --accept moves the pin to the dependency
 pin and re-evaluates the link. engws link add writes a claimed link at the dependency pin after checking parent and
 child. Supersedes D2 and D17 (ADR-EMG-023, ADR-EMG-026) for the fingerprint and amends D8 and D9 (ADR-EMG-024).
-(docs/requirement-links.md D23.)
+(D23 of that plan.)
 
 === Consequences
 
@@ -817,6 +828,9 @@ child. Supersedes D2 and D17 (ADR-EMG-023, ADR-EMG-026) for the fingerprint and 
 - A status or notes change in a child release moves the pin without a review; a note of a capability is its text, so changing it needs one.
 - A version re-staged with other content is detected through the registry manifest digest of the cached module and refetched.
 - link.suspect and link.fingerprint_outdated no longer exist; trace linksSuspect is a deprecated alias of linksVersionMismatch next to the new linksNeedReview.
+- engws review-links resolves the item before at the link's pinned version with the workspace off (module cache, else the registry), never from a workspace checkout; when that version is not available it says so and shows the current content only. --accept composes with the workspace off too, refuses an actor that is not in architecture.actors, an unknown link and a broken one, and edits only the touched lines of the link file. review-links, contract-diff and release-check take --repo DIR and need no workspace root (D9 of the plan, in git at c0ee5a0:docs/requirement-links.md).
+- An accepted link records its review: status accepted without reviewedBy or reviewedOn, a reviewedBy that is no architecture.actors entry or a reviewedOn that is no calendar date is link.review_unrecorded. A link to a capability needs parent (link.parent_missing); evidence alone is for assumptions of use. Only an accepted link whose pin matches counts in the trace roll-up; any other gives satisfiedBy links-unreviewed (D18).
+- The meaning bump compares (reqlinks.ItemMeaning) is the item id, kind, text and verification criteria and each realizer's id, text and verification criteria, whitespace-collapsed; a realizer's status, notes, criticality, verificationMethods, title, rationale, appliesTo, priority and tags are not compared.
 
 [[ADR-EMG-031]]
 == ADR-EMG-031: The manifest life-cycle tier selects the severity of the tier rules
@@ -1717,7 +1731,7 @@ a design recorded as ADRs, then implementation with independent reviews.
 - The element-coverage check, the check that code naming a state or event belongs to a machine whose requirements are traced, the discovery of unmodeled state-like code with suppression by comment (ADR-EMG-058), the inventory of governance switches whose absence is a finding (ADR-EMG-060), and conformance tests generated from the machine are in scope of this effort.
 - Models that were clean at v0.11.0 may report new warnings at lower tiers and new errors at operational; the tier decision keeps lower tiers lenient.
 - The effort follows the code health work on the same branch family and is released after it.
-- Covers the requirements of the consistency and upgrade efforts, which are written when those efforts start (docs/no-backwards-compatibility-plan.md).
+- Covers the requirements of the consistency and upgrade efforts, which are written when those efforts start (ADR-EMG-063).
 
 [[ADR-EMG-057]]
 == ADR-EMG-057: The bar for code quality is the same and highest at product and operational, and AI-assisted work gets the strictest limits
@@ -1791,7 +1805,7 @@ Covers the consistency effort requirements (written when it starts).
 - An agent cannot leave state-like code unmodeled without either modeling it or writing a visible, reviewable reason.
 - The suppression comment is greppable and appears in the trace, so reviews and ef-review can sample them.
 - A heuristic miss (implicit state) stays possible; generated conformance tests from the machine cover behavior, and the static checks cover only shape.
-- Covers the requirements of the consistency and upgrade efforts, which are written when those efforts start (docs/no-backwards-compatibility-plan.md).
+- Covers the requirements of the consistency and upgrade efforts, which are written when those efforts start (ADR-EMG-063).
 
 [[ADR-EMG-059]]
 == ADR-EMG-059: Calibrate the strict code health limits, cap the score tail, and add a committed baseline so a project with debt can adopt product and operational
@@ -1801,7 +1815,7 @@ Date:: 2026-11-12
 
 === Context
 
-The dogfood scan of ADR-EMG-057 (docs/code-health-dogfood.md) showed that the limits first proposed for product and
+The dogfood scan of ADR-EMG-057 (report in git at c0ee5a0:docs/code-health-dogfood.md) showed that the limits first proposed for product and
 operational are not livable: 55 percent of the production functions of this repository and 54 percent of engineering-flow
 carry a finding, bumpy_road at 1 produces about a fifth of the findings, the code written for the feature itself scores red, and
 the tail of the score has no cap so file size alone decides the band. The owner wants a really high bar at the two highest
@@ -1836,7 +1850,7 @@ file over 4 MiB with a diagnostic.
 - A project raises its tier to product by writing a baseline with an accepted decision and then paying it down; a new or worsened high finding fails enghealth check at once, and a new finding at warn level is an error in enghealth scan at product and operational unless it is waived or baselined.
 - The calibrated limits are the starting point; the dogfood report is re-run after the change and the owner confirms or moves them before the release.
 - Scores of version 1 and version 2 are not comparable; a report carries the version.
-- The second dogfood run (docs/code-health-dogfood.md) shows that the calibrated limits did almost all of the improvement (flagged production functions in this repository fell from 55 to 35 percent, bumpy_road findings from 889 to 261) and that the capped tail changed the band of no file; the cap stays because it removes the size bias, but it is not what makes the strict tier livable.
+- The second dogfood run (report in git at c0ee5a0:docs/code-health-dogfood.md) shows that the calibrated limits did almost all of the improvement (flagged production functions in this repository fell from 55 to 35 percent, bumpy_road findings from 889 to 261) and that the capped tail changed the band of no file; the cap stays because it removes the size bias, but it is not what makes the strict tier livable.
 - Covers REQ-EMG-151, REQ-EMG-155 and REQ-EMG-161.
 - Amended by ADR-EMG-263 (proposed): health.baseline_stale has the row WWWEE, an error at product as at operational, because product and operational apply the same engineering rules.
 
@@ -1874,7 +1888,7 @@ a tier decision for engineering-flow itself (proposed: operational, ADR-EMG-062,
 - A project can no longer be lenient by omission or by declaration; it is at a tier or it fails.
 - engineering-flow keeps its gates running while its tier-up is prepared (ADR-EMG-062) and then fails any lapse, which is the intended dogfooding.
 - The consistency effort of ADR-EMG-056 includes this inventory and its test.
-- Covers the requirements of the consistency and upgrade efforts, which are written when those efforts start (docs/no-backwards-compatibility-plan.md).
+- Covers the requirements of the consistency and upgrade efforts, which are written when those efforts start (ADR-EMG-063).
 - Amended by ADR-EMG-066, so the engine validator and the command line tools now error; only the library functions stay lenient until phases 6 and 7 of the removal plan.
 
 [[ADR-EMG-061]]
@@ -1917,7 +1931,7 @@ is required (the opt-in remains only in the library API for tools that embed the
 - The golden of the examples and the example manifests gain lifecycle blocks; the byte-identical golden test is replaced by a golden at a stated tier.
 - Error messages become part of the interface and are tested.
 - Supersedes the opt-in clauses of ADR-EMG-031, ADR-EMG-046, ADR-EMG-051, ADR-EMG-052 and ADR-EMG-060, and the opt-in statements of REQ-EMG-153 and REQ-EMG-160, for new releases.
-- Covers the requirements of the consistency and upgrade efforts, which are written when those efforts start (docs/no-backwards-compatibility-plan.md).
+- Covers the requirements of the consistency and upgrade efforts, which are written when those efforts start (ADR-EMG-063).
 
 [[ADR-EMG-062]]
 == ADR-EMG-062: Both repositories, engineering-model-go and engineering-flow, run at the highest tier, operational
@@ -1952,11 +1966,11 @@ commit under the tier.
 - Until the effort is finished a repository stays without a tier and without a lifecycle block, so its own gates keep running during the work; engineering-model-go finished it on 2026-11-12 (DEC-TIER-OPERATIONAL, DEC-HEALTH-BASELINE, POAM-TIER-OPERATIONAL-*), engineering-flow has not yet.
 - The tier decisions are proposed here and become accepted only when the owner accepts them.
 - The repositories become the first full test of every rule they ship.
-- Covers the requirements of the consistency and upgrade efforts, which are written when those efforts start (docs/no-backwards-compatibility-plan.md).
+- Covers the requirements of the consistency and upgrade efforts, which are written when those efforts start (ADR-EMG-063).
 - Amended by ADR-EMG-067 and DEC-TIER-OPERATIONAL, so the repository declares the foundation bundle only; the security bundle is not yet declared (OWNER item).
 
 [[ADR-EMG-063]]
-== ADR-EMG-063: Backwards compatibility is removed in seven ordered phases, starting with an upgrade command, and the plan lives in docs/no-backwards-compatibility-plan.md
+== ADR-EMG-063: Backwards compatibility is removed in seven ordered phases, starting with an upgrade command
 
 Status:: proposed
 Date:: 2026-11-12
@@ -1972,7 +1986,7 @@ nothing that compares a project's installed version with the version of its chec
 
 === Decision
 
-The removal follows docs/no-backwards-compatibility-plan.md in this order: (1) an upgrade foundation, in which
+The removal follows this order: (1) an upgrade foundation, in which
 engineering-flow gets engflow upgrade, a version stamp and the checks that compare it, and the engine checks the lock
 version and the engine pin; (2) required switches (lifecycle, tier decision, bundles, requirementLinks, lintRun.mode,
 schemaVersion, the health block from product), the deletion of the legacy tier state and of the available gating, with
@@ -1987,8 +2001,12 @@ requirementLinks errors is ef-tier-up unless the owner names another skill. The 
 
 - Each phase is one reviewable change set with tests and its own independent review.
 - Models, projects, pins and locks written before a phase do not load or pass after it; the upgrade command does the mechanical part and the error message names the rest.
-- The plan document is the work list; this ADR records the order and the open OWNER items.
-- Covers the requirements of the consistency and upgrade efforts, which are written when those efforts start (docs/no-backwards-compatibility-plan.md).
+- This ADR is the work list. It records the order, the rule and the open items; the audit of 2026-11-12 is in git at c0ee5a0:docs/no-backwards-compatibility-plan.md.
+- The rule: a model, schema version, engine pin, tier decision, installed file or lock older than current is an error that says what to upgrade, never a mode that still works; whatever the system needs is required, and its error carries the remedy (a skill such as ef-tier-up or ef-behavior, or a command such as engflow upgrade, engws bump or engws link add); the CI gate prints every such error with its remedy and fails, the pre-push hook runs the same codes and a test keeps the inventory of required fields and remedies. LoadBundle stays lenient so that embedding tools can report, while the validate step and the commands error; that is the last absent-is-accepted path and it ends with phases 6 and 7 (ADR-EMG-066 item 3).
+- Phase 4 is finished by ADR-EMG-218: a removed field no longer decodes, so a model that writes one fails the load with field not allowed.
+- Open in the engine on 2026-12-09: phase 3 (the MCP LinksSuspect summary, InferenceHints.CodeSources and the Compatibility field of the model projection), phase 5 in part (composition.dependency_tier_unknown is already an error, ADR-EMG-073; the aviation profile and catalog.term_unreferenced where strict are still to be raised), phase 6 (StripLegacyStateVocabulary in internal/model/legacy_state.go, which internal/gitmodel still calls for revisions read before v0.11.0) and phase 7 (the README, the REQ and ADR notes and a bump of AuthoringContractVersion). The flow phases are tracked in engineering-flow.
+- Open OWNER items: the lock mode default write may become check; ImportSysMLV2Project for legacy payloads is a separate decision; CI keeps one advisory path, ci.policy_bootstrap, for the very first PR of a project.
+- Covers the requirements of the consistency and upgrade efforts, which are written when those efforts start.
 
 [[ADR-EMG-064]]
 == ADR-EMG-064: The code health scan treats its inputs as hostile - cache, policy, baseline, files, output and git
@@ -2076,7 +2094,7 @@ Date:: 2026-11-12
 
 === Context
 
-Phase 2 of docs/no-backwards-compatibility-plan.md (ADR-EMG-061, ADR-EMG-063): the owner wants no backwards compatibility
+Phase 2 of the plan of ADR-EMG-063 (ADR-EMG-061, ADR-EMG-063): the owner wants no backwards compatibility
 and wants every error about something required for the system to function to tell the agent how to fix it. Taken by the
 implementing agent under the owner's instruction to take recommended decisions. OWNER items: the remedy texts and the
 list of required switches.
@@ -2179,7 +2197,7 @@ Date:: 2026-11-13
 
 === Context
 
-ADR-EMG-056 asked for every missing check in every direction. The fact check of 2026-11-13 (docs/consistency-fact-check.md)
+ADR-EMG-056 asked for every missing check in every direction. The fact check of 2026-11-13 (in git at c0ee5a0:docs/consistency-fact-check.md)
 confirmed that no check ties a state, transition, event, flow, interface, data object or unit to code or to a requirement,
 that code naming a state is not compared with the machine, and that a behavior requirement need not have a state, a
 transition or an invariant behind it. It also corrected ADR-EMG-056: only TRLC-LINKS is required on functions and only as a
@@ -2225,7 +2243,7 @@ Date:: 2026-11-13
 === Context
 
 ADR-EMG-058 required a spike over this repository and engineering-flow before the error levels are set. The spike
-(docs/state-discovery-spike.md, 2026-11-13) found 20 Go candidates (an enum-like type with two or more constants) in the
+(in git at c0ee5a0:docs/state-discovery-spike.md, 2026-11-13) found 20 Go candidates (an enum-like type with two or more constants) in the
 own trees and none in Rust, TypeScript or Python, because neither repository has own code in those languages. Exactly one
 Go candidate is a real state (reqlinks.State, with 6 code values against 5 model states in SM-LINK-LIFECYCLE); the rest are
 enumerations. A sample of 60 third-party TypeScript candidates had one real state. Precision: declaration plus switch is
@@ -2291,7 +2309,7 @@ Date:: 2026-11-13
 
 === Context
 
-The removal plan (docs/no-backwards-compatibility-plan.md, phase 1) found that the composition lock file version is never
+The removal plan (in git at c0ee5a0:docs/no-backwards-compatibility-plan.md, phase 1) found that the composition lock file version is never
 checked and that engws check silently falls back to the in-process library when a repository's own check template cannot
 take the workspace root. Both accept an out-of-date project without saying so. The owner instructed, verbatim: "i dont want
 any backwards compatabillity in the model yet, it should always require a full upgrade." Taken by the implementing agent
@@ -2852,7 +2870,7 @@ BuildTraceMatrixFromFilesWith(m, r, c, o) -> (TraceFiles{ModelPath: m, Requireme
 
 === Consequences
 
-- BREAKING public API change of the root package, allowed because the engine is below v1 and v0.12.0 is unreleased; it is recorded in the CHANGELOG of v0.12.0 and in docs/release-v0.12.0.md. engws contract-diff compares published model items, not Go symbols, so it reports no extra impact and the minor bump is what carries the change.
+- BREAKING public API change of the root package, allowed because the engine is below v1 and v0.12.0 is unreleased; it is recorded in the CHANGELOG of v0.12.0 and in the release checklist (in git at c0ee5a0:docs/release-v0.12.0.md). engws contract-diff compares published model items, not Go symbols, so it reports no extra impact and the minor bump is what carries the change.
 - Affected: every caller of the eleven functions. In this repository cmd/engdoc, cmd/enggemara, cmd/engsysml, cmd/engtrace, internal/mcp, internal/engws and the integration tests were adapted. Outside it, the check tool of the flow (cicd/engmod-check main.go and docs.go in engineering-flow, which call GenerateAsciiDoc, BuildTraceMatrixFromFilesWith and TierGapFromFilesWith) and the engineering tool (internal/server/api_flow.go, which calls TierGapFromFiles, and the .github/engmod-check template, a copy of the flow tool) do not compile against v0.12.0 until they adapt; they have to move their engine pin to v0.12.0 anyway (engine.pin_outdated).
 - The four api files, the callers in this repository and facade_test.go score 10.0; the baseline entries of the eleven functions in model/health-baseline.json no longer match a finding; the baseline was written again (enghealth baseline write) and has no entry.
 - The facade is no longer positional for these eleven functions while BuildTraceMatrixFromFiles and ReopenSysMLV2Project still are; a later change can give them the same structs for consistency, at the price of another break.
@@ -2906,7 +2924,7 @@ judged by Bundle for lifecycle.* and by engws check (UnusedDefers, now exported)
 and growth stays health.policy_weakened.
 (5) A baseline may not cover a core code or a gate code at any tier (lifecycle.poam_defers_core, as before): integrity and the gates
 that measure the baseline itself are never relaxed. It may cover an untiered error only of a rule at enforce-new, which is what
-lets such a rule roll out. A core or gate rule goes from warn to enforce. (6) Release convention (docs/rule-rollout.md): a new rule
+lets such a rule roll out. A core or gate rule goes from warn to enforce. (6) Release convention (the doc comment of engineRollouts in internal/validate/rollout.go): a new rule
 that can fire on an existing model ships at warn for one minor release, the next minor promotes it to enforce-new (enforce for a core
 or gate code), and a later minor enforces it and moves it to testdata/enforced-codes.txt. TestEngineRolloutsFollowTheReleaseConvention
 holds the table to the CHANGELOG, and TestEveryNewRuleStartsInRollout holds every code literal to the enforced list, the table or
@@ -3004,6 +3022,7 @@ projections of the old vocabulary are not touched here (another change).
 
 - REQ-EMG-184 is retired and REQ-EMG-218 replaces it; REQ-EMG-139, REQ-EMG-187 and REQ-EMG-093 name the schema error instead of the removed codes.
 - A model that still writes a removed field gets a plain schema error with no remedy line; the README migration table keeps the old fix for one release note.
+- What to write instead of each removed field: for pinned.fingerprint of a requirement link, nothing (pin the dependency version only); for ref of a contract.provides or contract.requires entry, realizes naming the realizing requirement; for composition.allocations, requirement links (reqLinks); for behavior.states and the relationship types transitions_to and triggered_by, behavior.machines. A requirement is traced to a requirement of another model only with requirement links; engws migrate-links is removed and rejected as an unknown command.
 
 [[ADR-EMG-230]]
 == ADR-EMG-230: Decisions, risks and threat scenarios share one acceptance record tied to a person, an independence and a revision
@@ -3150,6 +3169,7 @@ TRLC-LINKS is already code.missing_trlc_link, so there is no separate orphan-har
 - A project with harnesses sees verification.proof_unrecorded until CI records a run: cargo kani in each crate, then engkani record --model engmod.yml --crate <dir> --log <output>, and the record is committed. The record is unsigned like the Quint evidence: CI must record again and compare.
 - The hash covers the crate only; a change in another workspace crate it depends on does not make its rows stale.
 - engineering-flow can drop its kani.proof_missing in favour of verification.proof_missing, read proof-linked and proved in readiness, and add a CI step that records the run; engineering-tool can show the proofs of a requirement from the trace.
+- Proposed, not implemented: a dedicated message for a contract harness that names no function of the crate (Kani already fails to compile it, so the record shows it); a dedicated message naming kani::unwind for a recorded unwinding assertion failure (verification.proof_failed covers it); a signal for a harness that links a requirement whose verificationMethods lack analysis; a model field that marks the units or crates that must have harnesses, so proof_missing and proof_unsafe_unproved need no tier logic outside the engine (a schema change).
 
 [[ADR-EMG-261]]
 == ADR-EMG-261: The five rules of v0.13 stay at warn through v0.14
@@ -3175,7 +3195,7 @@ owner.
 The five rules stay at warn in v0.14, with since v0.14 in the rollout table, so the release convention still requires
 their promotion in v0.15: lifecycle.poam_defers_undated, lifecycle.poam_defers_unreasoned and
 lifecycle.poam_defers_pattern to enforce, decision.acceptance_unrecorded and acceptance.independence_missing to
-enforce-new. docs/rule-rollout.md allows such an extension of one minor release only with a recorded decision.
+enforce-new. The release convention (engineRollouts, internal/validate/rollout.go) allows such an extension of one minor release only with a recorded decision.
 
 === Consequences
 
@@ -3456,7 +3476,7 @@ health.policyDecision of engmod.yml names it, which records the growth of the de
 === Consequences
 
 - Extended on 2026-12-02 to REQ-EMG-262 (the facade LoadBundle attaches the code index), which POAM-HUMAN-REVIEW-2026-12-01 also defers; confirmed by the repository owner.
-- Until the owner accepts this decision and engmod.yml names it in health.policyDecision, enghealth check against a base without the item fails with health.policy_weakened (the model check itself passes); an agent does not accept it.
+- engmod.yml names this decision in health.policyDecision, so enghealth check against a base without the item records the larger deferred set instead of failing with health.policy_weakened.
 - Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.
 
 [[DEC-HEALTH-HUMAN-REVIEW-2026-12-03]]
@@ -3485,7 +3505,7 @@ health.policyDecision of engmod.yml names it, which records the growth of the de
 
 === Consequences
 
-- Until the owner accepts this decision and engmod.yml names it in health.policyDecision, enghealth check against a base without the item fails with health.policy_weakened (the model check itself passes); an agent does not accept it.
+- engmod.yml names this decision in health.policyDecision, so enghealth check against a base without the item records the larger deferred set instead of failing with health.policy_weakened.
 - Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.
 
 [[DEC-HEALTH-HUMAN-REVIEW-2026-12-07]]
@@ -3517,6 +3537,34 @@ health.policyDecision of engmod.yml names it, which records the growth of the de
 
 - engmod.yml names this decision in health.policyDecision, so enghealth check against a base without the item records the larger deferred set instead of failing with health.policy_weakened.
 - Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.
+
+[[DEC-HEALTH-HUMAN-REVIEW-2026-12-08]]
+== DEC-HEALTH-HUMAN-REVIEW-2026-12-08: The requirement of the generated data model diagrams stays implemented, deferred by one POA&M item, until a person reviews it
+
+Status:: accepted
+Date:: 2026-12-08
+Accepted by:: @labeth, on 2026-12-08, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "accept DEC-HEALTH-HUMAN-REVIEW-2026-12-08".
+
+=== Context
+
+REQ-EMG-292 (the data model diagrams of the README and docs/data-model.md, generated from the canonical CUE schema by
+cmd/engdatamodel) is new. A requirement is never verified without a person's review; an AI review does not count as one.
+At the operational tier a requirement that is not verified is lifecycle.requirement_unverified, an error, so the model
+check fails unless a POA&M item defers it. The new item POAM-HUMAN-REVIEW-2026-12-08 grows the deferred set against the
+base revision, which enghealth check reports as health.policy_weakened until health.policyDecision names an accepted
+decision that records it. Recommended by the implementing agent; the owner accepted it on 2026-12-08.
+
+=== Decision
+
+REQ-EMG-292 stays implemented and POAM-HUMAN-REVIEW-2026-12-08 (due 2027-01-31, with a reason) defers its
+lifecycle.requirement_unverified until a person reviews the change and records verified. The owner accepted this
+decision, so health.policyDecision of engmod.yml names it, which records the growth of the deferred set for enghealth check.
+
+=== Consequences
+
+- engmod.yml names this decision in health.policyDecision, so enghealth check against a base without the item records the larger deferred set instead of failing with health.policy_weakened.
+- The requirement leaves the item when a person has reviewed it and engws status-suggest records verified; the entry then matches nothing, which is lifecycle.poam_defers_unused, so the item is removed with the review.
 
 [[DEC-REQUIREMENT-REVIEW-2026-12-03]]
 == DEC-REQUIREMENT-REVIEW-2026-12-03: The owner reviewed and approved the clean batches of the requirement review pack of 2026-12-03

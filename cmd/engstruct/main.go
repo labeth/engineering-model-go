@@ -12,15 +12,25 @@ import (
 	"github.com/labeth/engineering-model-go/internal/validate"
 )
 
+// structGuide says what engstruct writes and how to check it.
+const structGuide = `engstruct writes the C4 model of the architecture as a Structurizr DSL workspace.
+
+  engstruct --model engmod.yml --out generated/STRUCTURIZR.dsl
+
+Check a written file with scripts/validate-structurizr.sh <file>; it runs the
+official structurizr/structurizr container under Podman or Docker.
+`
+
 // TRLC-LINKS: REQ-EMG-005
 // ENGMODEL-LINKS: IF-CLI-ENGSTRUCT, DO-STRUCTURIZR-DSL, FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS, FU-STRUCTURIZR-EXPORTER, FU-VALIDATION-ENGINE, CTRL-TRACEABILITY-COVERAGE, STATE-MODEL-INVALID, EVT-VALIDATION-FAILED, FLOW-ARTIFACT-EXPORT
 func main() {
 	modelPath := flag.String("model", "", "path to engmod.yml manifest")
 	outPath := flag.String("out", "", "optional output file path; defaults to stdout")
+	flag.Usage = cliflags.Usage(flag.CommandLine, "engstruct --model <engmod.yml> [--out <file>]", structGuide)
 	flag.Parse()
 
 	if strings.TrimSpace(*modelPath) == "" {
-		fmt.Fprintln(os.Stderr, "usage: engstruct --model <engmod.yml> [--out <file>]")
+		flag.Usage()
 		os.Exit(2)
 	}
 
