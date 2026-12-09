@@ -4,6 +4,7 @@ package datamodel
 import (
 	"fmt"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 
@@ -32,6 +33,11 @@ type Shape struct {
 	// IDPattern is the regular expression the schema puts on the id field,
 	// empty when the schema leaves the id free.
 	IDPattern string
+	// Doc is the schema comment of the shape: the comment above its field,
+	// else the comment of the definition it is.
+	Doc string
+	// FieldDocs are the schema comments of the fields of Fields.
+	FieldDocs map[string]string
 }
 
 // EnforcedPrefix is the literal ID prefix the schema's id pattern requires
@@ -167,6 +173,8 @@ func (w *shapeWalker) walkField(v cue.Value, site fieldSite) {
 		List: suffix == "[]", IDPattern: idPattern(elem)}
 	shape.Fields, shape.Lists = scalarFields(elem)
 	shape.Enums = enumFields(elem)
+	shape.Doc = joinDocs(definitionDoc(elem), docText(v))
+	shape.FieldDocs = fieldDocs(elem)
 	w.shapes = append(w.shapes, shape)
 	if w.descend(shape.Path) {
 		w.walkStruct(elem, fieldSite{doc: site.doc, path: path, parent: shape.Path})
@@ -306,6 +314,72 @@ func preferPrefixed(found, next string) string {
 		return next
 	}
 	return found
+}
+
+// docText is the comment the schema attaches to a value, its lines joined
+// into one paragraph, or "".
+// TRLC-LINKS: REQ-EMG-292
+func docText(v cue.Value) string {
+	var parts []string
+	for _, g := range v.Doc() {
+		parts = append(parts, strings.Join(strings.Fields(g.Text()), " "))
+	}
+	return withoutDefinitionName(strings.Join(parts, " "))
+}
+
+// definitionLead matches the "#Name " or "#Name is " a definition comment
+// starts with.
+var definitionLead = regexp.MustCompile(`^#[A-Za-z0-9]+ (?:(?:is|are) )?`)
+
+// withoutDefinitionName drops the definition name a comment starts with, so
+// "#ReqLink is a requirement link" reads "A requirement link".
+// TRLC-LINKS: REQ-EMG-292
+func withoutDefinitionName(doc string) string {
+	rest, found := strings.CutPrefix(doc, definitionLead.FindString(doc))
+	if !found || rest == "" || rest == doc {
+		return doc
+	}
+	return strings.ToUpper(rest[:1]) + rest[1:]
+}
+
+// definitionDoc is the comment of the definition a value refers to
+// (#Requirement for a list of #Requirement), or "".
+// TRLC-LINKS: REQ-EMG-292
+func definitionDoc(v cue.Value) string {
+	root, path := v.ReferencePath()
+	if len(path.Selectors()) == 0 {
+		return docText(v)
+	}
+	return docText(root.LookupPath(path))
+}
+
+// joinDocs joins the comments that are not empty and differ, in order.
+// TRLC-LINKS: REQ-EMG-292
+func joinDocs(docs ...string) string {
+	var out []string
+	for _, d := range docs {
+		if d != "" && !slices.Contains(out, d) {
+			out = append(out, d)
+		}
+	}
+	return strings.Join(out, " ")
+}
+
+// fieldDocs returns the schema comment of each scalar field of a struct
+// that has one.
+// TRLC-LINKS: REQ-EMG-292
+func fieldDocs(v cue.Value) map[string]string {
+	it, err := v.Fields(cue.Optional(true))
+	if err != nil {
+		return nil
+	}
+	out := map[string]string{}
+	for it.Next() {
+		if doc := docText(it.Value()); doc != "" {
+			out[strings.TrimSuffix(it.Selector().String(), "?")] = doc
+		}
+	}
+	return out
 }
 
 // joinPath joins a YAML path and a field name with a dot.

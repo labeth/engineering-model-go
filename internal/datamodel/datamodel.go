@@ -46,6 +46,10 @@ type Node struct {
 	// those values, when the kind table asks the node to list them.
 	EnumField string
 	Enum      []string
+	// Doc and FieldDocs are the schema comments of the kind and of its
+	// fields, which the data model reference prints.
+	Doc       string
+	FieldDocs map[string]string
 }
 
 // Edge is one link between kinds: a reference field, a containment or a
@@ -193,7 +197,7 @@ func (b *builder) addSchemaNodes() {
 func (b *builder) addSchemaNode(s Shape, spec kindSpec) {
 	b.addNode(&Node{Key: s.Path, Family: spec.Family, Picture: spec.Picture, Label: spec.Label,
 		Where: shapeWhere(s), Prefix: nodePrefix(s, spec), Enforced: s.EnforcedPrefix() != "",
-		Fields: s.Fields, EnumField: spec.Enum, Enum: s.Enums[spec.Enum]})
+		Fields: s.Fields, EnumField: spec.Enum, Enum: s.Enums[spec.Enum], Doc: s.Doc, FieldDocs: s.FieldDocs})
 	if spec.Enum != "" && len(s.Enums[spec.Enum]) == 0 {
 		b.problem("%s: the schema limits field %q to no set of strings", s.Path, spec.Enum)
 	}

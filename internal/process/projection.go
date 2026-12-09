@@ -7,6 +7,54 @@
 // every reference resolved to a canonical reference, and the coverage of
 // each standard. It holds definitions only: no run of a flow and no
 // measurement.
+//
+// # Modules
+//
+// documents.process and documents.method are optional for every module
+// kind. A module of kind process needs only the catalog, decisions and
+// process documents and has no requirement switches. A company repository
+// composes the released process modules of the teams with shared role and
+// standards catalog modules. A publication has two more facets: process lists
+// top-level IDs of the process document (a published flow exposes its steps,
+// a published standard its clauses) and method lists method bindings. A
+// process or method reference alias::ID resolves the dependency it names
+// without a subsystem; a module of kind process resolves every dependency it
+// declares, only what the selected publications expose is visible, and the
+// dependency is locked in engmod.lock.yml.
+//
+// # IDs and references
+//
+//	flow            PROC-*            PROC-CHANGE, alias::PROC-CHANGE
+//	step            local to its flow REQS (same flow), PROC-CHANGE/REQS, alias::PROC-CHANGE/REQS
+//	role            ROLE-*            ROLE-DEVELOPER, roles::ROLE-DEVELOPER
+//	tool            TOOL-*            TOOL-GIT-HOST, alias::TOOL-GIT-HOST
+//	artifact type   ATY-*             ATY-PULL-REQUEST, alias::ATY-PULL-REQUEST
+//	phase           PH-*              PH-CONCEPT, frame::PH-CONCEPT
+//	standard        STD-*             STD-EXQ, std::STD-EXQ
+//	clause          the standard's    8.3.3, STD-EXQ/8.3.3, std::8.3.3, std::STD-EXQ/8.3.3
+//	method binding  MB-*              not referenced
+//
+// Criteria are local to their step and not referenced.
+//
+// # Coverage
+//
+// For each standard a clause is covered when a satisfies mapping in scope
+// names it, partly when only contributes or evidences mappings do, n/a when a
+// statement of applicability marks it not applicable, external when one names
+// the external flow that handles it, and a gap otherwise. The scope is every
+// flow, or the selected flows rolled up through their subflow steps. Steps
+// and mappings whose applies does not hold at the selected tier or bundles do
+// not count, nor do retired mappings, nor, with confirmed-only, proposed
+// ones. The statements of applicability are those of the root module. A step
+// without a method binding and an uncovered clause are gaps, not errors.
+//
+// # Gemara mapping documents
+//
+// One mapping document per standard that has a mapping: the sources are the
+// steps and method bindings (entry type Control), the targets the clauses
+// (entry type Guideline); satisfies is implements, contributes is supports,
+// evidences is relates-to; a confirmed mapping has confidence High, any other
+// Low.
 package process
 
 import (

@@ -113,7 +113,7 @@ func maturityProblem(r RuleRollout) string {
 }
 
 // The engine rollout table follows the release convention of
-// docs/rule-rollout.md: a rule is listed at off, warn or enforce-new with the
+// the convention of engineRollouts (rollout.go): a rule is listed at off, warn or enforce-new with the
 // minor release that set it, which is the latest release in CHANGELOG.md or the
 // next one, so a new rule is a warning for one minor release; a core or gate
 // code is never at enforce-new.
@@ -167,7 +167,7 @@ func enforcedCodes(t *testing.T) map[string]bool {
 func TestEveryNewRuleStartsInRollout(t *testing.T) {
 	emitted, enforced := emittedCodes(t), enforcedCodes(t)
 	for _, code := range unrolledCodes(emitted, enforced) {
-		t.Errorf("new rule %s: add it to engineRollouts at warn with since the next minor release (docs/rule-rollout.md)", code)
+		t.Errorf("new rule %s: add it to engineRollouts at warn with since the next minor release (the convention of engineRollouts in rollout.go)", code)
 	}
 	for _, code := range missingCodes(enforced, emitted) {
 		t.Errorf("testdata/enforced-codes.txt lists %s, which the engine no longer emits", code)

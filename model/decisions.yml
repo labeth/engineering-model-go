@@ -604,7 +604,7 @@ decisions:
 
     link.fingerprint_outdated, contract.realizer_unpublished, requirement.realizes_unknown) is an error in both modes.
 
-    engflow init writes strict. (docs/requirement-links.md D1.)
+    engflow init writes strict. (D1 of the plan, in git at c0ee5a0:docs/requirement-links.md.)
 
     '
   consequences:
@@ -613,6 +613,12 @@ decisions:
   - Amended by ADR-EMG-028; no model is exempt from the upward trace as top level.
   - Amended by ADR-EMG-031; with a life-cycle tier the mode is the maximum of requirementLinks and the tier default (strict from mvp), and the strict findings are errors from the tier where the rule is required.
   - Amended by ADR-EMG-061 and ADR-EMG-066, so a lifecycle is required; a model without one is the error lifecycle.missing, not v0.9.0 behaviour.
+  - 'Contract items are the contract.provides entries of kind capability and the contract.assumptions (AOU-*); a kind interface entry wires architecture and is no link target (decision D7 of the plan, in git at c0ee5a0:docs/requirement-links.md).'
+  - 'A dependency version is a release tag or a Go-style pseudo-version that carries the commit, and a link''s pinned.version equals the dependency pin. A release uses tags only: engws release-check (the release-check job of CI on a tag) fails with dependency.unreleased_pin when any dependency of engmod.yml or engmod.lock.yml is a pseudo-version or another pre-release (D3).'
+  - 'engws release-check [--repo DIR] [--tag vX.Y.Z] compares the tag (default the highest release tag at HEAD) with the previous release, the highest release tag merged into it, and diffs the contract between them (to HEAD when the tag does not exist yet). In v0.x a minor bump may break and a patch bump may add, so a breaking change needs at least a minor bump. A first release and a checkout without a tag at HEAD skip the semver gate with a note. Exit 0 ok, 1 findings, 2 usage, git or model error (D11).'
+  - 'engws contract-diff compares the published contract items of the model as committed at two git refs. A capability text change, an assumption''s verification criteria change and an item kind change are major (the engine cannot tell weakening from rewording); realizer changes are minor; adding an assumption of use is major and removing one minor, because a new one binds every user. Its output may name item and realizer text of any ref, so run it on refs you may disclose (D10, D19).'
+  - 'link.* findings and the strict-mode trace findings requirement.no_parent, requirement.unsatisfied and contract.realizer_unpublished do not stop the AsciiDoc render (engdoc still exits 1 on them), because the document is where a reviewer sees them; any other error still stops it (D15).'
+  - 'Gemara output carries no requirement link content and names no user; the AsciiDoc chapters (Requirement Links in the user, Contract Items in the child, Used By on opt-in) are the only rendering of links (D20).'
 - id: ADR-EMG-023
   title: The using system fingerprints the child item from the content it resolved
   status: superseded
@@ -754,7 +760,7 @@ decisions:
 
     trace unparented count follows the same rule; trace parents stays the upward trace (realized items) and a link
 
-    parent''s links are its children. (docs/requirement-links.md D22.)
+    parent''s links are its children. (D22 of that plan.)
 
     '
   consequences:
@@ -830,7 +836,7 @@ decisions:
 
     child. Supersedes D2 and D17 (ADR-EMG-023, ADR-EMG-026) for the fingerprint and amends D8 and D9 (ADR-EMG-024).
 
-    (docs/requirement-links.md D23.)
+    (D23 of that plan.)
 
     '
   consequences:
@@ -838,6 +844,9 @@ decisions:
   - A status or notes change in a child release moves the pin without a review; a note of a capability is its text, so changing it needs one.
   - A version re-staged with other content is detected through the registry manifest digest of the cached module and refetched.
   - link.suspect and link.fingerprint_outdated no longer exist; trace linksSuspect is a deprecated alias of linksVersionMismatch next to the new linksNeedReview.
+  - 'engws review-links resolves the item before at the link''s pinned version with the workspace off (module cache, else the registry), never from a workspace checkout; when that version is not available it says so and shows the current content only. --accept composes with the workspace off too, refuses an actor that is not in architecture.actors, an unknown link and a broken one, and edits only the touched lines of the link file. review-links, contract-diff and release-check take --repo DIR and need no workspace root (D9 of the plan, in git at c0ee5a0:docs/requirement-links.md).'
+  - 'An accepted link records its review: status accepted without reviewedBy or reviewedOn, a reviewedBy that is no architecture.actors entry or a reviewedOn that is no calendar date is link.review_unrecorded. A link to a capability needs parent (link.parent_missing); evidence alone is for assumptions of use. Only an accepted link whose pin matches counts in the trace roll-up; any other gives satisfiedBy links-unreviewed (D18).'
+  - 'The meaning bump compares (reqlinks.ItemMeaning) is the item id, kind, text and verification criteria and each realizer''s id, text and verification criteria, whitespace-collapsed; a realizer''s status, notes, criticality, verificationMethods, title, rationale, appliesTo, priority and tags are not compared.'
 - id: ADR-EMG-031
   title: The manifest life-cycle tier selects the severity of the tier rules
   status: accepted
@@ -2682,7 +2691,7 @@ decisions:
     and growth stays health.policy_weakened.
     (5) A baseline may not cover a core code or a gate code at any tier (lifecycle.poam_defers_core, as before): integrity and the gates
     that measure the baseline itself are never relaxed. It may cover an untiered error only of a rule at enforce-new, which is what
-    lets such a rule roll out. A core or gate rule goes from warn to enforce. (6) Release convention (docs/rule-rollout.md): a new rule
+    lets such a rule roll out. A core or gate rule goes from warn to enforce. (6) Release convention (the doc comment of engineRollouts in internal/validate/rollout.go): a new rule
     that can fire on an existing model ships at warn for one minor release, the next minor promotes it to enforce-new (enforce for a core
     or gate code), and a later minor enforces it and moves it to testdata/enforced-codes.txt. TestEngineRolloutsFollowTheReleaseConvention
     holds the table to the CHANGELOG, and TestEveryNewRuleStartsInRollout holds every code literal to the enforced list, the table or
@@ -2826,6 +2835,7 @@ decisions:
   - 'A project with harnesses sees verification.proof_unrecorded until CI records a run: cargo kani in each crate, then engkani record --model engmod.yml --crate <dir> --log <output>, and the record is committed. The record is unsigned like the Quint evidence: CI must record again and compare.'
   - 'The hash covers the crate only; a change in another workspace crate it depends on does not make its rows stale.'
   - 'engineering-flow can drop its kani.proof_missing in favour of verification.proof_missing, read proof-linked and proved in readiness, and add a CI step that records the run; engineering-tool can show the proofs of a requirement from the trace.'
+  - 'Proposed, not implemented: a dedicated message for a contract harness that names no function of the crate (Kani already fails to compile it, so the record shows it); a dedicated message naming kani::unwind for a recorded unwinding assertion failure (verification.proof_failed covers it); a signal for a harness that links a requirement whose verificationMethods lack analysis; a model field that marks the units or crates that must have harnesses, so proof_missing and proof_unsafe_unproved need no tier logic outside the engine (a schema change).'
 - id: ADR-EMG-261
   title: The five rules of v0.13 stay at warn through v0.14
   status: accepted
@@ -2849,7 +2859,7 @@ decisions:
     The five rules stay at warn in v0.14, with since v0.14 in the rollout table, so the release convention still requires
     their promotion in v0.15: lifecycle.poam_defers_undated, lifecycle.poam_defers_unreasoned and
     lifecycle.poam_defers_pattern to enforce, decision.acceptance_unrecorded and acceptance.independence_missing to
-    enforce-new. docs/rule-rollout.md allows such an extension of one minor release only with a recorded decision.
+    enforce-new. The release convention (engineRollouts, internal/validate/rollout.go) allows such an extension of one minor release only with a recorded decision.
   consequences:
   - 'No project turns red on these rules with v0.14; the owners have one more minor release to record the acceptances and to rewrite code-wide defers entries as one located entry per finding.'
   - 'If the owner rejects this decision, the promotion is the rollout table change (remove the three lifecycle rows and list them in testdata/enforced-codes.txt, set the two acceptance rows to enforce-new) and the tests that assert the warn stage; this repository then needs a located defers entry for decision.acceptance_unrecorded at DEC-TIER-OPERATIONAL until the owner records its acceptedBy.'

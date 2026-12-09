@@ -100,6 +100,47 @@ func (m Model) referenceFamily(b *strings.Builder, f Family) {
 		return
 	}
 	fmt.Fprintf(b, "\n## %s\n\n| Kind | Where | ID prefix | References |\n|---|---|---|---|\n%s\n", f.Title, strings.Join(rows, "\n"))
+	m.writeFamilyDocs(b, f)
+}
+
+// writeFamilyDocs writes the schema comments of the kinds of a family.
+// TRLC-LINKS: REQ-EMG-292
+func (m Model) writeFamilyDocs(b *strings.Builder, f Family) {
+	for _, n := range m.Nodes {
+		if n.Family == f.ID {
+			writeKindDocs(b, n)
+		}
+	}
+}
+
+// writeKindDocs writes the schema comments of a kind and its fields, when
+// the schema has any.
+// TRLC-LINKS: REQ-EMG-292
+func writeKindDocs(b *strings.Builder, n *Node) {
+	rows := fieldDocRows(n)
+	if n.Doc == "" && len(rows) == 0 {
+		return
+	}
+	fmt.Fprintf(b, "\n### %s\n", n.Label)
+	if n.Doc != "" {
+		fmt.Fprintf(b, "\n%s\n", n.Doc)
+	}
+	if len(rows) > 0 {
+		fmt.Fprintf(b, "\n| Field | Meaning |\n|---|---|\n%s\n", strings.Join(rows, "\n"))
+	}
+}
+
+// fieldDocRows are the table rows of the documented fields of a kind, in
+// schema order.
+// TRLC-LINKS: REQ-EMG-292
+func fieldDocRows(n *Node) []string {
+	var rows []string
+	for _, f := range n.Fields {
+		if doc := n.FieldDocs[f]; doc != "" {
+			rows = append(rows, fmt.Sprintf("| `%s` | %s |", f, strings.ReplaceAll(doc, "|", "\\|")))
+		}
+	}
+	return rows
 }
 
 // whereCell is the document and YAML path of a kind, every path for a kind

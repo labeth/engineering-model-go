@@ -427,7 +427,7 @@ but not wired. Warnings do not fail `engdoc`; the rows marked (error) do:
 | `controlVerification.risk_control_unlinked` | `…controlVerifications[i].riskRefs[j]` | the verification names a risk whose `relatedControls` omit the verification's `controlRef` (trace both ways) |
 | `threat.attack_vector_missing` | `…threatScenarios[i].attackVectorRef` | the scenario names no attack vector while other threat scenarios of the model name theirs |
 | `gemara.control_needs_review` | `…controls[i]` | the Gemara evaluation log marks the control Needs Review: no control verification names it (the message names another control's verification when that is its only evidence), or its verifications need review (for example `partial`) and none failed |
-| `requirement.kind_unknown` | `requirements[i].kind` | a requirement `kind` that is not `reaction`, `invariant`, `bounded-response`, `liveness` or `relational` (ADR-EMG-275, [docs/requirement-kinds.md](requirement-kinds.md)). The seven `requirement.*` kind rows have the tier row W W W E E and are in rollout at `warn` in v0.16: warnings at every tier until v0.17 promotes them or `lifecycle.raise` names them |
+| `requirement.kind_unknown` | `requirements[i].kind` | a requirement `kind` that is not `reaction`, `invariant`, `bounded-response`, `liveness` or `relational` (ADR-EMG-275; the fields are documented in [data-model.md](data-model.md)). The seven `requirement.*` kind rows have the tier row W W W E E and are in rollout at `warn` in v0.16: warnings at every tier until v0.17 promotes them or `lifecycle.raise` names them |
 | `requirement.deadline_missing` | `requirements[i]` | a `kind: bounded-response` requirement without `deadline {bound, unit, clock}` |
 | `requirement.deadline_invalid` | `requirements[i].deadline.bound`, `.unit`, `.clock` | a `deadline` whose `bound` is not a positive number, whose `unit` is not a catalog term, or whose `clock` is not an `Integer` variable of a local machine (`MACHINE-ID.variable`, or the bare name when one machine declares it) |
 | `requirement.order_unresolved` | `requirements[i].until`, `requirements[i].after` | an `until` or `after` that names neither a catalog event nor a behavior event |
@@ -931,8 +931,8 @@ go run ./cmd/engkani record --model engmod.yml --crate crates/pay --log kani.log
   `verification.proof_unsafe_unproved` and `verification.proof_contract_unchecked`.
 
 How to write a harness the trace counts (`TRLC-LINKS` on the harness, `assert!` for the property, `kani::cover!`
-against vacuity, `#[kani::unwind]` for loops, a reason on each stub), the record format and the rules are in
-[docs/kani-proofs.md](kani-proofs.md).
+against vacuity, `#[kani::unwind]` for loops, a reason on each stub), the record format and the rules are the package documentation of
+`internal/kani` (`go doc ./internal/kani`).
 
 ## Required model switches
 
@@ -1026,7 +1026,7 @@ entry (`ValidateBundle`, `GenerateAsciiDoc`, the trace builders, `engws check`, 
 
 ### Rule rollout and the deferred set
 
-A new rule reaches existing models in stages (ADR-EMG-095, [docs/rule-rollout.md](rule-rollout.md)).
+A new rule reaches existing models in stages (ADR-EMG-095; the release convention is the doc comment of `engineRollouts` in `internal/validate/rollout.go`).
 Each rule has a **maturity**; a rule that the rollout table (`RuleRollouts()`) does not list is enforced:
 
 | Maturity | Effect on a finding of the rule |
@@ -1045,7 +1045,7 @@ minor release, then moves to `enforce-new` or `enforce` (`TestEngineRolloutsFoll
 nine Kani proof rules `verification.proof_*` (at `warn` in v0.14) at `enforce-new`; v0.16 enforces these eleven and they left
 the table. `lifecycle.poam_defers_undated`,
 `lifecycle.poam_defers_unreasoned` and `lifecycle.poam_defers_pattern` (gate codes) went from `warn` to `enforce` in v0.15 and left the
-table; `acceptance.actor_not_person` is rank 0 and enforced from its first release (docs/rule-rollout.md). The seven requirement kind rules (`requirement.kind_unknown`, `requirement.deadline_missing`, `requirement.deadline_invalid`, `requirement.order_unresolved`, `requirement.foreach_unresolved`, `requirement.relational_evidence_missing`, `requirement.kind_mismatch_hint`, ADR-EMG-275) enter the table at `warn` in v0.16. A wrapper with rules of its own (the check tool of engineering-flow)
+table; `acceptance.actor_not_person` is rank 0 and enforced from its first release (`enforcedFromStart`). The seven requirement kind rules (`requirement.kind_unknown`, `requirement.deadline_missing`, `requirement.deadline_invalid`, `requirement.order_unresolved`, `requirement.foreach_unresolved`, `requirement.relational_evidence_missing`, `requirement.kind_mismatch_hint`, ADR-EMG-275) enter the table at `warn` in v0.16. A wrapper with rules of its own (the check tool of engineering-flow)
 passes them to `ApplyTierPolicyWith(bundle, diags, rules)`.
 
 The deferred set is the POA&M `defers` entries; there is no second baseline format. An entry names findings,
@@ -1631,8 +1631,8 @@ the layouts from memory on 127.0.0.1.
 
 ### Requirement link commands
 
-`engws` maintains the requirement links of `model/req-links.yml` (design and decisions:
-`docs/requirement-links.md`; fixture: `examples/requirement-links`).
+`engws` maintains the requirement links of `model/req-links.yml` (decisions ADR-EMG-022 to ADR-EMG-030, fields in
+[data-model.md](data-model.md); fixture: `examples/requirement-links`).
 
 Every requirement traces upward through a capability, because no model can know it is top
 level: any system may later be used by one above. A requirement satisfies the upward trace
@@ -1909,7 +1909,8 @@ go run ./cmd/engprocess versions --model <engmod.yml> --base v0.3.0             
 
 The rules (`process.*`, `method.*`), the projection format (`engmod-process-projection/1`), the coverage, the flow
 version rules (also run by `engws release-check`), the Go API and the MCP tools `process.flow`, `process.step`,
-`process.criteria`, `process.clauses` and `process.coverage` are described in [`docs/process.md`](process.md);
+`process.criteria`, `process.clauses` and `process.coverage` are described in the schema comments ([data-model.md](data-model.md)), `go doc
+./internal/process` and `engprocess -h`;
 `examples/process-family` is a four-module example.
 
 ## Agent Skills

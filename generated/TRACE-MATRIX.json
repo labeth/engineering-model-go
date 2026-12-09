@@ -26538,7 +26538,7 @@
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--PARSE",
           "path": "cmd/engprocess/main.go",
-          "line": 84
+          "line": 110
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EMITMATRIX",
@@ -26895,7 +26895,7 @@
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--PARSE",
           "path": "cmd/engprocess/main.go",
-          "line": 84
+          "line": 110
         },
         {
           "symbol": "CODE-CMD-ENGTRACE-MAIN-GO--EMITMATRIX",
@@ -58380,27 +58380,27 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--APPLYMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 134
+          "line": 169
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--APPLYTIERPOLICYWITH",
           "path": "internal/validate/rollout.go",
-          "line": 178
+          "line": 213
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--ROLLOUTINDEX",
           "path": "internal/validate/rollout.go",
-          "line": 79
+          "line": 114
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--RULEROLLOUTS",
           "path": "internal/validate/rollout.go",
-          "line": 70
+          "line": 105
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--WITHROLLOUTMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 101
+          "line": 136
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLY",
@@ -58529,27 +58529,27 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--APPLYMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 134
+          "line": 169
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--APPLYTIERPOLICYWITH",
           "path": "internal/validate/rollout.go",
-          "line": 178
+          "line": 213
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--ENFORCENEWHINT",
           "path": "internal/validate/rollout.go",
-          "line": 152
+          "line": 187
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--WITHENFORCENEWHINT",
           "path": "internal/validate/rollout.go",
-          "line": 163
+          "line": 198
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--WITHROLLOUTMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 101
+          "line": 136
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYDEFER",
@@ -59748,12 +59748,12 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--DEFERSINBUNDLE",
           "path": "internal/validate/rollout.go",
-          "line": 122
+          "line": 157
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--WITHROLLOUTMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 101
+          "line": 136
         }
       ],
       "verifications": [
@@ -60172,87 +60172,87 @@
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--ADD",
           "path": "cmd/engkani/main.go",
-          "line": 348
+          "line": 369
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--COMPLETE",
           "path": "cmd/engkani/main.go",
-          "line": 133
+          "line": 154
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--MAIN",
           "path": "cmd/engkani/main.go",
-          "line": 53
+          "line": 54
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--NEWRECORDING",
           "path": "cmd/engkani/main.go",
-          "line": 210
+          "line": 231
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--NOTEROW",
           "path": "cmd/engkani/main.go",
-          "line": 179
+          "line": 200
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--PARSE",
           "path": "cmd/engkani/main.go",
-          "line": 256
+          "line": 277
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--PARSERECORDFLAGS",
           "path": "cmd/engkani/main.go",
-          "line": 109
+          "line": 129
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--RELTOMODEL",
           "path": "cmd/engkani/main.go",
-          "line": 242
+          "line": 263
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--REPORT",
           "path": "cmd/engkani/main.go",
-          "line": 164
+          "line": 185
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--RESULTSREL",
           "path": "cmd/engkani/main.go",
-          "line": 252
+          "line": 273
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--ROWS",
           "path": "cmd/engkani/main.go",
-          "line": 273
+          "line": 294
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--RUN",
           "path": "cmd/engkani/main.go",
-          "line": 60
+          "line": 61
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--RUNRECORD",
           "path": "cmd/engkani/main.go",
-          "line": 141
+          "line": 162
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--SKIPDIR",
           "path": "cmd/engkani/main.go",
-          "line": 333
+          "line": 354
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--USAGE",
           "path": "cmd/engkani/main.go",
-          "line": 81
+          "line": 82
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--WALK",
           "path": "cmd/engkani/main.go",
-          "line": 316
+          "line": 337
         },
         {
           "symbol": "CODE-CMD-ENGKANI-MAIN-GO--WRITE",
           "path": "cmd/engkani/main.go",
-          "line": 298
+          "line": 319
         },
         {
           "symbol": "CODE-INTERNAL-KANI-CRATE-GO--CRATESOURCES",
@@ -60351,6 +60351,7 @@
         }
       ],
       "verifications": [
+        "VER-INF-TEST-HELP_TEST-F7E539",
         "VER-INF-TEST-KANI_TEST-80D59A",
         "VER-INF-TEST-MAIN_TEST-75D748"
       ],
@@ -61852,7 +61853,7 @@
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--LOAD",
           "path": "cmd/engprocess/main.go",
-          "line": 114
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--HASCOMPOSITION",
@@ -62139,22 +62140,22 @@
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--RUN",
           "path": "cmd/engprocess/main.go",
-          "line": 69
+          "line": 95
         },
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--RUNCOVERAGE",
           "path": "cmd/engprocess/main.go",
-          "line": 157
+          "line": 183
         },
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--SET",
           "path": "cmd/engprocess/main.go",
-          "line": 46
+          "line": 72
         },
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--STRING",
           "path": "cmd/engprocess/main.go",
-          "line": 42
+          "line": 68
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-PROCESS-GO--APPLIES",
@@ -62315,37 +62316,37 @@
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--EXITOF",
           "path": "cmd/engprocess/main.go",
-          "line": 131
+          "line": 157
         },
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--LOAD",
           "path": "cmd/engprocess/main.go",
-          "line": 114
+          "line": 140
         },
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--MAIN",
           "path": "cmd/engprocess/main.go",
-          "line": 33
+          "line": 59
         },
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--PARSE",
           "path": "cmd/engprocess/main.go",
-          "line": 84
+          "line": 110
         },
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--RUN",
           "path": "cmd/engprocess/main.go",
-          "line": 69
+          "line": 95
         },
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--RUNEXPORT",
           "path": "cmd/engprocess/main.go",
-          "line": 141
+          "line": 167
         },
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--WRITE",
           "path": "cmd/engprocess/main.go",
-          "line": 247
+          "line": 273
         },
         {
           "symbol": "CODE-INTERNAL-PROCESS-BUILD-GO--BINDSTEPS",
@@ -62574,6 +62575,7 @@
         }
       ],
       "verifications": [
+        "VER-INF-TEST-HELP_TEST-B91BC0",
         "VER-INF-TEST-MAIN_TEST-6315DA",
         "VER-INF-TEST-PROCESS_TEST-763339"
       ],
@@ -62615,17 +62617,17 @@
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--REVISIONS",
           "path": "cmd/engprocess/main.go",
-          "line": 233
+          "line": 259
         },
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--RUN",
           "path": "cmd/engprocess/main.go",
-          "line": 69
+          "line": 95
         },
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--RUNVERSIONS",
           "path": "cmd/engprocess/main.go",
-          "line": 210
+          "line": 236
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-RELEASECHECK-GO--CHECKFLOWVERSIONS",
@@ -62781,17 +62783,17 @@
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--RUN",
           "path": "cmd/engprocess/main.go",
-          "line": 69
+          "line": 95
         },
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--RUNGEMARA",
           "path": "cmd/engprocess/main.go",
-          "line": 174
+          "line": 200
         },
         {
           "symbol": "CODE-CMD-ENGPROCESS-MAIN-GO--WRITEDOCUMENTS",
           "path": "cmd/engprocess/main.go",
-          "line": 194
+          "line": 220
         },
         {
           "symbol": "CODE-INTERNAL-PROCESS-GEMARA-GO--CLAUSEID",
@@ -64080,167 +64082,167 @@
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--ADDCONTAINMENT",
           "path": "internal/datamodel/datamodel.go",
-          "line": 332
+          "line": 336
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--ADDDERIVEDEDGE",
           "path": "internal/datamodel/datamodel.go",
-          "line": 443
+          "line": 447
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--ADDDERIVEDEDGES",
           "path": "internal/datamodel/datamodel.go",
-          "line": 428
+          "line": 432
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--ADDDERIVEDNODES",
           "path": "internal/datamodel/datamodel.go",
-          "line": 299
+          "line": 303
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--ADDDOCUMENTNODES",
           "path": "internal/datamodel/datamodel.go",
-          "line": 245
+          "line": 249
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--ADDNODE",
           "path": "internal/datamodel/datamodel.go",
-          "line": 225
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--ADDREFERENCE",
           "path": "internal/datamodel/datamodel.go",
-          "line": 371
+          "line": 375
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--ADDREFERENCES",
           "path": "internal/datamodel/datamodel.go",
-          "line": 362
+          "line": 366
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--ADDSCHEMANODE",
           "path": "internal/datamodel/datamodel.go",
-          "line": 193
+          "line": 197
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--ADDSCHEMANODES",
           "path": "internal/datamodel/datamodel.go",
-          "line": 177
+          "line": 181
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--ATDOCUMENTTOP",
           "path": "internal/datamodel/datamodel.go",
-          "line": 276
+          "line": 280
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--BUILD",
           "path": "internal/datamodel/datamodel.go",
-          "line": 78
+          "line": 82
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--CHECKKINDENTRY",
           "path": "internal/datamodel/datamodel.go",
-          "line": 469
+          "line": 473
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--CHECKTABLES",
           "path": "internal/datamodel/datamodel.go",
-          "line": 455
+          "line": 459
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--CLASSIFY",
           "path": "internal/datamodel/datamodel.go",
-          "line": 109
+          "line": 113
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--CONTAINMENT",
           "path": "internal/datamodel/datamodel.go",
-          "line": 343
+          "line": 347
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--CONTAINS",
           "path": "internal/datamodel/datamodel.go",
-          "line": 487
+          "line": 491
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--DESCENDINTO",
           "path": "internal/datamodel/datamodel.go",
-          "line": 101
+          "line": 105
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--DOCUMENTCONTAINMENT",
           "path": "internal/datamodel/datamodel.go",
-          "line": 264
+          "line": 268
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--DOCUMENTFAMILYSPEC",
           "path": "internal/datamodel/datamodel.go",
-          "line": 125
+          "line": 129
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--DOCUMENTKEY",
           "path": "internal/datamodel/datamodel.go",
-          "line": 290
+          "line": 294
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--FIELDOWNER",
           "path": "internal/datamodel/datamodel.go",
-          "line": 395
+          "line": 399
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--HASPICTURE",
           "path": "internal/datamodel/datamodel.go",
-          "line": 235
+          "line": 239
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--HUMANIZE",
           "path": "internal/datamodel/datamodel.go",
-          "line": 136
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--KNOWNEND",
           "path": "internal/datamodel/datamodel.go",
-          "line": 387
+          "line": 391
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--NEWBUILDER",
           "path": "internal/datamodel/datamodel.go",
-          "line": 161
+          "line": 165
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--NODE",
           "path": "internal/datamodel/datamodel.go",
-          "line": 69
+          "line": 73
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--NODEOF",
           "path": "internal/datamodel/datamodel.go",
-          "line": 314
+          "line": 318
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--NODEPREFIX",
           "path": "internal/datamodel/datamodel.go",
-          "line": 215
+          "line": 219
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--PROBLEM",
           "path": "internal/datamodel/datamodel.go",
-          "line": 171
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--REFSTYLE",
           "path": "internal/datamodel/datamodel.go",
-          "line": 415
+          "line": 419
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--SAMEFIELDS",
           "path": "internal/datamodel/datamodel.go",
-          "line": 481
+          "line": 485
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DATAMODEL-GO--SHAPEWHERE",
           "path": "internal/datamodel/datamodel.go",
-          "line": 207
+          "line": 211
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DERIVED-GO--DOCKEY",
@@ -64260,7 +64262,7 @@
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--CHECKTEXT",
           "path": "internal/datamodel/docs.go",
-          "line": 181
+          "line": 222
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--ENDMARKER",
@@ -64268,19 +64270,24 @@
           "line": 34
         },
         {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--FIELDDOCROWS",
+          "path": "internal/datamodel/docs.go",
+          "line": 136
+        },
+        {
           "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--FULL",
           "path": "internal/datamodel/docs.go",
-          "line": 196
+          "line": 237
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--GENERATE",
           "path": "internal/datamodel/docs.go",
-          "line": 211
+          "line": 252
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--PREFIXCELL",
           "path": "internal/datamodel/docs.go",
-          "line": 125
+          "line": 166
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--REFERENCE",
@@ -64295,12 +64302,12 @@
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--REFERENCELINES",
           "path": "internal/datamodel/docs.go",
-          "line": 149
+          "line": 190
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--REFERENCESCELL",
           "path": "internal/datamodel/docs.go",
-          "line": 135
+          "line": 176
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--SPLICEREADME",
@@ -64310,7 +64317,7 @@
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--STALE",
           "path": "internal/datamodel/docs.go",
-          "line": 230
+          "line": 271
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--STRAYBLOCKS",
@@ -64320,17 +64327,27 @@
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--TARGETLABEL",
           "path": "internal/datamodel/docs.go",
-          "line": 172
+          "line": 213
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--WHERECELL",
           "path": "internal/datamodel/docs.go",
-          "line": 108
+          "line": 149
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--WRITE",
           "path": "internal/datamodel/docs.go",
-          "line": 249
+          "line": 290
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--WRITEFAMILYDOCS",
+          "path": "internal/datamodel/docs.go",
+          "line": 108
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-DOCS-GO--WRITEKINDDOCS",
+          "path": "internal/datamodel/docs.go",
+          "line": 119
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-FAMILIES-GO--NODE",
@@ -64593,79 +64610,104 @@
           "line": 111
         },
         {
+          "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--DEFINITIONDOC",
+          "path": "internal/datamodel/schema.go",
+          "line": 348
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--DOCTEXT",
+          "path": "internal/datamodel/schema.go",
+          "line": 322
+        },
+        {
           "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--DOCUMENTDEFINITIONS",
           "path": "internal/datamodel/schema.go",
-          "line": 104
+          "line": 110
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--ENFORCEDPREFIX",
           "path": "internal/datamodel/schema.go",
-          "line": 40
+          "line": 46
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--ENUMFIELDS",
           "path": "internal/datamodel/schema.go",
-          "line": 234
+          "line": 242
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--FIELDDOCS",
+          "path": "internal/datamodel/schema.go",
+          "line": 371
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--HASFIELDS",
           "path": "internal/datamodel/schema.go",
-          "line": 205
+          "line": 213
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--IDPATTERN",
           "path": "internal/datamodel/schema.go",
-          "line": 269
+          "line": 277
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--ISRECORD",
           "path": "internal/datamodel/schema.go",
-          "line": 199
+          "line": 207
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--JOINDOCS",
+          "path": "internal/datamodel/schema.go",
+          "line": 358
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--JOINPATH",
           "path": "internal/datamodel/schema.go",
-          "line": 313
+          "line": 387
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--PREFERPREFIXED",
           "path": "internal/datamodel/schema.go",
-          "line": 304
+          "line": 312
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--RECORDELEMENT",
           "path": "internal/datamodel/schema.go",
-          "line": 180
+          "line": 188
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--REGEXOF",
           "path": "internal/datamodel/schema.go",
-          "line": 285
+          "line": 293
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--SCALARFIELDS",
           "path": "internal/datamodel/schema.go",
-          "line": 213
+          "line": 221
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--SCHEMASHAPES",
           "path": "internal/datamodel/schema.go",
-          "line": 78
+          "line": 84
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--STRINGENUM",
           "path": "internal/datamodel/schema.go",
-          "line": 250
+          "line": 258
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--WALKFIELD",
           "path": "internal/datamodel/schema.go",
-          "line": 160
+          "line": 166
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--WALKSTRUCT",
           "path": "internal/datamodel/schema.go",
-          "line": 137
+          "line": 143
+        },
+        {
+          "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--WITHOUTDEFINITIONNAME",
+          "path": "internal/datamodel/schema.go",
+          "line": 337
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-SCHEMA-GO--CANONICALSCHEMA",

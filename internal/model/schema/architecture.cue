@@ -132,12 +132,21 @@ package model
 	mappings?: [...#Mapping]
 }
 
+// #ContractEntry is an item a module provides to its users or requires of
+// its dependencies.
 #ContractEntry: {
-	id?:   string
+	id?: string
+	// capability (CAP-*), the only provided kind a requirement link can name
+	// (ADR-EMG-022), or interface, which wires architecture.
 	kind?: string
+	// The text of a capability: changing it is a contract change every user
+	// reviews.
 	note?: string
 }
 
+// #ContractAssumption is an assumption of use: a condition every user of the
+// module must show holds, by a requirement link with evidence
+// (link.aou_unverified).
 #ContractAssumption: {
 	id:                    #NonEmpty & =~"^AOU-[A-Z0-9][A-Z0-9-]*$"
 	text:                  #NonEmpty
@@ -145,8 +154,14 @@ package model
 }
 
 #ContractModel: {
+	// The provided items. A published capability that no requirement
+	// realizes is contract.unrealized; a requirement that realizes a
+	// published item must be in that publication
+	// (contract.realizer_unpublished).
 	provides?: [...#ContractEntry]
 	requires?: [...#ContractEntry]
+	// The assumptions of use; adding one is a major contract change, removing
+	// one minor (engws contract-diff).
 	assumptions?: [...#ContractAssumption]
 }
 

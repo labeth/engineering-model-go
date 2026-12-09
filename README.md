@@ -1274,9 +1274,11 @@ tools such as `trace.matrix`, `requirements.impact` or `model.patch`.
 ## Learn more
 
 - [The full reference](docs/reference.md): every document, field, rule, command and output.
-- [Process and method documents](docs/process.md), [requirement kinds](docs/requirement-kinds.md),
-  [requirement links](docs/requirement-links.md), [rule rollout](docs/rule-rollout.md) and
-  [Kani proofs](docs/kani-proofs.md).
+- The fields and rules of every document, from the schema comments:
+  [docs/data-model.md](docs/data-model.md). Process and method: `engprocess -h` and
+  `go doc ./internal/process`; requirement kinds and their checks: `go doc ./internal/export/quint`;
+  Kani proofs: `go doc ./internal/kani`; trace markers: `go doc ./internal/codemap`; the rule
+  rollout convention: `engineRollouts` in `internal/validate/rollout.go`.
 - Exports: each export command (`engdoc`, `engoscal`, `enggemara`, `engstruct`, `engdragon`,
   `engtrlc`, `englobster`) says with `-h` what it writes and how to check its output; the
   Gemara field mapping is `go doc ./internal/export/gemara`, and the SysML v2 rules are the

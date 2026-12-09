@@ -38,11 +38,46 @@ type RuleRollout struct {
 	Note     string   `json:"note,omitempty"`
 }
 
-// engineRollouts is the rollout table of the engine's own rules: a new rule
-// that can fire on an existing model enters it at warn for one minor release
-// (docs/rule-rollout.md, TestEngineRolloutsFollowTheReleaseConvention,
-// TestEveryNewRuleStartsInRollout). A rule it does not list is enforced. Tests
-// swap it.
+// engineRollouts is the rollout table of the engine's own rules. A rule it
+// does not list is enforced. Tests swap it. A new rule, or a rule whose
+// severity a release raises, must not turn every existing project red at once
+// (ADR-EMG-095), so a release follows this convention:
+//
+//  1. A new rule ships at warn for one minor release: a row with
+//     MaturityWarn and Since the next minor. The CHANGELOG entry names the
+//     code, the release that promotes it and how to fix or defer a finding.
+//     During that release every finding is at most a warning; a project that
+//     wants it early lists the code in lifecycle.raise.
+//  2. The next minor release promotes it. A rule that a POA&M item may defer
+//     moves to enforce-new: every finding is an error at its tier severity
+//     unless a located defers entry of an open item with a reason and a
+//     dueDate defers it. A core or gate code (CoreCodes, NonDeferrableCodes)
+//     goes from warn to enforce: nothing may defer it.
+//  3. A later minor release enforces it: the row leaves the table and the
+//     code is added to testdata/enforced-codes.txt. From then on the defers
+//     of every rule apply to tier-keyed codes and warnings only.
+//  4. A rule that fires only on a field a model has to opt into cannot turn
+//     an existing model red and needs no rollout: it is listed in optInCodes
+//     of rollout_convention_test.go with the field. So are the value checks
+//     of a field new in the release, which no released model writes.
+//  5. A new rank-0 code whose warning would let what it forbids pass a gate
+//     ships enforced: it is listed in enforcedFromStart with the reason (only
+//     acceptance.actor_not_person, ADR-EMG-230). A requirement that tightens
+//     an existing rank-0 code is a new code in rollout instead, because a
+//     rank-0 code cannot be staged or deferred.
+//
+// off is for a rule merged but not ready to report, with the same one-minor
+// limit as warn. A release keeps a rule at its maturity one more minor
+// release only with a recorded decision that says why (as ADR-EMG-261 did),
+// and sets Since to that release. Every validation result applies the table:
+// Bundle reports a rule at warn as a warning and a deferred finding of a rule
+// at enforce-new as a deferred warning, so an exporter that gates on it does
+// not fail on a rule in rollout (REQ-EMG-249).
+// TestEngineRolloutsFollowTheReleaseConvention holds the maturities and the
+// Since of every row against the CHANGELOG; TestEveryNewRuleStartsInRollout
+// holds that every code literal of the engine is enforced, in the table, opt
+// in or enforced from the start. The maturity of each rule in each release is
+// in CHANGELOG.md.
 var engineRollouts = []RuleRollout{
 	// The requirement kind rules (ADR-EMG-275): warnings in v0.16, so the
 	// models that adopt the kind fields could clean up, and enforce-new since

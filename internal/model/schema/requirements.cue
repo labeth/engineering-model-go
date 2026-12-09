@@ -28,24 +28,33 @@ package model
 	appliesTo?:            #StringList
 	lintWaivers?: [...#LintWaiver]
 	realizes?:    #StringList
-	// The kind fields (ADR-EMG-275). kind is any text here: an unknown kind
-	// is requirement.kind_unknown, reported by the validator at the severity
-	// of its rollout, so a model written for a later kind still loads. The
-	// references of forEach, deadline, until and after are resolved by the
-	// validator too (requirement.foreach_unresolved,
-	// requirement.deadline_invalid, requirement.order_unresolved).
-	kind?:     string
+	// kind is the property the requirement states (ADR-EMG-275): reaction
+	// (the default), invariant (a machine invariant lists it), bounded-response
+	// (needs deadline: requirement.deadline_missing), liveness (eventually,
+	// checked in verify mode) or relational (two runs; needs evidence:
+	// requirement.relational_evidence_missing). Any other text loads and is
+	// requirement.kind_unknown; no kind on a text that says always, never,
+	// shall not, eventually or within is requirement.kind_mismatch_hint.
+	kind?: string
+	// forEach quantifies the requirement over a catalog entry ID
+	// (requirement.foreach_unresolved).
 	forEach?:  string
 	deadline?: #RequirementDeadline
-	until?:    string
-	after?:    string
+	// until is the catalog or behavior event that ends the While scope; after
+	// the one that has to happen first (requirement.order_unresolved).
+	until?: string
+	after?: string
+	// evidence names the evidence of a relational requirement.
 	evidence?: [...("test" | "translation-validation" | "analysis")]
 }
 
 // #RequirementDeadline is the bound of a bounded-response requirement:
 // within bound units (a catalog term ID), counted on the machine variable
 // clock (MACHINE-ID.variable, or the variable name of the one machine that
-// declares it).
+// declares it). A bound that is not positive, a unit that is no catalog term
+// or a clock that is missing, unknown, ambiguous or not Integer is
+// requirement.deadline_invalid. An alias::ID reference is not resolved
+// locally.
 #RequirementDeadline: {
 	bound?: number
 	unit?:  string

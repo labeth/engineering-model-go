@@ -53,6 +53,13 @@ package model
 	// defers binds the item to the findings it accepts: an open item with
 	// milestone "tier:<project tier>" and a dueDate not passed defers each
 	// named finding to a warning with poamRef (ADR-EMG-033, ADR-EMG-095).
+	// This is how a project accepts the findings that existed before a rule
+	// was promoted. The set only shrinks: an entry that matches no finding is
+	// lifecycle.poam_defers_unused, an item past its dueDate is
+	// lifecycle.poam_overdue, an item with defers and no dueDate is
+	// lifecycle.poam_defers_undated, all errors; adding an item is
+	// health.policy_weakened until an accepted health.policyDecision records
+	// it.
 	defers?: [...#POAMDefer]
 	// reason says why the deferred findings are accepted until dueDate; an
 	// item with defers needs one (lifecycle.poam_defers_unreasoned).
@@ -60,7 +67,9 @@ package model
 }
 
 #POAMDefer: {
-	// code is one exact diagnostic code; a pattern defers nothing.
+	// code is one exact diagnostic code; a pattern defers nothing and is
+	// lifecycle.poam_defers_pattern. An untiered error, a core or a gate code
+	// is never deferred.
 	code:  #NonEmpty
 	// path is the diagnostic path or its stable location (list positions
 	// replaced by item IDs, no line number); ref is the ID of an item on the

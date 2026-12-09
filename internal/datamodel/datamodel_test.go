@@ -102,3 +102,30 @@ func TestSpliceReadme(t *testing.T) {
 		t.Error("a README with markers of an unknown block was accepted")
 	}
 }
+
+// docs/data-model.md carries the schema comment of every kind and every
+// documented field, so a rule written in the CUE schema is on the page.
+// TRLC-LINKS: REQ-EMG-292
+func TestReferencePrintsSchemaComments(t *testing.T) {
+	m, err := Build()
+	if err != nil {
+		t.Fatal(err)
+	}
+	page := m.Reference()
+	for _, n := range m.Nodes {
+		for _, line := range missingLines(page, append(fieldDocRows(n), n.Doc)) {
+			t.Errorf("%s: the reference lacks the schema comment %q", n.Key, line)
+		}
+	}
+}
+
+// missingLines returns the lines that page does not contain.
+func missingLines(page string, lines []string) []string {
+	var out []string
+	for _, line := range lines {
+		if !strings.Contains(page, line) {
+			out = append(out, line)
+		}
+	}
+	return out
+}

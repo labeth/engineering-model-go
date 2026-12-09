@@ -53,6 +53,37 @@ resolves. Derived kinds are found or produced by the tools, not written in YAML.
 | Lint run | `requirements: lintRun` | - | `catalogRef` → Catalog document (not checked) |
 | Requirement | `requirements: requirements[]` | REQ-… | `kind` → kind: reaction, kind: invariant, kind: bounded-response, kind: liveness, kind: relational<br>`appliesTo` → Functional unit, any model element (checked)<br>`sourceRefs` → Referenced element, any model element (checked)<br>`realizes` → Provided item (capability), Assumption of use (checked)<br>`forEach` → any catalog term (checked)<br>`deadline.unit` → any catalog term (checked)<br>`deadline.clock` → Machine variable (checked)<br>`until` → Event, Event term (checked)<br>`after` → Event, Event term (checked)<br>`text names terms (EARS lint)` → any catalog term |
 
+### Assumption of use
+
+An assumption of use: a condition every user of the module must show holds, by a requirement link with evidence (link.aou_unverified). The assumptions of use; adding one is a major contract change, removing one minor (engws contract-diff).
+
+### Provided item (capability)
+
+An item a module provides to its users or requires of its dependencies. The provided items. A published capability that no requirement realizes is contract.unrealized; a requirement that realizes a published item must be in that publication (contract.realizer_unpublished).
+
+| Field | Meaning |
+|---|---|
+| `kind` | capability (CAP-*), the only provided kind a requirement link can name (ADR-EMG-022), or interface, which wires architecture. |
+| `note` | The text of a capability: changing it is a contract change every user reviews. |
+
+### Required item
+
+An item a module provides to its users or requires of its dependencies.
+
+| Field | Meaning |
+|---|---|
+| `kind` | capability (CAP-*), the only provided kind a requirement link can name (ADR-EMG-022), or interface, which wires architecture. |
+| `note` | The text of a capability: changing it is a contract change every user reviews. |
+
+### Requirement
+
+| Field | Meaning |
+|---|---|
+| `kind` | kind is the property the requirement states (ADR-EMG-275): reaction (the default), invariant (a machine invariant lists it), bounded-response (needs deadline: requirement.deadline_missing), liveness (eventually, checked in verify mode) or relational (two runs; needs evidence: requirement.relational_evidence_missing). Any other text loads and is requirement.kind_unknown; no kind on a text that says always, never, shall not, eventually or within is requirement.kind_mismatch_hint. |
+| `forEach` | forEach quantifies the requirement over a catalog entry ID (requirement.foreach_unresolved). |
+| `until` | until is the catalog or behavior event that ends the While scope; after the one that has to happen first (requirement.order_unresolved). |
+| `evidence` | evidence names the evidence of a relational requirement. |
+
 ## Architecture
 
 | Kind | Where | ID prefix | References |
@@ -69,6 +100,10 @@ resolves. Derived kinds are found or produced by the tools, not written in YAML.
 | Semantic element | `architecture: architecture.semantics.elements[]` | - | `owner` → Semantic element, any model element (checked)<br>`typeRef` → Semantic element, any model element (not checked)<br>`specializes` → Semantic element, any model element (not checked)<br>`subsets` → Semantic element, any model element (not checked)<br>`redefines` → Semantic element, any model element (not checked)<br>`references` → Semantic element, any model element (checked) |
 | Semantic import | `architecture: architecture.semantics.imports[]` | - | - |
 | Semantic relationship | `architecture: architecture.semantics.relationships[]` | - | `source` → Semantic element, any model element (checked)<br>`target` → Semantic element, any model element (checked)<br>`triggers` → Event (checked)<br>`owner` → Semantic element, any model element (checked)<br>`itemRef` → Semantic element, any model element (checked) |
+
+### Actor
+
+An actor of the architecture; kind says whether it is a person (or a role people hold), an AI agent or bot, or a system such as a pipeline (REQ-EMG-240).
 
 ## Behavior and formal verification
 
@@ -91,6 +126,10 @@ resolves. Derived kinds are found or produced by the tools, not written in YAML.
 | kind: bounded-response | requirements: requirements[].kind (derived) | - | `deadline.clock counts on` → Machine variable<br>`deadline check` → Quint module |
 | kind: liveness | requirements: requirements[].kind (derived) | - | `temporal check, verify mode` → Quint module |
 | kind: relational | requirements: requirements[].kind (derived) | - | `evidence, no machine` → Test |
+
+### State machine
+
+A first-class state machine: one initial state, typed variables, guarded transitions and invariants. Guards, effects and invariant expressions are source strings parsed during semantic projection.
 
 ## Code and verification evidence
 
@@ -120,6 +159,20 @@ resolves. Derived kinds are found or produced by the tools, not written in YAML.
 | Threat scenario | `assurance: assurance.threatScenarios[]` | TS-… | `attackVectorRef` → Attack vector (checked)<br>`entryPoint` → Interface, any model element (not checked)<br>`appliesTo` → Functional unit, any model element (checked)<br>`flowRefs` → Flow (checked)<br>`riskRef` → Risk (checked)<br>`relatedControls` → Control (checked)<br>`assumptionRefs` → Threat assumption (checked)<br>`outOfScopeRefs` → Threat out of scope (checked)<br>`mitigationRefs` → Threat mitigation (checked)<br>`verificationRefs` → Control verification (checked)<br>`owner` → Actor (checked)<br>`acceptedBy.decisionRef` → Decision (checked) |
 | Trust boundary | `assurance: assurance.trustBoundaries[]` | TB-… | `parentRef` → Trust boundary (checked)<br>`members` → Functional unit, any model element (checked) |
 
+### POA&M item
+
+| Field | Meaning |
+|---|---|
+| `reason` | reason says why the deferred findings are accepted until dueDate; an item with defers needs one (lifecycle.poam_defers_unreasoned). |
+
+### Risk
+
+| Field | Meaning |
+|---|---|
+| `id` | alias::ID is reserved for entities imported by composition. |
+| `dependencies` | dependencies names engmod.yml dependency aliases the risk is about. |
+| `acceptsFindings` | acceptsFindings names the blocking findings the owner accepted as this risk for the revision in acceptedBy.revision (REQ-EMG-234). |
+
 ## Compliance
 
 | Kind | Where | ID prefix | References |
@@ -136,6 +189,27 @@ resolves. Derived kinds are found or produced by the tools, not written in YAML.
 | Code health policy | `engmod.yml: health` | - | `policyDecision` → Decision (checked)<br>`baseline.decision` → Decision (checked) |
 | Health waiver | `engmod.yml: health.waivers[]` | - | `decision` → Decision (checked) |
 | Life-cycle tier | `engmod.yml: lifecycle` | - | `tierDecision` → Decision (checked)<br>`tier` is one of poc, prototype, mvp, product, operational |
+
+### Code coverage exemption
+
+Exempts one model element from the element to code coverage checks (ADR-EMG-069): the reason is at least 20 characters and the decision must be accepted (reported by internal/trace as code.exemption_unjustified).
+
+### Code health policy
+
+Configures the optional code health report (ADR-EMG-051): without it nothing health related is computed or reported.
+
+| Field | Meaning |
+|---|---|
+| `policyDecision` | policyDecision is the accepted decision that records a weakening of this block against the base revision (ADR-EMG-051, amended by the review). |
+| `floor` | floor is the lowest file score that needs no baseline cover (ADR-EMG-087); the range 1.0 to 10.0 is reported by internal/validate with a path. |
+
+### Health waiver
+
+Waives one finding (code, path, function) on the strength of an accepted decision.
+
+### Life-cycle tier
+
+Declares the project tier: the bar for the default branch and every release. Validation keys the severity of the tier rules on it (internal/validate.TierPolicy). The schema leaves lifecycle, bundles and tierDecision optional so that tools can load and report an incomplete model; internal/validate reports each absent one as an error with its remedy (lifecycle.missing, lifecycle.bundles_missing, lifecycle.tier_decision_missing).
 
 ## Process and method
 
@@ -154,6 +228,73 @@ resolves. Derived kinds are found or produced by the tools, not written in YAML.
 | Standard clause | `process: process.standards[].clauses[]` | - | `previous` → Standard clause (not checked) |
 | Tool | `process: process.tools[]` | TOOL-… *required* | - |
 
+### Method binding
+
+Binds a process step to the skills, agents, checks and CI jobs that perform it today. A step no binding names is an unbound step of the projection, a gap and not an error.
+
+| Field | Meaning |
+|---|---|
+| `step` | step is FLOW/STEP, or alias::FLOW/STEP of a published flow (method.step_unknown). |
+| `gap` | gap says what is not handled. |
+
+### Statement of applicability
+
+The statement of applicability of a standard, normally in the company module; coverage uses those of the root module.
+
+### Artifact type
+
+A kind of artifact a step takes or makes.
+
+| Field | Meaning |
+|---|---|
+| `owner` | owner is the tool that owns it; required by validation (process.artifact_type_unowned). |
+
+### Process flow
+
+A flow with its own semantic version. MAJOR: a step added, removed or reordered, or its kind, performer, RAPID, criteria, successors, target, tailoring or lock changed, an input or output or a mapping removed. MINOR: a compatible addition or a changed owner, group or phase. PATCH: wording. A smaller bump than the changes need is process.flow_version_unbumped.
+
+### Process step
+
+| Field | Meaning |
+|---|---|
+| `light` | light is the done-when text below the tier of applies. |
+
+### Step criterion
+
+An entry or exit criterion of a step, with the artifact types that evidence it.
+
+### Standard mapping
+
+Maps a step or method binding to a clause. A clause about what is done maps to the step; one about how (a platform, pinned tools) maps to the method binding, so a method change leaves the process claims alone.
+
+### Phase
+
+A life-cycle phase a flow belongs to.
+
+### Role
+
+A role a step names as performer, accountable or in its RAPID; never a person's name.
+
+### Standard
+
+A standards catalog of one edition. A new edition is a new catalog (a new major module path), because clause IDs change. A clause reference without STD-ID/ resolves when one standard of the module defines it, else process.clause_ambiguous.
+
+| Field | Meaning |
+|---|---|
+| `href` | href is where the licensed copy is kept. |
+
+### Standard clause
+
+A clause of a standard by its own ID and a short title of ours, never the text of the standard.
+
+| Field | Meaning |
+|---|---|
+| `previous` | previous names the clause of the previous edition. |
+
+### Tool
+
+A tool that owns artifact types or opens them.
+
 ## Composition across repositories
 
 | Kind | Where | ID prefix | References |
@@ -168,6 +309,25 @@ resolves. Derived kinds are found or produced by the tools, not written in YAML.
 | Manifest | `engmod.yml` | - | - |
 | Workspace file | `engmod.work.yml` | - | - |
 | Lock file | engws, engmod.lock.yml (derived) | - | `pins` → Dependency |
+
+### Publication
+
+| Field | Meaning |
+|---|---|
+| `process` | process lists flows, roles, tools, artifact types, standards and phases of the process document; a flow publishes its steps and a standard its clauses. method lists method bindings. |
+
+### Requirement link
+
+A requirement link from a local requirement to a contract item a dependency publishes: a capability (alias::CAP-*) or an assumption of use (alias::AOU-*). The direction is child to parent (ADR-EMG-022), and the link records the published version it was reviewed at (ADR-EMG-030).
+
+| Field | Meaning |
+|---|---|
+| `parent` | The local requirement the child capability realizes upward, which meets requirement.no_parent; a link to a capability needs it (link.parent_missing), and it must be a local requirement (link.parent_unknown). |
+| `child` | The published contract item, alias::ID; an item the dependency does not publish is link.child_unpublished, one that does not exist at the pin is link.broken. |
+| `evidence` | Local requirement, test or control IDs that show an assumption of use holds; a published assumption without such a link is link.aou_unverified. |
+| `status` | claimed, as engws link add writes it (link.claimed_only), or accepted after a review by a person (engws review-links --accept). |
+| `reviewedBy` | The architecture.actors entry who reviewed an accepted link (link.review_unrecorded when missing or unknown). |
+| `reviewedOn` | The calendar date of that review. |
 
 ## Views and documents
 
@@ -205,3 +365,9 @@ resolves. Derived kinds are found or produced by the tools, not written in YAML.
 | SQA audit | `aviation: aviation.sqaAudits[]` | - | `evidence` → Life-cycle data item, any model element (checked) |
 | Tool assessment | `aviation: aviation.tools[]` | - | `assessment.evidence` → Life-cycle data item, any model element (checked)<br>`baseline` → Configuration baseline (checked) |
 | Verification case | `aviation: aviation.verificationCases[]` | - | `requirementRefs` → Requirement (checked)<br>`procedureRef` → Procedure (checked) |
+
+### Life-cycle data item
+
+| Field | Meaning |
+|---|---|
+| `rationale` | rationale explains a not-applicable state (ADR-EMG-035). |

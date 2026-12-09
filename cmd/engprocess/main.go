@@ -24,7 +24,33 @@ const usageText = `usage:
   engprocess export   --model <engmod.yml> [--out <file>] [--workspace off|<path>] [--lock check|write]
   engprocess coverage --model <engmod.yml> [--flow <ref>]... [--tier <tier>] [--bundle <bundle>]... [--standard <ref>]... [--confirmed-only] [--out <file>]
   engprocess gemara   --model <engmod.yml> --out-dir <dir> [--author <name>] [--author-id <id>] [--version <v>] [--date <date>]
-  engprocess versions --model <engmod.yml> --base <git ref> [--repo <dir>]`
+  engprocess versions --model <engmod.yml> --base <git ref> [--repo <dir>]
+
+` + processGuide
+
+// processGuide says what each subcommand writes and checks.
+const processGuide = `export writes the composed process of the model and its dependencies as the
+process projection, engmod-process-projection/1 JSON. Every reference is
+canonical (<module path>::ID, ::PROC-ID/STEP, ::STD-ID/CLAUSE); one that does
+not resolve keeps its text and has a diagnostic. Only what the selected
+publications expose is exported, lists are sorted and paths are relative to
+the model directory, so the export is reproducible. It exits 1 on an error.
+
+coverage counts, per standard, the clauses covered, partly covered, not
+applicable, handled by an external flow and the gaps, for every flow or the
+flows given with --flow rolled up through their subflows, at --tier and
+--bundle.
+
+gemara writes one OpenSSF Gemara mapping document per standard that has a
+mapping (process-mapping-<standard>.yaml).
+
+versions compares the flows with the model at --base (the previous release
+tag) and fails with process.flow_version_unbumped when a flow bumps less than
+its changes need; engws release-check runs the same check and also needs the
+release tag to bump at least as much as the largest flow change.
+
+The fields and rules of the process and method documents are the comments of
+internal/model/schema/process.cue and method.cue, listed in docs/data-model.md.`
 
 // main runs engprocess and exits with its code: 0 ok, 1 an error
 // diagnostic or a failed check, 2 a usage or input error.
