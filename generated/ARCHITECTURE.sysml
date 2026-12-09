@@ -6971,7 +6971,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-310' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall resolve the links of strategy, process and decision records to the enterprise and governance records.";
-        attribute 'notes' : 'String' = "ADR-EMG-299. A strategy serves one record or a list (RefList); an option is about any records; a goal depends on capabilities (CAP-, BCAP-) and is realized by policies (POL-); a goal, objective or diagnosis may be motivated by an obligation (OBL-); an objective says its measure in words when no MEAS- exists; a process flow realizes value stages (VS-X/STAGE); a step uses capabilities, follows guardrails (GR-) and cites whole standards (STD-); a value stage takes lists of entry, exit and value statements; decisions and process records carry an infoClass. An owner written as an ID is a checked reference on every record (#OwnerRef).";
+        attribute 'notes' : 'String' = "ADR-EMG-299. A strategy serves one record or a list (RefList); an option is about any records; a goal depends on capabilities (CAP-, BCAP-) and is realized by policies (POL-); a goal, objective or diagnosis may be motivated by an obligation (OBL-); an objective says its measure in words when no MEAS- exists; a process flow realizes value stages (VS-X/STAGE); a step uses capabilities, follows guardrails (GR-) and cites whole standards (STD-); a value stage takes one entry, exit and value statement or a list of them (RefList); decisions and process records carry an infoClass. An owner written as an ID is a checked reference on every record (#OwnerRef).";
     }
 
     @EngineeringElement {

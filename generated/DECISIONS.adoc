@@ -3559,7 +3559,7 @@ A validation of the enterprise architecture kinds against converted reference da
 tool) found two kinds of gap. Links the source holds had no field: a goal that depends on capabilities or is realized by
 policies or motivated by an obligation, an option about a strategy, an objective measured in words, a strategy that
 serves several others, a flow that realizes a value stage, a step that uses a capability, follows a guardrail or cites a
-whole standard, value stage criteria as lists, and an information class on decisions and process records. And fields
+whole standard, value stage criteria as one text or a list, and an information class on decisions and process records. And fields
 the schema or a core rule required (a standard edition, a flow version and owner, an initiative owner, a decision's
 date, text and consequences, a decision status draft) stopped a whole module at every tier, so a converted module could
 not be held at prototype while it is cleaned up. Recommended by the implementing agent; proposed, not accepted.
@@ -3568,7 +3568,7 @@ not be held at prototype while it is cleaned up. Recommended by the implementing
 
 The links are optional fields checked as references: strategy serves (one ID or a list), option about, goal dependsOn
 (CAP-, BCAP-) and realizedBy (POL-), motivatedBy also takes OBL-, objective measure (text), flow realizes (VS-X/STAGE),
-step uses (CAP-, BCAP-), follows (GR-) and cites (STD-), value stage entry, exit and value as lists, and infoClass on
+step uses (CAP-, BCAP-), follows (GR-) and cites (STD-), value stage entry, exit and value as one text or a list, and infoClass on
 decisions, standards, flows, phases, roles, tools and artifact types. An owner written as an ID is a checked reference on
 every record. The schema no longer requires a standard edition, a flow version or owner or an initiative owner; their
 absence is process.standard_edition_missing, process.flow_version_missing, process.flow_owner_missing and

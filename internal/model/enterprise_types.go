@@ -47,9 +47,9 @@ type ValueStage struct {
 	Title       string   `yaml:"title"`
 	Description string   `yaml:"description,omitempty"`
 	EnabledBy   []string `yaml:"enabledBy,omitempty"`
-	Entry       []string `yaml:"entry,omitempty"`
-	Exit        []string `yaml:"exit,omitempty"`
-	Value       []string `yaml:"value,omitempty"`
+	Entry       RefList  `yaml:"entry,omitempty"`
+	Exit        RefList  `yaml:"exit,omitempty"`
+	Value       RefList  `yaml:"value,omitempty"`
 }
 
 // ValueStream is a value stream (VS-) and its stages.

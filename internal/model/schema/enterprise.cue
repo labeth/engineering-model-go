@@ -60,9 +60,9 @@ package model
 	title:        #NonEmpty
 	description?: #NonEmpty
 	enabledBy?:   [...#ModelRef]
-	entry?:       [...#NonEmpty]
-	exit?:        [...#NonEmpty]
-	value?:       [...#NonEmpty]
+	entry?:       #NonEmpty | [...#NonEmpty]
+	exit?:        #NonEmpty | [...#NonEmpty]
+	value?:       #NonEmpty | [...#NonEmpty]
 }
 
 // #ValueStream is an end-to-end series of stages that creates a result of

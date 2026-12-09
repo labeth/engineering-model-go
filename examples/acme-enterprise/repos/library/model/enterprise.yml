@@ -51,8 +51,8 @@ valueStreams:
   - id: RELEASE
     title: Release the change
     enabledBy: [BCAP-ACME-RELEASE-MANAGEMENT]
-    entry: [The change is reviewed.]
-    value: [The customer can use the change.]
+    entry: The change is reviewed.
+    value: The customer can use the change.
 dataDomains:
 - id: DD-ACME-PRODUCT-DATA
   infoClass: {level: internal}

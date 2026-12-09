@@ -73,6 +73,22 @@ func TestLoadEnterpriseLibrary(t *testing.T) {
 	}
 }
 
+// A stage writes its entry, exit and value as one text or a list of texts:
+// PLAN of the acme library writes a list, RELEASE single texts.
+// Mutation: making a stage's entry a list only, in the schema or in Go,
+// fails this test.
+// TRLC-LINKS: REQ-EMG-310
+func TestValueStageTakesOneTextOrAList(t *testing.T) {
+	b, err := LoadBundle(copyEnterpriseExample(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	stages := b.Enterprise.ValueStreams[0].Stages
+	if len(stages[0].Exit) != 2 || len(stages[1].Entry) != 1 || len(stages[1].Value) != 1 {
+		t.Errorf("stages = %+v, want two exit texts of PLAN and one entry and value text of RELEASE", stages)
+	}
+}
+
 // documentsOf names the documents of the bundle a library should and should
 // not have: requirements, enterprise, governance, records (any record
 // document) and strategy (a strategy document).
@@ -183,6 +199,7 @@ func TestEnterpriseSchemaRejects(t *testing.T) {
 		{"a capability level is 1 to 6", [3]string{"model/enterprise.yml", "  level: 3\n", "  level: 7\n"}, "level"},
 		{"an operating model is known", [3]string{"model/enterprise.yml", "operatingModel: federated", "operatingModel: outsourced"}, "operatingModel"},
 		{"a stage ID is a part ID", [3]string{"model/enterprise.yml", "  - id: PLAN\n", "  - id: plan/stage\n"}, "id"},
+		{"a stage entry is a text", [3]string{"model/enterprise.yml", "    entry: The change is reviewed.\n", "    entry: 3\n"}, "entry"},
 		{"a value stream has stages", [3]string{"model/enterprise.yml", "  status: approved\n  stages:\n", "  status: approved\n  stages: []\n  oldStages:\n"}, "stages"},
 		{"an obligation class is known", [3]string{"model/governance.yml", "class: certification", "class: custom"}, "class"},
 		{"a guardrail id is GR-", [3]string{"model/governance.yml", "- id: GR-ACME-REVIEWED-CHANGE", "- id: POL-ACME-REVIEWED-CHANGE"}, "id"},

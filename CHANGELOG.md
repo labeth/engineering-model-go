@@ -40,7 +40,7 @@ semantic versioning.
   record or a list; an option is `about` records; a goal `dependsOn` capabilities (`CAP-`, `BCAP-`) and is `realizedBy`
   policies (`POL-`); `motivatedBy` takes an obligation (`OBL-`); an objective says its `measure` in words; a process flow
   `realizes` value stages (`VS-X/STAGE`); a step `uses` capabilities, `follows` guardrails and `cites` whole standards; a
-  value stage's `entry`, `exit` and `value` are lists; decisions, standards, flows, phases, roles, tools and artifact
+  value stage's `entry`, `exit` and `value` take one text or a list; decisions, standards, flows, phases, roles, tools and artifact
   types take an `infoClass`. An owner written as an ID is a checked reference on every record.
 - **Accountability rules keyed by the tier, in rollout at `warn` since v0.18 (REQ-EMG-311).**
   `process.standard_edition_missing`, `process.flow_version_missing`, `process.flow_owner_missing`,
