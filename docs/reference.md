@@ -849,7 +849,7 @@ It exposes 60+ tools grouped into families, including:
 
 Additional export/validation docs:
 
-- MCP-first agent workflow and tagging contract: `docs/skills/architecture-mcp-workflow.md`
+- MCP-first agent workflow and tagging contract: `.opencode/skills/engineering-model-architecture-ai/SKILL.md`
 - OSCAL, Threat Dragon, Structurizr, TRLC and LOBSTER: `-h` of `engoscal`, `engdragon`,
   `engstruct`, `engtrlc` and `englobster` says what each writes and how to check it.
 
@@ -1917,10 +1917,9 @@ version rules (also run by `engws release-check`), the Go API and the MCP tools 
 
 Use these docs to drive AI-agent development workflows and tagging conventions:
 
-- OpenCode-ready skill (auto-discoverable by `opencode debug skill`): `.opencode/skills/engineering-model-architecture-ai/SKILL.md`
-- framework-neutral workflow and tagging contract: `docs/skills/architecture-mcp-workflow.md`
-- OpenCode adapter prompt: `docs/skills/adapters/opencode-skill-prompt.md`
-- generic adapter prompt for other frameworks: `docs/skills/adapters/generic-agent-prompt.md`
+- OpenCode-ready skill (auto-discoverable by `opencode debug skill`), the workflow and tagging contract: `.opencode/skills/engineering-model-architecture-ai/SKILL.md`
+- OpenCode adapter prompt: `.opencode/skills/engineering-model-architecture-ai/references/opencode-skill-prompt.md`
+- generic adapter prompt for other frameworks: `.opencode/skills/engineering-model-architecture-ai/references/generic-agent-prompt.md`
 
 ## Example Project
 

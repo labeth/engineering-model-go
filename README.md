@@ -1283,7 +1283,9 @@ tools such as `trace.matrix`, `requirements.impact` or `model.patch`.
   `engtrlc`, `englobster`) says with `-h` what it writes and how to check its output; the
   Gemara field mapping is `go doc ./internal/export/gemara`, and the SysML v2 rules are the
   decisions ADR-EMG-015 and ADR-EMG-017.
-- [The agent workflow](docs/skills/architecture-mcp-workflow.md) for AI agents using the MCP server.
+- The agent workflow for AI agents using the MCP server: the OpenCode skill
+  [.opencode/skills/engineering-model-architecture-ai](.opencode/skills/engineering-model-architecture-ai/SKILL.md),
+  with adapter prompts for other agent frameworks in its `references/`.
 - Examples: [payments](examples/payments-engineering-sample),
   [coffee fleet](examples/coffee-fleet-ota-cloud-sample),
   [flight control](examples/dal-c-flight-control-sample),
