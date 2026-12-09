@@ -466,6 +466,7 @@ publications:
   - REQ-EMG-297
   - REQ-EMG-298
   - REQ-EMG-299
+  - REQ-EMG-300
   views:
   - VIEW-ARCHITECTURE-INTENT
   - VIEW-TRACEABILITY

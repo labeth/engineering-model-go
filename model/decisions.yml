@@ -3217,3 +3217,21 @@ decisions:
   consequences:
   - 'engmod.yml names this decision in health.policyDecision, so enghealth check against a base without the item records the larger deferred set instead of failing with health.policy_weakened.'
   - 'Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.'
+- id: DEC-HEALTH-STRATEGY-API-2026-12-09
+  title: The requirement of the strategy API stays implemented, deferred by one POA&M item, until a person reviews it
+  status: proposed
+  date: 2026-12-09
+  context: |-
+    REQ-EMG-300 (the strategy record types and checks of the Go facade, ADR-EMG-293) is new. A requirement is never verified
+    without a person's review; an AI review does not count as one. At the operational tier a requirement that is not verified
+    is lifecycle.requirement_unverified, an error, so the model check fails unless a POA&M item defers it. The new item
+    POAM-HUMAN-REVIEW-STRATEGY-API-2026-12-09 grows the deferred set against the base revision, which enghealth check reports
+    as health.policy_weakened until health.policyDecision names an accepted decision that records it. Recommended by the
+    implementing agent, to be accepted by the owner.
+  decision: |-
+    REQ-EMG-300 stays implemented and POAM-HUMAN-REVIEW-STRATEGY-API-2026-12-09 (due 2027-01-31, with a reason) defers its
+    lifecycle.requirement_unverified until a person reviews the change and records verified. When the owner accepts this
+    decision, health.policyDecision of engmod.yml names it, which records the growth of the deferred set for enghealth check.
+  consequences:
+  - 'Until the owner accepts this decision and engmod.yml names it in health.policyDecision, enghealth check against a base without the item fails with health.policy_weakened.'
+  - 'The requirement leaves the item when a person has reviewed it and engws status-suggest records verified; the item then matches nothing and is lifecycle.poam_defers_unused, so it is removed with the review.'

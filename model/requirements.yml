@@ -3062,3 +3062,15 @@ requirements:
       - EVT-MCP-TOOL-CALL-RECEIVED
       - FLOW-MCP-TOOL-CALL
     realizes: [CAP-EMG-MCP-INTEGRATION]
+  - id: REQ-EMG-300
+    status: implemented
+    text: 'When go api call is received, the engineering model go shall provide the strategy record types with their checks through the Go API.'
+    notes: 'ADR-EMG-293. strategy_api.go aliases every exported type of internal/model/strategy_types.go at the root (NeedsDocument, Goal, TraceLink and the others; no name clashes with the root, so none is renamed), with StrategyIndex, StrategyRecord, StrategyRef, PrefixRule and StrategyImport, and wraps the engine code a strategy tool reuses: HasStrategyDocuments, NewStrategyIndex, StrategyPrefixes, PrefixRuleOf (internal/model) and VerbFirst, StrategyRemedy, StrategyImportDiagnostics (internal/validate). It adds no validation rule. model_api.go gains the aliases of the health, machine and code coverage types the facade missed, so every exported type reachable from Bundle and the other model roots has an alias.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the types reachable from Bundle, CanonicalBundle, WorkspaceDocument, ManifestDocument, AuthoringContract and SemanticModel are walked, then the root facade exports an alias of each, the strategy documents included; when the company strategy module of the atlas industries example is loaded through the facade, then its goal reads through the aliases, VerbFirst accepts its statement and rejects one that starts with The, the strategy index returns the goal with kind goal, PrefixRuleOf gives GOAL- to the strategy document and POL- as reserved, StrategyRemedy gives the remedy of strategy.reference_unknown and StrategyImportDiagnostics reports strategy.reference_unknown and strategy.reference_unpublished for dependencies that define or publish nothing.'
+    appliesTo:
+      - FU-MODEL-LOADER
+      - FU-VALIDATION-ENGINE
+      - EVT-GO-API-CALL-RECEIVED
+      - FLOW-GO-READ-MODEL
+    realizes: [CAP-EMG-GO-API]

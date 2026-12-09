@@ -7,6 +7,8 @@ import (
 	"go/token"
 	"os"
 	"path/filepath"
+	"reflect"
+	"sort"
 	"strings"
 	"testing"
 
@@ -302,6 +304,112 @@ func TestFacadeReexportsEngine(t *testing.T) {
 		view := facadeView{pkg: pkg, impl: impl, root: root}
 		view.checkReexported(t, view.checkInternalOnly(t))
 	}
+}
+
+// Every exported engine type reachable from the model roots, the strategy
+// documents of Bundle included, has an alias at the root under its own name,
+// so an external caller can name every value LoadBundle returns. The walk
+// follows exported struct fields, pointers, slices, arrays, maps and function
+// signatures; root exported names are read as TestFacadeReexportsEngine reads
+// them.
+// TRLC-LINKS: REQ-EMG-001, REQ-EMG-044, REQ-EMG-300
+func TestFacadeAliasesEveryReachableModelType(t *testing.T) {
+	root := exportedNames(t, ".")
+	reached := reachableEngineTypes(
+		reflect.TypeOf(engmodel.Bundle{}), reflect.TypeOf(engmodel.CanonicalBundle{}),
+		reflect.TypeOf(engmodel.WorkspaceDocument{}), reflect.TypeOf(engmodel.ManifestDocument{}),
+		reflect.TypeOf(engmodel.AuthoringContract{}), reflect.TypeOf(engmodel.SemanticModel{}),
+	)
+	if !reached["NeedsDocument"] || !reached["TraceLink"] {
+		t.Fatalf("the walk from Bundle missed the strategy documents: %v", sortedNames(reached))
+	}
+	for _, name := range sortedNames(reached) {
+		if !root[name] {
+			t.Errorf("%s is reachable from the model roots but the root facade has no alias %s", name, name)
+		}
+	}
+}
+
+// enginePackagePrefix is the import path prefix of the engine's internal packages.
+const enginePackagePrefix = "github.com/labeth/engineering-model-go/internal/"
+
+// reachableEngineTypes returns the names of the exported named engine types
+// reachable from the roots.
+func reachableEngineTypes(roots ...reflect.Type) map[string]bool {
+	w := typeWalk{seen: map[reflect.Type]bool{}, names: map[string]bool{}}
+	for _, r := range roots {
+		w.visit(r)
+	}
+	return w.names
+}
+
+// typeWalk is a walk over a type graph that visits each type once.
+type typeWalk struct {
+	seen  map[reflect.Type]bool
+	names map[string]bool
+}
+
+// visit records an engine type and walks the types it is built from.
+func (w typeWalk) visit(t reflect.Type) {
+	if w.seen[t] {
+		return
+	}
+	w.seen[t] = true
+	if strings.HasPrefix(t.PkgPath(), enginePackagePrefix) && token.IsExported(t.Name()) {
+		w.names[t.Name()] = true
+	}
+	for _, next := range componentTypes(t) {
+		w.visit(next)
+	}
+}
+
+// componentTypes returns the types a type is built from: the types of its
+// exported fields, its element and key types and its signature.
+func componentTypes(t reflect.Type) []reflect.Type {
+	switch t.Kind() {
+	case reflect.Struct:
+		return exportedFieldTypes(t)
+	case reflect.Pointer, reflect.Slice, reflect.Array:
+		return []reflect.Type{t.Elem()}
+	case reflect.Map:
+		return []reflect.Type{t.Key(), t.Elem()}
+	case reflect.Func:
+		return signatureTypes(t)
+	}
+	return nil
+}
+
+// exportedFieldTypes returns the types of the exported fields of a struct.
+func exportedFieldTypes(t reflect.Type) []reflect.Type {
+	var out []reflect.Type
+	for i := 0; i < t.NumField(); i++ {
+		if f := t.Field(i); f.IsExported() {
+			out = append(out, f.Type)
+		}
+	}
+	return out
+}
+
+// signatureTypes returns the parameter and result types of a function type.
+func signatureTypes(t reflect.Type) []reflect.Type {
+	var out []reflect.Type
+	for i := 0; i < t.NumIn(); i++ {
+		out = append(out, t.In(i))
+	}
+	for i := 0; i < t.NumOut(); i++ {
+		out = append(out, t.Out(i))
+	}
+	return out
+}
+
+// sortedNames returns the names of a set, sorted.
+func sortedNames(set map[string]bool) []string {
+	out := make([]string, 0, len(set))
+	for name := range set {
+		out = append(out, name)
+	}
+	sort.Strings(out)
+	return out
 }
 
 // facadeView is an implementation package with the names it exports and the
