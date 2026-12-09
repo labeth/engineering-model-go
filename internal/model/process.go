@@ -130,6 +130,13 @@ type Standard struct {
 	Href        string           `yaml:"href,omitempty"`
 	Description string           `yaml:"description,omitempty"`
 	Clauses     []StandardClause `yaml:"clauses"`
+	// Origin is external (the default) or organisation; a standard of the
+	// organisation has an Owner and a Status (ADR-EMG-297).
+	Origin          string  `yaml:"origin,omitempty" json:",omitempty"`
+	Owner           string  `yaml:"owner,omitempty" json:",omitempty"`
+	Status          string  `yaml:"status,omitempty" json:",omitempty"`
+	Standardisation string  `yaml:"standardisation,omitempty" json:",omitempty"`
+	ExtRef          *ExtRef `yaml:"extRef,omitempty" json:",omitempty"`
 }
 
 // StandardClause is one clause or control of a standard; Previous names the

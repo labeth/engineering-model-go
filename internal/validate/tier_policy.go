@@ -82,6 +82,17 @@ const (
 	// rowHint is a warning at every tier: a text heuristic that suggests a
 	// field, never an error (ADR-EMG-275).
 	rowHint = "WWWWW"
+	// rowOwnership is a warning at poc and prototype and an error from mvp:
+	// the owners and fits of the enterprise and governance records
+	// (ADR-EMG-295, ADR-EMG-296), so a module of reference data converted from
+	// another system starts at prototype with a backlog and has to clean it
+	// before it reaches mvp. The rules are in rollout at warn first
+	// (engineRollouts).
+	rowOwnership = "WWEEE"
+	// rowDecisionChain is a warning up to mvp and an error at product and
+	// operational: a superseded decision whose successor the record does not
+	// name (ADR-EMG-298). In rollout at warn first (engineRollouts).
+	rowDecisionChain = "WWWEE"
 )
 
 // requirementLinkCodes are the strictness-dependent rules of ADR-EMG-022:
@@ -123,6 +134,11 @@ var tierTable = map[string]tierRow{
 	"code.model_link_kind_mismatch":               {base: rowStrictCoverage, note: "an ENGMODEL-LINKS target that exists but is a requirement or a catalog term, not a model element"},
 	"code.trace_unattached":                       {base: rowStrictCoverage, note: "a trace marker block not attached to any declaration"},
 	"behavior.requirement_unmodeled":              {base: rowHygiene, note: "an event-driven or state-driven requirement that no machine invariant lists and whose appliesTo names no machine, state, transition, event or flow (only in a model with a machine; retired, rejected and derived requirements excepted), and a requirement of kind invariant that no machine invariant lists; a relational requirement is not asked (ADR-EMG-275)"},
+	"ownership.owner_missing":                     {base: rowOwnership, note: "a business capability of level 1 or 2, a value stream, an application, an obligation, a principle, a policy, a guardrail or a standard of origin organisation without owner, or a business capability below level 2 whose parents name none (ADR-EMG-295)"},
+	"ownership.owner_unresolved":                  {base: rowOwnership, note: "an owner of such a record written as text, not as the ID of a role, org unit, team, actor or stakeholder (ADR-EMG-295)"},
+	"decision.superseded_by_missing":              {base: rowDecisionChain, note: "a decision with status superseded that names no supersededBy (ADR-EMG-298)"},
+	"decision.supersede_unlinked":                 {base: rowDecisionChain, note: "a decision supersededBy that names no decision of the model, or one whose supersedes does not list it (ADR-EMG-298)"},
+	"capability.fit_missing":                      {base: rowOwnership, note: "a trace link to a business capability (BCAP-), or a business capability an application supports, without fit (ADR-EMG-296)"},
 	"requirement.kind_unknown":                    {base: rowRequirementKind, note: "a requirement kind that is not reaction, invariant, bounded-response, liveness or relational (ADR-EMG-275)"},
 	"requirement.deadline_missing":                {base: rowRequirementKind, note: "a bounded-response requirement without deadline (ADR-EMG-275)"},
 	"requirement.deadline_invalid":                {base: rowRequirementKind, note: "a requirement deadline whose bound is not positive, whose unit is not a catalog term or whose clock is not an Integer variable of a local machine (ADR-EMG-275)"},

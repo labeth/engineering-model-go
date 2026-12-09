@@ -1,0 +1,6 @@
+schemaVersion: 3
+replacements:
+- module: models.acme.example/enterprise/library@v0
+  path: ./repos/library
+- module: models.acme.example/teams/delivery@v0
+  path: ./repos/delivery

@@ -52,11 +52,15 @@ package model
 	owner?:     string
 }
 
+// #DataObject is a data object of the system. domain names the enterprise
+// data domain it belongs to (DD-, the enterprise document, local or
+// alias::DD-; ADR-EMG-294).
 #DataObject: {
 	id?:              string
 	name?:            string
 	termRef?:         string
 	schemaRef?:       string
+	domain?:          #ModelRef
 	sensitivity?:     string
 	classification?:  string
 	regulatoryTags?:  #StringList

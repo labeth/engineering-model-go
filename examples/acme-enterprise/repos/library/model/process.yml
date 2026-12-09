@@ -1,0 +1,18 @@
+schemaVersion: 3
+process:
+  roles:
+  - {id: ROLE-ACME-CTO, title: Chief technology officer, kind: person}
+  - {id: ROLE-ACME-HEAD-OF-ENGINEERING, title: Head of engineering, kind: person}
+  - {id: ROLE-ACME-QUALITY-MANAGER, title: Quality manager, kind: person}
+  - {id: ROLE-ACME-TEAM-LEAD, title: Team lead, kind: person}
+  standards:
+  - id: STD-ACME-ENGINEERING
+    title: Acme engineering standard
+    edition: "2026"
+    origin: organisation
+    owner: ROLE-ACME-QUALITY-MANAGER
+    status: approved
+    standardisation: mandatory
+    clauses:
+    - {id: "4.1", title: Every change is reviewed before it is released}
+    - {id: "4.2", title: Every release is traceable to its changes}

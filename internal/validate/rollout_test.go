@@ -197,7 +197,7 @@ func TestAuthoringRulesListTheRollouts(t *testing.T) {
 	for _, r := range AuthoringRules().RuleRollouts {
 		codes = append(codes, r.Code+"="+string(r.Maturity))
 	}
-	if got := strings.Join(codes, ","); got != "model.prefix_reserved=warn,requirement.deadline_invalid=enforce-new,requirement.deadline_missing=enforce-new,requirement.foreach_unresolved=enforce-new,requirement.kind_mismatch_hint=enforce-new,requirement.kind_unknown=enforce-new,requirement.order_unresolved=enforce-new,requirement.relational_evidence_missing=enforce-new" {
+	if got := strings.Join(codes, ","); got != "capability.fit_missing=warn,decision.supersede_unlinked=warn,decision.superseded_by_missing=warn,model.prefix_reserved=warn,ownership.owner_missing=warn,ownership.owner_unresolved=warn,requirement.deadline_invalid=enforce-new,requirement.deadline_missing=enforce-new,requirement.foreach_unresolved=enforce-new,requirement.kind_mismatch_hint=enforce-new,requirement.kind_unknown=enforce-new,requirement.order_unresolved=enforce-new,requirement.relational_evidence_missing=enforce-new" {
 		t.Fatalf("AuthoringRules().RuleRollouts = %s", got)
 	}
 }

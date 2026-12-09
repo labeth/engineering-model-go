@@ -5,6 +5,8 @@
 // rolls them up.
 package model
 
+// #Team is a team; its parent is a team or an organisational unit (ORG-,
+// the enterprise document, ADR-EMG-294).
 #Team: {
 	#RecordCore
 	id:      =~"^TEAM-"

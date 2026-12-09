@@ -31,6 +31,8 @@ resolves. Derived kinds are found or produced by the tools, not written in YAML.
 | Roadmap document | `engmod.yml: documents.roadmap` | - | - |
 | Capacity document | `engmod.yml: documents.capacity` | - | - |
 | Trace links document | `engmod.yml: documents.traceLinks` | - | - |
+| Enterprise document | `engmod.yml: documents.enterprise` | - | - |
+| Governance document | `engmod.yml: documents.governance` | - | - |
 
 ## Vocabulary
 
@@ -56,7 +58,7 @@ resolves. Derived kinds are found or produced by the tools, not written in YAML.
 | Planning interval | `capacity: intervals[]` | PI-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked) |
 | Capacity plan | `capacity: plans[]` | CAPP-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`unit` → Team (checked)<br>`interval` → Planning interval (checked)<br>`hours` → Skill (checked) |
 | Skill | `capacity: skills[]` | SKILL-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked) |
-| Team | `capacity: teams[]` | TEAM-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`parent` → Team (checked) |
+| Team | `capacity: teams[]` | TEAM-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`parent` → Team, Org unit (checked) |
 | Evidence item | `intelligence: evidence[]` | EVD-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked) |
 | Scenario | `intelligence: scenarios[]` | SCN-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`robust` → Bet, Initiative (checked) |
 | Signal | `intelligence: signals[]` | SIG-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked) |
@@ -80,18 +82,22 @@ resolves. Derived kinds are found or produced by the tools, not written in YAML.
 | Capability increment | `strategy: increments[]` | CINC-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`capability` → Provided item (capability) (checked)<br>`phase` → Capability phase (checked)<br>`gap` → Capability gap (checked) |
 | Key result | `strategy: keyResults[]` | KR-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`of` → Goal, Objective, Bet (checked)<br>`target.measure` → Measure (checked)<br>`baseline.evidence` → Evidence item (checked) |
 | Mission | `strategy: missions[]` | MSN-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`serves` → Vision (checked)<br>`pillars.choice` → Strategic choice (checked) |
-| Objective | `strategy: objectives[]` | OBJ-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`drives.to` → Vision, Mission, Goal, Objective (checked)<br>`motivatedBy` → Stakeholder need, Capability gap, Trend, Evidence item, Signal, Scenario, Diagnosis (checked)<br>`targets.capability` → Provided item (capability) (checked) |
+| Objective | `strategy: objectives[]` | OBJ-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`drives.to` → Vision, Mission, Goal, Objective (checked)<br>`motivatedBy` → Stakeholder need, Capability gap, Trend, Evidence item, Signal, Scenario, Diagnosis (checked)<br>`targets.capability` → Provided item (capability), Business capability (checked) |
 | Option | `strategy: options[]` | OPT-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked) |
 | Capability phase | `strategy: phases[]` | CPH-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked) |
 | Guiding policy | `strategy: policies[]` | GPOL-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`addresses` → Diagnosis (checked)<br>`serves` → Mission, Vision (checked) |
 | Strategic choice | `strategy: policies[].choices[]` | CH-… *required* | `source` → Source (checked) |
 | Strategy | `strategy: strategies[]` | STRAT-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`serves` → Strategy, Mission, Vision, Goal (checked)<br>`diagnosis` → Diagnosis (checked)<br>`policy` → Guiding policy (checked)<br>`choices` → Strategic choice, Option (checked)<br>`actions` → Initiative (checked)<br>`decision` → Decision (checked) |
 | Vision | `strategy: visions[]` | VIS-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked) |
-| Trace link | `traceLinks: traceLinks[]` | LNK-… *required* | `from` → Initiative, Bet, Stakeholder need, any model element (checked)<br>`to` → Provided item (capability), any model element (checked)<br>`reviewedBy` → Actor, Stakeholder (checked)<br>`type` is one of delivers, providedBy, advances, contributesTo, supports, evidences, implements, respondsTo |
+| Trace link | `traceLinks: traceLinks[]` | LNK-… *required* | `from` → Initiative, Bet, Stakeholder need, Process flow, Application, any model element (checked)<br>`to` → Provided item (capability), Business capability, Guardrail, Obligation, any model element (checked)<br>`reviewedBy` → Actor, Stakeholder (checked)<br>`type` is one of delivers, providedBy, advances, contributesTo, supports, evidences, implements, respondsTo |
 
 ### Capacity plan
 
 The hours of one unit in one interval per skill, and how they split over the buckets of work.
+
+### Team
+
+A team; its parent is a team or an organisational unit (ORG-, the enterprise document, ADR-EMG-294).
 
 ### Evidence item
 
@@ -153,6 +159,76 @@ A high-level choice of a guiding policy: what we do (statement) and what we deli
 
 A strategy: in its Rumelt form one diagnosis, one guiding policy, the chosen options and the coherent actions; in its published form a strategy at a level that serves a higher one. Both are optional, so one kind holds either form.
 
+## Enterprise architecture
+
+| Kind | Where | ID prefix | References |
+|---|---|---|---|
+| Application | `enterprise: applications[]` | APP-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`owner` → Role, Org unit, Team, Actor, Stakeholder (checked)<br>`usedBy` → Org unit (checked)<br>`supports.capability` → Business capability (checked) |
+| Business capability | `enterprise: businessCapabilities[]` | BCAP-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`owner` → Role, Org unit, Team, Actor, Stakeholder (checked)<br>`map` → Capability map (checked)<br>`parent` → Business capability (checked)<br>`collaborators` → Role, Org unit, Team, Actor, Stakeholder (checked) |
+| Capability map | `enterprise: capabilityMaps[]` | BCM-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`owner` → Role, Org unit, Team, Actor, Stakeholder (checked) |
+| Data domain | `enterprise: dataDomains[]` | DD-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`owner` → Role, Org unit, Team, Actor, Stakeholder (checked) |
+| Org unit | `enterprise: orgUnits[]` | ORG-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`owner` → Role, Org unit, Team, Actor, Stakeholder (checked)<br>`parent` → Org unit (checked) |
+| Value stream | `enterprise: valueStreams[]` | VS-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`owner` → Role, Org unit, Team, Actor, Stakeholder (checked)<br>`specialises` → Value stream (checked) |
+| Value stage | `enterprise: valueStreams[].stages[]` | - | `enabledBy` → Business capability (checked) |
+| Decision level | `governance: decisionLevels[]` | DRL-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`owner` → Role, Org unit, Team, Actor, Stakeholder (checked)<br>`roles` → Role, Org unit, Team, Actor, Stakeholder (checked) |
+| Guardrail | `governance: guardrails[]` | GR-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`owner` → Role, Org unit, Team, Actor, Stakeholder (checked)<br>`implements` → Directive policy, Policy clause (checked)<br>`standards` → Standard (checked)<br>`enforcedBy` → Process flow, Process step, Control, Requirement, any model element (checked) |
+| Obligation | `governance: obligations[]` | OBL-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`owner` → Role, Org unit, Team, Actor, Stakeholder (checked)<br>`catalog` → Standard (checked)<br>`bindings.capability` → Business capability (checked)<br>`bindings.stage` → Value stage (checked)<br>`dataEffects.dataDomain` → Data domain (checked)<br>`inheritedBy.valueStream` → Value stream (checked)<br>`inheritedBy.stage` → Value stage (checked)<br>`notInheritedBy.valueStream` → Value stream (checked)<br>`notInheritedBy.stage` → Value stage (checked) |
+| Directive policy | `governance: policies[]` | POL-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`owner` → Role, Org unit, Team, Actor, Stakeholder (checked)<br>`principles` → Principle (checked) |
+| Policy clause | `governance: policies[].clauses[]` | - | - |
+| Principle | `governance: principles[]` | PRIN-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`owner` → Role, Org unit, Team, Actor, Stakeholder (checked) |
+
+### Application
+
+An application of the application portfolio: its type in the organisation's own classification, the org units that use it and the business capabilities it supports. A functional unit or a repository module may implement an application through a trace link.
+
+### Business capability
+
+What the organisation must be able to do, at level 1 (the top) to 6 of a capability map. statement is its definition. A capability below level 1 names its parent, of the same map and one level up. capabilityType is the organisation's own classification (core, enabling, strategic) and operatingModel the default way it is run.
+
+### Capability map
+
+A business capability map (a BIZBOK reference model): the capabilities that name it in map are its content. category is the organisation's own grouping of maps (strategic, core, supporting).
+
+### Data domain
+
+An enterprise subject area of data with its definition (statement). A data object of a system model names its domain (architecture dataObjects[].domain): the system data object and its schema are the lower level, the domain the enterprise level.
+
+### Org unit
+
+An organisational unit: its parent unit, the organisation's own code for it and its level in the tree (0 at the top). An owner may be an org unit; a team (TEAM-) may name its org unit as parent.
+
+### Value stream
+
+An end-to-end series of stages that creates a result of value for a stakeholder (BIZBOK, UAF): what value flows, not how a team works (a process flow, PROC-, may realise a stage through a trace link). statement says the value it delivers; specialises names the streams it is a variant of.
+
+### Value stage
+
+A stage of a value stream, with an ID local to the stream (VS-X/STAGE names it): the business capabilities that enable it and, optionally, its entry and exit conditions and the value it adds.
+
+### Decision level
+
+A level of decision rights, ordered from the most local (order 1): who decides at it (roles) and when a decision belongs to it (appliesWhen).
+
+### Guardrail
+
+A checkable rule that carries out policy clauses (implements: POL-X/1, or a whole policy POL-X), with the evidence that shows it is met, the standards it points to and the checks that enforce it (enforcedBy: a process flow or step, a control, a requirement or any entity, local or alias::ID).
+
+### Obligation
+
+That, and where, the organisation is bound: by law or regulation, by a certification it holds or by a contract (class). catalog names the standards catalog (STD-, alias::STD-) whose clauses say how it is met. statement says what it requires.
+
+### Directive policy
+
+A directive policy: numbered clauses that the guardrails carry out, and the principles it applies.
+
+### Policy clause
+
+A numbered requirement of a policy, with an ID local to the policy (POL-X/1 names it).
+
+### Principle
+
+An enduring rule that guides decisions (TOGAF, ArchiMate); the policies that carry it out name it, never the reverse.
+
 ## Needs and requirements
 
 | Kind | Where | ID prefix | References |
@@ -210,7 +286,7 @@ One requirement. Besides id and text it may declare title, category, rationale, 
 | Kind | Where | ID prefix | References |
 |---|---|---|---|
 | Actor | `architecture: architecture.actors[]` | ACT-… | - |
-| Data object | `architecture: architecture.dataObjects[]` | DO-… | `termRef` → Data term (not checked) |
+| Data object | `architecture: architecture.dataObjects[]` | DO-… | `termRef` → Data term (not checked)<br>`domain` → Data domain (checked) |
 | Deployment target | `architecture: architecture.deploymentTargets[]` | DEP-… | - |
 | Functional group | `architecture: architecture.functionalGroups[]` | FG-… | - |
 | Functional unit | `architecture: architecture.functionalUnits[]` | FU-… | `group` → Functional group (checked) |
@@ -225,6 +301,10 @@ One requirement. Besides id and text it may declare title, category, rationale, 
 ### Actor
 
 An actor of the architecture; kind says whether it is a person (or a role people hold), an AI agent or bot, or a system such as a pipeline (REQ-EMG-240).
+
+### Data object
+
+A data object of the system. domain names the enterprise data domain it belongs to (DD-, the enterprise document, local or alias::DD-; ADR-EMG-294).
 
 ### Hardware interface
 
@@ -339,11 +419,17 @@ An OSCAL profile and its catalog, the selected baseline (href and catalogHref).
 
 | Kind | Where | ID prefix | References |
 |---|---|---|---|
-| Decision | `decisions: decisions[]` | ADR-…, DEC-… | `acceptedBy.decisionRef` → Decision (checked) |
+| Decision | `decisions: decisions[]` | ADR-…, DEC-… | `acceptedBy.decisionRef` → Decision (checked)<br>`authority.level` → Decision level (checked)<br>`authority.decider` → Role, Org unit, Team, Actor, Stakeholder (checked)<br>`supersededBy` → Decision (checked)<br>`supersedes` → Decision (not checked) |
 | Code coverage exemption | `engmod.yml: codeCoverage.exempt[]` | - | `decision` → Decision (checked)<br>`id` → any model element (checked) |
 | Code health policy | `engmod.yml: health` | - | `policyDecision` → Decision (checked)<br>`baseline.decision` → Decision (checked) |
 | Health waiver | `engmod.yml: health.waivers[]` | - | `decision` → Decision (checked) |
 | Life-cycle tier | `engmod.yml: lifecycle` | - | `tierDecision` → Decision (checked)<br>`tier` is one of poc, prototype, mvp, product, operational |
+
+### Decision
+
+| Field | Meaning |
+|---|---|
+| `supersedes` | supersedes lists the decisions this one replaces and supersededBy the decision that replaced this one (ADR-EMG-298): a superseded decision names its successor, which names it back (decision.superseded_by_missing, decision.supersede_unlinked). |
 
 ### Code coverage exemption
 
@@ -387,7 +473,7 @@ Declares the project tier: the bar for the default branch and every release (req
 | Standard mapping | `process: process.flows[].steps[].standards[]`, `method: method.bindings[].standards[]` | - | `clause` → Standard clause (checked)<br>`evidence` → Artifact type (checked)<br>`confirmed.by` → Role (checked)<br>`relation` is one of satisfies, contributes, evidences |
 | Phase | `process: process.phases[]` | PH-… *required* | - |
 | Role | `process: process.roles[]` | ROLE-… *required* | `kind` is one of person, agent, ci |
-| Standard | `process: process.standards[]` | STD-… *required* | - |
+| Standard | `process: process.standards[]` | STD-… *required* | `owner` → Role, Org unit, Team, Actor, Stakeholder (checked) |
 | Standard clause | `process: process.standards[].clauses[]` | - | `previous` → Standard clause (not checked) |
 | Tool | `process: process.tools[]` | TOOL-… *required* | - |
 
@@ -440,11 +526,13 @@ A role a step names as performer, accountable or in its RAPID; never a person's 
 
 ### Standard
 
-A standards catalog of one edition. A new edition is a new catalog (a new major module path), because clause IDs change. A clause reference without STD-ID/ resolves when one standard of the module defines it, else process.clause_ambiguous.
+A standards catalog of one edition: a normative document with clauses, whether an external body wrote it (origin external, the default) or the organisation itself (origin organisation, ADR-EMG-297). A new edition is a new catalog (a new major module path), because clause IDs change; a draft of the organisation's own standard has an edition such as "draft 2026-12". A clause reference without STD-ID/ resolves when one standard of the module defines it, else process.clause_ambiguous. An obligation (OBL-, the governance document) names the catalog of the standard it binds the organisation to.
 
 | Field | Meaning |
 |---|---|
 | `href` | href is where the licensed copy is kept. |
+| `origin` | origin says who wrote the standard. A standard of origin organisation needs an owner (ownership.owner_missing) and has a status. |
+| `standardisation` | standardisation is the organisation's own word for how binding the standard is (mandatory, recommended, experimental); the ladder of words is the organisation's, not the engine's. |
 
 ### Standard clause
 
@@ -467,7 +555,7 @@ A tool that owns artifact types or opens them.
 | Workspace replacement | `engmod.work.yml: replacements[]` | - | `module` → Dependency (alias::ID) |
 | Dependency | `engmod.yml: dependencies[]` | - | `publications` → Publication (alias::ID) |
 | Module | `engmod.yml: module` | - | - |
-| Publication | `engmod.yml: publications[]` | - | `architecture` → any model element (alias::ID)<br>`behavior` → any model element (alias::ID)<br>`assurance` → any model element (alias::ID)<br>`compliance` → any model element (alias::ID)<br>`requirements` → Requirement, any model element (alias::ID)<br>`views` → View, any model element (alias::ID)<br>`process` → Process flow, any model element (alias::ID)<br>`method` → Method binding (alias::ID)<br>`strategy` → Goal, Objective, Initiative, any model element (alias::ID) |
+| Publication | `engmod.yml: publications[]` | - | `architecture` → any model element (alias::ID)<br>`behavior` → any model element (alias::ID)<br>`assurance` → any model element (alias::ID)<br>`compliance` → any model element (alias::ID)<br>`requirements` → Requirement, any model element (alias::ID)<br>`views` → View, any model element (alias::ID)<br>`process` → Process flow, any model element (alias::ID)<br>`method` → Method binding (alias::ID)<br>`strategy` → Goal, Objective, Initiative, any model element (alias::ID)<br>`enterprise` → Business capability, Value stream, Data domain, Application, any model element (alias::ID)<br>`governance` → Obligation, Directive policy, Guardrail, Decision level, any model element (alias::ID) |
 | Requirement link | `reqLinks: reqLinks[]` | LNK-… | `parent` → Requirement (checked)<br>`child` → Provided item (capability), Assumption of use (checked)<br>`evidence` → Requirement, Control, Control verification, Test (checked)<br>`reviewedBy` → Actor (checked) |
 | Manifest | `engmod.yml` | - | - |
 | Workspace file | `engmod.work.yml` | - | - |
@@ -521,7 +609,7 @@ Names the module: the CUE-style module path, its exact version, the stable model
 | `version` | version is the exact semantic version of this release of the module. |
 | `modelId` | modelId is the stable identifier of the model (for example MY-SYSTEM); a manifest without it is model.id_missing. |
 | `introduction` | introduction is the opening text of the generated architecture document. |
-| `kind` | kind is system for a system model, or process for a module that only describes a process: it needs only the catalog, decisions and process documents (ADR-EMG-264). |
+| `kind` | kind is system for a system model, process for a module that only describes a process: it needs only the catalog, decisions and process documents (ADR-EMG-264), strategy for the strategy of an organisation (ADR-EMG-293), or library for reference data that other modules depend on and link to (capability maps, value streams, obligations, policies, roles, standards catalogs): it needs only the catalog and decisions (ADR-EMG-294). |
 
 ### Publication
 
@@ -529,6 +617,7 @@ Names the module: the CUE-style module path, its exact version, the stable model
 |---|---|
 | `process` | process lists flows, roles, tools, artifact types, standards and phases of the process document; a flow publishes its steps and a standard its clauses. method lists method bindings. |
 | `strategy` | strategy lists records of the strategy documents (needs, intelligence, strategy, measures, roadmap, capacity) that a model above may link to. |
+| `enterprise` | enterprise and governance list records of the enterprise and governance documents (ADR-EMG-294); a value stream publishes its stages and a policy its clauses. |
 
 ### Requirement link
 

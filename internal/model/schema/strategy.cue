@@ -156,8 +156,9 @@ package model
 	status?:      #OutcomeStatus
 }
 
-// #CapabilityTarget is a capability an objective targets and how well the
-// capability fits it.
+// #CapabilityTarget is a capability an objective targets, a system
+// capability (CAP-) or a business capability (BCAP-, ADR-EMG-296), and how
+// well the capability fits it.
 #CapabilityTarget: {
 	capability: #ModelRef
 	fit:        "direct" | "partial"

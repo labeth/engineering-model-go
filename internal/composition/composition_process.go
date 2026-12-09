@@ -39,13 +39,13 @@ func processImportAliases(bundle model.Bundle) []string {
 
 // candidateImportAliases are the aliases a bundle would import before the
 // subsystem aliases are taken out.
-// A module of kind process or strategy imports every dependency it declares;
-// any other module the aliases its process, method and strategy documents
-// reference.
-// TRLC-LINKS: REQ-EMG-268, REQ-EMG-295
+// A module of kind process, strategy or library imports every dependency it
+// declares; any other module the aliases its process, method and record
+// documents (and the fields that name a record) reference.
+// TRLC-LINKS: REQ-EMG-268, REQ-EMG-295, REQ-EMG-303
 func candidateImportAliases(bundle model.Bundle) []string {
 	switch strings.TrimSpace(bundle.Manifest.Module.Kind) {
-	case model.ModuleKindProcess, model.ModuleKindStrategy:
+	case model.ModuleKindProcess, model.ModuleKindStrategy, model.ModuleKindLibrary:
 		var out []string
 		for _, d := range bundle.Manifest.Dependencies {
 			out = append(out, strings.TrimSpace(d.Alias))
@@ -199,11 +199,15 @@ func strategyImports(sys *ComposedSystem) map[string]validate.StrategyImport {
 	return out
 }
 
-// definedIDs are the IDs a bundle defines: its entities and its strategy
-// records.
-// TRLC-LINKS: REQ-EMG-295
+// definedIDs are the IDs a bundle defines: its entities, the records of its
+// record documents with their parts, and the definitions of its process
+// document with the steps of its flows.
+// TRLC-LINKS: REQ-EMG-295, REQ-EMG-302
 func definedIDs(b model.Bundle) map[string]bool {
-	out := model.StrategyOwnedIDs(b)
+	out := model.RecordOwnedIDs(b)
+	for id := range model.ProcessRecordIDs(b) {
+		out[id] = true
+	}
 	if index, err := model.BuildEntityIndex(b); err == nil {
 		for _, e := range index.Entities {
 			out[e.ID] = true

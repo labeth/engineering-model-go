@@ -17,9 +17,13 @@ package model
 	title:   #NonEmpty
 	// introduction is the opening text of the generated architecture document.
 	introduction: string
-	// kind is system for a system model, or process for a module that only
+	// kind is system for a system model, process for a module that only
 	// describes a process: it needs only the catalog, decisions and process
-	// documents (ADR-EMG-264).
+	// documents (ADR-EMG-264), strategy for the strategy of an organisation
+	// (ADR-EMG-293), or library for reference data that other modules
+	// depend on and link to (capability maps, value streams, obligations,
+	// policies, roles, standards catalogs): it needs only the catalog and
+	// decisions (ADR-EMG-294).
 	kind: #NonEmpty
 }
 
@@ -60,10 +64,12 @@ package model
 
 // #DocumentReferences lists the documents of a module. The catalog and the
 // decisions are required of every module; #ManifestDocument requires the
-// six system documents of a module of any kind but process and strategy,
-// the process document of a module of kind process (ADR-EMG-264) and the
-// strategy document of a module of kind strategy (ADR-EMG-293). The seven
-// strategy documents are optional for every other kind.
+// six system documents of a module of any kind but process, strategy and
+// library, the process document of a module of kind process (ADR-EMG-264)
+// and the strategy document of a module of kind strategy (ADR-EMG-293); a
+// module of kind library needs no other document (ADR-EMG-294). The seven
+// strategy documents and the enterprise and governance documents are
+// optional for every other kind.
 #DocumentReferences: {
 	catalog:       #DocumentFiles
 	requirements?: #DocumentFiles
@@ -84,10 +90,12 @@ package model
 	roadmap?:      #DocumentFiles
 	capacity?:     #DocumentFiles
 	traceLinks?:   #DocumentFiles
+	enterprise?:   #DocumentFiles
+	governance?:   #DocumentFiles
 }
 
-// #SystemDocuments are the documents a module of any kind but process and
-// strategy requires.
+// #SystemDocuments are the documents a module of any kind but process,
+// strategy and library requires.
 #SystemDocuments: {
 	requirements: #DocumentFiles
 	architecture: #DocumentFiles
@@ -135,6 +143,11 @@ package model
 	// strategy lists records of the strategy documents (needs, intelligence,
 	// strategy, measures, roadmap, capacity) that a model above may link to.
 	strategy?: [...#StableID]
+	// enterprise and governance list records of the enterprise and
+	// governance documents (ADR-EMG-294); a value stream publishes its
+	// stages and a policy its clauses.
+	enterprise?: [...#StableID]
+	governance?: [...#StableID]
 }
 
 // #Tier is the life-cycle tier of a module, ascending rank 1..5 (ADR-EMG-031).
@@ -358,7 +371,7 @@ package model
 	if module.kind == "strategy" {
 		documents: strategy: #DocumentFiles
 	}
-	if module.kind != "process" && module.kind != "strategy" {
+	if module.kind != "process" && module.kind != "strategy" && module.kind != "library" {
 		documents: #SystemDocuments
 	}
 	dependencies?: [...#ManifestDependency]

@@ -71,6 +71,7 @@ flowchart LR
   family_documents["<b>Model documents</b>"]
   family_vocabulary["<b>Vocabulary</b>"]
   family_strategy["<b>Strategy</b>"]
+  family_enterprise["<b>Enterprise architecture</b>"]
   family_requirements["<b>Needs and requirements</b>"]
   family_architecture["<b>Architecture</b>"]
   family_behavior["<b>Behavior and formal<br/>verification</b>"]
@@ -94,6 +95,7 @@ flowchart LR
   family_documents -->|"contains"| family_compliance
   family_documents -->|"contains"| family_governance
   family_composition -->|"contains"| family_governance
+  family_documents -->|"contains"| family_enterprise
   family_documents -->|"contains"| family_process
   family_documents -->|"contains"| family_views
   family_requirements -->|"kind, after, deadline.clock<br/>+1 more"| family_behavior
@@ -127,6 +129,22 @@ flowchart LR
   family_strategy -->|"scope.subject, capability,<br/>about +3 more"| family_requirements
   family_strategy -->|"actor, reviewedBy"| family_architecture
   family_strategy -->|"decision"| family_governance
+  family_strategy -->|"to, from, parent +1 more"| family_enterprise
+  family_strategy -->|"from"| family_process
+  family_enterprise -->|"owner, provenance.sources,<br/>evidencedBy +4 more"| family_strategy
+  family_enterprise -->|"scope.subject, enforcedBy"| family_requirements
+  family_enterprise -->|"owner, enforcedBy, catalog<br/>+3 more"| family_process
+  family_enterprise -->|"owner, collaborators, roles"| family_architecture
+  family_architecture -->|"domain"| family_enterprise
+  family_composition -->|"enterprise, governance"| family_enterprise
+  family_enterprise -->|"enforcedBy"| family_assurance
+  family_governance -->|"authority.decider,<br/>authority.level"| family_enterprise
+  family_governance -->|"authority.decider"| family_process
+  family_governance -->|"authority.decider"| family_strategy
+  family_governance -->|"authority.decider"| family_architecture
+  family_process -->|"owner"| family_enterprise
+  family_process -->|"owner"| family_strategy
+  family_process -->|"owner"| family_architecture
   family_evidence -->|"ENGMODEL-OWNER-UNIT"| family_architecture
   family_evidence -->|"TRLC-LINKS (implements),<br/>TRLC-LINKS (proves),<br/>TRLC-LINKS (verifies) +1<br/>more"| family_requirements
   family_evidence -->|"reads"| family_behavior
@@ -135,10 +153,10 @@ flowchart LR
   family_vocabulary -->|"same ID"| family_assurance
   family_vocabulary -->|"same ID"| family_behavior
   classDef family fill:#fff4d6,stroke:#9a6700,stroke-width:2px,color:#1a1a1a
-  class family_documents,family_vocabulary,family_strategy,family_requirements,family_architecture,family_behavior,family_evidence,family_assurance,family_compliance,family_governance,family_process,family_composition,family_views,family_aviation family
+  class family_documents,family_vocabulary,family_strategy,family_enterprise,family_requirements,family_architecture,family_behavior,family_evidence,family_assurance,family_compliance,family_governance,family_process,family_composition,family_views,family_aviation family
 ```
 
-Each box is a family of record kinds. See the full data model, all 175 kinds and 576 links between them: [docs/data-model-full.md](docs/data-model-full.md).
+Each box is a family of record kinds. See the full data model, all 190 kinds and 735 links between them: [docs/data-model-full.md](docs/data-model-full.md).
 <!-- END GENERATED: data-model overview -->
 
 ### Vocabulary
@@ -352,6 +370,7 @@ flowchart LR
   intelligence_scenarios["<b>Scenario</b><br/>scenarios[] · SCN-…<br/>(required)"]
   strategy_diagnoses["<b>Diagnosis</b><br/>diagnoses[] · DIAG-…<br/>(required)"]
   architecture_architecture_contract_provides["<b>Provided item (capability)</b><br/>provides[] · CAP-…<br/><i>Needs and requirements</i>"]
+  enterprise_businessCapabilities["<b>Business capability</b><br/>businessCapabilities[] ·<br/>BCAP-… (required)<br/><i>Enterprise architecture</i>"]
   roadmap_bets["<b>Bet</b><br/>bets[] · BET-… (required)"]
   strategy_goals -->|"drives.to"| strategy_visions
   strategy_goals -->|"drives.to"| strategy_missions
@@ -377,6 +396,7 @@ flowchart LR
   strategy_objectives -->|"motivatedBy"| intelligence_scenarios
   strategy_objectives -->|"motivatedBy"| strategy_diagnoses
   strategy_objectives -->|"targets.capability"| architecture_architecture_contract_provides
+  strategy_objectives -->|"targets.capability"| enterprise_businessCapabilities
   strategy_keyResults -->|"of"| strategy_goals
   strategy_keyResults -->|"of"| strategy_objectives
   strategy_keyResults -->|"of"| roadmap_bets
@@ -386,7 +406,7 @@ flowchart LR
   strategy_increments -->|"phase"| strategy_phases
   strategy_increments -->|"gap"| needs_gaps
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class strategy_visions,strategy_missions,needs_needs,needs_gaps,intelligence_trends,intelligence_evidence,intelligence_signals,intelligence_scenarios,strategy_diagnoses,architecture_architecture_contract_provides,roadmap_bets other
+  class strategy_visions,strategy_missions,needs_needs,needs_gaps,intelligence_trends,intelligence_evidence,intelligence_signals,intelligence_scenarios,strategy_diagnoses,architecture_architecture_contract_provides,enterprise_businessCapabilities,roadmap_bets other
 ```
 <!-- END GENERATED: data-model strategy/goals -->
 
@@ -414,6 +434,11 @@ flowchart LR
   architecture_architecture_contract_provides["<b>Provided item (capability)</b><br/>provides[] · CAP-…<br/><i>Needs and requirements</i>"]
   capacity_teams["<b>Team</b><br/>teams[] · TEAM-… (required)"]
   needs_needs["<b>Stakeholder need</b><br/>needs[] · SN-… (required)"]
+  process_process_flows["<b>Process flow</b><br/>flows[] · PROC-… (required)<br/><i>Process and method</i>"]
+  enterprise_applications["<b>Application</b><br/>applications[] · APP-…<br/>(required)<br/><i>Enterprise architecture</i>"]
+  enterprise_businessCapabilities["<b>Business capability</b><br/>businessCapabilities[] ·<br/>BCAP-… (required)<br/><i>Enterprise architecture</i>"]
+  governance_guardrails["<b>Guardrail</b><br/>guardrails[] · GR-…<br/>(required)<br/><i>Enterprise architecture</i>"]
+  governance_obligations["<b>Obligation</b><br/>obligations[] · OBL-…<br/>(required)<br/><i>Enterprise architecture</i>"]
   architecture_architecture_actors["<b>Actor</b><br/>actors[] · ACT-…<br/><i>Architecture</i>"]
   needs_stakeholders["<b>Stakeholder</b><br/>stakeholders[] · STK-…<br/>(required)"]
   roadmap_bets --o|"indicators[]"| roadmap_bets_indicators
@@ -442,14 +467,19 @@ flowchart LR
   traceLinks_traceLinks -->|"from"| roadmap_initiatives
   traceLinks_traceLinks -->|"from"| roadmap_bets
   traceLinks_traceLinks -->|"from"| needs_needs
+  traceLinks_traceLinks -->|"from"| process_process_flows
+  traceLinks_traceLinks -->|"from"| enterprise_applications
   traceLinks_traceLinks -->|"from, to"| ANY_ELEMENT
   traceLinks_traceLinks -->|"to"| architecture_architecture_contract_provides
+  traceLinks_traceLinks -->|"to"| enterprise_businessCapabilities
+  traceLinks_traceLinks -->|"to"| governance_guardrails
+  traceLinks_traceLinks -->|"to"| governance_obligations
   traceLinks_traceLinks -->|"reviewedBy"| architecture_architecture_actors
   traceLinks_traceLinks -->|"reviewedBy"| needs_stakeholders
   classDef any fill:#ffffff,stroke:#888888,color:#444444
   class ANY_ELEMENT any
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class strategy_objectives,strategy_goals,strategy_policies_choices,strategy_options,measures_measures,capacity_skills,architecture_architecture_contract_provides,capacity_teams,needs_needs,architecture_architecture_actors,needs_stakeholders other
+  class strategy_objectives,strategy_goals,strategy_policies_choices,strategy_options,measures_measures,capacity_skills,architecture_architecture_contract_provides,capacity_teams,needs_needs,process_process_flows,enterprise_applications,enterprise_businessCapabilities,governance_guardrails,governance_obligations,architecture_architecture_actors,needs_stakeholders other
 ```
 <!-- END GENERATED: data-model strategy/roadmap -->
 
@@ -462,12 +492,129 @@ flowchart LR
   capacity_plans["<b>Capacity plan</b><br/>plans[] · CAPP-… (required)"]
   capacity_skills["<b>Skill</b><br/>skills[] · SKILL-…<br/>(required)"]
   capacity_teams["<b>Team</b><br/>teams[] · TEAM-… (required)"]
+  enterprise_orgUnits["<b>Org unit</b><br/>orgUnits[] · ORG-…<br/>(required)<br/><i>Enterprise architecture</i>"]
   capacity_teams -->|"parent"| capacity_teams
+  capacity_teams -->|"parent"| enterprise_orgUnits
   capacity_plans -->|"unit"| capacity_teams
   capacity_plans -->|"interval"| capacity_intervals
   capacity_plans -->|"hours"| capacity_skills
+  classDef other fill:#eeeeee,stroke:#888888,color:#222222
+  class enterprise_orgUnits other
 ```
 <!-- END GENERATED: data-model strategy/capacity -->
+
+### Enterprise architecture
+
+Two optional documents hold the enterprise architecture of a module as checked records:
+`enterprise` (capability maps, business capabilities, value streams, data domains, org units
+and applications) and `governance` (obligations, principles, policies, guardrails and decision
+levels). A module of `kind: library` needs only the catalog and the decisions; it is reference
+data that other modules depend on and link to with pinned trace links, and it never names them.
+A stage or a clause is a part of its record (`VS-X/STAGE`, `POL-X/1`). A record keeps its
+identity in its source tool as `extRef`, and names one accountable owner, a role, org unit,
+team, actor or stakeholder. The pictures leave the owner and the common fields out;
+[the full data model](docs/data-model-full.md) draws them.
+
+#### Capabilities, value streams and applications
+
+<!-- BEGIN GENERATED: data-model enterprise/capabilities -->
+```mermaid
+flowchart LR
+  enterprise_applications["<b>Application</b><br/>applications[] · APP-…<br/>(required)"]
+  enterprise_businessCapabilities["<b>Business capability</b><br/>businessCapabilities[] ·<br/>BCAP-… (required)"]
+  enterprise_capabilityMaps["<b>Capability map</b><br/>capabilityMaps[] · BCM-…<br/>(required)"]
+  enterprise_dataDomains["<b>Data domain</b><br/>dataDomains[] · DD-…<br/>(required)"]
+  enterprise_orgUnits["<b>Org unit</b><br/>orgUnits[] · ORG-…<br/>(required)"]
+  enterprise_valueStreams["<b>Value stream</b><br/>valueStreams[] · VS-…<br/>(required)"]
+  enterprise_valueStreams_stages["<b>Value stage</b><br/>stages[]"]
+  process_process_roles["<b>Role</b><br/>roles[] · ROLE-… (required)<br/><i>Process and method</i>"]
+  capacity_teams["<b>Team</b><br/>teams[] · TEAM-… (required)<br/><i>Strategy</i>"]
+  architecture_architecture_actors["<b>Actor</b><br/>actors[] · ACT-…<br/><i>Architecture</i>"]
+  needs_stakeholders["<b>Stakeholder</b><br/>stakeholders[] · STK-…<br/>(required)<br/><i>Strategy</i>"]
+  architecture_architecture_dataObjects["<b>Data object</b><br/>dataObjects[] · DO-…<br/><i>Architecture</i>"]
+  enterprise_valueStreams --o|"stages[]"| enterprise_valueStreams_stages
+  enterprise_dataDomains -->|"owner"| process_process_roles
+  enterprise_dataDomains -->|"owner"| enterprise_orgUnits
+  enterprise_dataDomains -->|"owner"| capacity_teams
+  enterprise_dataDomains -->|"owner"| architecture_architecture_actors
+  enterprise_dataDomains -->|"owner"| needs_stakeholders
+  enterprise_businessCapabilities -->|"map"| enterprise_capabilityMaps
+  enterprise_businessCapabilities -->|"parent"| enterprise_businessCapabilities
+  enterprise_businessCapabilities -->|"collaborators"| process_process_roles
+  enterprise_businessCapabilities -->|"collaborators"| enterprise_orgUnits
+  enterprise_businessCapabilities -->|"collaborators"| capacity_teams
+  enterprise_businessCapabilities -->|"collaborators"| architecture_architecture_actors
+  enterprise_businessCapabilities -->|"collaborators"| needs_stakeholders
+  enterprise_valueStreams -->|"specialises"| enterprise_valueStreams
+  enterprise_valueStreams_stages -->|"enabledBy"| enterprise_businessCapabilities
+  enterprise_orgUnits -->|"parent"| enterprise_orgUnits
+  enterprise_applications -->|"usedBy"| enterprise_orgUnits
+  enterprise_applications -->|"supports.capability"| enterprise_businessCapabilities
+  architecture_architecture_dataObjects -->|"domain"| enterprise_dataDomains
+  classDef other fill:#eeeeee,stroke:#888888,color:#222222
+  class process_process_roles,capacity_teams,architecture_architecture_actors,needs_stakeholders,architecture_architecture_dataObjects other
+```
+<!-- END GENERATED: data-model enterprise/capabilities -->
+
+#### Obligations, policies and guardrails
+
+<!-- BEGIN GENERATED: data-model enterprise/rules -->
+```mermaid
+flowchart LR
+  governance_decisionLevels["<b>Decision level</b><br/>decisionLevels[] · DRL-…<br/>(required)"]
+  governance_guardrails["<b>Guardrail</b><br/>guardrails[] · GR-…<br/>(required)"]
+  governance_obligations["<b>Obligation</b><br/>obligations[] · OBL-…<br/>(required)"]
+  governance_policies["<b>Directive policy</b><br/>policies[] · POL-…<br/>(required)"]
+  governance_policies_clauses["<b>Policy clause</b><br/>clauses[]"]
+  governance_principles["<b>Principle</b><br/>principles[] · PRIN-…<br/>(required)"]
+  process_process_roles["<b>Role</b><br/>roles[] · ROLE-… (required)<br/><i>Process and method</i>"]
+  enterprise_orgUnits["<b>Org unit</b><br/>orgUnits[] · ORG-…<br/>(required)"]
+  capacity_teams["<b>Team</b><br/>teams[] · TEAM-… (required)<br/><i>Strategy</i>"]
+  architecture_architecture_actors["<b>Actor</b><br/>actors[] · ACT-…<br/><i>Architecture</i>"]
+  needs_stakeholders["<b>Stakeholder</b><br/>stakeholders[] · STK-…<br/>(required)<br/><i>Strategy</i>"]
+  process_process_standards["<b>Standard</b><br/>standards[] · STD-…<br/>(required)<br/><i>Process and method</i>"]
+  enterprise_businessCapabilities["<b>Business capability</b><br/>businessCapabilities[] ·<br/>BCAP-… (required)"]
+  enterprise_valueStreams_stages["<b>Value stage</b><br/>stages[]"]
+  enterprise_dataDomains["<b>Data domain</b><br/>dataDomains[] · DD-…<br/>(required)"]
+  enterprise_valueStreams["<b>Value stream</b><br/>valueStreams[] · VS-…<br/>(required)"]
+  process_process_flows["<b>Process flow</b><br/>flows[] · PROC-… (required)<br/><i>Process and method</i>"]
+  process_process_flows_steps["<b>Process step</b><br/>steps[]<br/><i>Process and method</i>"]
+  assurance_assurance_controls["<b>Control</b><br/>controls[] · CTRL-…<br/><i>Assurance and security</i>"]
+  requirements_requirements["<b>Requirement</b><br/>requirements[] · REQ-…<br/><i>Needs and requirements</i>"]
+  ANY_ELEMENT[["Any model element"]]
+  decisions_decisions["<b>Decision</b><br/>decisions[] · ADR-…, DEC-…<br/><i>Decisions and governance</i>"]
+  governance_policies --o|"clauses[]"| governance_policies_clauses
+  governance_guardrails -->|"owner"| process_process_roles
+  governance_guardrails -->|"owner"| enterprise_orgUnits
+  governance_guardrails -->|"owner"| capacity_teams
+  governance_guardrails -->|"owner"| architecture_architecture_actors
+  governance_guardrails -->|"owner"| needs_stakeholders
+  governance_obligations -->|"catalog"| process_process_standards
+  governance_obligations -->|"bindings.capability"| enterprise_businessCapabilities
+  governance_obligations -->|"bindings.stage,<br/>inheritedBy.stage,<br/>notInheritedBy.stage"| enterprise_valueStreams_stages
+  governance_obligations -->|"dataEffects.dataDomain"| enterprise_dataDomains
+  governance_obligations -->|"inheritedBy.valueStream,<br/>notInheritedBy.valueStream"| enterprise_valueStreams
+  governance_policies -->|"principles"| governance_principles
+  governance_guardrails -->|"implements"| governance_policies
+  governance_guardrails -->|"implements"| governance_policies_clauses
+  governance_guardrails -->|"standards"| process_process_standards
+  governance_guardrails -->|"enforcedBy"| process_process_flows
+  governance_guardrails -->|"enforcedBy"| process_process_flows_steps
+  governance_guardrails -->|"enforcedBy"| assurance_assurance_controls
+  governance_guardrails -->|"enforcedBy"| requirements_requirements
+  governance_guardrails -->|"enforcedBy"| ANY_ELEMENT
+  governance_decisionLevels -->|"roles"| process_process_roles
+  governance_decisionLevels -->|"roles"| enterprise_orgUnits
+  governance_decisionLevels -->|"roles"| capacity_teams
+  governance_decisionLevels -->|"roles"| architecture_architecture_actors
+  governance_decisionLevels -->|"roles"| needs_stakeholders
+  decisions_decisions -->|"authority.level"| governance_decisionLevels
+  classDef any fill:#ffffff,stroke:#888888,color:#444444
+  class ANY_ELEMENT any
+  classDef other fill:#eeeeee,stroke:#888888,color:#222222
+  class process_process_roles,enterprise_orgUnits,capacity_teams,architecture_architecture_actors,needs_stakeholders,process_process_standards,enterprise_businessCapabilities,enterprise_valueStreams_stages,enterprise_dataDomains,enterprise_valueStreams,process_process_flows,process_process_flows_steps,assurance_assurance_controls,requirements_requirements,decisions_decisions other
+```
+<!-- END GENERATED: data-model enterprise/rules -->
 
 ### Needs and requirements
 
@@ -535,6 +682,7 @@ flowchart LR
   architecture_architecture_referencedElements["<b>Referenced element</b><br/>referencedElements[] · REF-…"]
   catalog_catalog_dataTerms["<b>Data term</b><br/>dataTerms[] · DATA-…<br/><i>Vocabulary</i>"]
   behavior_behavior_relationships["<b>Typed relationship</b><br/>relationships[]<br/><i>Behavior and formal<br/>verification</i>"]
+  enterprise_dataDomains["<b>Data domain</b><br/>dataDomains[] · DD-…<br/>(required)<br/><i>Enterprise architecture</i>"]
   architecture_architecture_functionalUnits -->|"group"| architecture_architecture_functionalGroups
   architecture_architecture_interfaces -->|"owner"| architecture_architecture_functionalUnits
   architecture_architecture_interfaces -->|"owner"| architecture_architecture_referencedElements
@@ -543,8 +691,9 @@ flowchart LR
   behavior_behavior_relationships -->|"from"| architecture_architecture_actors
   behavior_behavior_relationships -->|"to"| architecture_architecture_interfaces
   behavior_behavior_relationships -->|"to"| architecture_architecture_dataObjects
+  architecture_architecture_dataObjects -->|"domain"| enterprise_dataDomains
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class catalog_catalog_dataTerms,behavior_behavior_relationships other
+  class catalog_catalog_dataTerms,behavior_behavior_relationships,enterprise_dataDomains other
 ```
 <!-- END GENERATED: data-model architecture/structure -->
 
@@ -953,23 +1102,36 @@ flowchart LR
   assurance_assurance_risks["<b>Risk</b><br/>risks[] · RISK-…<br/><i>Assurance and security</i>"]
   ANY_ELEMENT[["Any model element"]]
   strategy_strategies["<b>Strategy</b><br/>strategies[] · STRAT-…<br/>(required)<br/><i>Strategy</i>"]
+  governance_decisionLevels["<b>Decision level</b><br/>decisionLevels[] · DRL-…<br/>(required)<br/><i>Enterprise architecture</i>"]
+  process_process_roles["<b>Role</b><br/>roles[] · ROLE-… (required)<br/><i>Process and method</i>"]
+  enterprise_orgUnits["<b>Org unit</b><br/>orgUnits[] · ORG-…<br/>(required)<br/><i>Enterprise architecture</i>"]
+  capacity_teams["<b>Team</b><br/>teams[] · TEAM-… (required)<br/><i>Strategy</i>"]
+  architecture_architecture_actors["<b>Actor</b><br/>actors[] · ACT-…<br/><i>Architecture</i>"]
+  needs_stakeholders["<b>Stakeholder</b><br/>stakeholders[] · STK-…<br/>(required)<br/><i>Strategy</i>"]
   file_engmod_yml --o|"codeCoverage.exempt[]"| engmod_yml_codeCoverage_exempt
   file_engmod_yml --o|"health"| engmod_yml_health
   file_engmod_yml --o|"lifecycle"| engmod_yml_lifecycle
   engmod_yml_health --o|"waivers[]"| engmod_yml_health_waivers
   assurance_assurance_threatScenarios -->|"acceptedBy.decisionRef"| decisions_decisions
   assurance_assurance_risks -->|"acceptedBy.decisionRef"| decisions_decisions
-  decisions_decisions -->|"acceptedBy.decisionRef"| decisions_decisions
+  decisions_decisions -->|"acceptedBy.decisionRef,<br/>supersededBy"| decisions_decisions
   engmod_yml_lifecycle -->|"tierDecision"| decisions_decisions
   engmod_yml_health -->|"policyDecision,<br/>baseline.decision"| decisions_decisions
   engmod_yml_health_waivers -->|"decision"| decisions_decisions
   engmod_yml_codeCoverage_exempt -->|"decision"| decisions_decisions
   engmod_yml_codeCoverage_exempt -->|"id"| ANY_ELEMENT
   strategy_strategies -->|"decision"| decisions_decisions
+  decisions_decisions -->|"authority.level"| governance_decisionLevels
+  decisions_decisions -->|"authority.decider"| process_process_roles
+  decisions_decisions -->|"authority.decider"| enterprise_orgUnits
+  decisions_decisions -->|"authority.decider"| capacity_teams
+  decisions_decisions -->|"authority.decider"| architecture_architecture_actors
+  decisions_decisions -->|"authority.decider"| needs_stakeholders
+  decisions_decisions -.->|"supersedes (not checked)"| decisions_decisions
   classDef any fill:#ffffff,stroke:#888888,color:#444444
   class ANY_ELEMENT any
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class file_engmod_yml,assurance_assurance_threatScenarios,assurance_assurance_risks,strategy_strategies other
+  class file_engmod_yml,assurance_assurance_threatScenarios,assurance_assurance_risks,strategy_strategies,governance_decisionLevels,process_process_roles,enterprise_orgUnits,capacity_teams,architecture_architecture_actors,needs_stakeholders other
 ```
 <!-- END GENERATED: data-model governance/governance -->
 
@@ -1023,6 +1185,10 @@ flowchart LR
   process_process_roles["<b>Role</b><br/>roles[] · ROLE-… (required)"]
   process_process_flows["<b>Process flow</b><br/>flows[] · PROC-… (required)"]
   process_process_tools["<b>Tool</b><br/>tools[] · TOOL-… (required)"]
+  enterprise_orgUnits["<b>Org unit</b><br/>orgUnits[] · ORG-…<br/>(required)<br/><i>Enterprise architecture</i>"]
+  capacity_teams["<b>Team</b><br/>teams[] · TEAM-… (required)<br/><i>Strategy</i>"]
+  architecture_architecture_actors["<b>Actor</b><br/>actors[] · ACT-…<br/><i>Architecture</i>"]
+  needs_stakeholders["<b>Stakeholder</b><br/>stakeholders[] · STK-…<br/>(required)<br/><i>Strategy</i>"]
   method_method_bindings --o|"standards[]"| process_process_flows_steps_standards
   process_process_flows_steps --o|"standards[]"| process_process_flows_steps_standards
   process_process_standards --o|"clauses[]"| process_process_standards_clauses
@@ -1037,8 +1203,13 @@ flowchart LR
   method_method_bindings -->|"step"| process_process_flows_steps
   method_method_bindings -->|"guidance.tool"| process_process_tools
   method_method_bindings -->|"guidance.type"| process_process_artifactTypes
+  process_process_standards -->|"owner"| process_process_roles
+  process_process_standards -->|"owner"| enterprise_orgUnits
+  process_process_standards -->|"owner"| capacity_teams
+  process_process_standards -->|"owner"| architecture_architecture_actors
+  process_process_standards -->|"owner"| needs_stakeholders
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class process_process_flows_steps,process_process_artifactTypes,process_process_roles,process_process_flows,process_process_tools other
+  class process_process_flows_steps,process_process_artifactTypes,process_process_roles,process_process_flows,process_process_tools,enterprise_orgUnits,capacity_teams,architecture_architecture_actors,needs_stakeholders other
 ```
 <!-- END GENERATED: data-model process/standards -->
 
@@ -1080,6 +1251,14 @@ flowchart LR
   assurance_assurance_controlVerifications["<b>Control verification</b><br/>controlVerifications[] ·<br/>CV-…<br/><i>Assurance and security</i>"]
   derived_test(["<b>Test</b><br/>code scan, CODE-PATH--NAME<br/><i>Code and verification<br/>evidence</i>"])
   architecture_architecture_actors["<b>Actor</b><br/>actors[] · ACT-…<br/><i>Architecture</i>"]
+  enterprise_businessCapabilities["<b>Business capability</b><br/>businessCapabilities[] ·<br/>BCAP-… (required)<br/><i>Enterprise architecture</i>"]
+  enterprise_valueStreams["<b>Value stream</b><br/>valueStreams[] · VS-…<br/>(required)<br/><i>Enterprise architecture</i>"]
+  enterprise_dataDomains["<b>Data domain</b><br/>dataDomains[] · DD-…<br/>(required)<br/><i>Enterprise architecture</i>"]
+  enterprise_applications["<b>Application</b><br/>applications[] · APP-…<br/>(required)<br/><i>Enterprise architecture</i>"]
+  governance_obligations["<b>Obligation</b><br/>obligations[] · OBL-…<br/>(required)<br/><i>Enterprise architecture</i>"]
+  governance_policies["<b>Directive policy</b><br/>policies[] · POL-…<br/>(required)<br/><i>Enterprise architecture</i>"]
+  governance_guardrails["<b>Guardrail</b><br/>guardrails[] · GR-…<br/>(required)<br/><i>Enterprise architecture</i>"]
+  governance_decisionLevels["<b>Decision level</b><br/>decisionLevels[] · DRL-…<br/>(required)<br/><i>Enterprise architecture</i>"]
   file_engmod_work_yml --o|"replacements[]"| engmod_work_yml_replacements
   file_engmod_yml --o|"codeCoverage.exempt[]"| engmod_yml_codeCoverage_exempt
   file_engmod_yml --o|"dependencies[]"| engmod_yml_dependencies
@@ -1094,7 +1273,7 @@ flowchart LR
   architecture_architecture_composition_satisfactions -->|"by (alias::ID)"| architecture_architecture_hardwareItems
   engmod_yml_dependencies -->|"publications (alias::ID)"| engmod_yml_publications
   engmod_work_yml_replacements -->|"module (alias::ID)"| engmod_yml_dependencies
-  engmod_yml_publications -->|"architecture, behavior,<br/>assurance, compliance,<br/>requirements, views,<br/>process, strategy<br/>(alias::ID)"| ANY_ELEMENT
+  engmod_yml_publications -->|"architecture, behavior,<br/>assurance, compliance,<br/>requirements, views,<br/>process, strategy,<br/>enterprise, governance<br/>(alias::ID)"| ANY_ELEMENT
   engmod_yml_publications -->|"requirements (alias::ID)"| requirements_requirements
   engmod_yml_publications -->|"views (alias::ID)"| views_views
   engmod_yml_publications -->|"process (alias::ID)"| process_process_flows
@@ -1109,13 +1288,21 @@ flowchart LR
   reqLinks_reqLinks -->|"evidence"| assurance_assurance_controlVerifications
   reqLinks_reqLinks -->|"evidence"| derived_test
   reqLinks_reqLinks -->|"reviewedBy"| architecture_architecture_actors
+  engmod_yml_publications -->|"enterprise (alias::ID)"| enterprise_businessCapabilities
+  engmod_yml_publications -->|"enterprise (alias::ID)"| enterprise_valueStreams
+  engmod_yml_publications -->|"enterprise (alias::ID)"| enterprise_dataDomains
+  engmod_yml_publications -->|"enterprise (alias::ID)"| enterprise_applications
+  engmod_yml_publications -->|"governance (alias::ID)"| governance_obligations
+  engmod_yml_publications -->|"governance (alias::ID)"| governance_policies
+  engmod_yml_publications -->|"governance (alias::ID)"| governance_guardrails
+  engmod_yml_publications -->|"governance (alias::ID)"| governance_decisionLevels
   derived_lock -->|"pins"| engmod_yml_dependencies
   classDef any fill:#ffffff,stroke:#888888,color:#444444
   class ANY_ELEMENT any
   classDef derived fill:#e3eefb,stroke:#3d6fb0,color:#111111
   class derived_lock derived
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class engmod_yml_codeCoverage_exempt,engmod_yml_health,engmod_yml_lifecycle,architecture_architecture_contract_requires,architecture_architecture_contract_provides,architecture_architecture_hardwareItems,requirements_requirements,views_views,process_process_flows,method_method_bindings,strategy_goals,strategy_objectives,roadmap_initiatives,architecture_architecture_contract_assumptions,assurance_assurance_controls,assurance_assurance_controlVerifications,derived_test,architecture_architecture_actors other
+  class engmod_yml_codeCoverage_exempt,engmod_yml_health,engmod_yml_lifecycle,architecture_architecture_contract_requires,architecture_architecture_contract_provides,architecture_architecture_hardwareItems,requirements_requirements,views_views,process_process_flows,method_method_bindings,strategy_goals,strategy_objectives,roadmap_initiatives,architecture_architecture_contract_assumptions,assurance_assurance_controls,assurance_assurance_controlVerifications,derived_test,architecture_architecture_actors,enterprise_businessCapabilities,enterprise_valueStreams,enterprise_dataDomains,enterprise_applications,governance_obligations,governance_policies,governance_guardrails,governance_decisionLevels other
 ```
 <!-- END GENERATED: data-model composition/composition -->
 

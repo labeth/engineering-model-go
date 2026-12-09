@@ -6,6 +6,40 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- **Enterprise architecture documents (ADR-EMG-294, proposed; REQ-EMG-301 to REQ-EMG-303).** Two optional record
+  documents hold the generic kinds of an enterprise architecture as checked records over `#RecordCore`: `enterprise`
+  (`capabilityMaps` BCM-, `businessCapabilities` BCAP- with a level 1 to 6, a map, a parent and an operating model,
+  `valueStreams` VS- with stages, `dataDomains` DD-, `orgUnits` ORG-, `applications` APP-) and `governance`
+  (`obligations` OBL-, `principles` PRIN-, `policies` POL- with clauses, `guardrails` GR-, `decisionLevels` DRL-).
+  A stage or clause is a part of its record, referenced as `VS-X/STAGE` or `POL-X/1` (`#PartRef`). `#RecordCore` gains
+  `extRef` (the identity of a record in its source tool, `system:kind:ref`) and `xrefs`; an owner is `#OwnerRef` (a
+  ROLE-, ORG-, TEAM-, ACT- or STK- record). `#Standard` gains `origin`, `owner`, `status`, `standardisation` and
+  `extRef`; `#Decision` gains `authority` (`level`, `decider`), `supersedes` and `supersededBy`; `#DataObject` gains
+  `domain`; a team may name an org unit as parent and an objective a business capability as target. Go types in
+  `internal/model/enterprise_types.go`; the records join the strategy index and its reference checks.
+- **Module kind `library`.** Reference data other modules depend on and link to: it needs only `catalog` and
+  `decisions`, has no requirement switches and imports every dependency. Publications gain the `enterprise:` and
+  `governance:` facets; a part is visible with its record (REQ-EMG-306). See the fictional workspace
+  `examples/acme-enterprise` (a library and a delivery team that links to it with pinned trace links).
+- **Owner, fit and supersede rules, in rollout at `warn` since v0.18 (REQ-EMG-304, REQ-EMG-305, REQ-EMG-309).**
+  `ownership.owner_missing` (a record whose kind or level needs an owner names none, set or inherited from a parent
+  business capability), `ownership.owner_unresolved` (an owner written as text) and `capability.fit_missing` (a link to
+  a business capability says no fit) have tier row WWEEE (ADR-EMG-295, ADR-EMG-296); `decision.superseded_by_missing`
+  and `decision.supersede_unlinked` have tier row WWWEE (ADR-EMG-298). All five are warnings in v0.18; promotion to
+  `enforce-new` is planned for v0.19. Fix a finding by naming the owner, the fit or the successor, or defer it with a
+  POA&M item; `lifecycle.raise` makes it an error now.
+- **Enterprise records in the entity index, MCP and the Go facade (REQ-EMG-307, REQ-EMG-308).** `BuildEntityIndex`,
+  `model.entity` and `model.list` return the records under their kinds; `graph.search` matches an `extRef` and returns
+  it. `enterprise_api.go` aliases the record types with `ExtRef`, `XRef`, `DecisionAuthority`, `ModuleKindLibrary`,
+  `HasRecordDocuments`, `OwnerPrefixes`, `EnterpriseDiagnostics` and `EnterpriseRemedy`.
+
+### Changed
+
+- **The prefix registry gives `PRIN-` and `POL-` to the governance document**; they are no longer reserved. The
+  decisions of this repository record the supersede chain of ADR-EMG-030.
+
 ## [0.17.1] — 2026-12-09: the strategy API
 
 ### Added

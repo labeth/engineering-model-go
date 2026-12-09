@@ -1,0 +1,49 @@
+schemaVersion: 3
+decisions:
+- id: DEC-TIER-PROTOTYPE
+  title: The library runs at the prototype tier with the foundation bundle
+  status: accepted
+  date: 2026-12-09
+  acceptedBy:
+    actor: "@acme-ea-owner"
+    date: "2026-12-09"
+    statement: Accepted by the owner of the example library.
+    role: owner
+    independence: author
+  context: The library holds reference data converted from another system, which is still being cleaned up; at prototype the owner and fit rules warn instead of failing.
+  decision: |-
+    Tier: prototype
+    Bundles: foundation
+    The library declares lifecycle tier prototype until its owners are named, then mvp.
+  consequences:
+  - The owner and fit findings are warnings, a cleanup backlog, until the library reaches mvp.
+- id: DEC-ACME-CAPABILITY-IDS
+  title: Business capabilities keep the stable ID minted at the first import
+  status: superseded
+  supersededBy: DEC-ACME-CAPABILITY-IDS-V2
+  date: 2026-12-01
+  context: The source system names a capability by its path in the map, which changes when the map is regrouped.
+  decision: A business capability gets a BCAP- ID derived from its path at the first import.
+  consequences:
+  - A regrouped capability got a new ID.
+  authority:
+    level: DRL-ACME-DOMAIN
+    decider: ROLE-ACME-HEAD-OF-ENGINEERING
+- id: DEC-ACME-CAPABILITY-IDS-V2
+  title: Business capabilities keep the stable ID minted once, written back to the source
+  status: accepted
+  supersedes: [DEC-ACME-CAPABILITY-IDS]
+  date: 2026-12-09
+  acceptedBy:
+    actor: "@acme-ea-owner"
+    date: "2026-12-09"
+    statement: Accepted by the owner of the example library.
+    role: owner
+    independence: author
+  context: Deriving the ID from the path at each import renamed a capability whenever the map was regrouped.
+  decision: A business capability gets its BCAP- ID once, written back to the source next to its path; the path stays in extRef and is never used to derive the ID again.
+  consequences:
+  - A regrouped capability keeps its ID; only its parent and its extRef change.
+  authority:
+    level: DRL-ACME-DOMAIN
+    decider: ROLE-ACME-HEAD-OF-ENGINEERING

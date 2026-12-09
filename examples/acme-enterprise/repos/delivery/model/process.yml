@@ -1,0 +1,22 @@
+schemaVersion: 3
+process:
+  roles:
+  - {id: ROLE-ACME-RELEASE-MANAGER, title: Release manager of the team, kind: person}
+  flows:
+  - id: PROC-ACME-RELEASE
+    title: Release reviewed changes
+    version: 1.0.0
+    owner: lib::ROLE-ACME-TEAM-LEAD
+    purpose: Release the reviewed changes of the week and say what is in the release.
+    steps:
+    - id: COLLECT
+      title: Collect the reviewed changes
+      kind: action
+      performer: {role: ROLE-ACME-RELEASE-MANAGER, kind: person, level: A0}
+      doneWhen: Every change of the release has an independent review.
+      next: [PUBLISH]
+    - id: PUBLISH
+      title: Publish the release with its change list
+      kind: action
+      performer: {role: ROLE-ACME-RELEASE-MANAGER, kind: person, level: A0}
+      doneWhen: The release names every change it contains.

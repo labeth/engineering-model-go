@@ -622,6 +622,7 @@ decisions:
 - id: ADR-EMG-023
   title: The using system fingerprints the child item from the content it resolved
   status: superseded
+  supersededBy: ADR-EMG-030
   date: 2026-11-03
   context: 'A link must become suspect when the child item or a requirement that realizes it changes. A fingerprint
 
@@ -691,6 +692,7 @@ decisions:
 - id: ADR-EMG-026
   title: The contract item fingerprint is versioned by canonical form
   status: superseded
+  supersededBy: ADR-EMG-030
   date: 2026-11-03
   context: 'Adding a field to the canonical form, or normalizing one differently, changes every fingerprint. Without a
 
@@ -800,6 +802,7 @@ decisions:
 - id: ADR-EMG-030
   title: A requirement link records the published version it was reviewed at, not a fingerprint
   status: accepted
+  supersedes: [ADR-EMG-023, ADR-EMG-026]
   date: 2026-11-04
   context: 'The v0.8.0 link fingerprint had no authoring path (the schema required an engine-written value, so links were
 
@@ -3241,3 +3244,123 @@ decisions:
   consequences:
   - 'engmod.yml names this decision in health.policyDecision, so enghealth check against a base without the item records the larger deferred set instead of failing with health.policy_weakened.'
   - 'The requirement leaves the item when a person has reviewed it and engws status-suggest records verified; the item then matches nothing and is lifecycle.poam_defers_unused, so it is removed with the review.'
+- id: ADR-EMG-294
+  title: Enterprise architecture is two optional record documents, enterprise and governance, with module kind library and common identity blocks
+  status: proposed
+  date: 2026-12-09
+  context: |-
+    An enterprise architecture team keeps its business capability map, value streams, data domains, org units, applications
+    and its governance (obligations, principles, policies, guardrails, decision rights) in its own tools, and the system and
+    process models of the engine cannot link to them: the records have no type in the engine, nothing checks a reference to
+    them and nothing pins a link to the version a team reviewed. A joint metamodel worked out with such a team (based on the
+    public BIZBOK, BMM, UAF and ArchiMate concepts) lists the kinds a model needs; the engine already has the strategy
+    documents (ADR-EMG-293) with #RecordCore, #InfoClass, #Provenance, the strategy index, the prefix registry, publications
+    and pinned trace links. Open choice 1 of that design: the generic kinds live in the public engine, and the records of a
+    particular company live in its own modules. Recommended by the implementing agent; proposed, not accepted.
+  decision: |-
+    documents.enterprise (capabilityMaps BCM-, businessCapabilities BCAP-, valueStreams VS-, dataDomains DD-, orgUnits ORG-,
+    applications APP-) and documents.governance (obligations OBL-, principles PRIN-, policies POL-, guardrails GR-,
+    decisionLevels DRL-) are optional documents of every module; their records use #RecordCore and join the strategy index
+    and its reference checks. A value stage (VS-X/STAGE) and a policy clause (POL-X/1) are parts of their record, referenced
+    with #PartRef and visible with their record. #RecordCore gains extRef (#ExtRef: system, kind, ref, version, uri; the
+    record of truth stays in its source tool and the engine keeps its identity there) and xrefs (#XRef: opaque references to
+    the same record in another environment). An owner is #OwnerRef, a ROLE-, ORG-, TEAM-, ACT- or STK- record. #Standard gains
+    origin (external or organisation), owner, status and standardisation, #DataObject a data domain, a team an org unit as
+    parent and an objective a business capability as target. module.kind library is reference data: it requires the catalog
+    and decisions documents, has no requirement switches and imports every dependency. Publications gain the enterprise and
+    governance facets; a library never names its consumers, which link to it with trace links (supports, implements,
+    evidences). graph.search matches an extRef. PRIN- and POL- leave the reserved prefixes for the governance document.
+  consequences:
+  - 'Additive for authors: the documents and fields are optional, the authoring contract stays engineering-model.authoring.v12 and no existing ID changes; Go consumers see new Bundle fields and types.'
+  - 'An ID that uses PRIN- or POL- outside the governance document is model.prefix_reserved (warn), as before.'
+  - 'Deferred: resolving an extRef in model.entity, a check that an extRef is stale against the dependency version, a 64-character ID limit, views and ArchiMate or NAF exports of the enterprise records, and a record.* family for the shared strategy.* reference codes.'
+- id: ADR-EMG-295
+  title: An enterprise or governance record names one accountable owner by ID, a business capability below level 2 inherits it, and the rule is strict by tier
+  status: proposed
+  date: 2026-12-09
+  context: |-
+    A capability, value stream, application or governance record without an accountable owner cannot be reviewed or acted
+    on, and an owner written as text names nobody the model can resolve. Deep capability trees name their owner on the upper
+    levels. Open choice 5 of the joint metamodel design: how strict the owner rule is. Recommended by the implementing agent;
+    proposed, not accepted.
+  decision: |-
+    ownership.owner_missing: a business capability of level 1 or 2, a value stream, an application, an obligation, a
+    principle, a policy, a guardrail or a standard of origin organisation names an owner; a business capability below level 2
+    inherits the owner of its parent and is a finding only when no parent up the local chain has one (a parent of a
+    dependency is judged in its own model). ownership.owner_unresolved: an owner written as text. The reference check
+    reports an owner ID that names no owner record as strategy.reference_unknown. The tier row is WWEEE (warning at poc and
+    prototype, error from mvp); both rules enter the rollout at warn in v0.18, with enforce-new planned for v0.19.
+  consequences:
+  - 'A model at mvp or above that adopts the enterprise or governance documents names an owner for each of these records, or raises or defers the rule.'
+  - 'Collaborators (businessCapabilities[].collaborators) and decision levels name further roles without making them accountable.'
+- id: ADR-EMG-296
+  title: A business capability (BCAP-) is the enterprise view of what a system capability (CAP-) supports, linked with a stated fit
+  status: proposed
+  date: 2026-12-09
+  context: |-
+    The engine has system capabilities (CAP-) that a system model realizes; the enterprise architecture has business
+    capabilities, independent of any system. Merging them would make one ID mean two things; keeping them apart needs a link
+    that says how well one supports the other. Open choice 4 of the joint metamodel design. Recommended by the implementing
+    agent; proposed, not accepted.
+  decision: |-
+    Business capabilities are their own kind (BCAP-) in the enterprise document. A system or process model links to one with
+    a trace link (supports), and an application with supports; either states a fit (direct or partial).
+    capability.fit_missing reports a link or support to a business capability without fit; tier row WWEEE, in rollout at
+    warn in v0.18 with enforce-new planned for v0.19. An objective of the strategy may target a CAP- or a BCAP- record.
+  consequences:
+  - 'A team states how its capability or flow serves the business capability, and a reviewer sees partial fits.'
+  - 'No CAP- record changes; the two kinds stay one definition each.'
+- id: ADR-EMG-297
+  title: One standard kind for external and organisation standards, with origin, and obligations that name their catalog
+  status: proposed
+  date: 2026-12-09
+  context: |-
+    The process document already has standards (STD-) with clauses, used for external standards. An organisation writes its
+    own standards too, with an owner and a status, and an obligation (a law, certification or contract) often names the
+    external standard that catalogs it. A second kind for organisation standards would duplicate the clauses and the
+    references. Open choice 3 of the joint metamodel design. Recommended by the implementing agent; proposed, not accepted.
+  decision: |-
+    #Standard gains origin (external or organisation), owner, status, standardisation (where it is in its own process) and
+    extRef. A standard of origin organisation needs an owner (ADR-EMG-295). An obligation names the standard that catalogs it
+    (catalog: STD-) and binds to business capabilities, value stages and data domains; a guardrail names the standards and
+    the policy clauses it implements.
+  consequences:
+  - 'Existing standards are unchanged; origin is optional and only origin organisation adds the owner rule.'
+- id: ADR-EMG-298
+  title: A decision names the decision level and role that decided it, and a superseded decision names its successor, which names it back
+  status: proposed
+  date: 2026-12-09
+  context: |-
+    Decision rights differ by level (a team, a domain, the enterprise), so a reader needs to know who could take a decision.
+    Supersede chains are written as prose in context and consequences today, so nothing checks that a superseded decision
+    has a successor or that the successor knows it. Part of the joint metamodel design (decision authority). Recommended by
+    the implementing agent; proposed, not accepted.
+  decision: |-
+    #Decision gains authority (level: a DRL- decision level, decider: an owner record), supersedes (the decisions it
+    replaces) and supersededBy (the decision that replaces it), all optional and checked as references.
+    decision.superseded_by_missing: a decision with status superseded names no supersededBy. decision.supersede_unlinked: the
+    supersededBy names no local decision, or that decision does not list it in supersedes; a successor of a dependency is
+    judged in its own model. Tier row WWWEE (error from operational); both enter the rollout at warn in v0.18, with
+    enforce-new planned for v0.19. The decisions of this repository record the chain of ADR-EMG-030.
+  consequences:
+  - 'Superseded decisions without a successor are warnings now and become errors at operational after the rollout; a model fixes them by naming the successor or defers the rule.'
+- id: DEC-HEALTH-EA-2026-12-09
+  title: The requirements of the enterprise architecture kinds stay implemented, deferred by one POA&M item, until a person reviews them
+  status: proposed
+  date: 2026-12-09
+  context: |-
+    REQ-EMG-301 to REQ-EMG-309 (the enterprise and governance documents, module kind library, the owner, fit and supersede
+    rules, composition, the MCP tools and the Go facade, ADR-EMG-294 to ADR-EMG-298) are new. A requirement is never verified
+    without a person's review; an AI review does not count as one. At the operational tier a requirement that is not verified
+    is lifecycle.requirement_unverified, an error, so the model check fails unless a POA&M item defers it. The new item
+    POAM-HUMAN-REVIEW-EA-2026-12-09 grows the deferred set against the base revision, which enghealth check reports as
+    health.policy_weakened until health.policyDecision names an accepted decision that records it. Recommended by the
+    implementing agent; proposed, not accepted.
+  decision: |-
+    REQ-EMG-301 to REQ-EMG-309 stay implemented and POAM-HUMAN-REVIEW-EA-2026-12-09 (due 2027-01-31, with a reason) defers
+    their lifecycle.requirement_unverified until a person reviews the change and records verified. When the owner accepts
+    this decision, health.policyDecision of engmod.yml names it, which records the growth of the deferred set for enghealth
+    check.
+  consequences:
+  - 'Until the owner accepts it, enghealth check against the base reports health.policy_weakened.'
+  - 'Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.'

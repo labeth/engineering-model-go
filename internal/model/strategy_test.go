@@ -162,7 +162,7 @@ func TestStrategyPrefixRegistry(t *testing.T) {
 	if taken := takenPrefixes(seen, "PH-", "ROLE-", "ASM-", "REQ-", "CAP-"); taken != "" {
 		t.Errorf("the registry takes %s, which another document uses", taken)
 	}
-	for id, document := range map[string]string{"GOAL-X": "strategy", "SN-X": "needs", "LNK-X": "reqLinks", "WP-X": "roadmap", "POL-X": ""} {
+	for id, document := range map[string]string{"GOAL-X": "strategy", "SN-X": "needs", "LNK-X": "reqLinks", "WP-X": "roadmap", "TEC-X": "", "POL-X": "governance", "BCAP-X": "enterprise"} {
 		if r, _ := PrefixRuleOf(id); !allowedOnlyIn(r, document) {
 			t.Errorf("%s: rule %+v must allow %q only", id, r, document)
 		}
@@ -230,7 +230,7 @@ func TestStrategyIndexReferences(t *testing.T) {
 	want := map[string]string{
 		"goals[0].horizon":                    "H1 @bucket",
 		"goals[0].drives[0].to":               "VIS-A VIS-,MSN-,GOAL-,OBJ-",
-		"objectives[0].targets[0].capability": "dep::CAP-X CAP-",
+		"objectives[0].targets[0].capability": "dep::CAP-X CAP-,BCAP-",
 		"objectives[0].motivatedBy[0]":        "SN-A SN-,GAP-,TRD-,EVD-,SIG-,SCN-,DIAG-",
 	}
 	for path, w := range want {

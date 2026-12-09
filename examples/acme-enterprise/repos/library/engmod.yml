@@ -1,0 +1,45 @@
+schemaVersion: 3
+module:
+  path: models.acme.example/enterprise/library@v0
+  version: v0.1.0
+  modelId: acme-enterprise-library
+  title: Acme enterprise architecture library
+  introduction: The enterprise architecture of the fictional Acme Corp as reference data - its business capability map, a value stream, a data domain, its org units and one application, the obligations, principle, policy, guardrail and decision levels of its governance, and the roles that own them - published for the modules that link to it.
+  kind: library
+documents:
+  catalog: [model/catalog.yml]
+  decisions: [model/decisions.yml]
+  enterprise: [model/enterprise.yml]
+  governance: [model/governance.yml]
+  process: [model/process.yml]
+publications:
+- id: capabilities
+  enterprise:
+  - BCM-ACME-OPERATIONS
+  - BCAP-ACME-PRODUCT-DEVELOPMENT
+  - BCAP-ACME-SOFTWARE-DELIVERY
+  - BCAP-ACME-RELEASE-MANAGEMENT
+  - VS-ACME-DELIVER-CHANGE
+  - DD-ACME-PRODUCT-DATA
+  - ORG-ACME-ENGINEERING
+  - APP-ACME-CI
+- id: governance
+  governance:
+  - OBL-ACME-QUALITY-CERTIFICATION
+  - PRIN-ACME-TRACEABLE-CHANGE
+  - POL-ACME-CHANGE
+  - GR-ACME-REVIEWED-CHANGE
+  - DRL-ACME-TEAM
+  - DRL-ACME-DOMAIN
+  process:
+  - STD-ACME-ENGINEERING
+- id: roles
+  process:
+  - ROLE-ACME-CTO
+  - ROLE-ACME-HEAD-OF-ENGINEERING
+  - ROLE-ACME-QUALITY-MANAGER
+  - ROLE-ACME-TEAM-LEAD
+lifecycle:
+  tier: prototype
+  bundles: [foundation]
+  tierDecision: DEC-TIER-PROTOTYPE

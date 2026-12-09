@@ -127,10 +127,15 @@ package model
 	previous?: #ClauseID
 }
 
-// #Standard is a standards catalog of one edition. A new edition is a new
-// catalog (a new major module path), because clause IDs change. A clause
-// reference without STD-ID/ resolves when one standard of the module defines
-// it, else process.clause_ambiguous.
+// #Standard is a standards catalog of one edition: a normative document
+// with clauses, whether an external body wrote it (origin external, the
+// default) or the organisation itself (origin organisation, ADR-EMG-297).
+// A new edition is a new catalog (a new major module path), because clause
+// IDs change; a draft of the organisation's own standard has an edition such
+// as "draft 2026-12". A clause reference without STD-ID/ resolves when one
+// standard of the module defines it, else process.clause_ambiguous. An
+// obligation (OBL-, the governance document) names the catalog of the
+// standard it binds the organisation to.
 #Standard: {
 	id:      #StableID & =~"^STD-"
 	title:   #NonEmpty
@@ -139,6 +144,16 @@ package model
 	href?:        #NonEmpty
 	description?: string
 	clauses:      [...#StandardClause]
+	// origin says who wrote the standard. A standard of origin organisation
+	// needs an owner (ownership.owner_missing) and has a status.
+	origin?: "external" | "organisation"
+	owner?:  #OwnerRef
+	status?: #DefinitionStatus
+	// standardisation is the organisation's own word for how binding the
+	// standard is (mandatory, recommended, experimental); the ladder of
+	// words is the organisation's, not the engine's.
+	standardisation?: #NonEmpty
+	extRef?:          #ExtRef
 }
 
 // #ClauseNotApplicable marks clauses not applicable; reason and owner are

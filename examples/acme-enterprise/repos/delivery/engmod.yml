@@ -1,0 +1,25 @@
+schemaVersion: 3
+module:
+  path: models.acme.example/teams/delivery@v0
+  version: v0.1.0
+  modelId: acme-delivery
+  title: Acme delivery team process
+  introduction: The release flow of one Acme delivery team. It depends on the enterprise architecture library and links its flow to the business capability it supports and the guardrail it implements, with trace links pinned to the library version they were reviewed at; the library never names the team.
+  kind: process
+documents:
+  catalog: [model/catalog.yml]
+  decisions: [model/decisions.yml]
+  process: [model/process.yml]
+  traceLinks: [model/trace-links.yml]
+dependencies:
+- alias: lib
+  path: models.acme.example/enterprise/library@v0
+  version: v0.1.0
+  publications: [capabilities, governance, roles]
+publications:
+- id: process
+  process: [PROC-ACME-RELEASE]
+lifecycle:
+  tier: prototype
+  bundles: [foundation]
+  tierDecision: DEC-TIER-PROTOTYPE

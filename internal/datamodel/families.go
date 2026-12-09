@@ -64,6 +64,7 @@ var families = []Family{
 		{ID: "terms", Title: "Catalog terms", Incoming: true, Holders: []string{docKey("catalog")},
 			Also: []string{kREQ + ".forEach", kREQ + ".deadline.unit", kREQ + "->" + AnyTerm}}}},
 	strategyFamily,
+	enterpriseFamily,
 	{ID: "requirements", Title: "Needs and requirements", Pictures: []Picture{
 		{ID: "requirements", Title: "Requirements and contract", Holders: []string{docKey("requirements")},
 			Also: []string{kSAT + "->" + kNEED, kSAT + "->" + kCAP}}}},
@@ -122,11 +123,11 @@ var (
 	container = kindSpec{Role: RoleContainer}
 )
 
-// kindTable classifies every shape of the schema: the system kinds and the
-// strategy kinds (strategyKinds). A shape without an entry fails
-// TestEveryShapeIsClassified with its path, unless its document is one a
-// family lists in Documents.
-var kindTable = mergeKinds(systemKinds, strategyKinds())
+// kindTable classifies every shape of the schema: the system kinds, the
+// strategy kinds (strategyKinds) and the enterprise kinds (enterpriseKinds).
+// A shape without an entry fails TestEveryShapeIsClassified with its path,
+// unless its document is one a family lists in Documents.
+var kindTable = mergeKinds(systemKinds, strategyKinds(), enterpriseKinds())
 
 // mergeKinds joins kind tables into one.
 // TRLC-LINKS: REQ-EMG-292

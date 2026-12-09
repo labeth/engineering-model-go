@@ -323,6 +323,8 @@ func schemaVersions(b model.Bundle) []documentVersion {
 		{b.Sources.Has("roadmap"), documentVersion{"roadmap.schemaVersion", b.Roadmap.SchemaVersion}},
 		{b.Sources.Has("capacity"), documentVersion{"capacity.schemaVersion", b.Capacity.SchemaVersion}},
 		{b.Sources.Has("traceLinks"), documentVersion{"traceLinks.schemaVersion", b.TraceLinks.SchemaVersion}},
+		{b.Sources.Has("enterprise"), documentVersion{"enterprise.schemaVersion", b.Enterprise.SchemaVersion}},
+		{b.Sources.Has("governance"), documentVersion{"governance.schemaVersion", b.Governance.SchemaVersion}},
 	}
 	for _, o := range optional {
 		if o.held {
@@ -404,6 +406,8 @@ func (v *bundleValidator) appendPackageDiagnostics(asOf time.Time) {
 	v.diags = append(v.diags, aviationTierDiagnostics(b)...)
 	v.diags = append(v.diags, ProcessDiagnostics(b)...)
 	v.diags = append(v.diags, StrategyDiagnostics(b)...)
+	v.diags = append(v.diags, EnterpriseDiagnostics(b)...)
+	v.diags = append(v.diags, SupersedeDiagnostics(b)...)
 	v.diags = append(v.diags, prefixDiagnostics(b)...)
 	v.diags = append(v.diags, requirementKindDiagnostics(b)...)
 }

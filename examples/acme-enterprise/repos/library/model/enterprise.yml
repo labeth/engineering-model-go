@@ -1,0 +1,82 @@
+schemaVersion: 3
+capabilityMaps:
+- id: BCM-ACME-OPERATIONS
+  infoClass: {level: internal}
+  title: Acme operations capability map
+  category: core
+  owner: ROLE-ACME-CTO
+  status: approved
+businessCapabilities:
+- id: BCAP-ACME-PRODUCT-DEVELOPMENT
+  infoClass: {level: internal}
+  title: Product development
+  statement: Turn a product idea into a product that customers can buy and use.
+  map: BCM-ACME-OPERATIONS
+  level: 1
+  owner: ROLE-ACME-CTO
+  capabilityType: core
+  operatingModel: federated
+  status: approved
+- id: BCAP-ACME-SOFTWARE-DELIVERY
+  infoClass: {level: internal}
+  title: Software delivery
+  statement: Deliver changes to the software of a product safely and repeatably.
+  map: BCM-ACME-OPERATIONS
+  level: 2
+  parent: BCAP-ACME-PRODUCT-DEVELOPMENT
+  owner: ROLE-ACME-HEAD-OF-ENGINEERING
+  collaborators: [ORG-ACME-ENGINEERING]
+  extRef: {system: acme-ea, kind: capability, ref: product-development/software-delivery, version: "2026.12"}
+  status: approved
+- id: BCAP-ACME-RELEASE-MANAGEMENT
+  infoClass: {level: internal}
+  title: Release management
+  statement: Release a reviewed set of changes to customers and say what is in it.
+  map: BCM-ACME-OPERATIONS
+  level: 3
+  parent: BCAP-ACME-SOFTWARE-DELIVERY
+  status: approved
+valueStreams:
+- id: VS-ACME-DELIVER-CHANGE
+  infoClass: {level: internal}
+  title: Deliver a change
+  statement: A customer receives a change they asked for, reviewed and released.
+  owner: ROLE-ACME-HEAD-OF-ENGINEERING
+  status: approved
+  stages:
+  - id: PLAN
+    title: Plan the change
+    enabledBy: [BCAP-ACME-SOFTWARE-DELIVERY]
+    exit: The change is agreed and sized.
+  - id: RELEASE
+    title: Release the change
+    enabledBy: [BCAP-ACME-RELEASE-MANAGEMENT]
+    entry: The change is reviewed.
+    value: The customer can use the change.
+dataDomains:
+- id: DD-ACME-PRODUCT-DATA
+  infoClass: {level: internal}
+  title: Product data
+  statement: What Acme knows about the products it builds - their versions, releases and changes.
+  owner: ROLE-ACME-HEAD-OF-ENGINEERING
+orgUnits:
+- id: ORG-ACME
+  infoClass: {level: internal}
+  title: Acme Corp
+  level: 0
+- id: ORG-ACME-ENGINEERING
+  infoClass: {level: internal}
+  title: Engineering
+  parent: ORG-ACME
+  code: ENG
+  level: 1
+applications:
+- id: APP-ACME-CI
+  infoClass: {level: internal}
+  title: Acme build service
+  applicationType: platform
+  owner: ORG-ACME-ENGINEERING
+  usedBy: [ORG-ACME-ENGINEERING]
+  supports:
+  - {capability: BCAP-ACME-SOFTWARE-DELIVERY, fit: direct, status: accepted}
+  status: approved

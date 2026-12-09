@@ -3067,10 +3067,114 @@ requirements:
     text: 'When go api call is received, the engineering model go shall provide the strategy record types with their checks through the Go API.'
     notes: 'ADR-EMG-293. strategy_api.go aliases every exported type of internal/model/strategy_types.go at the root (NeedsDocument, Goal, TraceLink and the others; no name clashes with the root, so none is renamed), with StrategyIndex, StrategyRecord, StrategyRef, PrefixRule and StrategyImport, and wraps the engine code a strategy tool reuses: HasStrategyDocuments, NewStrategyIndex, StrategyPrefixes, PrefixRuleOf (internal/model) and VerbFirst, StrategyRemedy, StrategyImportDiagnostics (internal/validate). It adds no validation rule. model_api.go gains the aliases of the health, machine and code coverage types the facade missed, so every exported type reachable from Bundle and the other model roots has an alias.'
     verificationMethods: [test]
-    verificationCriteria: 'When the types reachable from Bundle, CanonicalBundle, WorkspaceDocument, ManifestDocument, AuthoringContract and SemanticModel are walked, then the root facade exports an alias of each, the strategy documents included; when the company strategy module of the atlas industries example is loaded through the facade, then its goal reads through the aliases, VerbFirst accepts its statement and rejects one that starts with The, the strategy index returns the goal with kind goal, PrefixRuleOf gives GOAL- to the strategy document and POL- as reserved, StrategyRemedy gives the remedy of strategy.reference_unknown and StrategyImportDiagnostics reports strategy.reference_unknown and strategy.reference_unpublished for dependencies that define or publish nothing.'
+    verificationCriteria: 'When the types reachable from Bundle, CanonicalBundle, WorkspaceDocument, ManifestDocument, AuthoringContract and SemanticModel are walked, then the root facade exports an alias of each, the strategy documents included; when the company strategy module of the atlas industries example is loaded through the facade, then its goal reads through the aliases, VerbFirst accepts its statement and rejects one that starts with The, the strategy index returns the goal with kind goal, PrefixRuleOf gives GOAL- to the strategy document, TEC- as reserved and POL- to the governance document, StrategyRemedy gives the remedy of strategy.reference_unknown and StrategyImportDiagnostics reports strategy.reference_unknown and strategy.reference_unpublished for dependencies that define or publish nothing.'
     appliesTo:
       - FU-MODEL-LOADER
       - FU-VALIDATION-ENGINE
       - EVT-GO-API-CALL-RECEIVED
       - FLOW-GO-READ-MODEL
     realizes: [CAP-EMG-GO-API]
+  - id: REQ-EMG-301
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall load each record of the enterprise or governance documents with its kind, prefix and source identity.'
+    notes: 'ADR-EMG-294. documents.enterprise holds capabilityMaps (BCM-), businessCapabilities (BCAP-, a level 1 to 6, a map, a parent and an operating model), valueStreams (VS-, with stages STAGE that are parts VS-X/STAGE), dataDomains (DD-), orgUnits (ORG-) and applications (APP-, with the business capabilities they support and a fit); documents.governance holds obligations (OBL-), principles (PRIN-), policies (POL-, with clauses that are parts POL-X/1), guardrails (GR-) and decisionLevels (DRL-). Every record has #RecordCore, which gains extRef (the identity of the record in its source system, system:kind:ref) and xrefs (opaque references to other environments). #Standard gains origin, owner, status and standardisation; #Decision gains authority (level and decider); #DataObject gains domain. PRIN- and POL- leave the reserved prefixes of the registry for the governance document.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the library module of the acme enterprise example is loaded, then its enterprise and governance records, the parts of its value stream and policy, the extRef of a business capability, the authority of a decision and the origin and owner of its standard decode; when a record has an unknown field, a business capability a level 7 or an obligation an unknown class, then the schema rejects it; PrefixRuleOf gives BCAP- to the enterprise document and POL- to the governance document.'
+    appliesTo:
+      - FU-MODEL-LOADER
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-AUTHORING]
+  - id: REQ-EMG-302
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall report each reference of an enterprise, governance or decision record that names no record of the prefix its field takes.'
+    notes: 'ADR-EMG-294. The enterprise and governance records join the strategy index (NewStrategyIndex) and its strategy.* reference checks, with the fields that name a record from the other documents: the authority of a decision, the owner of a standard and the domain of a data object. An owner names a ROLE-, ORG-, TEAM-, ACT- or STK- record; a part reference names VS-X/STAGE or POL-X/1. A system model without record documents is checked when one of these fields is set. The shared codes stay strategy.reference_unknown, strategy.duplicate_id and strategy.dependency_undeclared.'
+    verificationMethods: [test]
+    verificationCriteria: 'When an owner names no record or a record of a kind that owns nothing, a binding names a stage the value stream does not define, a guardrail implements a clause the policy does not define, a parent names a record of another prefix, a decision names an unknown decision level or a data object of a system model names an unknown data domain, then strategy.reference_unknown is reported; a duplicate stage is strategy.duplicate_id and an undeclared alias strategy.dependency_undeclared.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-VALIDATION]
+  - id: REQ-EMG-303
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall accept a module of kind library that holds reference data without requirement switches.'
+    notes: 'ADR-EMG-294. module.kind library requires only the catalog and decisions documents, has no requirement switches and no system documents, and imports every dependency it declares, like the kinds process and strategy.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a module of kind library names only the catalog, decisions, enterprise, governance and process documents, then it loads without a missing-document finding and DocumentRequired requires the catalog and decisions only.'
+    appliesTo:
+      - FU-MODEL-LOADER
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-AUTHORING]
+  - id: REQ-EMG-304
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall report each enterprise or governance record that needs an owner but inherits none and names none.'
+    notes: 'ADR-EMG-295. ownership.owner_missing: a business capability of level 1 or 2, a value stream, an application, an obligation, a principle, a policy, a guardrail or a standard of origin organisation has no owner; a business capability below level 2 inherits the owner of its parent and is missing only when no parent up the chain has one (a parent of a dependency is judged in its own model). ownership.owner_unresolved: an owner written as text instead of an ID. Tier row WWEEE; in rollout at warn since v0.18.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a level 1 business capability, a value stream, a guardrail or an organisation standard has no owner, or a level 3 business capability has no parent and no owner, then ownership.owner_missing is reported with its remedy; a level 3 capability whose parent has an owner is no finding; an owner written as text is ownership.owner_unresolved; at prototype and in rollout the findings are warnings and lifecycle.raise makes them errors.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-VALIDATION]
+  - id: REQ-EMG-305
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall report each trace link or application support to a business capability that states no fit.'
+    notes: 'ADR-EMG-296. capability.fit_missing: a trace link whose to is a BCAP- record, local or alias::BCAP-, or a capability an application supports, has no fit (direct or partial). A link to any other kind needs none. Tier row WWEEE; in rollout at warn since v0.18.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a trace link to alias::BCAP-X or an application support has no fit, then capability.fit_missing is reported at its path; a link with a fit or to another kind is no finding.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-VALIDATION]
+  - id: REQ-EMG-306
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall resolve each reference to an enterprise or governance record of a dependency against the publications of the dependency.'
+    notes: 'ADR-EMG-294. Publications gain the enterprise and governance facets; a part of a record (alias::VS-X/STAGE) is visible when its record is published. The composition resolves alias::ID of a dependency without a subsystem for the kinds process, strategy and library, so a module links to the records of a library it depends on and the library never names it.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the delivery module of the acme enterprise example is composed, then it imports the library and has no finding; when a trace link names a business capability the library does not define or a decision a decision level it does not define, then strategy.reference_unknown is reported; when the library stops publishing the capability, then strategy.reference_unpublished; a part of a published record resolves, of an unpublished record is unpublished; a publication that names an ID its document does not own is composition.publication_unowned_id.'
+    appliesTo:
+      - FU-SYSTEM-COMPOSITION
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-SYSTEM-COMPOSITION]
+  - id: REQ-EMG-307
+    status: implemented
+    text: 'When mcp tool call is received, the engineering model go shall return each enterprise or governance record as an entity of its kind for its ID or its source reference.'
+    notes: 'ADR-EMG-294. BuildEntityIndex reads the enterprise and governance documents with their own kinds, keeps stages and clauses as fields and adds the references as edges. graph.search matches the extRef of a record (system:kind:ref) and returns it on the node. model.entity does not resolve an extRef, since its entityId takes an ID (deferred).'
+    verificationMethods: [test]
+    verificationCriteria: 'When the library of the acme enterprise example is read, then graph.search finds BCAP-ACME-SOFTWARE-DELIVERY by acme-ea:capability:product-development/software-delivery and returns its extRef; model.entity and model.list return a business capability, a value stream, a guardrail and a policy by ID and kind, and the level 3 capability has a parent edge to its parent.'
+    appliesTo:
+      - FU-MCP-SERVER
+      - FU-MODEL-LOADER
+      - EVT-MCP-TOOL-CALL-RECEIVED
+      - FLOW-MCP-TOOL-CALL
+    realizes: [CAP-EMG-MCP-INTEGRATION]
+  - id: REQ-EMG-308
+    status: implemented
+    text: 'When go api call is received, the engineering model go shall provide the enterprise architecture record types with their checks through the Go API.'
+    notes: 'ADR-EMG-294. enterprise_api.go aliases the types of the enterprise and governance documents, ExtRef, XRef and DecisionAuthority at the root, with ModuleKindLibrary, HasRecordDocuments, OwnerPrefixes, EnterpriseDiagnostics and EnterpriseRemedy.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the library of the acme enterprise example is loaded through the facade, then its records, extRef and decision authority read through the aliases, its kind is ModuleKindLibrary, EnterpriseDiagnostics reports nothing and, without the owner of the value stream, ownership.owner_missing with the remedy EnterpriseRemedy gives.'
+    appliesTo:
+      - FU-MODEL-LOADER
+      - FU-VALIDATION-ENGINE
+      - EVT-GO-API-CALL-RECEIVED
+      - FLOW-GO-READ-MODEL
+    realizes: [CAP-EMG-GO-API]
+  - id: REQ-EMG-309
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall warn about each superseded decision that names no successor or whose successor does not name it back.'
+    notes: 'ADR-EMG-298. #Decision gains supersedes (a list of decisions) and supersededBy (one decision). decision.superseded_by_missing: a decision with status superseded has no supersededBy. decision.supersede_unlinked: the supersededBy names no local decision, or that decision does not list it in supersedes; a successor of a dependency (alias::) is judged in its own model. Tier row WWWEE; in rollout at warn since v0.18. The decisions of this repository record the chain of ADR-EMG-030.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a superseded decision has no supersededBy, then decision.superseded_by_missing is reported; when its successor does not list it in supersedes or is no decision, then decision.supersede_unlinked; the superseded decision of the acme library, whose successor names it back, is no finding.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-VALIDATION]
