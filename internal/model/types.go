@@ -167,6 +167,16 @@ type DocumentReferences struct {
 	// system document.
 	Process []string `yaml:"process,omitempty"`
 	Method  []string `yaml:"method,omitempty"`
+	// Needs, Intelligence, Strategy, Measures, Roadmap, Capacity and
+	// TraceLinks are the optional strategy documents (ADR-EMG-293); a module
+	// of kind strategy requires Strategy and needs no system document.
+	Needs        []string `yaml:"needs,omitempty"`
+	Intelligence []string `yaml:"intelligence,omitempty"`
+	Strategy     []string `yaml:"strategy,omitempty"`
+	Measures     []string `yaml:"measures,omitempty"`
+	Roadmap      []string `yaml:"roadmap,omitempty"`
+	Capacity     []string `yaml:"capacity,omitempty"`
+	TraceLinks   []string `yaml:"traceLinks,omitempty"`
 }
 
 // ModuleIdentity is the published identity and human-facing metadata of a model.
@@ -204,6 +214,9 @@ type ManifestPublication struct {
 	// phases) and Method the method bindings (ADR-EMG-264).
 	Process []string `yaml:"process,omitempty"`
 	Method  []string `yaml:"method,omitempty"`
+	// Strategy exposes records of the strategy documents that a model above
+	// may link to (ADR-EMG-293).
+	Strategy []string `yaml:"strategy,omitempty"`
 }
 
 // ManifestHealth is engmod.yml health: the optional code health
@@ -1241,6 +1254,16 @@ type Bundle struct {
 	// manifest names none (Sources.Has tells).
 	Process ProcessDocument
 	Method  MethodDocument
+	// Needs, Intelligence, Strategy, Measures, Roadmap, Capacity and
+	// TraceLinks are the strategy documents; empty when the manifest names
+	// none (Sources.Has tells, ADR-EMG-293).
+	Needs        NeedsDocument
+	Intelligence IntelligenceDocument
+	Strategy     StrategyDocument
+	Measures     MeasuresDocument
+	Roadmap      RoadmapDocument
+	Capacity     CapacityDocument
+	TraceLinks   TraceLinksDocument
 
 	// CodeIndex, when set, returns how many in-scope files or declarations produce each
 	// inferred CODE identifier. It is built lazily, so validation only scans code when the

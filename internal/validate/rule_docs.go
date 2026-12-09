@@ -15,10 +15,10 @@ type RuleDoc struct {
 }
 
 // RuleDocs returns the descriptions of the model link, acceptance, code
-// coverage and requirement kind diagnostics, in the order the reference shows
-// them. The severity by tier, the core codes and the remedies come from the
+// coverage, requirement kind and strategy diagnostics, in the order the
+// reference shows them. The severity by tier, the core codes and the remedies come from the
 // tier policy, CoreCodes and the remedy tables, not from here.
-// TRLC-LINKS: REQ-EMG-125, REQ-EMG-292
+// TRLC-LINKS: REQ-EMG-125, REQ-EMG-292, REQ-EMG-294
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE, DO-MODEL-AUTHORING-CONTRACT
 func RuleDocs() []RuleDoc {
 	return append([]RuleDoc(nil), ruleDocs...)
@@ -210,4 +210,43 @@ var ruleDocs = []RuleDoc{
 	{Code: "behavior.requirement_unmodeled", Variant: "kind invariant", Severity: "",
 		At:   "`requirements[REQ-ID]`",
 		Rule: "a `kind: invariant` requirement that no machine invariant lists in `requirements`; `appliesTo` does not count and a model without a machine is asked too (ADR-EMG-275). Remedy: the `ef-behavior` skill"},
+	{Code: "strategy.duplicate_id", Variant: "", Severity: strategyError,
+		At:   "`<document>.<list>[i]` of the strategy documents (`needs.needs[i]`, `roadmap.bets[i]`, `strategy.policies[i].choices[j]`)",
+		Rule: "a record of the strategy documents (needs, intelligence, strategy, measures, roadmap, capacity, traceLinks) whose ID an earlier record of those documents defines; the finding names both places (ADR-EMG-293)"},
+	{Code: "strategy.reference_unknown", Variant: "", Severity: strategyError,
+		At:   "`<document>.<list>[i].<field>` (`needs.needs[i].heldBy`, `strategy.goals[i].drives[j].to`)",
+		Rule: "a reference of a strategy record whose ID does not have a prefix the field takes (the prefix registry, `stableIdentifiers.registry` of the authoring contract), that no document of the model defines, a `horizon` that is no bucket of `roadmap.buckets` or a `decision` that is no decision; in the composed pass also an `alias::ID` that the dependency does not define. The common fields `source` (when it is an ID), `evidencedBy`, `provenance.sources`, `scope.subject` and `horizon` are asked of every record"},
+	{Code: "strategy.dependency_undeclared", Variant: "", Severity: strategyError,
+		At:   "`<document>.<list>[i].<field>`",
+		Rule: "a reference `alias::ID` of a strategy record whose alias is no dependency that `engmod.yml` declares"},
+	{Code: "strategy.reference_unpublished", Variant: "", Severity: strategyError,
+		At:   "`<document>.<list>[i].<field>`",
+		Rule: "in the composed pass, a reference `alias::ID` to an entity that the dependency defines but that none of the publications `dependencies[].publications` selects exposes; the `strategy:` facet of a publication exposes strategy records"},
+	{Code: "strategy.link_type_mismatch", Variant: "", Severity: strategyError,
+		At:   "`traceLinks.traceLinks[i].type`",
+		Rule: "a trace link of type `delivers` that does not join an initiative or bet (`INI-`, `BET-`) to a capability (`CAP-`), or of type `providedBy` that does not join a need (`SN-`) to a capability; the other link types are not judged"},
+	{Code: "strategy.link_version_mismatch", Variant: "", Severity: strategyError,
+		At:   "`traceLinks.traceLinks[i].pinned`, `…pinned.version`",
+		Rule: "a trace link to an entity of a declared dependency (`to: alias::ID`) without `pinned.version`, or pinned to another version than `engmod.yml` pins for the dependency: review the link at the new version"},
+	{Code: "strategy.link_review_unrecorded", Variant: "", Severity: strategyError,
+		At:   "`traceLinks.traceLinks[i].reviewedBy`, `…reviewedOn`",
+		Rule: "an accepted trace link without `reviewedBy`, with a `reviewedBy` that is no actor or stakeholder of the model, without `reviewedOn` or with a `reviewedOn` that is no YYYY-MM-DD date"},
+	{Code: "strategy.link_claimed_only", Variant: "", Severity: strategyWarning,
+		At:   "`traceLinks.traceLinks[i].status`",
+		Rule: "a trace link with status `claimed`: proposed, not yet reviewed by a person"},
+	{Code: "statement.verb_first", Variant: "", Severity: strategyWarning,
+		At:   "`strategy.<list>[i].statement`, `roadmap.<list>[i].title`",
+		Rule: "the statement of a vision, mission, goal or objective, or the title of an initiative, bet, work package or hand-off, whose first word reads as no imperative verb: an article, determiner or pronoun, a number, a gerund, a past form or a plural noun (a heuristic, `validate.VerbFirst`)"},
+	{Code: "coherence.means_end", Variant: "", Severity: strategyWarning,
+		At:   "`strategy.goals[i].drives[j].to`, `strategy.objectives[i].drives[j].to`",
+		Rule: "a goal or objective that drives a record that is not broader on the means-end ladder (vision and mission, then goal, then objective), a reversed pair, or whose statement or title repeats its parent's, a tautology"},
+	{Code: "model.prefix_reserved", Variant: "", Severity: "error, every tier; a warning while in rollout (v0.17)",
+		At:   "`<document>[ID]`",
+		Rule: "an ID of any document with a prefix that the prefix registry of the strategy documents gives to the records of another document (`GOAL-` outside `documents.strategy`), or reserves for a planned kind (`NSET-`, `MIS-`, `CRD-`, `CMP-`, `CMO-`, `TEC-`, `OPP-`, `THEME-`, `PRIN-`, `POL-`, `INT-`, `WS-`); `LNK-` belongs to both `traceLinks` and `reqLinks`"},
 }
+
+// The severities of the strategy rules, which no tier row keys.
+const (
+	strategyError   = "error, every tier"
+	strategyWarning = "warning, every tier"
+)

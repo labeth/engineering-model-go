@@ -1,0 +1,33 @@
+schemaVersion: 3
+decisions:
+- id: DEC-TIER-PROTOTYPE
+  title: The company strategy runs at the prototype tier with the foundation bundle
+  status: accepted
+  date: 2026-12-08
+  acceptedBy:
+    actor: "@example-owner"
+    date: "2026-12-08"
+    statement: Accepted by the owner of the example.
+    role: owner
+    independence: author
+  context: The strategy example states one tier so that the required lifecycle switches are met.
+  decision: |-
+    Tier: prototype
+    Bundles: foundation
+    The strategy module declares lifecycle tier prototype.
+  consequences:
+  - The tier rules of prototype key the severity of the findings of the example.
+- id: DEC-ATLAS-STRATEGY-2027
+  title: Atlas Industries pursues trusted edge operations in 2027
+  status: accepted
+  date: 2026-12-08
+  acceptedBy:
+    actor: "@example-owner"
+    date: "2026-12-08"
+    statement: Accepted by the owner of the example.
+    role: owner
+    independence: author
+  context: Customers ask for field devices they can update and audit without a site visit.
+  decision: Concentrate the 2027 investment on trusted field updates across both products and defer new product lines.
+  consequences:
+  - The roadmap funds the edge trust initiative first.

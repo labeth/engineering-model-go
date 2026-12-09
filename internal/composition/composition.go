@@ -564,6 +564,7 @@ func (r *compositionResolver) resolveSystem(ref systemRef, ancestry map[string]b
 	}
 	sr.out.diags = append(sr.out.diags, validateQualifiedReferences(bundle, sys.Children, ref.manifestPath)...)
 	sr.out.diags = append(sr.out.diags, processReferenceDiagnostics(sys, ref.manifestPath)...)
+	sr.out.diags = append(sr.out.diags, strategyReferenceDiagnostics(sys, ref.manifestPath)...)
 	return sr.out
 }
 
@@ -1217,6 +1218,7 @@ func validatePublication(bundle model.Bundle, publication model.ManifestPublicat
 		"views":        publication.Views,
 		"process":      publication.Process,
 		"method":       publication.Method,
+		"strategy":     publication.Strategy,
 	}
 	for domain, ids := range selected {
 		for _, id := range ids {
@@ -1279,6 +1281,7 @@ func domainOwnedIDs(bundle model.Bundle) map[string]map[string]bool {
 	collectOwnedIDs(reflect.ValueOf(bundle.Requirements.Requirements), result["requirements"])
 	collectOwnedIDs(reflect.ValueOf(bundle.Views), result["views"])
 	result["process"], result["method"] = model.ProcessOwnedIDs(bundle), model.MethodOwnedIDs(bundle)
+	result["strategy"] = model.StrategyOwnedIDs(bundle)
 	return result
 }
 

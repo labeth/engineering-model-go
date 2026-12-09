@@ -13,7 +13,7 @@ aviation:
     supplements: [DO-330]
     claimsDisclaimer: DRAFT / NOT A COMPLIANCE OR CERTIFICATION DETERMINATION; readiness-only sample with intentionally open gaps.
   lifecycleData:
-    - {id: DATA-PSAC, categoryCode: PLAN-SOFTWARE-ASPECTS-CERTIFICATION, categoryName: Plan for Software Aspects of Certification, source: {id: EVID-PSAC, path: generated/do178c/PSAC-OUTLINE-DRAFT.md, version: draft-1, hash: sha256:placeholder-psac}, baseline: BASELINE-YD-001, owner: Certification Lead, state: planned, objectiveRefs: [OBJ-CUSTOMER-001]}
+    - {id: DATA-PSAC, categoryCode: PLAN-SOFTWARE-ASPECTS-CERTIFICATION, categoryName: Plan for Software Aspects of Certification, source: {id: EVID-PSAC, path: generated/do178c/PSAC-OUTLINE-DRAFT.md, version: draft-1, hash: sha256:placeholder-psac}, baseline: BASELINE-YD-001, owner: Certification Lead, state: planned, objectiveRefs: [AOBJ-CUSTOMER-001]}
     - {id: DATA-SDP, categoryCode: SOFTWARE-DEVELOPMENT-PLAN, categoryName: Software Development Plan, owner: Software Lead, state: planned}
     - {id: DATA-SVP, categoryCode: SOFTWARE-VERIFICATION-PLAN, categoryName: Software Verification Plan, owner: Verification Lead, state: planned}
     - {id: DATA-SCMP, categoryCode: SOFTWARE-CONFIGURATION-MANAGEMENT-PLAN, categoryName: Software Configuration Management Plan, owner: CM Lead, state: planned}
@@ -36,7 +36,7 @@ aviation:
     - {id: DATA-PDIF, categoryCode: PARAMETER-DATA-ITEM-FILE, categoryName: Parameter Data Item File, owner: Software Lead, state: not-applicable}
     - {id: DATA-TRACE, categoryCode: TRACEABILITY-DATA, categoryName: Traceability Data, owner: Requirements Lead, state: executed}
   objectives:
-    - id: OBJ-CUSTOMER-001
+    - id: AOBJ-CUSTOMER-001
       sourceReference: CUSTOMER-OBJECTIVE-REF-C-001
       applicability: applicable
       independenceRequired: true
@@ -101,7 +101,7 @@ aviation:
       covered: 11
       uncovered: 1
       dispositions:
-        - {id: GAP-COVERAGE-001, disposition: open, count: 1, rationale: Defensive clamp statement needs a targeted boundary test., reviewer: Coverage Reviewer, status: planned}
+        - {id: CGAP-COVERAGE-001, disposition: open, count: 1, rationale: Defensive clamp statement needs a targeted boundary test., reviewer: Coverage Reviewer, status: planned}
       evidence: [DATA-RESULTS]
       reviewer: Coverage Reviewer
       status: reviewed

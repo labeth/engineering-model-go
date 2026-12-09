@@ -183,7 +183,13 @@ func (d *diagram) drawsInPicture(e Edge, p Picture) bool {
 	if d.hiddenEnd(e.From) || d.hiddenEnd(e.To) {
 		return false
 	}
-	return d.drawsLocal(e, p) || p.names(e)
+	return d.drawsLocal(e, p) && !p.skips(e) || p.names(e)
+}
+
+// skips reports whether a picture leaves out a reference by its field.
+// TRLC-LINKS: REQ-EMG-292
+func (p Picture) skips(e Edge) bool {
+	return e.Field != "" && contains(p.Skip, e.Label)
 }
 
 // hiddenEnd reports whether a picture never draws a node as an edge end:

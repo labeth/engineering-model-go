@@ -50,11 +50,22 @@ func newLocator(b model.Bundle) *locator {
 // locatorDocuments are the documents in the order their top-level keys win.
 // TRLC-LINKS: REQ-EMG-221
 func locatorDocuments(b model.Bundle) []any {
-	docs := []any{b.Requirements, b.Architecture, b.Manifest, b.Catalog, b.Decisions, b.Behavior, b.Assurance, b.Compliance, b.Views, b.ReqLinks, b.Process, b.Method}
+	docs := []any{b.Requirements, b.Architecture, b.Manifest, b.Catalog, b.Decisions, b.Behavior, b.Assurance, b.Compliance, b.Views, b.ReqLinks, b.Process, b.Method, strategyLocatorRoot(b)}
 	if b.Aviation != nil {
 		docs = append(docs, *b.Aviation)
 	}
 	return docs
+}
+
+// strategyLocatorRoot holds the strategy documents under their kind, the
+// first segment of a strategy diagnostic path ("strategy.goals[0]"), since
+// their own top-level keys are plain lists.
+// TRLC-LINKS: REQ-EMG-221, REQ-EMG-294
+func strategyLocatorRoot(b model.Bundle) map[string]any {
+	return map[string]any{
+		"needs": b.Needs, "intelligence": b.Intelligence, "strategy": b.Strategy, "measures": b.Measures,
+		"roadmap": b.Roadmap, "capacity": b.Capacity, "traceLinks": b.TraceLinks,
+	}
 }
 
 // mergeTopLevel adds the top-level keys of a document that root lacks.

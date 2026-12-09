@@ -10,6 +10,7 @@ package composition
 
 import (
 	"fmt"
+	"sort"
 	"strings"
 
 	"github.com/labeth/engineering-model-go/internal/model"
@@ -38,15 +39,34 @@ func processImportAliases(bundle model.Bundle) []string {
 
 // candidateImportAliases are the aliases a bundle would import before the
 // subsystem aliases are taken out.
-// TRLC-LINKS: REQ-EMG-268
+// A module of kind process or strategy imports every dependency it declares;
+// any other module the aliases its process, method and strategy documents
+// reference.
+// TRLC-LINKS: REQ-EMG-268, REQ-EMG-295
 func candidateImportAliases(bundle model.Bundle) []string {
-	if strings.TrimSpace(bundle.Manifest.Module.Kind) != model.ModuleKindProcess {
-		return model.ProcessDependencyAliases(bundle)
+	switch strings.TrimSpace(bundle.Manifest.Module.Kind) {
+	case model.ModuleKindProcess, model.ModuleKindStrategy:
+		var out []string
+		for _, d := range bundle.Manifest.Dependencies {
+			out = append(out, strings.TrimSpace(d.Alias))
+		}
+		return out
 	}
+	return mergeAliases(model.ProcessDependencyAliases(bundle), model.StrategyDependencyAliases(bundle))
+}
+
+// mergeAliases joins two sorted alias lists without repeats, sorted.
+// TRLC-LINKS: REQ-EMG-295
+func mergeAliases(a, b []string) []string {
+	seen := map[string]bool{}
 	var out []string
-	for _, d := range bundle.Manifest.Dependencies {
-		out = append(out, strings.TrimSpace(d.Alias))
+	for _, alias := range append(append([]string(nil), a...), b...) {
+		if !seen[alias] {
+			seen[alias] = true
+			out = append(out, alias)
+		}
 	}
+	sort.Strings(out)
 	return out
 }
 
@@ -157,6 +177,47 @@ func processImports(sys *ComposedSystem) map[string]validate.ProcessImport {
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, FU-VALIDATION-ENGINE
 func processReferenceDiagnostics(sys *ComposedSystem, path string) []validate.Diagnostic {
 	diags := validate.ProcessImportDiagnostics(sys.Bundle, processImports(sys))
+	for i := range diags {
+		diags[i].Path = path + ":" + diags[i].Path
+	}
+	return diags
+}
+
+// strategyImports returns the resolved dependencies of a system as the
+// strategy references see them: the IDs each defines and publishes, by alias.
+// TRLC-LINKS: REQ-EMG-295
+// ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION
+func strategyImports(sys *ComposedSystem) map[string]validate.StrategyImport {
+	out := map[string]validate.StrategyImport{}
+	for _, child := range append(append([]*ComposedSystem(nil), sys.Children...), sys.Imports...) {
+		published, known := child.PublishedIDs, definedIDs(child.Bundle)
+		out[child.Dependency] = validate.StrategyImport{
+			Known:   func(id string) bool { return known[id] },
+			Visible: func(id string) bool { return published[id] },
+		}
+	}
+	return out
+}
+
+// definedIDs are the IDs a bundle defines: its entities and its strategy
+// records.
+// TRLC-LINKS: REQ-EMG-295
+func definedIDs(b model.Bundle) map[string]bool {
+	out := model.StrategyOwnedIDs(b)
+	if index, err := model.BuildEntityIndex(b); err == nil {
+		for _, e := range index.Entities {
+			out[e.ID] = true
+		}
+	}
+	return out
+}
+
+// strategyReferenceDiagnostics checks the strategy references of a system
+// to its resolved dependencies.
+// TRLC-LINKS: REQ-EMG-295
+// ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, FU-VALIDATION-ENGINE
+func strategyReferenceDiagnostics(sys *ComposedSystem, path string) []validate.Diagnostic {
+	diags := validate.StrategyImportDiagnostics(sys.Bundle, strategyImports(sys))
 	for i := range diags {
 		diags[i].Path = path + ":" + diags[i].Path
 	}

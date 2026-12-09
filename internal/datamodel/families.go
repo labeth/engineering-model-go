@@ -1,6 +1,8 @@
 // ENGMODEL-OWNER-UNIT: FU-ASCIIDOC-GENERATOR
 package datamodel
 
+import "maps"
+
 // Family is one family of record kinds: a section of the data model with
 // one or more pictures. Documents names the documents whose shapes join the
 // family without an entry in kindTable (a new document of that family).
@@ -14,13 +16,16 @@ type Family struct {
 // Picture is one diagram of a family; a large family is split in several.
 // A picture draws the links of its kinds; Incoming adds the links into its
 // kinds from elsewhere, Also adds links by reference field path or by
-// from->to key, and Holders names the documents drawn with the kinds of the
-// picture they contain (the catalog that lists the terms).
+// from->to key, Skip leaves out the references of the fields it names (the
+// common fields of every strategy record, which the full diagram draws)
+// unless Also names them, and Holders names the documents drawn with the
+// kinds of the picture they contain (the catalog that lists the terms).
 type Picture struct {
 	ID       string
 	Title    string
 	Incoming bool
 	Also     []string
+	Skip     []string
 	Holders  []string
 }
 
@@ -58,7 +63,7 @@ var families = []Family{
 	{ID: "vocabulary", Title: "Vocabulary", Pictures: []Picture{
 		{ID: "terms", Title: "Catalog terms", Incoming: true, Holders: []string{docKey("catalog")},
 			Also: []string{kREQ + ".forEach", kREQ + ".deadline.unit", kREQ + "->" + AnyTerm}}}},
-	{ID: "strategy", Title: "Strategy", Pictures: []Picture{{ID: "strategy", Title: "Strategy"}}, Documents: []string{"strategy"}},
+	strategyFamily,
 	{ID: "requirements", Title: "Needs and requirements", Pictures: []Picture{
 		{ID: "requirements", Title: "Requirements and contract", Holders: []string{docKey("requirements")},
 			Also: []string{kSAT + "->" + kNEED, kSAT + "->" + kCAP}}}},
@@ -117,10 +122,25 @@ var (
 	container = kindSpec{Role: RoleContainer}
 )
 
-// kindTable classifies every shape of the schema. A shape without an entry
-// fails TestEveryShapeIsClassified with its path, unless its document is one
-// a family lists in Documents.
-var kindTable = map[string]kindSpec{
+// kindTable classifies every shape of the schema: the system kinds and the
+// strategy kinds (strategyKinds). A shape without an entry fails
+// TestEveryShapeIsClassified with its path, unless its document is one a
+// family lists in Documents.
+var kindTable = mergeKinds(systemKinds, strategyKinds())
+
+// mergeKinds joins kind tables into one.
+// TRLC-LINKS: REQ-EMG-292
+func mergeKinds(tables ...map[string]kindSpec) map[string]kindSpec {
+	out := map[string]kindSpec{}
+	for _, t := range tables {
+		maps.Copy(out, t)
+	}
+	return out
+}
+
+// systemKinds classifies the shapes of the system, process, composition,
+// views and aviation documents.
+var systemKinds = map[string]kindSpec{
 	// Vocabulary: the catalog document, one node per group.
 	"catalog:catalog":                      container,
 	"catalog:catalog.systems[]":            node(at{"vocabulary", "terms"}, "System term", "SYS"),

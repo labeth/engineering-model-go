@@ -163,7 +163,7 @@
       "blocking": true
     },
     {
-      "id": "OBJ-CUSTOMER-001",
+      "id": "AOBJ-CUSTOMER-001",
       "area": "objective",
       "state": "reviewed",
       "summary": "Objective applicability or evidence remains open",
@@ -184,7 +184,7 @@
       "blocking": true
     },
     {
-      "id": "GAP-COVERAGE-001",
+      "id": "CGAP-COVERAGE-001",
       "area": "structural-coverage",
       "state": "planned",
       "summary": "Defensive clamp statement needs a targeted boundary test.",

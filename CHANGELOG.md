@@ -6,7 +6,38 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- **Strategy documents (ADR-EMG-293, REQ-EMG-293 to REQ-EMG-299).** Seven optional documents hold the strategy of a module
+  as checked records: `needs`, `intelligence`, `strategy`, `measures`, `roadmap`, `capacity` and `traceLinks`, each with
+  its CUE schema and Go types (`model.NeedsDocument` and the others), over the common blocks `#RecordCore` (every record
+  has `id` and `infoClass`), `#InfoClass`, `#Provenance`, `#Target`, `#Scope` and `#PeriodDate`. A module of
+  `kind: strategy` needs only `catalog`, `decisions` and `strategy`, has no requirement switches and composes over the
+  system models it links to; publications gain the `strategy:` facet. The schema comments in `internal/model/schema/` describe the
+  records and rules; see the new fictional module `examples/atlas-industries/repos/company-strategy`. The README's
+  Strategy family and `docs/data-model.md` draw the 35 strategy record kinds and their reference fields, generated from
+  `#StrategyDocument` and the other strategy definitions (`go run ./cmd/engdatamodel`); a picture leaves out the
+  references of the common fields (`source`, `evidencedBy`, `provenance.sources`, `scope.subject`, `horizon`), which
+  `docs/data-model-full.md` draws.
+- **Strategy rules, opt-in.** `strategy.duplicate_id`, `strategy.reference_unknown` (a wrong prefix or an ID nothing
+  defines), `strategy.dependency_undeclared`, `strategy.reference_unpublished` (composed pass), `strategy.link_type_mismatch`,
+  `strategy.link_version_mismatch` and `strategy.link_review_unrecorded` are errors; `strategy.link_claimed_only`,
+  `statement.verb_first` and `coherence.means_end` are warnings. They fire only on the strategy documents. Each code,
+  and `model.prefix_reserved`, has its row in `validate.RuleDocs` and its remedy in `validate.StrategyRemedy`, so
+  `docs/reference.md` lists them.
+- **Prefix registry.** The authoring contract lists, in `stableIdentifiers.registry`, the prefix, record kind and
+  documents of every strategy record and reserves `NSET-`, `MIS-`, `CRD-`, `CMP-`, `CMO-`, `TEC-`, `OPP-`, `THEME-`, `PRIN-`,
+  `POL-`, `INT-` and `WS-`. `model.prefix_reserved` reports an ID with a registry prefix outside its document; it is at
+  `warn` in v0.17.
+- **Strategy in the entity index and MCP.** `BuildEntityIndex` lists the strategy records under their own kinds and
+  each trace link as an edge of type `trace_link` (via the link type), also to a dependency capability; `graph.search`,
+  `model.entity` and `model.list` return them.
+
 ### Changed
+
+- **Breaking: the authoring contract is `engineering-model.authoring.v12`**, `DocumentKinds` lists the strategy
+  documents and the Bundle holds them. The aviation example renames `OBJ-CUSTOMER-001` and `GAP-COVERAGE-001` to
+  `AOBJ-CUSTOMER-001` and `CGAP-COVERAGE-001`, whose prefixes the registry gives to the strategy documents.
 
 - **A short, approachable README.** The README now explains the project in pictures: the data model by family, how
   it fits a larger agentic engineering ecosystem, what you get and a verified quick start. The full technical

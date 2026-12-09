@@ -19,6 +19,7 @@ repositories=(
   aegis-sentinel
   orion-relay
   company-portfolio
+  company-strategy
 )
 
 for name in "${repositories[@]}"; do

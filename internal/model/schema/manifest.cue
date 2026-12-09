@@ -60,8 +60,10 @@ package model
 
 // #DocumentReferences lists the documents of a module. The catalog and the
 // decisions are required of every module; #ManifestDocument requires the
-// six system documents of a module of any kind but process, and the process
-// document of a module of kind process (ADR-EMG-264).
+// six system documents of a module of any kind but process and strategy,
+// the process document of a module of kind process (ADR-EMG-264) and the
+// strategy document of a module of kind strategy (ADR-EMG-293). The seven
+// strategy documents are optional for every other kind.
 #DocumentReferences: {
 	catalog:       #DocumentFiles
 	requirements?: #DocumentFiles
@@ -75,9 +77,17 @@ package model
 	reqLinks?:     #DocumentFiles
 	process?:      #DocumentFiles
 	method?:       #DocumentFiles
+	needs?:        #DocumentFiles
+	intelligence?: #DocumentFiles
+	strategy?:     #DocumentFiles
+	measures?:     #DocumentFiles
+	roadmap?:      #DocumentFiles
+	capacity?:     #DocumentFiles
+	traceLinks?:   #DocumentFiles
 }
 
-// #SystemDocuments are the documents a module of any kind but process requires.
+// #SystemDocuments are the documents a module of any kind but process and
+// strategy requires.
 #SystemDocuments: {
 	requirements: #DocumentFiles
 	architecture: #DocumentFiles
@@ -122,6 +132,9 @@ package model
 	// standard its clauses. method lists method bindings.
 	process?: [...#StableID]
 	method?:  [...#StableID]
+	// strategy lists records of the strategy documents (needs, intelligence,
+	// strategy, measures, roadmap, capacity) that a model above may link to.
+	strategy?: [...#StableID]
 }
 
 // #Tier is the life-cycle tier of a module, ascending rank 1..5 (ADR-EMG-031).
@@ -342,7 +355,10 @@ package model
 	if module.kind == "process" {
 		documents: process: #DocumentFiles
 	}
-	if module.kind != "process" {
+	if module.kind == "strategy" {
+		documents: strategy: #DocumentFiles
+	}
+	if module.kind != "process" && module.kind != "strategy" {
 		documents: #SystemDocuments
 	}
 	dependencies?: [...#ManifestDependency]

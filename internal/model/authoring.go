@@ -38,8 +38,13 @@ import (
 // ATY, TOOL, MB, STD and PH prefixes. v11 (ADR-EMG-275) adds the requirement
 // kind fields kind, forEach, deadline (the requirementDeadline field set),
 // until, after and evidence, the enums requirement.kind and
-// requirement.evidence and the requirement.* kind codes.
-const AuthoringContractVersion = "engineering-model.authoring.v11"
+// requirement.evidence and the requirement.* kind codes. v12 (ADR-EMG-293)
+// adds the optional strategy documents needs, intelligence, strategy,
+// measures, roadmap, capacity and traceLinks, module kind strategy (which
+// requires only the catalog, decisions and strategy documents), the strategy
+// publication facet, the prefixes of their records and the prefix registry
+// (model.prefix_reserved).
+const AuthoringContractVersion = "engineering-model.authoring.v12"
 
 // AuthoringContract is compact machine context for editing the canonical YAML set.
 type AuthoringContract struct {
@@ -69,6 +74,11 @@ type AuthoringDocument struct {
 type StableIdentifierGuide struct {
 	Pattern  string            `json:"pattern"`
 	Prefixes map[string]string `json:"prefixes"`
+	// Registry is the prefix registry of the strategy documents: each
+	// prefix, the kind of record it names and the documents that may define
+	// an ID with it; a reserved prefix no document may use yet
+	// (model.prefix_reserved).
+	Registry []PrefixRule `json:"registry"`
 }
 
 // MachineGuide is the authoring contract of behavior.machines beyond the
@@ -145,6 +155,10 @@ var documentContracts = map[string]documentContract{
 	"decisions": {"decisions.cue", DecisionsDocument{}}, "aviation": {"aviation.cue", AviationDocument{}},
 	"reqLinks": {"reqlinks.cue", ReqLinksDocument{}}, "process": {"process.cue", ProcessDocument{}},
 	"method": {"method.cue", MethodDocument{}},
+	"needs":  {"needs.cue", NeedsDocument{}}, "intelligence": {"intelligence.cue", IntelligenceDocument{}},
+	"strategy": {"strategy.cue", StrategyDocument{}}, "measures": {"measures.cue", MeasuresDocument{}},
+	"roadmap": {"roadmap.cue", RoadmapDocument{}}, "capacity": {"capacity.cue", CapacityDocument{}},
+	"traceLinks": {"tracelinks.cue", TraceLinksDocument{}},
 }
 
 // authoringDocuments lists the manifest and the documents of the loaded
@@ -200,16 +214,9 @@ func BuildAuthoringContract(bundle Bundle) AuthoringContract {
 		SchemaAuthority: "CUE",
 		Documents:       documents,
 		StableIdentifiers: StableIdentifierGuide{
-			Pattern: "^[A-Z][A-Z0-9-]*$",
-			Prefixes: map[string]string{
-				"REQ": "requirement", "FU": "functional unit", "FG": "functional group",
-				"IF": "interface", "DO": "data object", "FLOW": "flow", "ACT": "actor",
-				"CTRL": "control", "STATE": "state", "EVT": "event", "ADR": "decision",
-				"CAP": "contract capability", "AOU": "assumption of use", "LNK": "requirement link",
-				"SM": "state machine", "TR": "machine transition", "INV": "machine invariant",
-				"PROC": "process flow", "ROLE": "process role", "ATY": "artifact type", "TOOL": "tool",
-				"MB": "method binding", "STD": "standards catalog", "PH": "life-cycle phase",
-			},
+			Pattern:  "^[A-Z][A-Z0-9-]*$",
+			Prefixes: authoringPrefixes(),
+			Registry: StrategyPrefixes(),
 		},
 		Dependencies: DependencyGuide{
 			PreferredSourceField: "dependencies[]",
@@ -225,6 +232,7 @@ func BuildAuthoringContract(bundle Bundle) AuthoringContract {
 				"Reference imported stable identifiers as alias::ID; a step of another module as alias::PROC-ID/STEP and a clause as alias::CLAUSE or alias::STD-ID/CLAUSE (clause IDs keep the standard's own form).",
 				"A process or method reference to a dependency resolves the dependency (no subsystem needed); only the flows, roles, tools, artifact types, standards, phases and method bindings its selected publications list (process: and method: facets) are visible.",
 				"Only identifiers selected through dependency publications are visible.",
+				"A strategy reference to a dependency (alias::CAP-...) resolves the dependency like a process reference; a module of kind strategy resolves every dependency it declares. A trace link to a dependency is pinned to its version (pinned.version).",
 				"A dependency version is a release tag (v1.2.3) or a Go-style pseudo-version carrying the commit (v1.2.4-0.20261102103400-abcdef123456); a reqLinks pinned.version must equal it.",
 			},
 		},
@@ -353,4 +361,25 @@ func healthGuide() HealthGuide {
 			"Scores are this project's own heuristics over the scanned source; they are not CodeScene's Code Health and do not claim to match it.",
 		},
 	}
+}
+
+// authoringPrefixes are the ID prefixes of the contract: the system and
+// process documents and the records of the strategy registry.
+// TRLC-LINKS: REQ-EMG-044, REQ-EMG-296
+func authoringPrefixes() map[string]string {
+	out := map[string]string{
+		"REQ": "requirement", "FU": "functional unit", "FG": "functional group",
+		"IF": "interface", "DO": "data object", "FLOW": "flow", "ACT": "actor",
+		"CTRL": "control", "STATE": "state", "EVT": "event", "ADR": "decision",
+		"CAP": "contract capability", "AOU": "assumption of use", "LNK": "requirement link or trace link",
+		"SM": "state machine", "TR": "machine transition", "INV": "machine invariant",
+		"PROC": "process flow", "ROLE": "process role", "ATY": "artifact type", "TOOL": "tool",
+		"MB": "method binding", "STD": "standards catalog", "PH": "life-cycle phase",
+	}
+	for _, rule := range strategyPrefixes {
+		if key := strings.TrimSuffix(rule.Prefix, "-"); !rule.Reserved && out[key] == "" {
+			out[key] = strings.ReplaceAll(rule.Kind, "_", " ")
+		}
+	}
+	return out
 }

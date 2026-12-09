@@ -211,3 +211,67 @@ func assertPeopleMappings(t *testing.T, compliance model.Bundle) {
 		}
 	}
 }
+
+// TestAtlasIndustriesStrategyExample proves that the company strategy module
+// of kind strategy is a valid publishable model whose references to the
+// capabilities of the portfolio and the products resolve through the
+// workspace: the composition imports the three dependencies without a
+// subsystem, finds every alias::CAP- the strategy names published, and the
+// trace links are edges of the entity index.
+// TRLC-LINKS: REQ-EMG-295, REQ-EMG-299
+// ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, FU-MODEL-LOADER
+func TestAtlasIndustriesStrategyExample(t *testing.T) {
+	root := filepath.Join("examples", "atlas-industries")
+	assertAtlasRepository(t, root, "company-strategy")
+	strategy := composeAtlasStrategy(t, root)
+	for alias, capability := range map[string]string{"portfolio": "CAP-ATLAS-PORTFOLIO", "aegis": "CAP-AEGIS-MISSION", "orion": "CAP-ORION-MISSION"} {
+		if !importPublishes(strategy, alias, capability) {
+			t.Errorf("import %s does not publish %s", alias, capability)
+		}
+	}
+	if links := traceLinkEdges(t, strategy.Bundle); links != 2 {
+		t.Fatalf("trace link edges = %d, want 2", links)
+	}
+}
+
+// composeAtlasStrategy composes the strategy module without an error and
+// returns its root.
+func composeAtlasStrategy(t *testing.T, root string) *composition.ComposedSystem {
+	t.Helper()
+	composed, err := composition.GenerateCompositionFromFile(filepath.Join(root, "repos", "company-strategy", "engmod.yml"))
+	if err != nil {
+		t.Fatalf("compose strategy: %v", err)
+	}
+	for _, diagnostic := range composed.Diagnostics {
+		if diagnostic.Severity == validate.SeverityError {
+			t.Fatalf("composition error: %s %s", diagnostic.Code, diagnostic.Message)
+		}
+	}
+	return composed.Root
+}
+
+// importPublishes reports whether the import of the alias publishes the ID.
+func importPublishes(system *composition.ComposedSystem, alias, id string) bool {
+	for _, imp := range system.Imports {
+		if imp.Dependency == alias {
+			return imp.PublishedIDs[id]
+		}
+	}
+	return false
+}
+
+// traceLinkEdges counts the trace link edges of the entity index of a bundle.
+func traceLinkEdges(t *testing.T, bundle model.Bundle) int {
+	t.Helper()
+	index, err := model.BuildEntityIndex(bundle)
+	if err != nil {
+		t.Fatal(err)
+	}
+	links := 0
+	for _, r := range index.References {
+		if r.Type == model.EdgeTraceLink {
+			links++
+		}
+	}
+	return links
+}

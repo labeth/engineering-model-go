@@ -2981,3 +2981,84 @@ requirements:
       - EVT-GENERATION-RUN-REQUESTED
       - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
     realizes: [CAP-EMG-PUBLICATION]
+  - id: REQ-EMG-293
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall load the optional strategy documents of each module.'
+    notes: 'ADR-EMG-293. The strategy documents are needs, intelligence, strategy, measures, roadmap, capacity and traceLinks, each optional for every module kind and decoded strictly into the Bundle (model.NeedsDocument and the other strategy types); internal/model/schema/needs.cue, intelligence.cue, strategy.cue, measures.cue, roadmap.cue, capacity.cue and tracelinks.cue are closed definitions over the common blocks #RecordCore (id and infoClass required), #InfoClass, #Provenance, #Target, #Scope and #PeriodDate. A module of kind strategy names only the catalog, decisions and strategy documents and has no requirement switches. The authoring contract is engineering-model.authoring.v12.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the company strategy module of the atlas industries example is loaded, then all seven strategy documents load and every record is indexed under its kind, with no system document; when a record lacks infoClass, a need its said, a bet its kill criteria, or a link type, column, direction, uncertainty, strength or review date is not one the schema allows, or a strategy module names no strategy document, then the load fails naming the field; a module of kind system with strategy documents still needs its system documents.'
+    appliesTo:
+      - FU-MODEL-LOADER
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-AUTHORING]
+  - id: REQ-EMG-294
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall report each strategy reference that names no record of the prefix its field takes.'
+    notes: 'ADR-EMG-293. model.NewStrategyIndex lists every record and reference of the strategy documents with the prefixes the field takes (drives to VIS-, MSN-, GOAL-, OBJ-; capability to CAP-; horizon to a roadmap bucket; decision to a decision). The local pass of validate.Bundle reports strategy.reference_unknown for a wrong prefix or an ID no document of the model defines, strategy.dependency_undeclared for an alias:: that names no declared dependency and strategy.duplicate_id for a record ID defined twice; the horizon is judged only when the roadmap has buckets. The codes are opt-in: they fire only on the strategy documents.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the example is validated, then it has no error; when a need is held by a goal, a strategy names an unknown policy or decision, an initiative an unknown horizon bucket, an objective targets an undeclared alias or two measures share an ID, then strategy.reference_unknown, strategy.dependency_undeclared and strategy.duplicate_id are reported as errors with a remedy.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-VALIDATION]
+  - id: REQ-EMG-295
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall resolve each strategy reference to a dependency through the publications that the dependency selects.'
+    notes: 'ADR-EMG-293. A module with strategy documents resolves, as imports without a subsystem, the dependencies its references name (alias::CAP-X); a module of kind strategy resolves every dependency it declares. The composed pass reports strategy.reference_unknown for an ID the dependency does not define and strategy.reference_unpublished for one no selected publication exposes. Publications gain the strategy facet, which exposes records of the strategy documents. The atlas industries example adds the company strategy module, which composes over the portfolio and the two products.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the company strategy module is composed through the atlas workspace, then it imports portfolio, aegis and orion through their public publications and nothing is reported; when it names a capability orion does not define, or an aegis decision no publication exposes, then strategy.reference_unknown and strategy.reference_unpublished are reported; the strategy publication exposes its records and refuses an ID they do not own.'
+    appliesTo:
+      - FU-SYSTEM-COMPOSITION
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-SYSTEM-COMPOSITION]
+  - id: REQ-EMG-296
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall report each stable ID whose prefix the prefix registry gives to another document or reserves.'
+    notes: 'ADR-EMG-293. The prefix registry (model.StrategyPrefixes, the authoring contract stableIdentifiers.registry) gives each strategy record kind its prefix and the documents that may define it, and reserves NSET-, MIS-, CRD-, CMP-, CMO-, TEC-, OPP-, THEME-, PRIN-, POL-, INT- and WS- for planned records. The prefixes of other documents (PH-, ROLE-, ASM-) are not taken: strategy phases are CPH-, assessments ASMT-. model.prefix_reserved can fire on an existing model, so it enters the rollout table at warn (v0.17).'
+    verificationMethods: [test]
+    verificationCriteria: 'When an ID with a strategy prefix or a reserved prefix is defined in another document, then model.prefix_reserved is reported, at warn by the rollout table; a goal in the strategy document and an LNK- requirement link are not; the registry has one entry per prefix and leaves PH-, ROLE- and ASM- free.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - FU-MODEL-LOADER
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-VALIDATION]
+  - id: REQ-EMG-297
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall report each trace link whose type, version pin or review record is not consistent.'
+    notes: 'ADR-EMG-293. A trace link (LNK-) joins a record to an entity of the model or to a dependency (alias::CAP-X) by a type. delivers joins an initiative or bet to a capability and providedBy a need to a capability (strategy.link_type_mismatch); a link to a dependency is pinned to the dependency version (strategy.link_version_mismatch); an accepted link records reviewedBy (an actor or stakeholder of the model) and reviewedOn (strategy.link_review_unrecorded); a claimed link is strategy.link_claimed_only, a warning. The rules mirror those of the requirement links.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a delivers link starts at a need, a link is pinned to another version or not pinned, or an accepted link has no reviewer, a reviewer that is no actor or no review date, then strategy.link_type_mismatch, strategy.link_version_mismatch and strategy.link_review_unrecorded are reported as errors; a claimed link is strategy.link_claimed_only, a warning.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-VALIDATION]
+  - id: REQ-EMG-298
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall warn about each strategy statement that does not start with a verb or that reverses its means-end link.'
+    notes: 'ADR-EMG-293. statement.verb_first is a heuristic (validate.VerbFirst): the statement of a vision, mission, goal or objective, and the title of an initiative, bet, work package or hand-off, starts with a word that is no determiner, number, gerund, past form or plural. coherence.means_end: a goal or objective drives a record that is not broader on the ladder (vision and mission 1, goal 2, objective 3) or says the same. Both are warnings.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a goal statement starts with The, an initiative title with a gerund, a goal drives an objective or an objective repeats its goal, then statement.verb_first and coherence.means_end are reported as warnings; Ship, Focus and Access read as verbs.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-VALIDATION]
+  - id: REQ-EMG-299
+    status: implemented
+    text: 'When mcp tool call is received, the engineering model go shall return each strategy record as an entity of its kind and each trace link as an edge of its type.'
+    notes: 'ADR-EMG-293. BuildEntityIndex reads the strategy documents with their own kinds (a needs stakeholder is stakeholder, not naf_stakeholder), keeps acceptance criteria as fields and adds each trace link as an edge of type trace_link whose via is the link type, also to a dependency capability. graph.search lists the records as nodes and the trace links and record references as edges; model.entity and model.list return a record by ID and kind.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the example is read, then the entity index lists the records under their kinds, gives a choice its policy as parent, has no entity AC-1 and an edge delivers from INI-ATLAS-EDGE-TRUST to portfolio::CAP-ATLAS-PORTFOLIO; graph.search finds the goal by its words and the delivers, ref and actions edges of the initiative; model.entity returns an initiative, a choice and a trace link.'
+    appliesTo:
+      - FU-MCP-SERVER
+      - FU-MODEL-LOADER
+      - EVT-MCP-TOOL-CALL-RECEIVED
+      - FLOW-MCP-TOOL-CALL
+    realizes: [CAP-EMG-MCP-INTEGRATION]

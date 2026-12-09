@@ -1,0 +1,34 @@
+schemaVersion: 3
+sources:
+- id: SRC-ATLAS-CUSTOMER-PANEL
+  title: Atlas customer advisory panel
+  kind: interview
+  infoClass: {level: internal}
+  status: approved
+evidence:
+- id: EVD-ATLAS-PANEL-NOTES
+  said: Four of five panel members named site visits for updates as their largest maintenance cost.
+  source: SRC-ATLAS-CUSTOMER-PANEL
+  when: 2026-10-14
+  infoClass: {level: internal}
+  status: accepted
+signals:
+- id: SIG-ATLAS-SIGNED-UPDATES
+  said: Two competitors announced signed over-the-air updates for perimeter sensors.
+  source: SRC-ATLAS-CUSTOMER-PANEL
+  when: 2026-11
+  infoClass: {level: internal}
+  status: accepted
+trends:
+- id: TRD-ATLAS-REMOTE-OPERATIONS
+  title: Field devices are operated remotely
+  signals: [SIG-ATLAS-SIGNED-UPDATES]
+  infoClass: {level: internal}
+  status: accepted
+scenarios:
+- id: SCN-ATLAS-REGULATED-UPDATES
+  title: Regulators require signed and audited updates
+  meaning: Devices without an update audit trail cannot be sold to critical sites.
+  robust: [INI-ATLAS-EDGE-TRUST]
+  infoClass: {level: internal}
+  status: proposed

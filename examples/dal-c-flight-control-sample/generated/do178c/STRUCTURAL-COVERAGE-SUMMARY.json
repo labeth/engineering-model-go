@@ -21,7 +21,7 @@
       "uncovered": 1,
       "dispositions": [
         {
-          "id": "GAP-COVERAGE-001",
+          "id": "CGAP-COVERAGE-001",
           "disposition": "open",
           "count": 1,
           "rationale": "Defensive clamp statement needs a targeted boundary test.",

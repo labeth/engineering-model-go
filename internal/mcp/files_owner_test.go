@@ -217,7 +217,7 @@ func assertContractPublicationSections(t *testing.T, rules map[string]any) {
 	for _, x := range sections {
 		got = append(got, x.(string))
 	}
-	if strings.Join(got, ",") != "architecture,behavior,assurance,compliance,requirements,views,process,method" {
+	if strings.Join(got, ",") != "architecture,behavior,assurance,compliance,requirements,views,process,method,strategy" {
 		t.Fatalf("publicationSections = %v", got)
 	}
 }

@@ -168,6 +168,13 @@ var cueSchemaNames = map[reflect.Type]string{
 	reflect.TypeOf((*ReqLinksDocument)(nil)):          "ReqLinksDocument",
 	reflect.TypeOf((*ProcessDocument)(nil)):           "ProcessDocument",
 	reflect.TypeOf((*MethodDocument)(nil)):            "MethodDocument",
+	reflect.TypeOf((*NeedsDocument)(nil)):             "NeedsDocument",
+	reflect.TypeOf((*IntelligenceDocument)(nil)):      "IntelligenceDocument",
+	reflect.TypeOf((*StrategyDocument)(nil)):          "StrategyDocument",
+	reflect.TypeOf((*MeasuresDocument)(nil)):          "MeasuresDocument",
+	reflect.TypeOf((*RoadmapDocument)(nil)):           "RoadmapDocument",
+	reflect.TypeOf((*CapacityDocument)(nil)):          "CapacityDocument",
+	reflect.TypeOf((*TraceLinksDocument)(nil)):        "TraceLinksDocument",
 }
 
 // TRLC-LINKS: REQ-EMG-035

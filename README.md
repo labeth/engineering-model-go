@@ -70,6 +70,7 @@ the YAML.
 flowchart LR
   family_documents["<b>Model documents</b>"]
   family_vocabulary["<b>Vocabulary</b>"]
+  family_strategy["<b>Strategy</b>"]
   family_requirements["<b>Needs and requirements</b>"]
   family_architecture["<b>Architecture</b>"]
   family_behavior["<b>Behavior and formal<br/>verification</b>"]
@@ -88,6 +89,7 @@ flowchart LR
   family_documents -->|"contains"| family_assurance
   family_documents -->|"contains"| family_aviation
   family_documents -->|"contains"| family_behavior
+  family_documents -->|"contains"| family_strategy
   family_documents -->|"contains"| family_vocabulary
   family_documents -->|"contains"| family_compliance
   family_documents -->|"contains"| family_governance
@@ -115,12 +117,16 @@ flowchart LR
   family_requirements -->|"catalogRef"| family_documents
   family_composition -->|"views"| family_views
   family_composition -->|"method, process"| family_process
+  family_composition -->|"strategy"| family_strategy
   family_composition -->|"evidence"| family_assurance
   family_composition -->|"evidence"| family_evidence
   family_views -->|"id, actorRef, group +3 more"| family_architecture
   family_aviation -->|"parentRefs, requirementId,<br/>requirementRefs"| family_requirements
   family_aviation -->|"target, architectureRefs"| family_architecture
   family_aviation -->|"codeRefs"| family_evidence
+  family_strategy -->|"scope.subject, capability,<br/>about +3 more"| family_requirements
+  family_strategy -->|"actor, reviewedBy"| family_architecture
+  family_strategy -->|"decision"| family_governance
   family_evidence -->|"ENGMODEL-OWNER-UNIT"| family_architecture
   family_evidence -->|"TRLC-LINKS (implements),<br/>TRLC-LINKS (proves),<br/>TRLC-LINKS (verifies) +1<br/>more"| family_requirements
   family_evidence -->|"reads"| family_behavior
@@ -129,10 +135,10 @@ flowchart LR
   family_vocabulary -->|"same ID"| family_assurance
   family_vocabulary -->|"same ID"| family_behavior
   classDef family fill:#fff4d6,stroke:#9a6700,stroke-width:2px,color:#1a1a1a
-  class family_documents,family_vocabulary,family_requirements,family_architecture,family_behavior,family_evidence,family_assurance,family_compliance,family_governance,family_process,family_composition,family_views,family_aviation family
+  class family_documents,family_vocabulary,family_strategy,family_requirements,family_architecture,family_behavior,family_evidence,family_assurance,family_compliance,family_governance,family_process,family_composition,family_views,family_aviation family
 ```
 
-Each box is a family of record kinds. See the full data model, all 133 kinds and 323 links between them: [docs/data-model-full.md](docs/data-model-full.md).
+Each box is a family of record kinds. See the full data model, all 175 kinds and 576 links between them: [docs/data-model-full.md](docs/data-model-full.md).
 <!-- END GENERATED: data-model overview -->
 
 ### Vocabulary
@@ -207,25 +213,261 @@ flowchart LR
 ```
 <!-- END GENERATED: data-model vocabulary/terms -->
 
-### Strategy (planned)
+### Strategy
 
-Vision, mission, goals, objectives and initiatives are not in the schema yet. When they are
-added, the generator draws them here.
+Seven optional documents hold the strategy of a module as checked records: `needs`,
+`intelligence`, `strategy`, `measures`, `roadmap`, `capacity` and `traceLinks`. A module of
+`kind: strategy` needs only the catalog, the decisions and the strategy document. Its records
+link to the capabilities that the system models publish (`alias::CAP-…`), and trace links say
+which initiative delivers which capability. Every record also has an information class and the
+common fields `source`, `evidencedBy`, `provenance`, `scope` and `horizon`. The pictures leave
+the links of those fields out; [the full data model](docs/data-model-full.md) draws them.
 
+#### Stakeholders, needs and intelligence
+
+<!-- BEGIN GENERATED: data-model strategy/needs -->
 ```mermaid
 flowchart LR
-  subgraph PLANNED["Strategy (planned, not in the schema yet)"]
-    V["Vision<br/>(planned)"]:::planned
-    MI["Mission<br/>(planned)"]:::planned
-    G["Goal<br/>(planned)"]:::planned
-    O["Objective<br/>(planned)"]:::planned
-    I["Initiative<br/>(planned)"]:::planned
-  end
-  classDef planned stroke-dasharray: 5 5
+  intelligence_evidence["<b>Evidence item</b><br/>evidence[] · EVD-…<br/>(required)"]
+  intelligence_scenarios["<b>Scenario</b><br/>scenarios[] · SCN-…<br/>(required)"]
+  intelligence_signals["<b>Signal</b><br/>signals[] · SIG-… (required)"]
+  intelligence_sources["<b>Source</b><br/>sources[] · SRC-… (required)"]
+  intelligence_trends["<b>Trend</b><br/>trends[] · TRD-… (required)"]
+  needs_gaps["<b>Capability gap</b><br/>gaps[] · GAP-… (required)"]
+  needs_needs["<b>Stakeholder need</b><br/>needs[] · SN-… (required)"]
+  needs_stakeholders["<b>Stakeholder</b><br/>stakeholders[] · STK-…<br/>(required)"]
+  architecture_architecture_actors["<b>Actor</b><br/>actors[] · ACT-…<br/><i>Architecture</i>"]
+  strategy_visions["<b>Vision</b><br/>visions[] · VIS-… (required)"]
+  strategy_missions["<b>Mission</b><br/>missions[] · MSN-…<br/>(required)"]
+  strategy_goals["<b>Goal</b><br/>goals[] · GOAL-… (required)"]
+  strategy_objectives["<b>Objective</b><br/>objectives[] · OBJ-…<br/>(required)"]
+  measures_measures["<b>Measure</b><br/>measures[] · MEAS-…<br/>(required)"]
+  architecture_architecture_contract_provides["<b>Provided item (capability)</b><br/>provides[] · CAP-…<br/><i>Needs and requirements</i>"]
+  roadmap_bets["<b>Bet</b><br/>bets[] · BET-… (required)"]
+  roadmap_initiatives["<b>Initiative</b><br/>initiatives[] · INI-…<br/>(required)"]
+  strategy_diagnoses["<b>Diagnosis</b><br/>diagnoses[] · DIAG-…<br/>(required)"]
+  needs_needs -->|"source"| intelligence_sources
+  intelligence_evidence -->|"source"| intelligence_sources
+  intelligence_signals -->|"source"| intelligence_sources
+  needs_stakeholders -->|"actor"| architecture_architecture_actors
+  needs_needs -->|"heldBy"| needs_stakeholders
+  needs_needs -->|"contributesTo"| strategy_visions
+  needs_needs -->|"contributesTo"| strategy_missions
+  needs_needs -->|"contributesTo"| strategy_goals
+  needs_needs -->|"contributesTo"| strategy_objectives
+  needs_needs -->|"refines, mergedInto"| needs_needs
+  needs_needs -->|"measuredBy.measure"| measures_measures
+  needs_gaps -->|"capability"| architecture_architecture_contract_provides
+  needs_gaps -->|"needs"| needs_needs
+  intelligence_trends -->|"signals"| intelligence_signals
+  intelligence_scenarios -->|"robust"| roadmap_bets
+  intelligence_scenarios -->|"robust"| roadmap_initiatives
+  strategy_diagnoses -->|"motivatedBy"| needs_needs
+  strategy_diagnoses -->|"motivatedBy"| needs_gaps
+  strategy_diagnoses -->|"motivatedBy"| intelligence_trends
+  strategy_diagnoses -->|"motivatedBy"| intelligence_evidence
+  strategy_diagnoses -->|"motivatedBy"| intelligence_signals
+  strategy_diagnoses -->|"motivatedBy"| intelligence_scenarios
+  strategy_diagnoses -->|"motivatedBy"| strategy_diagnoses
+  classDef other fill:#eeeeee,stroke:#888888,color:#222222
+  class architecture_architecture_actors,strategy_visions,strategy_missions,strategy_goals,strategy_objectives,measures_measures,architecture_architecture_contract_provides,roadmap_bets,roadmap_initiatives,strategy_diagnoses other
 ```
+<!-- END GENERATED: data-model strategy/needs -->
 
-<!-- BEGIN GENERATED: data-model strategy/strategy -->
-<!-- END GENERATED: data-model strategy/strategy -->
+#### Vision, mission and strategy kernel
+
+<!-- BEGIN GENERATED: data-model strategy/kernel -->
+```mermaid
+flowchart LR
+  strategy_assessments["<b>Assessment</b><br/>assessments[] · ASMT-…<br/>(required)"]
+  strategy_diagnoses["<b>Diagnosis</b><br/>diagnoses[] · DIAG-…<br/>(required)"]
+  strategy_missions["<b>Mission</b><br/>missions[] · MSN-…<br/>(required)"]
+  strategy_options["<b>Option</b><br/>options[] · OPT-… (required)"]
+  strategy_policies["<b>Guiding policy</b><br/>policies[] · GPOL-…<br/>(required)"]
+  strategy_policies_choices["<b>Strategic choice</b><br/>choices[] · CH-… (required)"]
+  strategy_strategies["<b>Strategy</b><br/>strategies[] · STRAT-…<br/>(required)"]
+  strategy_visions["<b>Vision</b><br/>visions[] · VIS-… (required)"]
+  needs_needs["<b>Stakeholder need</b><br/>needs[] · SN-… (required)"]
+  needs_gaps["<b>Capability gap</b><br/>gaps[] · GAP-… (required)"]
+  intelligence_trends["<b>Trend</b><br/>trends[] · TRD-… (required)"]
+  intelligence_evidence["<b>Evidence item</b><br/>evidence[] · EVD-…<br/>(required)"]
+  intelligence_signals["<b>Signal</b><br/>signals[] · SIG-… (required)"]
+  intelligence_scenarios["<b>Scenario</b><br/>scenarios[] · SCN-…<br/>(required)"]
+  architecture_architecture_contract_provides["<b>Provided item (capability)</b><br/>provides[] · CAP-…<br/><i>Needs and requirements</i>"]
+  ANY_ELEMENT[["Any model element"]]
+  strategy_goals["<b>Goal</b><br/>goals[] · GOAL-… (required)"]
+  roadmap_initiatives["<b>Initiative</b><br/>initiatives[] · INI-…<br/>(required)"]
+  decisions_decisions["<b>Decision</b><br/>decisions[] · ADR-…, DEC-…<br/><i>Decisions and governance</i>"]
+  strategy_policies --o|"choices[]"| strategy_policies_choices
+  strategy_missions -->|"serves"| strategy_visions
+  strategy_missions -->|"pillars.choice"| strategy_policies_choices
+  strategy_diagnoses -->|"motivatedBy"| needs_needs
+  strategy_diagnoses -->|"motivatedBy"| needs_gaps
+  strategy_diagnoses -->|"motivatedBy"| intelligence_trends
+  strategy_diagnoses -->|"motivatedBy"| intelligence_evidence
+  strategy_diagnoses -->|"motivatedBy"| intelligence_signals
+  strategy_diagnoses -->|"motivatedBy"| intelligence_scenarios
+  strategy_diagnoses -->|"motivatedBy"| strategy_diagnoses
+  strategy_policies -->|"addresses"| strategy_diagnoses
+  strategy_policies -->|"serves"| strategy_missions
+  strategy_policies -->|"serves"| strategy_visions
+  strategy_assessments -->|"about"| strategy_options
+  strategy_assessments -->|"about"| architecture_architecture_contract_provides
+  strategy_assessments -->|"about"| ANY_ELEMENT
+  strategy_strategies -->|"serves"| strategy_strategies
+  strategy_strategies -->|"serves"| strategy_missions
+  strategy_strategies -->|"serves"| strategy_visions
+  strategy_strategies -->|"serves"| strategy_goals
+  strategy_strategies -->|"diagnosis"| strategy_diagnoses
+  strategy_strategies -->|"policy"| strategy_policies
+  strategy_strategies -->|"choices"| strategy_policies_choices
+  strategy_strategies -->|"choices"| strategy_options
+  strategy_strategies -->|"actions"| roadmap_initiatives
+  strategy_strategies -->|"decision"| decisions_decisions
+  classDef any fill:#ffffff,stroke:#888888,color:#444444
+  class ANY_ELEMENT any
+  classDef other fill:#eeeeee,stroke:#888888,color:#222222
+  class needs_needs,needs_gaps,intelligence_trends,intelligence_evidence,intelligence_signals,intelligence_scenarios,architecture_architecture_contract_provides,strategy_goals,roadmap_initiatives,decisions_decisions other
+```
+<!-- END GENERATED: data-model strategy/kernel -->
+
+#### Goals, key results and measures
+
+<!-- BEGIN GENERATED: data-model strategy/goals -->
+```mermaid
+flowchart LR
+  measures_measures["<b>Measure</b><br/>measures[] · MEAS-…<br/>(required)"]
+  strategy_goals["<b>Goal</b><br/>goals[] · GOAL-… (required)"]
+  strategy_increments["<b>Capability increment</b><br/>increments[] · CINC-…<br/>(required)"]
+  strategy_keyResults["<b>Key result</b><br/>keyResults[] · KR-…<br/>(required)"]
+  strategy_objectives["<b>Objective</b><br/>objectives[] · OBJ-…<br/>(required)"]
+  strategy_phases["<b>Capability phase</b><br/>phases[] · CPH-… (required)"]
+  strategy_visions["<b>Vision</b><br/>visions[] · VIS-… (required)"]
+  strategy_missions["<b>Mission</b><br/>missions[] · MSN-…<br/>(required)"]
+  needs_needs["<b>Stakeholder need</b><br/>needs[] · SN-… (required)"]
+  needs_gaps["<b>Capability gap</b><br/>gaps[] · GAP-… (required)"]
+  intelligence_trends["<b>Trend</b><br/>trends[] · TRD-… (required)"]
+  intelligence_evidence["<b>Evidence item</b><br/>evidence[] · EVD-…<br/>(required)"]
+  intelligence_signals["<b>Signal</b><br/>signals[] · SIG-… (required)"]
+  intelligence_scenarios["<b>Scenario</b><br/>scenarios[] · SCN-…<br/>(required)"]
+  strategy_diagnoses["<b>Diagnosis</b><br/>diagnoses[] · DIAG-…<br/>(required)"]
+  architecture_architecture_contract_provides["<b>Provided item (capability)</b><br/>provides[] · CAP-…<br/><i>Needs and requirements</i>"]
+  roadmap_bets["<b>Bet</b><br/>bets[] · BET-… (required)"]
+  strategy_goals -->|"drives.to"| strategy_visions
+  strategy_goals -->|"drives.to"| strategy_missions
+  strategy_goals -->|"drives.to, refines"| strategy_goals
+  strategy_goals -->|"drives.to"| strategy_objectives
+  strategy_goals -->|"motivatedBy"| needs_needs
+  strategy_goals -->|"motivatedBy"| needs_gaps
+  strategy_goals -->|"motivatedBy"| intelligence_trends
+  strategy_goals -->|"motivatedBy"| intelligence_evidence
+  strategy_goals -->|"motivatedBy"| intelligence_signals
+  strategy_goals -->|"motivatedBy"| intelligence_scenarios
+  strategy_goals -->|"motivatedBy"| strategy_diagnoses
+  strategy_goals -->|"measuredBy.measure"| measures_measures
+  strategy_objectives -->|"drives.to"| strategy_visions
+  strategy_objectives -->|"drives.to"| strategy_missions
+  strategy_objectives -->|"drives.to"| strategy_goals
+  strategy_objectives -->|"drives.to"| strategy_objectives
+  strategy_objectives -->|"motivatedBy"| needs_needs
+  strategy_objectives -->|"motivatedBy"| needs_gaps
+  strategy_objectives -->|"motivatedBy"| intelligence_trends
+  strategy_objectives -->|"motivatedBy"| intelligence_evidence
+  strategy_objectives -->|"motivatedBy"| intelligence_signals
+  strategy_objectives -->|"motivatedBy"| intelligence_scenarios
+  strategy_objectives -->|"motivatedBy"| strategy_diagnoses
+  strategy_objectives -->|"targets.capability"| architecture_architecture_contract_provides
+  strategy_keyResults -->|"of"| strategy_goals
+  strategy_keyResults -->|"of"| strategy_objectives
+  strategy_keyResults -->|"of"| roadmap_bets
+  strategy_keyResults -->|"target.measure"| measures_measures
+  strategy_keyResults -->|"baseline.evidence"| intelligence_evidence
+  strategy_increments -->|"capability"| architecture_architecture_contract_provides
+  strategy_increments -->|"phase"| strategy_phases
+  strategy_increments -->|"gap"| needs_gaps
+  classDef other fill:#eeeeee,stroke:#888888,color:#222222
+  class strategy_visions,strategy_missions,needs_needs,needs_gaps,intelligence_trends,intelligence_evidence,intelligence_signals,intelligence_scenarios,strategy_diagnoses,architecture_architecture_contract_provides,roadmap_bets other
+```
+<!-- END GENERATED: data-model strategy/goals -->
+
+#### Roadmap and trace links
+
+<!-- BEGIN GENERATED: data-model strategy/roadmap -->
+```mermaid
+flowchart LR
+  roadmap_bets["<b>Bet</b><br/>bets[] · BET-… (required)"]
+  roadmap_bets_indicators["<b>Leading indicator</b><br/>indicators[]"]
+  roadmap_buckets["<b>Horizon bucket</b><br/>buckets[]"]
+  roadmap_handoffs["<b>Hand-off</b><br/>handoffs[] · HO-… (required)"]
+  roadmap_initiatives["<b>Initiative</b><br/>initiatives[] · INI-…<br/>(required)"]
+  roadmap_milestones["<b>Milestone</b><br/>milestones[] · MS-…<br/>(required)"]
+  roadmap_workPackages["<b>Work package</b><br/>workPackages[] · WP-…<br/>(required)"]
+  roadmap_workPackages_demand["<b>Work package demand</b><br/>demand"]
+  traceLinks_traceLinks["<b>Trace link</b><br/>traceLinks[] · LNK-…<br/>(required)<br/>type: delivers, providedBy,<br/>advances, contributesTo,<br/>supports, evidences,<br/>implements, respondsTo"]
+  strategy_objectives["<b>Objective</b><br/>objectives[] · OBJ-…<br/>(required)"]
+  strategy_goals["<b>Goal</b><br/>goals[] · GOAL-… (required)"]
+  strategy_policies_choices["<b>Strategic choice</b><br/>choices[] · CH-… (required)"]
+  strategy_options["<b>Option</b><br/>options[] · OPT-… (required)"]
+  measures_measures["<b>Measure</b><br/>measures[] · MEAS-…<br/>(required)"]
+  capacity_skills["<b>Skill</b><br/>skills[] · SKILL-…<br/>(required)"]
+  ANY_ELEMENT[["Any model element"]]
+  architecture_architecture_contract_provides["<b>Provided item (capability)</b><br/>provides[] · CAP-…<br/><i>Needs and requirements</i>"]
+  capacity_teams["<b>Team</b><br/>teams[] · TEAM-… (required)"]
+  needs_needs["<b>Stakeholder need</b><br/>needs[] · SN-… (required)"]
+  architecture_architecture_actors["<b>Actor</b><br/>actors[] · ACT-…<br/><i>Architecture</i>"]
+  needs_stakeholders["<b>Stakeholder</b><br/>stakeholders[] · STK-…<br/>(required)"]
+  roadmap_bets --o|"indicators[]"| roadmap_bets_indicators
+  roadmap_workPackages --o|"demand"| roadmap_workPackages_demand
+  roadmap_initiatives -->|"horizon"| roadmap_buckets
+  roadmap_bets -->|"horizon"| roadmap_buckets
+  roadmap_initiatives -->|"advances.ref"| strategy_objectives
+  roadmap_initiatives -->|"advances.ref"| strategy_goals
+  roadmap_initiatives -->|"enables"| strategy_policies_choices
+  roadmap_initiatives -->|"enables"| strategy_options
+  roadmap_bets -->|"partOf"| roadmap_initiatives
+  roadmap_bets -->|"goal"| strategy_goals
+  roadmap_bets -->|"goal"| strategy_objectives
+  roadmap_bets -->|"dependsOn"| roadmap_bets
+  roadmap_bets -->|"enables"| strategy_policies_choices
+  roadmap_bets -->|"enables"| strategy_options
+  roadmap_bets_indicators -->|"measuredBy.measure"| measures_measures
+  roadmap_workPackages -->|"partOf"| roadmap_bets
+  roadmap_workPackages -->|"milestone"| roadmap_milestones
+  roadmap_workPackages_demand -->|"hours.skill"| capacity_skills
+  roadmap_workPackages -->|"acceptance.refs"| ANY_ELEMENT
+  roadmap_handoffs -->|"workPackage"| roadmap_workPackages
+  roadmap_handoffs -->|"trace"| architecture_architecture_contract_provides
+  roadmap_handoffs -->|"trace, acceptance.refs"| ANY_ELEMENT
+  roadmap_handoffs -->|"team"| capacity_teams
+  traceLinks_traceLinks -->|"from"| roadmap_initiatives
+  traceLinks_traceLinks -->|"from"| roadmap_bets
+  traceLinks_traceLinks -->|"from"| needs_needs
+  traceLinks_traceLinks -->|"from, to"| ANY_ELEMENT
+  traceLinks_traceLinks -->|"to"| architecture_architecture_contract_provides
+  traceLinks_traceLinks -->|"reviewedBy"| architecture_architecture_actors
+  traceLinks_traceLinks -->|"reviewedBy"| needs_stakeholders
+  classDef any fill:#ffffff,stroke:#888888,color:#444444
+  class ANY_ELEMENT any
+  classDef other fill:#eeeeee,stroke:#888888,color:#222222
+  class strategy_objectives,strategy_goals,strategy_policies_choices,strategy_options,measures_measures,capacity_skills,architecture_architecture_contract_provides,capacity_teams,needs_needs,architecture_architecture_actors,needs_stakeholders other
+```
+<!-- END GENERATED: data-model strategy/roadmap -->
+
+#### Teams, skills and capacity
+
+<!-- BEGIN GENERATED: data-model strategy/capacity -->
+```mermaid
+flowchart LR
+  capacity_intervals["<b>Planning interval</b><br/>intervals[] · PI-…<br/>(required)"]
+  capacity_plans["<b>Capacity plan</b><br/>plans[] · CAPP-… (required)"]
+  capacity_skills["<b>Skill</b><br/>skills[] · SKILL-…<br/>(required)"]
+  capacity_teams["<b>Team</b><br/>teams[] · TEAM-… (required)"]
+  capacity_teams -->|"parent"| capacity_teams
+  capacity_plans -->|"unit"| capacity_teams
+  capacity_plans -->|"interval"| capacity_intervals
+  capacity_plans -->|"hours"| capacity_skills
+```
+<!-- END GENERATED: data-model strategy/capacity -->
 
 ### Needs and requirements
 
@@ -710,6 +952,7 @@ flowchart LR
   assurance_assurance_threatScenarios["<b>Threat scenario</b><br/>threatScenarios[] · TS-…<br/><i>Assurance and security</i>"]
   assurance_assurance_risks["<b>Risk</b><br/>risks[] · RISK-…<br/><i>Assurance and security</i>"]
   ANY_ELEMENT[["Any model element"]]
+  strategy_strategies["<b>Strategy</b><br/>strategies[] · STRAT-…<br/>(required)<br/><i>Strategy</i>"]
   file_engmod_yml --o|"codeCoverage.exempt[]"| engmod_yml_codeCoverage_exempt
   file_engmod_yml --o|"health"| engmod_yml_health
   file_engmod_yml --o|"lifecycle"| engmod_yml_lifecycle
@@ -722,10 +965,11 @@ flowchart LR
   engmod_yml_health_waivers -->|"decision"| decisions_decisions
   engmod_yml_codeCoverage_exempt -->|"decision"| decisions_decisions
   engmod_yml_codeCoverage_exempt -->|"id"| ANY_ELEMENT
+  strategy_strategies -->|"decision"| decisions_decisions
   classDef any fill:#ffffff,stroke:#888888,color:#444444
   class ANY_ELEMENT any
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class file_engmod_yml,assurance_assurance_threatScenarios,assurance_assurance_risks other
+  class file_engmod_yml,assurance_assurance_threatScenarios,assurance_assurance_risks,strategy_strategies other
 ```
 <!-- END GENERATED: data-model governance/governance -->
 
@@ -828,6 +1072,9 @@ flowchart LR
   views_views["<b>View</b><br/>views[] · VIEW-…<br/><i>Views and documents</i>"]
   process_process_flows["<b>Process flow</b><br/>flows[] · PROC-… (required)<br/><i>Process and method</i>"]
   method_method_bindings["<b>Method binding</b><br/>bindings[] · MB-… (required)<br/><i>Process and method</i>"]
+  strategy_goals["<b>Goal</b><br/>goals[] · GOAL-… (required)<br/><i>Strategy</i>"]
+  strategy_objectives["<b>Objective</b><br/>objectives[] · OBJ-…<br/>(required)<br/><i>Strategy</i>"]
+  roadmap_initiatives["<b>Initiative</b><br/>initiatives[] · INI-…<br/>(required)<br/><i>Strategy</i>"]
   architecture_architecture_contract_assumptions["<b>Assumption of use</b><br/>assumptions[] · AOU-…<br/>(required)<br/><i>Needs and requirements</i>"]
   assurance_assurance_controls["<b>Control</b><br/>controls[] · CTRL-…<br/><i>Assurance and security</i>"]
   assurance_assurance_controlVerifications["<b>Control verification</b><br/>controlVerifications[] ·<br/>CV-…<br/><i>Assurance and security</i>"]
@@ -847,11 +1094,14 @@ flowchart LR
   architecture_architecture_composition_satisfactions -->|"by (alias::ID)"| architecture_architecture_hardwareItems
   engmod_yml_dependencies -->|"publications (alias::ID)"| engmod_yml_publications
   engmod_work_yml_replacements -->|"module (alias::ID)"| engmod_yml_dependencies
-  engmod_yml_publications -->|"architecture, behavior,<br/>assurance, compliance,<br/>requirements, views, process<br/>(alias::ID)"| ANY_ELEMENT
+  engmod_yml_publications -->|"architecture, behavior,<br/>assurance, compliance,<br/>requirements, views,<br/>process, strategy<br/>(alias::ID)"| ANY_ELEMENT
   engmod_yml_publications -->|"requirements (alias::ID)"| requirements_requirements
   engmod_yml_publications -->|"views (alias::ID)"| views_views
   engmod_yml_publications -->|"process (alias::ID)"| process_process_flows
   engmod_yml_publications -->|"method (alias::ID)"| method_method_bindings
+  engmod_yml_publications -->|"strategy (alias::ID)"| strategy_goals
+  engmod_yml_publications -->|"strategy (alias::ID)"| strategy_objectives
+  engmod_yml_publications -->|"strategy (alias::ID)"| roadmap_initiatives
   reqLinks_reqLinks -->|"parent, evidence"| requirements_requirements
   reqLinks_reqLinks -->|"child"| architecture_architecture_contract_provides
   reqLinks_reqLinks -->|"child"| architecture_architecture_contract_assumptions
@@ -865,7 +1115,7 @@ flowchart LR
   classDef derived fill:#e3eefb,stroke:#3d6fb0,color:#111111
   class derived_lock derived
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class engmod_yml_codeCoverage_exempt,engmod_yml_health,engmod_yml_lifecycle,architecture_architecture_contract_requires,architecture_architecture_contract_provides,architecture_architecture_hardwareItems,requirements_requirements,views_views,process_process_flows,method_method_bindings,architecture_architecture_contract_assumptions,assurance_assurance_controls,assurance_assurance_controlVerifications,derived_test,architecture_architecture_actors other
+  class engmod_yml_codeCoverage_exempt,engmod_yml_health,engmod_yml_lifecycle,architecture_architecture_contract_requires,architecture_architecture_contract_provides,architecture_architecture_hardwareItems,requirements_requirements,views_views,process_process_flows,method_method_bindings,strategy_goals,strategy_objectives,roadmap_initiatives,architecture_architecture_contract_assumptions,assurance_assurance_controls,assurance_assurance_controlVerifications,derived_test,architecture_architecture_actors other
 ```
 <!-- END GENERATED: data-model composition/composition -->
 

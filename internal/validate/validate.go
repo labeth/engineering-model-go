@@ -306,7 +306,7 @@ func schemaVersions(b model.Bundle) []documentVersion {
 		held bool
 		documentVersion
 	}{
-		{!processOnly(b), documentVersion{"requirements.schemaVersion", b.Requirements.SchemaVersion}},
+		{hasRequirementSwitches(b), documentVersion{"requirements.schemaVersion", b.Requirements.SchemaVersion}},
 		{b.ManifestPath != "", documentVersion{"manifest.schemaVersion", b.Manifest.SchemaVersion}},
 		{b.Sources.Has("behavior"), documentVersion{"behavior.schemaVersion", b.Behavior.SchemaVersion}},
 		{b.Sources.Has("assurance"), documentVersion{"assurance.schemaVersion", b.Assurance.SchemaVersion}},
@@ -316,6 +316,13 @@ func schemaVersions(b model.Bundle) []documentVersion {
 		{b.Sources.Has("reqLinks"), documentVersion{"reqLinks.schemaVersion", b.ReqLinks.SchemaVersion}},
 		{b.Sources.Has("process"), documentVersion{"process.schemaVersion", b.Process.SchemaVersion}},
 		{b.Sources.Has("method"), documentVersion{"method.schemaVersion", b.Method.SchemaVersion}},
+		{b.Sources.Has("needs"), documentVersion{"needs.schemaVersion", b.Needs.SchemaVersion}},
+		{b.Sources.Has("intelligence"), documentVersion{"intelligence.schemaVersion", b.Intelligence.SchemaVersion}},
+		{b.Sources.Has("strategy"), documentVersion{"strategy.schemaVersion", b.Strategy.SchemaVersion}},
+		{b.Sources.Has("measures"), documentVersion{"measures.schemaVersion", b.Measures.SchemaVersion}},
+		{b.Sources.Has("roadmap"), documentVersion{"roadmap.schemaVersion", b.Roadmap.SchemaVersion}},
+		{b.Sources.Has("capacity"), documentVersion{"capacity.schemaVersion", b.Capacity.SchemaVersion}},
+		{b.Sources.Has("traceLinks"), documentVersion{"traceLinks.schemaVersion", b.TraceLinks.SchemaVersion}},
 	}
 	for _, o := range optional {
 		if o.held {
@@ -396,6 +403,8 @@ func (v *bundleValidator) appendPackageDiagnostics(asOf time.Time) {
 	v.diags = append(v.diags, healthDiagnostics(b)...)
 	v.diags = append(v.diags, aviationTierDiagnostics(b)...)
 	v.diags = append(v.diags, ProcessDiagnostics(b)...)
+	v.diags = append(v.diags, StrategyDiagnostics(b)...)
+	v.diags = append(v.diags, prefixDiagnostics(b)...)
 	v.diags = append(v.diags, requirementKindDiagnostics(b)...)
 }
 

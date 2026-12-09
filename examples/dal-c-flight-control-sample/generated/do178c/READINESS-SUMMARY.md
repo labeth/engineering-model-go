@@ -48,7 +48,7 @@ This package is a readiness aid. It does not reproduce licensed objective text a
 - **DATA-SRS** (lifecycle-data/declared): Missing source for Software Requirements Standards
 - **DATA-SVP** (lifecycle-data/planned): Missing source for Software Verification Plan
 - **DATA-TRACE** (lifecycle-data/executed): Missing source for Traceability Data
-- **OBJ-CUSTOMER-001** (objective/reviewed): Objective applicability or evidence remains open
+- **AOBJ-CUSTOMER-001** (objective/reviewed): Objective applicability or evidence remains open
 - **PR-YD-001** (problem-report/planned): Boundary test does not yet execute one defensive clamp statement.
 - **SQA-YD-001** (sqa/reviewed): Coverage gap remains open and environment index is incomplete.
-- **GAP-COVERAGE-001** (structural-coverage/planned): Defensive clamp statement needs a targeted boundary test.
+- **CGAP-COVERAGE-001** (structural-coverage/planned): Defensive clamp statement needs a targeted boundary test.

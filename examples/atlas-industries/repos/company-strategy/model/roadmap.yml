@@ -1,0 +1,60 @@
+schemaVersion: 3
+buckets:
+- {id: RUN, title: Run and sustain, targetPct: 30}
+- {id: GROW, title: Carry out the strategy, targetPct: 60}
+- {id: EXPLORE, title: Explore options, targetPct: 10}
+initiatives:
+- id: INI-ATLAS-EDGE-TRUST
+  title: Give both products one signed update path
+  outcome: Field devices of both products take signed updates remotely and every update is recorded.
+  owner: ACT-PORT-EXECUTIVE
+  horizon: GROW
+  advances:
+  - {ref: OBJ-ATLAS-FIELD-UPDATES, correlation: strong}
+  enables: [CH-ATLAS-SIGNED-UPDATES]
+  infoClass: {level: internal}
+  status: approved
+bets:
+- id: BET-ATLAS-SENSOR-OTA
+  title: Ship signed updates to the sensors first
+  partOf: INI-ATLAS-EDGE-TRUST
+  hypothesis: If the sensors take signed updates, site visits for sensor fixes drop by half within two quarters.
+  indicators:
+  - statement: Sensor site visits per quarter
+    measuredBy: {measure: MEAS-ATLAS-SITE-VISITS, op: "<=", threshold: 2}
+  killCriteria: Stop if the site visits do not drop after two quarters.
+  horizon: GROW
+  infoClass: {level: internal}
+  status: proposed
+milestones:
+- id: MS-ATLAS-PILOT
+  title: Pilot site updated remotely
+  kind: delivery
+  due: 2027-06
+  infoClass: {level: internal}
+  status: proposed
+workPackages:
+- id: WP-ATLAS-SENSOR-SIGNING
+  title: Sign the sensor firmware images
+  outcome: Sensor firmware images are signed in the build and checked on the device.
+  partOf: BET-ATLAS-SENSOR-OTA
+  scope: {subject: aegis::CAP-AEGIS-MISSION}
+  milestone: MS-ATLAS-PILOT
+  column: Next
+  demand:
+    hours:
+    - {skill: SKILL-ATLAS-FIRMWARE, p50: 320, p85: 480}
+  acceptance:
+  - {id: AC-1, verificationMethod: test, evidenceKind: test report}
+  infoClass: {level: internal}
+  status: proposed
+handoffs:
+- id: HO-ATLAS-SENSOR-SIGNING
+  title: Hand the sensor signing work to the Aegis team
+  workPackage: WP-ATLAS-SENSOR-SIGNING
+  receivingRepo: aegis-sentinel
+  team: TEAM-ATLAS-AEGIS
+  acceptance:
+  - {id: AC-1, verificationMethod: review, evidenceKind: pull request review, refs: [WP-ATLAS-SENSOR-SIGNING]}
+  infoClass: {level: internal}
+  status: proposed

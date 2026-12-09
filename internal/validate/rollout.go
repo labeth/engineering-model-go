@@ -79,6 +79,11 @@ type RuleRollout struct {
 // in or enforced from the start. The maturity of each rule in each release is
 // in CHANGELOG.md.
 var engineRollouts = []RuleRollout{
+	// The prefix registry of the strategy documents (ADR-EMG-293): a model
+	// that already uses a registry prefix in another document gets a warning
+	// first, so it can rename before the rule is enforced.
+	{Code: "model.prefix_reserved", Maturity: MaturityWarn, Since: "v0.17",
+		Note: "an ID whose prefix the strategy prefix registry gives to another document, or reserves (ADR-EMG-293); a warning in v0.17, enforced (an error) planned for v0.18"},
 	// The requirement kind rules (ADR-EMG-275): warnings in v0.16, so the
 	// models that adopt the kind fields could clean up, and enforce-new since
 	// v0.17, so their tier rows (an error at product and operational; the hint

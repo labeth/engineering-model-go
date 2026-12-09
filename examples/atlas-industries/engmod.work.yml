@@ -14,3 +14,5 @@ replacements:
   path: ./repos/orion-relay
 - module: models.atlas.example/portfolio/atlas-industries@v0
   path: ./repos/company-portfolio
+- module: models.atlas.example/strategy/atlas-industries@v0
+  path: ./repos/company-strategy

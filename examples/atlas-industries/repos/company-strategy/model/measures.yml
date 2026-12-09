@@ -1,0 +1,17 @@
+schemaVersion: 3
+measures:
+- id: MEAS-ATLAS-SITE-VISITS
+  title: Site visits for updates
+  unit: visits per quarter
+  direction: down
+  kind: lagging
+  definition: Site visits whose only purpose is a firmware or configuration update, per customer site.
+  infoClass: {level: internal}
+  status: approved
+- id: MEAS-ATLAS-SIGNED-SHARE
+  title: Share of field updates signed and audited
+  unit: percent
+  direction: up
+  kind: leading
+  infoClass: {level: internal}
+  status: approved

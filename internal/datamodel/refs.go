@@ -132,10 +132,15 @@ const checkedByTrace = "checked by the trace (internal/trace, code.exemption_inv
 // localStandardOnly is why the applicability clause lists are not probed.
 const localStandardOnly = "checked against the standard when the model defines it; the only fixture names a dependency's standard, which composition checks"
 
-// refTable lists every reference field between record kinds. A field that
-// may name any element lists AnyElement; the kinds before it are the ones it
-// names most.
-var refTable = []refSpec{
+// refTable lists every reference field between record kinds: the system
+// references and those of the strategy documents (strategyRefs). A field
+// that may name any element lists AnyElement; the kinds before it are the
+// ones it names most.
+var refTable = append(systemRefs, strategyRefs()...)
+
+// systemRefs are the reference fields of the system, process, composition,
+// views and aviation documents.
+var systemRefs = []refSpec{
 	// Needs and requirements.
 	ref(kREQ+".appliesTo", Checked, kFU, AnyElement),
 	ref(kREQ+".sourceRefs", Checked, kREF, AnyElement),
@@ -303,6 +308,7 @@ var refTable = []refSpec{
 	ref(kPUB+".views", Composed, kVIEW, AnyElement),
 	ref(kPUB+".process", Composed, kPROC, AnyElement),
 	ref(kPUB+".method", Composed, kMB),
+	ref(kPUB+".strategy", Composed, kGOAL, kSOBJ, kINI, AnyElement),
 	ref(kLNK+".parent", Checked, kREQ),
 	probe(ref(kLNK+".child", Checked, kCAP, kAOU), "probe::PROBE-DANGLING"),
 	ref(kLNK+".evidence", Checked, kREQ, kCTRL, kCV, dTest),
@@ -368,7 +374,7 @@ var refTable = []refSpec{
 
 // notReferences lists the schema fields that hold a string equal to some
 // record ID in a fixture model but are not references, with the reason.
-var notReferences = map[string]string{}
+var notReferences = strategyNotReferences()
 
 // allReferences is refTable.
 // TRLC-LINKS: REQ-EMG-292

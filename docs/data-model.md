@@ -24,6 +24,13 @@ resolves. Derived kinds are found or produced by the tools, not written in YAML.
 | Req links document | `engmod.yml: documents.reqLinks` | - | - |
 | Process document | `engmod.yml: documents.process` | - | - |
 | Method document | `engmod.yml: documents.method` | - | - |
+| Needs document | `engmod.yml: documents.needs` | - | - |
+| Intelligence document | `engmod.yml: documents.intelligence` | - | - |
+| Strategy document | `engmod.yml: documents.strategy` | - | - |
+| Measures document | `engmod.yml: documents.measures` | - | - |
+| Roadmap document | `engmod.yml: documents.roadmap` | - | - |
+| Capacity document | `engmod.yml: documents.capacity` | - | - |
+| Trace links document | `engmod.yml: documents.traceLinks` | - | - |
 
 ## Vocabulary
 
@@ -41,6 +48,110 @@ resolves. Derived kinds are found or produced by the tools, not written in YAML.
 | Referenced element term | `catalog: catalog.referencedElements[]` | REF-… | - |
 | State term | `catalog: catalog.states[]` | STATE-… | - |
 | System term | `catalog: catalog.systems[]` | SYS-… | - |
+
+## Strategy
+
+| Kind | Where | ID prefix | References |
+|---|---|---|---|
+| Planning interval | `capacity: intervals[]` | PI-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked) |
+| Capacity plan | `capacity: plans[]` | CAPP-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`unit` → Team (checked)<br>`interval` → Planning interval (checked)<br>`hours` → Skill (checked) |
+| Skill | `capacity: skills[]` | SKILL-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked) |
+| Team | `capacity: teams[]` | TEAM-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`parent` → Team (checked) |
+| Evidence item | `intelligence: evidence[]` | EVD-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked) |
+| Scenario | `intelligence: scenarios[]` | SCN-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`robust` → Bet, Initiative (checked) |
+| Signal | `intelligence: signals[]` | SIG-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked) |
+| Source | `intelligence: sources[]` | SRC-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked) |
+| Trend | `intelligence: trends[]` | TRD-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`signals` → Signal (checked) |
+| Measure | `measures: measures[]` | MEAS-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked) |
+| Capability gap | `needs: gaps[]` | GAP-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`capability` → Provided item (capability) (checked)<br>`needs` → Stakeholder need (checked) |
+| Stakeholder need | `needs: needs[]` | SN-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`heldBy` → Stakeholder (checked)<br>`contributesTo` → Vision, Mission, Goal, Objective (checked)<br>`refines` → Stakeholder need (checked)<br>`mergedInto` → Stakeholder need (checked)<br>`measuredBy.measure` → Measure (checked) |
+| Stakeholder | `needs: stakeholders[]` | STK-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`actor` → Actor (checked) |
+| Bet | `roadmap: bets[]` | BET-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`partOf` → Initiative (checked)<br>`goal` → Goal, Objective (checked)<br>`dependsOn` → Bet (checked)<br>`enables` → Strategic choice, Option (checked) |
+| Leading indicator | `roadmap: bets[].indicators[]` | - | `measuredBy.measure` → Measure (checked) |
+| Horizon bucket | `roadmap: buckets[]` | - | - |
+| Hand-off | `roadmap: handoffs[]` | HO-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`workPackage` → Work package (checked)<br>`trace` → Provided item (capability), any model element (checked)<br>`team` → Team (checked)<br>`acceptance.refs` → any model element (checked) |
+| Initiative | `roadmap: initiatives[]` | INI-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`advances.ref` → Objective, Goal (checked)<br>`enables` → Strategic choice, Option (checked) |
+| Milestone | `roadmap: milestones[]` | MS-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked) |
+| Work package | `roadmap: workPackages[]` | WP-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`partOf` → Bet (checked)<br>`milestone` → Milestone (checked)<br>`acceptance.refs` → any model element (checked) |
+| Work package demand | `roadmap: workPackages[].demand` | - | `hours.skill` → Skill (checked) |
+| Assessment | `strategy: assessments[]` | ASMT-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`about` → Option, Provided item (capability), any model element (checked) |
+| Diagnosis | `strategy: diagnoses[]` | DIAG-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`motivatedBy` → Stakeholder need, Capability gap, Trend, Evidence item, Signal, Scenario, Diagnosis (checked) |
+| Goal | `strategy: goals[]` | GOAL-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`drives.to` → Vision, Mission, Goal, Objective (checked)<br>`refines` → Goal (checked)<br>`motivatedBy` → Stakeholder need, Capability gap, Trend, Evidence item, Signal, Scenario, Diagnosis (checked)<br>`measuredBy.measure` → Measure (checked) |
+| Capability increment | `strategy: increments[]` | CINC-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`capability` → Provided item (capability) (checked)<br>`phase` → Capability phase (checked)<br>`gap` → Capability gap (checked) |
+| Key result | `strategy: keyResults[]` | KR-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`of` → Goal, Objective, Bet (checked)<br>`target.measure` → Measure (checked)<br>`baseline.evidence` → Evidence item (checked) |
+| Mission | `strategy: missions[]` | MSN-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`serves` → Vision (checked)<br>`pillars.choice` → Strategic choice (checked) |
+| Objective | `strategy: objectives[]` | OBJ-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`drives.to` → Vision, Mission, Goal, Objective (checked)<br>`motivatedBy` → Stakeholder need, Capability gap, Trend, Evidence item, Signal, Scenario, Diagnosis (checked)<br>`targets.capability` → Provided item (capability) (checked) |
+| Option | `strategy: options[]` | OPT-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked) |
+| Capability phase | `strategy: phases[]` | CPH-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked) |
+| Guiding policy | `strategy: policies[]` | GPOL-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`addresses` → Diagnosis (checked)<br>`serves` → Mission, Vision (checked) |
+| Strategic choice | `strategy: policies[].choices[]` | CH-… *required* | `source` → Source (checked) |
+| Strategy | `strategy: strategies[]` | STRAT-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`serves` → Strategy, Mission, Vision, Goal (checked)<br>`diagnosis` → Diagnosis (checked)<br>`policy` → Guiding policy (checked)<br>`choices` → Strategic choice, Option (checked)<br>`actions` → Initiative (checked)<br>`decision` → Decision (checked) |
+| Vision | `strategy: visions[]` | VIS-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked) |
+| Trace link | `traceLinks: traceLinks[]` | LNK-… *required* | `from` → Initiative, Bet, Stakeholder need, any model element (checked)<br>`to` → Provided item (capability), any model element (checked)<br>`reviewedBy` → Actor, Stakeholder (checked)<br>`type` is one of delivers, providedBy, advances, contributesTo, supports, evidences, implements, respondsTo |
+
+### Capacity plan
+
+The hours of one unit in one interval per skill, and how they split over the buckets of work.
+
+### Evidence item
+
+A verbatim quote of a source, where it is and the digest of the snapshot it was quoted from.
+
+### Scenario
+
+A scenario built from two critical uncertainties, with the bets that hold in it.
+
+### Source
+
+A source the owner approved: a publisher, a document or a system, with its locator.
+
+### Capability gap
+
+A capability gap: a capability the needs ask for that is missing or falls short.
+
+### Stakeholder need
+
+A stakeholder need: what was said, word for word, by whom and when; the statement, the stakeholder and the goals it contributes to are added as it matures, under the same ID.
+
+### Leading indicator
+
+A leading indicator of a bet on a measure.
+
+### Horizon bucket
+
+A horizon guardrail bucket for capacity (run and sustain, strategy, options, enablers, mandatory) with the share it targets. A record's horizon names a bucket.
+
+### Hand-off
+
+A hand-off cut from an approved work package to the repository that receives the work, with its pinned trace.
+
+### Assessment
+
+A risk or a load-bearing assumption of the choice, about the records it concerns.
+
+### Capability increment
+
+What of a capability is delivered in a phase, and the gap it closes.
+
+### Key result
+
+A named #Target on a measure, of a goal, objective or bet.
+
+### Mission
+
+What the organisation does, continuously, to reach the vision it serves.
+
+### Capability phase
+
+A period of the capability phasing.
+
+### Strategic choice
+
+A high-level choice of a guiding policy: what we do (statement) and what we deliberately do not do (notDoing).
+
+### Strategy
+
+A strategy: in its Rumelt form one diagnosis, one guiding policy, the chosen options and the coherent actions; in its published form a strategy at a level that serves a higher one. Both are optional, so one kind holds either form.
 
 ## Needs and requirements
 
@@ -356,7 +467,7 @@ A tool that owns artifact types or opens them.
 | Workspace replacement | `engmod.work.yml: replacements[]` | - | `module` → Dependency (alias::ID) |
 | Dependency | `engmod.yml: dependencies[]` | - | `publications` → Publication (alias::ID) |
 | Module | `engmod.yml: module` | - | - |
-| Publication | `engmod.yml: publications[]` | - | `architecture` → any model element (alias::ID)<br>`behavior` → any model element (alias::ID)<br>`assurance` → any model element (alias::ID)<br>`compliance` → any model element (alias::ID)<br>`requirements` → Requirement, any model element (alias::ID)<br>`views` → View, any model element (alias::ID)<br>`process` → Process flow, any model element (alias::ID)<br>`method` → Method binding (alias::ID) |
+| Publication | `engmod.yml: publications[]` | - | `architecture` → any model element (alias::ID)<br>`behavior` → any model element (alias::ID)<br>`assurance` → any model element (alias::ID)<br>`compliance` → any model element (alias::ID)<br>`requirements` → Requirement, any model element (alias::ID)<br>`views` → View, any model element (alias::ID)<br>`process` → Process flow, any model element (alias::ID)<br>`method` → Method binding (alias::ID)<br>`strategy` → Goal, Objective, Initiative, any model element (alias::ID) |
 | Requirement link | `reqLinks: reqLinks[]` | LNK-… | `parent` → Requirement (checked)<br>`child` → Provided item (capability), Assumption of use (checked)<br>`evidence` → Requirement, Control, Control verification, Test (checked)<br>`reviewedBy` → Actor (checked) |
 | Manifest | `engmod.yml` | - | - |
 | Workspace file | `engmod.work.yml` | - | - |
@@ -417,6 +528,7 @@ Names the module: the CUE-style module path, its exact version, the stable model
 | Field | Meaning |
 |---|---|
 | `process` | process lists flows, roles, tools, artifact types, standards and phases of the process document; a flow publishes its steps and a standard its clauses. method lists method bindings. |
+| `strategy` | strategy lists records of the strategy documents (needs, intelligence, strategy, measures, roadmap, capacity) that a model above may link to. |
 
 ### Requirement link
 
