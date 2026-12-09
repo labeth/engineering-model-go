@@ -1013,7 +1013,7 @@ Architecture decision records are generated separately and linked here as a comp
 |2026-12-08
 |xref:DECISIONS.adoc#DEC-HEALTH-STRATEGY-API-2026-12-09[DEC-HEALTH-STRATEGY-API-2026-12-09]
 |The requirement of the strategy API stays implemented, deferred by one POA&M item, until a person reviews it
-|proposed
+|accepted
 |2026-12-09
 |xref:DECISIONS.adoc#DEC-REQUIREMENT-REVIEW-2026-12-03[DEC-REQUIREMENT-REVIEW-2026-12-03]
 |The owner reviewed and approved the clean batches of the requirement review pack of 2026-12-03
