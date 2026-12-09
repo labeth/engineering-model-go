@@ -354,6 +354,19 @@ assurance:
       ref: REQ-EMG-290
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-291
+  - id: POAM-HUMAN-REVIEW-STRATEGY-API-2026-12-09
+    riskRef: RISK-TRACEABILITY-DRIFT
+    milestone: tier:operational
+    dueDate: '2027-01-31'
+    reason: 'The strategy API of the Go facade is implemented and tested, but only AI agents reviewed it; a requirement is never verified without a person''s review (an AI review does not count as one), so it stays implemented until the owner or another person reviews the change and records verified (engws status-suggest).'
+    status: planned
+    responsibleRole: ACT-ARCHITECTURE-AUTHOR
+    artifacts:
+    - path: model/requirements.yml
+      description: 'Human review debt of the strategy API (ADR-EMG-293): 1 requirement implemented with linked tests, reviewed by AI agents only. Requirement: REQ-EMG-300.'
+    defers:
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-300
   - id: POAM-HUMAN-REVIEW-STRATEGY-2026-12-08
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational

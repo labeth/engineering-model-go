@@ -7,9 +7,10 @@ import (
 )
 
 // Model types. Each is an alias of the internal model type, so values move
-// freely between the facade and every generator in this package. The set is
-// every exported type reachable from Bundle, CanonicalBundle,
-// WorkspaceDocument, ManifestDocument, AuthoringContract and SemanticModel.
+// freely between the facade and every generator in this package. With the
+// strategy record types of strategy_api.go, the set is every exported type
+// reachable from Bundle, CanonicalBundle, WorkspaceDocument, ManifestDocument,
+// AuthoringContract and SemanticModel (TestFacadeAliasesEveryReachableModelType).
 type (
 	Actor                       = model.Actor
 	AirborneApproval            = model.AirborneApproval
@@ -63,6 +64,8 @@ type (
 	CatalogEntry                = model.CatalogEntry
 	CatalogGroups               = model.CatalogGroups
 	CertificationLiaison        = model.CertificationLiaison
+	CodeCoverage                = model.CodeCoverage
+	CodeExemption               = model.CodeExemption
 	ComplianceDocument          = model.ComplianceDocument
 	ComplianceMapping           = model.ComplianceMapping
 	ComplianceModel             = model.ComplianceModel
@@ -103,14 +106,28 @@ type (
 	FunctionalUnit              = model.FunctionalUnit
 	HardwareInterface           = model.HardwareInterface
 	HardwareItem                = model.HardwareItem
+	HealthBaseline              = model.HealthBaseline
+	HealthCodeDoc               = model.HealthCodeDoc
+	HealthGuide                 = model.HealthGuide
+	HealthOverride              = model.HealthOverride
+	HealthThreshold             = model.HealthThreshold
+	HealthWaiver                = model.HealthWaiver
 	IndependenceRecord          = model.IndependenceRecord
 	InferenceHints              = model.InferenceHints
 	Interface                   = model.Interface
 	LifecycleDataRecord         = model.LifecycleDataRecord
 	LintRun                     = model.LintRun
 	LintWaiver                  = model.LintWaiver
+	Machine                     = model.Machine
+	MachineGuide                = model.MachineGuide
+	MachineInvariant            = model.MachineInvariant
+	MachineOperatorDoc          = model.MachineOperatorDoc
+	MachineState                = model.MachineState
+	MachineTransition           = model.MachineTransition
+	MachineVariable             = model.MachineVariable
 	ManifestDependency          = model.ManifestDependency
 	ManifestDocument            = model.ManifestDocument
+	ManifestHealth              = model.ManifestHealth
 	ManifestLifecycle           = model.ManifestLifecycle
 	ManifestPublication         = model.ManifestPublication
 	Mapping                     = model.Mapping

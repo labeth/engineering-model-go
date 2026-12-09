@@ -1268,7 +1268,7 @@
         {
           "symbol": "CODE-MODEL-API-GO--LOADBUNDLE",
           "path": "model_api.go",
-          "line": 262
+          "line": 279
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--DEDUPEDIAGNOSTICS",
@@ -15498,27 +15498,27 @@
         {
           "symbol": "CODE-MODEL-API-GO--HASSEMANTICERRORS",
           "path": "model_api.go",
-          "line": 321
+          "line": 338
         },
         {
           "symbol": "CODE-MODEL-API-GO--LOADCANONICALBUNDLE",
           "path": "model_api.go",
-          "line": 290
+          "line": 307
         },
         {
           "symbol": "CODE-MODEL-API-GO--NEWCANONICALBUNDLE",
           "path": "model_api.go",
-          "line": 298
+          "line": 315
         },
         {
           "symbol": "CODE-MODEL-API-GO--PROJECTSEMANTICMODEL",
           "path": "model_api.go",
-          "line": 306
+          "line": 323
         },
         {
           "symbol": "CODE-MODEL-API-GO--VALIDATESEMANTICMODEL",
           "path": "model_api.go",
-          "line": 314
+          "line": 331
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--VALIDATEBUNDLE",
@@ -17265,22 +17265,22 @@
         {
           "symbol": "CODE-MODEL-API-GO--HASSEMANTICERRORS",
           "path": "model_api.go",
-          "line": 321
+          "line": 338
         },
         {
           "symbol": "CODE-MODEL-API-GO--LOADCANONICALBUNDLE",
           "path": "model_api.go",
-          "line": 290
+          "line": 307
         },
         {
           "symbol": "CODE-MODEL-API-GO--NEWCANONICALBUNDLE",
           "path": "model_api.go",
-          "line": 298
+          "line": 315
         },
         {
           "symbol": "CODE-MODEL-API-GO--VALIDATESEMANTICMODEL",
           "path": "model_api.go",
-          "line": 314
+          "line": 331
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--VALIDATEBUNDLE",
@@ -18256,7 +18256,7 @@
         {
           "symbol": "CODE-MODEL-API-GO--VALIDATESEMANTICMODEL",
           "path": "model_api.go",
-          "line": 314
+          "line": 331
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--VALIDATEBUNDLE",
@@ -21444,17 +21444,17 @@
         {
           "symbol": "CODE-MODEL-API-GO--BUILDAUTHORINGCONTRACT",
           "path": "model_api.go",
-          "line": 329
+          "line": 346
         },
         {
           "symbol": "CODE-MODEL-API-GO--LOADBUNDLE",
           "path": "model_api.go",
-          "line": 262
+          "line": 279
         },
         {
           "symbol": "CODE-MODEL-API-GO--LOADCANONICALBUNDLE",
           "path": "model_api.go",
-          "line": 290
+          "line": 307
         }
       ],
       "verifications": [
@@ -21919,7 +21919,7 @@
         {
           "symbol": "CODE-MODEL-API-GO--BUILDAUTHORINGCONTRACT",
           "path": "model_api.go",
-          "line": 329
+          "line": 346
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--AUTHORINGRULES",
@@ -22127,12 +22127,12 @@
         {
           "symbol": "CODE-MODEL-API-GO--LOADBUNDLE",
           "path": "model_api.go",
-          "line": 262
+          "line": 279
         },
         {
           "symbol": "CODE-MODEL-API-GO--LOADCANONICALBUNDLE",
           "path": "model_api.go",
-          "line": 290
+          "line": 307
         }
       ],
       "verifications": [
@@ -22530,7 +22530,7 @@
         {
           "symbol": "CODE-MODEL-API-GO--BUILDAUTHORINGCONTRACT",
           "path": "model_api.go",
-          "line": 329
+          "line": 346
         }
       ],
       "verifications": [
@@ -22784,22 +22784,22 @@
         {
           "symbol": "CODE-MODEL-API-GO--BUILDAUTHORINGCONTRACT",
           "path": "model_api.go",
-          "line": 329
+          "line": 346
         },
         {
           "symbol": "CODE-MODEL-API-GO--FINDWORKSPACE",
           "path": "model_api.go",
-          "line": 344
+          "line": 361
         },
         {
           "symbol": "CODE-MODEL-API-GO--FINDWORKSPACEWITH",
           "path": "model_api.go",
-          "line": 352
+          "line": 369
         },
         {
           "symbol": "CODE-MODEL-API-GO--LOADWORKSPACE",
           "path": "model_api.go",
-          "line": 336
+          "line": 353
         }
       ],
       "verifications": [
@@ -23787,27 +23787,27 @@
         {
           "symbol": "CODE-MODEL-API-GO--BUILDAUTHORINGCONTRACT",
           "path": "model_api.go",
-          "line": 329
+          "line": 346
         },
         {
           "symbol": "CODE-MODEL-API-GO--LOADBUNDLE",
           "path": "model_api.go",
-          "line": 262
+          "line": 279
         },
         {
           "symbol": "CODE-MODEL-API-GO--LOADWORKSPACE",
           "path": "model_api.go",
-          "line": 336
+          "line": 353
         },
         {
           "symbol": "CODE-MODEL-API-GO--PARSEQUALIFIEDREFERENCE",
           "path": "model_api.go",
-          "line": 366
+          "line": 383
         },
         {
           "symbol": "CODE-MODEL-API-GO--QUALIFYREFERENCE",
           "path": "model_api.go",
-          "line": 359
+          "line": 376
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--VALIDATEBUNDLE",
@@ -24889,17 +24889,17 @@
         {
           "symbol": "CODE-MODEL-API-GO--LOADBUNDLE",
           "path": "model_api.go",
-          "line": 262
+          "line": 279
         },
         {
           "symbol": "CODE-MODEL-API-GO--PARSEQUALIFIEDREFERENCE",
           "path": "model_api.go",
-          "line": 366
+          "line": 383
         },
         {
           "symbol": "CODE-MODEL-API-GO--QUALIFYREFERENCE",
           "path": "model_api.go",
-          "line": 359
+          "line": 376
         }
       ],
       "verifications": [
@@ -25299,12 +25299,12 @@
         {
           "symbol": "CODE-MODEL-API-GO--BUILDAUTHORINGCONTRACT",
           "path": "model_api.go",
-          "line": 329
+          "line": 346
         },
         {
           "symbol": "CODE-MODEL-API-GO--LOADBUNDLE",
           "path": "model_api.go",
-          "line": 262
+          "line": 279
         }
       ],
       "verifications": [
@@ -25641,7 +25641,7 @@
         {
           "symbol": "CODE-MODEL-API-GO--LOADBUNDLE",
           "path": "model_api.go",
-          "line": 262
+          "line": 279
         }
       ],
       "verifications": [
@@ -26748,7 +26748,7 @@
         {
           "symbol": "CODE-MODEL-API-GO--FINDWORKSPACEWITH",
           "path": "model_api.go",
-          "line": 352
+          "line": 369
         }
       ],
       "verifications": [
@@ -34839,7 +34839,7 @@
         {
           "symbol": "CODE-MODEL-API-GO--REQUIREMENTLINKMODE",
           "path": "model_api.go",
-          "line": 249
+          "line": 266
         }
       ],
       "verifications": [
@@ -41121,7 +41121,7 @@
         {
           "symbol": "CODE-MODEL-API-GO--TIERRANK",
           "path": "model_api.go",
-          "line": 241
+          "line": 258
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--EFFECTIVETIER",
@@ -56851,7 +56851,7 @@
         {
           "symbol": "CODE-MODEL-API-GO--LOADBUNDLE",
           "path": "model_api.go",
-          "line": 262
+          "line": 279
         }
       ],
       "verifications": [
@@ -57214,7 +57214,7 @@
         {
           "symbol": "CODE-MODEL-API-GO--LOADBUNDLE",
           "path": "model_api.go",
-          "line": 262
+          "line": 279
         }
       ],
       "verifications": [
@@ -58427,12 +58427,12 @@
         {
           "symbol": "CODE-MODEL-API-GO--CANONICALMODEL",
           "path": "model_api.go",
-          "line": 273
+          "line": 290
         },
         {
           "symbol": "CODE-MODEL-API-GO--WRITEMERGEDMODEL",
           "path": "model_api.go",
-          "line": 282
+          "line": 299
         }
       ],
       "verifications": [
@@ -61194,7 +61194,7 @@
         {
           "symbol": "CODE-MODEL-API-GO--LOADBUNDLE",
           "path": "model_api.go",
-          "line": 262
+          "line": 279
         }
       ],
       "verifications": [
@@ -63251,7 +63251,7 @@
         {
           "symbol": "CODE-MODEL-API-GO--REQUIREMENTKINDOF",
           "path": "model_api.go",
-          "line": 234
+          "line": 251
         }
       ],
       "verifications": [
@@ -65214,6 +65214,11 @@
           "symbol": "CODE-INTERNAL-VALIDATE-REQUIRED-SWITCHES-GO--STRATEGYONLY",
           "path": "internal/validate/required_switches.go",
           "line": 82
+        },
+        {
+          "symbol": "CODE-STRATEGY-API-GO--HASSTRATEGYDOCUMENTS",
+          "path": "strategy_api.go",
+          "line": 135
         }
       ],
       "verifications": [
@@ -65488,6 +65493,16 @@
           "symbol": "CODE-INTERNAL-VALIDATE-STRATEGY-RULES-GO--STRATEGYREMEDY",
           "path": "internal/validate/strategy_rules.go",
           "line": 32
+        },
+        {
+          "symbol": "CODE-STRATEGY-API-GO--NEWSTRATEGYINDEX",
+          "path": "strategy_api.go",
+          "line": 143
+        },
+        {
+          "symbol": "CODE-STRATEGY-API-GO--STRATEGYREMEDY",
+          "path": "strategy_api.go",
+          "line": 174
         }
       ],
       "verifications": [
@@ -65569,6 +65584,11 @@
           "symbol": "CODE-INTERNAL-VALIDATE-STRATEGY-GO--STRATEGYIMPORTDIAGNOSTICS",
           "path": "internal/validate/strategy.go",
           "line": 65
+        },
+        {
+          "symbol": "CODE-STRATEGY-API-GO--STRATEGYIMPORTDIAGNOSTICS",
+          "path": "strategy_api.go",
+          "line": 184
         }
       ],
       "verifications": [
@@ -65646,6 +65666,16 @@
           "symbol": "CODE-INTERNAL-VALIDATE-STRATEGY-RULES-GO--STRATEGYREMEDY",
           "path": "internal/validate/strategy_rules.go",
           "line": 32
+        },
+        {
+          "symbol": "CODE-STRATEGY-API-GO--PREFIXRULEOF",
+          "path": "strategy_api.go",
+          "line": 158
+        },
+        {
+          "symbol": "CODE-STRATEGY-API-GO--STRATEGYPREFIXES",
+          "path": "strategy_api.go",
+          "line": 150
         }
       ],
       "verifications": [
@@ -65770,6 +65800,11 @@
           "symbol": "CODE-INTERNAL-VALIDATE-STRATEGY-RULES-GO--VERBFIRST",
           "path": "internal/validate/strategy_rules.go",
           "line": 150
+        },
+        {
+          "symbol": "CODE-STRATEGY-API-GO--VERBFIRST",
+          "path": "strategy_api.go",
+          "line": 166
         }
       ],
       "verifications": [
@@ -65837,6 +65872,62 @@
       "parents": [
         "CAP-EMG-MCP-INTEGRATION"
       ]
+    },
+    {
+      "id": "REQ-EMG-300",
+      "text": "When go api call is received, the engineering model go shall provide the strategy record types with their checks through the Go API.",
+      "units": [
+        "EVT-GO-API-CALL-RECEIVED",
+        "FLOW-GO-READ-MODEL",
+        "FU-MODEL-LOADER",
+        "FU-VALIDATION-ENGINE"
+      ],
+      "code": [
+        {
+          "symbol": "CODE-STRATEGY-API-GO--HASSTRATEGYDOCUMENTS",
+          "path": "strategy_api.go",
+          "line": 135
+        },
+        {
+          "symbol": "CODE-STRATEGY-API-GO--NEWSTRATEGYINDEX",
+          "path": "strategy_api.go",
+          "line": 143
+        },
+        {
+          "symbol": "CODE-STRATEGY-API-GO--PREFIXRULEOF",
+          "path": "strategy_api.go",
+          "line": 158
+        },
+        {
+          "symbol": "CODE-STRATEGY-API-GO--STRATEGYIMPORTDIAGNOSTICS",
+          "path": "strategy_api.go",
+          "line": 184
+        },
+        {
+          "symbol": "CODE-STRATEGY-API-GO--STRATEGYPREFIXES",
+          "path": "strategy_api.go",
+          "line": 150
+        },
+        {
+          "symbol": "CODE-STRATEGY-API-GO--STRATEGYREMEDY",
+          "path": "strategy_api.go",
+          "line": 174
+        },
+        {
+          "symbol": "CODE-STRATEGY-API-GO--VERBFIRST",
+          "path": "strategy_api.go",
+          "line": 166
+        }
+      ],
+      "verifications": [
+        "VER-INF-TEST-FACADE_TEST-E17700",
+        "VER-INF-TEST-STRATEGY_API_TEST-868D11"
+      ],
+      "result": "not-run",
+      "status": "implemented",
+      "parents": [
+        "CAP-EMG-GO-API"
+      ]
     }
   ],
   "danglingLinks": null,
@@ -65846,10 +65937,10 @@
     "REQ-EMG-184"
   ],
   "summary": {
-    "requirements": 282,
-    "implemented": 273,
-    "tested": 266,
-    "testLinked": 266,
+    "requirements": 283,
+    "implemented": 274,
+    "tested": 267,
+    "testLinked": 267,
     "passed": 13,
     "delegated": 0,
     "orphan": 3,

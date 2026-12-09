@@ -6,6 +6,21 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- **Strategy API (REQ-EMG-300).** The root package `engmodel` exports the strategy record types of `Bundle` as aliases in
+  `strategy_api.go` (`NeedsDocument`, `StrategyDocument`, `Goal`, `RoadmapDocument`, `TraceLink` and the others, with the
+  shared `InfoClass`, `Provenance`, `Target`, `Scope` and `RecordCore`), so another Go module can name and read the
+  strategy records. It wraps the engine's strategy code: `HasStrategyDocuments`, `NewStrategyIndex` (`StrategyIndex`,
+  `StrategyRecord`, `StrategyRef`), `StrategyPrefixes` and `PrefixRuleOf` (`PrefixRule`), `VerbFirst`, `StrategyRemedy`
+  and `StrategyImportDiagnostics` (`StrategyImport`), with the constants `ModuleKindStrategy`, `TraceLinkDelivers`,
+  `TraceLinkProvidedBy`, `WantBucket` and `WantDecision`. No validation rule changes.
+- **Facade aliases of the health, machine and code coverage types.** `model_api.go` adds `ManifestHealth`,
+  `HealthBaseline`, `HealthThreshold`, `HealthOverride`, `HealthWaiver`, `HealthGuide`, `HealthCodeDoc`, `Machine`,
+  `MachineState`, `MachineTransition`, `MachineVariable`, `MachineInvariant`, `MachineGuide`, `MachineOperatorDoc`,
+  `CodeCoverage` and `CodeExemption`, which `Bundle` and `AuthoringContract` reached without an alias. A facade test now
+  walks the model roots and fails when a reachable engine type has no root alias.
+
 ## [0.17.0] — 2026-12-09: strategy documents and a README and reference generated from the schema
 
 ### Added
