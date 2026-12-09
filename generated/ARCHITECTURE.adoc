@@ -981,27 +981,27 @@ Architecture decision records are generated separately and linked here as a comp
 |2026-12-08
 |xref:DECISIONS.adoc#ADR-EMG-294[ADR-EMG-294]
 |Enterprise architecture is two optional record documents, enterprise and governance, with module kind library and common identity blocks
-|proposed
+|accepted
 |2026-12-09
 |xref:DECISIONS.adoc#ADR-EMG-295[ADR-EMG-295]
 |An enterprise or governance record names one accountable owner by ID, a business capability below level 2 inherits it, and the rule is strict by tier
-|proposed
+|accepted
 |2026-12-09
 |xref:DECISIONS.adoc#ADR-EMG-296[ADR-EMG-296]
 |A business capability (BCAP-) is the enterprise view of what a system capability (CAP-) supports, linked with a stated fit
-|proposed
+|accepted
 |2026-12-09
 |xref:DECISIONS.adoc#ADR-EMG-297[ADR-EMG-297]
 |One standard kind for external and organisation standards, with origin, and obligations that name their catalog
-|proposed
+|accepted
 |2026-12-09
 |xref:DECISIONS.adoc#ADR-EMG-298[ADR-EMG-298]
 |A decision names the decision level and role that decided it, and a superseded decision names its successor, which names it back
-|proposed
+|accepted
 |2026-12-09
 |xref:DECISIONS.adoc#ADR-EMG-299[ADR-EMG-299]
 |Strategy, process and decision records link to the enterprise records, and the accountability fields an import lacks follow the tier
-|proposed
+|accepted
 |2026-12-09
 |xref:DECISIONS.adoc#DEC-CODE-EXEMPT-MODEL-ONLY[DEC-CODE-EXEMPT-MODEL-ONLY]
 |Eight machine elements are model-only and have no code site, so they are exempt from element to code coverage
@@ -1013,7 +1013,7 @@ Architecture decision records are generated separately and linked here as a comp
 |2026-11-12
 |xref:DECISIONS.adoc#DEC-HEALTH-EA-2026-12-09[DEC-HEALTH-EA-2026-12-09]
 |The requirements of the enterprise architecture kinds stay implemented, deferred by one POA&M item, until a person reviews them
-|proposed
+|accepted
 |2026-12-09
 |xref:DECISIONS.adoc#DEC-HEALTH-HUMAN-REVIEW-2026-11-27[DEC-HEALTH-HUMAN-REVIEW-2026-11-27]
 |The requirements of the integration of 2026-11-27 stay implemented, deferred by one POA&M item, until a person reviews them

@@ -3408,8 +3408,10 @@ records, and the trace links are edges.
 [[ADR-EMG-294]]
 == ADR-EMG-294: Enterprise architecture is two optional record documents, enterprise and governance, with module kind library and common identity blocks
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-09
+Accepted by:: @labeth, on 2026-12-09, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "accept ADR-EMG-294 to 299 and DEC-HEALTH-EA-2026-12-09".
 
 === Context
 
@@ -3420,7 +3422,7 @@ them and nothing pins a link to the version a team reviewed. A joint metamodel w
 public BIZBOK, BMM, UAF and ArchiMate concepts) lists the kinds a model needs; the engine already has the strategy
 documents (ADR-EMG-293) with #RecordCore, #InfoClass, #Provenance, the strategy index, the prefix registry, publications
 and pinned trace links. Open choice 1 of that design: the generic kinds live in the public engine, and the records of a
-particular company live in its own modules. Recommended by the implementing agent; proposed, not accepted.
+particular company live in its own modules. Recommended by the implementing agent; accepted by the owner on 2026-12-09.
 
 === Decision
 
@@ -3446,15 +3448,17 @@ evidences). graph.search matches an extRef. PRIN- and POL- leave the reserved pr
 [[ADR-EMG-295]]
 == ADR-EMG-295: An enterprise or governance record names one accountable owner by ID, a business capability below level 2 inherits it, and the rule is strict by tier
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-09
+Accepted by:: @labeth, on 2026-12-09, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "accept ADR-EMG-294 to 299 and DEC-HEALTH-EA-2026-12-09".
 
 === Context
 
 A capability, value stream, application or governance record without an accountable owner cannot be reviewed or acted
 on, and an owner written as text names nobody the model can resolve. Deep capability trees name their owner on the upper
 levels. Open choice 5 of the joint metamodel design: how strict the owner rule is. Recommended by the implementing agent;
-proposed, not accepted.
+accepted by the owner on 2026-12-09.
 
 === Decision
 
@@ -3473,15 +3477,17 @@ prototype, error from mvp); both rules enter the rollout at warn in v0.18, with 
 [[ADR-EMG-296]]
 == ADR-EMG-296: A business capability (BCAP-) is the enterprise view of what a system capability (CAP-) supports, linked with a stated fit
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-09
+Accepted by:: @labeth, on 2026-12-09, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "accept ADR-EMG-294 to 299 and DEC-HEALTH-EA-2026-12-09".
 
 === Context
 
 The engine has system capabilities (CAP-) that a system model realizes; the enterprise architecture has business
 capabilities, independent of any system. Merging them would make one ID mean two things; keeping them apart needs a link
 that says how well one supports the other. Open choice 4 of the joint metamodel design. Recommended by the implementing
-agent; proposed, not accepted.
+agent; accepted by the owner on 2026-12-09.
 
 === Decision
 
@@ -3500,15 +3506,17 @@ know the fit, so a rule there would only be noise.
 [[ADR-EMG-297]]
 == ADR-EMG-297: One standard kind for external and organisation standards, with origin, and obligations that name their catalog
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-09
+Accepted by:: @labeth, on 2026-12-09, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "accept ADR-EMG-294 to 299 and DEC-HEALTH-EA-2026-12-09".
 
 === Context
 
 The process document already has standards (STD-) with clauses, used for external standards. An organisation writes its
 own standards too, with an owner and a status, and an obligation (a law, certification or contract) often names the
 external standard that catalogs it. A second kind for organisation standards would duplicate the clauses and the
-references. Open choice 3 of the joint metamodel design. Recommended by the implementing agent; proposed, not accepted.
+references. Open choice 3 of the joint metamodel design. Recommended by the implementing agent; accepted by the owner on 2026-12-09.
 
 === Decision
 
@@ -3524,15 +3532,17 @@ the policy clauses it implements.
 [[ADR-EMG-298]]
 == ADR-EMG-298: A decision names the decision level and role that decided it, and a superseded decision names its successor, which names it back
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-09
+Accepted by:: @labeth, on 2026-12-09, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "accept ADR-EMG-294 to 299 and DEC-HEALTH-EA-2026-12-09".
 
 === Context
 
 Decision rights differ by level (a team, a domain, the enterprise), so a reader needs to know who could take a decision.
 Supersede chains are written as prose in context and consequences today, so nothing checks that a superseded decision
 has a successor or that the successor knows it. Part of the joint metamodel design (decision authority). Recommended by
-the implementing agent; proposed, not accepted.
+the implementing agent; accepted by the owner on 2026-12-09.
 
 === Decision
 
@@ -3550,8 +3560,10 @@ enforce-new planned for v0.19. The decisions of this repository record the chain
 [[ADR-EMG-299]]
 == ADR-EMG-299: Strategy, process and decision records link to the enterprise records, and the accountability fields an import lacks follow the tier
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-09
+Accepted by:: @labeth, on 2026-12-09, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "accept ADR-EMG-294 to 299 and DEC-HEALTH-EA-2026-12-09".
 
 === Context
 
@@ -3562,7 +3574,7 @@ serves several others, a flow that realizes a value stage, a step that uses a ca
 whole standard, value stage criteria as one text or a list, and an information class on decisions and process records. And fields
 the schema or a core rule required (a standard edition, a flow version and owner, an initiative owner, a decision's
 date, text and consequences, a decision status draft) stopped a whole module at every tier, so a converted module could
-not be held at prototype while it is cleaned up. Recommended by the implementing agent; proposed, not accepted.
+not be held at prototype while it is cleaned up. Recommended by the implementing agent; accepted by the owner on 2026-12-09.
 
 === Decision
 
@@ -3646,8 +3658,10 @@ is excluded from the scan, not baselined.
 [[DEC-HEALTH-EA-2026-12-09]]
 == DEC-HEALTH-EA-2026-12-09: The requirements of the enterprise architecture kinds stay implemented, deferred by one POA&M item, until a person reviews them
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-09
+Accepted by:: @labeth, on 2026-12-09, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "accept ADR-EMG-294 to 299 and DEC-HEALTH-EA-2026-12-09".
 
 === Context
 
@@ -3658,18 +3672,17 @@ without a person's review; an AI review does not count as one. At the operationa
 is lifecycle.requirement_unverified, an error, so the model check fails unless a POA&M item defers it. The new item
 POAM-HUMAN-REVIEW-EA-2026-12-09 grows the deferred set against the base revision, which enghealth check reports as
 health.policy_weakened until health.policyDecision names an accepted decision that records it. Recommended by the
-implementing agent; proposed, not accepted.
+implementing agent; accepted by the owner on 2026-12-09.
 
 === Decision
 
 REQ-EMG-301 to REQ-EMG-311 stay implemented and POAM-HUMAN-REVIEW-EA-2026-12-09 (due 2027-01-31, with a reason) defers
-their lifecycle.requirement_unverified until a person reviews the change and records verified. When the owner accepts
-this decision, health.policyDecision of engmod.yml names it, which records the growth of the deferred set for enghealth
+their lifecycle.requirement_unverified until a person reviews the change and records verified. health.policyDecision of engmod.yml names it, which records the growth of the deferred set for enghealth
 check.
 
 === Consequences
 
-- Until the owner accepts it, enghealth check against the base reports health.policy_weakened.
+- health.policyDecision names it, so enghealth check against the base records the growth of the deferred set.
 - Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.
 
 [[DEC-HEALTH-HUMAN-REVIEW-2026-11-27]]
