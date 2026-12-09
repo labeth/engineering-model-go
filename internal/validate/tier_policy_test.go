@@ -390,20 +390,18 @@ func TestTierPolicyRequirementLinkRows(t *testing.T) {
 	}
 }
 
-// TierPolicyMarkdown renders the table the reference (docs/reference.md)
-// "Life-cycle tier" section shows; the reference copy is current.
+// TierPolicyMarkdown renders one row per tier-keyed code of TierPolicy, the
+// table the generated reference (internal/reference) prints.
 // TRLC-LINKS: REQ-EMG-125
-func TestTierPolicyMarkdownIsInReadme(t *testing.T) {
+func TestTierPolicyMarkdownHasEveryTierKeyedCode(t *testing.T) {
 	table := TierPolicyMarkdown()
 	if !strings.Contains(table, "| `requirement.orphan` | D | D | W | E | E |") {
 		t.Fatalf("table lacks the requirement.orphan row:\n%s", table)
 	}
-	reference, err := os.ReadFile(filepath.Join("..", "..", "docs", "reference.md"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if !strings.Contains(string(reference), table) {
-		t.Fatalf("docs/reference.md does not contain the current TierPolicyMarkdown() table:\n%s", table)
+	for _, r := range TierPolicy() {
+		if !strings.Contains(table, "| `"+r.Code+"`") {
+			t.Errorf("table lacks the row of %s", r.Code)
+		}
 	}
 }
 

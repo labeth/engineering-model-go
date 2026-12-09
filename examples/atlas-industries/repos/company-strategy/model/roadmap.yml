@@ -54,5 +54,7 @@ handoffs:
   workPackage: WP-ATLAS-SENSOR-SIGNING
   receivingRepo: aegis-sentinel
   team: TEAM-ATLAS-AEGIS
+  acceptance:
+  - {id: AC-1, verificationMethod: review, evidenceKind: pull request review, refs: [WP-ATLAS-SENSOR-SIGNING]}
   infoClass: {level: internal}
   status: proposed

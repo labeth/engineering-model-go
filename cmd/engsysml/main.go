@@ -4,6 +4,7 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"io"
@@ -11,6 +12,7 @@ import (
 	"strings"
 
 	engmodel "github.com/labeth/engineering-model-go"
+	"github.com/labeth/engineering-model-go/internal/cliflags"
 	"github.com/labeth/engineering-model-go/internal/validate"
 )
 
@@ -47,6 +49,38 @@ type sysmlCLI struct {
 	stderr io.Writer
 }
 
+// sysmlSynopsis is the command line of engsysml.
+const sysmlSynopsis = `engsysml --model <engmod.yml> [--out <file>] [--project-out <dir> --kpar-out <file>]
+       engsysml --model <engmod.yml> --verify-kpar <file> --reopen-out <dir>
+       engsysml --coverage | --validate-coverage <file>`
+
+// sysmlGuide says what engsysml writes and how its output is checked.
+const sysmlGuide = `engsysml writes the deterministic SysML v2 textual projection of the canonical
+model, and through Sysand a normative KPAR. The generated project holds only
+native SysML source: model data without a native SysML representation is left
+out rather than embedded in descriptions, metadata payloads or extension
+bags, and unsupported, lossy, external-endpoint and toolchain-conformance
+limits are reported as diagnostics. The text and KPAR are validated by the
+official parser baseline; the coverage manifest describes a documented
+projection, not complete SysML v2 semantic conformance.
+
+  engsysml --model engmod.yml --out generated/ARCHITECTURE.sysml
+  engsysml --model engmod.yml --project-out .engmod/validation/sysml/project \
+    --kpar-out .engmod/validation/sysml/engineering-model.kpar --sysand .engmod/tooling/bin/sysand
+  engsysml --model engmod.yml --verify-kpar .engmod/validation/sysml/engineering-model.kpar \
+    --reopen-out .engmod/validation/sysml/reopened --sysand .engmod/tooling/bin/sysand
+  engsysml --coverage          # the metaclass and property coverage manifest
+
+engsysml delegates KPAR creation and reopening to Sysand and never labels a
+custom ZIP as KPAR; --verify-kpar reopens the KPAR and compares its SysML
+source byte for byte with a fresh projection. scripts/install-sysml-toolchain.sh
+installs the pinned official parser wrapper (Pilot Implementation 2026-04,
+checksum-verified) and Sysand 0.2.1 under .engmod; scripts/validate-sysml.sh
+runs the whole blocking gate (ENGMOD_SYSML_SKIP_EXTERNAL=1 skips the external
+tools locally; CI never sets it). The pinned metamodel inventory is
+sysmlmetamodel -h.
+`
+
 // TRLC-LINKS: REQ-EMG-036, REQ-EMG-037
 func parseArgs(args []string, stderr io.Writer) (sysmlArgs, error) {
 	var a sysmlArgs
@@ -61,12 +95,16 @@ func parseArgs(args []string, stderr io.Writer) (sysmlArgs, error) {
 	flags.StringVar(&a.verifyKPAR, "verify-kpar", "", "reopen this KPAR with Sysand and compare it to --model")
 	flags.StringVar(&a.reopenOut, "reopen-out", "", "empty directory for --verify-kpar")
 	flags.StringVar(&a.sysandPath, "sysand", "", "path to the pinned Sysand executable; defaults to PATH")
+	flags.Usage = cliflags.Usage(flags, sysmlSynopsis, sysmlGuide)
 	return a, flags.Parse(args)
 }
 
 // TRLC-LINKS: REQ-EMG-036, REQ-EMG-037
 func run(args []string, stdout, stderr io.Writer) int {
 	parsed, err := parseArgs(args, stderr)
+	if errors.Is(err, flag.ErrHelp) {
+		return 0
+	}
 	if err != nil {
 		return 2
 	}
@@ -84,7 +122,7 @@ func (c *sysmlCLI) dispatch() int {
 		return c.checkCoverage()
 	}
 	if strings.TrimSpace(a.modelPath) == "" {
-		fmt.Fprintln(c.stderr, "usage: engsysml --model <engmod.yml> [--out <file>] [--project-out <dir> --kpar-out <file>] | --model <engmod.yml> --verify-kpar <file> --reopen-out <dir> | --coverage | --validate-coverage <file>")
+		fmt.Fprintln(c.stderr, "usage: "+sysmlSynopsis)
 		return 2
 	}
 	if strings.TrimSpace(a.verifyKPAR) != "" {
@@ -199,7 +237,7 @@ func (c *sysmlCLI) writeOutput(path string, data []byte) int {
 		_, _ = c.stdout.Write(data)
 		return 0
 	}
-	if err := os.WriteFile(path, data, 0o644); err != nil {
+	if err := cliflags.WriteOutputFile(path, data); err != nil {
 		fmt.Fprintln(c.stderr, "error writing output:", err)
 		return 1
 	}

@@ -2,6 +2,7 @@
 package main
 
 import (
+	"errors"
 	"flag"
 	"fmt"
 	"io"
@@ -20,6 +21,9 @@ and one scenario from verificationCriteria. Paste it into
 openspec/changes/<change>/specs/<capability>/spec.md; the REQ line starts with
 the model text, so the engineering-flow consistency check accepts it.
 Warnings (no SHALL, no criteria) go to stderr. Exit 0 ok, 1 error, 2 usage.
+The root package offers the same as engmodel.RenderSpecDelta.
+
+  engspec --model examples/dal-c-flight-control-sample/engmod.yml --prefix REQ-YD- --capability yaw-damping
 `
 
 // TRLC-LINKS: REQ-EMG-081
@@ -76,6 +80,10 @@ func parseEngspecArgs(args []string, stderr io.Writer) (modelPath string, option
 	modified := flags.Bool("modified", false, "")
 	out := flags.String("out", "", "")
 	err := flags.Parse(args)
+	if errors.Is(err, flag.ErrHelp) {
+		fmt.Fprint(stderr, usage)
+		return "", options, "", 0, false
+	}
 	if err != nil || flags.NArg() > 0 || engspecSelectionMissing(*ids, *prefix) {
 		if err != nil {
 			fmt.Fprintln(stderr, "engspec:", err)

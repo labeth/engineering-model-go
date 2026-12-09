@@ -6,14 +6,12 @@ import (
 	"fmt"
 	"io/fs"
 	"reflect"
-	"strings"
 	"sync"
 
 	"cuelang.org/go/cue"
 	"cuelang.org/go/cue/ast"
 	"cuelang.org/go/cue/build"
 	"cuelang.org/go/cue/cuecontext"
-	cueerrors "cuelang.org/go/cue/errors"
 	cueyaml "cuelang.org/go/encoding/yaml"
 )
 
@@ -52,8 +50,7 @@ func validateCanonicalParts(parts []DocumentPart, out any) error {
 	}
 	validated := schema.Unify(instance)
 	if err := validated.Validate(cue.Concrete(true), cue.Final()); err != nil {
-		details := strings.TrimSpace(cueerrors.Details(err, nil))
-		return fmt.Errorf("validate %s: CUE schema validation failed:\n%s", describeParts(parts), details)
+		return fmt.Errorf("validate %s: CUE schema validation failed:\n%s", describeParts(parts), schemaErrorDetails(instance, err))
 	}
 	return nil
 }
@@ -186,6 +183,14 @@ func cueSchemaName(out any) (string, error) {
 		return name, nil
 	}
 	return "", fmt.Errorf("no canonical CUE schema registered for %T", out)
+}
+
+// CanonicalSchema returns the compiled CUE schema the loader validates every
+// document against, so tools can read its definitions (the data model
+// diagrams of internal/datamodel).
+// TRLC-LINKS: REQ-EMG-292
+func CanonicalSchema() (cue.Value, error) {
+	return loadCanonicalSchema()
 }
 
 // TRLC-LINKS: REQ-EMG-035

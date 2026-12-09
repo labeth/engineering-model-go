@@ -21,7 +21,7 @@ import (
 func main() {
 	args := parseArgs()
 	if strings.TrimSpace(args.modelPath) == "" || strings.TrimSpace(args.outDir) == "" {
-		fmt.Fprintln(os.Stderr, "usage: enggemara --model <engmod.yml> --out-dir <dir> [--code-root <dir>] [--author <name>] [--version <v>]")
+		flag.Usage()
 		os.Exit(2)
 	}
 	if err := run(args); err != nil {
@@ -29,6 +29,24 @@ func main() {
 		os.Exit(1)
 	}
 }
+
+// gemaraGuide says what enggemara writes and how to check it.
+const gemaraGuide = `enggemara renders the model as OpenSSF Gemara documents with the go-gemara SDK
+types: the vector, principle, guidance, capability, threat, control and risk
+catalogs, the policy, the evaluation, enforcement and audit logs, the mapping
+document and the lexicon. A document whose data the model lacks (guidance,
+policy, mapping, audit, enforcement) is left out. --oscal-catalog-out and
+--oscal-ar-out also write the OSCAL catalog and assessment results the SDK
+derives; the SSP, assessment results and POA&M of engoscal stay the full OSCAL
+set. The field mapping is the package documentation of
+internal/export/gemara (go doc ./internal/export/gemara).
+
+Check the written documents with scripts/validate-gemara.sh, which runs cue vet
+against the official schemas (GEMARA_SCHEMA_DIR=<checkout of gemaraproj/gemara>),
+and the MCP tool gemara.validate for the cross references. In this repository,
+go test -run TestGemara ./... loads the documents with the go-gemara SDK loader
+and its type discriminator.
+`
 
 // gemaraArgs holds the parsed enggemara command line.
 type gemaraArgs struct {
@@ -59,6 +77,7 @@ func parseArgs() *gemaraArgs {
 	flag.StringVar(&a.oscalAROut, "oscal-ar-out", "", "also emit OSCAL Assessment Results (JSON) derived from the Gemara evaluation log")
 	flag.StringVar(&a.oscalAPHref, "oscal-ap-href", "", "assessment-plan href imported by the optional OSCAL Assessment Results")
 	modelEnv := cliflags.Register(nil)
+	flag.Usage = cliflags.Usage(flag.CommandLine, "enggemara --model <engmod.yml> --out-dir <dir> [--code-root <dir>] [--author <name>] [--version <v>]", gemaraGuide)
 	flag.Parse()
 	modelEnv.MustApply()
 	return a

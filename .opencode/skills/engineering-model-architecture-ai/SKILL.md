@@ -17,6 +17,17 @@ Use MCP tool responses as the machine contract for implementation planning, impa
 2. MCP tool responses for implementation, verification, policy, and generation context
 3. Source tree and tests
 
+## MCP tools to lean on
+
+- `model.authoringContract` first: the canonical document set, schema versions and editing order.
+- `model.list`, `model.entity`, `model.implementations`; `requirements.get`, `requirements.impact`,
+  `requirements.supportPath`, `requirements.suggestEditPlan`.
+- `files.forRequirement`, `files.forControl`, `files.forThreat`, `files.owner`, `code.contextForTask`.
+- `trace.matrix` before and after editing (implemented, verified, delegated, orphan, dangling links);
+  `composition.resolve` for subsystems, contracts and requirement delegation.
+- `verification.status`, `verification.gaps`, `verification.recommend`, `tests.forRequirement`,
+  `tasks.entryPoints`, `tasks.nextBestActions`, `generation.status`, `governance.checkPatch`.
+
 ## Required Workflow
 
 1. Select target stable IDs.
@@ -98,6 +109,19 @@ When useful for stable symbol-level mapping:
 
 - Test code must include `TRLC-LINKS: REQ-*` markers to be linked as verification checks.
 - If result artifacts are produced, ensure statuses map cleanly (`pass`, `fail`, `partial`, `blocked`, `not-run`, `flaky`).
+
+## Enforced link rules
+
+- A `TRLC-LINKS` to a requirement that does not exist is `code.dangling_requirement_link`, an
+  `ENGMODEL-LINKS` to an element that does not exist is `code.dangling_model_link`, and a
+  trace-required function without `TRLC-LINKS` is `code.missing_trlc_link`; all are errors that
+  fail engdoc and engtrace.
+- Code belongs to the model whose `engmod.yml` is its nearest enclosing root, so a parent model
+  never claims a subsystem's code.
+- A requirement is implemented in its own code or delegated to a subsystem contract entry through
+  `composition.allocations`; there are no requirement tiers.
+- `bash scripts/validate-all.sh` runs the same checks as CI (build, engdoc 0 errors, engtrace 0
+  dangling, artifact drift).
 
 ## What Not To Do
 

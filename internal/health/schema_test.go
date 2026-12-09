@@ -2,27 +2,25 @@
 package health
 
 import (
-	"bytes"
 	"encoding/json"
-	"os"
-	"path/filepath"
+	"strings"
 	"testing"
 )
 
-// The published schema document and the copy this package embeds are the same
-// bytes.
+// The embedded schema is valid JSON that names the report format; the
+// internal/reference tests keep its published copy in docs/ current.
 //
 // TRLC-LINKS: REQ-EMG-157
-func TestPublishedSchemaMatchesEmbeddedCopy(t *testing.T) {
-	published, err := os.ReadFile(filepath.Join("..", "..", "docs", "health-report.schema.json"))
-	if err != nil {
-		t.Fatal(err)
+func TestEmbeddedSchemaNamesTheReportFormat(t *testing.T) {
+	var schema struct {
+		Title string `json:"title"`
+		ID    string `json:"$id"`
 	}
-	if !bytes.Equal(published, ReportSchemaJSON()) {
-		t.Fatal("docs/health-report.schema.json differs from internal/health/health-report.schema.json; copy one over the other")
+	if err := json.Unmarshal(ReportSchemaJSON(), &schema); err != nil {
+		t.Fatalf("the schema is not valid JSON: %v", err)
 	}
-	if !json.Valid(published) {
-		t.Fatal("the schema is not valid JSON")
+	if schema.Title != ReportSchema || !strings.HasSuffix(schema.ID, "/docs/health-report.schema.json") {
+		t.Fatalf("schema title %q, $id %q", schema.Title, schema.ID)
 	}
 }
 

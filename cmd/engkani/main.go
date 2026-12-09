@@ -20,6 +20,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/labeth/engineering-model-go/internal/cliflags"
 	"github.com/labeth/engineering-model-go/internal/codemap"
 	"github.com/labeth/engineering-model-go/internal/kani"
 )
@@ -100,7 +101,26 @@ type recordArgs struct {
 	defaultUnwind                  int
 }
 
-const recordUsage = "usage: engkani record --model <engmod.yml> --crate <dir> [--log <cargo kani output>|-] [--default-unwind N] [--results <path>]"
+// recordSynopsis is the command line of engkani record.
+const recordSynopsis = "engkani record --model <engmod.yml> --crate <dir> [--log <cargo kani output>|-] [--default-unwind N] [--results <path>]"
+
+// recordGuide says what engkani record writes and how a run is recorded.
+const recordGuide = `engkani record reads the output of one cargo kani run of one crate and writes
+one row per harness into generated/kani/results.json next to the model. It
+never runs Kani: CI runs the pinned Kani and saves or pipes its output, and a
+second record of a crate replaces its rows.
+
+  (cd crates/pay && cargo kani --default-unwind 8) 2>&1 | tee kani.log
+  engkani record --model engmod.yml --crate crates/pay --log kani.log --default-unwind 8
+  git add generated/kani/results.json
+
+Exit codes: 0 every harness passed; 1 a harness failed (it is recorded) or the
+record could not be written; 2 a usage error, a directory without a crate,
+output without a harness, or a cut output (the final Complete - ... line names
+more harnesses than the output holds). The record, the trace results and the
+proof rules are the package documentation of internal/kani
+(go doc ./internal/kani).
+`
 
 // parseRecordFlags parses the record flags; done is true when the command
 // ends with code.
@@ -114,6 +134,7 @@ func parseRecordFlags(args []string, stderr io.Writer) (a recordArgs, code int, 
 	flags.StringVar(&a.log, "log", "-", "file with the complete output of the cargo kani run; - reads standard input")
 	flags.IntVar(&a.defaultUnwind, "default-unwind", 0, "the --default-unwind the run used; recorded for each harness without #[kani::unwind]")
 	flags.StringVar(&a.results, "results", "", "run record to update; defaults to "+kani.ResultsPath+" next to the model")
+	flags.Usage = cliflags.Usage(flags, recordSynopsis, recordGuide)
 	if err := flags.Parse(args); err != nil {
 		if errors.Is(err, flag.ErrHelp) {
 			return a, exitOK, true
@@ -121,7 +142,7 @@ func parseRecordFlags(args []string, stderr io.Writer) (a recordArgs, code int, 
 		return a, exitUsage, true
 	}
 	if flags.NArg() > 0 || !a.complete() {
-		fmt.Fprintln(stderr, recordUsage)
+		flags.Usage()
 		return a, exitUsage, true
 	}
 	return a, exitOK, false

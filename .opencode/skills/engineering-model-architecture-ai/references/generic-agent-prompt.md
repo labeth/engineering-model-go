@@ -10,7 +10,7 @@ Primary machine input:
 - MCP tool responses for model, implementation, policy, verification, and generation context
 
 Workflow and tagging contract:
-- `docs/skills/architecture-mcp-workflow.md`
+- `.opencode/skills/engineering-model-architecture-ai/SKILL.md`
 
 Requirements:
 

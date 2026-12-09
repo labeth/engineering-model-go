@@ -37,29 +37,50 @@ package model
 // #EventType names the type of an event, never an event of a run.
 #EventType: #NonEmpty & =~"^[A-Za-z0-9][A-Za-z0-9._/-]*$"
 
+// #ISODate is a calendar date, YYYY-MM-DD.
 #ISODate: #NonEmpty & =~"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
 
+// #RoleKind says who holds a role: a person, an AI agent or a CI job. Only a
+// person may be the D or A of a RAPID or confirm a mapping.
 #RoleKind: "person" | "agent" | "ci"
 
+// #AutomationLevel runs from A0 (manual) to A4 (fully automatic). An A2 step
+// names performer.acceptedBy (process.accepted_by_missing); an A3 step says in
+// performer.reverse how its result is reversed (process.reverse_missing).
 #AutomationLevel: "A0" | "A1" | "A2" | "A3" | "A4"
 
+// #StepKind is the kind of a step. A decision or checkpoint names exactly one
+// rapid.D (process.decider_missing, process.decider_multiple). A subflow calls
+// the flow of target and waits; a handoff ends here and continues at target
+// (process.target_missing).
 #StepKind: "action" | "decision" | "checkpoint" | "ci-check" | "subflow" | "handoff"
 
+// #MappingRelation says how a step or binding meets a clause: satisfies covers
+// the clause; contributes and evidences cover it partly. A satisfies mapping
+// without evidence is process.mapping_without_evidence (a warning).
 #MappingRelation: "satisfies" | "contributes" | "evidences"
 
+// #MappingStatus is proposed by default. A confirmed mapping needs confirmed
+// {by, on, flowVersion, edition}; a retired one counts for no coverage.
 #MappingStatus: "proposed" | "confirmed" | "retired"
 
+// #Applies limits a step, criterion or mapping to the tiers from "from" up and
+// to the bundles listed (foundation always applies); coverage at a lower tier
+// or other bundles leaves it out.
 #Applies: {
 	from?:    #Tier
 	bundles?: [...#Bundle]
 }
 
+// #ProcessPhase is a life-cycle phase a flow belongs to.
 #ProcessPhase: {
 	id:           #StableID & =~"^PH-"
 	title:        #NonEmpty
 	description?: string
 }
 
+// #ProcessRole is a role a step names as performer, accountable or in its
+// RAPID; never a person's name.
 #ProcessRole: {
 	id:           #StableID & =~"^ROLE-"
 	title:        #NonEmpty
@@ -67,6 +88,7 @@ package model
 	description?: string
 }
 
+// #ProcessTool is a tool that owns artifact types or opens them.
 #ProcessTool: {
 	id:           #StableID & =~"^TOOL-"
 	title:        #NonEmpty
@@ -74,36 +96,53 @@ package model
 	url?:         #NonEmpty
 }
 
+// #ArtifactLink is a link template of an artifact type in a tool, such as
+// {repoUrl}/pull/{number}.
 #ArtifactLink: {
 	tool: #ProcessRef
 	url:  #NonEmpty
 }
 
+// #ArtifactType is a kind of artifact a step takes or makes.
 #ArtifactType: {
 	id:           #StableID & =~"^ATY-"
 	title:        #NonEmpty
 	description?: string
-	owner?:       #ProcessRef
+	// owner is the tool that owns it; required by validation
+	// (process.artifact_type_unowned).
+	owner?: #ProcessRef
+	// openIn gives the link templates; without them notLinkable says why there
+	// is no stable address (process.artifact_type_unlinkable).
 	openIn?:      [...#ArtifactLink]
 	notLinkable?: #NonEmpty
 }
 
+// #StandardClause is a clause of a standard by its own ID and a short title
+// of ours, never the text of the standard.
 #StandardClause: {
-	id:        #ClauseID
-	title:     #NonEmpty
-	group?:    string
+	id:     #ClauseID
+	title:  #NonEmpty
+	group?: string
+	// previous names the clause of the previous edition.
 	previous?: #ClauseID
 }
 
+// #Standard is a standards catalog of one edition. A new edition is a new
+// catalog (a new major module path), because clause IDs change. A clause
+// reference without STD-ID/ resolves when one standard of the module defines
+// it, else process.clause_ambiguous.
 #Standard: {
-	id:           #StableID & =~"^STD-"
-	title:        #NonEmpty
-	edition:      #NonEmpty
+	id:      #StableID & =~"^STD-"
+	title:   #NonEmpty
+	edition: #NonEmpty
+	// href is where the licensed copy is kept.
 	href?:        #NonEmpty
 	description?: string
 	clauses:      [...#StandardClause]
 }
 
+// #ClauseNotApplicable marks clauses not applicable; reason and owner are
+// required by validation (process.not_applicable_unreasoned).
 #ClauseNotApplicable: {
 	clauses: [#ClauseID, ...#ClauseID]
 	reason?: string
@@ -111,6 +150,7 @@ package model
 	agreed?: bool
 }
 
+// #ClauseExternal names the external flow that handles the clauses.
 #ClauseExternal: {
 	clauses: [#ClauseID, ...#ClauseID]
 	flow:    #ProcessRef
@@ -118,12 +158,19 @@ package model
 	note?:   string
 }
 
+// #StandardApplicability is the statement of applicability of a standard,
+// normally in the company module; coverage uses those of the root module.
 #StandardApplicability: {
 	standard:       #ProcessRef
 	notApplicable?: [...#ClauseNotApplicable]
 	external?:      [...#ClauseExternal]
 }
 
+// #MappingConfirmation records who confirmed a mapping (a person role, never
+// an agent or ci: process.mapping_confirmed_by_agent), when, and for which
+// flow version and edition. All four are needed
+// (process.mapping_confirmation_incomplete); for another major flow version
+// or another edition it is process.mapping_confirmation_stale.
 #MappingConfirmation: {
 	by?:          #ProcessRef
 	on?:          #ISODate
@@ -131,6 +178,9 @@ package model
 	edition?:     #NonEmpty
 }
 
+// #StandardMapping maps a step or method binding to a clause. A clause about
+// what is done maps to the step; one about how (a platform, pinned tools) maps
+// to the method binding, so a method change leaves the process claims alone.
 #StandardMapping: {
 	clause:     #ClauseRef
 	relation:   #MappingRelation
@@ -141,6 +191,8 @@ package model
 	applies?:   #Applies
 }
 
+// #StepPerformer is the role that performs a step, its kind and automation
+// level.
 #StepPerformer: {
 	role:        #ProcessRef
 	kind:        #RoleKind
@@ -149,6 +201,9 @@ package model
 	reverse?:    #NonEmpty
 }
 
+// #StepRAPID is the RAPID of a step (Recommend, Agree, Perform, Input,
+// Decide). Every list is optional; every D and A is a role of kind person
+// (process.rapid_not_person).
 #StepRAPID: {
 	R?: [...#ProcessRef]
 	A?: [...#ProcessRef]
@@ -157,12 +212,16 @@ package model
 	D?: [...#ProcessRef]
 }
 
+// #CriterionCheck says who checks a criterion: a CI job with its policy rules,
+// a person or an agent.
 #CriterionCheck: {
 	kind:   "ci" | "human" | "agent"
 	rules?: [...#NonEmpty]
 	role?:  #ProcessRef
 }
 
+// #StepCriterion is an entry or exit criterion of a step, with the artifact
+// types that evidence it.
 #StepCriterion: {
 	id:        #StepID
 	text:      #NonEmpty
@@ -171,11 +230,14 @@ package model
 	applies?:  #Applies
 }
 
+// #StepEvents names the types of the events that start and end a step, never
+// an event of a run.
 #StepEvents: {
 	start?: #EventType
 	end?:   #EventType
 }
 
+// #StepBranch is a labelled successor of a decision or checkpoint.
 #StepBranch: {
 	label: #NonEmpty
 	next:  #StepRef
@@ -192,7 +254,8 @@ package model
 	inputs?:      [...#ProcessRef]
 	outputs?:     [...#ProcessRef]
 	doneWhen?:    string
-	light?:       string
+	// light is the done-when text below the tier of applies.
+	light?: string
 	applies?:     #Applies
 	entry?:       [...#StepCriterion]
 	exit?:        [...#StepCriterion]
@@ -200,8 +263,8 @@ package model
 	next?:        [...#StepRef]
 	branches?:    [...#StepBranch]
 	target?:      #FlowTarget
-	lock?:        bool
-	standards?:   [...#StandardMapping]
+	lock?:      bool
+	standards?: [...#StandardMapping]
 }
 
 #FlowOutcomes: {
@@ -209,6 +272,11 @@ package model
 	failure?: string
 }
 
+// #ProcessFlow is a flow with its own semantic version. MAJOR: a step added,
+// removed or reordered, or its kind, performer, RAPID, criteria, successors,
+// target, tailoring or lock changed, an input or output or a mapping removed.
+// MINOR: a compatible addition or a changed owner, group or phase. PATCH:
+// wording. A smaller bump than the changes need is process.flow_version_unbumped.
 #ProcessFlow: {
 	id:        #StableID & =~"^PROC-"
 	title:     #NonEmpty
@@ -223,6 +291,9 @@ package model
 	steps:     [...#ProcessStep]
 }
 
+// #ProcessModel holds the definitions of the process; every list is optional.
+// A top-level ID, a step of a flow, a criterion of a step or a clause of a
+// standard given twice is process.duplicate_id.
 #ProcessModel: {
 	phases?:        [...#ProcessPhase]
 	roles?:         [...#ProcessRole]

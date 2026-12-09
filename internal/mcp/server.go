@@ -37,6 +37,9 @@ type Server struct {
 	design       *model.DesignDocument
 	modelPath    string
 	repoRoot     string
+	// defaultModelPath is the model an initialize request without
+	// initializationOptions.modelPath loads (SetDefaultModelPath).
+	defaultModelPath string
 
 	indexOnce sync.Once
 	indexErr  error
@@ -189,6 +192,18 @@ func (s *Server) ToolNames() []string {
 	}
 	sort.Strings(names)
 	return names
+}
+
+// Tools returns the tools the server lists for tools/list, sorted by name,
+// with the description it sends.
+// TRLC-LINKS: REQ-EMG-007
+// ENGMODEL-LINKS: FU-MCP-SERVER, DO-MCP-TOOL-RESULT
+func (s *Server) Tools() []Tool {
+	out := make([]Tool, 0, len(s.tools))
+	for _, name := range s.ToolNames() {
+		out = append(out, s.tools[name])
+	}
+	return out
 }
 
 // toolErrorResult is the isError tool result for err, its message scrubbed

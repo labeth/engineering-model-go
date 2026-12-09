@@ -61,6 +61,12 @@ var strategyRuleCases = []struct {
 	{"unknown record", "strategy.reference_unknown", func(b *model.Bundle) { b.Strategy.Strategies[0].Policy = "GPOL-ATLAS-NONE" }},
 	{"unknown horizon bucket", "strategy.reference_unknown", func(b *model.Bundle) { b.Roadmap.Initiatives[0].Horizon = "LATER" }},
 	{"unknown decision", "strategy.reference_unknown", func(b *model.Bundle) { b.Strategy.Strategies[0].Decision = "DEC-NONE" }},
+	{"unknown provenance source", "strategy.reference_unknown", func(b *model.Bundle) {
+		b.Strategy.Goals[0].Provenance = &model.Provenance{CreatedBy: "agent", Sources: []string{"EVD-ATLAS-NONE"}}
+	}},
+	{"unknown skill of a capacity plan", "strategy.reference_unknown", func(b *model.Bundle) {
+		b.Capacity.Plans[0].Hours = map[string]float64{"SKILL-ATLAS-NONE": 10}
+	}},
 	{"undeclared alias", "strategy.dependency_undeclared", func(b *model.Bundle) {
 		b.Strategy.Objectives[0].Targets[0].Capability = "nowhere::CAP-X"
 	}},
@@ -139,6 +145,24 @@ func TestStrategySeverities(t *testing.T) {
 		}
 		if got := strategySeverity(code); got != want {
 			t.Errorf("%s: %s, want %s", code, got, want)
+		}
+	}
+}
+
+// Every strategy rule code has a row in RuleDocs and a remedy, so the
+// generated reference lists it with its severity and remedy.
+// TRLC-LINKS: REQ-EMG-292, REQ-EMG-294
+func TestEveryStrategyCodeIsDescribed(t *testing.T) {
+	described := map[string]string{}
+	for _, d := range RuleDocs() {
+		described[d.Code] = d.Severity
+	}
+	for code := range strategyRemedies {
+		if severity, ok := described[code]; !ok || severity == "" {
+			t.Errorf("%s has no RuleDocs row with its severity", code)
+		}
+		if StrategyRemedy(code) == "" {
+			t.Errorf("%s has no remedy", code)
 		}
 	}
 }

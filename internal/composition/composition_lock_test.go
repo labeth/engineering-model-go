@@ -209,6 +209,7 @@ func TestModuleCacheDoesNotMaskMovedTag(t *testing.T) {
 	startLockRegistry(t, root, "first")
 	workspace := filepath.Join(root, "workspace")
 	testutil.WriteParentWithOCIModule(t, workspace, testutil.OCIParent{Path: "models.atlas.example/shared-edge@v0", Version: "v0.1.0"})
+	testutil.WorkspaceBoundary(t, workspace) // no workspace above TMPDIR reaches the fixture
 	manifest := filepath.Join(workspace, "engmod.yml")
 	digest := func() string { return lockDigest(t, filepath.Join(workspace, CompositionLockFileName)) }
 	write := func(options ResolutionOptions) string {

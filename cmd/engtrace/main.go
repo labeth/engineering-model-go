@@ -16,6 +16,19 @@ import (
 	"github.com/labeth/engineering-model-go/internal/validate"
 )
 
+// traceGuide says what engtrace writes and when it fails.
+const traceGuide = `engtrace writes the machine-readable traceability matrix: per requirement its
+status (implemented, verified, delegated, orphan), the code and tests that
+link it, its parents, children and requirement links, and the dangling code
+trace links. --format csv gives a spreadsheet-friendly matrix instead of JSON.
+It exits non-zero when it finds dangling code trace links
+(code.dangling_requirement_link, code.dangling_model_link), so it doubles as
+a CI gate. --tier-gap prints what a target tier requires that the model does
+not meet, instead of the matrix.
+
+  engtrace --model engmod.yml --format json --out generated/TRACE-MATRIX.json
+`
+
 // TRLC-LINKS: REQ-EMG-030, REQ-EMG-063, REQ-EMG-064, REQ-EMG-134, REQ-EMG-168
 // ENGMODEL-LINKS: FU-ALLOCATION-TRACE, FU-CODEMAP-INFERENCE, CTRL-TRACEABILITY-COVERAGE, FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS, FU-CLI-ORCHESTRATION, IF-CLI-ENGTRACE, FLOW-ARTIFACT-EXPORT
 func main() {
@@ -25,14 +38,14 @@ func main() {
 	format := flag.String("format", "json", "output format: json|csv")
 	tierGap := flag.String("tier-gap", "", "print, as JSON, what the target tier (poc|prototype|mvp|product|operational) requires that the model does not meet, instead of the matrix")
 	modelEnv := cliflags.Register(nil)
+	flag.Usage = cliflags.Usage(flag.CommandLine, "engtrace --model <engmod.yml> [--code-root <dir>] [--format json|csv] [--out <file>] [--tier-gap <tier>]", traceGuide)
 	flag.Parse()
-	modelEnv.MustApply()
-	*codeRoot = cliflags.MustCodeRoot(*codeRoot)
-
 	if strings.TrimSpace(*modelPath) == "" || flag.NArg() != 0 {
-		fmt.Fprintln(os.Stderr, "usage: engtrace --model <engmod.yml> [--code-root <dir>] [--format json|csv] [--out <file>] [--tier-gap <tier>]")
+		flag.Usage()
 		os.Exit(2)
 	}
+	modelEnv.MustApply()
+	*codeRoot = cliflags.MustCodeRoot(*codeRoot)
 	if target := strings.TrimSpace(*tierGap); target != "" {
 		os.Exit(printTierGap(tierGapArgs{
 			modelPath: *modelPath,
@@ -154,7 +167,7 @@ func emitMatrix(data []byte, matrix engmodel.TraceMatrix, out string) int {
 		os.Stdout.Write(data)
 		return 0
 	}
-	if err := os.WriteFile(out, data, 0o644); err != nil {
+	if err := cliflags.WriteOutputFile(out, data); err != nil {
 		fmt.Fprintln(os.Stderr, "error writing output:", err)
 		return 1
 	}
@@ -192,7 +205,7 @@ func printTierGap(a tierGapArgs) int {
 	}
 	data = append(data, '\n')
 	if o := strings.TrimSpace(a.out); o != "" {
-		if err := os.WriteFile(o, data, 0o644); err != nil {
+		if err := cliflags.WriteOutputFile(o, data); err != nil {
 			fmt.Fprintln(os.Stderr, "error writing output:", err)
 			return 1
 		}

@@ -28,6 +28,7 @@ package model
 // or a threat scenario (REQ-EMG-230). independence is author or other-person
 // (REQ-EMG-239); revision is the full git tree or commit SHA
 // the acceptance applies to. The validator checks the values.
+// The rules of the record are in the comment of #Risk.
 #AcceptanceRecord: {
 	actor?:        string
 	date?:         string

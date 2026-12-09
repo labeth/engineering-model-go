@@ -14,6 +14,7 @@ import (
 	"text/tabwriter"
 	"time"
 
+	"github.com/labeth/engineering-model-go/internal/cliflags"
 	"github.com/labeth/engineering-model-go/internal/export/quint/check"
 )
 
@@ -88,6 +89,59 @@ func (a *checkArgs) register(flags *flag.FlagSet) {
 	flags.BoolVar(&a.noEvidence, "no-evidence", false, "do not write the evidence file")
 }
 
+// checkSynopsis is the command line of engquint check.
+const checkSynopsis = "engquint check --model <engmod.yml> [--mode run|verify|both] [--quint path] [--quint-home dir] [--max-steps N] [--max-samples M] [--seed S] [--verify-steps N] [--timeout 30m] [--pass-env NAME,...] [--out dir] [--results path] [--evidence path] [--no-evidence]"
+
+// checkGuide says what engquint check runs, what it writes and what its exit
+// codes mean.
+const checkGuide = `engquint check compares a fresh in-memory generation with the committed
+modules and runs Quint once per invariant (ADR-EMG-040, ADR-EMG-041,
+ADR-EMG-042). A model without machines prints "no machines" and exits 0.
+
+  engquint check --model engmod.yml               # quint run, once per invariant
+  engquint check --model engmod.yml --mode both   # also quint verify (Apalache)
+
+Drift is stale: any changed, missing or extra generated module fails the
+check, nothing runs for it and no evidence is written for it; regenerate with
+engquint generate and commit. quint run always uses --backend=typescript (the
+default Rust backend downloads its binary at run time). Verify mode switches
+Apalache's deadlock check off (a machine with a final state has no enabled
+transition there); a machine that deadlocks in its initial state is a
+deadlock warning in run mode, a trace of length zero is an error because it
+checks nothing, and a state no trace reaches is an unreachable state warning.
+Each quint call is limited to 10m and is killed with its whole process group;
+the tools get an allow-listed environment only (--pass-env adds names).
+
+Tools: --quint, else ENGMOD_QUINT, else quint on PATH; verify mode needs the
+pinned Apalache in --quint-home or QUINT_HOME and Java 21 or later on PATH.
+engquint never downloads a tool: scripts/install-quint-toolchain.sh installs
+the pinned Quint (npm 0.33.1) under .engmod/tooling/quint and Apalache 0.62.4
+(sha256-checked) under .engmod/tooling/quint-home/apalache-dist-0.62.4. Run
+mode needs neither Apalache nor Java.
+
+Outputs: <out>/results.json records, per module, the sha256 of the .qnt, the
+Quint version, backend, mode, bounds and seed, and per invariant the run and
+verify verdicts, trace statistics and the counterexample; it holds no timings
+or timestamps, so identical inputs give identical bytes.
+test-results/quint-formal.json is the evidence the trace reads: one entry per
+requirement of an invariant (pass, or fail for a violated invariant) with
+method analysis, kind formal and the qntFile and qntSha256 it was produced
+from. Modules with drift or an error contribute no entry. A result whose
+module no longer hashes to qntSha256 is stale: the code scan counts it as no
+evidence and warns verification.formal_stale.
+
+The report names a violated invariant with its requirements and the
+counterexample as the ordered transitions, for example
+  INV-PAYMENTS-001 violated: TR-PAYMENTS-001 -> TR-PAYMENTS-003 -> TR-PAYMENTS-001
+
+Exit codes: 0 everything passed (warnings allowed); 1 a violated invariant, a
+stale (drifted) module, a vacuous or erroring run or a type error; 2 a setup
+error (missing quint, missing Apalache or Java 21 in verify mode, a model that
+does not load). scripts/validate-all.sh runs generate and check --mode both
+for every model with machines (ENGMOD_QUINT_SKIP_EXTERNAL=1 skips the check
+locally; CI installs the pinned tools).
+`
+
 // parseCheckFlags parses and validates the check flags. done is true when the
 // command ends with code.
 //
@@ -98,6 +152,7 @@ func parseCheckFlags(args []string, stderr io.Writer) (a *checkArgs, code int, d
 	flags := flag.NewFlagSet("engquint check", flag.ContinueOnError)
 	flags.SetOutput(stderr)
 	a.register(flags)
+	flags.Usage = cliflags.Usage(flags, checkSynopsis, checkGuide)
 	if err := flags.Parse(args); err != nil {
 		if errors.Is(err, flag.ErrHelp) {
 			return a, exitOK, true
@@ -109,7 +164,7 @@ func parseCheckFlags(args []string, stderr io.Writer) (a *checkArgs, code int, d
 		return a, exitUsage, true
 	}
 	if strings.TrimSpace(a.modelPath) == "" {
-		fmt.Fprintln(stderr, "usage: engquint check --model <engmod.yml> [--mode run|verify|both] [--quint path] [--quint-home dir] [--max-steps N] [--max-samples M] [--seed S] [--verify-steps N] [--timeout 30m] [--pass-env NAME,...] [--out dir] [--results path] [--evidence path] [--no-evidence]")
+		flags.Usage()
 		return a, exitUsage, true
 	}
 	return a, exitOK, false

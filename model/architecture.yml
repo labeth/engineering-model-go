@@ -189,7 +189,7 @@ architecture:
     name: engdoc CLI
     protocol: cli
     endpoint: cmd/engdoc
-    schemaRef: docs/asciidoc-architecture-generator-design.md
+    schemaRef: cmd/engdoc/main.go
     owner: FU-ASCIIDOC-GENERATOR
   - id: IF-CLI-ENGMCP
     name: engmcp CLI

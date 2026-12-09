@@ -2340,6 +2340,12 @@ package 'engineering-model-go' {
     attribute 'DEC-HEALTH-HUMAN-REVIEW-2026-12-07';
 
     @EngineeringElement {
+        sourceId = "DEC-HEALTH-HUMAN-REVIEW-2026-12-08";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'DEC-HEALTH-HUMAN-REVIEW-2026-12-08';
+
+    @EngineeringElement {
         sourceId = "DEC-HEALTH-STRATEGY-2026-12-08";
         conceptKind = "engineering_extension";
     }
@@ -2713,16 +2719,16 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-006B0650584F8D7F";
+        sourceId = "EVIDENCE-015390B4AA6BD112";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-006B0650584F8D7F';
+    attribute 'EVIDENCE-015390B4AA6BD112';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-0FDADFC35F10BC08";
+        sourceId = "EVIDENCE-114D813B2774909E";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-0FDADFC35F10BC08';
+    attribute 'EVIDENCE-114D813B2774909E';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-139EC30ED19D5D0E";
@@ -2731,22 +2737,10 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-139EC30ED19D5D0E';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-1E9A77CA0D29618D";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-1E9A77CA0D29618D';
-
-    @EngineeringElement {
         sourceId = "EVIDENCE-1F759AEA9CF11C3A";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-1F759AEA9CF11C3A';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-27F38201C50D40E9";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-27F38201C50D40E9';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-50D15D4C9AB1DB2D";
@@ -2755,28 +2749,28 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-50D15D4C9AB1DB2D';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-54F703A3634F7E9D";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-54F703A3634F7E9D';
-
-    @EngineeringElement {
         sourceId = "EVIDENCE-5737A7EFE782046F";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-5737A7EFE782046F';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-609322742E3EE153";
+        sourceId = "EVIDENCE-5DEF9FD4497AA593";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-609322742E3EE153';
+    attribute 'EVIDENCE-5DEF9FD4497AA593';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-6526ACE033181C0D";
+        sourceId = "EVIDENCE-5E5B10936EDE1A1A";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-6526ACE033181C0D';
+    attribute 'EVIDENCE-5E5B10936EDE1A1A';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-617CE9E41491A286";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-617CE9E41491A286';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-6928AC0C3411FE08";
@@ -2791,22 +2785,28 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-73A27A3950E0B1C9';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-80A0645E53C5C64F";
+        sourceId = "EVIDENCE-7593B573B331E9A7";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-80A0645E53C5C64F';
+    attribute 'EVIDENCE-7593B573B331E9A7';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-83F7E27A0D9D6CE0";
+        sourceId = "EVIDENCE-775C6215D02A6330";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-83F7E27A0D9D6CE0';
+    attribute 'EVIDENCE-775C6215D02A6330';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-93AF498ABB260199";
+        sourceId = "EVIDENCE-81745A632061BBC3";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-93AF498ABB260199';
+    attribute 'EVIDENCE-81745A632061BBC3';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-8A924C00FA2E7731";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-8A924C00FA2E7731';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-95186CA263D4A74D";
@@ -2815,10 +2815,16 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-95186CA263D4A74D';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-981ADB585EFFA727";
+        sourceId = "EVIDENCE-A16D194930C0C506";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-981ADB585EFFA727';
+    attribute 'EVIDENCE-A16D194930C0C506';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-B6965663459D674B";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-B6965663459D674B';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-B6EEE8A37CCDA59F";
@@ -2827,28 +2833,34 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-B6EEE8A37CCDA59F';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-B795605913BB80D1";
+        sourceId = "EVIDENCE-C2F07783002A86DD";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-B795605913BB80D1';
+    attribute 'EVIDENCE-C2F07783002A86DD';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-B90D76CF7CE4F6C3";
+        sourceId = "EVIDENCE-CA2C7837A5773D97";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-B90D76CF7CE4F6C3';
+    attribute 'EVIDENCE-CA2C7837A5773D97';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-C6E30AAF6ED34786";
+        sourceId = "EVIDENCE-CCA484D856F6E36F";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-C6E30AAF6ED34786';
+    attribute 'EVIDENCE-CCA484D856F6E36F';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-CAB2E975CA1929C2";
+        sourceId = "EVIDENCE-CCF2745DFDD7F2A8";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-CAB2E975CA1929C2';
+    attribute 'EVIDENCE-CCF2745DFDD7F2A8';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-D0A4EAAF23990F14";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-D0A4EAAF23990F14';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-D1A0C0EF613B1206";
@@ -2857,16 +2869,40 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-D1A0C0EF613B1206';
 
     @EngineeringElement {
+        sourceId = "EVIDENCE-D4659396513F0F2F";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-D4659396513F0F2F';
+
+    @EngineeringElement {
         sourceId = "EVIDENCE-D5906DEC190EAB1E";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-D5906DEC190EAB1E';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-DDA3F6E94BE6CAB0";
+        sourceId = "EVIDENCE-D854D8447354E3EC";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-DDA3F6E94BE6CAB0';
+    attribute 'EVIDENCE-D854D8447354E3EC';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-DA3D2D9F8A282275";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-DA3D2D9F8A282275';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-DF8677D6ACF0C4F6";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-DF8677D6ACF0C4F6';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-E2E720DD302F6E8D";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-E2E720DD302F6E8D';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-E4E9DF285AEBDD56";
@@ -2879,30 +2915,6 @@ package 'engineering-model-go' {
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-EF5710F27BBD8EC7';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-F0987885572EDDBB";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-F0987885572EDDBB';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-F34A7ABCAE3266EE";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-F34A7ABCAE3266EE';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-FD3802E7657C7E5B";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-FD3802E7657C7E5B';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-FDFC1A1D69F74381";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-FDFC1A1D69F74381';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-FEACEF702B8F0028";
@@ -3539,7 +3551,7 @@ package 'engineering-model-go' {
         end port 'target' : EngineeringPort;
         attribute 'protocol' : 'String' = "cli";
         attribute 'endpoint' : 'String' = "cmd/engdoc";
-        attribute 'schemaRef' : 'String' = "docs/asciidoc-architecture-generator-design.md";
+        attribute 'schemaRef' : 'String' = "cmd/engdoc/main.go";
     }
 
     @EngineeringElement {
@@ -4080,6 +4092,12 @@ package 'engineering-model-go' {
     attribute 'POAM-HUMAN-REVIEW-2026-12-07';
 
     @EngineeringElement {
+        sourceId = "POAM-HUMAN-REVIEW-2026-12-08";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'POAM-HUMAN-REVIEW-2026-12-08';
+
+    @EngineeringElement {
         sourceId = "POAM-HUMAN-REVIEW-STRATEGY-2026-12-08";
         conceptKind = "engineering_extension";
     }
@@ -4262,7 +4280,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-003' {
         attribute 'text' : 'String' = "While model is valid, when generation run is requested, the engineering model go shall produce AsciiDoc architecture publication output without whitespace-only lines.";
-        attribute 'notes' : 'String' = "Human-readable architecture output remains required and shall be clean for version control and downstream processing.";
+        attribute 'notes' : 'String' = "Human-readable architecture output remains required and shall be clean for version control and downstream processing. engdoc and the other generators that take an output file (engtrace, engnaf, engoscal, engsysml, engstruct, engdragon, englobster) create the directories above it (cliflags.WriteOutputFile), so --out generated/ARCHITECTURE.adoc works in a fresh checkout.";
     }
 
     @EngineeringElement {
@@ -4298,7 +4316,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-007' {
         attribute 'text' : 'String' = "While mcp server is enabled, when mcp tool call is received and catalog references resolve successfully, the engineering model go shall return mcp tool result with schema version and structured error fields.";
-        attribute 'notes' : 'String' = "MCP response contract stability requirement.";
+        attribute 'notes' : 'String' = "MCP response contract stability requirement. engmcp reads newline-delimited JSON-RPC (the MCP stdio transport) and Content-Length framed messages and answers each in its own framing, with the same 8 MiB limit; an initialize request without initializationOptions.modelPath loads engmod.yml of the working directory when it is a regular file (Server.SetDefaultModelPath), and an explicit modelPath wins.";
     }
 
     @EngineeringElement {
@@ -4649,7 +4667,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-046' {
         attribute 'text' : 'String' = "While ci validation mode is active, when generation run is requested, the engineering model go shall reject model input that violates the schema version 2 manifest or any referenced domain document contract before artifact generated event is raised.";
-        attribute 'notes' : 'String' = "Missing documents, unsupported versions, unknown fields, duplicate concepts, invalid document-control values, incomplete derived requirement rationale, unresolved document content selections, unresolved local or qualified references, dependency publication violations, and cross-domain ownership violations are blocking.";
+        attribute 'notes' : 'String' = "Missing documents, unsupported versions, unknown fields, duplicate concepts, invalid document-control values, incomplete derived requirement rationale, unresolved document content selections, unresolved local or qualified references, dependency publication violations, and cross-domain ownership violations are blocking. A CUE schema error inside a list item with an id is summarized first with the file and line, the item path and id and the field (required field edition is missing, field colour is not allowed, one line for a value no branch of an enumeration allows); the load stays strict, since a document that does not decode has no runtime representation to report findings on.";
     }
 
     @EngineeringElement {
@@ -5585,7 +5603,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-156' {
         attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall classify each code health finding against a base revision of the working tree.";
-        attribute 'notes' : 'String' = "ADR-EMG-053. Findings are keyed by (path, qualified name, code). The base file is read with git show as raw bytes, never a checkout; renames come from git diff -M --name-status, and a renamed function with the same body hash is not new. New means absent at base; worsened means the metric grew past a higher severity or by at least 20 percent; otherwise existing. Existing debt never fails enghealth check (enghealth scan --fail-on-error does fail on an error finding that is neither waived nor baselined). In an empty repository (no base commit) every finding is new and the check warns. In a shallow clone whose base revision is missing the check fails with a setup error (exit 2), because a silent pass would hide regressions.";
+        attribute 'notes' : 'String' = "ADR-EMG-053. Findings are keyed by (path, qualified name, code). The base file is read with git show as raw bytes, never a checkout; renames come from git diff -M --name-status, and a renamed function with the same body hash is not new. New means absent at base; worsened means the metric grew past a higher severity or by at least 20 percent; otherwise existing. Existing debt never fails enghealth check (enghealth scan --fail-on-error does fail on an error finding that is neither waived nor baselined). In an empty repository (no base commit) every finding is new and the check warns. In a shallow clone whose base revision is missing the check fails with a setup error (exit 2), because a silent pass would hide regressions. git runs with an allow-listed environment (PATH, HOME, LANG, LC_ALL, TMPDIR and GIT_CEILING_DIRECTORIES, which only stops the repository search above the directories it lists) and the user and system configuration off.";
     }
 
     @EngineeringElement {
@@ -5612,7 +5630,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-159' {
         attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall cache the code health result of each file by content hash and produce deterministic output.";
-        attribute 'notes' : 'String' = "ADR-EMG-054. The cache lives under .engmod/cache/health, keyed by the sha256 of the file content, the language, the thresholds and scoringVersion; a changed key is a miss. Output is sorted, and a committed report holds no timestamps and no absolute paths. The cache key also holds the path, the engine name and version and a key-layout version. The cache is used by check and by scan (--no-cache turns it off), it is off by default when CI is set, and it is refused when files under .engmod are tracked by git (an unprotected cache entry could hide a finding). Target: a check of one changed file under 1 s when warm (measured 0.2 to 0.4 s in docs/code-health-dogfood.md).";
+        attribute 'notes' : 'String' = "ADR-EMG-054. The cache lives under .engmod/cache/health, keyed by the sha256 of the file content, the language, the thresholds and scoringVersion; a changed key is a miss. Output is sorted, and a committed report holds no timestamps and no absolute paths. The cache key also holds the path, the engine name and version and a key-layout version. The cache is used by check and by scan (--no-cache turns it off), it is off by default when CI is set, and it is refused when files under .engmod are tracked by git (an unprotected cache entry could hide a finding). Target: a check of one changed file under 1 s when warm (measured 0.2 to 0.4 s in the dogfood report, in git at c0ee5a0:docs/code-health-dogfood.md).";
     }
 
     @EngineeringElement {
@@ -6197,7 +6215,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-225' {
         attribute 'text' : 'String' = "The engineering model go shall hold each new rule of its own at maturity warn for one minor release.";
-        attribute 'notes' : 'String' = "ADR-EMG-095, docs/rule-rollout.md. A requirement of this repository, not of the engine contract, so it is not published. The release convention: a new rule that can fire on an existing model enters engineRollouts at warn with since the next minor release; the release after promotes it to enforce-new, or to enforce for a core or gate code; a later release enforces it, removes it from the table and adds it to internal/validate/testdata/enforced-codes.txt. A rule that fires only on a field a model opts into needs no rollout (optInCodes). TestEngineRolloutsFollowTheReleaseConvention holds every row to off, warn or enforce-new, a since of the latest release in CHANGELOG.md or the next minor and no core or gate code at enforce-new; TestEveryNewRuleStartsInRollout holds every diagnostic code literal of the source to an enforced code, a rollout row or an opt-in code.";
+        attribute 'notes' : 'String' = "ADR-EMG-095; the convention is the doc comment of engineRollouts in internal/validate/rollout.go. A requirement of this repository, not of the engine contract, so it is not published. The release convention: a new rule that can fire on an existing model enters engineRollouts at warn with since the next minor release; the release after promotes it to enforce-new, or to enforce for a core or gate code; a later release enforces it, removes it from the table and adds it to internal/validate/testdata/enforced-codes.txt. A rule that fires only on a field a model opts into needs no rollout (optInCodes). TestEngineRolloutsFollowTheReleaseConvention holds every row to off, warn or enforce-new, a since of the latest release in CHANGELOG.md or the next minor and no core or gate code at enforce-new; TestEveryNewRuleStartsInRollout holds every diagnostic code literal of the source to an enforced code, a rollout row or an opt-in code.";
     }
 
     @EngineeringElement {
@@ -6620,7 +6638,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-276' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each requirement whose kind fields break a requirement kind rule.";
-        attribute 'notes' : 'String' = "ADR-EMG-275. requirement.kind_unknown (a kind none of the five), requirement.deadline_missing (bounded-response without deadline), requirement.deadline_invalid (a bound that is not positive, a unit that is not a catalog term, a clock that is not an Integer variable of a local machine), requirement.order_unresolved (until or after names no catalog or behavior event), requirement.foreach_unresolved (forEach names no catalog term), requirement.relational_evidence_missing (relational without evidence) and requirement.kind_mismatch_hint (no kind, and the text says always, never, shall not, eventually or within; an explicit kind, reaction included, answers it; retired and rejected requirements are not asked). Each is a warning of validate.Bundle with the tier row WWWEE and in rollout at warn since v0.16, so it is a warning at every tier until v0.17 promotes it or lifecycle.raise names it. Imported alias::REQ-* requirements and alias::ID references are not asked.";
+        attribute 'notes' : 'String' = "ADR-EMG-275. requirement.kind_unknown (a kind none of the five), requirement.deadline_missing (bounded-response without deadline), requirement.deadline_invalid (a bound that is not positive, a unit that is not a catalog term, a clock that is not an Integer variable of a local machine), requirement.order_unresolved (until or after names no catalog or behavior event), requirement.foreach_unresolved (forEach names no catalog term), requirement.relational_evidence_missing (relational without evidence) and requirement.kind_mismatch_hint (no kind, and the text says always, never, shall not, eventually or within; an explicit kind, reaction included, answers it; retired and rejected requirements are not asked). Each is a warning of validate.Bundle with the tier row WWWEE (the hint WWWWW); the rules were in rollout at warn in v0.16 and are at enforce-new since v0.17, so a finding is an error at product and operational unless a located POA&M defers entry defers it. Imported alias::REQ-* requirements and alias::ID references are not asked.";
     }
 
     @EngineeringElement {
@@ -6711,6 +6729,15 @@ package 'engineering-model-go' {
     requirement def 'REQ-EMG-291' {
         attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall generate a byte-identical Quint module for a model whose requirements use no requirement kind field.";
         attribute 'notes' : 'String' = "Issue #36. A requirement without kind is a reaction. kind reaction and evidence change no generated Quint; only another kind, forEach, deadline, until or after do. The golden module of the payments fixture is unchanged by the requirement kinds.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-292";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-292' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall generate the data model diagrams of the README, the data model reference from the canonical CUE schema and the engine reference from the engine code.";
+        attribute 'notes' : 'String' = "go run ./cmd/engdatamodel reads the record shapes of every document definition of the embedded CUE schema (internal/datamodel). A node is a record kind with its YAML list and ID prefix; a prefix is required when the schema id pattern enforces it. An edge is a reference field from the reference table, which says whether the validator resolves the field, it is a convention, or composition resolves it. Every shape is in exactly one family or is a detail or container of one; a new shape, a stale table entry or an unknown target fails the build with its path. The diagrams are written between markers in README.md, one block per picture, and the tables to docs/data-model.md. go run ./cmd/engreference writes docs/reference.md from the engine code (internal/reference): the described diagnostics of validate.RuleDocs with their tier row and remedy, the required switches, the tier policy, the rule rollout, the schema versions, every command of cmd/ with the text it prints for -h and the MCP tools; and docs/health-report.schema.json, the published copy of the schema internal/health embeds. docs/ holds only generated files.";
     }
 
     @EngineeringElement {

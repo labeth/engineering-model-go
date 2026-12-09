@@ -458,6 +458,7 @@ publications:
   - REQ-EMG-289
   - REQ-EMG-290
   - REQ-EMG-291
+  - REQ-EMG-292
   - REQ-EMG-293
   - REQ-EMG-294
   - REQ-EMG-295
@@ -499,7 +500,7 @@ lifecycle:
   tierDecision: DEC-TIER-OPERATIONAL
 requirementLinks: strict
 health:
-  policyDecision: DEC-HEALTH-HUMAN-REVIEW-2026-12-07
+  policyDecision: DEC-HEALTH-HUMAN-REVIEW-2026-12-08
   exclude:
   - generated/**
   - internal/model/sysml_metamodel_generated.go

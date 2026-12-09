@@ -22,7 +22,7 @@ requirements:
   - id: REQ-EMG-003
     status: implemented
     text: While model is valid, when generation run is requested, the engineering model go shall produce AsciiDoc architecture publication output without whitespace-only lines.
-    notes: Human-readable architecture output remains required and shall be clean for version control and downstream processing.
+    notes: 'Human-readable architecture output remains required and shall be clean for version control and downstream processing. engdoc and the other generators that take an output file (engtrace, engnaf, engoscal, engsysml, engstruct, engdragon, englobster) create the directories above it (cliflags.WriteOutputFile), so --out generated/ARCHITECTURE.adoc works in a fresh checkout.'
     appliesTo:
       - FU-ASCIIDOC-GENERATOR
       - FU-VIEW-PROJECTION
@@ -64,7 +64,7 @@ requirements:
   - id: REQ-EMG-007
     status: implemented
     text: While mcp server is enabled, when mcp tool call is received and catalog references resolve successfully, the engineering model go shall return mcp tool result with schema version and structured error fields.
-    notes: MCP response contract stability requirement.
+    notes: 'MCP response contract stability requirement. engmcp reads newline-delimited JSON-RPC (the MCP stdio transport) and Content-Length framed messages and answers each in its own framing, with the same 8 MiB limit; an initialize request without initializationOptions.modelPath loads engmod.yml of the working directory when it is a regular file (Server.SetDefaultModelPath), and an explicit modelPath wins.'
     appliesTo:
       - FU-MCP-SERVER
     realizes: [CAP-EMG-MCP-INTEGRATION]
@@ -462,7 +462,7 @@ requirements:
   - id: REQ-EMG-046
     status: implemented
     text: While ci validation mode is active, when generation run is requested, the engineering model go shall reject model input that violates the schema version 2 manifest or any referenced domain document contract before artifact generated event is raised.
-    notes: Missing documents, unsupported versions, unknown fields, duplicate concepts, invalid document-control values, incomplete derived requirement rationale, unresolved document content selections, unresolved local or qualified references, dependency publication violations, and cross-domain ownership violations are blocking.
+    notes: 'Missing documents, unsupported versions, unknown fields, duplicate concepts, invalid document-control values, incomplete derived requirement rationale, unresolved document content selections, unresolved local or qualified references, dependency publication violations, and cross-domain ownership violations are blocking. A CUE schema error inside a list item with an id is summarized first with the file and line, the item path and id and the field (required field edition is missing, field colour is not allowed, one line for a value no branch of an enumeration allows); the load stays strict, since a document that does not decode has no runtime representation to report findings on.'
     appliesTo:
       - FU-MODEL-LOADER
       - FU-VALIDATION-ENGINE
@@ -1595,7 +1595,7 @@ requirements:
   - id: REQ-EMG-156
     status: implemented
     text: When generation run is requested, the engineering model go shall classify each code health finding against a base revision of the working tree.
-    notes: 'ADR-EMG-053. Findings are keyed by (path, qualified name, code). The base file is read with git show as raw bytes, never a checkout; renames come from git diff -M --name-status, and a renamed function with the same body hash is not new. New means absent at base; worsened means the metric grew past a higher severity or by at least 20 percent; otherwise existing. Existing debt never fails enghealth check (enghealth scan --fail-on-error does fail on an error finding that is neither waived nor baselined). In an empty repository (no base commit) every finding is new and the check warns. In a shallow clone whose base revision is missing the check fails with a setup error (exit 2), because a silent pass would hide regressions.'
+    notes: 'ADR-EMG-053. Findings are keyed by (path, qualified name, code). The base file is read with git show as raw bytes, never a checkout; renames come from git diff -M --name-status, and a renamed function with the same body hash is not new. New means absent at base; worsened means the metric grew past a higher severity or by at least 20 percent; otherwise existing. Existing debt never fails enghealth check (enghealth scan --fail-on-error does fail on an error finding that is neither waived nor baselined). In an empty repository (no base commit) every finding is new and the check warns. In a shallow clone whose base revision is missing the check fails with a setup error (exit 2), because a silent pass would hide regressions. git runs with an allow-listed environment (PATH, HOME, LANG, LC_ALL, TMPDIR and GIT_CEILING_DIRECTORIES, which only stops the repository search above the directories it lists) and the user and system configuration off.'
     verificationMethods: [test]
     verificationCriteria: When a function gains a decision point crossing from warn to high, then it is worsened; when a function with a warn smell grows by less than 20 percent and stays warn, then it is existing and does not fail the check; a function renamed with an unchanged body is not new; in a repository with no commit every finding is new and a warning is printed; in a shallow clone without the base commit the check exits 2 with a message naming the base revision.
     appliesTo:
@@ -1628,7 +1628,7 @@ requirements:
   - id: REQ-EMG-159
     status: implemented
     text: When generation run is requested, the engineering model go shall cache the code health result of each file by content hash and produce deterministic output.
-    notes: 'ADR-EMG-054. The cache lives under .engmod/cache/health, keyed by the sha256 of the file content, the language, the thresholds and scoringVersion; a changed key is a miss. Output is sorted, and a committed report holds no timestamps and no absolute paths. The cache key also holds the path, the engine name and version and a key-layout version. The cache is used by check and by scan (--no-cache turns it off), it is off by default when CI is set, and it is refused when files under .engmod are tracked by git (an unprotected cache entry could hide a finding). Target: a check of one changed file under 1 s when warm (measured 0.2 to 0.4 s in docs/code-health-dogfood.md).'
+    notes: 'ADR-EMG-054. The cache lives under .engmod/cache/health, keyed by the sha256 of the file content, the language, the thresholds and scoringVersion; a changed key is a miss. Output is sorted, and a committed report holds no timestamps and no absolute paths. The cache key also holds the path, the engine name and version and a key-layout version. The cache is used by check and by scan (--no-cache turns it off), it is off by default when CI is set, and it is refused when files under .engmod are tracked by git (an unprotected cache entry could hide a finding). Target: a check of one changed file under 1 s when warm (measured 0.2 to 0.4 s in the dogfood report, in git at c0ee5a0:docs/code-health-dogfood.md).'
     verificationMethods: [test]
     verificationCriteria: When a scan runs twice on unchanged files, then the second run reads every file result from the cache and the two reports are byte-identical, and with CI set or a tracked .engmod the cache is not used; when a file or a threshold changes, then only the affected entries are recomputed; the report holds no timestamp and no absolute path and lists files, functions and findings in sorted order.
     appliesTo:
@@ -2327,7 +2327,7 @@ requirements:
   - id: REQ-EMG-225
     status: implemented
     text: The engineering model go shall hold each new rule of its own at maturity warn for one minor release.
-    notes: 'ADR-EMG-095, docs/rule-rollout.md. A requirement of this repository, not of the engine contract, so it is not published. The release convention: a new rule that can fire on an existing model enters engineRollouts at warn with since the next minor release; the release after promotes it to enforce-new, or to enforce for a core or gate code; a later release enforces it, removes it from the table and adds it to internal/validate/testdata/enforced-codes.txt. A rule that fires only on a field a model opts into needs no rollout (optInCodes). TestEngineRolloutsFollowTheReleaseConvention holds every row to off, warn or enforce-new, a since of the latest release in CHANGELOG.md or the next minor and no core or gate code at enforce-new; TestEveryNewRuleStartsInRollout holds every diagnostic code literal of the source to an enforced code, a rollout row or an opt-in code.'
+    notes: 'ADR-EMG-095; the convention is the doc comment of engineRollouts in internal/validate/rollout.go. A requirement of this repository, not of the engine contract, so it is not published. The release convention: a new rule that can fire on an existing model enters engineRollouts at warn with since the next minor release; the release after promotes it to enforce-new, or to enforce for a core or gate code; a later release enforces it, removes it from the table and adds it to internal/validate/testdata/enforced-codes.txt. A rule that fires only on a field a model opts into needs no rollout (optInCodes). TestEngineRolloutsFollowTheReleaseConvention holds every row to off, warn or enforce-new, a since of the latest release in CHANGELOG.md or the next minor and no core or gate code at enforce-new; TestEveryNewRuleStartsInRollout holds every diagnostic code literal of the source to an enforced code, a rollout row or an opt-in code.'
     verificationMethods: [test]
     verificationCriteria: 'When the latest release in CHANGELOG.md is v0.12.0, then every row of engineRollouts has since v0.12 or v0.13 and a maturity of off, warn or enforce-new, a row with since v0.11 is rejected, and every code the engine source emits is in testdata/enforced-codes.txt, in engineRollouts or in optInCodes; removing the lifecycle.poam_defers_undated row fails the build.'
     appliesTo:
@@ -2420,7 +2420,7 @@ requirements:
       - FU-MODEL-LOADER
       - FU-CLI-ORCHESTRATION
     derived: true
-    derivedRationale: 'Owner decision, 2026-11-27: no backwards compatibility (docs/no-backwards-compatibility-plan.md, ADR-EMG-063).'
+    derivedRationale: 'Owner decision, 2026-11-27: no backwards compatibility (ADR-EMG-063).'
   - id: REQ-EMG-238
     status: implemented
     text: When model check is requested, the engineering model go shall report each accepted risk or threat scenario whose acceptance record has no independence.
@@ -2850,9 +2850,9 @@ requirements:
   - id: REQ-EMG-276
     status: implemented
     text: When model check is requested, the engineering model go shall report each requirement whose kind fields break a requirement kind rule.
-    notes: 'ADR-EMG-275. requirement.kind_unknown (a kind none of the five), requirement.deadline_missing (bounded-response without deadline), requirement.deadline_invalid (a bound that is not positive, a unit that is not a catalog term, a clock that is not an Integer variable of a local machine), requirement.order_unresolved (until or after names no catalog or behavior event), requirement.foreach_unresolved (forEach names no catalog term), requirement.relational_evidence_missing (relational without evidence) and requirement.kind_mismatch_hint (no kind, and the text says always, never, shall not, eventually or within; an explicit kind, reaction included, answers it; retired and rejected requirements are not asked). Each is a warning of validate.Bundle with the tier row WWWEE and in rollout at warn since v0.16, so it is a warning at every tier until v0.17 promotes it or lifecycle.raise names it. Imported alias::REQ-* requirements and alias::ID references are not asked.'
+    notes: 'ADR-EMG-275. requirement.kind_unknown (a kind none of the five), requirement.deadline_missing (bounded-response without deadline), requirement.deadline_invalid (a bound that is not positive, a unit that is not a catalog term, a clock that is not an Integer variable of a local machine), requirement.order_unresolved (until or after names no catalog or behavior event), requirement.foreach_unresolved (forEach names no catalog term), requirement.relational_evidence_missing (relational without evidence) and requirement.kind_mismatch_hint (no kind, and the text says always, never, shall not, eventually or within; an explicit kind, reaction included, answers it; retired and rejected requirements are not asked). Each is a warning of validate.Bundle with the tier row WWWEE (the hint WWWWW); the rules were in rollout at warn in v0.16 and are at enforce-new since v0.17, so a finding is an error at product and operational unless a located POA&M defers entry defers it. Imported alias::REQ-* requirements and alias::ID references are not asked.'
     verificationMethods: [test]
-    verificationCriteria: 'When a model has a requirement with kind temporal, a bounded-response requirement without deadline, one with deadline bound 0, unit TERM-NONE and clock SM-AUDIO.busy, one with until EVT-NONE, one with forEach TERM-NONE, a relational one without evidence and one without kind whose text says never, then requirement.kind_unknown, requirement.deadline_missing, requirement.deadline_invalid at the bound, the unit and the clock, requirement.order_unresolved, requirement.foreach_unresolved, requirement.relational_evidence_missing and requirement.kind_mismatch_hint are reported as warnings, and nothing for a valid bounded response, a never text with kind reaction or a relational requirement with evidence; each code has the tier row warning, warning, warning, error, error, is a warning at maturity warn at mvp, product and operational, and an error once lifecycle.raise names it.'
+    verificationCriteria: 'When a model has a requirement with kind temporal, a bounded-response requirement without deadline, one with deadline bound 0, unit TERM-NONE and clock SM-AUDIO.busy, one with until EVT-NONE, one with forEach TERM-NONE, a relational one without evidence and one without kind whose text says never, then requirement.kind_unknown, requirement.deadline_missing, requirement.deadline_invalid at the bound, the unit and the clock, requirement.order_unresolved, requirement.foreach_unresolved, requirement.relational_evidence_missing and requirement.kind_mismatch_hint are reported as warnings, and nothing for a valid bounded response, a never text with kind reaction or a relational requirement with evidence; each code but the hint has the tier row warning, warning, warning, error, error and the hint a warning at every tier; at maturity enforce-new each is a warning at mvp and has its row severity at product and operational, and a located defers entry of an open POA&M item of the tier defers a finding to a warning.'
     appliesTo:
       - FU-VALIDATION-ENGINE
       - EVT-MODEL-CHECK-REQUESTED
@@ -2906,6 +2906,7 @@ requirements:
   - id: REQ-EMG-286
     status: implemented
     text: 'When generation run is requested, the engineering model go shall check that the response of a bounded-response requirement comes within the bound of its deadline clock.'
+    kind: reaction
     notes: 'Issue #36. The clock is the machine variable deadline.clock names, resolved like model.ResolveMachineVariable (MACHINE-ID.variable or a bare name): an Integer variable of the machine is used as it is (a step advances the deadline by its increase, a decrease is no tick); a variable of another machine is the error quint.clock_elsewhere; a clock no machine declares adds the step counter v_<clock> to the machine (requirement.deadline_invalid warns about it), counted up to one more than the largest bound so the state space stays finite. The monitor dl_<requirement> holds the clock ticks since the obligation opened, -1 when none is open, and stops one past the bound. A transition on an event the requirement''s appliesTo names is a trigger and opens the obligation at 0 (without such an event the obligation opens with the scope: in the initial state or on the after event); entering a linked state or taking a linked non-trigger transition is the response and closes it, and so does the until event. A trigger is never its own response. The check val deadline_<requirement> = dl_<requirement> <= bound is in File.Invariants with kind deadline, so run and verify mode check it and its result is formal evidence for the requirement. A missing deadline (quint.deadline_missing), a bound that is not a whole number from 1 (quint.invalid_deadline), a clock that is not an Integer variable (quint.type_mismatch) and a requirement with no response in its machine (quint.response_missing) are errors.'
     verificationMethods: [test]
     verificationCriteria: 'When the kinds fixture is generated, then the module declares var v_cycles and var dl_req_fw_002, TR-FW-001 opens the monitor at 0, TR-FW-002 sets it to -1 and val deadline_req_fw_002 = dl_req_fw_002 <= 2 is a deadline check for REQ-FW-002; with an authored clock the monitor advances by its increase; a missing deadline, a bound of 1.5 or no response is an error; with a transition that drops the block the real quint verify finds a counterexample of four steps starting TR-FW-001, TR-FW-006.'
@@ -2969,6 +2970,17 @@ requirements:
       - EVT-GENERATION-RUN-REQUESTED
       - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
     realizes: [CAP-EMG-FORMAL-BEHAVIOR]
+  - id: REQ-EMG-292
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall generate the data model diagrams of the README, the data model reference from the canonical CUE schema and the engine reference from the engine code.'
+    notes: 'go run ./cmd/engdatamodel reads the record shapes of every document definition of the embedded CUE schema (internal/datamodel). A node is a record kind with its YAML list and ID prefix; a prefix is required when the schema id pattern enforces it. An edge is a reference field from the reference table, which says whether the validator resolves the field, it is a convention, or composition resolves it. Every shape is in exactly one family or is a detail or container of one; a new shape, a stale table entry or an unknown target fails the build with its path. The diagrams are written between markers in README.md, one block per picture, and the tables to docs/data-model.md. go run ./cmd/engreference writes docs/reference.md from the engine code (internal/reference): the described diagnostics of validate.RuleDocs with their tier row and remedy, the required switches, the tier policy, the rule rollout, the schema versions, every command of cmd/ with the text it prints for -h and the MCP tools; and docs/health-report.schema.json, the published copy of the schema internal/health embeds. docs/ holds only generated files.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the internal/datamodel tests run, then every schema shape is classified, every requirement kind is described, the README blocks and docs/data-model.md equal a fresh generation, and writing an unknown ID into each checked reference field of a fixture model gives a finding that reports it while each convention field gives none; when the internal/reference tests run, then the rule table sections of docs/reference.md and docs/health-report.schema.json equal a fresh generation, and engreference -check fails on a stale page; and when the root tests run, then every file in docs/ is one a generator writes and carries its generated-file header.'
+    appliesTo:
+      - FU-ASCIIDOC-GENERATOR
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-PUBLICATION]
   - id: REQ-EMG-293
     status: implemented
     text: 'When model check is requested, the engineering model go shall load the optional strategy documents of each module.'

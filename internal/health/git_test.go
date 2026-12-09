@@ -7,20 +7,23 @@ import (
 	"reflect"
 	"strings"
 	"testing"
+
+	"github.com/labeth/engineering-model-go/internal/testutil"
 )
 
-// The git child gets the allow-listed variables, GIT_OPTIONAL_LOCKS and the
-// switches that turn the user and system configuration off; tokens and GIT_*
-// overrides of the caller never reach it.
+// The git child gets the allow-listed variables (GIT_CEILING_DIRECTORIES, which
+// only narrows the repository search, included), GIT_OPTIONAL_LOCKS and the
+// switches that turn the user and system configuration off; tokens and other
+// GIT_* overrides of the caller never reach it.
 // Mutation: passing os.Environ() through fails this test.
 //
 // TRLC-LINKS: REQ-EMG-156
 func TestGitEnvIsAllowListed(t *testing.T) {
 	got := gitEnv([]string{
-		"PATH=/bin", "HOME=/h", "LANG=C", "LC_ALL=C", "TMPDIR=/t",
+		"PATH=/bin", "HOME=/h", "LANG=C", "LC_ALL=C", "TMPDIR=/t", "GIT_CEILING_DIRECTORIES=/c",
 		"GITHUB_TOKEN=secret", "GIT_DIR=/elsewhere", "GIT_CONFIG_GLOBAL=/x", "SSH_AUTH_SOCK=/s",
 	})
-	want := []string{"PATH=/bin", "HOME=/h", "LANG=C", "LC_ALL=C", "TMPDIR=/t", "GIT_OPTIONAL_LOCKS=0", "GIT_CONFIG_GLOBAL=/dev/null", "GIT_CONFIG_NOSYSTEM=1"}
+	want := []string{"PATH=/bin", "HOME=/h", "LANG=C", "LC_ALL=C", "TMPDIR=/t", "GIT_CEILING_DIRECTORIES=/c", "GIT_OPTIONAL_LOCKS=0", "GIT_CONFIG_GLOBAL=/dev/null", "GIT_CONFIG_NOSYSTEM=1"}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("env = %v, want %v", got, want)
 	}
@@ -228,7 +231,9 @@ func TestHasCommitsAndEmptyListing(t *testing.T) {
 	mustEqual(t, [2]any{has, err}, [2]any{true, nil})
 	sha, err := repo.Resolve("HEAD")
 	mustEqual(t, [2]any{len(sha), err}, [2]any{40, nil})
-	_, err = NewGitRepo(t.TempDir()).HasCommits()
+	plain := t.TempDir()
+	testutil.NoGitAbove(t, plain)
+	_, err = NewGitRepo(plain).HasCommits()
 	wantEqual(t, err != nil, true) // outside a repository
 }
 
@@ -371,7 +376,9 @@ func TestTrackedFiles(t *testing.T) {
 	got, err = r.Repo().TrackedFiles(".engmod")
 	mustEqual(t, err, nil)
 	wantDeepEqual(t, got, []string{".engmod/cache/health/x.json"})
-	_, err = NewGitRepo(t.TempDir()).TrackedFiles(".engmod")
+	plain := t.TempDir()
+	testutil.NoGitAbove(t, plain)
+	_, err = NewGitRepo(plain).TrackedFiles(".engmod")
 	wantErrorIs(t, err, ErrNotInWorkTree)
 	_, err = r.Repo().TrackedFiles("../x")
 	wantErrorIs(t, err, ErrInvalidPath)

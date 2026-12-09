@@ -64,6 +64,8 @@ goals:
   kind: outcome
   drives: [{to: MSN-ATLAS, strength: 3}]
   motivatedBy: [SN-ATLAS-REMOTE-UPDATE]
+  measuredBy:
+  - {measure: MEAS-ATLAS-SIGNED-SHARE, op: ">=", threshold: 95, unit: percent, due: 2027-12}
   infoClass: {level: internal}
   status: approved
 objectives:
@@ -82,5 +84,20 @@ keyResults:
   of: OBJ-ATLAS-FIELD-UPDATES
   baseline: {value: 4, when: 2026-12, evidence: EVD-ATLAS-PANEL-NOTES}
   target: {measure: MEAS-ATLAS-SITE-VISITS, op: "<=", threshold: 2, due: 2027-12}
+  infoClass: {level: internal}
+  status: approved
+increments:
+- id: CINC-ATLAS-SENSOR-SIGNING
+  title: Audit trail of the sensor updates
+  capability: portfolio::CAP-ATLAS-PORTFOLIO
+  phase: CPH-ATLAS-2027
+  gap: GAP-ATLAS-UPDATE-AUDIT
+  infoClass: {level: internal}
+  status: proposed
+phases:
+- id: CPH-ATLAS-2027
+  title: Signed and audited updates
+  from: 2027-01
+  to: 2027-12
   infoClass: {level: internal}
   status: approved

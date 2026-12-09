@@ -22,6 +22,15 @@ var strategyRemedies = map[string]string{
 	"strategy.link_review_unrecorded": "record who accepted the link and when (reviewedBy: an actor of this model, reviewedOn: YYYY-MM-DD), or set status claimed",
 	"statement.verb_first":            "start the statement (the title of an initiative, bet, work package or hand-off) with the verb of what is done, read as \"child in order to parent\"",
 	"coherence.means_end":             "let each goal or objective drive a broader record (objective to goal, goal to mission or vision) that says something else; swap a reversed pair and merge a tautology",
+	"model.prefix_reserved":           "rename the ID with a prefix of its own kind; the prefix registry (engmod authoring contract, stableIdentifiers.registry) lists the prefixes the strategy documents own",
+}
+
+// StrategyRemedy returns the remedy of a strategy rule code (ADR-EMG-293),
+// or "" for any other code: the remedy the generated reference shows.
+// TRLC-LINKS: REQ-EMG-294, REQ-EMG-296
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func StrategyRemedy(code string) string {
+	return strategyRemedies[code]
 }
 
 // checkTraceLinks checks the type, pin and review of every trace link.
@@ -253,7 +262,7 @@ func prefixFinding(document, id string) (Diagnostic, bool) {
 	}
 	return Diagnostic{Code: "model.prefix_reserved", Severity: SeverityError, Path: document + "[" + id + "]",
 		Message: fmt.Sprintf("%s in documents.%s: the prefix %s %s", id, document, rule.Prefix, where),
-		Remedy:  "rename the ID with a prefix of its own kind; the prefix registry (engmod authoring contract, stableIdentifiers.registry) lists the prefixes the strategy documents own"}, true
+		Remedy:  strategyRemedies["model.prefix_reserved"]}, true
 }
 
 // sortedSetKeys are the keys of a map, sorted.

@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	engmodel "github.com/labeth/engineering-model-go"
+	"github.com/labeth/engineering-model-go/internal/cliflags"
 )
 
 // checkArgs are the parsed arguments of enghealth check.
@@ -17,6 +18,41 @@ type checkArgs struct {
 	format  string
 	out     string
 }
+
+// checkSynopsis is the command line of enghealth check.
+const checkSynopsis = "enghealth check --model <engmod.yml> [--base REV | base...head] [--head REV] [--tier t] [--format text|json|sarif] [--out file] [--cache] [--no-cache] [paths...]"
+
+// checkGuide says what enghealth check compares and when it fails.
+const checkGuide = `enghealth check compares the changed source files with a base revision and
+fails only on a regression (ADR-EMG-053, ADR-EMG-059): a new or worsened
+finding of severity high. A finding is worsened when its severity rose or its
+metric grew by at least 20 percent; a renamed or moved function with the same
+body is not new, and a waived finding is never a regression. The comparison is
+with the merge base of --base and the head, as git diff base...head does; the
+base file is read with git show and nothing is checked out. The check also
+fails on a changed file below the floor of 10.0 that no baseline entry covers,
+on a changed file that was skipped or gained syntax errors, and on a policy
+weakening without a recorded policyDecision, where those codes are errors.
+
+  enghealth check --model engmod.yml                        # uncommitted work against HEAD
+  enghealth check --model engmod.yml --base origin/main     # the work tree against a branch
+  enghealth check --model engmod.yml --base origin/main...HEAD --format sarif --out regressions.sarif
+  enghealth check --model engmod.yml --base v1.2.0 --head HEAD~1 --tier product internal/health
+
+health.regression is a warning below product and an error from product (from
+mvp with the safety bundle). Each blocking regression is printed as
+  file:line function: code (new|worsened) metric before -> metric after
+json is the delta report engmod-health-delta/1; sarif has the regressions as
+results. The limits, excludes, waivers and the result cache are those of scan.
+
+Exit codes: 0 no regression, or only warnings at the tier; 1 a regression, a
+skipped or newly broken changed file, a file below the floor or an unrecorded
+policy weakening that is an error at the tier; 2 a setup error, never a pass
+(the model does not load, a bad flag, tier, path or revision, no git work
+tree, a base the clone lacks: fetch more history, for example fetch-depth: 0
+in CI). The rules are the package documentation of internal/health
+(go doc ./internal/health).
+`
 
 // parseCheckArgs parses the flags of enghealth check. The exit code is -1
 // when the arguments are fine and the check should run.
@@ -34,10 +70,7 @@ func parseCheckArgs(args []string, stderr io.Writer) (checkArgs, int) {
 	flags.StringVar(&a.out, "out", "", "write the output to this file instead of stdout")
 	flags.BoolVar(&a.options.NoCache, "no-cache", false, "do not read or write the result cache under .engmod/cache/health")
 	flags.BoolVar(&a.options.UseCache, "cache", false, "use the result cache although CI is set (it is off in CI by default)")
-	flags.Usage = func() {
-		fmt.Fprintln(stderr, "usage: enghealth check --model <engmod.yml> [--base REV | base...head] [--head REV] [--tier t] [--format text|json|sarif] [--out file] [--cache] [--no-cache] [paths...]")
-		flags.PrintDefaults()
-	}
+	flags.Usage = cliflags.Usage(flags, checkSynopsis, checkGuide)
 	if err := flags.Parse(args); err != nil {
 		if errors.Is(err, flag.ErrHelp) {
 			return a, exitOK
