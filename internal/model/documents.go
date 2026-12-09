@@ -72,15 +72,17 @@ var systemDocumentKinds = map[string]bool{"requirements": true, "architecture": 
 // TRLC-LINKS: REQ-EMG-263, REQ-EMG-293, REQ-EMG-302
 // ENGMODEL-LINKS: FU-MODEL-LOADER
 func DocumentRequired(moduleKind, kind string) bool {
-	switch strings.TrimSpace(moduleKind) {
-	case ModuleKindProcess:
-		return kind == "catalog" || kind == "decisions" || kind == "process"
-	case ModuleKindStrategy:
-		return kind == "catalog" || kind == "decisions" || kind == "strategy"
-	case ModuleKindLibrary:
-		return kind == "catalog" || kind == "decisions"
+	if required, ok := requiredDocumentsByKind[strings.TrimSpace(moduleKind)]; ok {
+		return kind == "catalog" || kind == "decisions" || kind == required
 	}
 	return !optionalDocumentKinds[kind]
+}
+
+// requiredDocumentsByKind is the document, besides the catalog and the
+// decisions, that a module kind without system documents requires ("" for
+// a library, which requires only those two).
+var requiredDocumentsByKind = map[string]string{
+	ModuleKindProcess: "process", ModuleKindStrategy: "strategy", ModuleKindLibrary: "",
 }
 
 // IsSystemDocumentKind reports whether kind is one of the six documents

@@ -39,26 +39,32 @@ func SupersedeDiagnostics(b model.Bundle) []Diagnostic {
 	for _, d := range b.Decisions.Decisions {
 		byID[strings.TrimSpace(d.ID)] = d
 	}
-	var s diagSink
+	c := supersedeChecker{byID: byID}
 	for i, d := range b.Decisions.Decisions {
-		checkSupersede(&s, indexedPath("decisions", i), d, byID)
+		c.check(indexedPath("decisions", i), d)
 	}
-	for i := range s.diags {
-		s.diags[i].Remedy = supersedeRemedies[s.diags[i].Code]
+	for i := range c.diags {
+		c.diags[i].Remedy = supersedeRemedies[c.diags[i].Code]
 	}
-	return s.diags
+	return c.diags
 }
 
-// checkSupersede judges the successor of one decision.
+// supersedeChecker holds the decisions of a model by ID and the findings.
+type supersedeChecker struct {
+	diagSink
+	byID map[string]model.Decision
+}
+
+// check judges the successor of one decision.
 // TRLC-LINKS: REQ-EMG-309
-func checkSupersede(s *diagSink, path string, d model.Decision, byID map[string]model.Decision) {
+func (s *supersedeChecker) check(path string, d model.Decision) {
 	next := strings.TrimSpace(d.SupersededBy)
 	switch {
 	case next == "" && strings.TrimSpace(d.Status) == "superseded":
 		s.fail(codeSupersededByMissing, path, fmt.Sprintf("decision %s is superseded but names no supersededBy", d.ID))
 	case next == "", strings.Contains(next, "::"):
 	default:
-		successor, ok := byID[next]
+		successor, ok := s.byID[next]
 		if !ok {
 			s.fail(codeSupersedeUnlinked, path+".supersededBy", fmt.Sprintf("decision %s supersededBy %s names no decision of this model", d.ID, next))
 		} else if !containsTrimmed(successor.Supersedes, strings.TrimSpace(d.ID)) {

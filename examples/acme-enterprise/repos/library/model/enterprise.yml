@@ -4,7 +4,7 @@ capabilityMaps:
   infoClass: {level: internal}
   title: Acme operations capability map
   category: core
-  owner: ROLE-ACME-CTO
+  owner: roles::ROLE-ACME-CTO
   status: approved
 businessCapabilities:
 - id: BCAP-ACME-PRODUCT-DEVELOPMENT
@@ -13,7 +13,7 @@ businessCapabilities:
   statement: Turn a product idea into a product that customers can buy and use.
   map: BCM-ACME-OPERATIONS
   level: 1
-  owner: ROLE-ACME-CTO
+  owner: roles::ROLE-ACME-CTO
   capabilityType: core
   operatingModel: federated
   status: approved
@@ -24,7 +24,7 @@ businessCapabilities:
   map: BCM-ACME-OPERATIONS
   level: 2
   parent: BCAP-ACME-PRODUCT-DEVELOPMENT
-  owner: ROLE-ACME-HEAD-OF-ENGINEERING
+  owner: roles::ROLE-ACME-HEAD-OF-ENGINEERING
   collaborators: [ORG-ACME-ENGINEERING]
   extRef: {system: acme-ea, kind: capability, ref: product-development/software-delivery, version: "2026.12"}
   status: approved
@@ -41,24 +41,24 @@ valueStreams:
   infoClass: {level: internal}
   title: Deliver a change
   statement: A customer receives a change they asked for, reviewed and released.
-  owner: ROLE-ACME-HEAD-OF-ENGINEERING
+  owner: roles::ROLE-ACME-HEAD-OF-ENGINEERING
   status: approved
   stages:
   - id: PLAN
     title: Plan the change
     enabledBy: [BCAP-ACME-SOFTWARE-DELIVERY]
-    exit: The change is agreed and sized.
+    exit: [The change is agreed., The change is sized.]
   - id: RELEASE
     title: Release the change
     enabledBy: [BCAP-ACME-RELEASE-MANAGEMENT]
-    entry: The change is reviewed.
-    value: The customer can use the change.
+    entry: [The change is reviewed.]
+    value: [The customer can use the change.]
 dataDomains:
 - id: DD-ACME-PRODUCT-DATA
   infoClass: {level: internal}
   title: Product data
   statement: What Acme knows about the products it builds - their versions, releases and changes.
-  owner: ROLE-ACME-HEAD-OF-ENGINEERING
+  owner: roles::ROLE-ACME-HEAD-OF-ENGINEERING
 orgUnits:
 - id: ORG-ACME
   infoClass: {level: internal}

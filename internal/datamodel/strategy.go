@@ -155,6 +155,9 @@ func strategyRefs() []refSpec {
 	var out []refSpec
 	for _, r := range strategyRecords {
 		out = append(out, strategyCoreRefs(r)...)
+		if r.Core {
+			out = append(out, ownerRef(r.Key+".owner"))
+		}
 	}
 	return append(out, strategyKindRefs...)
 }
@@ -199,11 +202,12 @@ var strategyKindRefs = []refSpec{
 	// Vision, mission and the strategy kernel.
 	ref(kMSN+".serves", Checked, kVIS),
 	ref(kMSN+".pillars[].choice", Checked, kCH),
-	ref(kDIAG+".motivatedBy", Checked, kSN, kGAP, kTRD, kEVD, kSIG, kSCN, kDIAG),
+	ref(kDIAG+".motivatedBy", Checked, kSN, kGAP, kTRD, kEVD, kSIG, kSCN, kDIAG, kOBL),
 	ref(kGPOL+".addresses", Checked, kDIAG),
 	ref(kGPOL+".serves", Checked, kMSN, kVIS),
 	ref(kASMT+".about", Checked, kOPT, kCAP, AnyElement),
 	ref(kSTRAT+".serves", Checked, kSTRAT, kMSN, kVIS, kGOAL),
+	ref(kOPT+".about", Checked, AnyElement),
 	ref(kSTRAT+".diagnosis", Checked, kDIAG),
 	ref(kSTRAT+".policy", Checked, kGPOL),
 	ref(kSTRAT+".choices", Checked, kCH, kOPT),
@@ -213,10 +217,12 @@ var strategyKindRefs = []refSpec{
 	// Goals, key results and the capability phasing.
 	ref(kGOAL+".drives[].to", Checked, kVIS, kMSN, kGOAL, kSOBJ),
 	ref(kGOAL+".refines", Checked, kGOAL),
-	ref(kGOAL+".motivatedBy", Checked, kSN, kGAP, kTRD, kEVD, kSIG, kSCN, kDIAG),
+	ref(kGOAL+".motivatedBy", Checked, kSN, kGAP, kTRD, kEVD, kSIG, kSCN, kDIAG, kOBL),
+	ref(kGOAL+".dependsOn", Checked, kCAP, kBCAP),
+	ref(kGOAL+".realizedBy", Checked, kPOL),
 	ref(kGOAL+".measuredBy[].measure", Checked, kMEAS),
 	ref(kSOBJ+".drives[].to", Checked, kVIS, kMSN, kGOAL, kSOBJ),
-	ref(kSOBJ+".motivatedBy", Checked, kSN, kGAP, kTRD, kEVD, kSIG, kSCN, kDIAG),
+	ref(kSOBJ+".motivatedBy", Checked, kSN, kGAP, kTRD, kEVD, kSIG, kSCN, kDIAG, kOBL),
 	ref(kSOBJ+".targets[].capability", Checked, kCAP, kBCAP),
 	ref(kKR+".of", Checked, kGOAL, kSOBJ, kBET),
 	ref(kKR+".target.measure", Checked, kMEAS),
@@ -258,11 +264,5 @@ var strategyKindRefs = []refSpec{
 // an ID but that no rule resolves.
 // TRLC-LINKS: REQ-EMG-292, REQ-EMG-293
 func strategyNotReferences() map[string]string {
-	out := map[string]string{}
-	for _, r := range strategyRecords {
-		if r.Core {
-			out[r.Key+".owner"] = "free text that names who owns the record: a person, a team or an actor ID; no rule resolves it"
-		}
-	}
-	return out
+	return map[string]string{}
 }

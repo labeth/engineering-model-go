@@ -32,5 +32,5 @@ decisions:
   consequences:
   - A change waits at most one week for its release.
   authority:
-    level: lib::DRL-ACME-TEAM
-    decider: lib::ROLE-ACME-TEAM-LEAD
+    level: roles::DRL-ACME-TEAM
+    decider: roles::ROLE-ACME-TEAM-LEAD

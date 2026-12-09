@@ -219,8 +219,8 @@ func prefixFindingCodes(document, id string) bool {
 // TRLC-LINKS: REQ-EMG-295
 func TestStrategyImportDiagnostics(t *testing.T) {
 	b := strategyBundle(t)
-	known := map[string]bool{"CAP-ATLAS-PORTFOLIO": true, "CAP-AEGIS-MISSION": true, "CAP-ORION-MISSION": true}
-	visible := map[string]bool{"CAP-ATLAS-PORTFOLIO": true, "CAP-AEGIS-MISSION": true}
+	known := map[string]bool{"CAP-ATLAS-PORTFOLIO": true, "CAP-AEGIS-MISSION": true, "CAP-ORION-MISSION": true, "ACT-PORT-EXECUTIVE": true}
+	visible := map[string]bool{"CAP-ATLAS-PORTFOLIO": true, "CAP-AEGIS-MISSION": true, "ACT-PORT-EXECUTIVE": true}
 	imp := StrategyImport{Known: func(id string) bool { return known[id] }, Visible: func(id string) bool { return visible[id] }}
 	imports := map[string]StrategyImport{"portfolio": imp, "aegis": imp, "orion": imp}
 	codes := map[string]int{}

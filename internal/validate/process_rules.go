@@ -271,7 +271,7 @@ func (c *processChecker) checkConfirmation(path string, m model.StandardMapping,
 	if kind, ok := c.roleKind(r.By); ok && kind != model.RoleKindPerson {
 		c.report("process.mapping_confirmed_by_agent", path+".by", fmt.Sprintf("mapping to %s is confirmed by %s, a role of kind %s", m.Clause, r.By, kind))
 	}
-	if flow.known && staleVersion(r.FlowVersion, flow.version) {
+	if flow.known && strings.TrimSpace(flow.version) != "" && staleVersion(r.FlowVersion, flow.version) {
 		c.report("process.mapping_confirmation_stale", path+".flowVersion", fmt.Sprintf("mapping to %s was confirmed for flow version %s; the flow is %s", m.Clause, r.FlowVersion, flow.version))
 	}
 	c.checkEdition(path+".edition", m)

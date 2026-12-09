@@ -363,7 +363,7 @@ assurance:
     responsibleRole: ACT-ARCHITECTURE-AUTHOR
     artifacts:
     - path: model/requirements.yml
-      description: 'Human review debt of the enterprise architecture kinds (ADR-EMG-294 to ADR-EMG-298): 9 requirements implemented with linked tests, reviewed by AI agents only. Requirements: REQ-EMG-301 to REQ-EMG-309.'
+      description: 'Human review debt of the enterprise architecture kinds (ADR-EMG-294 to ADR-EMG-299): 11 requirements implemented with linked tests, reviewed by AI agents only. Requirements: REQ-EMG-301 to REQ-EMG-311.'
     defers:
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-301
@@ -383,6 +383,10 @@ assurance:
       ref: REQ-EMG-308
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-309
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-310
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-311
   - id: POAM-HUMAN-REVIEW-STRATEGY-API-2026-12-09
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational

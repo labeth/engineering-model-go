@@ -76,27 +76,30 @@ type ProcessModel struct {
 // ProcessPhase is a life-cycle phase (PH-) a flow belongs to.
 // TRLC-LINKS: REQ-EMG-264
 type ProcessPhase struct {
-	ID          string `yaml:"id"`
-	Title       string `yaml:"title"`
-	Description string `yaml:"description,omitempty"`
+	ID          string     `yaml:"id"`
+	Title       string     `yaml:"title"`
+	Description string     `yaml:"description,omitempty"`
+	InfoClass   *InfoClass `yaml:"infoClass,omitempty" json:",omitempty"`
 }
 
 // ProcessRole is a role (ROLE-) of kind person, agent or ci.
 // TRLC-LINKS: REQ-EMG-264
 type ProcessRole struct {
-	ID          string `yaml:"id"`
-	Title       string `yaml:"title"`
-	Kind        string `yaml:"kind"`
-	Description string `yaml:"description,omitempty"`
+	ID          string     `yaml:"id"`
+	Title       string     `yaml:"title"`
+	Kind        string     `yaml:"kind"`
+	Description string     `yaml:"description,omitempty"`
+	InfoClass   *InfoClass `yaml:"infoClass,omitempty" json:",omitempty"`
 }
 
 // ProcessTool is a tool (TOOL-) that owns artifact types.
 // TRLC-LINKS: REQ-EMG-264
 type ProcessTool struct {
-	ID          string `yaml:"id"`
-	Title       string `yaml:"title"`
-	Description string `yaml:"description,omitempty"`
-	URL         string `yaml:"url,omitempty"`
+	ID          string     `yaml:"id"`
+	Title       string     `yaml:"title"`
+	Description string     `yaml:"description,omitempty"`
+	URL         string     `yaml:"url,omitempty"`
+	InfoClass   *InfoClass `yaml:"infoClass,omitempty" json:",omitempty"`
 }
 
 // ArtifactType is a kind of thing a step reads or writes (ATY-), owned by a
@@ -110,6 +113,7 @@ type ArtifactType struct {
 	Owner       string         `yaml:"owner,omitempty"`
 	OpenIn      []ArtifactLink `yaml:"openIn,omitempty"`
 	NotLinkable string         `yaml:"notLinkable,omitempty"`
+	InfoClass   *InfoClass     `yaml:"infoClass,omitempty" json:",omitempty"`
 }
 
 // ArtifactLink is a link template: the tool and a URL with {placeholders}.
@@ -126,10 +130,11 @@ type ArtifactLink struct {
 type Standard struct {
 	ID          string           `yaml:"id"`
 	Title       string           `yaml:"title"`
-	Edition     string           `yaml:"edition"`
+	Edition     string           `yaml:"edition,omitempty"`
 	Href        string           `yaml:"href,omitempty"`
 	Description string           `yaml:"description,omitempty"`
 	Clauses     []StandardClause `yaml:"clauses"`
+	InfoClass   *InfoClass       `yaml:"infoClass,omitempty" json:",omitempty"`
 	// Origin is external (the default) or organisation; a standard of the
 	// organisation has an Owner and a Status (ADR-EMG-297).
 	Origin          string  `yaml:"origin,omitempty" json:",omitempty"`
@@ -185,8 +190,8 @@ type ClauseExternal struct {
 type ProcessFlow struct {
 	ID       string        `yaml:"id"`
 	Title    string        `yaml:"title"`
-	Version  string        `yaml:"version"`
-	Owner    string        `yaml:"owner"`
+	Version  string        `yaml:"version,omitempty"`
+	Owner    string        `yaml:"owner,omitempty"`
 	Group    string        `yaml:"group,omitempty"`
 	Purpose  string        `yaml:"purpose,omitempty"`
 	Why      string        `yaml:"why,omitempty"`
@@ -194,6 +199,10 @@ type ProcessFlow struct {
 	Outcomes *FlowOutcomes `yaml:"outcomes,omitempty"`
 	Phases   []string      `yaml:"phases,omitempty"`
 	Steps    []ProcessStep `yaml:"steps"`
+	// InfoClass is the information class of the flow; Realizes the value
+	// stages (VS-X/STAGE) it realises (ADR-EMG-299).
+	InfoClass *InfoClass `yaml:"infoClass,omitempty" json:",omitempty"`
+	Realizes  []string   `yaml:"realizes,omitempty" json:",omitempty"`
 }
 
 // FlowOutcomes are the success and failure outcomes of a flow.
@@ -228,6 +237,11 @@ type ProcessStep struct {
 	Target      string            `yaml:"target,omitempty"`
 	Lock        bool              `yaml:"lock,omitempty"`
 	Standards   []StandardMapping `yaml:"standards,omitempty"`
+	// Uses names the capabilities, Follows the guardrails and Cites the
+	// whole standards of the step (ADR-EMG-299).
+	Uses    []string `yaml:"uses,omitempty" json:",omitempty"`
+	Follows []string `yaml:"follows,omitempty" json:",omitempty"`
+	Cites   []string `yaml:"cites,omitempty" json:",omitempty"`
 }
 
 // StepPerformer is who does a step: a role, its kind and the automation

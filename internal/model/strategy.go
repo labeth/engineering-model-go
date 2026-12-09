@@ -280,12 +280,13 @@ func (c *strategyCollector) list(list, kind string) recordList {
 	return recordList{c: c, list: list, kind: kind}
 }
 
-// record records item i of the list with its common references and returns
-// its site.
-// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294, REQ-EMG-307
+// record records item i of the list with its common references (an owner
+// written as an ID is a reference, #OwnerRef) and returns its site.
+// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294, REQ-EMG-307, REQ-EMG-310
 func (l recordList) record(i int, core RecordCore, value any) site {
 	s := l.c.add(StrategyRecord{ID: core.ID, Kind: l.kind, Path: indexPath(l.list, i), Title: core.Title, Statement: core.Statement, ExtRef: core.ExtRef.Key(), Value: value})
 	s.refs("evidencedBy", core.EvidencedBy, "EVD-")
+	s.owner(core.Owner)
 	s.source(core.Source)
 	if core.Provenance != nil {
 		s.at(".provenance").refs("sources", core.Provenance.Sources, "EVD-", "SRC-")
@@ -311,7 +312,7 @@ func idLike(s string) bool {
 var (
 	wantCapability = []string{"CAP-"}
 	wantLadder     = []string{"VIS-", "MSN-", "GOAL-", "OBJ-"}
-	wantMotivation = []string{"SN-", "GAP-", "TRD-", "EVD-", "SIG-", "SCN-", "DIAG-"}
+	wantMotivation = []string{"SN-", "GAP-", "TRD-", "EVD-", "SIG-", "SCN-", "DIAG-", "OBL-"}
 	wantChoice     = []string{"CH-", "OPT-"}
 )
 
@@ -375,7 +376,7 @@ func collectStrategyVision(c *strategyCollector, b Bundle) {
 
 // collectStrategyKernel indexes the kernel: diagnoses, guiding policies with
 // their choices, options, assessments and strategies.
-// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294
+// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294, REQ-EMG-310
 func collectStrategyKernel(c *strategyCollector, b Bundle) {
 	c.document = "strategy"
 	d := b.Strategy
@@ -386,7 +387,7 @@ func collectStrategyKernel(c *strategyCollector, b Bundle) {
 		c.policy(i, p)
 	}
 	for i, o := range d.Options {
-		c.list("options", "option").record(i, o.RecordCore, o)
+		c.list("options", "option").record(i, o.RecordCore, o).refs("about", o.About)
 	}
 	for i, a := range d.Assessments {
 		c.list("assessments", "assessment").record(i, a.RecordCore, a).refs("about", a.About)
@@ -408,10 +409,10 @@ func (c *strategyCollector) policy(i int, p GuidingPolicy) {
 }
 
 // kernel indexes a strategy and its kernel references.
-// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294
+// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294, REQ-EMG-310
 func (c *strategyCollector) kernel(i int, k StrategyKernel) {
 	s := c.list("strategies", "strategy").record(i, k.RecordCore, k)
-	s.ref("serves", k.Serves, "STRAT-", "MSN-", "VIS-", "GOAL-")
+	s.refs("serves", k.Serves, "STRAT-", "MSN-", "VIS-", "GOAL-")
 	s.ref("diagnosis", k.Diagnosis, "DIAG-")
 	s.ref("policy", k.Policy, "GPOL-")
 	s.refs("choices", k.Choices, wantChoice...)
@@ -420,7 +421,7 @@ func (c *strategyCollector) kernel(i int, k StrategyKernel) {
 }
 
 // collectStrategyGoals indexes the goals and objectives.
-// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294
+// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294, REQ-EMG-310
 func collectStrategyGoals(c *strategyCollector, b Bundle) {
 	c.document = "strategy"
 	for i, g := range b.Strategy.Goals {
@@ -429,6 +430,8 @@ func collectStrategyGoals(c *strategyCollector, b Bundle) {
 		s.refs("refines", g.Refines, "GOAL-")
 		s.refs("motivatedBy", g.MotivatedBy, wantMotivation...)
 		s.targets("measuredBy", g.MeasuredBy)
+		s.refs("dependsOn", g.DependsOn, "CAP-", "BCAP-")
+		s.refs("realizedBy", g.RealizedBy, "POL-")
 	}
 	for i, o := range b.Strategy.Objectives {
 		s := c.list("objectives", "objective").record(i, o.RecordCore, o)

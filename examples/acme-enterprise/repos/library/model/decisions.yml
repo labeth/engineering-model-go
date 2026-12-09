@@ -27,8 +27,8 @@ decisions:
   consequences:
   - A regrouped capability got a new ID.
   authority:
-    level: DRL-ACME-DOMAIN
-    decider: ROLE-ACME-HEAD-OF-ENGINEERING
+    level: roles::DRL-ACME-DOMAIN
+    decider: roles::ROLE-ACME-HEAD-OF-ENGINEERING
 - id: DEC-ACME-CAPABILITY-IDS-V2
   title: Business capabilities keep the stable ID minted once, written back to the source
   status: accepted
@@ -45,5 +45,5 @@ decisions:
   consequences:
   - A regrouped capability keeps its ID; only its parent and its extRef change.
   authority:
-    level: DRL-ACME-DOMAIN
-    decider: ROLE-ACME-HEAD-OF-ENGINEERING
+    level: roles::DRL-ACME-DOMAIN
+    decider: roles::ROLE-ACME-HEAD-OF-ENGINEERING

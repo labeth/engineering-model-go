@@ -698,6 +698,12 @@ package 'engineering-model-go' {
     attribute 'ADR-EMG-298';
 
     @EngineeringElement {
+        sourceId = "ADR-EMG-299";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-299';
+
+    @EngineeringElement {
         sourceId = "AV-COMPOSED-MODEL-CONTENT";
         conceptKind = "engineering_extension";
     }
@@ -6883,7 +6889,7 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-301' {
-        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall load the enterprise and governance documents with their record kinds, prefixes and common identity fields.";
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall load each record of the enterprise or governance documents with its kind, prefix and source identity.";
         attribute 'notes' : 'String' = "ADR-EMG-294. documents.enterprise holds capabilityMaps (BCM-), businessCapabilities (BCAP-, a level 1 to 6, a map, a parent and an operating model), valueStreams (VS-, with stages STAGE that are parts VS-X/STAGE), dataDomains (DD-), orgUnits (ORG-) and applications (APP-, with the business capabilities they support and a fit); documents.governance holds obligations (OBL-), principles (PRIN-), policies (POL-, with clauses that are parts POL-X/1), guardrails (GR-) and decisionLevels (DRL-). Every record has #RecordCore, which gains extRef (the identity of the record in its source system, system:kind:ref) and xrefs (opaque references to other environments). #Standard gains origin, owner, status and standardisation; #Decision gains authority (level and decider); #DataObject gains domain. PRIN- and POL- leave the reserved prefixes of the registry for the governance document.";
     }
 
@@ -6910,7 +6916,7 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-304' {
-        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each enterprise or governance record whose kind or level needs an owner and that names none, set or inherited.";
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each enterprise or governance record that needs an owner without one of its own or of a parent.";
         attribute 'notes' : 'String' = "ADR-EMG-295. ownership.owner_missing: a business capability of level 1 or 2, a value stream, an application, an obligation, a principle, a policy, a guardrail or a standard of origin organisation has no owner; a business capability below level 2 inherits the owner of its parent and is missing only when no parent up the chain has one (a parent of a dependency is judged in its own model). ownership.owner_unresolved: an owner written as text instead of an ID. Tier row WWEEE; in rollout at warn since v0.18.";
     }
 
@@ -6919,8 +6925,8 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-305' {
-        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each trace link or application support to a business capability that states no fit.";
-        attribute 'notes' : 'String' = "ADR-EMG-296. capability.fit_missing: a trace link whose to is a BCAP- record, local or alias::BCAP-, or a capability an application supports, has no fit (direct or partial). A link to any other kind needs none. Tier row WWEEE; in rollout at warn since v0.18.";
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each trace link to a business capability that states no fit.";
+        attribute 'notes' : 'String' = "ADR-EMG-296. capability.fit_missing: a trace link whose to is a BCAP- record, local or alias::BCAP-, has no fit (direct or partial). A link to any other kind needs none; an objective target needs a fit by the schema; a capability an application supports may say a fit but needs none, because an application portfolio maps thousands of applications without one. Tier row WWEEE; in rollout at warn since v0.18.";
     }
 
     @EngineeringElement {
@@ -6928,7 +6934,7 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-306' {
-        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall resolve the references to the enterprise and governance records of a dependency against its publications.";
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall resolve each reference to an enterprise or governance record of a dependency against the publications of the dependency.";
         attribute 'notes' : 'String' = "ADR-EMG-294. Publications gain the enterprise and governance facets; a part of a record (alias::VS-X/STAGE) is visible when its record is published. The composition resolves alias::ID of a dependency without a subsystem for the kinds process, strategy and library, so a module links to the records of a library it depends on and the library never names it.";
     }
 
@@ -6937,7 +6943,7 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-307' {
-        attribute 'text' : 'String' = "When mcp tool call is received, the engineering model go shall return each enterprise and governance record as an entity of its kind and find a record by its source reference.";
+        attribute 'text' : 'String' = "When mcp tool call is received, the engineering model go shall return each enterprise or governance record as an entity of its kind for its ID or its source reference.";
         attribute 'notes' : 'String' = "ADR-EMG-294. BuildEntityIndex reads the enterprise and governance documents with their own kinds, keeps stages and clauses as fields and adds the references as edges. graph.search matches the extRef of a record (system:kind:ref) and returns it on the node. model.entity does not resolve an extRef, since its entityId takes an ID (deferred).";
     }
 
@@ -6946,7 +6952,7 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-308' {
-        attribute 'text' : 'String' = "When go api call is received, the engineering model go shall provide the enterprise and governance record types with their owner and fit checks through the Go API.";
+        attribute 'text' : 'String' = "When go api call is received, the engineering model go shall provide the enterprise architecture record types with their checks through the Go API.";
         attribute 'notes' : 'String' = "ADR-EMG-294. enterprise_api.go aliases the types of the enterprise and governance documents, ExtRef, XRef and DecisionAuthority at the root, with ModuleKindLibrary, HasRecordDocuments, OwnerPrefixes, EnterpriseDiagnostics and EnterpriseRemedy.";
     }
 
@@ -6957,6 +6963,24 @@ package 'engineering-model-go' {
     requirement def 'REQ-EMG-309' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall warn about each superseded decision that names no successor or whose successor does not name it back.";
         attribute 'notes' : 'String' = "ADR-EMG-298. #Decision gains supersedes (a list of decisions) and supersededBy (one decision). decision.superseded_by_missing: a decision with status superseded has no supersededBy. decision.supersede_unlinked: the supersededBy names no local decision, or that decision does not list it in supersedes; a successor of a dependency (alias::) is judged in its own model. Tier row WWWEE; in rollout at warn since v0.18. The decisions of this repository record the chain of ADR-EMG-030.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-310";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-310' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall resolve the links of strategy, process and decision records to the enterprise and governance records.";
+        attribute 'notes' : 'String' = "ADR-EMG-299. A strategy serves one record or a list (RefList); an option is about any records; a goal depends on capabilities (CAP-, BCAP-) and is realized by policies (POL-); a goal, objective or diagnosis may be motivated by an obligation (OBL-); an objective says its measure in words when no MEAS- exists; a process flow realizes value stages (VS-X/STAGE); a step uses capabilities, follows guardrails (GR-) and cites whole standards (STD-); a value stage takes lists of entry, exit and value statements; decisions and process records carry an infoClass. An owner written as an ID is a checked reference on every record (#OwnerRef).";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-311";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-311' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each missing accountability field at the severity of the tier of the model.";
+        attribute 'notes' : 'String' = "ADR-EMG-299. The schema no longer requires a standard edition, a flow version or owner or an initiative owner; their absence is process.standard_edition_missing, process.flow_version_missing, process.flow_owner_missing and strategy.initiative_owner_missing. A decision with status draft is decision.draft, and its missing date, context, text or consequences decision.draft_incomplete, instead of the core errors model.invalid_decision_status and model.missing_decision_*. process.decider_missing gains a tier row. All have tier row WWEEE (a warning at poc and prototype, an error from mvp); the new codes are in rollout at warn since v0.18. A decision of another status without its text is still a core error.";
     }
 
     @EngineeringElement {

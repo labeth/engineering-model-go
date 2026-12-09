@@ -19,6 +19,9 @@ type (
 	// reference to a record of another environment.
 	ExtRef = model.ExtRef
 	XRef   = model.XRef
+	// RefList is a field that takes one reference or a list (strategy
+	// serves).
+	RefList = model.RefList
 	// DecisionAuthority is the decision-rights level and deciding role of a
 	// decision.
 	DecisionAuthority = model.DecisionAuthority
@@ -74,6 +77,15 @@ func OwnerPrefixes() []string {
 // TRLC-LINKS: REQ-EMG-304, REQ-EMG-305, REQ-EMG-308
 func EnterpriseDiagnostics(b Bundle) []Diagnostic {
 	return validate.EnterpriseDiagnostics(b)
+}
+
+// AccountabilityDiagnostics reports the standards without edition, the
+// flows without version or owner and the initiatives without owner, which
+// the tier policy keys (ADR-EMG-299).
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+// TRLC-LINKS: REQ-EMG-311
+func AccountabilityDiagnostics(b Bundle) []Diagnostic {
+	return validate.AccountabilityDiagnostics(b)
 }
 
 // EnterpriseRemedy returns the remedy of an enterprise rule code, or "" for

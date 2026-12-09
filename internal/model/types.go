@@ -368,6 +368,8 @@ type Decision struct {
 	// (decision.acceptance_unrecorded). The json omitempty keeps the semantic
 	// metadata of a decision without it unchanged.
 	AcceptedBy *AcceptanceRecord `yaml:"acceptedBy" json:",omitempty"`
+	// InfoClass is the information class of the decision (ADR-EMG-299).
+	InfoClass *InfoClass `yaml:"infoClass,omitempty" json:",omitempty"`
 	// Authority is the decision-rights level the decision is made at and the
 	// deciding role (ADR-EMG-298); ExtRef its identity in a source system.
 	Authority *DecisionAuthority `yaml:"authority,omitempty" json:",omitempty"`

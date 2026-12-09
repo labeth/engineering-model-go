@@ -7,7 +7,7 @@ initiatives:
 - id: INI-ATLAS-EDGE-TRUST
   title: Give both products one signed update path
   outcome: Field devices of both products take signed updates remotely and every update is recorded.
-  owner: ACT-PORT-EXECUTIVE
+  owner: portfolio::ACT-PORT-EXECUTIVE
   horizon: GROW
   advances:
   - {ref: OBJ-ATLAS-FIELD-UPDATES, correlation: strong}

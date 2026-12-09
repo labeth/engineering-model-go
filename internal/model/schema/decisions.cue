@@ -16,6 +16,7 @@ package model
 	decision?:     string
 	consequences?: #StringList
 	acceptedBy?:   #AcceptanceRecord
+	infoClass?:    #InfoClass
 	authority?:    #DecisionAuthority
 	// supersedes lists the decisions this one replaces and supersededBy the
 	// decision that replaced this one (ADR-EMG-298): a superseded decision

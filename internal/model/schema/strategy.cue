@@ -81,6 +81,9 @@ package model
 	statement: #NonEmpty
 	kind?:     "research" | "capability-gap" | "blind-spot" | "measure" | "alignment"
 	severity?: "low" | "medium" | "high"
+	// about names the records the option is about (a strategy, a goal, a
+	// business capability, any record).
+	about?: [...#ModelRef]
 	argument?: {
 		dealWith?: #NonEmpty
 		does?:     #NonEmpty
@@ -125,7 +128,9 @@ package model
 	id:         =~"^STRAT-"
 	statement:  #NonEmpty
 	level?:     "enterprise" | "business-unit" | "functional"
-	serves?:    #ModelRef
+	// serves names the record or records the strategy serves: one ID or a
+	// list (a functional strategy may serve several business-unit ones).
+	serves?: #ModelRef | [...#ModelRef]
 	channels?:  [...#NonEmpty]
 	diagnosis?: #ModelRef
 	policy?:    #ModelRef
@@ -153,7 +158,11 @@ package model
 	refines?:     [...#ModelRef]
 	motivatedBy?: [...#ModelRef]
 	measuredBy?:  [...#Target]
-	status?:      #OutcomeStatus
+	// dependsOn names the capabilities (CAP-, BCAP-) the goal depends on;
+	// realizedBy the policies (POL-) that realise it.
+	dependsOn?:  [...#ModelRef]
+	realizedBy?: [...#ModelRef]
+	status?:     #OutcomeStatus
 }
 
 // #CapabilityTarget is a capability an objective targets, a system
@@ -172,7 +181,10 @@ package model
 	drives?:      [...#Drive]
 	motivatedBy?: [...#ModelRef]
 	targets?:     [...#CapabilityTarget]
-	due?:         #PeriodDate
+	// measure says in words how the objective is measured, when no measure
+	// record (MEAS-) exists yet.
+	measure?: #NonEmpty
+	due?:     #PeriodDate
 	status?:      #OutcomeStatus
 }
 

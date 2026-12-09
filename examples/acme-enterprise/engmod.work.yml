@@ -4,3 +4,5 @@ replacements:
   path: ./repos/library
 - module: models.acme.example/teams/delivery@v0
   path: ./repos/delivery
+- module: models.acme.example/enterprise/roles@v0
+  path: ./repos/roles

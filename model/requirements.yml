@@ -3111,7 +3111,7 @@ requirements:
     realizes: [CAP-EMG-MODEL-AUTHORING]
   - id: REQ-EMG-304
     status: implemented
-    text: 'When model check is requested, the engineering model go shall report each enterprise or governance record that needs an owner but inherits none and names none.'
+    text: 'When model check is requested, the engineering model go shall report each enterprise or governance record that needs an owner without one of its own or of a parent.'
     notes: 'ADR-EMG-295. ownership.owner_missing: a business capability of level 1 or 2, a value stream, an application, an obligation, a principle, a policy, a guardrail or a standard of origin organisation has no owner; a business capability below level 2 inherits the owner of its parent and is missing only when no parent up the chain has one (a parent of a dependency is judged in its own model). ownership.owner_unresolved: an owner written as text instead of an ID. Tier row WWEEE; in rollout at warn since v0.18.'
     verificationMethods: [test]
     verificationCriteria: 'When a level 1 business capability, a value stream, a guardrail or an organisation standard has no owner, or a level 3 business capability has no parent and no owner, then ownership.owner_missing is reported with its remedy; a level 3 capability whose parent has an owner is no finding; an owner written as text is ownership.owner_unresolved; at prototype and in rollout the findings are warnings and lifecycle.raise makes them errors.'
@@ -3122,10 +3122,10 @@ requirements:
     realizes: [CAP-EMG-MODEL-VALIDATION]
   - id: REQ-EMG-305
     status: implemented
-    text: 'When model check is requested, the engineering model go shall report each trace link or application support to a business capability that states no fit.'
-    notes: 'ADR-EMG-296. capability.fit_missing: a trace link whose to is a BCAP- record, local or alias::BCAP-, or a capability an application supports, has no fit (direct or partial). A link to any other kind needs none. Tier row WWEEE; in rollout at warn since v0.18.'
+    text: 'When model check is requested, the engineering model go shall report each trace link to a business capability that states no fit.'
+    notes: 'ADR-EMG-296. capability.fit_missing: a trace link whose to is a BCAP- record, local or alias::BCAP-, has no fit (direct or partial). A link to any other kind needs none; an objective target needs a fit by the schema; a capability an application supports may say a fit but needs none, because an application portfolio maps thousands of applications without one. Tier row WWEEE; in rollout at warn since v0.18.'
     verificationMethods: [test]
-    verificationCriteria: 'When a trace link to alias::BCAP-X or an application support has no fit, then capability.fit_missing is reported at its path; a link with a fit or to another kind is no finding.'
+    verificationCriteria: 'When a trace link to alias::BCAP-X has no fit, then capability.fit_missing is reported at its path; a link with a fit or to another kind, and an application support without fit, are no finding.'
     appliesTo:
       - FU-VALIDATION-ENGINE
       - EVT-MODEL-CHECK-REQUESTED
@@ -3173,6 +3173,29 @@ requirements:
     notes: 'ADR-EMG-298. #Decision gains supersedes (a list of decisions) and supersededBy (one decision). decision.superseded_by_missing: a decision with status superseded has no supersededBy. decision.supersede_unlinked: the supersededBy names no local decision, or that decision does not list it in supersedes; a successor of a dependency (alias::) is judged in its own model. Tier row WWWEE; in rollout at warn since v0.18. The decisions of this repository record the chain of ADR-EMG-030.'
     verificationMethods: [test]
     verificationCriteria: 'When a superseded decision has no supersededBy, then decision.superseded_by_missing is reported; when its successor does not list it in supersedes or is no decision, then decision.supersede_unlinked; the superseded decision of the acme library, whose successor names it back, is no finding.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-VALIDATION]
+  - id: REQ-EMG-310
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall resolve the links of strategy, process and decision records to the enterprise and governance records.'
+    notes: 'ADR-EMG-299. A strategy serves one record or a list (RefList); an option is about any records; a goal depends on capabilities (CAP-, BCAP-) and is realized by policies (POL-); a goal, objective or diagnosis may be motivated by an obligation (OBL-); an objective says its measure in words when no MEAS- exists; a process flow realizes value stages (VS-X/STAGE); a step uses capabilities, follows guardrails (GR-) and cites whole standards (STD-); a value stage takes lists of entry, exit and value statements; decisions and process records carry an infoClass. An owner written as an ID is a checked reference on every record (#OwnerRef).'
+    verificationMethods: [test]
+    verificationCriteria: 'When the delivery module of the acme enterprise example is loaded, then its flow realizes a stage of the library, and its steps follow a guardrail, cite a standard and use a business capability, each as a reference with the prefix its field takes; serves decodes one ID or a list; a step that uses a guardrail or a goal that depends on an unknown capability is strategy.reference_unknown; a stage the library does not define is strategy.reference_unknown in the composed pass.'
+    appliesTo:
+      - FU-MODEL-LOADER
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-AUTHORING]
+  - id: REQ-EMG-311
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall report each missing accountability field at the severity of the tier of the model.'
+    notes: 'ADR-EMG-299. The schema no longer requires a standard edition, a flow version or owner or an initiative owner; their absence is process.standard_edition_missing, process.flow_version_missing, process.flow_owner_missing and strategy.initiative_owner_missing. A decision with status draft is decision.draft, and its missing date, context, text or consequences decision.draft_incomplete, instead of the core errors model.invalid_decision_status and model.missing_decision_*. process.decider_missing gains a tier row. All have tier row WWEEE (a warning at poc and prototype, an error from mvp); the new codes are in rollout at warn since v0.18. A decision of another status without its text is still a core error.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a library at prototype has a draft decision without date, text and consequences, a standard without edition, a flow without version and owner and a decision step without Decide role, then each is reported as a warning; at mvp process.decider_missing is an error and the codes in rollout stay warnings; an accepted decision without date is model.missing_decision_date.'
     appliesTo:
       - FU-VALIDATION-ENGINE
       - EVT-MODEL-CHECK-REQUESTED

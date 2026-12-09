@@ -167,20 +167,16 @@ func (c *enterpriseChecker) inheritanceGap(r ownedRecord) string {
 	return fmt.Sprintf("a business capability below level 2 inherits the owner of its parent, and %s has no parent with an owner", id)
 }
 
-// checkFits reports the links to a business capability that say no fit:
-// trace links and the capabilities an application supports.
+// checkFits reports the trace links to a business capability that say no
+// fit. A capability an application supports may say its fit but needs none:
+// an application portfolio maps applications to capabilities by the
+// thousand, and its source rarely knows the fit (ADR-EMG-296). An objective
+// target always says its fit (the schema requires it).
 // TRLC-LINKS: REQ-EMG-305
 func (c *enterpriseChecker) checkFits(b model.Bundle) {
 	for i, l := range b.TraceLinks.TraceLinks {
 		if namesBusinessCapability(l.To) && strings.TrimSpace(l.Fit) == "" {
 			c.fail(codeFitMissing, indexedPath("traceLinks.traceLinks", i), fmt.Sprintf("link %s %s to the business capability %s says no fit", l.ID, l.Type, l.To))
-		}
-	}
-	for i, a := range b.Enterprise.Applications {
-		for j, s := range a.Supports {
-			if namesBusinessCapability(s.Capability) && strings.TrimSpace(s.Fit) == "" {
-				c.fail(codeFitMissing, indexedPath(indexedPath("enterprise.applications", i)+".supports", j), fmt.Sprintf("application %s supports the business capability %s with no fit", a.ID, s.Capability))
-			}
 		}
 	}
 }

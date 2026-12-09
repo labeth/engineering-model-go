@@ -299,7 +299,7 @@ func CheckFlowVersions(previous, current model.Bundle) []validate.Diagnostic {
 	var diags []validate.Diagnostic
 	paths := flowPaths(current)
 	for _, ch := range DiffFlows(previous, current) {
-		if ch.Actual < ch.Required {
+		if ch.Actual < ch.Required && strings.TrimSpace(ch.To) != "" {
 			diags = append(diags, validate.Diagnostic{Code: "process.flow_version_unbumped", Severity: validate.SeverityError, Path: paths[ch.Flow] + ".version",
 				Message: fmt.Sprintf("flow %s goes from %s to %s, a %s bump, but its changes need a %s bump: %s", ch.Flow, ch.From, ch.To, ch.Actual, ch.Required, strings.Join(ch.Reasons, "; ")),
 				Remedy:  "raise the flow version by the bump its changes need (MAJOR for a changed step, decision, checkpoint, criterion, RAPID or order; MINOR for a compatible addition; PATCH for wording)"})

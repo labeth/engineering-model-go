@@ -76,6 +76,7 @@ package model
 #ProcessPhase: {
 	id:           #StableID & =~"^PH-"
 	title:        #NonEmpty
+	infoClass?:   #InfoClass
 	description?: string
 }
 
@@ -84,6 +85,7 @@ package model
 #ProcessRole: {
 	id:           #StableID & =~"^ROLE-"
 	title:        #NonEmpty
+	infoClass?:   #InfoClass
 	kind:         #RoleKind
 	description?: string
 }
@@ -92,6 +94,7 @@ package model
 #ProcessTool: {
 	id:           #StableID & =~"^TOOL-"
 	title:        #NonEmpty
+	infoClass?:   #InfoClass
 	description?: string
 	url?:         #NonEmpty
 }
@@ -107,6 +110,7 @@ package model
 #ArtifactType: {
 	id:           #StableID & =~"^ATY-"
 	title:        #NonEmpty
+	infoClass?:   #InfoClass
 	description?: string
 	// owner is the tool that owns it; required by validation
 	// (process.artifact_type_unowned).
@@ -137,9 +141,12 @@ package model
 // obligation (OBL-, the governance document) names the catalog of the
 // standard it binds the organisation to.
 #Standard: {
-	id:      #StableID & =~"^STD-"
-	title:   #NonEmpty
-	edition: #NonEmpty
+	id:    #StableID & =~"^STD-"
+	title: #NonEmpty
+	// edition is optional in the schema; a standard without one is
+	// process.standard_edition_missing, keyed by the tier (ADR-EMG-299).
+	edition?:   #NonEmpty
+	infoClass?: #InfoClass
 	// href is where the licensed copy is kept.
 	href?:        #NonEmpty
 	description?: string
@@ -280,6 +287,12 @@ package model
 	target?:      #FlowTarget
 	lock?:      bool
 	standards?: [...#StandardMapping]
+	// uses names the capabilities (CAP-, BCAP-) the step uses, follows the
+	// guardrails (GR-) it follows and cites the standards (STD-) it cites as
+	// a whole, without a clause mapping; each local or alias::.
+	uses?:    [...#ModelRef]
+	follows?: [...#ModelRef]
+	cites?:   [...#ModelRef]
 }
 
 #FlowOutcomes: {
@@ -293,10 +306,17 @@ package model
 // MINOR: a compatible addition or a changed owner, group or phase. PATCH:
 // wording. A smaller bump than the changes need is process.flow_version_unbumped.
 #ProcessFlow: {
-	id:        #StableID & =~"^PROC-"
-	title:     #NonEmpty
-	version:   #FlowVersion
-	owner:     #ProcessRef
+	id:    #StableID & =~"^PROC-"
+	title: #NonEmpty
+	// version and owner are optional in the schema; a flow without them is
+	// process.flow_version_missing or ownership.owner_missing, keyed by the
+	// tier (ADR-EMG-299).
+	version?:   #FlowVersion
+	owner?:     #ProcessRef
+	infoClass?: #InfoClass
+	// realizes names the value stages (VS-X/STAGE, local or alias::) the
+	// flow realises.
+	realizes?: [...#PartRef]
 	group?:    string
 	purpose?:  string
 	why?:      string

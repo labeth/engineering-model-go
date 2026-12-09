@@ -56,6 +56,7 @@ var allowedPOAMStatus = map[string]bool{
 }
 
 var allowedDecisionStatus = map[string]bool{
+	"draft":      true,
 	"proposed":   true,
 	"accepted":   true,
 	"superseded": true,
@@ -408,6 +409,7 @@ func (v *bundleValidator) appendPackageDiagnostics(asOf time.Time) {
 	v.diags = append(v.diags, StrategyDiagnostics(b)...)
 	v.diags = append(v.diags, EnterpriseDiagnostics(b)...)
 	v.diags = append(v.diags, SupersedeDiagnostics(b)...)
+	v.diags = append(v.diags, AccountabilityDiagnostics(b)...)
 	v.diags = append(v.diags, prefixDiagnostics(b)...)
 	v.diags = append(v.diags, requirementKindDiagnostics(b)...)
 }

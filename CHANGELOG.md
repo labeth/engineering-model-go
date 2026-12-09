@@ -22,7 +22,8 @@ semantic versioning.
 - **Module kind `library`.** Reference data other modules depend on and link to: it needs only `catalog` and
   `decisions`, has no requirement switches and imports every dependency. Publications gain the `enterprise:` and
   `governance:` facets; a part is visible with its record (REQ-EMG-306). See the fictional workspace
-  `examples/acme-enterprise` (a library and a delivery team that links to it with pinned trace links).
+  `examples/acme-enterprise` (a roles library with no dependencies, an enterprise architecture library that depends on
+  it, and a delivery team that links to both with pinned trace links).
 - **Owner, fit and supersede rules, in rollout at `warn` since v0.18 (REQ-EMG-304, REQ-EMG-305, REQ-EMG-309).**
   `ownership.owner_missing` (a record whose kind or level needs an owner names none, set or inherited from a parent
   business capability), `ownership.owner_unresolved` (an owner written as text) and `capability.fit_missing` (a link to
@@ -35,10 +36,28 @@ semantic versioning.
   it. `enterprise_api.go` aliases the record types with `ExtRef`, `XRef`, `DecisionAuthority`, `ModuleKindLibrary`,
   `HasRecordDocuments`, `OwnerPrefixes`, `EnterpriseDiagnostics` and `EnterpriseRemedy`.
 
+- **Links of other documents to the enterprise records (ADR-EMG-299, proposed; REQ-EMG-310).** A strategy `serves` one
+  record or a list; an option is `about` records; a goal `dependsOn` capabilities (`CAP-`, `BCAP-`) and is `realizedBy`
+  policies (`POL-`); `motivatedBy` takes an obligation (`OBL-`); an objective says its `measure` in words; a process flow
+  `realizes` value stages (`VS-X/STAGE`); a step `uses` capabilities, `follows` guardrails and `cites` whole standards; a
+  value stage's `entry`, `exit` and `value` are lists; decisions, standards, flows, phases, roles, tools and artifact
+  types take an `infoClass`. An owner written as an ID is a checked reference on every record.
+- **Accountability rules keyed by the tier, in rollout at `warn` since v0.18 (REQ-EMG-311).**
+  `process.standard_edition_missing`, `process.flow_version_missing`, `process.flow_owner_missing`,
+  `strategy.initiative_owner_missing`, `decision.draft` and `decision.draft_incomplete`, tier row WWEEE. Fix a finding by
+  writing the field or deciding the draft, or defer it with a POA&M item; promotion to `enforce-new` is planned for v0.19.
+
 ### Changed
 
 - **The prefix registry gives `PRIN-` and `POL-` to the governance document**; they are no longer reserved. The
   decisions of this repository record the supersede chain of ADR-EMG-030.
+- **The schema no longer requires `edition` of a standard, `version` and `owner` of a flow or `owner` of an initiative**
+  (ADR-EMG-299); the accountability rules above report them, warnings below mvp and errors from mvp. `decision.status`
+  takes `draft`: a draft is not asked for a date, context, text or consequences as a core error but by
+  `decision.draft_incomplete`. `process.decider_missing` gains tier row WWEEE: a warning below mvp, an error from mvp as
+  before.
+- **`capability.fit_missing` asks only trace links.** An application's `supports` may state a fit but need not.
+- **An owner ID of a strategy record is now resolved**; the atlas strategy example names `portfolio::ACT-PORT-EXECUTIVE`.
 
 ## [0.17.1] — 2026-12-09: the strategy API
 

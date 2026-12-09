@@ -66,6 +66,8 @@ var enterpriseDetails = []string{
 	kAPP + ".supports[]", kOBL + ".bindings[]", kOBL + ".dataEffects[]",
 	kOBL + ".inheritedBy[]", kOBL + ".notInheritedBy[]",
 	kDEC + ".authority", kDEC + ".extRef", kSTD + ".extRef",
+	kDEC + ".infoClass", kSTD + ".infoClass", kPROC + ".infoClass", kPH + ".infoClass",
+	kROLE + ".infoClass", kTOOL + ".infoClass", kATY + ".infoClass",
 }
 
 // enterpriseKinds classifies every shape of the enterprise and governance
@@ -164,6 +166,10 @@ var governanceKindRefs = []refSpec{
 	ref(kDEC+".supersededBy", Checked, kDEC),
 	ref(kDEC+".supersedes", Convention, kDEC),
 	ownerRef(kSTD + ".owner"),
+	ref(kPROC+".realizes", Checked, kSTAGE),
+	ref(kPSTEP+".uses", Checked, kCAP, kBCAP),
+	ref(kPSTEP+".follows", Checked, kGR),
+	ref(kPSTEP+".cites", Checked, kSTD),
 }
 
 // noNotInherited is why the scopes an obligation is not inherited by are

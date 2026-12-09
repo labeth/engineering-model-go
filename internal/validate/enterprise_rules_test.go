@@ -56,8 +56,19 @@ var enterpriseRuleCases = []struct {
 	{"guardrail without owner", codeOwnerMissing, func(b *model.Bundle) { b.Governance.Guardrails[0].Owner = "" }},
 	{"standard of the organisation without owner", codeOwnerMissing, func(b *model.Bundle) { b.Process.Process.Standards[0].Owner = "" }},
 	{"owner written as text", codeOwnerUnresolved, func(b *model.Bundle) { b.Governance.Obligations[0].Owner = "Head of Quality" }},
-	{"application support without fit", codeFitMissing, func(b *model.Bundle) { b.Enterprise.Applications[0].Supports[0].Fit = "" }},
-	{"owner that names no record", "strategy.reference_unknown", func(b *model.Bundle) { b.Governance.Policies[0].Owner = "ROLE-ACME-NOBODY" }},
+	{"owner that names no record", "strategy.reference_unknown", func(b *model.Bundle) { b.Governance.Policies[0].Owner = "ORG-ACME-NOBODY" }},
+	{"step that uses a guardrail as capability", "strategy.reference_unknown", func(b *model.Bundle) {
+		b.Process.Process.Flows = []model.ProcessFlow{{ID: "PROC-A", Title: "A", Version: "0.1.0", Owner: "roles::ROLE-ACME-CTO",
+			Steps: []model.ProcessStep{{ID: "S", Title: "S", Kind: "action", Uses: []string{"GR-ACME-REVIEWED-CHANGE"}}}}}
+	}},
+	{"goal that depends on an unknown capability", "strategy.reference_unknown", func(b *model.Bundle) {
+		b.Strategy.Goals = []model.Goal{{RecordCore: model.RecordCore{ID: "GOAL-A", Statement: "Grow."}, DependsOn: []string{"BCAP-ACME-NONE"}}}
+	}},
+	{"initiative without owner", codeInitiativeOwnerMissing, func(b *model.Bundle) {
+		b.Roadmap.Initiatives = []model.Initiative{{RecordCore: model.RecordCore{ID: "INI-A", Title: "Ship the release flow."}, Outcome: "Released."}}
+	}},
+	{"standard without edition", codeStandardEditionMissing, func(b *model.Bundle) { b.Process.Process.Standards[0].Edition = "" }},
+	{"draft decision", codeDecisionDraft, func(b *model.Bundle) { b.Decisions.Decisions[2].Status = "draft" }},
 	{"owner of a kind that owns nothing", "strategy.reference_unknown", func(b *model.Bundle) { b.Governance.Policies[0].Owner = "BCAP-ACME-SOFTWARE-DELIVERY" }},
 	{"stage the stream does not define", "strategy.reference_unknown", func(b *model.Bundle) {
 		b.Governance.Obligations[0].Bindings[0].Stage = "VS-ACME-DELIVER-CHANGE/SHIP"
@@ -106,23 +117,37 @@ func TestEnterpriseRulesReportTheirMutation(t *testing.T) {
 func TestEnterpriseRulesWarnInRollout(t *testing.T) {
 	b := libraryBundle(t)
 	b.Enterprise.BusinessCapabilities[2].Parent = ""
-	b.Enterprise.Applications[0].Supports[0].Fit = ""
+	b.TraceLinks.TraceLinks = []model.TraceLink{{ID: "LNK-A", Type: "supports", From: "APP-ACME-CI", To: "BCAP-ACME-SOFTWARE-DELIVERY", Status: "claimed"}}
 	b.Decisions.Decisions[1].SupersededBy = ""
 	for _, d := range ApplyTierPolicy(b, Bundle(b)) {
-		if d.Severity != SeverityWarning {
-			t.Errorf("%s is %s at prototype in rollout, want warning", d.Code, d.Severity)
-		}
-		if d.Code == codeOwnerMissing && (!strings.Contains(d.Message, "BCAP-ACME-RELEASE-MANAGEMENT has no parent with an owner") || d.Remedy == "") {
-			t.Errorf("owner finding = %+v", d)
-		}
+		assertWarnFinding(t, d)
 	}
 	b.Manifest.Lifecycle.Raise = []string{codeOwnerMissing, codeFitMissing, codeSupersededByMissing}
-	if got := strings.Join(bundleCodes(b), " "); got != "capability.fit_missing=error decision.superseded_by_missing=error ownership.owner_missing=error" {
+	if got := strings.Join(bundleCodes(b), " "); got != "capability.fit_missing=error decision.superseded_by_missing=error ownership.owner_missing=error strategy.link_claimed_only=warning" {
 		t.Fatalf("raised codes = %q", got)
 	}
-	for _, code := range []string{codeOwnerMissing, codeOwnerUnresolved, codeFitMissing, codeSupersededByMissing, codeSupersedeUnlinked} {
-		if r, ok := rolloutIndex(nil)[code]; !ok || r.Maturity != MaturityWarn || r.Since != "v0.18" {
-			t.Errorf("%s rollout = %+v, want warn since v0.18", code, r)
+	assertWarnSince(t, "v0.18", codeOwnerMissing, codeOwnerUnresolved, codeFitMissing, codeSupersededByMissing, codeSupersedeUnlinked)
+}
+
+// assertWarnFinding requires a warning, and for the owner rule the message
+// that names the capability whose parents have no owner and a remedy.
+func assertWarnFinding(t *testing.T, d Diagnostic) {
+	t.Helper()
+	if d.Severity != SeverityWarning {
+		t.Errorf("%s is %s at prototype in rollout, want warning", d.Code, d.Severity)
+	}
+	if d.Code == codeOwnerMissing && (!strings.Contains(d.Message, "BCAP-ACME-RELEASE-MANAGEMENT has no parent with an owner") || d.Remedy == "") {
+		t.Errorf("owner finding = %+v", d)
+	}
+}
+
+// assertWarnSince requires each code in the rollout table at warn since the
+// release.
+func assertWarnSince(t *testing.T, since string, codes ...string) {
+	t.Helper()
+	for _, code := range codes {
+		if r, ok := rolloutIndex(nil)[code]; !ok || r.Maturity != MaturityWarn || r.Since != since {
+			t.Errorf("%s rollout = %+v, want warn since %s", code, r, since)
 		}
 	}
 }
@@ -188,4 +213,70 @@ func TestRecordFieldsOfSystemModelsAreChecked(t *testing.T) {
 	if len(diags) != 1 || diags[0].Code != "strategy.reference_unknown" || diags[0].Path != "authoredArchitecture.dataObjects[0].domain" {
 		t.Fatalf("diagnostics = %+v", diags)
 	}
+}
+
+// The accountability fields the schema no longer requires are rules keyed by
+// the tier: at prototype a draft decision without text, a flow without
+// version or owner, a decision step without a Decide role and a standard
+// without edition are warnings, so a converted module loads and checks; at
+// mvp they are errors, as the schema errors and core errors they replace
+// were. A decision of another status without its text stays a core error.
+// Mutation: making decision.draft_incomplete a core code fails this test.
+// TRLC-LINKS: REQ-EMG-311
+func TestAccountabilityRulesFollowTheTier(t *testing.T) {
+	b := accountabilityBundle(t)
+	want := "decision.draft decision.draft_incomplete process.decider_missing process.flow_owner_missing process.flow_version_missing process.standard_edition_missing"
+	for tier, severity := range map[string]Severity{model.TierPrototype: SeverityWarning, model.TierMVP: SeverityError} {
+		b.Manifest.Lifecycle.Tier = tier
+		if got := accountabilityCodes(t, b, severity); got != want {
+			t.Errorf("codes at %s = %q, want %q", tier, got, want)
+		}
+	}
+	b.Manifest.Lifecycle.Tier = model.TierPrototype
+	b.Decisions.Decisions[2].Status = "accepted"
+	if got := strings.Join(bundleCodes(b), " "); !strings.Contains(got, "model.missing_decision_date=error") || strings.Contains(got, "decision.draft") {
+		t.Fatalf("an accepted decision without date: %q", got)
+	}
+}
+
+// accountabilityBundle is the library with a draft decision without its
+// text, a standard without edition and a flow without version and owner
+// whose decision step names no Decide role.
+func accountabilityBundle(t *testing.T) model.Bundle {
+	t.Helper()
+	b := libraryBundle(t)
+	d := &b.Decisions.Decisions[2]
+	d.Status, d.Date, d.Decision, d.Consequences = "draft", "", "", nil
+	b.Process.Process.Standards[0].Edition = ""
+	b.Process.Process.Flows = []model.ProcessFlow{{ID: "PROC-A", Title: "A",
+		Steps: []model.ProcessStep{{ID: "D", Title: "Decide the release", Kind: model.StepKindDecision}}}}
+	return b
+}
+
+// accountabilityCodes returns the sorted codes of the bundle, the tier
+// decision aside, and checks each has the severity of its row (a warning
+// for a rule still in rollout at warn).
+func accountabilityCodes(t *testing.T, b model.Bundle, severity Severity) string {
+	t.Helper()
+	var codes []string
+	for _, d := range ApplyTierPolicy(b, Bundle(b)) {
+		if d.Code == "lifecycle.tier_decision_mismatch" {
+			continue
+		}
+		codes = append(codes, d.Code)
+		if want := rowSeverity(d.Code, severity); d.Severity != want {
+			t.Errorf("%s at %s is %s, want %s", d.Code, b.Manifest.Lifecycle.Tier, d.Severity, want)
+		}
+	}
+	sort.Strings(codes)
+	return strings.Join(codes, " ")
+}
+
+// rowSeverity is the severity of the tier row, lowered to a warning while
+// the rule is in rollout at warn.
+func rowSeverity(code string, severity Severity) Severity {
+	if rolloutIndex(nil)[code].Maturity == MaturityWarn {
+		return SeverityWarning
+	}
+	return severity
 }

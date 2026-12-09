@@ -15,7 +15,11 @@ dependencies:
 - alias: lib
   path: models.acme.example/enterprise/library@v0
   version: v0.1.0
-  publications: [capabilities, governance, roles]
+  publications: [capabilities, governance]
+- alias: roles
+  path: models.acme.example/enterprise/roles@v0
+  version: v0.1.0
+  publications: [roles]
 publications:
 - id: process
   process: [PROC-ACME-RELEASE]

@@ -231,7 +231,7 @@ func TestStrategyIndexReferences(t *testing.T) {
 		"goals[0].horizon":                    "H1 @bucket",
 		"goals[0].drives[0].to":               "VIS-A VIS-,MSN-,GOAL-,OBJ-",
 		"objectives[0].targets[0].capability": "dep::CAP-X CAP-,BCAP-",
-		"objectives[0].motivatedBy[0]":        "SN-A SN-,GAP-,TRD-,EVD-,SIG-,SCN-,DIAG-",
+		"objectives[0].motivatedBy[0]":        "SN-A SN-,GAP-,TRD-,EVD-,SIG-,SCN-,DIAG-,OBL-",
 	}
 	for path, w := range want {
 		if got[path] != w {

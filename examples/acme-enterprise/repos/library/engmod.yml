@@ -4,7 +4,7 @@ module:
   version: v0.1.0
   modelId: acme-enterprise-library
   title: Acme enterprise architecture library
-  introduction: The enterprise architecture of the fictional Acme Corp as reference data - its business capability map, a value stream, a data domain, its org units and one application, the obligations, principle, policy, guardrail and decision levels of its governance, and the roles that own them - published for the modules that link to it.
+  introduction: The enterprise architecture of the fictional Acme Corp as reference data - its business capability map, a value stream, a data domain, its org units and one application, and the obligation, principle, policy and guardrail of its governance - published for the modules that link to it. The roles that own the records and the decision levels come from the roles library, which depends on nothing.
   kind: library
 documents:
   catalog: [model/catalog.yml]
@@ -12,6 +12,11 @@ documents:
   enterprise: [model/enterprise.yml]
   governance: [model/governance.yml]
   process: [model/process.yml]
+dependencies:
+- alias: roles
+  path: models.acme.example/enterprise/roles@v0
+  version: v0.1.0
+  publications: [roles]
 publications:
 - id: capabilities
   enterprise:
@@ -29,16 +34,8 @@ publications:
   - PRIN-ACME-TRACEABLE-CHANGE
   - POL-ACME-CHANGE
   - GR-ACME-REVIEWED-CHANGE
-  - DRL-ACME-TEAM
-  - DRL-ACME-DOMAIN
   process:
   - STD-ACME-ENGINEERING
-- id: roles
-  process:
-  - ROLE-ACME-CTO
-  - ROLE-ACME-HEAD-OF-ENGINEERING
-  - ROLE-ACME-QUALITY-MANAGER
-  - ROLE-ACME-TEAM-LEAD
 lifecycle:
   tier: prototype
   bundles: [foundation]

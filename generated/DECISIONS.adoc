@@ -3486,9 +3486,11 @@ agent; proposed, not accepted.
 === Decision
 
 Business capabilities are their own kind (BCAP-) in the enterprise document. A system or process model links to one with
-a trace link (supports), and an application with supports; either states a fit (direct or partial).
-capability.fit_missing reports a link or support to a business capability without fit; tier row WWEEE, in rollout at
-warn in v0.18 with enforce-new planned for v0.19. An objective of the strategy may target a CAP- or a BCAP- record.
+a trace link (supports) that states a fit (direct or partial); capability.fit_missing reports one without, tier row
+WWEEE, in rollout at warn in v0.18 with enforce-new planned for v0.19. An objective of the strategy may target a CAP- or
+a BCAP- record, with the fit the schema requires. An application lists the capabilities it supports and may state a
+fit, but needs none: an application portfolio maps thousands of applications to capabilities, and its source does not
+know the fit, so a rule there would only be noise.
 
 === Consequences
 
@@ -3544,6 +3546,45 @@ enforce-new planned for v0.19. The decisions of this repository record the chain
 === Consequences
 
 - Superseded decisions without a successor are warnings now and become errors at operational after the rollout; a model fixes them by naming the successor or defers the rule.
+
+[[ADR-EMG-299]]
+== ADR-EMG-299: Strategy, process and decision records link to the enterprise records, and the accountability fields an import lacks follow the tier
+
+Status:: proposed
+Date:: 2026-12-09
+
+=== Context
+
+A validation of the enterprise architecture kinds against converted reference data (thousands of records from another
+tool) found two kinds of gap. Links the source holds had no field: a goal that depends on capabilities or is realized by
+policies or motivated by an obligation, an option about a strategy, an objective measured in words, a strategy that
+serves several others, a flow that realizes a value stage, a step that uses a capability, follows a guardrail or cites a
+whole standard, value stage criteria as lists, and an information class on decisions and process records. And fields
+the schema or a core rule required (a standard edition, a flow version and owner, an initiative owner, a decision's
+date, text and consequences, a decision status draft) stopped a whole module at every tier, so a converted module could
+not be held at prototype while it is cleaned up. Recommended by the implementing agent; proposed, not accepted.
+
+=== Decision
+
+The links are optional fields checked as references: strategy serves (one ID or a list), option about, goal dependsOn
+(CAP-, BCAP-) and realizedBy (POL-), motivatedBy also takes OBL-, objective measure (text), flow realizes (VS-X/STAGE),
+step uses (CAP-, BCAP-), follows (GR-) and cites (STD-), value stage entry, exit and value as lists, and infoClass on
+decisions, standards, flows, phases, roles, tools and artifact types. An owner written as an ID is a checked reference on
+every record. The schema no longer requires a standard edition, a flow version or owner or an initiative owner; their
+absence is process.standard_edition_missing, process.flow_version_missing, process.flow_owner_missing and
+strategy.initiative_owner_missing. decision.status takes draft: a draft is decision.draft, and its missing date, context,
+text or consequences decision.draft_incomplete, instead of the core errors. process.decider_missing becomes tier keyed.
+Every one of these has tier row WWEEE (a warning at poc and prototype, an error from mvp, as before); the new codes are in
+rollout at warn in v0.18 with enforce-new planned for v0.19. A decision of any other status without its text stays a
+core error. Dependency direction for an enterprise architecture: the roles and decision levels are a library with no
+dependencies, the reference library depends on it, and team models depend on both; the example shows it.
+
+=== Consequences
+
+- A converted module at prototype loads and checks, with its accountability debt as warnings; at mvp the same gaps are errors, so nothing gets weaker above prototype except that the new codes are warnings while in rollout.
+- A model below mvp no longer fails on a decision step without a Decide role; at mvp and above it does, as before.
+- The atlas strategy example names its initiative owner as portfolio::ACT-PORT-EXECUTIVE, since owner IDs are now checked.
+- Not part of this decision, listed as follow-ups: forum or decision body, RACI by role, operating model, solution building block, product, capability implementation, adding content to another module's standard, a 64-character ID limit and the staleness of an extRef against the dependency version.
 
 [[DEC-CODE-EXEMPT-MODEL-ONLY]]
 == DEC-CODE-EXEMPT-MODEL-ONLY: Eight machine elements are model-only and have no code site, so they are exempt from element to code coverage
@@ -3610,8 +3651,9 @@ Date:: 2026-12-09
 
 === Context
 
-REQ-EMG-301 to REQ-EMG-309 (the enterprise and governance documents, module kind library, the owner, fit and supersede
-rules, composition, the MCP tools and the Go facade, ADR-EMG-294 to ADR-EMG-298) are new. A requirement is never verified
+REQ-EMG-301 to REQ-EMG-311 (the enterprise and governance documents, module kind library, the owner, fit and supersede
+rules, composition, the MCP tools, the Go facade, the links of other documents and the accountability rules, ADR-EMG-294
+to ADR-EMG-299) are new. A requirement is never verified
 without a person's review; an AI review does not count as one. At the operational tier a requirement that is not verified
 is lifecycle.requirement_unverified, an error, so the model check fails unless a POA&M item defers it. The new item
 POAM-HUMAN-REVIEW-EA-2026-12-09 grows the deferred set against the base revision, which enghealth check reports as
@@ -3620,7 +3662,7 @@ implementing agent; proposed, not accepted.
 
 === Decision
 
-REQ-EMG-301 to REQ-EMG-309 stay implemented and POAM-HUMAN-REVIEW-EA-2026-12-09 (due 2027-01-31, with a reason) defers
+REQ-EMG-301 to REQ-EMG-311 stay implemented and POAM-HUMAN-REVIEW-EA-2026-12-09 (due 2027-01-31, with a reason) defers
 their lifecycle.requirement_unverified until a person reviews the change and records verified. When the owner accepts
 this decision, health.policyDecision of engmod.yml names it, which records the growth of the deferred set for enghealth
 check.

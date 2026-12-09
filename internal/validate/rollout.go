@@ -93,6 +93,21 @@ var engineRollouts = []RuleRollout{
 		Note: "a superseded decision without supersededBy (ADR-EMG-298); a warning in v0.18, enforce-new planned for v0.19"},
 	{Code: "decision.supersede_unlinked", Maturity: MaturityWarn, Since: "v0.18",
 		Note: "a supersededBy that names no decision, or one that does not name it back in supersedes (ADR-EMG-298); a warning in v0.18, enforce-new planned for v0.19"},
+	// The accountability fields the schema no longer requires (ADR-EMG-299):
+	// new codes, at warn first; process.decider_missing keeps its error at
+	// mvp and above by its new tier row, so it needs no rollout.
+	{Code: "process.standard_edition_missing", Maturity: MaturityWarn, Since: "v0.18",
+		Note: "a standard without edition, which the schema required before (ADR-EMG-299); a warning in v0.18, enforce-new planned for v0.19"},
+	{Code: "process.flow_version_missing", Maturity: MaturityWarn, Since: "v0.18",
+		Note: "a flow without version, which the schema required before (ADR-EMG-299); a warning in v0.18, enforce-new planned for v0.19"},
+	{Code: "process.flow_owner_missing", Maturity: MaturityWarn, Since: "v0.18",
+		Note: "a flow without owner, which the schema required before (ADR-EMG-299); a warning in v0.18, enforce-new planned for v0.19"},
+	{Code: "strategy.initiative_owner_missing", Maturity: MaturityWarn, Since: "v0.18",
+		Note: "an initiative without owner, which the schema required before (ADR-EMG-299); a warning in v0.18, enforce-new planned for v0.19"},
+	{Code: "decision.draft", Maturity: MaturityWarn, Since: "v0.18",
+		Note: "a decision with status draft, which was model.invalid_decision_status before (ADR-EMG-299); a warning in v0.18, enforce-new planned for v0.19"},
+	{Code: "decision.draft_incomplete", Maturity: MaturityWarn, Since: "v0.18",
+		Note: "a draft decision without date, context, decision text or consequences, which were core errors before (ADR-EMG-299); a warning in v0.18, enforce-new planned for v0.19"},
 	{Code: "capability.fit_missing", Maturity: MaturityWarn, Since: "v0.18",
 		Note: "a link to a business capability without fit (ADR-EMG-296); a warning in v0.18, enforce-new planned for v0.19"},
 	// The prefix registry of the strategy documents (ADR-EMG-293): a model

@@ -5,7 +5,7 @@ obligations:
   title: Quality management certification
   statement: Acme holds a quality management certification and keeps it by meeting the engineering standard in every product it delivers.
   class: certification
-  owner: ROLE-ACME-QUALITY-MANAGER
+  owner: roles::ROLE-ACME-QUALITY-MANAGER
   catalog: STD-ACME-ENGINEERING
   bindings:
   - {capability: BCAP-ACME-SOFTWARE-DELIVERY, stage: VS-ACME-DELIVER-CHANGE/RELEASE, requirement: Every release is reviewed and traceable., status: accepted}
@@ -19,14 +19,14 @@ principles:
   infoClass: {level: internal}
   title: Every change is traceable
   statement: Every change to a product can be traced from the request to the release that delivered it.
-  owner: ROLE-ACME-CTO
+  owner: roles::ROLE-ACME-CTO
   status: approved
 policies:
 - id: POL-ACME-CHANGE
   infoClass: {level: internal}
   title: Change policy
   statement: How a change to a product is reviewed and released.
-  owner: ROLE-ACME-HEAD-OF-ENGINEERING
+  owner: roles::ROLE-ACME-HEAD-OF-ENGINEERING
   principles: [PRIN-ACME-TRACEABLE-CHANGE]
   clauses:
   - {id: "1", text: A person other than its author reviews every change before it is released.}
@@ -37,21 +37,8 @@ guardrails:
   infoClass: {level: internal}
   title: Reviewed change
   statement: No change reaches a release without an independent review.
-  owner: ROLE-ACME-QUALITY-MANAGER
+  owner: roles::ROLE-ACME-QUALITY-MANAGER
   implements: [POL-ACME-CHANGE/1]
   standards: [STD-ACME-ENGINEERING]
   evidence: The review record of each change in the release.
   status: approved
-decisionLevels:
-- id: DRL-ACME-TEAM
-  infoClass: {level: internal}
-  title: Team
-  order: 1
-  roles: [ROLE-ACME-TEAM-LEAD]
-  appliesWhen: The decision affects one team's work only.
-- id: DRL-ACME-DOMAIN
-  infoClass: {level: internal}
-  title: Domain
-  order: 2
-  roles: [ROLE-ACME-HEAD-OF-ENGINEERING]
-  appliesWhen: The decision affects several teams or a published record of the library.

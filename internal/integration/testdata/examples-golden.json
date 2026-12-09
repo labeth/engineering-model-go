@@ -1,4 +1,121 @@
 {
+ "examples/acme-enterprise/repos/delivery/engmod.yml": {
+  "tier": "prototype",
+  "bundles": [
+   "foundation"
+  ],
+  "validate": [
+   {
+    "code": "strategy.link_claimed_only",
+    "severity": "warning",
+    "message": "link LNK-ACME-003 is claimed, not yet reviewed; review it and set status accepted",
+    "path": "traceLinks.traceLinks[2].status",
+    "remedy": "have a person review the link and set status accepted with reviewedBy and reviewedOn"
+   }
+  ],
+  "generate": [
+   {
+    "code": "verification.no_artifacts_found",
+    "severity": "warning",
+    "message": "no verification artifacts found under inferred tests/ or test-results/ directories",
+    "path": "\u003croot\u003e/examples/acme-enterprise/repos/delivery"
+   },
+   {
+    "code": "composition.lock_check_skipped",
+    "severity": "warning",
+    "message": "workspace replacements active; the committed engmod.lock.yml is checked only with ENGMOD_WORK=off",
+    "path": "\u003croot\u003e/examples/acme-enterprise/repos/delivery/engmod.lock.yml"
+   },
+   {
+    "code": "strategy.link_claimed_only",
+    "severity": "warning",
+    "message": "link LNK-ACME-003 is claimed, not yet reviewed; review it and set status accepted",
+    "path": "traceLinks.traceLinks[2].status",
+    "remedy": "have a person review the link and set status accepted with reviewedBy and reviewedOn"
+   }
+  ],
+  "trace": [
+   {
+    "code": "verification.no_artifacts_found",
+    "severity": "warning",
+    "message": "no verification artifacts found under inferred tests/ or test-results/ directories",
+    "path": "\u003croot\u003e/examples/acme-enterprise/repos/delivery"
+   },
+   {
+    "code": "composition.lock_check_skipped",
+    "severity": "warning",
+    "message": "workspace replacements active; the committed engmod.lock.yml is checked only with ENGMOD_WORK=off",
+    "path": "\u003croot\u003e/examples/acme-enterprise/repos/delivery/engmod.lock.yml"
+   }
+  ],
+  "document": "7c179861804304f9dc2609590694050dd8f614fa21205b9f687d3192940a168d",
+  "decisions": "69731ca1d03e2474c9d8e832da7e6fae637d6179c4d117f9d46520131e991f31",
+  "matrix": "40243500759525b6bbc038d7e3e3d7c3244088822695bf77bc922a049cda90bd"
+ },
+ "examples/acme-enterprise/repos/library/engmod.yml": {
+  "tier": "prototype",
+  "bundles": [
+   "foundation"
+  ],
+  "validate": null,
+  "generate": [
+   {
+    "code": "verification.no_artifacts_found",
+    "severity": "warning",
+    "message": "no verification artifacts found under inferred tests/ or test-results/ directories",
+    "path": "\u003croot\u003e/examples/acme-enterprise/repos/library"
+   },
+   {
+    "code": "composition.lock_check_skipped",
+    "severity": "warning",
+    "message": "workspace replacements active; the committed engmod.lock.yml is checked only with ENGMOD_WORK=off",
+    "path": "\u003croot\u003e/examples/acme-enterprise/repos/library/engmod.lock.yml"
+   }
+  ],
+  "trace": [
+   {
+    "code": "verification.no_artifacts_found",
+    "severity": "warning",
+    "message": "no verification artifacts found under inferred tests/ or test-results/ directories",
+    "path": "\u003croot\u003e/examples/acme-enterprise/repos/library"
+   },
+   {
+    "code": "composition.lock_check_skipped",
+    "severity": "warning",
+    "message": "workspace replacements active; the committed engmod.lock.yml is checked only with ENGMOD_WORK=off",
+    "path": "\u003croot\u003e/examples/acme-enterprise/repos/library/engmod.lock.yml"
+   }
+  ],
+  "document": "02162ba28e323d96fea2aeb17c06a96651ddc18062162e9a0e760d8a0368a697",
+  "decisions": "bcdaed6b50c2dfb6d30825b28ea6708b15c283bbc18e089b167fd0d168823bdd",
+  "matrix": "b11f97a830891307fac7d44bbcb0438ae6500d0e490895e582d5e5c1339dfdfa"
+ },
+ "examples/acme-enterprise/repos/roles/engmod.yml": {
+  "tier": "prototype",
+  "bundles": [
+   "foundation"
+  ],
+  "validate": null,
+  "generate": [
+   {
+    "code": "verification.no_artifacts_found",
+    "severity": "warning",
+    "message": "no verification artifacts found under inferred tests/ or test-results/ directories",
+    "path": "\u003croot\u003e/examples/acme-enterprise/repos/roles"
+   }
+  ],
+  "trace": [
+   {
+    "code": "verification.no_artifacts_found",
+    "severity": "warning",
+    "message": "no verification artifacts found under inferred tests/ or test-results/ directories",
+    "path": "\u003croot\u003e/examples/acme-enterprise/repos/roles"
+   }
+  ],
+  "document": "36cf401863a150d0c10cbb5067868c55e016dacd319374754de0decc1754dfb2",
+  "decisions": "7971dc9e6b6e7459462cd306c93073d18c600e133754335f03d0b82202ee7e9d",
+  "matrix": "3ed5aef64b824fe34f3b3996d7dff1b9129f6aaac52fc037d15e4b588aac031a"
+ },
  "examples/atlas-industries/repos/aegis-sentinel/engmod.yml": {
   "tier": "mvp",
   "bundles": [

@@ -306,6 +306,7 @@ type StrategyOption struct {
 	RecordCore `yaml:",inline"`
 	Kind       string            `yaml:"kind,omitempty"`
 	Severity   string            `yaml:"severity,omitempty"`
+	About      []string          `yaml:"about,omitempty"`
 	Argument   *OptionArgument   `yaml:"argument,omitempty"`
 	Evaluation *OptionEvaluation `yaml:"evaluation,omitempty"`
 	Outcome    string            `yaml:"outcome,omitempty"`
@@ -335,7 +336,7 @@ type RAPID struct {
 type StrategyKernel struct {
 	RecordCore `yaml:",inline"`
 	Level      string   `yaml:"level,omitempty"`
-	Serves     string   `yaml:"serves,omitempty"`
+	Serves     RefList  `yaml:"serves,omitempty"`
 	Channels   []string `yaml:"channels,omitempty"`
 	Diagnosis  string   `yaml:"diagnosis,omitempty"`
 	Policy     string   `yaml:"policy,omitempty"`
@@ -362,6 +363,8 @@ type Goal struct {
 	Refines     []string `yaml:"refines,omitempty"`
 	MotivatedBy []string `yaml:"motivatedBy,omitempty"`
 	MeasuredBy  []Target `yaml:"measuredBy,omitempty"`
+	DependsOn   []string `yaml:"dependsOn,omitempty"`
+	RealizedBy  []string `yaml:"realizedBy,omitempty"`
 }
 
 // CapabilityTarget is a capability an objective targets, with its fit.
@@ -379,6 +382,7 @@ type Objective struct {
 	Drives      []Drive            `yaml:"drives,omitempty"`
 	MotivatedBy []string           `yaml:"motivatedBy,omitempty"`
 	Targets     []CapabilityTarget `yaml:"targets,omitempty"`
+	Measure     string             `yaml:"measure,omitempty"`
 	Due         string             `yaml:"due,omitempty"`
 }
 

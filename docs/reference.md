@@ -100,7 +100,13 @@ rule has at every tier. Warnings do not fail `engdoc`; errors do.
 | `ownership.owner_unresolved` | `enterprise.<list>[i].owner`, `governance.<list>[i].owner`, `process.standards[i].owner` | W W E E E | the owner of a record that `ownership.owner_missing` asks is written as text (a name, a title) instead of the ID of a role (`ROLE-`), org unit (`ORG-`), team (`TEAM-`), actor (`ACT-`) or stakeholder (`STK-`), local or `alias::ID`; an owner ID that names no record is `strategy.reference_unknown` | write the owner as the ID of a role, org unit, team, actor or stakeholder record (add the record when none exists), not as a name or a text |
 | `decision.superseded_by_missing` | `decisions[i]` | W W W E E | a decision with `status: superseded` that names no `supersededBy`, the decision that replaced it (ADR-EMG-298). The two `decision.supersede*` rows have the tier row W W W E E and are in rollout at `warn` in v0.18 | name the decision that replaced this one in supersededBy, and list this one in that decision's supersedes |
 | `decision.supersede_unlinked` | `decisions[i].supersededBy` | W W W E E | a `supersededBy` that names no decision of the model, or a decision whose `supersedes` does not list this one; a successor of a dependency (`alias::DEC-`) is judged in its own model | let supersededBy name a decision of this model whose supersedes lists this decision, or correct the ID |
-| `capability.fit_missing` | `traceLinks.traceLinks[i]`, `enterprise.applications[i].supports[j]` | W W E E E | a trace link of any type whose `to` is a business capability (`BCAP-`, `alias::BCAP-`), or a business capability an application supports, without `fit` (`direct` or `partial`, ADR-EMG-296); an objective's `targets` need a fit by the schema | say how well the link meets the business capability: fit: direct (it provides the capability) or partial (it contributes to it) |
+| `capability.fit_missing` | `traceLinks.traceLinks[i]` | W W E E E | a trace link of any type whose `to` is a business capability (`BCAP-`, `alias::BCAP-`) without `fit` (`direct` or `partial`, ADR-EMG-296); an objective's `targets` need a fit by the schema, and an application's `supports` may say one but need not, since an application portfolio rarely knows it | say how well the link meets the business capability: fit: direct (it provides the capability) or partial (it contributes to it) |
+| `process.standard_edition_missing` | `process.standards[i]` | W W E E E | a standard without `edition` (ADR-EMG-299). The schema no longer requires the field, so a module converted from another tool loads; the accountability rows have the tier row W W E E E and are in rollout at `warn` in v0.18 | write the edition of the standard (edition: the year or version the clauses are from, or "draft YYYY-MM" for a draft of the organisation's own standard) |
+| `process.flow_version_missing` | `process.flows[i]` | W W E E E | a process flow without `version` (ADR-EMG-299); without one, `process.flow_version_unbumped` and the stale confirmation check skip the flow | give the flow its semantic version (version: MAJOR.MINOR.PATCH; start at 0.1.0) |
+| `process.flow_owner_missing` | `process.flows[i]` | W W E E E | a process flow without `owner` (ADR-EMG-299) | name the role that owns the flow (owner: a ROLE- of the process document, local or alias::ROLE-) |
+| `strategy.initiative_owner_missing` | `roadmap.initiatives[i]` | W W E E E | an initiative without `owner` (ADR-EMG-299) | name the one accountable owner of the initiative (owner: a ROLE-, ORG-, TEAM-, ACT- or STK- record, local or alias::ID) |
+| `decision.draft` | `decisions[i]` | W W E E E | a decision with `status: draft`, for example one imported from another tool (ADR-EMG-299). A draft is not asked for a date, context, decision text or consequences as a core error; it is a tier-keyed warning below mvp | decide the draft: set status proposed, accepted or rejected once its date, context, decision and consequences are written |
+| `decision.draft_incomplete` | `decisions[i]` | W W E E E | a draft decision without `date`, `context`, `decision` text or `consequences` (ADR-EMG-299); a decision of any other status that lacks them is still the core error `model.missing_decision_*` or `model.empty_decision_consequences` | write the missing date (YYYY-MM-DD), context, decision text and at least one consequence of the draft decision |
 
 Core codes (rank 0; a trailing `*` matches a code prefix): `model.duplicate_id`, `model.broken_reference`, `model.invalid_*`, `model.missing_*`, `code.dangling_*`, `composition.cycle`, `composition.lock_*`, `link.version_mismatch`, `link.broken`, `link.parent_unknown`, `link.parent_missing`, `link.child_unpublished`, `link.review_unrecorded`, `link.invalid_status`, `contract.realizer_unpublished`, `requirement.realizes_unknown`, `risk.acceptance_unrecorded`, `acceptance.actor_not_person`, `lifecycle.invalid_tier`, `lifecycle.invalid_bundle`, `lifecycle.tier_decision_mismatch`, `lifecycle.requirement_links_conflict`, `lifecycle.poam_defers_core`, `lifecycle.missing`, `lifecycle.bundles_missing`, `lifecycle.tier_decision_missing`, `model.requirement_links_missing`, `model.unsupported_schema_version`, `model.id_missing`, `lint.mode_missing`, `lint.mode_invalid`, `lint.mode_guided_at_tier`, `health.block_missing`, `aviation.ai_actor_as_credit`, `aviation.authority_state_unevidenced`, `composition.dependency_tier_unknown`.
 
@@ -177,6 +183,8 @@ safety bundle. The rules of the tier, the bundles and the POA&M deferred set are
 | `code.unit_unlinked` | D | D | W | E | E |
 | `composition.dependency_below_tier` | D | D | W | E | E |
 | `contract.unrealized` | D | D | W | W | E |
+| `decision.draft` | W | W | E | E | E |
+| `decision.draft_incomplete` | W | W | E | E | E |
 | `decision.supersede_unlinked` | W | W | W | E | E |
 | `decision.superseded_by_missing` | W | W | W | E | E |
 | `gemara.control_needs_review` | D | D | D | W | E |
@@ -217,6 +225,10 @@ safety bundle. The rules of the tier, the bundles and the POA&M deferred set are
 | `link.claimed_only` | D | D | W | E | E |
 | `ownership.owner_missing` | W | W | E | E | E |
 | `ownership.owner_unresolved` | W | W | E | E | E |
+| `process.decider_missing` | W | W | E | E | E |
+| `process.flow_owner_missing` | W | W | E | E | E |
+| `process.flow_version_missing` | W | W | E | E | E |
+| `process.standard_edition_missing` | W | W | E | E | E |
 | `requirement.deadline_invalid` | W | W | W | E | E |
 | `requirement.deadline_missing` | W | W | W | E | E |
 | `requirement.foreach_unresolved` | W | W | W | E | E |
@@ -227,6 +239,7 @@ safety bundle. The rules of the tier, the bundles and the POA&M deferred set are
 | `requirement.orphan` | D | D | W | E | E |
 | `requirement.relational_evidence_missing` | W | W | W | E | E |
 | `requirement.unsatisfied` | D | D | E | E | E |
+| `strategy.initiative_owner_missing` | W | W | E | E | E |
 | `threat.verification_missing` | D | D | W | E | E |
 | `verification.failed` | D | D | D | W | E |
 | `verification.gated_only` | D | D | D | W | E |
@@ -270,6 +283,8 @@ Notes:
 - `code.transition_unlinked`: a transition of a machine owned by a local functional unit that no scanned non-test source names in ENGMODEL-LINKS
 - `code.unit_unlinked`: a functional unit that no scanned non-test source names in ENGMODEL-OWNER-UNIT or ENGMODEL-LINKS (only with scanned source; an element in codeCoverage.exempt excepted)
 - `composition.dependency_below_tier`: unless a risk with recorded acceptance names the dependency alias in dependencies (or the composing subsystem in appliesTo)
+- `decision.draft`: a decision with status draft (ADR-EMG-299)
+- `decision.draft_incomplete`: a draft decision without date, context, decision text or consequences (ADR-EMG-299)
 - `decision.supersede_unlinked`: a decision supersededBy that names no decision of the model, or one whose supersedes does not list it (ADR-EMG-298)
 - `decision.superseded_by_missing`: a decision with status superseded that names no supersededBy (ADR-EMG-298)
 - `gemara.control_needs_review`: the Gemara evaluation log marks the control Needs Review
@@ -293,6 +308,10 @@ Notes:
 - `link.aou_unverified`: an error at every tier with requirementLinks: strict; strict from mvp
 - `ownership.owner_missing`: a business capability of level 1 or 2, a value stream, an application, an obligation, a principle, a policy, a guardrail or a standard of origin organisation without owner, or a business capability below level 2 whose parents name none (ADR-EMG-295)
 - `ownership.owner_unresolved`: an owner of such a record written as text, not as the ID of a role, org unit, team, actor or stakeholder (ADR-EMG-295)
+- `process.decider_missing`: a decision or checkpoint step without a Decide role (rapid.D); a warning below mvp, so a process converted from another tool is held at prototype (ADR-EMG-299)
+- `process.flow_owner_missing`: a process flow without owner (ADR-EMG-299)
+- `process.flow_version_missing`: a process flow without version (ADR-EMG-299)
+- `process.standard_edition_missing`: a standard without edition (ADR-EMG-299)
 - `requirement.deadline_invalid`: a requirement deadline whose bound is not positive, whose unit is not a catalog term or whose clock is not an Integer variable of a local machine (ADR-EMG-275)
 - `requirement.deadline_missing`: a bounded-response requirement without deadline (ADR-EMG-275)
 - `requirement.foreach_unresolved`: a requirement forEach that names no catalog term (ADR-EMG-275)
@@ -302,6 +321,7 @@ Notes:
 - `requirement.order_unresolved`: a requirement until or after that names no catalog or behavior event (ADR-EMG-275)
 - `requirement.relational_evidence_missing`: a relational requirement without evidence (test, translation-validation or analysis; ADR-EMG-275)
 - `requirement.unsatisfied`: an error at every tier with requirementLinks: strict; strict from mvp
+- `strategy.initiative_owner_missing`: an initiative without owner (ADR-EMG-299)
 - `verification.failed`: a linked test result failed
 - `verification.gated_only`: every linked test is environment gated
 
@@ -313,11 +333,16 @@ The release convention is the doc comment of `engineRollouts` in `internal/valid
 | Code | Maturity | Since | Note |
 |---|---|---|---|
 | `capability.fit_missing` | warn | v0.18 | a link to a business capability without fit (ADR-EMG-296); a warning in v0.18, enforce-new planned for v0.19 |
+| `decision.draft` | warn | v0.18 | a decision with status draft, which was model.invalid_decision_status before (ADR-EMG-299); a warning in v0.18, enforce-new planned for v0.19 |
+| `decision.draft_incomplete` | warn | v0.18 | a draft decision without date, context, decision text or consequences, which were core errors before (ADR-EMG-299); a warning in v0.18, enforce-new planned for v0.19 |
 | `decision.supersede_unlinked` | warn | v0.18 | a supersededBy that names no decision, or one that does not name it back in supersedes (ADR-EMG-298); a warning in v0.18, enforce-new planned for v0.19 |
 | `decision.superseded_by_missing` | warn | v0.18 | a superseded decision without supersededBy (ADR-EMG-298); a warning in v0.18, enforce-new planned for v0.19 |
 | `model.prefix_reserved` | warn | v0.17 | an ID whose prefix the strategy prefix registry gives to another document, or reserves (ADR-EMG-293); a warning in v0.17, enforced (an error) planned for v0.18 |
 | `ownership.owner_missing` | warn | v0.18 | an enterprise or governance record whose kind or level needs an owner and has none, set or inherited (ADR-EMG-295); a warning in v0.18, enforce-new planned for v0.19 |
 | `ownership.owner_unresolved` | warn | v0.18 | an owner of an enterprise or governance record written as text, not as a record ID (ADR-EMG-295); a warning in v0.18, enforce-new planned for v0.19 |
+| `process.flow_owner_missing` | warn | v0.18 | a flow without owner, which the schema required before (ADR-EMG-299); a warning in v0.18, enforce-new planned for v0.19 |
+| `process.flow_version_missing` | warn | v0.18 | a flow without version, which the schema required before (ADR-EMG-299); a warning in v0.18, enforce-new planned for v0.19 |
+| `process.standard_edition_missing` | warn | v0.18 | a standard without edition, which the schema required before (ADR-EMG-299); a warning in v0.18, enforce-new planned for v0.19 |
 | `requirement.deadline_invalid` | enforce-new | v0.17 | a requirement deadline whose bound is not positive, whose unit is not a catalog term or whose clock is not an Integer machine variable (ADR-EMG-275); a warning in v0.16, enforce-new since v0.17: an error at product and operational unless a located POA&M defers entry defers it |
 | `requirement.deadline_missing` | enforce-new | v0.17 | a bounded-response requirement without deadline (ADR-EMG-275); a warning in v0.16, enforce-new since v0.17: an error at product and operational unless a located POA&M defers entry defers it |
 | `requirement.foreach_unresolved` | enforce-new | v0.17 | a requirement forEach that names no catalog term (ADR-EMG-275); a warning in v0.16, enforce-new since v0.17: an error at product and operational unless a located POA&M defers entry defers it |
@@ -325,6 +350,7 @@ The release convention is the doc comment of `engineRollouts` in `internal/valid
 | `requirement.kind_unknown` | enforce-new | v0.17 | a requirement kind that is not one of the five kinds (ADR-EMG-275); a warning in v0.16, enforce-new since v0.17: an error at product and operational unless a located POA&M defers entry defers it |
 | `requirement.order_unresolved` | enforce-new | v0.17 | a requirement until or after that names no event (ADR-EMG-275); a warning in v0.16, enforce-new since v0.17: an error at product and operational unless a located POA&M defers entry defers it |
 | `requirement.relational_evidence_missing` | enforce-new | v0.17 | a relational requirement without evidence (ADR-EMG-275); a warning in v0.16, enforce-new since v0.17: an error at product and operational unless a located POA&M defers entry defers it |
+| `strategy.initiative_owner_missing` | warn | v0.18 | an initiative without owner, which the schema required before (ADR-EMG-299); a warning in v0.18, enforce-new planned for v0.19 |
 
 ## Schema versions
 
