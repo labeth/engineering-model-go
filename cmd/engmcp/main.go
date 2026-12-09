@@ -19,13 +19,26 @@ import (
 // ENGMODEL-LINKS: IF-CLI-ENGMCP, FU-MCP-SERVER, DO-MCP-TOOL-RESULT, CTRL-MCP-PATH-BOUNDARY, CTRL-STRICT-MCP-INPUT-SCHEMA, EVT-MCP-TOOL-CALL-RECEIVED
 const maxMessageBytes = 8 * 1024 * 1024
 
+// mcpGuide says what engmcp serves and how it is reached.
+const mcpGuide = `engmcp is the Model Context Protocol server of the model: JSON-RPC on stdin
+and stdout, each message framed with a Content-Length header or one JSON value
+per line (the stdio transport most MCP clients use). The model is
+initializationOptions.modelPath of the initialize request, else ./engmod.yml.
+tools/list gives the 60+ tools with their descriptions and input schemas; the
+families and the write rule of model.patch are the package documentation of
+internal/mcp (go doc ./internal/mcp).
+
+  engmcp                          # configure it as a stdio MCP server
+`
+
 // TRLC-LINKS: REQ-EMG-007, REQ-EMG-008, REQ-EMG-063, REQ-EMG-064
 // ENGMODEL-LINKS: IF-CLI-ENGMCP, DO-MCP-TOOL-RESULT, CTRL-MCP-PATH-BOUNDARY, CTRL-STRICT-MCP-INPUT-SCHEMA, FU-MCP-SERVER, EVT-MCP-TOOL-CALL-RECEIVED, FLOW-MCP-TOOL-CALL
 func main() {
 	modelEnv := cliflags.Register(nil)
+	flag.Usage = cliflags.Usage(flag.CommandLine, "engmcp [--workspace off|<engmod.work.yml>] [--lock check|write]", mcpGuide)
 	flag.Parse()
 	if flag.NArg() != 0 {
-		_, _ = fmt.Fprintln(os.Stderr, "usage: engmcp [--workspace off|<engmod.work.yml>] [--lock check|write]  (reads Content-Length framed or newline-delimited JSON-RPC on stdin; the model is initializationOptions.modelPath, else ./engmod.yml)")
+		flag.Usage()
 		os.Exit(2)
 	}
 	modelEnv.MustApply()

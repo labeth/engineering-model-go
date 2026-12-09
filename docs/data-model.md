@@ -75,7 +75,17 @@ An item a module provides to its users or requires of its dependencies.
 | `kind` | capability (CAP-*), the only provided kind a requirement link can name (ADR-EMG-022), or interface, which wires architecture. |
 | `note` | The text of a capability: changing it is a contract change every user reviews. |
 
+### Lint run
+
+Configures the EARS lint of the requirements.
+
+| Field | Meaning |
+|---|---|
+| `mode` | mode is required (lint.mode_missing, lint.mode_invalid): strict is the project mode from tier mvp; guided is allowed only below mvp, for drafting (lint.mode_guided_at_tier from mvp). Strict lint also reports catalog.term_unreferenced (a warning below product, an error from product) for a catalog term referenced nowhere: a term counts as referenced when its id is used by a model document or its name or an alias appears in requirement text, notes, verification criteria or rationale, another catalog entry's name or definition, or any architecture, behavior, assurance, compliance, views or decisions text. lint.multiple_responses is not reported for one response verb whose conjunctions all sit in a trailing with, including or of field list; a conjunction before the list, a second shall, a then in the list, or a list item that reads as a verb with its object is still reported. |
+
 ### Requirement
+
+One requirement. Besides id and text it may declare title, category, rationale, sourceRefs, verificationMethods, verificationCriteria, priority, criticality, status, derived, derivedRationale and tags: generic model input, of which each exporter uses only the fields that have a native representation in its target format. A requirement is traced to a requirement of another model with requirement links (reqLinks), not with allocations. Verification is inferred: test sources link requirements with TRLC-LINKS markers, result artifacts under test-results/ give outcomes by matching REQ-* tokens, and the published chain is verification check, test code element, requirement.
 
 | Field | Meaning |
 |---|---|
@@ -105,6 +115,14 @@ An item a module provides to its users or requires of its dependencies.
 
 An actor of the architecture; kind says whether it is a person (or a role people hold), an AI agent or bot, or a system such as a pipeline (REQ-EMG-240).
 
+### Hardware interface
+
+A HW/SW interface contract (ICD/IRS) between two hardware items over a bus (busType, for example arinc429, can, spi, i2c, ethernet or cellular), optionally realizing a software interface.
+
+### Hardware item
+
+A physical item: its kind, part number, supplier, DO-254 design assurance level (safetyLevel) and the software it hosts. engdoc renders HW/SW interface views from hardware items and interfaces.
+
 ## Behavior and formal verification
 
 | Kind | Where | ID prefix | References |
@@ -127,9 +145,17 @@ An actor of the architecture; kind says whether it is a person (or a role people
 | kind: liveness | requirements: requirements[].kind (derived) | - | `temporal check, verify mode` → Quint module |
 | kind: relational | requirements: requirements[].kind (derived) | - | `evidence, no machine` → Test |
 
+### Flow step
+
+One ordered step of a flow: id, ref, kind and action, the data it takes and gives (dataIn, dataOut), the steps that follow (next) or handle its failure (onError), and whether it is async or optional. A step with boundaryCrossing and no onError is behavior.flow_step_no_onerror.
+
 ### State machine
 
-A first-class state machine: one initial state, typed variables, guarded transitions and invariants. Guards, effects and invariant expressions are source strings parsed during semantic projection.
+A first-class state machine: one initial state, typed variables, guarded transitions and invariants. Guards, effects and invariant expressions are source strings parsed during semantic projection. State behavior is modeled with behavior.machines only (v0.11.0, ADR-EMG-037, ADR-EMG-038): every state belongs to one machine and keeps its STATE-* ID, and a behavior.states list is refused by the schema. A missing or unresolved initial state and an expression syntax error are reported by projection as semantic.invalid_machine and semantic.invalid_expression. examples/payments-engineering-sample/model/behavior.yml has a machine with variables, guarded transitions with effects, a final state and an invariant linked to its requirement.
+
+### Typed relationship
+
+A typed relationship between two model elements. The base types are contains, depends_on, interacts_with and targets; communication and data: calls, publishes, subscribes, reads, writes, streams; traceability and deployment: implements, satisfies, allocated_to, verified_by, deployed_to; security and guards: mitigated_by, bounded_by and guarded_by (a machine or machine state protected by a control, trust boundary or referenced element). bounded_by links a functional unit, deployment target, interface, actor, hardware item or data object to a trust boundary; default security views keep these member kinds. Membership describes the modeled boundary; it does not establish authentication or enforcement, so author an explicit relationship when it should appear in the projected view. The retired types transitions_to and triggered_by are model.unknown_mapping_type.
 
 ## Code and verification evidence
 
@@ -159,6 +185,10 @@ A first-class state machine: one initial state, typed variables, guarded transit
 | Threat scenario | `assurance: assurance.threatScenarios[]` | TS-… | `attackVectorRef` → Attack vector (checked)<br>`entryPoint` → Interface, any model element (not checked)<br>`appliesTo` → Functional unit, any model element (checked)<br>`flowRefs` → Flow (checked)<br>`riskRef` → Risk (checked)<br>`relatedControls` → Control (checked)<br>`assumptionRefs` → Threat assumption (checked)<br>`outOfScopeRefs` → Threat out of scope (checked)<br>`mitigationRefs` → Threat mitigation (checked)<br>`verificationRefs` → Control verification (checked)<br>`owner` → Actor (checked)<br>`acceptedBy.decisionRef` → Decision (checked) |
 | Trust boundary | `assurance: assurance.trustBoundaries[]` | TB-… | `parentRef` → Trust boundary (checked)<br>`members` → Functional unit, any model element (checked) |
 
+### Control verification
+
+Records how a control is verified. It names its tests in verificationRefs: inferred CODE-<PATH>--<NAME> IDs of test declarations or REQ-* IDs whose linked tests verify it. verification.status_stale warns at a status that is unset or not-run while those tests exist in the code; the status stays authored.
+
 ### POA&M item
 
 | Field | Meaning |
@@ -167,11 +197,17 @@ A first-class state machine: one initial state, typed variables, guarded transit
 
 ### Risk
 
+A risk of the system: its likelihood and impact, the response and the owner, the controls and threats it relates to. Acceptance (acceptedBy): a risk with status accepted or response accept, and a threat scenario with status accepted, carries the record: actor (an ACT-* actor, @login or name), date (YYYY-MM-DD), statement (the owner's words) and independence, with optional role (the RAPID or life-cycle role) and revision; or decisionRef naming an accepted decision whose context quotes the owner (without statement that is the warning risk.acceptance_by_decision_only). Without actor, date, or statement and decisionRef it is risk.acceptance_unrecorded, an error at acceptedBy; without independence it is acceptance.independence_missing; an ACT-* actor, date, decisionRef, independence or revision that does not resolve is model.invalid_acceptance. independence is the person's: author (they wrote what they accept) or other-person; same-model and other-model describe a review by an AI model and are model.invalid_acceptance here. The actor is a person. An AI model id, a provider/model form, a bot account or agent login (*[bot], @ci-bot, @deploy-agent), an engineering-flow agent or an ACT-* actor of kind agent or system is acceptance.actor_not_person, an error at every tier: an agent never accepts on the owner's behalf. No tool records an acceptance for a person: model.patch refuses to write acceptedBy and to set status accepted or response accept on a risk, threat scenario or decision. A decision takes the same record; an accepted DEC-TIER-* or DEC-INFO-CLASS decision without a complete one is the warning decision.acceptance_unrecorded. The record is a claim in the model: the review of the change that adds it is what shows the owner gave it.
+
 | Field | Meaning |
 |---|---|
 | `id` | alias::ID is reserved for entities imported by composition. |
-| `dependencies` | dependencies names engmod.yml dependency aliases the risk is about. |
-| `acceptsFindings` | acceptsFindings names the blocking findings the owner accepted as this risk for the revision in acceptedBy.revision (REQ-EMG-234). |
+| `dependencies` | dependencies names engmod.yml dependency aliases the risk is about. An accepted risk that names a dependency accepts it below the system's tier (composition.dependency_below_tier; naming the composing subsystem in appliesTo still works); an entry that is no declared alias is model.invalid_risk_dependency. |
+| `acceptsFindings` | acceptsFindings names the blocking findings the owner accepted as this risk for the revision in acceptedBy.revision (REQ-EMG-234), which is then required (ADR-EMG-230). It is the record, written after the fact, of an acceptance given where the block was raised: revision is the head the owner accepted and the review of the change that adds the record is the evidence; no gate reads it to clear a block on the revision it evaluates. The Gemara policy and the scopes and dependencies an accepted risk covers count a risk as accepted only with a complete, resolving record (by the risk's owner when it has one, with revision when it has acceptsFindings, through a decisionRef only when that decision has its own resolving acceptedBy) and status accepted, or response accept with a status other than open (risk.accept_while_open). |
+
+### Threat mitigation
+
+Links a threat scenario to the control that mitigates it. verification.status_stale warns at a status that is unset or planned while the tests of its verificationRefs exist in the code.
 
 ## Compliance
 
@@ -179,6 +215,14 @@ A first-class state machine: one initial state, typed variables, guarded transit
 |---|---|---|---|
 | Compliance mapping | `compliance: compliance.mappings[]` | MAP-… | `profileRef` → Compliance profile (checked)<br>`modelControlRef` → Control (checked)<br>`appliesTo` → any model element (checked)<br>`responsibleRoles` → Actor (checked) |
 | Compliance profile | `compliance: compliance.profiles[]` | PROF-… | - |
+
+### Compliance mapping
+
+Maps a local CTRL-* implementation control (modelControlRef) to the selected OSCAL controlIds and the architecture entities it appliesTo. A control without a mapping stays a local model control and is not exported as an OSCAL implementation.
+
+### Compliance profile
+
+An OSCAL profile and its catalog, the selected baseline (href and catalogHref).
 
 ## Decisions and governance
 
@@ -196,12 +240,13 @@ Exempts one model element from the element to code coverage checks (ADR-EMG-069)
 
 ### Code health policy
 
-Configures the optional code health report (ADR-EMG-051): without it nothing health related is computed or reported.
+Configures the code health report (ADR-EMG-051, ADR-EMG-052). It is required from tier product (health.block_missing; an empty block `health: {}` is complete when the project has no debt); below product a manifest without one reports nothing about health. Every key is optional, and the block is checked on load and by ValidateBundle. The scores are this project's own heuristics (cyclomatic complexity, lines, nesting depth and similar), not CodeScene's Code Health. Severity follows the tier policy. The bar is highest and the same at product and operational, because AI-assisted work needs cleaner code than human-only work to stay free of bugs (ADR-EMG-057): every smell code and health.waiver_unused is a warning up to mvp and an error at product and operational (from mvp with the safety bundle), and the scan applies the stricter threshold set at both. health.regression, a new or worsened high finding against the base revision, follows the same rows. `lifecycle.raise: [health.*]` makes the debt codes errors at a lower tier. Thresholds: thresholds and overrides[].thresholds accept only the smell codes with numeric limits (health.complex_method, health.large_method, health.deep_nesting, health.bumpy_road, health.complex_conditional, health.excess_arguments and health.large_assertion_block), with warn at least 1 and high at least warn (model.invalid_health_threshold); health.primitive_obsession, health.brain_method and health.duplicated_assertion_block take no limits. An invalid override is model.invalid_health_override. Waivers: a waiver names a smell code, a file (a path or a pattern of the exclude dialect), a function and a decision (model.invalid_health_waiver when malformed). A decision that does not exist or is not accepted makes it health.waiver_unjustified, an untiered error that no tier or POA&M item changes or defers, and it waives nothing. A waiver that matches no finding is health.waiver_unused. A waived finding is removed before scoring, so a file whose every finding is waived scores 10.0. Baseline: a project with debt cannot raise its tier to product, where every finding is an error, unless it accepts that debt as a whole (ADR-EMG-059). baseline names a JSON file relative to the manifest directory (no absolute path, no ..) and an accepted decision. The file, `{"schema": "engmod-health-baseline/1", "entries": [{"path", "function", "code", "value"}]}`, lists the accepted findings by path, qualified function name and smell code with the metric value each had when it was written (at least 1), sorted, without timestamps; `enghealth baseline write` creates it and `--check` compares it. A finding is baselined while its current value is at most the recorded one: the report lists it under baselined, it still counts toward the score, and it is neither an error nor a warning of the summary, so `enghealth scan --fail-on-error` ignores it. A finding whose value grew past the recorded one counts at the level of its code and its message says what the baseline accepted, so small increases cannot ratchet in silently; one that shrank stays baselined and --check asks for a rewrite. An entry that matches no finding is health.baseline_stale (row WWWEE), so the baseline only shrinks; a scan restricted to some paths does not report entries of files outside them. A regression is never baselined: the delta check compares with a base revision and does not read the baseline. A baseline whose decision is missing or not accepted suppresses nothing: the scan does not read the file and reports health.waiver_unjustified naming the baseline. A file that is missing, not valid JSON, not engmod-health-baseline/1 or holds an invalid entry is health.baseline_unreadable (untiered; a setup error, exit 2, for enghealth); an empty or unclean path or no decision is model.invalid_health_baseline. The floor: every file scores 10.0 at the two highest tiers (ADR-EMG-087). health.file_below_floor is reported for each file, tests included, whose score is below the floor and that no baseline entry covers (row WWWEE, WWEEE with the safety bundle, a warning without a tier); no POA&M item can defer it. The baseline is the explicit, shrinking list of exceptions: a new file, or one with no baseline entry, has to be clean at once. A file is covered when a baseline entry names a finding of it that the scan found, whatever its value. The message names the file, its score, the floor, the three largest deductions with function and line and the fix; the report (floor, summary.belowFloor, summary.floorCovered) says how many files are below the floor and how many of them the baseline covers. enghealth check applies the floor to the changed files too, where a new or worsened warn finding is no regression. The policy is defined by the pull request: a change can raise a threshold, widen exclude or an override, or lower the tier, and the weakened configuration then applies to both sides of a delta. So enghealth check reads the manifest of the base revision (one that is not there has the default limits of the tier) and reports health.policy_weakened (row WWWEE, WWEEE with safety, evaluated at the stricter of the base and the head tier, so lowering the tier does not lower the level of its own weakening) when the head has a limit above the effective limit of the base for any code, a new exclude pattern, an override that raises a limit, a lower tier or a lower floor. The authoring contract documents the block in its health section and the field sets health, healthThreshold, healthOverride, healthWaiver and healthBaseline.
 
 | Field | Meaning |
 |---|---|
-| `policyDecision` | policyDecision is the accepted decision that records a weakening of this block against the base revision (ADR-EMG-051, amended by the review). |
-| `floor` | floor is the lowest file score that needs no baseline cover (ADR-EMG-087); the range 1.0 to 10.0 is reported by internal/validate with a path. |
+| `exclude` | exclude lists paths left out of the scan, in the dialect of inferenceHints.exclude: relative to the module root, `*`, `?` and `[...]` within one path segment, `**` only as a trailing `/**`, no negation (model.invalid_health_exclude). |
+| `policyDecision` | policyDecision is the accepted decision that records a weakening of this block against the base revision (ADR-EMG-051, amended by the review); it records the weakening only when the base manifest did not already name it, and one that does not exist or is not accepted is health.waiver_unjustified and records nothing. |
+| `floor` | floor is the lowest file score that needs no baseline cover (default 10.0, ADR-EMG-087); outside 1.0 to 10.0 it is model.invalid_health_floor. Lowering it is a policy weakening like a raised limit. |
 
 ### Health waiver
 
@@ -209,7 +254,14 @@ Waives one finding (code, path, function) on the strength of an accepted decisio
 
 ### Life-cycle tier
 
-Declares the project tier: the bar for the default branch and every release. Validation keys the severity of the tier rules on it (internal/validate.TierPolicy). The schema leaves lifecycle, bundles and tierDecision optional so that tools can load and report an incomplete model; internal/validate reports each absent one as an error with its remedy (lifecycle.missing, lifecycle.bundles_missing, lifecycle.tier_decision_missing).
+Declares the project tier: the bar for the default branch and every release (required since v0.11.0, ADR-EMG-031, ADR-EMG-061); work below it happens only in experiments, which the engine does not model. Validation keys the severity of the tier rules on it (internal/validate.TierPolicy). The schema leaves lifecycle, bundles and tierDecision optional so that tools can load and report an incomplete model; internal/validate reports each absent one as an error with its remedy (lifecycle.missing, lifecycle.bundles_missing, lifecycle.tier_decision_missing).
+
+| Field | Meaning |
+|---|---|
+| `tier` | tier is poc < prototype < mvp < product < operational (lifecycle.invalid_tier). The severity of every tier-keyed code follows the row of internal/validate.TierPolicy at this tier. |
+| `bundles` | bundles is required by validation, with no default (lifecycle.bundles_missing, lifecycle.invalid_bundle); foundation always applies, safety adds the DO-178C rules and security the security rules. |
+| `tierDecision` | tierDecision is required by validation: an accepted decision (DEC-TIER-*) with a "Tier: <tier>" line and a "Bundles: <bundles>" line that agree with this block (lifecycle.tier_decision_missing, lifecycle.tier_decision_mismatch). A decision without a Bundles: line no longer means foundation. |
+| `raise` | raise lists codes, or family.* patterns, raised to error regardless of tier; it never lowers a severity, and it lifts the warn cap of a rule in rollout. raise: [health.*] makes the code health codes errors below product. |
 
 ## Process and method
 
@@ -310,6 +362,56 @@ A tool that owns artifact types or opens them.
 | Workspace file | `engmod.work.yml` | - | - |
 | Lock file | engws, engmod.lock.yml (derived) | - | `pins` → Dependency |
 
+### Satisfaction
+
+Records that a published capability meets a required item of another subsystem; composition reports a required item that nothing satisfies.
+
+| Field | Meaning |
+|---|---|
+| `need` | need is the required item, alias::ID (ota-agent::NEED-TELEMETRY-FEED). |
+| `by` | by is the provided capability or hardware item that meets it, alias::ID (telemetry::CAP-TELEM-REPORT). |
+
+### Subsystem
+
+Composes one publication of a dependency into this system (architecture.composition.subsystems).
+
+| Field | Meaning |
+|---|---|
+| `dependency` | dependency is the alias of an engmod.yml dependency. |
+| `publication` | publication is the publication of that dependency the subsystem composes; it must be one the dependency entry lists. |
+
+### Workspace replacement
+
+Resolves one dependency module from a local checkout during multi-repository development; the published coordinates in engmod.yml stay unchanged. engws sync writes the file for the local checkouts under the workspace root.
+
+| Field | Meaning |
+|---|---|
+| `module` | module is the module path of the dependency, as engmod.yml names it. |
+| `path` | path is the checkout directory, relative to engmod.work.yml. It must stay inside the workspace with its symlinks followed (composition.workspace_path_escape, REQ-EMG-049), and its cue.mod/module.cue must declare the same module. |
+
+### Dependency
+
+An exact dependency on another model module: a standard CUE module fetched from the OCI registry CUE_REGISTRY selects and materialized under .engmod/modules (see go doc ./internal/composition). Composition rejects floating or invalid versions, path escapes, cycles, missing manifests and unpublished targets. A local engmod.work.yml can resolve the module from a sibling checkout without changing these coordinates.
+
+| Field | Meaning |
+|---|---|
+| `alias` | alias is the local name of the dependency; a qualified reference alias::ID names an entity it publishes. |
+| `path` | path is the module path of the dependency, ending in its major version (models.example/coffee-fleet/telemetry@v0). |
+| `version` | version is the exact released version composed; it is never a range. |
+| `publications` | publications are the publication IDs of the dependency this model composes; only the entities they list can be referenced. |
+
+### Module
+
+Names the module: the CUE-style module path, its exact version, the stable model identifier and how readers see it.
+
+| Field | Meaning |
+|---|---|
+| `path` | path is the module path, ending in its major version (@v0). |
+| `version` | version is the exact semantic version of this release of the module. |
+| `modelId` | modelId is the stable identifier of the model (for example MY-SYSTEM); a manifest without it is model.id_missing. |
+| `introduction` | introduction is the opening text of the generated architecture document. |
+| `kind` | kind is system for a system model, or process for a module that only describes a process: it needs only the catalog, decisions and process documents (ADR-EMG-264). |
+
 ### Publication
 
 | Field | Meaning |
@@ -342,6 +444,54 @@ A requirement link from a local requirement to a contract item a dependency publ
 | NAF product | `views: naf.products[]` | NAF-… | `viewRef` → View (checked)<br>`concernRefs` → NAF concern (checked) |
 | NAF stakeholder | `views: naf.stakeholders[]` | - | `actorRef` → Actor (checked) |
 | View | `views: views[]` | VIEW-… | `roots` → Functional unit, any model element (checked) |
+
+### Document
+
+A format-neutral formal document: a downstream formal-document generator selects canonical model content through contentRefs and the includeRefs of its sections, with document-control metadata, without format-specific payloads.
+
+### NAF profile
+
+The optional naf block of the views document: NATO Architecture Framework 4.1 metadata that references the canonical architecture instead of duplicating it. engnaf renders it as a deterministic AsciiDoc architecture description, which is framework-aligned and not a claim of NATO certification. Validation checks the actor, stakeholder, concern and view references.
+
+| Field | Meaning |
+|---|---|
+| `framework` | framework is NAF and version 4.1; CUE rejects any other version. |
+
+### NAF concern
+
+A concern stakeholders hold, answered by NAF products.
+
+### NAF product
+
+One NAF product: a viewpoint rendered from an existing engmod view, so capability, service, logical, resource, interface, behavior and requirement concepts stay represented once in the canonical model.
+
+| Field | Meaning |
+|---|---|
+| `viewpoint` | viewpoint is an official NAF 4.1 viewpoint code (C*, S*, L*, P*, A*, including the roadmap and cross-domain viewpoints); CUE rejects any other code. |
+| `viewRef` | viewRef is the engmod view (VIEW-*) the product renders. |
+| `concernRefs` | concernRefs are the concerns the product answers. |
+
+### NAF stakeholder
+
+A stakeholder of the NAF architecture description.
+
+| Field | Meaning |
+|---|---|
+| `actorRef` | actorRef is an existing architecture actor (ACT-*). |
+| `role` | role says what the stakeholder owns or needs. |
+
+### View
+
+One projected view of the model. View IDs are free-form.
+
+| Field | Meaning |
+|---|---|
+| `kind` | kind is architecture-intent, communication, deployment, security, traceability, or the optional state-lifecycle and interaction-flow. A state-lifecycle view is driven by machines: a machine ID as root selects all of its states, its transitions are transition edges (label "TR-ID on EVT [guard] / effect") and the events they wait for on_event edges. Flow views draw flow_next, flow_error, flow_async and flow_ref edges; these and the state edges are view-only relation types. |
+| `authoredStatus` | authoredStatus is the publication status of the view (for example draft, in-review, stable), with authoredStatusExplanation, a short rationale shown in the Document Health Snapshot. |
+| `includeKinds` | includeKinds and excludeKinds filter the nodes by kind. |
+| `includeMappings` | includeMappings and excludeMappings filter the relations by type. |
+| `maxDepth` | maxDepth bounds the traversal from the roots; 0 means unlimited. |
+| `audience` | audience and abstraction are optional publication metadata. |
 
 ## Airborne evidence
 

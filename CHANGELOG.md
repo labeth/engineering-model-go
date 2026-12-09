@@ -10,8 +10,16 @@ semantic versioning.
 
 - **A short, approachable README.** The README now explains the project in pictures: the data model by family, how
   it fits a larger agentic engineering ecosystem, what you get and a verified quick start. The full technical
-  reference moved, with its section headings and anchors, to [docs/reference.md](docs/reference.md). The tests that
-  hold the required-switch table, the tier policy table and the schema version remedy read `docs/reference.md`.
+  reference moved to [docs/reference.md](docs/reference.md).
+- **`docs/` holds only generated files (REQ-EMG-292).** `go run ./cmd/engreference` writes
+  [docs/reference.md](docs/reference.md) from the code: every described diagnostic with its severity by tier and
+  remedy, the required model switches, the tier policy, the rule rollout, the schema versions, every command with the
+  text it prints for `-h` and the MCP tools; and `docs/health-report.schema.json`, the published copy of the schema
+  `internal/health` embeds. `-check` (run by `scripts/validate-all.sh`) fails on a stale file, and
+  `TestDocsHoldsOnlyGeneratedFiles` on any file in `docs/` that no generator writes. The hand-written guides moved into
+  the CUE schema comments (printed by `docs/data-model.md`), the package docs (`go doc`), the `-h` text of every command
+  and decision consequences. Every command answers `-h` with exit status 0 and a guide. Go API: `validate.RuleDocs`,
+  `mcp.Server.Tools`.
 - **`engmcp` works with common MCP clients without a bridge (REQ-EMG-007).** It reads newline-delimited JSON-RPC, the
   stdio transport of the MCP specification, besides `Content-Length` framed messages, and answers each message in the
   framing it came in (the 8 MiB limit applies to both). An `initialize` request without

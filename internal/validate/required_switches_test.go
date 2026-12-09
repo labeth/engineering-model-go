@@ -8,8 +8,6 @@ import (
 	"go/ast"
 	"go/parser"
 	"go/token"
-	"os"
-	"path/filepath"
 	"reflect"
 	"regexp"
 	"sort"
@@ -703,10 +701,11 @@ func assertRequiredRowsComplete(t *testing.T, rows []RequiredSwitch) {
 	}
 }
 
-// The authoring contract rules list the required switches, and the reference
-// (docs/reference.md) "Required model switches" table is the current one.
+// The authoring contract rules list the required switches; the generated
+// reference (internal/reference) renders the same table, and its staleness
+// test keeps docs/reference.md equal to it.
 // TRLC-LINKS: REQ-EMG-045, REQ-EMG-124, REQ-EMG-125
-func TestRequiredSwitchesAreInTheContractAndTheReadme(t *testing.T) {
+func TestRequiredSwitchesAreInTheContractAndTheTable(t *testing.T) {
 	rules := AuthoringRules()
 	if !reflect.DeepEqual(rules.Required, RequiredSwitches()) || len(rules.Required) == 0 {
 		t.Fatalf("rules.required = %+v", rules.Required)
@@ -716,11 +715,10 @@ func TestRequiredSwitchesAreInTheContractAndTheReadme(t *testing.T) {
 	if err != nil || !strings.Contains(string(data), `"required":[{"switch":"engmod.yml lifecycle","code":"lifecycle.missing","remedy":"run the ef-tier-up skill`) {
 		t.Fatalf("rules json lacks the required section: %v", err)
 	}
-	reference, err := os.ReadFile(filepath.Join("..", "..", "docs", "reference.md"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if table := RequiredSwitchesMarkdown(); !strings.Contains(string(reference), table) {
-		t.Fatalf("docs/reference.md does not contain the current RequiredSwitchesMarkdown() table:\n%s", table)
+	table := RequiredSwitchesMarkdown()
+	for _, r := range rules.Required {
+		if row := "| " + r.Switch + " | `" + r.Code + "` | " + r.Remedy + " |\n"; !strings.Contains(table, row) {
+			t.Errorf("RequiredSwitchesMarkdown lacks the row %q", row)
+		}
 	}
 }

@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	engmodel "github.com/labeth/engineering-model-go"
+	"github.com/labeth/engineering-model-go/internal/cliflags"
 )
 
 // Exit codes shared by every subcommand: 0 success, 1 blocking findings (scan
@@ -102,6 +103,41 @@ func runScan(args []string, stdout, stderr io.Writer) int {
 	return finishScan(a, report, streams{stdout, stderr})
 }
 
+// scanSynopsis is the command line of enghealth scan.
+const scanSynopsis = `enghealth scan --model <engmod.yml> [--format text|json|sarif] [--out file] [--tier t] [--fail-on-error] [--cache] [--no-cache] [paths...]
+       enghealth scan --import <report.json> [--model <engmod.yml>] [--tier t] [--format text|json|sarif] [--out file] [--fail-on-error]`
+
+// scanGuide says what enghealth scan measures and writes.
+const scanGuide = `enghealth scan scores the maintainability of the Go, Rust, TypeScript, TSX,
+JavaScript and Python source of a model: ten smells per function (complex
+method, large method, deep nesting, bumpy road, complex conditional, excess
+arguments, primitive obsession, brain method, large and duplicated assertion
+blocks), a score from 10.0 down to 1.0 per file (green from 8.0, yellow from
+4.0, red below) and roll-ups per functional unit, requirement and project.
+The scores are this project's own and are not CodeScene's Code Health.
+
+  enghealth scan --model engmod.yml                         # text summary
+  enghealth scan --model engmod.yml --format json --out health.json
+  enghealth scan --model engmod.yml --format sarif --out health.sarif
+  enghealth scan --model engmod.yml --tier operational --fail-on-error internal/health
+  enghealth scan --import other-engine.json --format sarif  # re-render a conforming report
+
+json is the report engmod-health/1 (docs/health-report.schema.json), sorted,
+canonical and without timestamps or absolute paths; sarif is SARIF 2.1.0. Paths
+are files or directories inside the project root, after the flags. Severity
+follows the tier policy: smells are warnings up to mvp and errors from
+product (from mvp with the safety bundle). A skipped or failed file has the
+level of a regression at the tier. --import validates a report another engine
+wrote and renders it; with --fail-on-error it needs --model or --tier. The
+result cache under .engmod/cache/health is off where CI is set unless --cache,
+and refused while git tracks a file under .engmod.
+
+Exit codes: 0 ok; 1 findings or diagnostics that are errors at the tier, only
+with --fail-on-error; 2 a setup or usage error, never a pass. The metrics,
+weights, limits per tier, waivers, the cache and the formats are the package
+documentation of internal/health (go doc ./internal/health).
+`
+
 // scanArgs are the parsed arguments of enghealth scan.
 type scanArgs struct {
 	modelPath, format, out, tier, importPath string
@@ -126,11 +162,7 @@ func parseScanArgs(args []string, stderr io.Writer) (scanArgs, int) {
 	flags.StringVar(&a.importPath, "import", "", "re-render this engmod-health/1 report (from another engine) instead of scanning")
 	flags.BoolVar(&a.useCache, "cache", false, "use the result cache under .engmod/cache/health although CI is set (it is off in CI by default)")
 	flags.BoolVar(&a.noCache, "no-cache", false, "do not read or write the result cache")
-	flags.Usage = func() {
-		fmt.Fprintln(stderr, "usage: enghealth scan --model <engmod.yml> [--format text|json|sarif] [--out file] [--tier t] [--fail-on-error] [--cache] [--no-cache] [paths...]")
-		fmt.Fprintln(stderr, "       enghealth scan --import <report.json> [--model <engmod.yml>] [--tier t] [--format text|json|sarif] [--out file] [--fail-on-error]")
-		flags.PrintDefaults()
-	}
+	flags.Usage = cliflags.Usage(flags, scanSynopsis, scanGuide)
 	a.usage = flags.Usage
 	if err := flags.Parse(args); err != nil {
 		if errors.Is(err, flag.ErrHelp) {

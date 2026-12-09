@@ -2,8 +2,6 @@
 package validate
 
 import (
-	"os"
-	"path/filepath"
 	"sort"
 	"strconv"
 	"strings"
@@ -94,8 +92,8 @@ func assertBrokenVersionReported(t *testing.T, path string, version int) {
 }
 
 // release.schema_version_not_bumped is an untiered non-core error code with
-// the remedy that names both numbers to raise, and the reference
-// (docs/reference.md) lists the code with it (ADR-EMG-077).
+// the remedy that names both numbers to raise (ADR-EMG-077); the generated
+// reference (internal/reference) prints the remedy from ConsistencyRemedy.
 // Mutation: dropping the code from consistencyRemedies, keying it to a tier,
 // listing it as a core code or editing the remedy fails this test.
 // TRLC-LINKS: REQ-EMG-186
@@ -108,12 +106,5 @@ func TestSchemaVersionNotBumpedIsAnUntieredErrorWithItsRemedy(t *testing.T) {
 	}
 	if TierKeyed(code) || IsCoreCode(code) {
 		t.Errorf("%s must be an untiered non-core code", code)
-	}
-	data, err := os.ReadFile(filepath.Join("..", "..", "docs", "reference.md"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if !strings.Contains(string(data), "`"+code+"`") || !strings.Contains(string(data), remedy) {
-		t.Errorf("docs/reference.md does not list %s with its remedy", code)
 	}
 }

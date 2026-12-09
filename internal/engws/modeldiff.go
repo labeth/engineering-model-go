@@ -3,6 +3,7 @@ package engws
 
 import (
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"io"
@@ -80,6 +81,10 @@ func runModelDiffCommand(args []string, stdout, stderr io.Writer) int {
 	asJSON := sub.Bool("json", false, "")
 	noTrace := sub.Bool("no-trace", false, "")
 	positional, err := parseInterspersed(sub, args)
+	if errors.Is(err, flag.ErrHelp) {
+		fmt.Fprint(stdout, commandUsage("model-diff"))
+		return 0
+	}
 	if err != nil {
 		fmt.Fprintf(stderr, "engws model-diff: %v\n%s", err, Usage)
 		return 2

@@ -13,7 +13,9 @@ import (
 // TRLC-LINKS: REQ-EMG-006
 func TestTrlcHelpSaysWhatItWritesAndHowToCheckIt(t *testing.T) {
 	var stdout, stderr bytes.Buffer
-	run([]string{"-h"}, &stdout, &stderr)
+	if code := run([]string{"-h"}, &stdout, &stderr); code != 0 {
+		t.Errorf("engtrlc -h exits %d, want 0", code)
+	}
 	for _, want := range []string{
 		"usage: engtrlc --model",
 		"model.rsl and",

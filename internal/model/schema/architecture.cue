@@ -77,6 +77,9 @@ package model
 	trustZone?:   string
 }
 
+// #HardwareItem is a physical item: its kind, part number, supplier, DO-254
+// design assurance level (safetyLevel) and the software it hosts. engdoc
+// renders HW/SW interface views from hardware items and interfaces.
 #HardwareItem: {
 	id?:          string
 	name?:        string
@@ -88,6 +91,9 @@ package model
 	hosts?:       #StringList
 }
 
+// #HardwareInterface is a HW/SW interface contract (ICD/IRS) between two
+// hardware items over a bus (busType, for example arinc429, can, spi, i2c,
+// ethernet or cellular), optionally realizing a software interface.
 #HardwareInterface: {
 	id?:                   string
 	name?:                 string
@@ -165,10 +171,15 @@ package model
 	assumptions?: [...#ContractAssumption]
 }
 
+// #Subsystem composes one publication of a dependency into this system
+// (architecture.composition.subsystems).
 #Subsystem: {
-	id?:          string
-	name?:        string
-	dependency?:  string
+	id?:   string
+	name?: string
+	// dependency is the alias of an engmod.yml dependency.
+	dependency?: string
+	// publication is the publication of that dependency the subsystem
+	// composes; it must be one the dependency entry lists.
 	publication?: string
 	source?:      #SubsystemSource
 	ref?:         string
@@ -200,9 +211,15 @@ package model
 	directory?: string
 }
 
+// #Satisfaction records that a published capability meets a required item
+// of another subsystem; composition reports a required item that nothing
+// satisfies.
 #Satisfaction: {
+	// need is the required item, alias::ID (ota-agent::NEED-TELEMETRY-FEED).
 	need?: string
-	by?:   string
+	// by is the provided capability or hardware item that meets it, alias::ID
+	// (telemetry::CAP-TELEM-REPORT).
+	by?: string
 }
 
 #CompositionModel: {
@@ -223,11 +240,16 @@ package model
 	views?: [...#View]
 }
 
+// #InputSubsystem composes one publication of a dependency into this
+// system (architecture.composition.subsystems).
 #InputSubsystem: {
-	id:          string & !=""
-	name?:       string
-	dependency:  string & !=""
-	publication: string & !=""
+	id:    string & !=""
+	name?: string
+	// dependency is the alias of an engmod.yml dependency.
+	dependency: string & !=""
+	// publication is the publication of that dependency the subsystem
+	// composes; it must be one the dependency entry lists.
+	publication:  string & !=""
 	description?: string
 }
 

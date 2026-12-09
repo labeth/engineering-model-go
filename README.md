@@ -1097,16 +1097,16 @@ repositories.
 
 | | What it does | Learn more |
 |---|---|---|
-| **Validation** | Every file is checked against a strict schema, and every ID and link is checked across files. | [Diagnostics](docs/reference.md#model-link-and-acceptance-diagnostics) |
-| **Requirement lint** | Requirement sentences are linted in the EARS style against your catalog of terms. | [Features](docs/reference.md#features) |
-| **Trace matrix** | One table shows, per requirement, the code that implements it and the tests that verify it. | [Code trace markers](docs/reference.md#code-trace-markers) |
-| **MCP server for agents** | 60+ tools let an agent look up records, see the impact of a change and edit the model safely. | [CLI usage](docs/reference.md#cli-usage) |
-| **Docs and views** | Generate AsciiDoc documents, Mermaid and SVG views, Structurizr, SysML v2, OSCAL, Gemara, Threat Dragon, NAF and TRLC/LOBSTER files. | [CLI usage](docs/reference.md#cli-usage) |
-| **Code health** | Scores how easy each function is to change, and can fail a pull request that makes it worse. | [Code health](docs/reference.md#code-health-enghealth) |
-| **Formal behavior checks** | Checks state machine invariants with Quint, and records Rust proofs from Kani as evidence. | [Quint](docs/reference.md#formal-behavior-verification-engquint), [Kani](docs/reference.md#kani-proof-evidence-engkani) |
-| **Life-cycle tiers** | Pick a tier from `poc` to `operational`; the checks grow stricter as the project grows up. | [Life-cycle tier](docs/reference.md#life-cycle-tier) |
-| **Composition** | Compose models from many repositories at exact versions, and link requirements across them. | [Composition](docs/reference.md#system-of-systems-composition) |
-| **Process models** | Describe flows, roles and standard clauses, and see which clauses your process covers. | [Process](docs/reference.md#process-and-method-documents) |
+| **Validation** | Every file is checked against a strict schema, and every ID and link is checked across files. | [Diagnostics](docs/reference.md#diagnostics) |
+| **Requirement lint** | Requirement sentences are linted in the EARS style against your catalog of terms. | [Lint run](docs/data-model.md#lint-run) |
+| **Trace matrix** | One table shows, per requirement, the code that implements it and the tests that verify it. | [Trace markers](internal/codemap/doc.go), [`engtrace`](docs/reference.md#engtrace) |
+| **MCP server for agents** | 60+ tools let an agent look up records, see the impact of a change and edit the model safely. | [`engmcp`](docs/reference.md#engmcp), [MCP tools](docs/reference.md#mcp-tools) |
+| **Docs and views** | Generate AsciiDoc documents, Mermaid and SVG views, Structurizr, SysML v2, OSCAL, Gemara, Threat Dragon, NAF and TRLC/LOBSTER files. | [Commands](docs/reference.md#commands) |
+| **Code health** | Scores how easy each function is to change, and can fail a pull request that makes it worse. | [`enghealth`](docs/reference.md#enghealth) |
+| **Formal behavior checks** | Checks state machine invariants with Quint, and records Rust proofs from Kani as evidence. | [`engquint`](docs/reference.md#engquint), [`engkani`](docs/reference.md#engkani) |
+| **Life-cycle tiers** | Pick a tier from `poc` to `operational`; the checks grow stricter as the project grows up. | [Severity by tier](docs/reference.md#severity-by-life-cycle-tier) |
+| **Composition** | Compose models from many repositories at exact versions, and link requirements across them. | [Composition](docs/data-model.md#composition-across-repositories), [`engws`](docs/reference.md#engws) |
+| **Process models** | Describe flows, roles and standard clauses, and see which clauses your process covers. | [Process and method](docs/data-model.md#process-and-method) |
 
 ## Quick start
 
@@ -1273,7 +1273,8 @@ tools such as `trace.matrix`, `requirements.impact` or `model.patch`.
 
 ## Learn more
 
-- [The full reference](docs/reference.md): every document, field, rule, command and output.
+- [The reference](docs/reference.md), generated from the code: every rule with its severity by tier and
+  remedy, every command with its `-h` text and every MCP tool.
 - The fields and rules of every document, from the schema comments:
   [docs/data-model.md](docs/data-model.md). Process and method: `engprocess -h` and
   `go doc ./internal/process`; requirement kinds and their checks: `go doc ./internal/export/quint`;

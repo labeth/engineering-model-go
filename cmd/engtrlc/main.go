@@ -2,6 +2,7 @@
 package main
 
 import (
+	"errors"
 	"flag"
 	"fmt"
 	"io"
@@ -44,7 +45,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 	packageName := flags.String("package", "", "optional TRLC package name")
 	flags.Usage = cliflags.Usage(flags, "engtrlc --model <engmod.yml> --out-dir <dir> [--package <Name>]", trlcGuide)
 	if err := flags.Parse(args); err != nil {
-		return 2
+		return parseExit(err)
 	}
 
 	if anyBlank(*modelPath, *outDir) || flags.NArg() != 0 {
@@ -73,6 +74,18 @@ func run(args []string, stdout, stderr io.Writer) int {
 	fmt.Fprintf(stdout, "- %s\n", rslPath)
 	fmt.Fprintf(stdout, "- %s\n", reqsPath)
 	return 0
+}
+
+// parseExit is the exit code of a flag parse error: 0 when -h asked for the
+// help, else 2.
+//
+// TRLC-LINKS: REQ-EMG-006
+// ENGMODEL-LINKS: IF-CLI-ENGTRLC, FU-TRLC-EXPORTER
+func parseExit(err error) int {
+	if errors.Is(err, flag.ErrHelp) {
+		return 0
+	}
+	return 2
 }
 
 // anyBlank reports whether any of the values is empty after trimming.

@@ -11,10 +11,10 @@ import (
 	"github.com/santhosh-tekuri/jsonschema/v5"
 )
 
-// reportSchemaJSON is the JSON Schema (draft 2020-12) of the report. The
-// published copy is docs/health-report.schema.json; go:embed cannot reach
-// docs/, so this package keeps the copy it embeds, and a test keeps both
-// byte-identical.
+// reportSchemaJSON is the JSON Schema (draft 2020-12) of the report, the
+// source of the schema. go run ./cmd/engreference publishes it as
+// docs/health-report.schema.json with a generated-file $comment, and the
+// internal/reference tests keep that copy current.
 //
 //go:embed health-report.schema.json
 var reportSchemaJSON []byte

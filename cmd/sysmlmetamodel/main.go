@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"time"
 
+	"github.com/labeth/engineering-model-go/internal/cliflags"
 	"github.com/labeth/engineering-model-go/internal/sysmlmetamodel"
 )
 
@@ -23,6 +24,41 @@ type paths struct {
 	cue       string
 }
 
+// metamodelGuide says what sysmlmetamodel pins and checks.
+const metamodelGuide = `sysmlmetamodel keeps the formal SysML v2 metamodel inventory and its strict
+coverage binding. The formal Systems-Modeling/SysML-v2-Release tag 2026-04 is
+pinned at commit 9baca5908ca28b53da085de69336fde48420ea8f. That release has no
+normative metamodel XMI or Ecore: its XMI directories are standard-library
+model instances, and its release notes say their Eclipse XMI is not fully
+normative OMG XMI. The closest official machine-readable metamodel is the
+Ecore of the aligned Pilot Implementation tag 2026-04, commit
+20897e3122f2c2f8b29389745f0caaaeb7c6e21a:
+
+  KerML 1.0  org.omg.sysml/model/kerml.ecore
+             sha256 62db52cbccf41266ccfa9b3b9cbb4a40384f16ab513f1d8522fd29d9d0fda8e7
+  SysML 2.0  org.omg.sysml.model/src/main/resources/model/SysML.ecore
+             sha256 be71998ca0d9bb7e6081a25e8ead93ce49d623a47ca414b30ee8c572d6d0d753
+
+The exact immutable URLs and authority notes are in
+internal/export/sysml/metamodel/metamodel-sources.json. --mode fetch and
+refresh download into the ignored .engmod/cache tree, verify both hashes and
+regenerate the compact inventory and the coverage binding; --mode check (the
+default, offline, tracked files only) checks them.
+
+  scripts/refresh-sysml-metamodel.sh
+  scripts/check-sysml-metamodel.sh
+
+The check inventories exactly 175 metaclasses, 415 owned properties, 13,318
+effective properties, 209 inheritance edges, 328 derived properties and 66
+relationships. The binding records 262 mapped entries, 328 derived or implied
+entries and no unimplemented entry. The textual rendering classifies 54
+metaclasses as native-rendered and 121 as abstract or implicit, with no
+missing rule; all 66 relationships are classified. CI rejects stale inventory
+hashes, omitted properties or renderer classifications, partial or
+unsupported normative statuses, stale coverage JSON, official-parser
+failures and semantic round-trip differences.
+`
+
 // TRLC-LINKS: REQ-EMG-038, REQ-EMG-039
 func main() {
 	var (
@@ -34,6 +70,7 @@ func main() {
 		registry   = flag.String("registry", "internal/model/sysml_metamodel_generated.go", "generated Go registry")
 		cueBinding = flag.String("cue", "internal/model/schema/sysml_metamodel_generated.cue", "generated CUE binding")
 	)
+	flag.Usage = cliflags.Usage(flag.CommandLine, "sysmlmetamodel [--mode fetch|refresh|bootstrap-coverage|check] [--manifest file] [--cache dir] [--inventory file] [--coverage file] [--registry file] [--cue file]", metamodelGuide)
 	flag.Parse()
 	p := paths{manifest: *manifest, cacheDir: *cacheDir, inventory: *inventory, coverage: *coverage, registry: *registry, cue: *cueBinding}
 	if err := run(*mode, p); err != nil {

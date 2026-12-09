@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	engmodel "github.com/labeth/engineering-model-go"
+	"github.com/labeth/engineering-model-go/internal/cliflags"
 	"github.com/labeth/engineering-model-go/internal/model"
 	"github.com/labeth/engineering-model-go/internal/validate"
 )
@@ -18,6 +19,21 @@ import (
 func main() {
 	os.Exit(run(parseArgs()))
 }
+
+// viewSynopsis is the command line of engview.
+const viewSynopsis = "engview --model <engmod.yml> (--view <id> [--out <file>] | --out-dir <dir>)"
+
+// viewGuide says what engview writes.
+const viewGuide = `engview projects the authored views of the model to deterministic Mermaid:
+one view with --view, or every authored view with --out-dir as
+<view-id>.mmd and a native <view-id>.svg. Each SVG has an accessible title and
+the source and view provenance. A process view is a Mermaid sequence diagram.
+examples/coffee-appliance-six-view shows use-case, logical, process, physical,
+implementation and deployment views of one model.
+
+  engview --model engmod.yml --view VIEW-DEPLOYMENT --out out.mmd
+  engview --model engmod.yml --out-dir generated
+`
 
 // viewArgs holds the parsed engview command line.
 type viewArgs struct {
@@ -35,6 +51,7 @@ func parseArgs() *viewArgs {
 	flag.StringVar(&a.viewID, "view", "", "viewpoint ID to render")
 	flag.StringVar(&a.outPath, "out", "", "optional output file path; defaults to stdout")
 	flag.StringVar(&a.outDir, "out-dir", "", "optional directory for rendering every authored view as <view-id>.mmd and <view-id>.svg")
+	flag.Usage = cliflags.Usage(flag.CommandLine, viewSynopsis, viewGuide)
 	flag.Parse()
 	return a
 }
@@ -45,7 +62,7 @@ func parseArgs() *viewArgs {
 // ENGMODEL-LINKS: IF-CLI-ENGVIEW, FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS, FU-CLI-ORCHESTRATION, FU-VIEW-PROJECTION, FU-ASCIIDOC-GENERATOR, FU-VALIDATION-ENGINE, CTRL-TRACEABILITY-COVERAGE, STATE-MODEL-INVALID, EVT-VALIDATION-FAILED, FLOW-ARTIFACT-EXPORT, DO-VIEW-DIAGRAM
 func run(a *viewArgs) int {
 	if strings.TrimSpace(a.modelPath) == "" || (strings.TrimSpace(a.viewID) == "" && strings.TrimSpace(a.outDir) == "") {
-		fmt.Fprintln(os.Stderr, "usage: engview --model <engmod.yml> (--view <id> [--out <file>] | --out-dir <dir>)")
+		flag.Usage()
 		return 2
 	}
 	if strings.TrimSpace(a.outDir) == "" {

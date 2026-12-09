@@ -96,6 +96,12 @@ a mapping.
     --profile examples/payments-engineering-sample/oscal/profile-nist-800-53-low.json \
     --catalog examples/payments-engineering-sample/oscal/catalog-nist-800-53-rev5-subset.json \
     --ssp-out ssp.json --ar-out ar.json --poam-out poam.json
+
+Validate the written documents with the containerized OSCAL CLI, for example:
+
+  podman run --rm -v "$PWD":/work:Z -w /work docker.io/matthewruge/oscal-cli:0.2.0 ssp validate --as json ssp.json
+  podman run --rm -v "$PWD":/work:Z -w /work docker.io/matthewruge/oscal-cli:0.2.0 ar validate --as json ar.json
+  podman run --rm -v "$PWD":/work:Z -w /work docker.io/matthewruge/oscal-cli:0.2.0 poam validate --as json poam.json
 `
 
 // requested reports whether an output path flag is set.

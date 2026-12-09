@@ -51,7 +51,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 	outPath := flags.String("out", "", "output .lobster JSON file")
 	flags.Usage = cliflags.Usage(flags, "englobster --model <engmod.yml> --tests-dir <dir> --out <activity.lobster> [--requirements-package <pkg>] [--activity-namespace <ns>]", lobsterGuide)
 	if err := flags.Parse(args); err != nil {
-		return 2
+		return parseExit(err)
 	}
 
 	if anyBlank(*modelPath, *testsDir, *outPath) {
@@ -81,6 +81,18 @@ func run(args []string, stdout, stderr io.Writer) int {
 	}
 	fmt.Fprintf(stdout, "Generated activity lobster trace: %s\n", strings.TrimSpace(*outPath))
 	return 0
+}
+
+// parseExit is the exit code of a flag parse error: 0 when -h asked for the
+// help, else 2.
+//
+// TRLC-LINKS: REQ-EMG-006
+// ENGMODEL-LINKS: IF-CLI-ENGLOBSTER, FU-LOBSTER-EXPORTER
+func parseExit(err error) int {
+	if errors.Is(err, flag.ErrHelp) {
+		return 0
+	}
+	return 2
 }
 
 // anyBlank reports whether any of the values is empty after trimming.

@@ -3022,6 +3022,7 @@ projections of the old vocabulary are not touched here (another change).
 
 - REQ-EMG-184 is retired and REQ-EMG-218 replaces it; REQ-EMG-139, REQ-EMG-187 and REQ-EMG-093 name the schema error instead of the removed codes.
 - A model that still writes a removed field gets a plain schema error with no remedy line; the README migration table keeps the old fix for one release note.
+- What to write instead of each removed field: for pinned.fingerprint of a requirement link, nothing (pin the dependency version only); for ref of a contract.provides or contract.requires entry, realizes naming the realizing requirement; for composition.allocations, requirement links (reqLinks); for behavior.states and the relationship types transitions_to and triggered_by, behavior.machines. A requirement is traced to a requirement of another model only with requirement links; engws migrate-links is removed and rejected as an unknown command.
 
 [[ADR-EMG-230]]
 == ADR-EMG-230: Decisions, risks and threat scenarios share one acceptance record tied to a person, an independence and a revision

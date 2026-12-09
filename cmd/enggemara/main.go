@@ -43,7 +43,9 @@ internal/export/gemara (go doc ./internal/export/gemara).
 
 Check the written documents with scripts/validate-gemara.sh, which runs cue vet
 against the official schemas (GEMARA_SCHEMA_DIR=<checkout of gemaraproj/gemara>),
-and the MCP tool gemara.validate for the cross references.
+and the MCP tool gemara.validate for the cross references. In this repository,
+go test -run TestGemara ./... loads the documents with the go-gemara SDK loader
+and its type discriminator.
 `
 
 // gemaraArgs holds the parsed enggemara command line.

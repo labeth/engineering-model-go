@@ -14,7 +14,8 @@ import (
 // (ADR-EMG-050). It holds no timestamp and no absolute path, and every list is
 // sorted, so two runs on one tree give byte-identical reports. It is the only
 // thing the roll-ups, the exports and the delta check read; no engine internals
-// leak into it. docs/health-report.schema.json describes it.
+// leak into it. health-report.schema.json of this package describes it (published as
+// docs/health-report.schema.json).
 
 // EngineInfo names the engine that produced the report and the scoring it
 // applied.

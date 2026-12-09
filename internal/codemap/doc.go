@@ -59,6 +59,16 @@
 // Rust the marker block may stand above or below the attributes of an item
 // such as #[derive(..)].
 //
+// Container build files (Dockerfile, Containerfile, *.Dockerfile,
+// *.Containerfile) may carry the three markers as # comment lines, and
+// Markdown files the same markers in HTML comments outside code fences (a
+// fence closes only on one at least as long, as in CommonMark) and outside
+// lines indented four or more columns. These markers apply to the whole file,
+// which implements (never verifies) the linked requirements under its
+// CODE-<PATH> identifier; they are optional, so an unmarked Dockerfile or
+// README raises nothing. Only regular files up to 512 KiB are read; larger
+// files and symlinks are skipped.
+//
 // Runtime manifests name their owner with the annotations
 // engmodel.dev/owner-unit and engmodel.dev/runtime-description (the deployed
 // responsibility, not the file path); a managed resource outside the
@@ -66,6 +76,12 @@
 // object or control of the model.
 //
 // # What the scan enforces
+//
+// On the command line (engdoc, engtrace, engoscal, enggemara) a relative
+// --code-root is relative to the current directory, and one that does not
+// exist stops the command with status 2; the library options (CodeRoot)
+// resolve a relative path against the directory of the model. The default is
+// the module root.
 //
 // The scan covers the module root: the git working tree root, or the
 // manifest directory when another engmod.yml encloses the model. Directories
@@ -82,8 +98,50 @@
 // an error. A TRLC-LINKS or ENGMODEL-LINKS marker whose ID does not resolve in
 // the nearest enclosing model is code.dangling_requirement_link or
 // code.dangling_model_link (internal/trace), also errors: engdoc then fails
-// its zero-error gate and engtrace exits 1. Not enforced: a file without
+// its zero-error gate and engtrace exits 1. Code is scoped to its nearest
+// enclosing model root, so links resolve against the closest model rather
+// than the whole tree. A requirement with no implementing code or test is the
+// warning requirement.orphan, and a requirement linked from code that does
+// not exist raises requirement.internal_link. Not enforced: a file without
 // ENGMODEL-OWNER-UNIT, and model links on public APIs and schemas.
+//
+// Language details the table below does not show:
+//
+//   - JavaScript (.js, .mjs, .cjs): named functions and generators, methods,
+//     classes and directly bound function values. Anonymous callbacks and
+//     top-level statements are not declarations; classic-script load order
+//     and runtime behavior are not inferred. Syntax errors and several
+//     declarations on one line are errors rather than ambiguous trace credit.
+//   - Python (.py): functions (async and nested too), methods and classes.
+//     Decorated declarations keep their definition-line coordinates, and
+//     multiline decorators do not detach the trace comments above them.
+//     Strings and docstrings cannot create markers. Syntax errors fail
+//     declaration coverage; lambdas and top-level script effects are outside
+//     the scope.
+//   - C and C++ (.c; .h, .hh, .hpp, .hxx, .cc, .cpp, .cxx, .h read with the
+//     C++ grammar): a function's name is its declarator as written
+//     (Class::method, Pool<T>::take, operator==, ~Queue), qualified by the
+//     classes it is defined in, not by namespaces. Prototypes and forward
+//     declarations take no markers (a marker above one is
+//     code.trace_unattached). The preprocessor is not run: syntax the grammar
+//     cannot read outside a function body (a macro, an #ifdef that splits a
+//     declaration, a compiler extension) is the warning code.parse_error at
+//     its line, since a declaration there may be missed; such errors inside a
+//     function body or in a file under tests/ are not reported. Overloads
+//     share an automatic trace identifier; a TRACE-ID marker names one apart.
+//     enghealth does not read C or C++.
+//   - Verilog (.v) is read lexically, one requirement-link block per module;
+//     HDL syntax is not validated, designs are not elaborated and macros are
+//     not expanded. An unresolved macro invocation that may affect a module
+//     declaration and a malformed module boundary are errors; a macro in an
+//     expression inside a module is a warning that asks for independent build
+//     evidence; every conditional branch is inspected. Linked tb_*.v and
+//     *_tb.v testbenches are verification links with status not-run until
+//     result evidence is supplied.
+//
+// Test-source links do not count as production implementation in the trace
+// matrix, and test_*.py, *_test.py and testbench links stay not-run until a
+// result artifact under test-results/ reports them.
 //
 //	Language    Trace-required declarations                       Linkable, not required
 //	Go          functions, methods, tests (helpers in *_test.go   types, API and schema structs,
@@ -138,6 +196,14 @@
 //	    #[test]
 //	    fn reads_clock() {}             // verifies REQ-SIM-001
 //	}
+//
+// A Go test is environment gated when it skips depending on an environment
+// variable or testing.Short(): one of its first three statements is an if
+// whose condition or initializer calls os.Getenv, os.LookupEnv or
+// testing.Short() and whose body calls t.Skip, t.Skipf or t.SkipNow. A gate in
+// a later statement or in a helper the test calls is not detected, so such a
+// test counts as ungated. A requirement whose every linked Go test is gated is
+// gatedOnly in the trace matrix and verification.gated_only.
 //
 // # Tested and passed
 //

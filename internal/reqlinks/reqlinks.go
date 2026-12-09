@@ -9,6 +9,48 @@
 // published versions are immutable, so the pinned version is the review
 // record, and engws bump compares the item's meaning between the pinned and
 // the new version.
+//
+// The model check compares no content: a pin other than the dependency pin in
+// engmod.yml is link.version_mismatch, an item missing at the published
+// dependency pin is link.broken, and a dependency resolved from a workspace
+// replacement (a checkout, not a version) raises no link finding at all, so
+// editing a child in a workspace never churns its users. Review happens when a
+// dependency is bumped, with the engws commands (engws -h; the fixture is
+// examples/requirement-links):
+//
+//	engws link add --parent REQ-SYS-002 encoder::CAP-A-1
+//	  writes a claimed link pinned to the dependency version, after checking
+//	  that the parent exists and the child is a published capability or
+//	  assumption of use at that version (workspace off); prints
+//	  "engws: added LNK-SYS-002-ENCODER-2 REQ-SYS-002 -> encoder::CAP-A-1
+//	  (v0.1.0, claimed); review it with engws review-links --accept ..."
+//	engws bump <repo> <alias> <version>
+//	  moves the pin, then compares each link on the alias by meaning: the
+//	  item's kind, text and verification criteria and each realizing
+//	  requirement's text and verification criteria; status, notes,
+//	  criticality, verification methods, title and tags are not compared.
+//	  The same meaning moves pinned.version (moved); a changed meaning, a
+//	  pinned version that cannot be resolved (review) or an item gone at the
+//	  new version (broken) keeps the old pin. Lines look like
+//	    review LNK-SYS-001-ENCODER (encoder::CAP-A-1: REQ-A-001 text)
+//	    moved LNK-SYS-002-ENCODER v0.2.0 -> v0.3.0
+//	engws review-links [--show]
+//	  lists the links that need review, one line each, for example
+//	    LNK-SYS-001-ENCODER encoder::CAP-A-1: version_mismatch (pinned v0.2.0,
+//	    dependency v0.3.0): changed REQ-A-001 text
+//	  --show adds the parent requirement and the item with its realizing
+//	  requirements before and after, the changed lines marked - and +.
+//	engws review-links --accept LNK-SYS-001-ENCODER --by ACT-SYSTEM-OWNER \
+//	    --rationale "Two sentences per epoch still give one position per epoch."
+//	  sets pinned.version to the dependency pin, reviewedBy, reviewedOn, the
+//	  rationale and status accepted, changing only those lines; the actor must
+//	  be in architecture.actors and a broken link cannot be accepted.
+//
+// An accepted link without a model actor in reviewedBy or a calendar date in
+// reviewedOn is link.review_unrecorded; only accepted links at the dependency
+// pin count toward the trace roll-up of the system requirement.
+// pinned.fingerprint is removed: a link that carries it fails the load with
+// the schema error field not allowed.
 package reqlinks
 
 import (

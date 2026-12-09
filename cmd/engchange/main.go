@@ -2,12 +2,14 @@
 package main
 
 import (
+	"errors"
 	"flag"
 	"fmt"
 	"os"
 	"strings"
 
 	engmodel "github.com/labeth/engineering-model-go"
+	"github.com/labeth/engineering-model-go/internal/cliflags"
 	"github.com/labeth/engineering-model-go/internal/validate"
 )
 
@@ -25,24 +27,49 @@ type engchangeRequest struct {
 	delta     string
 }
 
+// changeGuide says what a requirements delta is and what each operation does.
+const changeGuide = `engchange plans, inspects and atomically applies a requirements delta: a YAML
+file with version: 1 and requirements.add (new requirements), update (whole
+requirements by id) and remove (ids). Planning and diffing never write the
+model. apply validates the complete candidate model, keeps unchanged YAML
+nodes and comments, and atomically replaces model/requirements.yml only when
+no blocking diagnostic is present.
+
+  engchange validate --root examples/payments-engineering-sample --delta requirements-delta.yml
+  engchange diff     --root examples/payments-engineering-sample --delta requirements-delta.yml
+  engchange apply    --root examples/payments-engineering-sample --delta requirements-delta.yml
+`
+
+// changeCommands are the operations of engchange with what each does.
+var changeCommands = map[string]string{
+	"validate": "check the delta and the model it would give; write nothing",
+	"diff":     "print the change of model/requirements.yml the delta makes; write nothing",
+	"apply":    "validate, then atomically replace model/requirements.yml",
+}
+
+// isHelp reports whether arg asks for the help.
+// TRLC-LINKS: REQ-EMG-031
+func isHelp(arg string) bool {
+	return arg == "-h" || arg == "--help" || arg == "help"
+}
+
 // parseEngchangeArgs reads the operation and flags. It returns the exit code 2 when the command line is unusable.
 // TRLC-LINKS: REQ-EMG-031
 // ENGMODEL-LINKS: FU-MODEL-CHANGE, IF-CLI-ENGCHANGE
 func parseEngchangeArgs(args []string) (engchangeRequest, int, bool) {
-	if len(args) < 1 {
+	if len(args) < 1 || isHelp(args[0]) || changeCommands[args[0]] == "" {
 		usage()
-		return engchangeRequest{}, 2, false
+		return engchangeRequest{}, helpCode(args), false
 	}
-	operation := strings.TrimSpace(args[0])
+	operation := args[0]
 	flags := flag.NewFlagSet("engchange "+operation, flag.ContinueOnError)
 	flags.SetOutput(os.Stderr)
 	root := flags.String("root", ".", "model root containing engmod.yml and requirements.yml")
 	delta := flags.String("delta", "", "requirements delta YAML")
-	if err := flags.Parse(args[1:]); err != nil {
-		return engchangeRequest{}, 2, false
-	}
-	if operation != "validate" && operation != "diff" && operation != "apply" {
-		usage()
+	flags.Usage = cliflags.Usage(flags, "engchange "+operation+" --root <model-root> --delta <requirements-delta.yml>", changeCommands[operation]+"\n")
+	if err := flags.Parse(args[1:]); errors.Is(err, flag.ErrHelp) {
+		return engchangeRequest{}, 0, false
+	} else if err != nil {
 		return engchangeRequest{}, 2, false
 	}
 	if strings.TrimSpace(*delta) == "" {
@@ -104,8 +131,23 @@ func printDiagnostics(diagnostics []validate.Diagnostic) {
 	}
 }
 
+// usage prints the command line, the guide and the operations.
 // TRLC-LINKS: REQ-EMG-031
 // ENGMODEL-LINKS: FU-MODEL-CHANGE, IF-CLI-ENGCHANGE
 func usage() {
-	fmt.Fprintln(os.Stderr, "usage: engchange <validate|diff|apply> --root <model-root> --delta <requirements-delta.yml>")
+	fmt.Fprintf(os.Stderr, "usage: engchange <command> --root <model-root> --delta <requirements-delta.yml>\n\n%s\ncommands:\n", changeGuide)
+	for _, name := range []string{"validate", "diff", "apply"} {
+		fmt.Fprintf(os.Stderr, "  %-10s %s\n", name, changeCommands[name])
+	}
+	fmt.Fprintln(os.Stderr, "\nrun engchange <command> -h for the flags of a command")
+}
+
+// helpCode is the exit code of a command line that ends with the usage: 0
+// when it asked for the help, else 2.
+// TRLC-LINKS: REQ-EMG-031
+func helpCode(args []string) int {
+	if len(args) > 0 && isHelp(args[0]) {
+		return 0
+	}
+	return 2
 }
