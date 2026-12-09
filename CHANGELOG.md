@@ -6,6 +6,8 @@ semantic versioning.
 
 ## [Unreleased]
 
+## [0.17.0] — 2026-12-09: strategy documents and a README and reference generated from the schema
+
 ### Added
 
 - **Strategy documents (ADR-EMG-293, REQ-EMG-293 to REQ-EMG-299).** Seven optional documents hold the strategy of a module
