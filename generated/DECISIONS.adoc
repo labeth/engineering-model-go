@@ -3366,8 +3366,10 @@ names.
 [[ADR-EMG-293]]
 == ADR-EMG-293: Strategy is a set of optional documents of the engineering model, with module kind strategy and a prefix registry
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-08
+Accepted by:: @labeth, on 2026-12-09, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "i accept both" (ADR-EMG-293 and DEC-HEALTH-STRATEGY-2026-12-08).
 
 === Context
 
@@ -3377,8 +3379,8 @@ and work packages, the capacity to do it and the trace links from the strategy d
 models publish. The records lived as draft files outside the engine, so nothing checked their references, the links to
 the system models were unpinned and the prefixes of their IDs clashed with the documents of the engine (PH- of the
 process phases, ASM- of threat assumptions). The engine already composes modules by alias with pinned versions,
-publications and a lock. The owner asked for strategy to be added to the engine. Recommended by the implementing agent,
-to be accepted by the owner.
+publications and a lock. The owner asked for strategy to be added to the engine. Recommended by the implementing agent;
+the owner accepted it on 2026-12-09.
 
 === Decision
 
@@ -3609,8 +3611,10 @@ decision, so health.policyDecision of engmod.yml names it, which records the gro
 [[DEC-HEALTH-STRATEGY-2026-12-08]]
 == DEC-HEALTH-STRATEGY-2026-12-08: The requirements of the strategy documents stay implemented, deferred by one POA&M item, until a person reviews them
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-08
+Accepted by:: @labeth, on 2026-12-09, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "i accept both" (ADR-EMG-293 and DEC-HEALTH-STRATEGY-2026-12-08).
 
 === Context
 
@@ -3620,18 +3624,18 @@ person's review; an AI review does not count as one. At the operational tier a r
 lifecycle.requirement_unverified, an error, so the model check fails unless a POA&M item defers it. The new item
 POAM-HUMAN-REVIEW-STRATEGY-2026-12-08 grows the deferred set against the base revision, which enghealth check reports as
 health.policy_weakened until health.policyDecision names an accepted decision that records it. Recommended by the
-implementing agent, to be accepted by the owner.
+implementing agent; the owner accepted it on 2026-12-09.
 
 === Decision
 
 The 7 requirements (REQ-EMG-293 to REQ-EMG-299) stay implemented and POAM-HUMAN-REVIEW-STRATEGY-2026-12-08 (due 2027-01-31, with a
-reason) defers their lifecycle.requirement_unverified until a person reviews the change and records verified. When the
-owner accepts this decision, health.policyDecision of engmod.yml names it, which records the growth of the deferred set
+reason) defers their lifecycle.requirement_unverified until a person reviews the change and records verified. The owner
+accepted this decision, so health.policyDecision of engmod.yml names it, which records the growth of the deferred set
 for enghealth check.
 
 === Consequences
 
-- Until the owner accepts this decision and engmod.yml names it in health.policyDecision, enghealth check against a base without the item fails with health.policy_weakened.
+- engmod.yml names this decision in health.policyDecision, so enghealth check against a base without the item records the larger deferred set instead of failing with health.policy_weakened.
 - Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.
 
 [[DEC-REQUIREMENT-REVIEW-2026-12-03]]

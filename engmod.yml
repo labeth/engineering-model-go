@@ -500,7 +500,7 @@ lifecycle:
   tierDecision: DEC-TIER-OPERATIONAL
 requirementLinks: strict
 health:
-  policyDecision: DEC-HEALTH-HUMAN-REVIEW-2026-12-08
+  policyDecision: DEC-HEALTH-STRATEGY-2026-12-08
   exclude:
   - generated/**
   - internal/model/sysml_metamodel_generated.go
