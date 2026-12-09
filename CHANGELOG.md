@@ -6,6 +6,8 @@ semantic versioning.
 
 ## [Unreleased]
 
+## [0.17.1] — 2026-12-09: the strategy API
+
 ### Added
 
 - **Strategy API (REQ-EMG-300).** The root package `engmodel` exports the strategy record types of `Bundle` as aliases in
