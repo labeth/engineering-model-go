@@ -1005,27 +1005,27 @@ Architecture decision records are generated separately and linked here as a comp
 |2026-12-09
 |xref:DECISIONS.adoc#ADR-EMG-300[ADR-EMG-300]
 |A module keeps the display data of its own tools in a generic extension document, passed through unchanged
-|proposed
+|accepted
 |2026-12-10
 |xref:DECISIONS.adoc#ADR-EMG-301[ADR-EMG-301]
 |A value stream carries the organisation's classification, value proposition and stakeholders, and a stage its source identity and the stages it refines
-|proposed
+|accepted
 |2026-12-10
 |xref:DECISIONS.adoc#ADR-EMG-302[ADR-EMG-302]
 |A data domain carries the organisation's classification, handling and placement of its data, and the capabilities that create and use it
-|proposed
+|accepted
 |2026-12-10
 |xref:DECISIONS.adoc#ADR-EMG-303[ADR-EMG-303]
 |An obligation carries the organisation's subject area, reasons, sources, key dates, basis, confirmation and what it asks of the platform
-|proposed
+|accepted
 |2026-12-10
 |xref:DECISIONS.adoc#ADR-EMG-304[ADR-EMG-304]
 |An application carries an estimate of its user base and a review note on its application type
-|proposed
+|accepted
 |2026-12-10
 |xref:DECISIONS.adoc#ADR-EMG-305[ADR-EMG-305]
 |A process flow groups its steps in step groups that its steps name
-|proposed
+|accepted
 |2026-12-10
 |xref:DECISIONS.adoc#DEC-CODE-EXEMPT-MODEL-ONLY[DEC-CODE-EXEMPT-MODEL-ONLY]
 |Eight machine elements are model-only and have no code site, so they are exempt from element to code coverage
@@ -1041,7 +1041,7 @@ Architecture decision records are generated separately and linked here as a comp
 |2026-12-09
 |xref:DECISIONS.adoc#DEC-HEALTH-EA-FIELDS-2026-12-10[DEC-HEALTH-EA-FIELDS-2026-12-10]
 |The requirements of the enterprise record fields, step groups and extension document stay implemented, deferred by one POA&M item, until a person reviews them
-|proposed
+|accepted
 |2026-12-10
 |xref:DECISIONS.adoc#DEC-HEALTH-HUMAN-REVIEW-2026-11-27[DEC-HEALTH-HUMAN-REVIEW-2026-11-27]
 |The requirements of the integration of 2026-11-27 stay implemented, deferred by one POA&M item, until a person reviews them

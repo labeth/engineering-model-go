@@ -3601,8 +3601,10 @@ dependencies, the reference library depends on it, and team models depend on bot
 [[ADR-EMG-300]]
 == ADR-EMG-300: A module keeps the display data of its own tools in a generic extension document, passed through unchanged
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-10
+Accepted by:: @labeth, on 2026-12-10, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "accept ADR-EMG-300 to 305 and DEC-HEALTH-EA-FIELDS-2026-12-10".
 
 === Context
 
@@ -3611,7 +3613,7 @@ that their pages show data that is no part of the model: the colours, layout and
 their categories and the labels of codes. Putting each such field into the schema would make the engine carry the
 presentation of one team's pages, and a field per tool would never end. Leaving the data out of the model makes the
 generated package incomplete, or keeps it in a second store keyed by the same IDs that nothing checks. Recommended by
-the implementing agent; proposed, not accepted.
+the implementing agent; accepted by the owner on 2026-12-10.
 
 === Decision
 
@@ -3634,8 +3636,10 @@ namespace given twice), in rollout at warn in v0.18 with enforce-new planned for
 [[ADR-EMG-301]]
 == ADR-EMG-301: A value stream carries the organisation's classification, value proposition and stakeholders, and a stage its source identity and the stages it refines
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-10
+Accepted by:: @labeth, on 2026-12-10, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "accept ADR-EMG-300 to 305 and DEC-HEALTH-EA-FIELDS-2026-12-10".
 
 === Context
 
@@ -3643,7 +3647,7 @@ The published data of an enterprise architecture team classifies its value strea
 states each stream's value proposition and stakeholders, and lists for a stage of a specialised stream the stage of the
 general stream it refines. A stage also has an identity in the team's source tool, which a converter must keep so that
 a stage regrouped there keeps its stable ID. The value stream and stage of ADR-EMG-294 had no place for any of these.
-Recommended by the implementing agent; proposed, not accepted.
+Recommended by the implementing agent; accepted by the owner on 2026-12-10.
 
 === Decision
 
@@ -3663,8 +3667,10 @@ one strategy.reference_unpublished, as for other part references.
 [[ADR-EMG-302]]
 == ADR-EMG-302: A data domain carries the organisation's classification, handling and placement of its data, and the capabilities that create and use it
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-10
+Accepted by:: @labeth, on 2026-12-10, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "accept ADR-EMG-300 to 305 and DEC-HEALTH-EA-FIELDS-2026-12-10".
 
 === Context
 
@@ -3673,7 +3679,7 @@ where its records are created and kept, whether it holds data of each class, the
 what it includes and excludes, its concepts and why it exists, which capabilities create and use its data, a verdict per
 place and per group of places where its records may be kept, where they are kept today, the open questions and how it
 maps onto the domains of another classification scheme. The data domain of ADR-EMG-294 had a statement only.
-Recommended by the implementing agent; proposed, not accepted.
+Recommended by the implementing agent; accepted by the owner on 2026-12-10.
 
 === Decision
 
@@ -3692,8 +3698,10 @@ with the allowed prefixes like the other enterprise references.
 [[ADR-EMG-303]]
 == ADR-EMG-303: An obligation carries the organisation's subject area, reasons, sources, key dates, basis, confirmation and what it asks of the platform
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-10
+Accepted by:: @labeth, on 2026-12-10, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "accept ADR-EMG-300 to 305 and DEC-HEALTH-EA-FIELDS-2026-12-10".
 
 === Context
 
@@ -3701,7 +3709,7 @@ The published obligation pages of an enterprise architecture team group obligati
 areas, say why and where the organisation is bound, link the sources the obligation rests on, list its key dates, state
 in the organisation's words how the obligation was established and how far it is confirmed, and say what it asks of each
 part of the platform or tooling and what that part gives. The obligation of ADR-EMG-294 had none of these. Recommended by
-the implementing agent; proposed, not accepted.
+the implementing agent; accepted by the owner on 2026-12-10.
 
 === Decision
 
@@ -3718,14 +3726,16 @@ part of the platform as text, not a reference.
 [[ADR-EMG-304]]
 == ADR-EMG-304: An application carries an estimate of its user base and a review note on its application type
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-10
+Accepted by:: @labeth, on 2026-12-10, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "accept ADR-EMG-300 to 305 and DEC-HEALTH-EA-FIELDS-2026-12-10".
 
 === Context
 
 The published application portfolio of an enterprise architecture team shows for each application a band of its users
 and, where its application type is under review, a note on that review. The application of ADR-EMG-294 had neither.
-Recommended by the implementing agent; proposed, not accepted.
+Recommended by the implementing agent; accepted by the owner on 2026-12-10.
 
 === Decision
 
@@ -3739,15 +3749,17 @@ Recommended by the implementing agent; proposed, not accepted.
 [[ADR-EMG-305]]
 == ADR-EMG-305: A process flow groups its steps in step groups that its steps name
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-10
+Accepted by:: @labeth, on 2026-12-10, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "accept ADR-EMG-300 to 305 and DEC-HEALTH-EA-FIELDS-2026-12-10".
 
 === Context
 
 The published process pages of an enterprise architecture team draw a flow's steps in groups (lanes or blocks), each
 with a title and sometimes a condition under which the group applies. The flow of ADR-EMG-264 had a group for the flow
-itself but none for its steps, so the drawing could not be generated. Recommended by the implementing agent; proposed,
-not accepted.
+itself but none for its steps, so the drawing could not be generated. Recommended by the implementing agent; accepted by the owner
+on 2026-12-10.
 
 === Decision
 
@@ -3852,8 +3864,10 @@ check.
 [[DEC-HEALTH-EA-FIELDS-2026-12-10]]
 == DEC-HEALTH-EA-FIELDS-2026-12-10: The requirements of the enterprise record fields, step groups and extension document stay implemented, deferred by one POA&M item, until a person reviews them
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-10
+Accepted by:: @labeth, on 2026-12-10, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "accept ADR-EMG-300 to 305 and DEC-HEALTH-EA-FIELDS-2026-12-10".
 
 === Context
 
@@ -3862,19 +3876,19 @@ references, process step groups and the extension document, ADR-EMG-300 to ADR-E
 verified without a person's review; an AI review does not count as one. At the operational tier a requirement that is
 not verified is lifecycle.requirement_unverified, an error, so the model check fails unless a POA&M item defers it. The
 new item POAM-HUMAN-REVIEW-EA-FIELDS-2026-12-10 grows the deferred set; DEC-HEALTH-EA-2026-12-09, which
-health.policyDecision names, records REQ-EMG-301 to REQ-EMG-311 only. Recommended by the implementing agent; proposed,
-not accepted.
+health.policyDecision names, records REQ-EMG-301 to REQ-EMG-311 only. Recommended by the implementing agent; accepted by the owner
+on 2026-12-10.
 
 === Decision
 
 REQ-EMG-312 to REQ-EMG-316 stay implemented and POAM-HUMAN-REVIEW-EA-FIELDS-2026-12-10 (due 2027-01-31, with a reason)
-defers their lifecycle.requirement_unverified until a person reviews the change and records verified. When the owner
-accepts this decision, health.policyDecision of engmod.yml names it, which records the growth of the deferred set for
+defers their lifecycle.requirement_unverified until a person reviews the change and records verified. health.policyDecision of engmod.yml
+names it, which records the growth of the deferred set for
 enghealth check.
 
 === Consequences
 
-- Until the owner accepts it, health.policyDecision keeps naming DEC-HEALTH-EA-2026-12-09, which does not cover these five requirements.
+- health.policyDecision names this decision, so enghealth check against the base records the growth of the deferred set by these five requirements.
 - Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.
 
 [[DEC-HEALTH-HUMAN-REVIEW-2026-11-27]]
