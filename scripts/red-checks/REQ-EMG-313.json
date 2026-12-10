@@ -1,0 +1,12 @@
+{
+  "requirement": "REQ-EMG-313",
+  "checks": [
+    {
+      "file": "internal/model/enterprise.go",
+      "find": "stage.refs(\"refines\", st.Refines, \"VS-\")",
+      "replace": "stage.refs(\"refines\", st.Refines, \"BCAP-\")",
+      "command": ["go", "test", "-count=1", "./internal/model", "-run", "TestEnterpriseRecordFields|TestEnterpriseFieldReferences|TestLoadExtensionDocument|TestExtensionValuesPassThrough"],
+      "expected": { "verdict": "RED", "assertion": "TestEnterpriseFieldReferences" }
+    }
+  ]
+}

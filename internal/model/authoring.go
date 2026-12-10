@@ -159,6 +159,8 @@ var documentContracts = map[string]documentContract{
 	"strategy": {"strategy.cue", StrategyDocument{}}, "measures": {"measures.cue", MeasuresDocument{}},
 	"roadmap": {"roadmap.cue", RoadmapDocument{}}, "capacity": {"capacity.cue", CapacityDocument{}},
 	"traceLinks": {"tracelinks.cue", TraceLinksDocument{}},
+	"enterprise": {"enterprise.cue", EnterpriseDocument{}}, "governance": {"governance.cue", GovernanceDocument{}},
+	ExtensionDocumentKind: {"extensions.cue", ExtensionDocument{}},
 }
 
 // authoringDocuments lists the manifest and the documents of the loaded

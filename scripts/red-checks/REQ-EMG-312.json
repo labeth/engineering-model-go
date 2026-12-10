@@ -1,0 +1,12 @@
+{
+  "requirement": "REQ-EMG-312",
+  "checks": [
+    {
+      "file": "internal/model/enterprise_types.go",
+      "find": "`yaml:\"classes,omitempty\"`",
+      "replace": "`yaml:\"dataClasses,omitempty\"`",
+      "command": ["go", "test", "-count=1", "./internal/model", "-run", "TestEnterpriseRecordFields|TestEnterpriseFieldReferences|TestLoadExtensionDocument|TestExtensionValuesPassThrough"],
+      "expected": { "verdict": "RED", "assertion": "TestEnterpriseRecordFieldsLoad" }
+    }
+  ]
+}

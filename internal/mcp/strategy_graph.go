@@ -11,17 +11,30 @@ import (
 	"github.com/labeth/engineering-model-go/internal/model"
 )
 
-// strategyNodes are the strategy records whose ID or title matches query.
-// TRLC-LINKS: REQ-EMG-299
+// strategyNodes are the records of the record documents whose ID, title or
+// source reference (extRef as system:kind:ref) matches query; a record with
+// a source reference returns it as extRef.
+// TRLC-LINKS: REQ-EMG-299, REQ-EMG-307
 // ENGMODEL-LINKS: FU-MCP-SERVER, DO-MCP-TOOL-RESULT
 func strategyNodes(index model.StrategyIndex, query string) []map[string]any {
 	out := []map[string]any{}
 	for _, r := range index.Records {
-		if graphNodeMatches(query, r.ID, r.Title) {
-			out = append(out, map[string]any{"kind": r.Kind, "id": r.ID, "name": r.Title})
+		if !graphNodeMatches(query, r.ID, r.Title) && !extRefMatches(query, r.ExtRef) {
+			continue
 		}
+		node := map[string]any{"kind": r.Kind, "id": r.ID, "name": r.Title}
+		if r.ExtRef != "" {
+			node["extRef"] = r.ExtRef
+		}
+		out = append(out, node)
 	}
 	return out
+}
+
+// extRefMatches reports whether a source reference contains the query.
+// TRLC-LINKS: REQ-EMG-307
+func extRefMatches(query, extRef string) bool {
+	return extRef != "" && query != "" && strings.Contains(strings.ToLower(extRef), strings.ToLower(query))
 }
 
 // strategyEdges are the trace links and the references of the strategy

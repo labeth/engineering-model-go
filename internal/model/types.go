@@ -177,6 +177,13 @@ type DocumentReferences struct {
 	Roadmap      []string `yaml:"roadmap,omitempty"`
 	Capacity     []string `yaml:"capacity,omitempty"`
 	TraceLinks   []string `yaml:"traceLinks,omitempty"`
+	// Enterprise and Governance are the optional enterprise architecture
+	// documents (ADR-EMG-294).
+	Enterprise []string `yaml:"enterprise,omitempty"`
+	Governance []string `yaml:"governance,omitempty"`
+	// Extensions is the optional extension document of any module kind
+	// (ADR-EMG-300).
+	Extensions []string `yaml:"extensions,omitempty"`
 }
 
 // ModuleIdentity is the published identity and human-facing metadata of a model.
@@ -217,6 +224,11 @@ type ManifestPublication struct {
 	// Strategy exposes records of the strategy documents that a model above
 	// may link to (ADR-EMG-293).
 	Strategy []string `yaml:"strategy,omitempty"`
+	// Enterprise and Governance expose records of the enterprise and
+	// governance documents; a value stream exposes its stages and a policy
+	// its clauses (ADR-EMG-294).
+	Enterprise []string `yaml:"enterprise,omitempty"`
+	Governance []string `yaml:"governance,omitempty"`
 }
 
 // ManifestHealth is engmod.yml health: the optional code health
@@ -359,6 +371,24 @@ type Decision struct {
 	// (decision.acceptance_unrecorded). The json omitempty keeps the semantic
 	// metadata of a decision without it unchanged.
 	AcceptedBy *AcceptanceRecord `yaml:"acceptedBy" json:",omitempty"`
+	// InfoClass is the information class of the decision (ADR-EMG-299).
+	InfoClass *InfoClass `yaml:"infoClass,omitempty" json:",omitempty"`
+	// Authority is the decision-rights level the decision is made at and the
+	// deciding role (ADR-EMG-298); ExtRef its identity in a source system.
+	Authority *DecisionAuthority `yaml:"authority,omitempty" json:",omitempty"`
+	// Supersedes lists the decisions this one replaces and SupersededBy the
+	// decision that replaced it (ADR-EMG-298).
+	Supersedes   []string `yaml:"supersedes,omitempty" json:",omitempty"`
+	SupersededBy string   `yaml:"supersededBy,omitempty" json:",omitempty"`
+	ExtRef       *ExtRef  `yaml:"extRef,omitempty" json:",omitempty"`
+}
+
+// DecisionAuthority is where a decision is made: a decision-rights level
+// (DRL-) and the deciding role, an owner reference (ADR-EMG-298).
+// ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
+type DecisionAuthority struct {
+	Level   string `yaml:"level,omitempty"`
+	Decider string `yaml:"decider,omitempty"`
 }
 
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
@@ -453,6 +483,9 @@ type DataObject struct {
 	Confidentiality string   `yaml:"confidentiality"`
 	Integrity       string   `yaml:"integrity"`
 	Availability    string   `yaml:"availability"`
+	// Domain names the enterprise data domain (DD-) of the data object
+	// (ADR-EMG-294).
+	Domain string `yaml:"domain,omitempty" json:",omitempty"`
 }
 
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL, DEP-LOCAL-WORKSPACE, DEP-CI-PIPELINE
@@ -1264,6 +1297,13 @@ type Bundle struct {
 	Roadmap      RoadmapDocument
 	Capacity     CapacityDocument
 	TraceLinks   TraceLinksDocument
+	// Enterprise and Governance are the enterprise architecture documents;
+	// empty when the manifest names none (ADR-EMG-294).
+	Enterprise EnterpriseDocument
+	Governance GovernanceDocument
+	// Extensions is the extension document; empty when the manifest names
+	// none (ADR-EMG-300).
+	Extensions ExtensionDocument
 
 	// CodeIndex, when set, returns how many in-scope files or declarations produce each
 	// inferred CODE identifier. It is built lazily, so validation only scans code when the

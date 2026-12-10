@@ -28,7 +28,9 @@ package model
 	id:           =~"^INI-"
 	title:        #NonEmpty
 	outcome:      #NonEmpty
-	owner:        #NonEmpty
+	// owner is optional in the schema; an initiative without one is
+	// ownership.owner_missing, keyed by the tier.
+	owner?:       #NonEmpty
 	changeType?:  "technical" | "adaptive"
 	uncertainty?: #Uncertainty
 	advances?:    [...#Advance]

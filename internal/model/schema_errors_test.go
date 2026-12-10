@@ -16,8 +16,8 @@ import (
 // TRLC-LINKS: REQ-EMG-046
 func TestSchemaErrorNamesTheRecordAndTheField(t *testing.T) {
 	cases := []struct{ name, standards, want string }{
-		{"missing field", "  - {id: STD-A, title: A, edition: '1', clauses: []}\n  - id: STD-B\n    title: B\n    clauses: []\n",
-			"model/process.yml:5:5: process.standards[1] (STD-B): required field edition is missing; add it to the record"},
+		{"missing field", "  - {id: STD-A, title: A, edition: '1', clauses: []}\n  - id: STD-B\n    edition: '1'\n    clauses: []\n",
+			"model/process.yml:5:5: process.standards[1] (STD-B): required field title is missing; add it to the record"},
 		{"unknown field", "  - id: STD-A\n    title: A\n    edition: '1'\n    colour: red\n    clauses: []\n",
 			"model/process.yml:7:5: process.standards[0] (STD-A): field colour is not allowed; remove it or check its spelling"},
 		{"wrong type", "  - id: STD-A\n    title: A\n    edition: '1'\n    clauses: []\n  - id: STD-B\n    title: B\n    edition: '1'\n    clauses:\n    - {id: '4.4', title: Process approach}\n    - {id: '4.5', title: Next, previous: [x]}\n",

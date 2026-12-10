@@ -76,6 +76,7 @@ package model
 #ProcessPhase: {
 	id:           #StableID & =~"^PH-"
 	title:        #NonEmpty
+	infoClass?:   #InfoClass
 	description?: string
 }
 
@@ -84,6 +85,7 @@ package model
 #ProcessRole: {
 	id:           #StableID & =~"^ROLE-"
 	title:        #NonEmpty
+	infoClass?:   #InfoClass
 	kind:         #RoleKind
 	description?: string
 }
@@ -92,6 +94,7 @@ package model
 #ProcessTool: {
 	id:           #StableID & =~"^TOOL-"
 	title:        #NonEmpty
+	infoClass?:   #InfoClass
 	description?: string
 	url?:         #NonEmpty
 }
@@ -107,6 +110,7 @@ package model
 #ArtifactType: {
 	id:           #StableID & =~"^ATY-"
 	title:        #NonEmpty
+	infoClass?:   #InfoClass
 	description?: string
 	// owner is the tool that owns it; required by validation
 	// (process.artifact_type_unowned).
@@ -127,18 +131,36 @@ package model
 	previous?: #ClauseID
 }
 
-// #Standard is a standards catalog of one edition. A new edition is a new
-// catalog (a new major module path), because clause IDs change. A clause
-// reference without STD-ID/ resolves when one standard of the module defines
-// it, else process.clause_ambiguous.
+// #Standard is a standards catalog of one edition: a normative document
+// with clauses, whether an external body wrote it (origin external, the
+// default) or the organisation itself (origin organisation, ADR-EMG-297).
+// A new edition is a new catalog (a new major module path), because clause
+// IDs change; a draft of the organisation's own standard has an edition such
+// as "draft 2026-12". A clause reference without STD-ID/ resolves when one
+// standard of the module defines it, else process.clause_ambiguous. An
+// obligation (OBL-, the governance document) names the catalog of the
+// standard it binds the organisation to.
 #Standard: {
-	id:      #StableID & =~"^STD-"
-	title:   #NonEmpty
-	edition: #NonEmpty
+	id:    #StableID & =~"^STD-"
+	title: #NonEmpty
+	// edition is optional in the schema; a standard without one is
+	// process.standard_edition_missing, keyed by the tier (ADR-EMG-299).
+	edition?:   #NonEmpty
+	infoClass?: #InfoClass
 	// href is where the licensed copy is kept.
 	href?:        #NonEmpty
 	description?: string
 	clauses:      [...#StandardClause]
+	// origin says who wrote the standard. A standard of origin organisation
+	// needs an owner (ownership.owner_missing) and has a status.
+	origin?: "external" | "organisation"
+	owner?:  #OwnerRef
+	status?: #DefinitionStatus
+	// standardisation is the organisation's own word for how binding the
+	// standard is (mandatory, recommended, experimental); the ladder of
+	// words is the organisation's, not the engine's.
+	standardisation?: #NonEmpty
+	extRef?:          #ExtRef
 }
 
 // #ClauseNotApplicable marks clauses not applicable; reason and owner are
@@ -243,11 +265,22 @@ package model
 	next:  #StepRef
 }
 
+// #StepGroup is a group of the steps of a flow (a lane or a block of a
+// drawing), with an ID local to the flow, a title and optionally when the
+// group applies. A step names its group in group
+// (process.step_group_unknown when the flow has no such group, ADR-EMG-305).
+#StepGroup: {
+	id:    #StepID
+	title: #NonEmpty
+	when?: string
+}
+
 #ProcessStep: {
 	id:           #StepID
 	title:        #NonEmpty
 	description?: string
 	kind:         #StepKind
+	group?:       #StepID
 	performer?:   #StepPerformer
 	accountable?: #ProcessRef
 	rapid?:       #StepRAPID
@@ -265,6 +298,12 @@ package model
 	target?:      #FlowTarget
 	lock?:      bool
 	standards?: [...#StandardMapping]
+	// uses names the capabilities (CAP-, BCAP-) the step uses, follows the
+	// guardrails (GR-) it follows and cites the standards (STD-) it cites as
+	// a whole, without a clause mapping; each local or alias::.
+	uses?:    [...#ModelRef]
+	follows?: [...#ModelRef]
+	cites?:   [...#ModelRef]
 }
 
 #FlowOutcomes: {
@@ -275,14 +314,24 @@ package model
 // #ProcessFlow is a flow with its own semantic version. MAJOR: a step added,
 // removed or reordered, or its kind, performer, RAPID, criteria, successors,
 // target, tailoring or lock changed, an input or output or a mapping removed.
-// MINOR: a compatible addition or a changed owner, group or phase. PATCH:
-// wording. A smaller bump than the changes need is process.flow_version_unbumped.
+// MINOR: a compatible addition or a changed owner, group or phase (of the
+// flow or of a step, and a step group added or removed). PATCH: wording. A smaller bump than the changes need is process.flow_version_unbumped.
 #ProcessFlow: {
-	id:        #StableID & =~"^PROC-"
-	title:     #NonEmpty
-	version:   #FlowVersion
-	owner:     #ProcessRef
-	group?:    string
+	id:    #StableID & =~"^PROC-"
+	title: #NonEmpty
+	// version and owner are optional in the schema; a flow without them is
+	// process.flow_version_missing or ownership.owner_missing, keyed by the
+	// tier (ADR-EMG-299).
+	version?:   #FlowVersion
+	owner?:     #ProcessRef
+	infoClass?: #InfoClass
+	// realizes names the value stages (VS-X/STAGE, local or alias::) the
+	// flow realises.
+	realizes?: [...#PartRef]
+	// stepGroups are the groups of the steps; a group ID given twice in
+	// the flow is process.duplicate_id.
+	stepGroups?: [...#StepGroup]
+	group?:      string
 	purpose?:  string
 	why?:      string
 	trigger?:  string
@@ -292,8 +341,8 @@ package model
 }
 
 // #ProcessModel holds the definitions of the process; every list is optional.
-// A top-level ID, a step of a flow, a criterion of a step or a clause of a
-// standard given twice is process.duplicate_id.
+// A top-level ID, a step or a step group of a flow, a criterion of a step or
+// a clause of a standard given twice is process.duplicate_id.
 #ProcessModel: {
 	phases?:        [...#ProcessPhase]
 	roles?:         [...#ProcessRole]

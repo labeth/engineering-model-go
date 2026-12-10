@@ -36,6 +36,31 @@ var processRemedies = map[string]string{
 	"process.mapping_confirmation_incomplete": "record confirmed {by, on, flowVersion, edition} for a confirmed mapping, or set status proposed",
 	"process.mapping_confirmation_stale":      "set the mapping back to status proposed and have the compliance role confirm it for the current flow version and edition",
 	"process.mapping_without_evidence":        "name in evidence the artifact types that show the clause is satisfied",
+	"process.step_group_unknown":              "name in group a step group of the flow (stepGroups[].id), or add the group to the flow's stepGroups",
+}
+
+// checkStepGroups reports, in the local pass, every step whose group names
+// no step group of its flow (ADR-EMG-305).
+// TRLC-LINKS: REQ-EMG-314
+func (c *processChecker) checkStepGroups() {
+	for i, f := range c.b.Process.Process.Flows {
+		c.checkFlowStepGroups(indexedPath("process.flows", i), f)
+	}
+}
+
+// checkFlowStepGroups reports the steps of one flow whose group the flow
+// does not define.
+// TRLC-LINKS: REQ-EMG-314
+func (c *processChecker) checkFlowStepGroups(path string, f model.ProcessFlow) {
+	groups := map[string]bool{}
+	for _, g := range f.StepGroups {
+		groups[strings.TrimSpace(g.ID)] = true
+	}
+	for i, s := range f.Steps {
+		if group := strings.TrimSpace(s.Group); group != "" && !groups[group] {
+			c.report("process.step_group_unknown", indexedPath(path+".steps", i)+".group", fmt.Sprintf("step %s of %s names group %s, which the flow's stepGroups do not define", s.ID, f.ID, group))
+		}
+	}
 }
 
 // checkFlow checks the confirmations against the flow version and every
@@ -271,7 +296,7 @@ func (c *processChecker) checkConfirmation(path string, m model.StandardMapping,
 	if kind, ok := c.roleKind(r.By); ok && kind != model.RoleKindPerson {
 		c.report("process.mapping_confirmed_by_agent", path+".by", fmt.Sprintf("mapping to %s is confirmed by %s, a role of kind %s", m.Clause, r.By, kind))
 	}
-	if flow.known && staleVersion(r.FlowVersion, flow.version) {
+	if flow.known && strings.TrimSpace(flow.version) != "" && staleVersion(r.FlowVersion, flow.version) {
 		c.report("process.mapping_confirmation_stale", path+".flowVersion", fmt.Sprintf("mapping to %s was confirmed for flow version %s; the flow is %s", m.Clause, r.FlowVersion, flow.version))
 	}
 	c.checkEdition(path+".edition", m)

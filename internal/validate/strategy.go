@@ -1,7 +1,9 @@
 // ENGMODEL-OWNER-UNIT: FU-VALIDATION-ENGINE
 package validate
 
-// The rules of the strategy documents (ADR-EMG-293). Like
+// The rules of the record documents: the strategy documents (ADR-EMG-293)
+// and the enterprise and governance documents (ADR-EMG-294), whose
+// references share these rules and codes (strategy.*). Like
 // the process rules they run in two passes: the local pass
 // (StrategyDiagnostics, part of Bundle) judges the references to the
 // module's own records and entities, that every alias:: names a declared
@@ -41,13 +43,16 @@ type strategyChecker struct {
 // that the module itself decides: duplicate IDs, references to its own
 // records and entities, undeclared aliases, the trace links and the
 // statement and coherence warnings.
-// TRLC-LINKS: REQ-EMG-294, REQ-EMG-297, REQ-EMG-298
+// The references of the fields of other documents that name a record (a
+// decision's authority, a standard's owner, a data object's domain) are
+// checked too, with or without a record document.
+// TRLC-LINKS: REQ-EMG-294, REQ-EMG-297, REQ-EMG-298, REQ-EMG-302
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func StrategyDiagnostics(b model.Bundle) []Diagnostic {
-	if !model.HasStrategyDocuments(b) {
+	c := newStrategyChecker(b, nil)
+	if !c.applies() {
 		return nil
 	}
-	c := newStrategyChecker(b, nil)
 	c.checkDuplicates()
 	c.checkReferences()
 	c.checkTraceLinks()
@@ -60,15 +65,22 @@ func StrategyDiagnostics(b model.Bundle) []Diagnostic {
 // of b to its resolved dependencies: an ID the dependency does not define
 // (strategy.reference_unknown) or that no selected publication exposes
 // (strategy.reference_unpublished).
-// TRLC-LINKS: REQ-EMG-295
+// TRLC-LINKS: REQ-EMG-295, REQ-EMG-302
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE, FU-SYSTEM-COMPOSITION
 func StrategyImportDiagnostics(b model.Bundle, imports map[string]StrategyImport) []Diagnostic {
-	if !model.HasStrategyDocuments(b) {
+	c := newStrategyChecker(b, imports)
+	if !c.applies() {
 		return nil
 	}
-	c := newStrategyChecker(b, imports)
 	c.checkReferences()
 	return c.diags
+}
+
+// applies reports whether the pass has anything to judge: a record document,
+// or a field of another document that names a record.
+// TRLC-LINKS: REQ-EMG-302
+func (c *strategyChecker) applies() bool {
+	return model.HasRecordDocuments(c.b) || len(c.index.Refs) > 0
 }
 
 // newStrategyChecker prepares a pass; imports nil is the local pass.
@@ -88,12 +100,14 @@ func newStrategyChecker(b model.Bundle, imports map[string]StrategyImport) *stra
 	return c
 }
 
-// localStrategyIDs are the IDs a local reference may name: the strategy
-// records, every entity of the other documents (a capability of the
-// contract, an actor, a requirement) and the decisions.
-// TRLC-LINKS: REQ-EMG-294
+// localStrategyIDs are the IDs a local reference may name: the records of
+// the record documents with their parts, every entity of the other
+// documents (a capability of the contract, an actor, a requirement), the
+// decisions and the definitions of the process document with the steps of
+// its flows (FLOW/STEP).
+// TRLC-LINKS: REQ-EMG-294, REQ-EMG-302
 func localStrategyIDs(b model.Bundle, index model.StrategyIndex) map[string]bool {
-	known := map[string]bool{}
+	known := model.ProcessRecordIDs(b)
 	for _, r := range index.Records {
 		known[r.ID] = true
 	}
@@ -261,16 +275,19 @@ func hasAnyPrefix(id string, prefixes []string) bool {
 	return false
 }
 
-// checkImported judges a reference to a resolved dependency.
-// TRLC-LINKS: REQ-EMG-295
+// checkImported judges a reference to a resolved dependency. A part
+// (alias::VS-X/STAGE) is visible when its record is: a record a publication
+// exposes exposes its parts.
+// TRLC-LINKS: REQ-EMG-295, REQ-EMG-306
 func (c *strategyChecker) checkImported(path string, ref model.StrategyRef) {
 	alias, id := splitStrategyRef(ref.Target)
 	imp, ok := c.imports[alias]
+	record, _ := model.SplitPart(id)
 	switch {
 	case !ok:
 	case imp.Known != nil && !imp.Known(id):
 		c.report("strategy.reference_unknown", path, fmt.Sprintf("%s %s %q: dependency %q defines no %s", ref.From, ref.Field, ref.Target, alias, id))
-	case imp.Visible != nil && !imp.Visible(id):
+	case imp.Visible != nil && !imp.Visible(record):
 		c.report("strategy.reference_unpublished", path, fmt.Sprintf("%s %s %q exists in dependency %q but no publication the dependency selects exposes %s", ref.From, ref.Field, ref.Target, alias, id))
 	}
 }

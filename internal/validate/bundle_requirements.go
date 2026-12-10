@@ -84,6 +84,10 @@ func (v *bundleValidator) checkDecisions() {
 // TRLC-LINKS: REQ-EMG-001, REQ-EMG-009, REQ-EMG-011, REQ-EMG-035, REQ-EMG-036, REQ-EMG-037, REQ-EMG-041, REQ-EMG-043, REQ-EMG-049, REQ-EMG-065, REQ-EMG-070, REQ-EMG-082, REQ-EMG-083, REQ-EMG-085, REQ-EMG-090, REQ-EMG-094, REQ-EMG-124, REQ-EMG-126, REQ-EMG-128, REQ-EMG-132, REQ-EMG-133, REQ-EMG-138, REQ-EMG-139
 func (v *bundleValidator) checkDecision(path string, d model.Decision) {
 	v.requireText(path, d.Title, textSpec{"model.missing_decision_title", "decision title is required"})
+	if isDraftDecision(d) {
+		v.checkDraftDecision(path, d)
+		return
+	}
 	v.checkDecisionStatus(path, d)
 	v.checkDecisionDate(path, d)
 	v.requireText(path, d.Context, textSpec{"model.missing_decision_context", "decision context is required"})
@@ -116,6 +120,38 @@ func (v *bundleValidator) checkDecisionDate(path string, d model.Decision) {
 	if date == "" {
 		v.fail("model.missing_decision_date", path, "decision date is required")
 	} else if !isoDateRe.MatchString(date) {
+		v.fail("model.invalid_decision_date", path, fmt.Sprintf("invalid decision date %q", d.Date))
+	}
+}
+
+// isDraftDecision reports whether a decision has status draft: one being
+// written, for example imported from another tool (ADR-EMG-299).
+// TRLC-LINKS: REQ-EMG-311
+func isDraftDecision(d model.Decision) bool {
+	return strings.EqualFold(strings.TrimSpace(d.Status), decisionStatusDraft)
+}
+
+// checkDraftDecision reports a draft decision (decision.draft) and the
+// fields it still lacks (decision.draft_incomplete), both keyed by the tier:
+// warnings below mvp, so a module of imported drafts is held at prototype,
+// and errors from mvp, as a decision of another status is. A date that is
+// written is checked as for any decision.
+// TRLC-LINKS: REQ-EMG-311
+func (v *bundleValidator) checkDraftDecision(path string, d model.Decision) {
+	v.fail(codeDecisionDraft, path, fmt.Sprintf("decision %s is a draft; accept, propose or reject it", strings.TrimSpace(d.ID)))
+	var missing []string
+	for _, f := range []struct{ name, value string }{{"date", d.Date}, {"context", d.Context}, {"decision", d.Decision}} {
+		if strings.TrimSpace(f.value) == "" {
+			missing = append(missing, f.name)
+		}
+	}
+	if len(d.Consequences) == 0 {
+		missing = append(missing, "consequences")
+	}
+	if len(missing) > 0 {
+		v.fail(codeDecisionDraftIncomplete, path, fmt.Sprintf("draft decision %s has no %s", strings.TrimSpace(d.ID), strings.Join(missing, ", ")))
+	}
+	if date := strings.TrimSpace(d.Date); date != "" && !isoDateRe.MatchString(date) {
 		v.fail("model.invalid_decision_date", path, fmt.Sprintf("invalid decision date %q", d.Date))
 	}
 }

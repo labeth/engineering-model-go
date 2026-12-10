@@ -50,3 +50,28 @@ func edgeSet(edges []map[string]any) map[string]bool {
 	}
 	return have
 }
+
+// The records of the enterprise and governance documents are graph nodes
+// and model entities of their kind; graph.search finds a record by its
+// source reference (extRef as system:kind:ref) and returns it.
+// Mutation: dropping extRefMatches from strategyNodes fails this test.
+// TRLC-LINKS: REQ-EMG-307
+func TestEnterpriseRecordsInGraphAndEntity(t *testing.T) {
+	b, err := model.LoadBundle(filepath.Join("..", "..", "examples", "acme-enterprise", "repos", "library", "engmod.yml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := NewServer()
+	s.bundle = &b
+	nodes := s.graphNodes("acme-ea:capability:product-development/software-delivery", 10)
+	if len(nodes) != 1 || nodes[0]["id"] != "BCAP-ACME-SOFTWARE-DELIVERY" || nodes[0]["extRef"] != "acme-ea:capability:product-development/software-delivery" {
+		t.Fatalf("graph search by source reference: %+v", nodes)
+	}
+	for id, want := range map[string]string{"BCAP-ACME-RELEASE-MANAGEMENT": "business_capability", "VS-ACME-DELIVER-CHANGE": "value_stream", "GR-ACME-REVIEWED-CHANGE": "guardrail", "POL-ACME-CHANGE": "policy"} {
+		s.assertHardwareLookup(t, id, want)
+		s.assertHardwareListed(t, id, want)
+	}
+	if have := edgeSet(s.graphEdges("BCAP-ACME-RELEASE-MANAGEMENT", 100)); !have["parent BCAP-ACME-SOFTWARE-DELIVERY"] {
+		t.Errorf("parent edge missing from %v", have)
+	}
+}

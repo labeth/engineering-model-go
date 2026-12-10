@@ -6,8 +6,8 @@ package process
 // step's kind, performer, decision rights, criteria, successors, branches,
 // target, tailoring, lock or inputs and outputs removed change, or a mapping
 // is removed or changes its relation; MINOR for a compatible addition (a
-// mapping, an input or output, an event type, a phase) or another change of
-// a mapping; PATCH for wording (titles, descriptions, done-when texts,
+// mapping, an input or output, an event type, a phase, a step group or the
+// group of a step) or another change of a mapping; PATCH for wording (titles, descriptions, done-when texts,
 // purpose, trigger, outcomes, a mapping note).
 
 import (
@@ -83,11 +83,12 @@ func DiffFlow(previous, current model.ProcessFlow) FlowChange {
 		Actual: versionBump(previous.Version, current.Version), Reasons: c.reasons}
 }
 
-// flowFields compares the fields of the flow itself.
-// TRLC-LINKS: REQ-EMG-271
+// flowFields compares the fields of the flow itself; a step group added,
+// removed or changed is a MINOR change (ADR-EMG-305).
+// TRLC-LINKS: REQ-EMG-271, REQ-EMG-314
 func (c *change) flowFields(a, b model.ProcessFlow) {
-	if !reflect.DeepEqual([]any{a.Owner, a.Group, a.Phases}, []any{b.Owner, b.Group, b.Phases}) {
-		c.need(BumpMinor, "the owner, group or phases changed")
+	if !reflect.DeepEqual([]any{a.Owner, a.Group, a.Phases, a.StepGroups}, []any{b.Owner, b.Group, b.Phases, b.StepGroups}) {
+		c.need(BumpMinor, "the owner, group, phases or step groups changed")
 	}
 	if !reflect.DeepEqual(flowWording(a), flowWording(b)) {
 		c.need(BumpPatch, "the wording of the flow changed")
@@ -124,7 +125,7 @@ func stepOrder(steps []model.ProcessStep) []string {
 }
 
 // compareStep compares one step.
-// TRLC-LINKS: REQ-EMG-271
+// TRLC-LINKS: REQ-EMG-271, REQ-EMG-314
 func (c *change) compareStep(a, b model.ProcessStep) {
 	c.step = b.ID
 	if !reflect.DeepEqual(structural(a), structural(b)) {
@@ -134,6 +135,9 @@ func (c *change) compareStep(a, b model.ProcessStep) {
 	c.artifacts("outputs", a.Outputs, b.Outputs)
 	if !reflect.DeepEqual(a.Events, b.Events) {
 		c.need(BumpMinor, "step %s changed its event types", b.ID)
+	}
+	if strings.TrimSpace(a.Group) != strings.TrimSpace(b.Group) {
+		c.need(BumpMinor, "step %s moved from group %q to %q", b.ID, a.Group, b.Group)
 	}
 	if !reflect.DeepEqual(stepWording(a), stepWording(b)) {
 		c.need(BumpPatch, "the wording of step %s changed", b.ID)
@@ -299,7 +303,7 @@ func CheckFlowVersions(previous, current model.Bundle) []validate.Diagnostic {
 	var diags []validate.Diagnostic
 	paths := flowPaths(current)
 	for _, ch := range DiffFlows(previous, current) {
-		if ch.Actual < ch.Required {
+		if ch.Actual < ch.Required && strings.TrimSpace(ch.To) != "" {
 			diags = append(diags, validate.Diagnostic{Code: "process.flow_version_unbumped", Severity: validate.SeverityError, Path: paths[ch.Flow] + ".version",
 				Message: fmt.Sprintf("flow %s goes from %s to %s, a %s bump, but its changes need a %s bump: %s", ch.Flow, ch.From, ch.To, ch.Actual, ch.Required, strings.Join(ch.Reasons, "; ")),
 				Remedy:  "raise the flow version by the bump its changes need (MAJOR for a changed step, decision, checkpoint, criterion, RAPID or order; MINOR for a compatible addition; PATCH for wording)"})

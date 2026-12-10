@@ -41,12 +41,13 @@ func reservedPrefix(prefix, kind string) PrefixRule {
 	return PrefixRule{Prefix: prefix, Kind: kind, Reserved: true}
 }
 
-// strategyPrefixes is the prefix registry of the strategy documents. The
-// prefixes the engine already uses elsewhere are not taken: PH- (process
-// phase), ROLE- (process role), ASM- (threat assumptions by convention),
-// POL- is reserved for the planned policies document, and LNK- is shared
-// with the requirement links that trace links generalise.
-var strategyPrefixes = []PrefixRule{
+// strategyPrefixes is the prefix registry of the record documents: the
+// strategy documents and, appended, the enterprise and governance documents
+// (enterprisePrefixes, ADR-EMG-294). The prefixes the engine already uses
+// elsewhere are not taken: PH- (process phase), ROLE- (process role), ASM-
+// (threat assumptions by convention), and LNK- is shared with the
+// requirement links that trace links generalise.
+var strategyPrefixes = append([]PrefixRule{
 	prefixRule("STK-", "stakeholder", "needs"), prefixRule("SN-", "need", "needs"), prefixRule("GAP-", "gap", "needs"),
 	prefixRule("SRC-", "source", "intelligence"), prefixRule("EVD-", "evidence", "intelligence"),
 	prefixRule("SIG-", "signal", "intelligence"), prefixRule("TRD-", "trend", "intelligence"),
@@ -68,9 +69,9 @@ var strategyPrefixes = []PrefixRule{
 	reservedPrefix("NSET-", "needs set"), reservedPrefix("MIS-", "mission scenario"),
 	reservedPrefix("CRD-", "customer requirement document"), reservedPrefix("CMP-", "competitor"),
 	reservedPrefix("CMO-", "competitor offering"), reservedPrefix("TEC-", "technology"),
-	reservedPrefix("OPP-", "opportunity"), reservedPrefix("THEME-", "theme"), reservedPrefix("PRIN-", "principle"),
-	reservedPrefix("POL-", "policy"), reservedPrefix("INT-", "intake batch"), reservedPrefix("WS-", "workshop session"),
-}
+	reservedPrefix("OPP-", "opportunity"), reservedPrefix("THEME-", "theme"),
+	reservedPrefix("INT-", "intake batch"), reservedPrefix("WS-", "workshop session"),
+}, enterprisePrefixes...)
 
 // StrategyPrefixes returns the prefix registry, sorted by prefix.
 // TRLC-LINKS: REQ-EMG-296
@@ -109,7 +110,9 @@ const (
 	WantDecision = "@decision"
 )
 
-// StrategyRecord is one record of the strategy documents.
+// StrategyRecord is one record of the record documents. ExtRef is the
+// record's identity in its source system as system:kind:ref (ADR-EMG-294),
+// which graph.search matches.
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type StrategyRecord struct {
 	ID        string `json:"id"`
@@ -119,6 +122,7 @@ type StrategyRecord struct {
 	Title     string `json:"title"`
 	Statement string `json:"statement,omitempty"`
 	Parent    string `json:"parent,omitempty"`
+	ExtRef    string `json:"extRef,omitempty"`
 	Value     any    `json:"-"`
 }
 
@@ -155,7 +159,8 @@ func (x StrategyIndex) Record(id string) (StrategyRecord, bool) {
 	return x.Records[i], true
 }
 
-// HasStrategyDocuments reports whether the bundle names a strategy document.
+// HasStrategyDocuments reports whether the bundle names a strategy document;
+// HasRecordDocuments also counts the enterprise and governance documents.
 // TRLC-LINKS: REQ-EMG-293
 // ENGMODEL-LINKS: FU-MODEL-LOADER
 func HasStrategyDocuments(b Bundle) bool {
@@ -173,14 +178,17 @@ type strategyCollector struct {
 	document string
 }
 
-// NewStrategyIndex indexes the strategy documents of the bundle.
-// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294
+// NewStrategyIndex indexes the record documents of the bundle: the strategy
+// documents, the enterprise and governance documents and the fields of other
+// documents that name their records (ADR-EMG-294).
+// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294, REQ-EMG-301
 // ENGMODEL-LINKS: FU-MODEL-LOADER
 func NewStrategyIndex(b Bundle) StrategyIndex {
 	x := &StrategyIndex{byID: map[string]int{}}
 	for _, collect := range []func(*strategyCollector, Bundle){
 		collectNeeds, collectIntelligence, collectStrategyVision, collectStrategyKernel, collectStrategyGoals,
 		collectStrategyResults, collectMeasures, collectRoadmapActions, collectRoadmapPlan, collectCapacity, collectTraceLinks,
+		collectEnterprise, collectGovernance, collectRecordFields,
 	} {
 		collect(&strategyCollector{x: x}, b)
 	}
@@ -272,12 +280,13 @@ func (c *strategyCollector) list(list, kind string) recordList {
 	return recordList{c: c, list: list, kind: kind}
 }
 
-// record records item i of the list with its common references and returns
-// its site.
-// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294
+// record records item i of the list with its common references (an owner
+// written as an ID is a reference, #OwnerRef) and returns its site.
+// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294, REQ-EMG-307, REQ-EMG-310
 func (l recordList) record(i int, core RecordCore, value any) site {
-	s := l.c.add(StrategyRecord{ID: core.ID, Kind: l.kind, Path: indexPath(l.list, i), Title: core.Title, Statement: core.Statement, Value: value})
+	s := l.c.add(StrategyRecord{ID: core.ID, Kind: l.kind, Path: indexPath(l.list, i), Title: core.Title, Statement: core.Statement, ExtRef: core.ExtRef.Key(), Value: value})
 	s.refs("evidencedBy", core.EvidencedBy, "EVD-")
+	s.owner(core.Owner)
 	s.source(core.Source)
 	if core.Provenance != nil {
 		s.at(".provenance").refs("sources", core.Provenance.Sources, "EVD-", "SRC-")
@@ -303,7 +312,7 @@ func idLike(s string) bool {
 var (
 	wantCapability = []string{"CAP-"}
 	wantLadder     = []string{"VIS-", "MSN-", "GOAL-", "OBJ-"}
-	wantMotivation = []string{"SN-", "GAP-", "TRD-", "EVD-", "SIG-", "SCN-", "DIAG-"}
+	wantMotivation = []string{"SN-", "GAP-", "TRD-", "EVD-", "SIG-", "SCN-", "DIAG-", "OBL-"}
 	wantChoice     = []string{"CH-", "OPT-"}
 )
 
@@ -367,7 +376,7 @@ func collectStrategyVision(c *strategyCollector, b Bundle) {
 
 // collectStrategyKernel indexes the kernel: diagnoses, guiding policies with
 // their choices, options, assessments and strategies.
-// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294
+// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294, REQ-EMG-310
 func collectStrategyKernel(c *strategyCollector, b Bundle) {
 	c.document = "strategy"
 	d := b.Strategy
@@ -378,7 +387,7 @@ func collectStrategyKernel(c *strategyCollector, b Bundle) {
 		c.policy(i, p)
 	}
 	for i, o := range d.Options {
-		c.list("options", "option").record(i, o.RecordCore, o)
+		c.list("options", "option").record(i, o.RecordCore, o).refs("about", o.About)
 	}
 	for i, a := range d.Assessments {
 		c.list("assessments", "assessment").record(i, a.RecordCore, a).refs("about", a.About)
@@ -400,10 +409,10 @@ func (c *strategyCollector) policy(i int, p GuidingPolicy) {
 }
 
 // kernel indexes a strategy and its kernel references.
-// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294
+// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294, REQ-EMG-310
 func (c *strategyCollector) kernel(i int, k StrategyKernel) {
 	s := c.list("strategies", "strategy").record(i, k.RecordCore, k)
-	s.ref("serves", k.Serves, "STRAT-", "MSN-", "VIS-", "GOAL-")
+	s.refs("serves", k.Serves, "STRAT-", "MSN-", "VIS-", "GOAL-")
 	s.ref("diagnosis", k.Diagnosis, "DIAG-")
 	s.ref("policy", k.Policy, "GPOL-")
 	s.refs("choices", k.Choices, wantChoice...)
@@ -412,7 +421,7 @@ func (c *strategyCollector) kernel(i int, k StrategyKernel) {
 }
 
 // collectStrategyGoals indexes the goals and objectives.
-// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294
+// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294, REQ-EMG-310
 func collectStrategyGoals(c *strategyCollector, b Bundle) {
 	c.document = "strategy"
 	for i, g := range b.Strategy.Goals {
@@ -421,13 +430,15 @@ func collectStrategyGoals(c *strategyCollector, b Bundle) {
 		s.refs("refines", g.Refines, "GOAL-")
 		s.refs("motivatedBy", g.MotivatedBy, wantMotivation...)
 		s.targets("measuredBy", g.MeasuredBy)
+		s.refs("dependsOn", g.DependsOn, "CAP-", "BCAP-")
+		s.refs("realizedBy", g.RealizedBy, "POL-")
 	}
 	for i, o := range b.Strategy.Objectives {
 		s := c.list("objectives", "objective").record(i, o.RecordCore, o)
 		s.drives(o.Drives)
 		s.refs("motivatedBy", o.MotivatedBy, wantMotivation...)
 		for j, t := range o.Targets {
-			s.item("targets", j).ref("capability", t.Capability, wantCapability...)
+			s.item("targets", j).ref("capability", t.Capability, "CAP-", "BCAP-")
 		}
 	}
 }
@@ -559,7 +570,7 @@ func collectCapacity(c *strategyCollector, b Bundle) {
 	c.document = "capacity"
 	d := b.Capacity
 	for i, t := range d.Teams {
-		c.list("teams", "team").record(i, t.RecordCore, t).ref("parent", t.Parent, "TEAM-")
+		c.list("teams", "team").record(i, t.RecordCore, t).ref("parent", t.Parent, "TEAM-", "ORG-")
 	}
 	for i, s := range d.Skills {
 		c.list("skills", "skill").record(i, s.RecordCore, s)
@@ -606,9 +617,5 @@ func StrategyDependencyAliases(b Bundle) []string {
 // TRLC-LINKS: REQ-EMG-295
 // ENGMODEL-LINKS: FU-MODEL-LOADER, FU-SYSTEM-COMPOSITION
 func StrategyOwnedIDs(b Bundle) map[string]bool {
-	out := map[string]bool{}
-	for _, r := range NewStrategyIndex(b).Records {
-		out[r.ID] = true
-	}
-	return out
+	return RecordOwnedIDs(b, StrategyDocumentKinds...)
 }

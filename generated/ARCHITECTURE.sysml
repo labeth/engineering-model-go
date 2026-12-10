@@ -668,6 +668,78 @@ package 'engineering-model-go' {
     attribute 'ADR-EMG-293';
 
     @EngineeringElement {
+        sourceId = "ADR-EMG-294";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-294';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-295";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-295';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-296";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-296';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-297";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-297';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-298";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-298';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-299";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-299';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-300";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-300';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-301";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-301';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-302";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-302';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-303";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-303';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-304";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-304';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-305";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-305';
+
+    @EngineeringElement {
         sourceId = "AV-COMPOSED-MODEL-CONTENT";
         conceptKind = "engineering_extension";
     }
@@ -2316,6 +2388,18 @@ package 'engineering-model-go' {
     attribute 'DEC-HEALTH-BASELINE';
 
     @EngineeringElement {
+        sourceId = "DEC-HEALTH-EA-2026-12-09";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'DEC-HEALTH-EA-2026-12-09';
+
+    @EngineeringElement {
+        sourceId = "DEC-HEALTH-EA-FIELDS-2026-12-10";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'DEC-HEALTH-EA-FIELDS-2026-12-10';
+
+    @EngineeringElement {
         sourceId = "DEC-HEALTH-HUMAN-REVIEW-2026-11-27";
         conceptKind = "engineering_extension";
     }
@@ -2737,40 +2821,28 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-1F759AEA9CF11C3A';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-27FC050186599108";
+        sourceId = "EVIDENCE-34FC0BE7ECC321B3";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-27FC050186599108';
+    attribute 'EVIDENCE-34FC0BE7ECC321B3';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-2D7B12A0B56E48DB";
+        sourceId = "EVIDENCE-447C9F25879C65D0";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-2D7B12A0B56E48DB';
+    attribute 'EVIDENCE-447C9F25879C65D0';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-36F1DC6CD1E78A83";
+        sourceId = "EVIDENCE-4824728E966855C5";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-36F1DC6CD1E78A83';
+    attribute 'EVIDENCE-4824728E966855C5';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-37C020B41ADC798F";
+        sourceId = "EVIDENCE-4E47A96BB767E27B";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-37C020B41ADC798F';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-3B024A1C8921EDD5";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-3B024A1C8921EDD5';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-4E791563296875A3";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-4E791563296875A3';
+    attribute 'EVIDENCE-4E47A96BB767E27B';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-50D15D4C9AB1DB2D";
@@ -2779,10 +2851,10 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-50D15D4C9AB1DB2D';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-54ED5B8EECDC47C4";
+        sourceId = "EVIDENCE-55BB6E7A21558DCD";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-54ED5B8EECDC47C4';
+    attribute 'EVIDENCE-55BB6E7A21558DCD';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-5737A7EFE782046F";
@@ -2791,16 +2863,16 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-5737A7EFE782046F';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-5C4D5272B1EAA8B0";
+        sourceId = "EVIDENCE-5CE0D00E985D3202";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-5C4D5272B1EAA8B0';
+    attribute 'EVIDENCE-5CE0D00E985D3202';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-6762A9DFD20CA41E";
+        sourceId = "EVIDENCE-64FF98A61F044E06";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-6762A9DFD20CA41E';
+    attribute 'EVIDENCE-64FF98A61F044E06';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-6928AC0C3411FE08";
@@ -2809,40 +2881,58 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-6928AC0C3411FE08';
 
     @EngineeringElement {
+        sourceId = "EVIDENCE-694B1385D3E7FE23";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-694B1385D3E7FE23';
+
+    @EngineeringElement {
         sourceId = "EVIDENCE-73A27A3950E0B1C9";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-73A27A3950E0B1C9';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-832E4ABA0B84AE3D";
+        sourceId = "EVIDENCE-78FF9CD6F34CCD9E";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-832E4ABA0B84AE3D';
+    attribute 'EVIDENCE-78FF9CD6F34CCD9E';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-8848463DF9E8CC20";
+        sourceId = "EVIDENCE-7B482D7C275A9D79";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-8848463DF9E8CC20';
+    attribute 'EVIDENCE-7B482D7C275A9D79';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-8C7FBF52498B353D";
+        sourceId = "EVIDENCE-7D8025853376C24E";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-8C7FBF52498B353D';
+    attribute 'EVIDENCE-7D8025853376C24E';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-8E40F4E494745ED1";
+        sourceId = "EVIDENCE-89B612B67AD665D4";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-8E40F4E494745ED1';
+    attribute 'EVIDENCE-89B612B67AD665D4';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-9454562B7604ECBD";
+        sourceId = "EVIDENCE-8F2603B2C6F701E1";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-9454562B7604ECBD';
+    attribute 'EVIDENCE-8F2603B2C6F701E1';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-903B634FC6449D23";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-903B634FC6449D23';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-909C1CA5E7B03DA1";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-909C1CA5E7B03DA1';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-95186CA263D4A74D";
@@ -2851,40 +2941,40 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-95186CA263D4A74D';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-9E820628E8CE5F8A";
+        sourceId = "EVIDENCE-99D519988850C07D";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-9E820628E8CE5F8A';
+    attribute 'EVIDENCE-99D519988850C07D';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-A3C119F255C35767";
+        sourceId = "EVIDENCE-9EC14FFA5DB2AF34";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-A3C119F255C35767';
+    attribute 'EVIDENCE-9EC14FFA5DB2AF34';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-B6C9A0E9DDC2555A";
+        sourceId = "EVIDENCE-A23D74934E6C7938";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-B6C9A0E9DDC2555A';
+    attribute 'EVIDENCE-A23D74934E6C7938';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-C5CDFDFA606F7251";
+        sourceId = "EVIDENCE-AF21EFDC1F4CAC1B";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-C5CDFDFA606F7251';
+    attribute 'EVIDENCE-AF21EFDC1F4CAC1B';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-C6326FFC26B7DCA7";
+        sourceId = "EVIDENCE-B22C26CB33B3B7A6";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-C6326FFC26B7DCA7';
+    attribute 'EVIDENCE-B22C26CB33B3B7A6';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-C9A62114FEA8ED2A";
+        sourceId = "EVIDENCE-BDA05E4A41CE5987";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-C9A62114FEA8ED2A';
+    attribute 'EVIDENCE-BDA05E4A41CE5987';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-D1A0C0EF613B1206";
@@ -2893,16 +2983,22 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-D1A0C0EF613B1206';
 
     @EngineeringElement {
+        sourceId = "EVIDENCE-D27B6C7B5CE4451D";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-D27B6C7B5CE4451D';
+
+    @EngineeringElement {
         sourceId = "EVIDENCE-D5906DEC190EAB1E";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-D5906DEC190EAB1E';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-DD4BD761CF2FFA37";
+        sourceId = "EVIDENCE-E16383C73E8E6C0D";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-DD4BD761CF2FFA37';
+    attribute 'EVIDENCE-E16383C73E8E6C0D';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-E4E9DF285AEBDD56";
@@ -2911,28 +3007,28 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-E4E9DF285AEBDD56';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-E625A36CC1E536EB";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-E625A36CC1E536EB';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-EE48145DEAAF22BA";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-EE48145DEAAF22BA';
-
-    @EngineeringElement {
         sourceId = "EVIDENCE-EF5710F27BBD8EC7";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-EF5710F27BBD8EC7';
 
     @EngineeringElement {
+        sourceId = "EVIDENCE-F4BC770AC67C0663";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-F4BC770AC67C0663';
+
+    @EngineeringElement {
         sourceId = "EVIDENCE-FEACEF702B8F0028";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-FEACEF702B8F0028';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-FEB0ECD70499E583";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-FEB0ECD70499E583';
 
     @EngineeringElement {
         sourceId = "EVT-ARTIFACT-GENERATED";
@@ -4108,6 +4204,18 @@ package 'engineering-model-go' {
         conceptKind = "engineering_extension";
     }
     attribute 'POAM-HUMAN-REVIEW-2026-12-08';
+
+    @EngineeringElement {
+        sourceId = "POAM-HUMAN-REVIEW-EA-2026-12-09";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'POAM-HUMAN-REVIEW-EA-2026-12-09';
+
+    @EngineeringElement {
+        sourceId = "POAM-HUMAN-REVIEW-EA-FIELDS-2026-12-10";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'POAM-HUMAN-REVIEW-EA-FIELDS-2026-12-10';
 
     @EngineeringElement {
         sourceId = "POAM-HUMAN-REVIEW-STRATEGY-2026-12-08";
@@ -6828,6 +6936,150 @@ package 'engineering-model-go' {
     requirement def 'REQ-EMG-300' {
         attribute 'text' : 'String' = "When go api call is received, the engineering model go shall provide the strategy record types with their checks through the Go API.";
         attribute 'notes' : 'String' = "ADR-EMG-293. strategy_api.go aliases every exported type of internal/model/strategy_types.go at the root (NeedsDocument, Goal, TraceLink and the others; no name clashes with the root, so none is renamed), with StrategyIndex, StrategyRecord, StrategyRef, PrefixRule and StrategyImport, and wraps the engine code a strategy tool reuses: HasStrategyDocuments, NewStrategyIndex, StrategyPrefixes, PrefixRuleOf (internal/model) and VerbFirst, StrategyRemedy, StrategyImportDiagnostics (internal/validate). It adds no validation rule. model_api.go gains the aliases of the health, machine and code coverage types the facade missed, so every exported type reachable from Bundle and the other model roots has an alias.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-301";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-301' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall load each record of the enterprise or governance documents with its kind, prefix and source identity.";
+        attribute 'notes' : 'String' = "ADR-EMG-294. documents.enterprise holds capabilityMaps (BCM-), businessCapabilities (BCAP-, a level 1 to 6, a map, a parent and an operating model), valueStreams (VS-, with stages STAGE that are parts VS-X/STAGE), dataDomains (DD-), orgUnits (ORG-) and applications (APP-, with the business capabilities they support and a fit); documents.governance holds obligations (OBL-), principles (PRIN-), policies (POL-, with clauses that are parts POL-X/1), guardrails (GR-) and decisionLevels (DRL-). Every record has #RecordCore, which gains extRef (the identity of the record in its source system, system:kind:ref) and xrefs (opaque references to other environments). #Standard gains origin, owner, status and standardisation; #Decision gains authority (level and decider); #DataObject gains domain. PRIN- and POL- leave the reserved prefixes of the registry for the governance document.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-302";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-302' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each reference of an enterprise, governance or decision record that names no record of the prefix its field takes.";
+        attribute 'notes' : 'String' = "ADR-EMG-294. The enterprise and governance records join the strategy index (NewStrategyIndex) and its strategy.* reference checks, with the fields that name a record from the other documents: the authority of a decision, the owner of a standard and the domain of a data object. An owner names a ROLE-, ORG-, TEAM-, ACT- or STK- record; a part reference names VS-X/STAGE or POL-X/1. A system model without record documents is checked when one of these fields is set. The shared codes stay strategy.reference_unknown, strategy.duplicate_id and strategy.dependency_undeclared.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-303";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-303' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall accept a module of kind library that holds reference data without requirement switches.";
+        attribute 'notes' : 'String' = "ADR-EMG-294. module.kind library requires only the catalog and decisions documents, has no requirement switches and no system documents, and imports every dependency it declares, like the kinds process and strategy.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-304";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-304' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each enterprise or governance record that needs an owner without one of its own or of a parent.";
+        attribute 'notes' : 'String' = "ADR-EMG-295. ownership.owner_missing: a business capability of level 1 or 2, a value stream, an application, an obligation, a principle, a policy, a guardrail or a standard of origin organisation has no owner; a business capability below level 2 inherits the owner of its parent and is missing only when no parent up the chain has one (a parent of a dependency is judged in its own model). ownership.owner_unresolved: an owner written as text instead of an ID. Tier row WWEEE; in rollout at warn since v0.18.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-305";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-305' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each trace link to a business capability that states no fit.";
+        attribute 'notes' : 'String' = "ADR-EMG-296. capability.fit_missing: a trace link whose to is a BCAP- record, local or alias::BCAP-, has no fit (direct or partial). A link to any other kind needs none; an objective target needs a fit by the schema; a capability an application supports may say a fit but needs none, because an application portfolio maps thousands of applications without one. Tier row WWEEE; in rollout at warn since v0.18.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-306";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-306' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall resolve each reference to an enterprise or governance record of a dependency against the publications of the dependency.";
+        attribute 'notes' : 'String' = "ADR-EMG-294. Publications gain the enterprise and governance facets; a part of a record (alias::VS-X/STAGE) is visible when its record is published. The composition resolves alias::ID of a dependency without a subsystem for the kinds process, strategy and library, so a module links to the records of a library it depends on and the library never names it.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-307";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-307' {
+        attribute 'text' : 'String' = "When mcp tool call is received, the engineering model go shall return each enterprise or governance record as an entity of its kind for its ID or its source reference.";
+        attribute 'notes' : 'String' = "ADR-EMG-294. BuildEntityIndex reads the enterprise and governance documents with their own kinds, keeps stages and clauses as fields and adds the references as edges. graph.search matches the extRef of a record (system:kind:ref) and returns it on the node. model.entity does not resolve an extRef, since its entityId takes an ID (deferred).";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-308";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-308' {
+        attribute 'text' : 'String' = "When go api call is received, the engineering model go shall provide the enterprise architecture record types with their checks through the Go API.";
+        attribute 'notes' : 'String' = "ADR-EMG-294. enterprise_api.go aliases the types of the enterprise and governance documents, ExtRef, XRef and DecisionAuthority at the root, with ModuleKindLibrary, HasRecordDocuments, OwnerPrefixes, EnterpriseDiagnostics and EnterpriseRemedy.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-309";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-309' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall warn about each superseded decision that names no successor or whose successor does not name it back.";
+        attribute 'notes' : 'String' = "ADR-EMG-298. #Decision gains supersedes (a list of decisions) and supersededBy (one decision). decision.superseded_by_missing: a decision with status superseded has no supersededBy. decision.supersede_unlinked: the supersededBy names no local decision, or that decision does not list it in supersedes; a successor of a dependency (alias::) is judged in its own model. Tier row WWWEE; in rollout at warn since v0.18. The decisions of this repository record the chain of ADR-EMG-030.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-310";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-310' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall resolve the links of strategy, process and decision records to the enterprise and governance records.";
+        attribute 'notes' : 'String' = "ADR-EMG-299. A strategy serves one record or a list (RefList); an option is about any records; a goal depends on capabilities (CAP-, BCAP-) and is realized by policies (POL-); a goal, objective or diagnosis may be motivated by an obligation (OBL-); an objective says its measure in words when no MEAS- exists; a process flow realizes value stages (VS-X/STAGE); a step uses capabilities, follows guardrails (GR-) and cites whole standards (STD-); a value stage takes one entry, exit and value statement or a list of them (RefList); decisions and process records carry an infoClass. An owner written as an ID is a checked reference on every record (#OwnerRef).";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-311";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-311' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each missing accountability field at the severity of the tier of the model.";
+        attribute 'notes' : 'String' = "ADR-EMG-299. The schema no longer requires a standard edition, a flow version or owner or an initiative owner; their absence is process.standard_edition_missing, process.flow_version_missing, process.flow_owner_missing and strategy.initiative_owner_missing. A decision with status draft is decision.draft, and its missing date, context, text or consequences decision.draft_incomplete, instead of the core errors model.invalid_decision_status and model.missing_decision_*. process.decider_missing gains a tier row. All have tier row WWEEE (a warning at poc and prototype, an error from mvp); the new codes are in rollout at warn since v0.18. A decision of another status without its text is still a core error.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-312";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-312' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall load the classification, identity and handling fields of each value stream, value stage, data domain, application and obligation.";
+        attribute 'notes' : 'String' = "ADR-EMG-301 to ADR-EMG-304. A value stream gains category, group, valueProposition and stakeholders; a value stage extRef, refines and stakeholders; a data domain classes, home, scopes (class, present, description), markings, includes, excludes, concepts, why, createdBy, usedBy, placement (places and groups, a verdict each), platform, openQuestions and schemeMappings (scheme, to, whole, partial); an application userBase and applicationTypeReview; an obligation area, why, sources (#SourceLink label, url), dates (#KeyDate date, text), basis, confirmation and asks (of, asks, gives). Every field is the organisation's own words; the engine checks only the references among them (REQ-EMG-313). The Go types encode with the YAML names of the schema.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-313";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-313' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each stage a value stage refines and each capability that creates or uses the data of a data domain that names no record of the prefix its field takes.";
+        attribute 'notes' : 'String' = "ADR-EMG-301, ADR-EMG-302. refines takes value stages (VS-X/STAGE, local or alias::); createdBy and usedBy take capabilities of either kind (CAP-, BCAP-, local or alias::). They are references of the strategy index, judged by the strategy reference rules: strategy.reference_unknown, strategy.dependency_undeclared and, in the composed pass, strategy.reference_unpublished. A stage is a record of the index with the extRef of its source.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-314";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-314' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each process step whose group names no step group of its flow.";
+        attribute 'notes' : 'String' = "ADR-EMG-305. A flow gains stepGroups (id local to the flow, title, when) and a step group. process.step_group_unknown at process.flows[i].steps[j].group; a step group ID given twice in a flow is process.duplicate_id. A step group added, removed or changed, and a step that moves to another group, are MINOR changes of the flow version. process.step_group_unknown is in rollout at warn since v0.18.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-315";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-315' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall load the extension document and pass the values of each extension through unchanged.";
+        attribute 'notes' : 'String' = "ADR-EMG-300. documents.extensions is optional for every module kind and may be split over files. #ExtensionDocument {schemaVersion, extensions: [#Extension]}; #Extension {namespace (lower-case words joined by dots), description, module (a mapping about the module), records (keyed by entity ID, any value)}. Bundle.Extensions (model.ExtensionDocument) holds them; every mapping is a map[string]any, so the values encode as YAML and JSON with sorted keys. The engine never interprets the values and never reads IDs or references out of them: an id inside them is no ID of the model.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-316";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-316' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each extension records key that names no entity of the module and each extension namespace given twice.";
+        attribute 'notes' : 'String' = "ADR-EMG-300. extension.target_unknown: a records key that names no record of a record document, no part of one (VS-X/STAGE, POL-X/1), no process definition or step and no other entity with a stable ID of this module; a key with alias:: names none. extension.namespace_duplicate: a namespace an earlier extension of the module gives. Nothing else of an extension is checked. Both are in rollout at warn since v0.18; no tier row, so an error at every tier once promoted.";
     }
 
     @EngineeringElement {

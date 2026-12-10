@@ -1,0 +1,26 @@
+{
+  "requirement": "REQ-EMG-314",
+  "checks": [
+    {
+      "file": "internal/validate/process.go",
+      "find": "\tc.checkStepGroups()\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "./internal/validate", "-run", "TestProcessStepGroups|TestExtensionTargetUnknown|TestExtensionRulesWarnInRollout"],
+      "expected": { "verdict": "RED", "assertion": "TestProcessStepGroups" }
+    },
+    {
+      "file": "internal/process/diff.go",
+      "find": "if strings.TrimSpace(a.Group) != strings.TrimSpace(b.Group) {",
+      "replace": "if false {",
+      "command": ["go", "test", "-count=1", "./internal/process", "-run", "TestDiffFlowStepGroupsAreMinor"],
+      "expected": { "verdict": "RED", "assertion": "TestDiffFlowStepGroupsAreMinor" }
+    },
+    {
+      "file": "internal/validate/process.go",
+      "find": "\tc.checkStepGroups()\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "./internal/validate", "-run", "TestProcessStepGroups|TestExtensionTargetUnknown|TestExtensionNamespaceDuplicate|TestExtensionRulesWarnInRollout"],
+      "expected": { "verdict": "RED", "assertion": "TestProcessStepGroups" }
+    }
+  ]
+}

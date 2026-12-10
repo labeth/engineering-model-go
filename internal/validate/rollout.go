@@ -79,6 +79,46 @@ type RuleRollout struct {
 // in or enforced from the start. The maturity of each rule in each release is
 // in CHANGELOG.md.
 var engineRollouts = []RuleRollout{
+	// The owner and fit rules of the enterprise and governance records
+	// (ADR-EMG-295, ADR-EMG-296): warnings in v0.18, so a module of reference
+	// data converted from another system can clean up first; tier row WWEEE
+	// once promoted.
+	{Code: "ownership.owner_missing", Maturity: MaturityWarn, Since: "v0.18",
+		Note: "an enterprise or governance record whose kind or level needs an owner and has none, set or inherited (ADR-EMG-295); a warning in v0.18, enforce-new planned for v0.19"},
+	{Code: "ownership.owner_unresolved", Maturity: MaturityWarn, Since: "v0.18",
+		Note: "an owner of an enterprise or governance record written as text, not as a record ID (ADR-EMG-295); a warning in v0.18, enforce-new planned for v0.19"},
+	// The supersede chain of the decisions (ADR-EMG-298): released models
+	// hold superseded decisions whose successor only the text names.
+	{Code: "decision.superseded_by_missing", Maturity: MaturityWarn, Since: "v0.18",
+		Note: "a superseded decision without supersededBy (ADR-EMG-298); a warning in v0.18, enforce-new planned for v0.19"},
+	{Code: "decision.supersede_unlinked", Maturity: MaturityWarn, Since: "v0.18",
+		Note: "a supersededBy that names no decision, or one that does not name it back in supersedes (ADR-EMG-298); a warning in v0.18, enforce-new planned for v0.19"},
+	// The accountability fields the schema no longer requires (ADR-EMG-299):
+	// new codes, at warn first; process.decider_missing keeps its error at
+	// mvp and above by its new tier row, so it needs no rollout.
+	{Code: "process.standard_edition_missing", Maturity: MaturityWarn, Since: "v0.18",
+		Note: "a standard without edition, which the schema required before (ADR-EMG-299); a warning in v0.18, enforce-new planned for v0.19"},
+	{Code: "process.flow_version_missing", Maturity: MaturityWarn, Since: "v0.18",
+		Note: "a flow without version, which the schema required before (ADR-EMG-299); a warning in v0.18, enforce-new planned for v0.19"},
+	{Code: "process.flow_owner_missing", Maturity: MaturityWarn, Since: "v0.18",
+		Note: "a flow without owner, which the schema required before (ADR-EMG-299); a warning in v0.18, enforce-new planned for v0.19"},
+	{Code: "strategy.initiative_owner_missing", Maturity: MaturityWarn, Since: "v0.18",
+		Note: "an initiative without owner, which the schema required before (ADR-EMG-299); a warning in v0.18, enforce-new planned for v0.19"},
+	{Code: "decision.draft", Maturity: MaturityWarn, Since: "v0.18",
+		Note: "a decision with status draft, which was model.invalid_decision_status before (ADR-EMG-299); a warning in v0.18, enforce-new planned for v0.19"},
+	{Code: "decision.draft_incomplete", Maturity: MaturityWarn, Since: "v0.18",
+		Note: "a draft decision without date, context, decision text or consequences, which were core errors before (ADR-EMG-299); a warning in v0.18, enforce-new planned for v0.19"},
+	// The step groups of a flow (ADR-EMG-305) and the extension document
+	// (ADR-EMG-300): new codes on new fields, at warn first like the codes
+	// of ADR-EMG-299; no tier row, so an error at every tier once promoted.
+	{Code: "process.step_group_unknown", Maturity: MaturityWarn, Since: "v0.18",
+		Note: "a step whose group names no step group of its flow (ADR-EMG-305); a warning in v0.18, enforce-new planned for v0.19"},
+	{Code: "extension.target_unknown", Maturity: MaturityWarn, Since: "v0.18",
+		Note: "an extension records key that names no entity of the module (ADR-EMG-300); a warning in v0.18, enforce-new planned for v0.19"},
+	{Code: "extension.namespace_duplicate", Maturity: MaturityWarn, Since: "v0.18",
+		Note: "an extension namespace given twice in a module (ADR-EMG-300); a warning in v0.18, enforce-new planned for v0.19"},
+	{Code: "capability.fit_missing", Maturity: MaturityWarn, Since: "v0.18",
+		Note: "a link to a business capability without fit (ADR-EMG-296); a warning in v0.18, enforce-new planned for v0.19"},
 	// The prefix registry of the strategy documents (ADR-EMG-293): a model
 	// that already uses a registry prefix in another document gets a warning
 	// first, so it can rename before the rule is enforced.

@@ -1,0 +1,13 @@
+schemaVersion: 3
+process:
+  standards:
+  - id: STD-ACME-ENGINEERING
+    title: Acme engineering standard
+    edition: "2026"
+    origin: organisation
+    owner: roles::ROLE-ACME-QUALITY-MANAGER
+    status: approved
+    standardisation: mandatory
+    clauses:
+    - {id: "4.1", title: Every change is reviewed before it is released}
+    - {id: "4.2", title: Every release is traceable to its changes}

@@ -133,10 +133,11 @@ const checkedByTrace = "checked by the trace (internal/trace, code.exemption_inv
 const localStandardOnly = "checked against the standard when the model defines it; the only fixture names a dependency's standard, which composition checks"
 
 // refTable lists every reference field between record kinds: the system
-// references and those of the strategy documents (strategyRefs). A field
+// references, those of the strategy documents (strategyRefs) and those of
+// the enterprise and governance documents (enterpriseRefs). A field
 // that may name any element lists AnyElement; the kinds before it are the
 // ones it names most.
-var refTable = append(systemRefs, strategyRefs()...)
+var refTable = append(append(systemRefs, strategyRefs()...), enterpriseRefs()...)
 
 // systemRefs are the reference fields of the system, process, composition,
 // views and aviation documents.

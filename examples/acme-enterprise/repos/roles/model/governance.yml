@@ -1,0 +1,14 @@
+schemaVersion: 3
+decisionLevels:
+- id: DRL-ACME-TEAM
+  infoClass: {level: internal}
+  title: Team
+  order: 1
+  roles: [ROLE-ACME-TEAM-LEAD]
+  appliesWhen: The decision affects one team's work only.
+- id: DRL-ACME-DOMAIN
+  infoClass: {level: internal}
+  title: Domain
+  order: 2
+  roles: [ROLE-ACME-HEAD-OF-ENGINEERING]
+  appliesWhen: The decision affects several teams or a published record of the library.

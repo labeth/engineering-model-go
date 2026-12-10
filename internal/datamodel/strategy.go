@@ -128,20 +128,20 @@ func strategyKinds() map[string]kindSpec {
 		out[r.Key] = node(at{strategyFamily.ID, r.Picture}, r.Label, "")
 	}
 	out[kTLNK] = withEnum(out[kTLNK], "type")
-	for _, path := range append(strategyCoreDetails(), strategyDetails...) {
+	for _, path := range append(coreDetails(strategyRecords), strategyDetails...) {
 		out[path] = detail
 	}
 	return out
 }
 
-// strategyCoreDetails are the #RecordCore blocks (infoClass, provenance,
-// scope) of every record kind that embeds it.
-// TRLC-LINKS: REQ-EMG-292, REQ-EMG-293
-func strategyCoreDetails() []string {
+// coreDetails are the #RecordCore blocks (infoClass, provenance, scope,
+// extRef and the xrefs list) of every record kind that embeds it.
+// TRLC-LINKS: REQ-EMG-292, REQ-EMG-293, REQ-EMG-301
+func coreDetails(records []strategyRecord) []string {
 	var out []string
-	for _, r := range strategyRecords {
+	for _, r := range records {
 		if r.Core {
-			out = append(out, r.Key+".infoClass", r.Key+".provenance", r.Key+".scope")
+			out = append(out, r.Key+".infoClass", r.Key+".provenance", r.Key+".scope", r.Key+".extRef", r.Key+".xrefs[]")
 		}
 	}
 	return out
@@ -155,6 +155,9 @@ func strategyRefs() []refSpec {
 	var out []refSpec
 	for _, r := range strategyRecords {
 		out = append(out, strategyCoreRefs(r)...)
+		if r.Core {
+			out = append(out, ownerRef(r.Key+".owner"))
+		}
 	}
 	return append(out, strategyKindRefs...)
 }
@@ -199,11 +202,12 @@ var strategyKindRefs = []refSpec{
 	// Vision, mission and the strategy kernel.
 	ref(kMSN+".serves", Checked, kVIS),
 	ref(kMSN+".pillars[].choice", Checked, kCH),
-	ref(kDIAG+".motivatedBy", Checked, kSN, kGAP, kTRD, kEVD, kSIG, kSCN, kDIAG),
+	ref(kDIAG+".motivatedBy", Checked, kSN, kGAP, kTRD, kEVD, kSIG, kSCN, kDIAG, kOBL),
 	ref(kGPOL+".addresses", Checked, kDIAG),
 	ref(kGPOL+".serves", Checked, kMSN, kVIS),
 	ref(kASMT+".about", Checked, kOPT, kCAP, AnyElement),
 	ref(kSTRAT+".serves", Checked, kSTRAT, kMSN, kVIS, kGOAL),
+	ref(kOPT+".about", Checked, AnyElement),
 	ref(kSTRAT+".diagnosis", Checked, kDIAG),
 	ref(kSTRAT+".policy", Checked, kGPOL),
 	ref(kSTRAT+".choices", Checked, kCH, kOPT),
@@ -213,11 +217,13 @@ var strategyKindRefs = []refSpec{
 	// Goals, key results and the capability phasing.
 	ref(kGOAL+".drives[].to", Checked, kVIS, kMSN, kGOAL, kSOBJ),
 	ref(kGOAL+".refines", Checked, kGOAL),
-	ref(kGOAL+".motivatedBy", Checked, kSN, kGAP, kTRD, kEVD, kSIG, kSCN, kDIAG),
+	ref(kGOAL+".motivatedBy", Checked, kSN, kGAP, kTRD, kEVD, kSIG, kSCN, kDIAG, kOBL),
+	ref(kGOAL+".dependsOn", Checked, kCAP, kBCAP),
+	ref(kGOAL+".realizedBy", Checked, kPOL),
 	ref(kGOAL+".measuredBy[].measure", Checked, kMEAS),
 	ref(kSOBJ+".drives[].to", Checked, kVIS, kMSN, kGOAL, kSOBJ),
-	ref(kSOBJ+".motivatedBy", Checked, kSN, kGAP, kTRD, kEVD, kSIG, kSCN, kDIAG),
-	ref(kSOBJ+".targets[].capability", Checked, kCAP),
+	ref(kSOBJ+".motivatedBy", Checked, kSN, kGAP, kTRD, kEVD, kSIG, kSCN, kDIAG, kOBL),
+	ref(kSOBJ+".targets[].capability", Checked, kCAP, kBCAP),
 	ref(kKR+".of", Checked, kGOAL, kSOBJ, kBET),
 	ref(kKR+".target.measure", Checked, kMEAS),
 	ref(kKR+".baseline.evidence", Checked, kEVD),
@@ -243,14 +249,14 @@ var strategyKindRefs = []refSpec{
 	ref(kHO+".acceptance[].refs", Checked, AnyElement),
 
 	// Capacity.
-	ref(kTEAM+".parent", Checked, kTEAM),
+	ref(kTEAM+".parent", Checked, kTEAM, kORG),
 	ref(kCAPP+".unit", Checked, kTEAM),
 	ref(kCAPP+".interval", Checked, kPI),
 	noProbe(ref(kCAPP+".hours", Checked, kSKILL), "the keys of the hours map are the SKILL- references, so a probe value cannot be written as one; validate reports an unknown key as strategy.reference_unknown (internal/validate/strategy_test.go)"),
 
 	// Trace links.
-	ref(kTLNK+".from", Checked, kINI, kBET, kSN, AnyElement),
-	ref(kTLNK+".to", Checked, kCAP, AnyElement),
+	ref(kTLNK+".from", Checked, kINI, kBET, kSN, kPROC, kAPP, AnyElement),
+	ref(kTLNK+".to", Checked, kCAP, kBCAP, kGR, kOBL, AnyElement),
 	ref(kTLNK+".reviewedBy", Checked, kACT, kSTK),
 }
 
@@ -258,11 +264,5 @@ var strategyKindRefs = []refSpec{
 // an ID but that no rule resolves.
 // TRLC-LINKS: REQ-EMG-292, REQ-EMG-293
 func strategyNotReferences() map[string]string {
-	out := map[string]string{}
-	for _, r := range strategyRecords {
-		if r.Core {
-			out[r.Key+".owner"] = "free text that names who owns the record: a person, a team or an actor ID; no rule resolves it"
-		}
-	}
-	return out
+	return map[string]string{}
 }

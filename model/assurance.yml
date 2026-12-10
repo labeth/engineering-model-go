@@ -354,6 +354,60 @@ assurance:
       ref: REQ-EMG-290
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-291
+  - id: POAM-HUMAN-REVIEW-EA-2026-12-09
+    riskRef: RISK-TRACEABILITY-DRIFT
+    milestone: tier:operational
+    dueDate: '2027-01-31'
+    reason: 'The requirements of the enterprise architecture kinds are implemented and tested, but only AI agents reviewed them; a requirement is never verified without a person''s review (an AI review does not count as one), so they stay implemented until the owner or another person reviews the change and records verified (engws status-suggest).'
+    status: planned
+    responsibleRole: ACT-ARCHITECTURE-AUTHOR
+    artifacts:
+    - path: model/requirements.yml
+      description: 'Human review debt of the enterprise architecture kinds (ADR-EMG-294 to ADR-EMG-299): 11 requirements implemented with linked tests, reviewed by AI agents only. Requirements: REQ-EMG-301 to REQ-EMG-311.'
+    defers:
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-301
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-302
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-303
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-304
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-305
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-306
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-307
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-308
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-309
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-310
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-311
+  - id: POAM-HUMAN-REVIEW-EA-FIELDS-2026-12-10
+    riskRef: RISK-TRACEABILITY-DRIFT
+    milestone: tier:operational
+    dueDate: '2027-01-31'
+    reason: 'The enterprise record fields, process step groups and the extension document are implemented and tested, but only AI agents reviewed them; a requirement is never verified without a person''s review (an AI review does not count as one), so they stay implemented until the owner or another person reviews the change and records verified (engws status-suggest).'
+    status: planned
+    responsibleRole: ACT-ARCHITECTURE-AUTHOR
+    artifacts:
+    - path: model/requirements.yml
+      description: 'Human review debt of the enterprise record fields, step groups and extension document (ADR-EMG-300 to ADR-EMG-305): 5 requirements implemented with linked tests, reviewed by AI agents only. Requirements: REQ-EMG-312 to REQ-EMG-316.'
+    defers:
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-312
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-313
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-314
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-315
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-316
   - id: POAM-HUMAN-REVIEW-STRATEGY-API-2026-12-09
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational

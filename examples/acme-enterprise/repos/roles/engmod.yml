@@ -1,0 +1,27 @@
+schemaVersion: 3
+module:
+  path: models.acme.example/enterprise/roles@v0
+  version: v0.1.0
+  modelId: acme-enterprise-roles
+  title: Acme roles and decision rights
+  introduction: The roles of the fictional Acme Corp and the levels at which decisions are taken. It depends on nothing, so the enterprise architecture library and every team model can depend on it without a cycle.
+  kind: library
+documents:
+  catalog: [model/catalog.yml]
+  decisions: [model/decisions.yml]
+  governance: [model/governance.yml]
+  process: [model/process.yml]
+publications:
+- id: roles
+  process:
+  - ROLE-ACME-CTO
+  - ROLE-ACME-HEAD-OF-ENGINEERING
+  - ROLE-ACME-QUALITY-MANAGER
+  - ROLE-ACME-TEAM-LEAD
+  governance:
+  - DRL-ACME-TEAM
+  - DRL-ACME-DOMAIN
+lifecycle:
+  tier: prototype
+  bundles: [foundation]
+  tierDecision: DEC-TIER-PROTOTYPE

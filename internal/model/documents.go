@@ -37,37 +37,52 @@ import (
 )
 
 // DocumentKinds are the document kinds of a manifest, in manifest order.
-var DocumentKinds = []string{"catalog", "requirements", "architecture", "behavior", "assurance", "compliance", "views", "decisions", "aviation", "reqLinks", "process", "method", "needs", "intelligence", "strategy", "measures", "roadmap", "capacity", "traceLinks"}
+var DocumentKinds = []string{"catalog", "requirements", "architecture", "behavior", "assurance", "compliance", "views", "decisions", "aviation", "reqLinks", "process", "method", "needs", "intelligence", "strategy", "measures", "roadmap", "capacity", "traceLinks", "enterprise", "governance", ExtensionDocumentKind}
 
 // StrategyDocumentKinds are the optional strategy documents (ADR-EMG-293),
 // in manifest order.
 var StrategyDocumentKinds = []string{"needs", "intelligence", "strategy", "measures", "roadmap", "capacity", "traceLinks"}
+
+// EnterpriseDocumentKinds are the optional enterprise architecture documents
+// (ADR-EMG-294), in manifest order.
+var EnterpriseDocumentKinds = []string{"enterprise", "governance"}
+
+// RecordDocumentKinds are the documents whose records share #RecordCore, the
+// prefix registry and one index (StrategyIndex): the strategy documents and
+// the enterprise architecture documents, in manifest order.
+var RecordDocumentKinds = append(append([]string(nil), StrategyDocumentKinds...), EnterpriseDocumentKinds...)
 
 // optionalDocumentKinds are the kinds a manifest of any module kind may
 // leave out.
 var optionalDocumentKinds = map[string]bool{
 	"aviation": true, "reqLinks": true, "process": true, "method": true,
 	"needs": true, "intelligence": true, "strategy": true, "measures": true, "roadmap": true, "capacity": true, "traceLinks": true,
+	"enterprise": true, "governance": true, ExtensionDocumentKind: true,
 }
 
-// systemDocumentKinds are the kinds every module but one of kind process or
-// strategy requires; a process module requires the catalog, decisions and
-// process documents only (ADR-EMG-264), a strategy module the catalog,
-// decisions and strategy documents (ADR-EMG-293).
+// systemDocumentKinds are the kinds every module but one of kind process,
+// strategy or library requires; a process module requires the catalog,
+// decisions and process documents only (ADR-EMG-264), a strategy module the
+// catalog, decisions and strategy documents (ADR-EMG-293) and a library
+// module the catalog and decisions (ADR-EMG-294).
 var systemDocumentKinds = map[string]bool{"requirements": true, "architecture": true, "behavior": true, "assurance": true, "compliance": true, "views": true}
 
 // DocumentRequired reports whether a module of moduleKind must name the
 // document kind.
-// TRLC-LINKS: REQ-EMG-263, REQ-EMG-293
+// TRLC-LINKS: REQ-EMG-263, REQ-EMG-293, REQ-EMG-302
 // ENGMODEL-LINKS: FU-MODEL-LOADER
 func DocumentRequired(moduleKind, kind string) bool {
-	switch strings.TrimSpace(moduleKind) {
-	case ModuleKindProcess:
-		return kind == "catalog" || kind == "decisions" || kind == "process"
-	case ModuleKindStrategy:
-		return kind == "catalog" || kind == "decisions" || kind == "strategy"
+	if required, ok := requiredDocumentsByKind[strings.TrimSpace(moduleKind)]; ok {
+		return kind == "catalog" || kind == "decisions" || kind == required
 	}
 	return !optionalDocumentKinds[kind]
+}
+
+// requiredDocumentsByKind is the document, besides the catalog and the
+// decisions, that a module kind without system documents requires ("" for
+// a library, which requires only those two).
+var requiredDocumentsByKind = map[string]string{
+	ModuleKindProcess: "process", ModuleKindStrategy: "strategy", ModuleKindLibrary: "",
 }
 
 // IsSystemDocumentKind reports whether kind is one of the six documents
@@ -87,6 +102,7 @@ func documentField(r *DocumentReferences, kind string) *[]string {
 		"process": &r.Process, "method": &r.Method,
 		"needs": &r.Needs, "intelligence": &r.Intelligence, "strategy": &r.Strategy, "measures": &r.Measures,
 		"roadmap": &r.Roadmap, "capacity": &r.Capacity, "traceLinks": &r.TraceLinks,
+		"enterprise": &r.Enterprise, "governance": &r.Governance, ExtensionDocumentKind: &r.Extensions,
 	}
 	return fields[kind]
 }
@@ -600,7 +616,9 @@ type yamlEntry struct{ key, value *yaml.Node }
 type itemIndex struct{ merged, local int }
 
 // mergeParts merges the top-level mappings of the parts, in order, into one.
-// TRLC-LINKS: REQ-EMG-212, REQ-EMG-213
+// The extension document defines no ID: an id in its values is data
+// (ADR-EMG-300), so its IDs are not collected.
+// TRLC-LINKS: REQ-EMG-212, REQ-EMG-213, REQ-EMG-315
 func mergeParts(kind string, parts []parsedPart) (*yaml.Node, DocumentSource, error) {
 	m := &documentMerger{kind: kind, listIDs: map[string]map[string]Position{},
 		source: DocumentSource{IDs: map[string]Position{}, Paths: map[string]Position{}}}
@@ -608,7 +626,9 @@ func mergeParts(kind string, parts []parsedPart) (*yaml.Node, DocumentSource, er
 	for _, part := range parts {
 		m.file = part.Path
 		m.source.Files = append(m.source.Files, part.Path)
-		collectIDs(part.Path, part.root, m.source.IDs)
+		if kind != ExtensionDocumentKind {
+			collectIDs(part.Path, part.root, m.source.IDs)
+		}
 		if err := m.mapping("", merged, part.root); err != nil {
 			return nil, DocumentSource{}, err
 		}

@@ -212,7 +212,7 @@ func assertSafetyNotLower(t *testing.T, r TierRule) {
 }
 
 // codeLiteral finds diagnostic code literals in Go source.
-var codeLiteral = regexp.MustCompile(`"((?:model|code|composition|link|risk|acceptance|decision|requirement|verification|threat|behavior|contract|lifecycle|aviation|health|lint|gemara|catalog|architecture|process|method|strategy|statement|coherence)\.[a-z_.]+)"`)
+var codeLiteral = regexp.MustCompile(`"((?:model|code|composition|link|risk|acceptance|decision|requirement|verification|threat|behavior|contract|lifecycle|aviation|health|lint|gemara|catalog|architecture|process|method|strategy|statement|coherence|ownership|capability)\.[a-z_.]+)"`)
 
 // emittedCodes returns every code literal in the module's non-test Go
 // source.
@@ -264,7 +264,7 @@ func addCodeLiterals(codes map[string]bool, path string) error {
 // rules (requirement.kind and requirement.evidence, ADR-EMG-275), not
 // diagnostic codes.
 var notCodeLiterals = map[string]bool{
-	"requirement.kind": true, "requirement.evidence": true,
+	"requirement.kind": true, "requirement.evidence": true, "ownership.resolve": true,
 	"process.flows": true, "process.roles": true, "process.tools": true, "process.phases": true, "process.standards": true,
 	"process.applicability": true, "method.bindings": true,
 	"process.flow": true, "process.step": true, "process.criteria": true, "process.clauses": true, "process.coverage": true,

@@ -57,15 +57,13 @@ func locatorDocuments(b model.Bundle) []any {
 	return docs
 }
 
-// strategyLocatorRoot holds the strategy documents under their kind, the
-// first segment of a strategy diagnostic path ("strategy.goals[0]"), since
-// their own top-level keys are plain lists.
-// TRLC-LINKS: REQ-EMG-221, REQ-EMG-294
+// strategyLocatorRoot holds the record documents (strategy, enterprise,
+// governance) under their kind, the first segment of a record diagnostic
+// path ("strategy.goals[0]", "enterprise.valueStreams[0]"), since their own
+// top-level keys are plain lists.
+// TRLC-LINKS: REQ-EMG-221, REQ-EMG-294, REQ-EMG-302
 func strategyLocatorRoot(b model.Bundle) map[string]any {
-	return map[string]any{
-		"needs": b.Needs, "intelligence": b.Intelligence, "strategy": b.Strategy, "measures": b.Measures,
-		"roadmap": b.Roadmap, "capacity": b.Capacity, "traceLinks": b.TraceLinks,
-	}
+	return model.RecordDocuments(b)
 }
 
 // mergeTopLevel adds the top-level keys of a document that root lacks.
