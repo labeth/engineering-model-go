@@ -1,0 +1,26 @@
+[
+ {
+  "file": "internal/validate/process.go",
+  "find": "\tc.checkStepGroups()\n",
+  "replace": "",
+  "req": "REQ-EMG-314"
+ },
+ {
+  "file": "internal/validate/validate.go",
+  "find": "\tv.diags = append(v.diags, ExtensionDiagnostics(b)...)\n",
+  "replace": "",
+  "req": "REQ-EMG-316"
+ },
+ {
+  "file": "internal/validate/extension_rules.go",
+  "find": "if !known[strings.TrimSpace(key)] {",
+  "replace": "if false && !known[strings.TrimSpace(key)] {",
+  "req": "REQ-EMG-316"
+ },
+ {
+  "file": "internal/validate/extension_rules.go",
+  "find": "if at, dup := first[namespace]; dup {",
+  "replace": "if at, dup := first[namespace]; dup && false {",
+  "req": "REQ-EMG-316"
+ }
+]

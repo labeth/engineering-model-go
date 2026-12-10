@@ -203,6 +203,19 @@ type ProcessFlow struct {
 	// stages (VS-X/STAGE) it realises (ADR-EMG-299).
 	InfoClass *InfoClass `yaml:"infoClass,omitempty" json:",omitempty"`
 	Realizes  []string   `yaml:"realizes,omitempty" json:",omitempty"`
+	// StepGroups are the groups of the steps, which a step names in Group
+	// (ADR-EMG-305).
+	StepGroups []StepGroup `yaml:"stepGroups,omitempty" json:",omitempty"`
+}
+
+// StepGroup is a group of the steps of a flow, with an ID local to the flow
+// (ADR-EMG-305).
+// ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
+// TRLC-LINKS: REQ-EMG-314
+type StepGroup struct {
+	ID    string `yaml:"id"`
+	Title string `yaml:"title"`
+	When  string `yaml:"when,omitempty" json:",omitempty"`
 }
 
 // FlowOutcomes are the success and failure outcomes of a flow.
@@ -221,6 +234,7 @@ type ProcessStep struct {
 	Title       string            `yaml:"title"`
 	Description string            `yaml:"description,omitempty"`
 	Kind        string            `yaml:"kind"`
+	Group       string            `yaml:"group,omitempty" json:",omitempty"`
 	Performer   *StepPerformer    `yaml:"performer,omitempty"`
 	Accountable string            `yaml:"accountable,omitempty"`
 	RAPID       *StepRAPID        `yaml:"rapid,omitempty"`

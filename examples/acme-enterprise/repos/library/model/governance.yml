@@ -13,6 +13,17 @@ obligations:
   - {dataDomain: DD-ACME-PRODUCT-DATA, effect: records, requirement: The release records are kept for the life of the product.}
   inheritedBy:
   - {valueStream: VS-ACME-DELIVER-CHANGE}
+  area: quality
+  why: The certification covers every product Acme delivers, so every release is bound.
+  sources:
+  - {label: Certificate of the quality management system, url: https://acme.example/quality/certificate}
+  - {label: Audit report 2026}
+  dates:
+  - {date: 2027-03, text: Next surveillance audit.}
+  basis: Held certificate.
+  confirmation: Confirmed by the quality manager.
+  asks:
+  - {of: build service, asks: Keep the review record of every change in a release., gives: The review record is attached to each build.}
   status: approved
 principles:
 - id: PRIN-ACME-TRACEABLE-CHANGE

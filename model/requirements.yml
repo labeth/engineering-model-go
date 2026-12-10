@@ -3201,3 +3201,60 @@ requirements:
       - EVT-MODEL-CHECK-REQUESTED
       - FLOW-MODEL-CHECK
     realizes: [CAP-EMG-MODEL-VALIDATION]
+  - id: REQ-EMG-312
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall load the classification, identity and handling fields of each value stream, value stage, data domain, application and obligation.'
+    notes: 'ADR-EMG-301 to ADR-EMG-304. A value stream gains category, group, valueProposition and stakeholders; a value stage extRef, refines and stakeholders; a data domain classes, home, scopes (class, present, description), markings, includes, excludes, concepts, why, createdBy, usedBy, placement (places and groups, a verdict each), platform, openQuestions and schemeMappings (scheme, to, whole, partial); an application userBase and applicationTypeReview; an obligation area, why, sources (#SourceLink label, url), dates (#KeyDate date, text), basis, confirmation and asks (of, asks, gives). Every field is the organisation''s own words; the engine checks only the references among them (REQ-EMG-313). The Go types encode with the YAML names of the schema.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the library module of the acme enterprise example is loaded, then the value stream category core and group product change, the stage extRef acme-ea:value-stage:deliver-change/release, the refines of the fix stage, the data domain classes, scopes, placement verdicts and scheme mapping, the application user base 100-499 and the obligation area quality, sources, key date 2027-03 and ask decode; yaml.Marshal of the enterprise and governance documents writes the schema field names and decodes back to the same documents; a scope without present, a key date that is no date or a source without label is rejected by the schema.'
+    appliesTo:
+      - FU-MODEL-LOADER
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-AUTHORING]
+  - id: REQ-EMG-313
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall report each stage a value stage refines and each capability that creates or uses the data of a data domain that names no record of the prefix its field takes.'
+    notes: 'ADR-EMG-301, ADR-EMG-302. refines takes value stages (VS-X/STAGE, local or alias::); createdBy and usedBy take capabilities of either kind (CAP-, BCAP-, local or alias::). They are references of the strategy index, judged by the strategy reference rules: strategy.reference_unknown, strategy.dependency_undeclared and, in the composed pass, strategy.reference_unpublished. A stage is a record of the index with the extRef of its source.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a stage refines a stage the stream does not define or a business capability, or a data domain is created by an unknown capability or used by a guardrail, then strategy.reference_unknown is reported; a refines of an undeclared alias is strategy.dependency_undeclared; a stage of another stream of the module, a capability of the module and alias:: references of a declared dependency are no finding in the local pass.'
+    appliesTo:
+      - FU-MODEL-LOADER
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-VALIDATION]
+  - id: REQ-EMG-314
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall report each process step whose group names no step group of its flow.'
+    notes: 'ADR-EMG-305. A flow gains stepGroups (id local to the flow, title, when) and a step group. process.step_group_unknown at process.flows[i].steps[j].group; a step group ID given twice in a flow is process.duplicate_id. A step group added, removed or changed, and a step that moves to another group, are MINOR changes of the flow version. process.step_group_unknown is in rollout at warn since v0.18.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a step names a group of its flow, then no finding; when it names a group the flow does not define, then process.step_group_unknown with its remedy at the step group path, a warning through Bundle in v0.18; when two step groups of a flow share an ID, then process.duplicate_id; a step group added, removed or changed or a step moved to another group requires a minor flow version bump.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - FU-PROCESS-EXPORTER
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-VALIDATION]
+  - id: REQ-EMG-315
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall load the extension document and pass the values of each extension through unchanged.'
+    notes: 'ADR-EMG-300. documents.extensions is optional for every module kind and may be split over files. #ExtensionDocument {schemaVersion, extensions: [#Extension]}; #Extension {namespace (lower-case words joined by dots), description, module (a mapping about the module), records (keyed by entity ID, any value)}. Bundle.Extensions (model.ExtensionDocument) holds them; every mapping is a map[string]any, so the values encode as YAML and JSON with sorted keys. The engine never interprets the values and never reads IDs or references out of them: an id inside them is no ID of the model.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the library module of the acme enterprise example is loaded, then its extension acme.display with module data and records keyed by a value stream, a stage, a data domain and an obligation decodes; values of every YAML shape (nested maps and lists, numbers, booleans, null, a numeric key) come back unchanged and encode to stable sorted JSON; yaml.Marshal of the document writes the schema field names and loads back the same; an id inside the values is no source ID; a namespace that is not lower-case words, an unknown key of an extension and module data that is no mapping are rejected by the schema; no module kind requires the document.'
+    appliesTo:
+      - FU-MODEL-LOADER
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-AUTHORING]
+  - id: REQ-EMG-316
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall report each extension records key that names no entity of the module and each extension namespace given twice.'
+    notes: 'ADR-EMG-300. extension.target_unknown: a records key that names no record of a record document, no part of one (VS-X/STAGE, POL-X/1), no process definition or step and no other entity with a stable ID of this module; a key with alias:: names none. extension.namespace_duplicate: a namespace an earlier extension of the module gives. Nothing else of an extension is checked. Both are in rollout at warn since v0.18; no tier row, so an error at every tier once promoted.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the records of an extension name a value stream, a stage, a data domain, an obligation, a business capability, a policy clause, a decision, an org unit or a standard of the module, then no finding; when a key names an unknown record, a stage the stream does not define or an entity of a dependency (alias::), then extension.target_unknown at the key with its remedy; when two extensions give one namespace, then extension.namespace_duplicate at the second naming the first; through Bundle both are warnings in v0.18 and lifecycle.raise makes them errors.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-VALIDATION]

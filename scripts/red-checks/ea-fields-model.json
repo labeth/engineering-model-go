@@ -1,0 +1,26 @@
+[
+ {
+  "file": "internal/model/enterprise_types.go",
+  "find": "`yaml:\"classes,omitempty\"`",
+  "replace": "`yaml:\"dataClasses,omitempty\"`",
+  "req": "REQ-EMG-312"
+ },
+ {
+  "file": "internal/model/enterprise.go",
+  "find": "stage.refs(\"refines\", st.Refines, \"VS-\")",
+  "replace": "stage.refs(\"refines\", st.Refines, \"BCAP-\")",
+  "req": "REQ-EMG-313"
+ },
+ {
+  "file": "internal/model/load.go",
+  "find": "{ExtensionDocumentKind, &b.Extensions},",
+  "replace": "",
+  "req": "REQ-EMG-315"
+ },
+ {
+  "file": "internal/model/extensions.go",
+  "find": "case map[any]any:",
+  "replace": "case map[int]any:",
+  "req": "REQ-EMG-315"
+ }
+]

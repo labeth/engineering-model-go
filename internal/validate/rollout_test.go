@@ -197,7 +197,7 @@ func TestAuthoringRulesListTheRollouts(t *testing.T) {
 	for _, r := range AuthoringRules().RuleRollouts {
 		codes = append(codes, r.Code+"="+string(r.Maturity))
 	}
-	if got := strings.Join(codes, ","); got != "capability.fit_missing=warn,decision.draft=warn,decision.draft_incomplete=warn,decision.supersede_unlinked=warn,decision.superseded_by_missing=warn,model.prefix_reserved=warn,ownership.owner_missing=warn,ownership.owner_unresolved=warn,process.flow_owner_missing=warn,process.flow_version_missing=warn,process.standard_edition_missing=warn,requirement.deadline_invalid=enforce-new,requirement.deadline_missing=enforce-new,requirement.foreach_unresolved=enforce-new,requirement.kind_mismatch_hint=enforce-new,requirement.kind_unknown=enforce-new,requirement.order_unresolved=enforce-new,requirement.relational_evidence_missing=enforce-new,strategy.initiative_owner_missing=warn" {
+	if got := strings.Join(codes, ","); got != "capability.fit_missing=warn,decision.draft=warn,decision.draft_incomplete=warn,decision.supersede_unlinked=warn,decision.superseded_by_missing=warn,extension.namespace_duplicate=warn,extension.target_unknown=warn,model.prefix_reserved=warn,ownership.owner_missing=warn,ownership.owner_unresolved=warn,process.flow_owner_missing=warn,process.flow_version_missing=warn,process.standard_edition_missing=warn,process.step_group_unknown=warn,requirement.deadline_invalid=enforce-new,requirement.deadline_missing=enforce-new,requirement.foreach_unresolved=enforce-new,requirement.kind_mismatch_hint=enforce-new,requirement.kind_unknown=enforce-new,requirement.order_unresolved=enforce-new,requirement.relational_evidence_missing=enforce-new,strategy.initiative_owner_missing=warn" {
 		t.Fatalf("AuthoringRules().RuleRollouts = %s", got)
 	}
 }

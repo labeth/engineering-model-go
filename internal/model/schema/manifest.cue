@@ -69,7 +69,8 @@ package model
 // and the strategy document of a module of kind strategy (ADR-EMG-293); a
 // module of kind library needs no other document (ADR-EMG-294). The seven
 // strategy documents and the enterprise and governance documents are
-// optional for every other kind.
+// optional for every other kind; the extension document (ADR-EMG-300) is
+// optional for every kind.
 #DocumentReferences: {
 	catalog:       #DocumentFiles
 	requirements?: #DocumentFiles
@@ -92,6 +93,7 @@ package model
 	traceLinks?:   #DocumentFiles
 	enterprise?:   #DocumentFiles
 	governance?:   #DocumentFiles
+	extensions?:   #DocumentFiles
 }
 
 // #SystemDocuments are the documents a module of any kind but process,

@@ -3439,3 +3439,139 @@ decisions:
   consequences:
   - 'health.policyDecision names it, so enghealth check against the base records the growth of the deferred set.'
   - 'Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.'
+- id: ADR-EMG-300
+  title: A module keeps the display data of its own tools in a generic extension document, passed through unchanged
+  status: proposed
+  date: 2026-12-10
+  context: |-
+    A validation that generates the published data packages of an enterprise architecture team from engine models found
+    that their pages show data that is no part of the model: the colours, layout and ordering of records, the text of
+    their categories and the labels of codes. Putting each such field into the schema would make the engine carry the
+    presentation of one team's pages, and a field per tool would never end. Leaving the data out of the model makes the
+    generated package incomplete, or keeps it in a second store keyed by the same IDs that nothing checks. Recommended by
+    the implementing agent; proposed, not accepted.
+  decision: |-
+    documents.extensions is an optional document of every module kind (#ExtensionDocument {schemaVersion, extensions}).
+    An extension has a namespace (lower-case words joined by dots), an optional description, module (a mapping about the
+    module as a whole) and records, keyed by the ID of an entity of this module without alias: a record of a record
+    document, a part of one (VS-X/STAGE, POL-X/1), a process definition or step or any other entity with a stable ID. The
+    values are any YAML and pass through unchanged: the engine never interprets them, never reads IDs or references out of
+    them, and an id inside them is no ID of the model. Go holds them in Bundle.Extensions (ExtensionDocument), every
+    mapping a map[string]any, so they encode as YAML and JSON with sorted keys. Validation checks only the frame:
+    extension.target_unknown (a records key that names no entity of the module) and extension.namespace_duplicate (a
+    namespace given twice), in rollout at warn in v0.18 with enforce-new planned for v0.19, no tier row.
+  consequences:
+  - 'A tool keeps its display data beside the records it is about, in the module that owns them, and a renamed or removed record shows up as extension.target_unknown instead of silently orphaning the data.'
+  - 'The schema of the model records stays free of presentation; a field that turns out to be model data moves from an extension into the schema by its own decision.'
+  - 'Deferred, not part of this decision: publications of extensions (no publication facet exposes them, so a module above cannot read another module''s extensions), extension data of a dependency''s records, and a schema per namespace.'
+- id: ADR-EMG-301
+  title: A value stream carries the organisation's classification, value proposition and stakeholders, and a stage its source identity and the stages it refines
+  status: proposed
+  date: 2026-12-10
+  context: |-
+    The published data of an enterprise architecture team classifies its value streams in its own categories and groups,
+    states each stream's value proposition and stakeholders, and lists for a stage of a specialised stream the stage of the
+    general stream it refines. A stage also has an identity in the team's source tool, which a converter must keep so that
+    a stage regrouped there keeps its stable ID. The value stream and stage of ADR-EMG-294 had no place for any of these.
+    Recommended by the implementing agent; proposed, not accepted.
+  decision: |-
+    #ValueStream gains category (the organisation's own classification of value streams, like the category of a capability
+    map), group (a grouping within its category), valueProposition and stakeholders (text). #ValueStage gains extRef
+    (#ExtRef, its identity in the source system; the stage record of the index carries its key), refines (#PartRef, the
+    stages of other value streams, normally of those the stream specialises, that it refines; local VS-X/STAGE or
+    alias::VS-X/STAGE) and stakeholders (text). refines is a checked reference of the strategy index with the prefix VS-:
+    an unknown stage is strategy.reference_unknown, an undeclared alias strategy.dependency_undeclared and an unpublished
+    one strategy.reference_unpublished, as for other part references.
+  consequences:
+  - 'A page of value streams by category and group, and the refinement of the stages of a specialised stream, are generated from the model.'
+  - 'A stakeholder stays text; naming stakeholder records (STK-) instead is a later decision.'
+- id: ADR-EMG-302
+  title: A data domain carries the organisation's classification, handling and placement of its data, and the capabilities that create and use it
+  status: proposed
+  date: 2026-12-10
+  context: |-
+    The published data domain pages of an enterprise architecture team say which information classes a domain is in and
+    where its records are created and kept, whether it holds data of each class, the handling markings its data carries,
+    what it includes and excludes, its concepts and why it exists, which capabilities create and use its data, a verdict per
+    place and per group of places where its records may be kept, where they are kept today, the open questions and how it
+    maps onto the domains of another classification scheme. The data domain of ADR-EMG-294 had a statement only.
+    Recommended by the implementing agent; proposed, not accepted.
+  decision: |-
+    #DataDomain gains classes, home, scopes (#DataDomainScope {class, present, description}), markings, includes, excludes,
+    concepts, why, createdBy and usedBy, placement ({places, groups}: a verdict per place and per group of places), platform,
+    openQuestions and schemeMappings (#SchemeMapping {scheme, to, whole, partial}). Every value is the organisation's own
+    words; the engine knows no class ladder, marking, place or verdict and checks none of them. createdBy and usedBy name
+    capabilities of either kind (CAP-, BCAP-, local or alias::) and are checked references of the strategy index, judged
+    with the allowed prefixes like the other enterprise references.
+  consequences:
+  - 'The data domain pages are generated from the model, and a capability renamed or removed shows up as strategy.reference_unknown on the domains whose data it creates or uses.'
+  - 'An information class, marking or place stays text: a model that needs to check them against a ladder or a registry needs its own decision.'
+- id: ADR-EMG-303
+  title: An obligation carries the organisation's subject area, reasons, sources, key dates, basis, confirmation and what it asks of the platform
+  status: proposed
+  date: 2026-12-10
+  context: |-
+    The published obligation pages of an enterprise architecture team group obligations by the organisation's own subject
+    areas, say why and where the organisation is bound, link the sources the obligation rests on, list its key dates, state
+    in the organisation's words how the obligation was established and how far it is confirmed, and say what it asks of each
+    part of the platform or tooling and what that part gives. The obligation of ADR-EMG-294 had none of these. Recommended by
+    the implementing agent; proposed, not accepted.
+  decision: |-
+    #Obligation gains area, why, sources ([...#SourceLink], {label, url}), dates ([...#KeyDate], {date: #PeriodDate, text}),
+    basis, confirmation and asks ([...#ObligationAsk], {of, asks, gives}). #SourceLink and #KeyDate are common types other
+    records may take later. basis and confirmation are the organisation's own words, not a ladder of the engine; of names a
+    part of the platform as text, not a reference.
+  consequences:
+  - 'The obligation pages, with their sources, dates and asks, are generated from the model.'
+  - 'An ask names its platform part as text; linking it to an application (APP-) or a system is a later decision.'
+- id: ADR-EMG-304
+  title: An application carries an estimate of its user base and a review note on its application type
+  status: proposed
+  date: 2026-12-10
+  context: |-
+    The published application portfolio of an enterprise architecture team shows for each application a band of its users
+    and, where its application type is under review, a note on that review. The application of ADR-EMG-294 had neither.
+    Recommended by the implementing agent; proposed, not accepted.
+  decision: |-
+    #Application gains userBase (an estimate or a band of its users, such as "100-499", as text) and applicationTypeReview
+    (a review note on its applicationType). Neither is checked.
+  consequences:
+  - 'The application pages are generated from the model; the user base stays text, so a band and an exact count are both written as the source has them.'
+- id: ADR-EMG-305
+  title: A process flow groups its steps in step groups that its steps name
+  status: proposed
+  date: 2026-12-10
+  context: |-
+    The published process pages of an enterprise architecture team draw a flow's steps in groups (lanes or blocks), each
+    with a title and sometimes a condition under which the group applies. The flow of ADR-EMG-264 had a group for the flow
+    itself but none for its steps, so the drawing could not be generated. Recommended by the implementing agent; proposed,
+    not accepted.
+  decision: |-
+    #ProcessFlow gains stepGroups ([...#StepGroup], {id: #StepID local to the flow, title, when}) and #ProcessStep gains
+    group (#StepID). A step whose group names no step group of its flow is process.step_group_unknown, in rollout at warn in
+    v0.18 with enforce-new planned for v0.19, no tier row; a step group ID given twice in a flow is process.duplicate_id. A
+    step group added, removed or changed and a step that moves to another group are MINOR changes of the flow version
+    (process.flow_version_unbumped asks for at least a minor bump).
+  consequences:
+  - 'A flow drawing with its groups is generated from the model, and a renamed group shows up as process.step_group_unknown on the steps that still name the old one.'
+  - 'A group is local to its flow; no other module references a step group.'
+- id: DEC-HEALTH-EA-FIELDS-2026-12-10
+  title: The requirements of the enterprise record fields, step groups and extension document stay implemented, deferred by one POA&M item, until a person reviews them
+  status: proposed
+  date: 2026-12-10
+  context: |-
+    REQ-EMG-312 to REQ-EMG-316 (the fields of value streams, stages, data domains, applications and obligations, their
+    references, process step groups and the extension document, ADR-EMG-300 to ADR-EMG-305) are new. A requirement is never
+    verified without a person's review; an AI review does not count as one. At the operational tier a requirement that is
+    not verified is lifecycle.requirement_unverified, an error, so the model check fails unless a POA&M item defers it. The
+    new item POAM-HUMAN-REVIEW-EA-FIELDS-2026-12-10 grows the deferred set; DEC-HEALTH-EA-2026-12-09, which
+    health.policyDecision names, records REQ-EMG-301 to REQ-EMG-311 only. Recommended by the implementing agent; proposed,
+    not accepted.
+  decision: |-
+    REQ-EMG-312 to REQ-EMG-316 stay implemented and POAM-HUMAN-REVIEW-EA-FIELDS-2026-12-10 (due 2027-01-31, with a reason)
+    defers their lifecycle.requirement_unverified until a person reviews the change and records verified. When the owner
+    accepts this decision, health.policyDecision of engmod.yml names it, which records the growth of the deferred set for
+    enghealth check.
+  consequences:
+  - 'Until the owner accepts it, health.policyDecision keeps naming DEC-HEALTH-EA-2026-12-09, which does not cover these five requirements.'
+  - 'Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.'

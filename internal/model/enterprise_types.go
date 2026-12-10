@@ -50,20 +50,74 @@ type ValueStage struct {
 	Entry       RefList  `yaml:"entry,omitempty"`
 	Exit        RefList  `yaml:"exit,omitempty"`
 	Value       RefList  `yaml:"value,omitempty"`
+	// ExtRef is the stage's identity in its source system, Refines the
+	// stages of other value streams it refines (VS-X/STAGE) and
+	// Stakeholders the stakeholders it involves (ADR-EMG-301).
+	ExtRef       *ExtRef  `yaml:"extRef,omitempty"`
+	Refines      []string `yaml:"refines,omitempty"`
+	Stakeholders []string `yaml:"stakeholders,omitempty"`
 }
 
-// ValueStream is a value stream (VS-) and its stages.
+// ValueStream is a value stream (VS-) and its stages; Category and Group
+// classify it in the organisation's own words (ADR-EMG-301).
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type ValueStream struct {
-	RecordCore  `yaml:",inline"`
-	Stages      []ValueStage `yaml:"stages"`
-	Specialises []string     `yaml:"specialises,omitempty"`
+	RecordCore       `yaml:",inline"`
+	Stages           []ValueStage `yaml:"stages"`
+	Specialises      []string     `yaml:"specialises,omitempty"`
+	Category         string       `yaml:"category,omitempty"`
+	Group            string       `yaml:"group,omitempty"`
+	ValueProposition string       `yaml:"valueProposition,omitempty"`
+	Stakeholders     []string     `yaml:"stakeholders,omitempty"`
 }
 
-// DataDomain is an enterprise data domain (DD-).
+// DataDomain is an enterprise data domain (DD-), with the classification
+// and handling of its data in the organisation's own words (ADR-EMG-302).
+// CreatedBy and UsedBy name capabilities (CAP-, BCAP-).
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type DataDomain struct {
-	RecordCore `yaml:",inline"`
+	RecordCore     `yaml:",inline"`
+	Classes        []string             `yaml:"classes,omitempty"`
+	Home           string               `yaml:"home,omitempty"`
+	Scopes         []DataDomainScope    `yaml:"scopes,omitempty"`
+	Markings       []string             `yaml:"markings,omitempty"`
+	Includes       string               `yaml:"includes,omitempty"`
+	Excludes       string               `yaml:"excludes,omitempty"`
+	Concepts       string               `yaml:"concepts,omitempty"`
+	Why            string               `yaml:"why,omitempty"`
+	CreatedBy      []string             `yaml:"createdBy,omitempty"`
+	UsedBy         []string             `yaml:"usedBy,omitempty"`
+	Placement      *DataDomainPlacement `yaml:"placement,omitempty"`
+	Platform       string               `yaml:"platform,omitempty"`
+	OpenQuestions  []string             `yaml:"openQuestions,omitempty"`
+	SchemeMappings []SchemeMapping      `yaml:"schemeMappings,omitempty"`
+}
+
+// DataDomainScope says whether a data domain holds data of an information
+// class.
+// ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
+type DataDomainScope struct {
+	Class       string `yaml:"class"`
+	Present     bool   `yaml:"present"`
+	Description string `yaml:"description,omitempty"`
+}
+
+// DataDomainPlacement is a verdict per place, and per group of places,
+// where the records of a data domain may be kept.
+// ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
+type DataDomainPlacement struct {
+	Places map[string]string `yaml:"places,omitempty"`
+	Groups map[string]string `yaml:"groups,omitempty"`
+}
+
+// SchemeMapping is how a data domain maps onto the domains of another
+// classification scheme.
+// ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
+type SchemeMapping struct {
+	Scheme  string   `yaml:"scheme"`
+	To      []string `yaml:"to"`
+	Whole   *bool    `yaml:"whole,omitempty"`
+	Partial *bool    `yaml:"partial,omitempty"`
 }
 
 // OrgUnit is an organisational unit (ORG-).
@@ -86,10 +140,12 @@ type CapabilitySupport struct {
 // Application is an application of the portfolio (APP-).
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type Application struct {
-	RecordCore      `yaml:",inline"`
-	ApplicationType string              `yaml:"applicationType,omitempty"`
-	UsedBy          []string            `yaml:"usedBy,omitempty"`
-	Supports        []CapabilitySupport `yaml:"supports,omitempty"`
+	RecordCore            `yaml:",inline"`
+	ApplicationType       string              `yaml:"applicationType,omitempty"`
+	ApplicationTypeReview string              `yaml:"applicationTypeReview,omitempty"`
+	UserBase              string              `yaml:"userBase,omitempty"`
+	UsedBy                []string            `yaml:"usedBy,omitempty"`
+	Supports              []CapabilitySupport `yaml:"supports,omitempty"`
 }
 
 // GovernanceDocument is the governance document (documents.governance).
@@ -129,7 +185,9 @@ type ObligationScope struct {
 	Why         string `yaml:"why,omitempty"`
 }
 
-// Obligation is that, and where, the organisation is bound (OBL-).
+// Obligation is that, and where, the organisation is bound (OBL-), with
+// the organisation's own account of it: area, why, sources, dates, basis,
+// confirmation and asks (ADR-EMG-303).
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type Obligation struct {
 	RecordCore     `yaml:",inline"`
@@ -140,6 +198,36 @@ type Obligation struct {
 	DataEffects    []DataEffect        `yaml:"dataEffects,omitempty"`
 	InheritedBy    []ObligationScope   `yaml:"inheritedBy,omitempty"`
 	NotInheritedBy []ObligationScope   `yaml:"notInheritedBy,omitempty"`
+	Area           string              `yaml:"area,omitempty"`
+	Why            string              `yaml:"why,omitempty"`
+	Sources        []SourceLink        `yaml:"sources,omitempty"`
+	Dates          []KeyDate           `yaml:"dates,omitempty"`
+	Basis          string              `yaml:"basis,omitempty"`
+	Confirmation   string              `yaml:"confirmation,omitempty"`
+	Asks           []ObligationAsk     `yaml:"asks,omitempty"`
+}
+
+// SourceLink is a source a record cites: a label and where it is.
+// ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
+type SourceLink struct {
+	Label string `yaml:"label"`
+	URL   string `yaml:"url,omitempty"`
+}
+
+// KeyDate is a date that matters to a record and what happens on it.
+// ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
+type KeyDate struct {
+	Date string `yaml:"date"`
+	Text string `yaml:"text"`
+}
+
+// ObligationAsk is what an obligation asks of a part of the platform or
+// tooling and what that part gives.
+// ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
+type ObligationAsk struct {
+	Of    string `yaml:"of"`
+	Asks  string `yaml:"asks"`
+	Gives string `yaml:"gives,omitempty"`
 }
 
 // Principle is an enduring rule that guides decisions (PRIN-).

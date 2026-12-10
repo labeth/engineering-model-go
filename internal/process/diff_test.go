@@ -139,3 +139,34 @@ func gemaraIndex(t *testing.T, d GemaraDocument, source string) int {
 	t.Fatalf("no mapping of %s", source)
 	return -1
 }
+
+// A step group added, removed or changed, and a step that moves to another
+// group, are MINOR changes of a flow: a flow that makes them needs a minor
+// version bump (ADR-EMG-305).
+// Mutation: dropping the step group comparison of compareStep fails the moved step case.
+// TRLC-LINKS: REQ-EMG-314
+func TestDiffFlowStepGroupsAreMinor(t *testing.T) {
+	grouped := func(f *model.ProcessFlow) {
+		f.StepGroups = []model.StepGroup{{ID: "BUILD", Title: "Build"}, {ID: "REVIEW", Title: "Review"}}
+		f.Steps[0].Group, f.Steps[1].Group = "BUILD", "REVIEW"
+	}
+	cases := map[string]func(f *model.ProcessFlow){
+		"group added": func(f *model.ProcessFlow) {
+			f.StepGroups = append(f.StepGroups, model.StepGroup{ID: "SHIP", Title: "Ship"})
+		},
+		"group removed": func(f *model.ProcessFlow) { f.StepGroups = f.StepGroups[:1]; f.Steps[1].Group = "BUILD" },
+		"group when":    func(f *model.ProcessFlow) { f.StepGroups[1].When = "a change is ready" },
+		"step moved":    func(f *model.ProcessFlow) { f.Steps[1].Group = "BUILD" },
+	}
+	for name, mutate := range cases {
+		t.Run(name, func(t *testing.T) {
+			previous, current := baseFlow(), baseFlow()
+			grouped(&previous)
+			grouped(&current)
+			mutate(&current)
+			if got := DiffFlow(previous, current).Required; got != BumpMinor {
+				t.Fatalf("required = %s, want minor", got)
+			}
+		})
+	}
+}

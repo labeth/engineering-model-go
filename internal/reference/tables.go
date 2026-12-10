@@ -68,6 +68,9 @@ func remedyOf(code string) string {
 	if r := validate.AccountabilityRemedy(code); r != "" {
 		return r
 	}
+	if r := validate.ExtensionRemedy(code); r != "" {
+		return r
+	}
 	return validate.ConsistencyRemedy(code)
 }
 

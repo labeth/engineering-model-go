@@ -42,7 +42,8 @@ func copyEnterpriseExample(t *testing.T, edits ...[3]string) string {
 var enterpriseRecordKinds = map[string]string{
 	"BCM-ACME-OPERATIONS": "capability_map", "BCAP-ACME-RELEASE-MANAGEMENT": "business_capability",
 	"VS-ACME-DELIVER-CHANGE": "value_stream", "VS-ACME-DELIVER-CHANGE/RELEASE": "value_stage",
-	"DD-ACME-PRODUCT-DATA": "data_domain", "ORG-ACME-ENGINEERING": "org_unit", "APP-ACME-CI": "application",
+	"VS-ACME-DELIVER-FIX/RELEASE-FIX": "value_stage",
+	"DD-ACME-PRODUCT-DATA":            "data_domain", "ORG-ACME-ENGINEERING": "org_unit", "APP-ACME-CI": "application",
 	"OBL-ACME-QUALITY-CERTIFICATION": "obligation", "PRIN-ACME-TRACEABLE-CHANGE": "principle",
 	"POL-ACME-CHANGE": "policy", "POL-ACME-CHANGE/1": "policy_clause", "GR-ACME-REVIEWED-CHANGE": "guardrail",
 }
@@ -153,6 +154,12 @@ var enterpriseRefWants = map[string]string{
 	"businessCapabilities[2].map":               "BCM-ACME-OPERATIONS BCM-",
 	"businessCapabilities[0].map":               "BCM-ACME-OPERATIONS BCM-",
 	"businessCapabilities[1].owner":             "roles::ROLE-ACME-HEAD-OF-ENGINEERING ROLE-,ORG-,TEAM-,ACT-,STK-",
+	"valueStreams[1].owner":                     "roles::ROLE-ACME-HEAD-OF-ENGINEERING ROLE-,ORG-,TEAM-,ACT-,STK-",
+	"valueStreams[1].specialises[0]":            "VS-ACME-DELIVER-CHANGE VS-",
+	"valueStreams[1].stages[0].enabledBy[0]":    "BCAP-ACME-RELEASE-MANAGEMENT BCAP-",
+	"valueStreams[1].stages[0].refines[0]":      "VS-ACME-DELIVER-CHANGE/RELEASE VS-",
+	"dataDomains[0].createdBy[0]":               "BCAP-ACME-SOFTWARE-DELIVERY CAP-,BCAP-",
+	"dataDomains[0].usedBy[0]":                  "BCAP-ACME-RELEASE-MANAGEMENT CAP-,BCAP-",
 }
 
 // The references of the enterprise and governance records and of the fields

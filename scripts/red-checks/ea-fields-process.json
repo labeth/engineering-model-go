@@ -1,0 +1,8 @@
+[
+ {
+  "file": "internal/process/diff.go",
+  "find": "if strings.TrimSpace(a.Group) != strings.TrimSpace(b.Group) {",
+  "replace": "if false {",
+  "req": "REQ-EMG-314"
+ }
+]

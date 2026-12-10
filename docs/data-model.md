@@ -33,6 +33,7 @@ resolves. Derived kinds are found or produced by the tools, not written in YAML.
 | Trace links document | `engmod.yml: documents.traceLinks` | - | - |
 | Enterprise document | `engmod.yml: documents.enterprise` | - | - |
 | Governance document | `engmod.yml: documents.governance` | - | - |
+| Extensions document | `engmod.yml: documents.extensions` | - | - |
 
 ## Vocabulary
 
@@ -194,10 +195,11 @@ A strategy: in its Rumelt form one diagnosis, one guiding policy, the chosen opt
 | Application | `enterprise: applications[]` | APP-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`owner` → Role, Org unit, Team, Actor, Stakeholder (checked)<br>`usedBy` → Org unit (checked)<br>`supports.capability` → Business capability (checked) |
 | Business capability | `enterprise: businessCapabilities[]` | BCAP-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`owner` → Role, Org unit, Team, Actor, Stakeholder (checked)<br>`map` → Capability map (checked)<br>`parent` → Business capability (checked)<br>`collaborators` → Role, Org unit, Team, Actor, Stakeholder (checked) |
 | Capability map | `enterprise: capabilityMaps[]` | BCM-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`owner` → Role, Org unit, Team, Actor, Stakeholder (checked) |
-| Data domain | `enterprise: dataDomains[]` | DD-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`owner` → Role, Org unit, Team, Actor, Stakeholder (checked) |
+| Data domain | `enterprise: dataDomains[]` | DD-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`owner` → Role, Org unit, Team, Actor, Stakeholder (checked)<br>`createdBy` → Provided item (capability), Business capability (checked)<br>`usedBy` → Provided item (capability), Business capability (checked) |
 | Org unit | `enterprise: orgUnits[]` | ORG-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`owner` → Role, Org unit, Team, Actor, Stakeholder (checked)<br>`parent` → Org unit (checked) |
 | Value stream | `enterprise: valueStreams[]` | VS-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`owner` → Role, Org unit, Team, Actor, Stakeholder (checked)<br>`specialises` → Value stream (checked) |
-| Value stage | `enterprise: valueStreams[].stages[]` | - | `enabledBy` → Business capability (checked) |
+| Value stage | `enterprise: valueStreams[].stages[]` | - | `enabledBy` → Business capability (checked)<br>`refines` → Value stage (checked) |
+| Extension | `extensions: extensions[]` | - | `records` → Business capability, Value stream, Value stage, Data domain, any model element (checked) |
 | Decision level | `governance: decisionLevels[]` | DRL-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`owner` → Role, Org unit, Team, Actor, Stakeholder (checked)<br>`roles` → Role, Org unit, Team, Actor, Stakeholder (checked) |
 | Guardrail | `governance: guardrails[]` | GR-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`owner` → Role, Org unit, Team, Actor, Stakeholder (checked)<br>`implements` → Directive policy, Policy clause (checked)<br>`standards` → Standard (checked)<br>`enforcedBy` → Process flow, Process step, Control, Requirement, any model element (checked) |
 | Obligation | `governance: obligations[]` | OBL-… *required* | `source` → Source (checked)<br>`evidencedBy` → Evidence item (checked)<br>`provenance.sources` → Evidence item, Source (checked)<br>`scope.subject` → Provided item (capability), any model element (checked)<br>`horizon` → Horizon bucket (checked)<br>`owner` → Role, Org unit, Team, Actor, Stakeholder (checked)<br>`catalog` → Standard (checked)<br>`bindings.capability` → Business capability (checked)<br>`bindings.stage` → Value stage (checked)<br>`dataEffects.dataDomain` → Data domain (checked)<br>`inheritedBy.valueStream` → Value stream (checked)<br>`inheritedBy.stage` → Value stage (checked)<br>`notInheritedBy.valueStream` → Value stream (checked)<br>`notInheritedBy.stage` → Value stage (checked) |
@@ -207,7 +209,7 @@ A strategy: in its Rumelt form one diagnosis, one guiding policy, the chosen opt
 
 ### Application
 
-An application of the application portfolio: its type in the organisation's own classification, the org units that use it and the business capabilities it supports. A functional unit or a repository module may implement an application through a trace link.
+An application of the application portfolio: its type in the organisation's own classification, the org units that use it and the business capabilities it supports. A functional unit or a repository module may implement an application through a trace link. userBase is an estimate or a band of its users ("100-499") and applicationTypeReview a review note on its applicationType (ADR-EMG-304).
 
 ### Business capability
 
@@ -219,7 +221,7 @@ A business capability map (a BIZBOK reference model): the capabilities that name
 
 ### Data domain
 
-An enterprise subject area of data with its definition (statement). A data object of a system model names its domain (architecture dataObjects[].domain): the system data object and its schema are the lower level, the domain the enterprise level.
+An enterprise subject area of data with its definition (statement). A data object of a system model names its domain (architecture dataObjects[].domain): the system data object and its schema are the lower level, the domain the enterprise level. The classification and handling of its data (ADR-EMG-302), every field the organisation's own words: classes are the information classes it is in, home the class or context where its records are created and kept, scopes whether it holds data of each class, markings the handling markings its data can carry; includes, excludes, concepts and why describe it in text; createdBy and usedBy name the capabilities (CAP-, BCAP-, local or alias::, checked references) that create or use its data; placement gives a verdict per place where its records may be kept, platform where they are kept today; openQuestions are what is not settled; schemeMappings map it onto another classification scheme.
 
 ### Org unit
 
@@ -227,11 +229,11 @@ An organisational unit: its parent unit, the organisation's own code for it and 
 
 ### Value stream
 
-An end-to-end series of stages that creates a result of value for a stakeholder (BIZBOK, UAF): what value flows, not how a team works (a process flow, PROC-, may realise a stage through a trace link). statement says the value it delivers; specialises names the streams it is a variant of.
+An end-to-end series of stages that creates a result of value for a stakeholder (BIZBOK, UAF): what value flows, not how a team works (a process flow, PROC-, may realise a stage through a trace link). statement says the value it delivers; specialises names the streams it is a variant of. category is the organisation's own classification of value streams (like the category of a capability map) and group a grouping within its category; valueProposition says the value to the stakeholder in the organisation's words and stakeholders names them, as text (ADR-EMG-301).
 
 ### Value stage
 
-A stage of a value stream, with an ID local to the stream (VS-X/STAGE names it): the business capabilities that enable it and, optionally, its entry and exit conditions and the value it adds.
+A stage of a value stream, with an ID local to the stream (VS-X/STAGE names it): the business capabilities that enable it and, optionally, its entry and exit conditions and the value it adds. extRef is the stage's identity in its source system; refines names the stages of other value streams, normally of those the stream specialises, that this stage refines (VS-X/STAGE, local or alias::VS-X/STAGE, a checked reference); stakeholders are the stakeholders it involves, as text (ADR-EMG-301).
 
 ### Decision level
 
@@ -243,7 +245,7 @@ A checkable rule that carries out policy clauses (implements: POL-X/1, or a whol
 
 ### Obligation
 
-That, and where, the organisation is bound: by law or regulation, by a certification it holds or by a contract (class). catalog names the standards catalog (STD-, alias::STD-) whose clauses say how it is met. statement says what it requires.
+That, and where, the organisation is bound: by law or regulation, by a certification it holds or by a contract (class). catalog names the standards catalog (STD-, alias::STD-) whose clauses say how it is met. statement says what it requires. The organisation's own account of it (ADR-EMG-303): area is its own subject area of obligations and why says why and where it is bound; sources are the documents it rests on and dates the dates that matter; basis and confirmation are its own words for how the obligation was established and the state of its confirmation; asks are what it asks of the parts of the platform or tooling and what they give.
 
 ### Directive policy
 
@@ -528,7 +530,7 @@ A kind of artifact a step takes or makes.
 
 ### Process flow
 
-A flow with its own semantic version. MAJOR: a step added, removed or reordered, or its kind, performer, RAPID, criteria, successors, target, tailoring or lock changed, an input or output or a mapping removed. MINOR: a compatible addition or a changed owner, group or phase. PATCH: wording. A smaller bump than the changes need is process.flow_version_unbumped.
+A flow with its own semantic version. MAJOR: a step added, removed or reordered, or its kind, performer, RAPID, criteria, successors, target, tailoring or lock changed, an input or output or a mapping removed. MINOR: a compatible addition or a changed owner, group or phase (of the flow or of a step, and a step group added or removed). PATCH: wording. A smaller bump than the changes need is process.flow_version_unbumped.
 
 | Field | Meaning |
 |---|---|

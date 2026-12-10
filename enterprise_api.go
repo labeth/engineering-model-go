@@ -36,6 +36,10 @@ type (
 	OrgUnit            = model.OrgUnit
 	CapabilitySupport  = model.CapabilitySupport
 	Application        = model.Application
+	// The classification and handling of a data domain (ADR-EMG-302).
+	DataDomainScope     = model.DataDomainScope
+	DataDomainPlacement = model.DataDomainPlacement
+	SchemeMapping       = model.SchemeMapping
 
 	// The governance document.
 	GovernanceDocument = model.GovernanceDocument
@@ -48,6 +52,15 @@ type (
 	Policy             = model.Policy
 	Guardrail          = model.Guardrail
 	DecisionLevel      = model.DecisionLevel
+	// The organisation's account of an obligation (ADR-EMG-303).
+	SourceLink    = model.SourceLink
+	KeyDate       = model.KeyDate
+	ObligationAsk = model.ObligationAsk
+
+	// The extension document (ADR-EMG-300): data per namespace about the
+	// module and its entities, passed through unchanged.
+	ExtensionDocument = model.ExtensionDocument
+	Extension         = model.Extension
 )
 
 // ModuleKindLibrary is module.kind of a module of reference data that other

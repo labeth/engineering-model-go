@@ -37,7 +37,7 @@ import (
 )
 
 // DocumentKinds are the document kinds of a manifest, in manifest order.
-var DocumentKinds = []string{"catalog", "requirements", "architecture", "behavior", "assurance", "compliance", "views", "decisions", "aviation", "reqLinks", "process", "method", "needs", "intelligence", "strategy", "measures", "roadmap", "capacity", "traceLinks", "enterprise", "governance"}
+var DocumentKinds = []string{"catalog", "requirements", "architecture", "behavior", "assurance", "compliance", "views", "decisions", "aviation", "reqLinks", "process", "method", "needs", "intelligence", "strategy", "measures", "roadmap", "capacity", "traceLinks", "enterprise", "governance", ExtensionDocumentKind}
 
 // StrategyDocumentKinds are the optional strategy documents (ADR-EMG-293),
 // in manifest order.
@@ -57,7 +57,7 @@ var RecordDocumentKinds = append(append([]string(nil), StrategyDocumentKinds...)
 var optionalDocumentKinds = map[string]bool{
 	"aviation": true, "reqLinks": true, "process": true, "method": true,
 	"needs": true, "intelligence": true, "strategy": true, "measures": true, "roadmap": true, "capacity": true, "traceLinks": true,
-	"enterprise": true, "governance": true,
+	"enterprise": true, "governance": true, ExtensionDocumentKind: true,
 }
 
 // systemDocumentKinds are the kinds every module but one of kind process,
@@ -102,7 +102,7 @@ func documentField(r *DocumentReferences, kind string) *[]string {
 		"process": &r.Process, "method": &r.Method,
 		"needs": &r.Needs, "intelligence": &r.Intelligence, "strategy": &r.Strategy, "measures": &r.Measures,
 		"roadmap": &r.Roadmap, "capacity": &r.Capacity, "traceLinks": &r.TraceLinks,
-		"enterprise": &r.Enterprise, "governance": &r.Governance,
+		"enterprise": &r.Enterprise, "governance": &r.Governance, ExtensionDocumentKind: &r.Extensions,
 	}
 	return fields[kind]
 }
@@ -616,7 +616,9 @@ type yamlEntry struct{ key, value *yaml.Node }
 type itemIndex struct{ merged, local int }
 
 // mergeParts merges the top-level mappings of the parts, in order, into one.
-// TRLC-LINKS: REQ-EMG-212, REQ-EMG-213
+// The extension document defines no ID: an id in its values is data
+// (ADR-EMG-300), so its IDs are not collected.
+// TRLC-LINKS: REQ-EMG-212, REQ-EMG-213, REQ-EMG-315
 func mergeParts(kind string, parts []parsedPart) (*yaml.Node, DocumentSource, error) {
 	m := &documentMerger{kind: kind, listIDs: map[string]map[string]Position{},
 		source: DocumentSource{IDs: map[string]Position{}, Paths: map[string]Position{}}}
@@ -624,7 +626,9 @@ func mergeParts(kind string, parts []parsedPart) (*yaml.Node, DocumentSource, er
 	for _, part := range parts {
 		m.file = part.Path
 		m.source.Files = append(m.source.Files, part.Path)
-		collectIDs(part.Path, part.root, m.source.IDs)
+		if kind != ExtensionDocumentKind {
+			collectIDs(part.Path, part.root, m.source.IDs)
+		}
 		if err := m.mapping("", merged, part.root); err != nil {
 			return nil, DocumentSource{}, err
 		}

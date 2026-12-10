@@ -276,6 +276,15 @@ var ruleDocs = []RuleDoc{
 	{Code: "decision.draft_incomplete", Variant: "", Severity: "",
 		At:   "`decisions[i]`",
 		Rule: "a draft decision without `date`, `context`, `decision` text or `consequences` (ADR-EMG-299); a decision of any other status that lacks them is still the core error `model.missing_decision_*` or `model.empty_decision_consequences`"},
+	{Code: "process.step_group_unknown", Variant: "", Severity: strategyError,
+		At:   "`process.flows[i].steps[j].group`",
+		Rule: "a step whose `group` names no step group of its flow (`stepGroups[].id`, ADR-EMG-305); a step group ID given twice in a flow is `process.duplicate_id`. In rollout at `warn` in v0.18"},
+	{Code: "extension.target_unknown", Variant: "", Severity: strategyError,
+		At:   "`extensions.extensions[i].records.<ID>`",
+		Rule: "a key of an extension's `records` that names no entity of this module: no record of a record document, no part of one (`VS-X/STAGE`, `POL-X/1`), no process definition or step (`PROC-X/STEP`) and no other entity with a stable ID; a key with `alias::` names no entity of this module either (ADR-EMG-300). The values are never checked. In rollout at `warn` in v0.18"},
+	{Code: "extension.namespace_duplicate", Variant: "", Severity: strategyError,
+		At:   "`extensions.extensions[i].namespace`",
+		Rule: "a namespace that an earlier extension of the module gives, in the same file or another file of the extension document (ADR-EMG-300). In rollout at `warn` in v0.18"},
 }
 
 // The severities of the strategy rules, which no tier row keys.

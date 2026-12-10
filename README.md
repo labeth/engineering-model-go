@@ -132,7 +132,7 @@ flowchart LR
   family_strategy -->|"owner, actor, reviewedBy"| family_architecture
   family_strategy -->|"decision"| family_governance
   family_enterprise -->|"owner, provenance.sources,<br/>evidencedBy +4 more"| family_strategy
-  family_enterprise -->|"scope.subject, enforcedBy"| family_requirements
+  family_enterprise -->|"scope.subject, createdBy,<br/>enforcedBy +1 more"| family_requirements
   family_enterprise -->|"owner, enforcedBy, catalog<br/>+3 more"| family_process
   family_enterprise -->|"owner, collaborators, roles"| family_architecture
   family_architecture -->|"domain"| family_enterprise
@@ -157,7 +157,7 @@ flowchart LR
   class family_documents,family_vocabulary,family_strategy,family_enterprise,family_requirements,family_architecture,family_behavior,family_evidence,family_assurance,family_compliance,family_governance,family_process,family_composition,family_views,family_aviation family
 ```
 
-Each box is a family of record kinds. See the full data model, all 190 kinds and 889 links between them: [docs/data-model-full.md](docs/data-model-full.md).
+Each box is a family of record kinds. See the full data model, all 192 kinds and 897 links between them: [docs/data-model-full.md](docs/data-model-full.md).
 <!-- END GENERATED: data-model overview -->
 
 ### Vocabulary
@@ -702,11 +702,14 @@ flowchart LR
   enterprise_orgUnits["<b>Org unit</b><br/>orgUnits[] · ORG-…<br/>(required)"]
   enterprise_valueStreams["<b>Value stream</b><br/>valueStreams[] · VS-…<br/>(required)"]
   enterprise_valueStreams_stages["<b>Value stage</b><br/>stages[]"]
+  extensions_extensions["<b>Extension</b><br/>extensions[]"]
   process_process_roles["<b>Role</b><br/>roles[] · ROLE-… (required)<br/><i>Process and method</i>"]
   capacity_teams["<b>Team</b><br/>teams[] · TEAM-… (required)<br/><i>Strategy</i>"]
   architecture_architecture_actors["<b>Actor</b><br/>actors[] · ACT-…<br/><i>Architecture</i>"]
   needs_stakeholders["<b>Stakeholder</b><br/>stakeholders[] · STK-…<br/>(required)<br/><i>Strategy</i>"]
+  architecture_architecture_contract_provides["<b>Provided item (capability)</b><br/>provides[] · CAP-…<br/><i>Needs and requirements</i>"]
   architecture_architecture_dataObjects["<b>Data object</b><br/>dataObjects[] · DO-…<br/><i>Architecture</i>"]
+  ANY_ELEMENT[["Any model element"]]
   enterprise_valueStreams --o|"stages[]"| enterprise_valueStreams_stages
   enterprise_dataDomains -->|"owner"| process_process_roles
   enterprise_dataDomains -->|"owner"| enterprise_orgUnits
@@ -722,12 +725,22 @@ flowchart LR
   enterprise_businessCapabilities -->|"collaborators"| needs_stakeholders
   enterprise_valueStreams -->|"specialises"| enterprise_valueStreams
   enterprise_valueStreams_stages -->|"enabledBy"| enterprise_businessCapabilities
+  enterprise_valueStreams_stages -->|"refines"| enterprise_valueStreams_stages
+  enterprise_dataDomains -->|"createdBy, usedBy"| architecture_architecture_contract_provides
+  enterprise_dataDomains -->|"createdBy, usedBy"| enterprise_businessCapabilities
   enterprise_orgUnits -->|"parent"| enterprise_orgUnits
   enterprise_applications -->|"usedBy"| enterprise_orgUnits
   enterprise_applications -->|"supports.capability"| enterprise_businessCapabilities
   architecture_architecture_dataObjects -->|"domain"| enterprise_dataDomains
+  extensions_extensions -->|"records"| enterprise_businessCapabilities
+  extensions_extensions -->|"records"| enterprise_valueStreams
+  extensions_extensions -->|"records"| enterprise_valueStreams_stages
+  extensions_extensions -->|"records"| enterprise_dataDomains
+  extensions_extensions -->|"records"| ANY_ELEMENT
+  classDef any fill:#ffffff,stroke:#888888,color:#444444
+  class ANY_ELEMENT any
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class process_process_roles,capacity_teams,architecture_architecture_actors,needs_stakeholders,architecture_architecture_dataObjects other
+  class process_process_roles,capacity_teams,architecture_architecture_actors,needs_stakeholders,architecture_architecture_contract_provides,architecture_architecture_dataObjects other
 ```
 <!-- END GENERATED: data-model enterprise/capabilities -->
 

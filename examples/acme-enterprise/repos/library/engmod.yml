@@ -12,6 +12,7 @@ documents:
   enterprise: [model/enterprise.yml]
   governance: [model/governance.yml]
   process: [model/process.yml]
+  extensions: [model/extensions.yml]
 dependencies:
 - alias: roles
   path: models.acme.example/enterprise/roles@v0
@@ -25,6 +26,7 @@ publications:
   - BCAP-ACME-SOFTWARE-DELIVERY
   - BCAP-ACME-RELEASE-MANAGEMENT
   - VS-ACME-DELIVER-CHANGE
+  - VS-ACME-DELIVER-FIX
   - DD-ACME-PRODUCT-DATA
   - ORG-ACME-ENGINEERING
   - APP-ACME-CI

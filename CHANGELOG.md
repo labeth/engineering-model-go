@@ -46,6 +46,26 @@ semantic versioning.
   `process.standard_edition_missing`, `process.flow_version_missing`, `process.flow_owner_missing`,
   `strategy.initiative_owner_missing`, `decision.draft` and `decision.draft_incomplete`, tier row WWEEE. Fix a finding by
   writing the field or deciding the draft, or defer it with a POA&M item; promotion to `enforce-new` is planned for v0.19.
+- **Fields of the enterprise and governance records (ADR-EMG-301 to ADR-EMG-304, proposed; REQ-EMG-312, REQ-EMG-313).**
+  A value stream gains `category`, `group`, `valueProposition` and `stakeholders`; a value stage `extRef`, `refines`
+  (stages of other value streams, `VS-X/STAGE` or `alias::VS-X/STAGE`, a checked reference) and `stakeholders`; a data
+  domain `classes`, `home`, `scopes`, `markings`, `includes`, `excludes`, `concepts`, `why`, `createdBy` and `usedBy`
+  (capabilities, `CAP-` or `BCAP-`, checked references), `placement` (`places`, `groups`), `platform`, `openQuestions`
+  and `schemeMappings`; an application `userBase` and `applicationTypeReview`; an obligation `area`, `why`, `sources`
+  (`#SourceLink`), `dates` (`#KeyDate`), `basis`, `confirmation` and `asks`. A reference that names nothing is
+  `strategy.reference_unknown`.
+- **Step groups of a process flow (ADR-EMG-305, proposed; REQ-EMG-314).** A flow gains `stepGroups` (`id`, `title`,
+  `when`) and a step `group`. New rule `process.step_group_unknown` (a step whose group the flow does not define), in
+  rollout at `warn` since v0.18, enforce-new planned for v0.19; fix it by naming a group of the flow or adding the group.
+  A step group ID given twice is `process.duplicate_id`; a changed step group or a step moved to another group is a
+  MINOR change of the flow version.
+- **Extension document (ADR-EMG-300, proposed; REQ-EMG-315, REQ-EMG-316).** `documents.extensions`, optional for every
+  module kind, keeps data a module's own tools need beside the model (colours, layout, ordering, code labels): per
+  `namespace`, `module` data and `records` keyed by the ID of an entity of the module. The values pass through
+  unchanged as `Bundle.Extensions` (`ExtensionDocument`); the engine never interprets them. New rules
+  `extension.target_unknown` (a records key that names no entity of the module) and `extension.namespace_duplicate`, in
+  rollout at `warn` since v0.18, enforce-new planned for v0.19; fix a finding by keying the data by an ID of the module or
+  merging the two extensions. Extensions are not part of publications yet.
 
 ### Changed
 

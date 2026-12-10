@@ -181,6 +181,9 @@ type DocumentReferences struct {
 	// documents (ADR-EMG-294).
 	Enterprise []string `yaml:"enterprise,omitempty"`
 	Governance []string `yaml:"governance,omitempty"`
+	// Extensions is the optional extension document of any module kind
+	// (ADR-EMG-300).
+	Extensions []string `yaml:"extensions,omitempty"`
 }
 
 // ModuleIdentity is the published identity and human-facing metadata of a model.
@@ -1298,6 +1301,9 @@ type Bundle struct {
 	// empty when the manifest names none (ADR-EMG-294).
 	Enterprise EnterpriseDocument
 	Governance GovernanceDocument
+	// Extensions is the extension document; empty when the manifest names
+	// none (ADR-EMG-300).
+	Extensions ExtensionDocument
 
 	// CodeIndex, when set, returns how many in-scope files or declarations produce each
 	// inferred CODE identifier. It is built lazily, so validation only scans code when the

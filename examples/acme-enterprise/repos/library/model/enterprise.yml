@@ -42,23 +42,66 @@ valueStreams:
   title: Deliver a change
   statement: A customer receives a change they asked for, reviewed and released.
   owner: roles::ROLE-ACME-HEAD-OF-ENGINEERING
+  category: core
+  group: product change
+  valueProposition: A customer gets the change they asked for, and knows what is in each release.
+  stakeholders: [Customer, Product manager]
   status: approved
   stages:
   - id: PLAN
     title: Plan the change
     enabledBy: [BCAP-ACME-SOFTWARE-DELIVERY]
     exit: [The change is agreed., The change is sized.]
+    stakeholders: [Product manager]
   - id: RELEASE
     title: Release the change
     enabledBy: [BCAP-ACME-RELEASE-MANAGEMENT]
     entry: The change is reviewed.
     value: The customer can use the change.
+    extRef: {system: acme-ea, kind: value-stage, ref: deliver-change/release}
+- id: VS-ACME-DELIVER-FIX
+  infoClass: {level: internal}
+  title: Deliver an urgent fix
+  statement: A customer receives an urgent fix for a fault they reported, reviewed and released out of the weekly cycle.
+  owner: roles::ROLE-ACME-HEAD-OF-ENGINEERING
+  specialises: [VS-ACME-DELIVER-CHANGE]
+  category: core
+  group: product change
+  status: approved
+  stages:
+  - id: RELEASE-FIX
+    title: Release the fix
+    enabledBy: [BCAP-ACME-RELEASE-MANAGEMENT]
+    refines: [VS-ACME-DELIVER-CHANGE/RELEASE]
+    value: The customer no longer meets the fault.
 dataDomains:
 - id: DD-ACME-PRODUCT-DATA
   infoClass: {level: internal}
   title: Product data
   statement: What Acme knows about the products it builds - their versions, releases and changes.
   owner: roles::ROLE-ACME-HEAD-OF-ENGINEERING
+  classes: [internal]
+  home: engineering
+  scopes:
+  - class: internal
+    present: true
+    description: Versions, release notes and change lists.
+  - {class: confidential, present: false}
+  markings: [internal use]
+  includes: Product versions, releases, change lists and their review records.
+  excludes: Customer contracts and prices.
+  concepts: A release is a reviewed set of changes; a version names a release.
+  why: Every release must be traceable to its changes.
+  createdBy: [BCAP-ACME-SOFTWARE-DELIVERY]
+  usedBy: [BCAP-ACME-RELEASE-MANAGEMENT]
+  placement:
+    places: {build-service: allowed, shared-drive: not allowed}
+    groups: {internal-services: allowed}
+  platform: The Acme build service.
+  openQuestions:
+  - How long are the review records of a retired product kept?
+  schemeMappings:
+  - {scheme: acme-legacy, to: [Engineering data], whole: true}
 orgUnits:
 - id: ORG-ACME
   infoClass: {level: internal}
@@ -75,6 +118,8 @@ applications:
   infoClass: {level: internal}
   title: Acme build service
   applicationType: platform
+  applicationTypeReview: Reviewed in 2026; the build service is a platform, not a tool.
+  userBase: 100-499
   owner: ORG-ACME-ENGINEERING
   usedBy: [ORG-ACME-ENGINEERING]
   supports:

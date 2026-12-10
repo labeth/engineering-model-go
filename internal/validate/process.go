@@ -38,8 +38,9 @@ type processChecker struct {
 // ProcessDiagnostics reports the findings of the process and method
 // documents of b that the module itself decides: references to its own
 // entities, undeclared aliases, RAPID, automation levels, artifact types,
-// statements of applicability, mapping confirmations and duplicate IDs.
-// TRLC-LINKS: REQ-EMG-265, REQ-EMG-266, REQ-EMG-267
+// statements of applicability, mapping confirmations, duplicate IDs and the
+// step groups the steps name.
+// TRLC-LINKS: REQ-EMG-265, REQ-EMG-266, REQ-EMG-267, REQ-EMG-314
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func ProcessDiagnostics(b model.Bundle) []Diagnostic {
 	if !hasProcessDocuments(b) {
@@ -47,6 +48,7 @@ func ProcessDiagnostics(b model.Bundle) []Diagnostic {
 	}
 	c := newProcessChecker(b, nil)
 	c.checkDuplicates()
+	c.checkStepGroups()
 	c.run()
 	return c.diags
 }

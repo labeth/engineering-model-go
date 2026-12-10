@@ -5,15 +5,19 @@ process:
   flows:
   - id: PROC-ACME-RELEASE
     title: Release reviewed changes
-    version: 1.0.0
+    version: 1.1.0
     owner: roles::ROLE-ACME-TEAM-LEAD
     infoClass: {level: internal}
     realizes: [lib::VS-ACME-DELIVER-CHANGE/RELEASE]
     purpose: Release the reviewed changes of the week and say what is in the release.
+    stepGroups:
+    - {id: PREPARE, title: Prepare the release}
+    - {id: SHIP, title: Ship the release, when: The release has at least one change.}
     steps:
     - id: COLLECT
       title: Collect the reviewed changes
       kind: action
+      group: PREPARE
       performer: {role: ROLE-ACME-RELEASE-MANAGER, kind: person, level: A0}
       doneWhen: Every change of the release has an independent review.
       follows: [lib::GR-ACME-REVIEWED-CHANGE]
@@ -22,6 +26,7 @@ process:
     - id: PUBLISH
       title: Publish the release with its change list
       kind: action
+      group: SHIP
       performer: {role: ROLE-ACME-RELEASE-MANAGER, kind: person, level: A0}
       doneWhen: The release names every change it contains.
       uses: [lib::BCAP-ACME-RELEASE-MANAGEMENT]

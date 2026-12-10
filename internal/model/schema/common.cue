@@ -121,6 +121,19 @@ package model
 // YYYY): a strategy target is often due in a month, not on a day.
 #PeriodDate: #NonEmpty & =~"^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$"
 
+// #SourceLink is a source a record cites: its label and, optionally, where
+// it is (a URL or a path).
+#SourceLink: {
+	label: #NonEmpty
+	url?:  #NonEmpty
+}
+
+// #KeyDate is a date that matters to a record, with what happens on it.
+#KeyDate: {
+	date: #PeriodDate
+	text: #NonEmpty
+}
+
 // #InfoClass is the information class of a record: a level of the class
 // ladder of the environment, and optional axes. The ladder itself is not
 // part of the engine.

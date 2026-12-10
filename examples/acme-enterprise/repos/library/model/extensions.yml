@@ -1,0 +1,17 @@
+schemaVersion: 3
+extensions:
+- namespace: acme.display
+  description: How the pages of the library draw its records; the engine passes it through unchanged.
+  module:
+    title: Acme enterprise architecture
+    legend:
+    - {code: core, label: Core value streams, colour: "#1f6f8b"}
+    - {code: supporting, label: Supporting value streams, colour: "#99a8b2"}
+  records:
+    VS-ACME-DELIVER-CHANGE: {colour: "#1f6f8b", order: 1}
+    VS-ACME-DELIVER-FIX: {colour: "#1f6f8b", order: 2}
+    VS-ACME-DELIVER-CHANGE/RELEASE: {icon: release, highlighted: true}
+    DD-ACME-PRODUCT-DATA:
+      layout: {column: 2, row: 1}
+      labels: [engineering, product]
+    OBL-ACME-QUALITY-CERTIFICATION: {badge: certification}

@@ -81,6 +81,21 @@ var enterpriseRuleCases = []struct {
 	{"guardrail enforced by an unknown step", "strategy.reference_unknown", func(b *model.Bundle) {
 		b.Governance.Guardrails[0].EnforcedBy = []string{"PROC-ACME-NONE/REVIEW"}
 	}},
+	{"stage that refines a stage the stream does not define", "strategy.reference_unknown", func(b *model.Bundle) {
+		b.Enterprise.ValueStreams[1].Stages[0].Refines = []string{"VS-ACME-DELIVER-CHANGE/SHIP"}
+	}},
+	{"stage that refines a capability", "strategy.reference_unknown", func(b *model.Bundle) {
+		b.Enterprise.ValueStreams[1].Stages[0].Refines = []string{"BCAP-ACME-RELEASE-MANAGEMENT"}
+	}},
+	{"stage that refines a stage of an undeclared alias", "strategy.dependency_undeclared", func(b *model.Bundle) {
+		b.Enterprise.ValueStreams[1].Stages[0].Refines = []string{"other::VS-X/STAGE"}
+	}},
+	{"data created by an unknown capability", "strategy.reference_unknown", func(b *model.Bundle) {
+		b.Enterprise.DataDomains[0].CreatedBy = []string{"BCAP-ACME-NONE"}
+	}},
+	{"data used by a guardrail", "strategy.reference_unknown", func(b *model.Bundle) {
+		b.Enterprise.DataDomains[0].UsedBy = []string{"GR-ACME-REVIEWED-CHANGE"}
+	}},
 	{"duplicate stage", "strategy.duplicate_id", func(b *model.Bundle) {
 		b.Enterprise.ValueStreams[0].Stages[0].ID = b.Enterprise.ValueStreams[0].Stages[1].ID
 	}},
@@ -94,7 +109,7 @@ var enterpriseRuleCases = []struct {
 // business capability below level 2 inherits the owner of its parent, so the
 // release management capability without owner is no finding.
 // Mutation: returning "" from inheritanceGap for a chain without owner fails this test.
-// TRLC-LINKS: REQ-EMG-302, REQ-EMG-304, REQ-EMG-305, REQ-EMG-309
+// TRLC-LINKS: REQ-EMG-302, REQ-EMG-304, REQ-EMG-305, REQ-EMG-309, REQ-EMG-313
 func TestEnterpriseRulesReportTheirMutation(t *testing.T) {
 	for _, tc := range enterpriseRuleCases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -279,4 +294,21 @@ func rowSeverity(code string, severity Severity) Severity {
 		return SeverityWarning
 	}
 	return severity
+}
+
+// A stage that refines a stage of another stream of the module, or of a
+// declared dependency, and a data domain created and used by a business or
+// system capability, local or of a declared dependency, are no finding in
+// the local pass; the dependency's own records are judged in the composed
+// pass.
+// Mutation: giving refines the want BCAP- in valueStream fails this test.
+// TRLC-LINKS: REQ-EMG-313
+func TestEnterpriseFieldReferencesResolve(t *testing.T) {
+	b := libraryBundle(t)
+	b.Enterprise.ValueStreams[1].Stages[0].Refines = []string{"VS-ACME-DELIVER-CHANGE/PLAN", "roles::VS-X/STAGE"}
+	b.Enterprise.DataDomains[0].CreatedBy = []string{"BCAP-ACME-PRODUCT-DEVELOPMENT", "roles::CAP-X"}
+	b.Enterprise.DataDomains[0].UsedBy = []string{"roles::BCAP-X"}
+	if got := bundleCodes(b); len(got) != 0 {
+		t.Fatalf("diagnostics = %v, want none", got)
+	}
 }

@@ -55,6 +55,7 @@ type (
 	Applies                     = model.Applies
 	StepEvents                  = model.StepEvents
 	StepBranch                  = model.StepBranch
+	StepGroup                   = model.StepGroup
 	CriterionCheck              = model.CriterionCheck
 	FlowOutcomes                = model.FlowOutcomes
 	ClauseNotApplicable         = model.ClauseNotApplicable

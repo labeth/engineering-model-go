@@ -45,10 +45,26 @@ package model
 	why?:         #NonEmpty
 }
 
+// #ObligationAsk is what an obligation asks of a part of the
+// organisation's platform or tooling (of), in text (asks), and what that
+// part gives to meet it (gives).
+#ObligationAsk: {
+	of:     #NonEmpty
+	asks:   #NonEmpty
+	gives?: #NonEmpty
+}
+
 // #Obligation is that, and where, the organisation is bound: by law or
 // regulation, by a certification it holds or by a contract (class). catalog
 // names the standards catalog (STD-, alias::STD-) whose clauses say how it
 // is met. statement says what it requires.
+//
+// The organisation's own account of it (ADR-EMG-303): area is its own
+// subject area of obligations and why says why and where it is bound;
+// sources are the documents it rests on and dates the dates that matter;
+// basis and confirmation are its own words for how the obligation was
+// established and the state of its confirmation; asks are what it asks of
+// the parts of the platform or tooling and what they give.
 #Obligation: {
 	#RecordCore
 	id:              =~"^OBL-"
@@ -61,6 +77,13 @@ package model
 	dataEffects?:    [...#DataEffect]
 	inheritedBy?:    [...#ObligationScope]
 	notInheritedBy?: [...#ObligationScope]
+	area?:           #NonEmpty
+	why?:            #NonEmpty
+	sources?:        [...#SourceLink]
+	dates?:          [...#KeyDate]
+	basis?:          #NonEmpty
+	confirmation?:   #NonEmpty
+	asks?:           [...#ObligationAsk]
 	status?:         #DefinitionStatus
 }
 

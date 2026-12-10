@@ -29,11 +29,13 @@ var enterprisePrefixes = []PrefixRule{
 	prefixRule("DRL-", "decision_level", "governance"),
 }
 
-// Want sets of the enterprise references: an owner (#OwnerRef) and a
-// business capability.
+// Want sets of the enterprise references: an owner (#OwnerRef), a
+// business capability and a capability of either kind (a system CAP- or a
+// business BCAP-).
 var (
 	wantOwner              = []string{"ROLE-", "ORG-", "TEAM-", "ACT-", "STK-"}
 	wantBusinessCapability = []string{"BCAP-"}
+	wantAnyCapability      = []string{"CAP-", "BCAP-"}
 )
 
 // OwnerPrefixes returns the prefixes an owner reference may name.
@@ -111,14 +113,17 @@ func collectEnterprise(c *strategyCollector, b Bundle) {
 	}
 }
 
-// collectOrganisation indexes the value streams, data domains and org units.
-// TRLC-LINKS: REQ-EMG-301, REQ-EMG-302
+// collectOrganisation indexes the value streams, data domains, with the
+// capabilities that create and use their data, and org units.
+// TRLC-LINKS: REQ-EMG-301, REQ-EMG-302, REQ-EMG-313
 func collectOrganisation(c *strategyCollector, d EnterpriseDocument) {
 	for i, v := range d.ValueStreams {
 		c.valueStream(i, v)
 	}
 	for i, dd := range d.DataDomains {
-		c.list("dataDomains", "data_domain").enterpriseRecord(i, dd.RecordCore, dd)
+		s := c.list("dataDomains", "data_domain").enterpriseRecord(i, dd.RecordCore, dd)
+		s.refs("createdBy", dd.CreatedBy, wantAnyCapability...)
+		s.refs("usedBy", dd.UsedBy, wantAnyCapability...)
 	}
 	for i, o := range d.OrgUnits {
 		c.list("orgUnits", "org_unit").enterpriseRecord(i, o.RecordCore, o).ref("parent", o.Parent, "ORG-")
@@ -137,13 +142,15 @@ func (c *strategyCollector) application(i int, a Application) {
 }
 
 // valueStream indexes a value stream and its stages, each a record
-// VS-X/STAGE.
-// TRLC-LINKS: REQ-EMG-301, REQ-EMG-302
+// VS-X/STAGE with the capabilities that enable it and the stages it refines.
+// TRLC-LINKS: REQ-EMG-301, REQ-EMG-302, REQ-EMG-313
 func (c *strategyCollector) valueStream(i int, v ValueStream) {
 	s := c.list("valueStreams", "value_stream").enterpriseRecord(i, v.RecordCore, v)
 	s.refs("specialises", v.Specialises, "VS-")
 	for j, st := range v.Stages {
-		s.part("stages", j, StrategyRecord{ID: st.ID, Kind: "value_stage", Title: st.Title, Value: st}).refs("enabledBy", st.EnabledBy, wantBusinessCapability...)
+		stage := s.part("stages", j, StrategyRecord{ID: st.ID, Kind: "value_stage", Title: st.Title, Value: st, ExtRef: st.ExtRef.Key()})
+		stage.refs("enabledBy", st.EnabledBy, wantBusinessCapability...)
+		stage.refs("refines", st.Refines, "VS-")
 	}
 }
 

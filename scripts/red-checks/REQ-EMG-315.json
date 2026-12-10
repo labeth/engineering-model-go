@@ -1,0 +1,19 @@
+{
+  "requirement": "REQ-EMG-315",
+  "checks": [
+    {
+      "file": "internal/model/load.go",
+      "find": "{ExtensionDocumentKind, &b.Extensions},",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "./internal/model", "-run", "TestEnterpriseRecordFields|TestEnterpriseFieldReferences|TestLoadExtensionDocument|TestExtensionValuesPassThrough"],
+      "expected": { "verdict": "RED", "assertion": "TestLoadExtensionDocument" }
+    },
+    {
+      "file": "internal/model/extensions.go",
+      "find": "case map[any]any:",
+      "replace": "case map[int]any:",
+      "command": ["go", "test", "-count=1", "./internal/model", "-run", "TestEnterpriseRecordFields|TestEnterpriseFieldReferences|TestLoadExtensionDocument|TestExtensionValuesPassThrough"],
+      "expected": { "verdict": "RED", "assertion": "TestExtensionValuesPassThrough" }
+    }
+  ]
+}

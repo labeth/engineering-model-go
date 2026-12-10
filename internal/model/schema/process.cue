@@ -265,11 +265,22 @@ package model
 	next:  #StepRef
 }
 
+// #StepGroup is a group of the steps of a flow (a lane or a block of a
+// drawing), with an ID local to the flow, a title and optionally when the
+// group applies. A step names its group in group
+// (process.step_group_unknown when the flow has no such group, ADR-EMG-305).
+#StepGroup: {
+	id:    #StepID
+	title: #NonEmpty
+	when?: string
+}
+
 #ProcessStep: {
 	id:           #StepID
 	title:        #NonEmpty
 	description?: string
 	kind:         #StepKind
+	group?:       #StepID
 	performer?:   #StepPerformer
 	accountable?: #ProcessRef
 	rapid?:       #StepRAPID
@@ -303,8 +314,8 @@ package model
 // #ProcessFlow is a flow with its own semantic version. MAJOR: a step added,
 // removed or reordered, or its kind, performer, RAPID, criteria, successors,
 // target, tailoring or lock changed, an input or output or a mapping removed.
-// MINOR: a compatible addition or a changed owner, group or phase. PATCH:
-// wording. A smaller bump than the changes need is process.flow_version_unbumped.
+// MINOR: a compatible addition or a changed owner, group or phase (of the
+// flow or of a step, and a step group added or removed). PATCH: wording. A smaller bump than the changes need is process.flow_version_unbumped.
 #ProcessFlow: {
 	id:    #StableID & =~"^PROC-"
 	title: #NonEmpty
@@ -317,7 +328,10 @@ package model
 	// realizes names the value stages (VS-X/STAGE, local or alias::) the
 	// flow realises.
 	realizes?: [...#PartRef]
-	group?:    string
+	// stepGroups are the groups of the steps; a group ID given twice in
+	// the flow is process.duplicate_id.
+	stepGroups?: [...#StepGroup]
+	group?:      string
 	purpose?:  string
 	why?:      string
 	trigger?:  string
@@ -327,8 +341,8 @@ package model
 }
 
 // #ProcessModel holds the definitions of the process; every list is optional.
-// A top-level ID, a step of a flow, a criterion of a step or a clause of a
-// standard given twice is process.duplicate_id.
+// A top-level ID, a step or a step group of a flow, a criterion of a step or
+// a clause of a standard given twice is process.duplicate_id.
 #ProcessModel: {
 	phases?:        [...#ProcessPhase]
 	roles?:         [...#ProcessRole]

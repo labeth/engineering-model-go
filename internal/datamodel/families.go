@@ -254,6 +254,7 @@ var systemKinds = map[string]kindSpec{
 	"process:process.artifactTypes[].openIn[]":              detail,
 	"process:process.flows[]":                               node(at{"process", "flows"}, "Process flow", "PROC"),
 	"process:process.flows[].outcomes":                      detail,
+	"process:process.flows[].stepGroups[]":                  detail,
 	"process:process.flows[].steps[]":                       node(at{"process", "flows"}, "Process step", ""),
 	"process:process.flows[].steps[].applies":               detail,
 	"process:process.flows[].steps[].branches[]":            detail,

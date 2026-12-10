@@ -108,6 +108,15 @@ var engineRollouts = []RuleRollout{
 		Note: "a decision with status draft, which was model.invalid_decision_status before (ADR-EMG-299); a warning in v0.18, enforce-new planned for v0.19"},
 	{Code: "decision.draft_incomplete", Maturity: MaturityWarn, Since: "v0.18",
 		Note: "a draft decision without date, context, decision text or consequences, which were core errors before (ADR-EMG-299); a warning in v0.18, enforce-new planned for v0.19"},
+	// The step groups of a flow (ADR-EMG-305) and the extension document
+	// (ADR-EMG-300): new codes on new fields, at warn first like the codes
+	// of ADR-EMG-299; no tier row, so an error at every tier once promoted.
+	{Code: "process.step_group_unknown", Maturity: MaturityWarn, Since: "v0.18",
+		Note: "a step whose group names no step group of its flow (ADR-EMG-305); a warning in v0.18, enforce-new planned for v0.19"},
+	{Code: "extension.target_unknown", Maturity: MaturityWarn, Since: "v0.18",
+		Note: "an extension records key that names no entity of the module (ADR-EMG-300); a warning in v0.18, enforce-new planned for v0.19"},
+	{Code: "extension.namespace_duplicate", Maturity: MaturityWarn, Since: "v0.18",
+		Note: "an extension namespace given twice in a module (ADR-EMG-300); a warning in v0.18, enforce-new planned for v0.19"},
 	{Code: "capability.fit_missing", Maturity: MaturityWarn, Since: "v0.18",
 		Note: "a link to a business capability without fit (ADR-EMG-296); a warning in v0.18, enforce-new planned for v0.19"},
 	// The prefix registry of the strategy documents (ADR-EMG-293): a model

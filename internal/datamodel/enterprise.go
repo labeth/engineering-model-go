@@ -24,6 +24,7 @@ const (
 	kCLS   = "governance:policies[].clauses[]"
 	kGR    = "governance:guardrails[]"
 	kDRL   = "governance:decisionLevels[]"
+	kEXT   = "extensions:extensions[]"
 )
 
 // enterpriseFamily is the family of the enterprise and governance documents
@@ -68,11 +69,14 @@ var enterpriseDetails = []string{
 	kDEC + ".authority", kDEC + ".extRef", kSTD + ".extRef",
 	kDEC + ".infoClass", kSTD + ".infoClass", kPROC + ".infoClass", kPH + ".infoClass",
 	kROLE + ".infoClass", kTOOL + ".infoClass", kATY + ".infoClass",
+	kSTAGE + ".extRef", kDD + ".scopes[]", kDD + ".placement", kDD + ".schemeMappings[]",
+	kOBL + ".sources[]", kOBL + ".dates[]", kOBL + ".asks[]",
 }
 
 // enterpriseKinds classifies every shape of the enterprise and governance
 // documents: a node per record kind, the #RecordCore blocks and the other
-// parts as details.
+// parts as details; and the extensions of the extension document
+// (ADR-EMG-300), drawn with the records their data is most often about.
 // TRLC-LINKS: REQ-EMG-301
 func enterpriseKinds() map[string]kindSpec {
 	out := map[string]kindSpec{}
@@ -82,6 +86,7 @@ func enterpriseKinds() map[string]kindSpec {
 	for _, path := range append(coreDetails(enterpriseRecords), enterpriseDetails...) {
 		out[path] = detail
 	}
+	out[kEXT] = node(at{enterpriseFamily.ID, "capabilities"}, "Extension", "")
 	return out
 }
 
@@ -137,10 +142,14 @@ var enterpriseKindRefs = []refSpec{
 	ownerRef(kBCAP + ".collaborators"),
 	ref(kVS+".specialises", Checked, kVS),
 	ref(kSTAGE+".enabledBy", Checked, kBCAP),
+	ref(kSTAGE+".refines", Checked, kSTAGE),
+	ref(kDD+".createdBy", Checked, kCAP, kBCAP),
+	ref(kDD+".usedBy", Checked, kCAP, kBCAP),
 	ref(kORG+".parent", Checked, kORG),
 	ref(kAPP+".usedBy", Checked, kORG),
 	ref(kAPP+".supports[].capability", Checked, kBCAP),
 	ref(kDO+".domain", Checked, kDD),
+	noProbe(ref(kEXT+".records", Checked, kBCAP, kVS, kSTAGE, kDD, AnyElement), noRecordsProbe),
 	ref(kPUB+".enterprise", Composed, kBCAP, kVS, kDD, kAPP, AnyElement),
 	ref(kPUB+".governance", Composed, kOBL, kPOL, kGR, kDRL, AnyElement),
 }
@@ -171,6 +180,9 @@ var governanceKindRefs = []refSpec{
 	ref(kPSTEP+".follows", Checked, kGR),
 	ref(kPSTEP+".cites", Checked, kSTD),
 }
+
+// noRecordsProbe is why the records of an extension are not probed.
+const noRecordsProbe = "the keys of records name the entities, not a value a probe can write; extension.target_unknown reports a key that names no entity of the module (internal/validate/extension_rules_test.go)"
 
 // noNotInherited is why the scopes an obligation is not inherited by are
 // not probed.

@@ -54,42 +54,109 @@ package model
 
 // #ValueStage is a stage of a value stream, with an ID local to the stream
 // (VS-X/STAGE names it): the business capabilities that enable it and,
-// optionally, its entry and exit conditions and the value it adds.
+// optionally, its entry and exit conditions and the value it adds. extRef is
+// the stage's identity in its source system; refines names the stages of
+// other value streams, normally of those the stream specialises, that this
+// stage refines (VS-X/STAGE, local or alias::VS-X/STAGE, a checked
+// reference); stakeholders are the stakeholders it involves, as text
+// (ADR-EMG-301).
 #ValueStage: {
-	id:           #PartID
-	title:        #NonEmpty
-	description?: #NonEmpty
-	enabledBy?:   [...#ModelRef]
-	entry?:       #NonEmpty | [...#NonEmpty]
-	exit?:        #NonEmpty | [...#NonEmpty]
-	value?:       #NonEmpty | [...#NonEmpty]
+	id:            #PartID
+	title:         #NonEmpty
+	description?:  #NonEmpty
+	enabledBy?:    [...#ModelRef]
+	entry?:        #NonEmpty | [...#NonEmpty]
+	exit?:         #NonEmpty | [...#NonEmpty]
+	value?:        #NonEmpty | [...#NonEmpty]
+	extRef?:       #ExtRef
+	refines?:      [...#PartRef]
+	stakeholders?: [...#NonEmpty]
 }
 
 // #ValueStream is an end-to-end series of stages that creates a result of
 // value for a stakeholder (BIZBOK, UAF): what value flows, not how a team
 // works (a process flow, PROC-, may realise a stage through a trace link).
 // statement says the value it delivers; specialises names the streams it is
-// a variant of.
+// a variant of. category is the organisation's own classification of value
+// streams (like the category of a capability map) and group a grouping
+// within its category; valueProposition says the value to the stakeholder
+// in the organisation's words and stakeholders names them, as text
+// (ADR-EMG-301).
 #ValueStream: {
 	#RecordCore
-	id:           =~"^VS-"
-	title:        #NonEmpty
-	statement:    #NonEmpty
-	stages:       [#ValueStage, ...#ValueStage]
-	specialises?: [...#ModelRef]
-	status?:      #DefinitionStatus
+	id:                =~"^VS-"
+	title:             #NonEmpty
+	statement:         #NonEmpty
+	stages:            [#ValueStage, ...#ValueStage]
+	specialises?:      [...#ModelRef]
+	category?:         #NonEmpty
+	group?:            #NonEmpty
+	valueProposition?: #NonEmpty
+	stakeholders?:     [...#NonEmpty]
+	status?:           #DefinitionStatus
+}
+
+// #DataDomainScope says whether a data domain holds data of an information
+// class of the organisation (present), with an optional description.
+#DataDomainScope: {
+	class:        #NonEmpty
+	present:      bool
+	description?: #NonEmpty
+}
+
+// #DataDomainPlacement is a verdict per place, and per group of places, on
+// whether the records of a data domain may be kept there; the places, the
+// groups and the words of a verdict are the organisation's own.
+#DataDomainPlacement: {
+	places?: [string]: #NonEmpty
+	groups?: [string]: #NonEmpty
+}
+
+// #SchemeMapping says how a data domain maps onto the domains of another
+// classification scheme: the scheme, the domains there (to) and whether the
+// mapping is whole or partial.
+#SchemeMapping: {
+	scheme:   #NonEmpty
+	to:       [...#NonEmpty]
+	whole?:   bool
+	partial?: bool
 }
 
 // #DataDomain is an enterprise subject area of data with its definition
 // (statement). A data object of a system model names its domain
 // (architecture dataObjects[].domain): the system data object and its schema
 // are the lower level, the domain the enterprise level.
+//
+// The classification and handling of its data (ADR-EMG-302), every field the
+// organisation's own words: classes are the information classes it is in,
+// home the class or context where its records are created and kept, scopes
+// whether it holds data of each class, markings the handling markings its
+// data can carry; includes, excludes, concepts and why describe it in text;
+// createdBy and usedBy name the capabilities (CAP-, BCAP-, local or alias::,
+// checked references) that create or use its data; placement gives a verdict
+// per place where its records may be kept, platform where they are kept
+// today; openQuestions are what is not settled; schemeMappings map it onto
+// another classification scheme.
 #DataDomain: {
 	#RecordCore
-	id:        =~"^DD-"
-	title:     #NonEmpty
-	statement: #NonEmpty
-	status?:   #DefinitionStatus
+	id:              =~"^DD-"
+	title:           #NonEmpty
+	statement:       #NonEmpty
+	classes?:        [...#NonEmpty]
+	home?:           #NonEmpty
+	scopes?:         [...#DataDomainScope]
+	markings?:       [...#NonEmpty]
+	includes?:       #NonEmpty
+	excludes?:       #NonEmpty
+	concepts?:       #NonEmpty
+	why?:            #NonEmpty
+	createdBy?:      [...#ModelRef]
+	usedBy?:         [...#ModelRef]
+	placement?:      #DataDomainPlacement
+	platform?:       #NonEmpty
+	openQuestions?:  [...#NonEmpty]
+	schemeMappings?: [...#SchemeMapping]
+	status?:         #DefinitionStatus
 }
 
 // #OrgUnit is an organisational unit: its parent unit, the organisation's
@@ -117,15 +184,19 @@ package model
 // #Application is an application of the application portfolio: its type in
 // the organisation's own classification, the org units that use it and the
 // business capabilities it supports. A functional unit or a repository
-// module may implement an application through a trace link.
+// module may implement an application through a trace link. userBase is an
+// estimate or a band of its users ("100-499") and applicationTypeReview a
+// review note on its applicationType (ADR-EMG-304).
 #Application: {
 	#RecordCore
-	id:               =~"^APP-"
-	title:            #NonEmpty
-	applicationType?: #NonEmpty
-	usedBy?:          [...#ModelRef]
-	supports?:        [...#CapabilitySupport]
-	status?:          #DefinitionStatus
+	id:                     =~"^APP-"
+	title:                  #NonEmpty
+	applicationType?:       #NonEmpty
+	applicationTypeReview?: #NonEmpty
+	userBase?:              #NonEmpty
+	usedBy?:                [...#ModelRef]
+	supports?:              [...#CapabilitySupport]
+	status?:                #DefinitionStatus
 }
 
 #EnterpriseDocument: {

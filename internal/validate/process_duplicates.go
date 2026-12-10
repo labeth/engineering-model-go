@@ -33,8 +33,8 @@ func (s *idSeen) add(id, path string) {
 }
 
 // checkDuplicates reports a top-level ID defined twice across the process
-// and method documents, a step ID twice in a flow, a criterion ID twice in a
-// step and a clause ID twice in a standard.
+// and method documents, a step or step group ID twice in a flow, a
+// criterion ID twice in a step and a clause ID twice in a standard.
 // TRLC-LINKS: REQ-EMG-265
 func (c *processChecker) checkDuplicates() {
 	top := c.newIDSeen("process ID")
@@ -72,10 +72,11 @@ func addAll(s *idSeen, path string, all []string) {
 	}
 }
 
-// checkFlowDuplicates reports a step ID twice in the flow and a criterion ID
-// twice in one step.
-// TRLC-LINKS: REQ-EMG-265
+// checkFlowDuplicates reports a step ID or a step group ID twice in the
+// flow and a criterion ID twice in one step.
+// TRLC-LINKS: REQ-EMG-265, REQ-EMG-314
 func (c *processChecker) checkFlowDuplicates(path string, f model.ProcessFlow) {
+	addAll(c.newIDSeen("step group of "+f.ID), path+".stepGroups", ids(f.StepGroups, func(v model.StepGroup) string { return v.ID }))
 	steps := c.newIDSeen("step of " + f.ID)
 	for j := range f.Steps {
 		at := indexedPath(path+".steps", j)
