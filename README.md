@@ -937,8 +937,9 @@ flowchart LR
 
 This records who decided what, and on which evidence. An acceptance is a person's own words
 in an `acceptedBy` record. The engine's editing tool refuses to write one, and an acceptance
-by an AI agent or a bot is an error. The life-cycle tier sets how strict the checks are: at
-`poc` many rules only warn, and at `product` and `operational` most of them are errors.
+by an AI agent or a bot is an error, unless the owner turns on the AI decides option for
+decisions (ADR-EMG-301). The life-cycle tier sets how strict the checks are: at `poc` many
+rules only warn, and at `product` and `operational` most of them are errors.
 
 <!-- BEGIN GENERATED: data-model governance/governance -->
 ```mermaid

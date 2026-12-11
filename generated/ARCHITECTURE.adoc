@@ -36695,7 +36695,7 @@ flowchart TB
   CODE_REQ_EMG_124_REQUIRED_SWITCHES_GO["required_switches.go: 22, 44, 63"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_124_REQUIRED_SWITCHES_GO
   REQC_REQ_EMG_124 -->|code trace| CODE_REQ_EMG_124_REQUIRED_SWITCHES_GO
-  CODE_REQ_EMG_124_TIER_POLICY_GO["tier_policy.go: 366"]:::code_element
+  CODE_REQ_EMG_124_TIER_POLICY_GO["tier_policy.go: 365"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_124_TIER_POLICY_GO
   REQC_REQ_EMG_124 -->|code trace| CODE_REQ_EMG_124_TIER_POLICY_GO
   CODE_REQ_EMG_124_VALIDATE_GO["validate.go: 348, 391, 414, 425, 438"]:::code_element
@@ -36794,7 +36794,7 @@ flowchart TB
   CODE_REQ_EMG_125_RULE_DOCS_GO["rule_docs.go: 23"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_125_RULE_DOCS_GO
   REQC_REQ_EMG_125 -->|code trace| CODE_REQ_EMG_125_RULE_DOCS_GO
-  CODE_REQ_EMG_125_TIER_POLICY_GO["tier_policy.go: 210, 251, 263, 273, 285, 295, 309, 329, 356, 366, 392, 466, 475, 519, 544, 563, 582, 603"]:::code_element
+  CODE_REQ_EMG_125_TIER_POLICY_GO["tier_policy.go: 209, 250, 262, 272, 284, 294, 308, 328, 355, 365, 391, 465, 474, 518, 543, 562, 581, 602"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_125_TIER_POLICY_GO
   REQC_REQ_EMG_125 -->|code trace| CODE_REQ_EMG_125_TIER_POLICY_GO
   CODE_REQ_EMG_125_VALIDATE_GO["validate.go: 298, 339"]:::code_element
@@ -36959,7 +36959,7 @@ flowchart TB
   CODE_REQ_EMG_127_REQUIRED_SWITCHES_GO["required_switches.go: 22, 63"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_127_REQUIRED_SWITCHES_GO
   REQC_REQ_EMG_127 -->|code trace| CODE_REQ_EMG_127_REQUIRED_SWITCHES_GO
-  CODE_REQ_EMG_127_TIER_POLICY_GO["tier_policy.go: 382, 466, 475, 519, 563, 582"]:::code_element
+  CODE_REQ_EMG_127_TIER_POLICY_GO["tier_policy.go: 381, 465, 474, 518, 562, 581"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_127_TIER_POLICY_GO
   REQC_REQ_EMG_127 -->|code trace| CODE_REQ_EMG_127_TIER_POLICY_GO
   CODE_REQ_EMG_127_VALIDATE_LIFECYCLE_GO["validate/lifecycle.go: 32, 48, 66, 80, 91, 112, 127, 144"]:::code_element
@@ -37129,7 +37129,7 @@ flowchart TB
   CODE_REQ_EMG_129_DEFER_MATCH_GO["defer_match.go: 67, 122, 134"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_129_DEFER_MATCH_GO
   REQC_REQ_EMG_129 -->|code trace| CODE_REQ_EMG_129_DEFER_MATCH_GO
-  CODE_REQ_EMG_129_TIER_POLICY_GO["tier_policy.go: 232, 239, 251, 432, 446, 466, 475, 519, 563, 619, 632, 648, 663, 672, 680"]:::code_element
+  CODE_REQ_EMG_129_TIER_POLICY_GO["tier_policy.go: 231, 238, 250, 431, 445, 465, 474, 518, 562, 618, 631, 647, 662, 671, 679"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_129_TIER_POLICY_GO
   REQC_REQ_EMG_129 -->|code trace| CODE_REQ_EMG_129_TIER_POLICY_GO
   CODE_REQ_EMG_129_VALIDATE_LIFECYCLE_GO["validate/lifecycle.go: 32, 48, 66, 80, 91, 112, 127, 144, 164, 183, 221, 240, 266, 286, 299, 322, 334, 346, 356, 372"]:::code_element
@@ -37204,7 +37204,7 @@ flowchart TB
   REQC_REQ_EMG_130 -->|applies_to| FU_FU_VALIDATION_ENGINE
   RTC_FU_VALIDATION_ENGINE_RUNTIME["Validation Engine runtime (inferred)"]:::runtime_element
   FU_FU_VALIDATION_ENGINE -->|runtime evidence| RTC_FU_VALIDATION_ENGINE_RUNTIME
-  CODE_REQ_EMG_130_TIER_POLICY_GO["tier_policy.go: 356, 411"]:::code_element
+  CODE_REQ_EMG_130_TIER_POLICY_GO["tier_policy.go: 355, 410"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_130_TIER_POLICY_GO
   REQC_REQ_EMG_130 -->|code trace| CODE_REQ_EMG_130_TIER_POLICY_GO
   CODE_REQ_EMG_130_VALIDATE_API_GO["validate_api.go: 113"]:::code_element
@@ -43741,10 +43741,10 @@ flowchart TB
   CODE_REQ_EMG_220_AUTHORING_RULES_GO["authoring_rules.go: 388"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_220_AUTHORING_RULES_GO
   REQC_REQ_EMG_220 -->|code trace| CODE_REQ_EMG_220_AUTHORING_RULES_GO
-  CODE_REQ_EMG_220_ROLLOUT_GO["rollout.go: 110, 119, 141, 174, 218"]:::code_element
+  CODE_REQ_EMG_220_ROLLOUT_GO["rollout.go: 94, 103, 125, 158, 202"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_220_ROLLOUT_GO
   REQC_REQ_EMG_220 -->|code trace| CODE_REQ_EMG_220_ROLLOUT_GO
-  CODE_REQ_EMG_220_TIER_POLICY_GO["tier_policy.go: 475, 519, 544, 563"]:::code_element
+  CODE_REQ_EMG_220_TIER_POLICY_GO["tier_policy.go: 474, 518, 543, 562"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_220_TIER_POLICY_GO
   REQC_REQ_EMG_220 -->|code trace| CODE_REQ_EMG_220_TIER_POLICY_GO
   CODE_REQ_EMG_220_VALIDATE_API_GO["validate_api.go: 183, 192"]:::code_element
@@ -43809,10 +43809,10 @@ flowchart TB
   CODE_REQ_EMG_221_LOCATION_GO["location.go: 42, 52, 64, 73, 92, 115, 134, 144, 157, 166, 177, 190, 209"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_221_LOCATION_GO
   REQC_REQ_EMG_221 -->|code trace| CODE_REQ_EMG_221_LOCATION_GO
-  CODE_REQ_EMG_221_ROLLOUT_GO["rollout.go: 141, 174, 192, 203, 218"]:::code_element
+  CODE_REQ_EMG_221_ROLLOUT_GO["rollout.go: 125, 158, 176, 187, 202"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_221_ROLLOUT_GO
   REQC_REQ_EMG_221 -->|code trace| CODE_REQ_EMG_221_ROLLOUT_GO
-  CODE_REQ_EMG_221_TIER_POLICY_GO["tier_policy.go: 475, 519, 619"]:::code_element
+  CODE_REQ_EMG_221_TIER_POLICY_GO["tier_policy.go: 474, 518, 618"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_221_TIER_POLICY_GO
   REQC_REQ_EMG_221 -->|code trace| CODE_REQ_EMG_221_TIER_POLICY_GO
   CODE_REQ_EMG_221_VALIDATE_API_GO["validate_api.go: 192"]:::code_element
@@ -43878,7 +43878,7 @@ flowchart TB
   CODE_REQ_EMG_222_DEFER_MATCH_GO["defer_match.go: 28, 46, 67, 79, 89, 96, 104"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_222_DEFER_MATCH_GO
   REQC_REQ_EMG_222 -->|code trace| CODE_REQ_EMG_222_DEFER_MATCH_GO
-  CODE_REQ_EMG_222_TIER_POLICY_GO["tier_policy.go: 519"]:::code_element
+  CODE_REQ_EMG_222_TIER_POLICY_GO["tier_policy.go: 518"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_222_TIER_POLICY_GO
   REQC_REQ_EMG_222 -->|code trace| CODE_REQ_EMG_222_TIER_POLICY_GO
   VERC_VER_INF_TEST_DEFER_MATCH_TEST_82F67F["VER-INF-TEST-DEFER_MATCH_TEST-82F67F (not-run)"]:::verification
@@ -44109,7 +44109,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 The <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall accept an acceptance record with <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>>, date, statement, decision reference, role, revision and independence on every decision, <<REF_IDX-ENGMODEL_TERM_RISK,risk>> and <<REF_IDX-ENGMODEL_TERM_THREAT_SCENARIO,threat scenario>>.
 
 
-NOTE: ADR-EMG-230. One record type, <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.AcceptanceRecord (CUE #AcceptanceRecord in common.cue), is the acceptedBy of a decision (new), a <<REF_IDX-ENGMODEL_TERM_RISK,risk>> and a <<REF_IDX-ENGMODEL_TERM_THREAT_SCENARIO,threat scenario>>. <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> is the person who accepted: an ACT-* <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> of the <<REF_IDX-ENGMODEL_TERM_MODEL,model>>, an @login or a name, never an AI <<REF_IDX-ENGMODEL_TERM_MODEL,model>> or agent (<<REF_IDX-REQ_REQ_EMG_233,REQ-EMG-233>>). role is the RAPID or life-cycle role the acceptance was given in (free text, for example decide or owner) and revision the full git commit or tree SHA it applies to; both are optional, revision is required by <<REF_IDX-REQ_REQ_EMG_234,REQ-EMG-234>>. independence is required (<<REF_IDX-REQ_REQ_EMG_231,REQ-EMG-231>>, <<REF_IDX-REQ_REQ_EMG_238,REQ-EMG-238>>) and is author or other-person (<<REF_IDX-REQ_REQ_EMG_239,REQ-EMG-239>>). The <<REF_IDX-CATALOG_AUTHORING,authoring>> contract lists decision acceptedBy as an object of acceptanceRecord, <<REF_IDX-ENGMODEL_TERM_RISK,risk>> acceptsFindings as list<string>, the role, revision and independence fields and the enum acceptanceRecord.independence. MCP <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.entity (<<REF_IDX-REQ_REQ_EMG_235,REQ-EMG-235>>) and the <<REF_IDX-ENGMODEL_TERM_ASCIIDOC_DOCUMENT,AsciiDoc documents>> (<<REF_IDX-REQ_REQ_EMG_236,REQ-EMG-236>>) show the record. The owner approved approval records tied to a revision (owner decision, 2026-11-27).
+NOTE: ADR-EMG-230. One record type, <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.AcceptanceRecord (CUE #AcceptanceRecord in common.cue), is the acceptedBy of a decision (new), a <<REF_IDX-ENGMODEL_TERM_RISK,risk>> and a <<REF_IDX-ENGMODEL_TERM_THREAT_SCENARIO,threat scenario>>. <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> is the person who accepted: an ACT-* <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> of the <<REF_IDX-ENGMODEL_TERM_MODEL,model>>, an @login or a name, never an AI <<REF_IDX-ENGMODEL_TERM_MODEL,model>> or agent (<<REF_IDX-REQ_REQ_EMG_233,REQ-EMG-233>>), except the acceptance of a decision by an <<REF_IDX-CATALOG_ACT_AI_AGENT,AI agent>> that the AI decides option allows (<<REF_IDX-REQ_REQ_EMG_301,REQ-EMG-301>>, <<REF_IDX-REQ_REQ_EMG_303,REQ-EMG-303>>). role is the RAPID or life-cycle role the acceptance was given in (free text, for example decide or owner) and revision the full git commit or tree SHA it applies to; both are optional, revision is required by <<REF_IDX-REQ_REQ_EMG_234,REQ-EMG-234>>. independence is required (<<REF_IDX-REQ_REQ_EMG_231,REQ-EMG-231>>, <<REF_IDX-REQ_REQ_EMG_238,REQ-EMG-238>>) and is author or other-person (<<REF_IDX-REQ_REQ_EMG_239,REQ-EMG-239>>), or same-model or other-model in the acceptance of a decision by an <<REF_IDX-CATALOG_ACT_AI_AGENT,AI agent>> under the AI decides option (<<REF_IDX-REQ_REQ_EMG_301,REQ-EMG-301>>). The <<REF_IDX-CATALOG_AUTHORING,authoring>> contract lists decision acceptedBy as an object of acceptanceRecord, <<REF_IDX-ENGMODEL_TERM_RISK,risk>> acceptsFindings as list<string>, the role, revision and independence fields and the enum acceptanceRecord.independence. MCP <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.entity (<<REF_IDX-REQ_REQ_EMG_235,REQ-EMG-235>>) and the <<REF_IDX-ENGMODEL_TERM_ASCIIDOC_DOCUMENT,AsciiDoc documents>> (<<REF_IDX-REQ_REQ_EMG_236,REQ-EMG-236>>) show the record. The owner approved approval records tied to a revision (owner decision, 2026-11-27).
 
 
 
@@ -44168,7 +44168,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report each acceptance record without a <<REF_IDX-CATALOG_VALID,valid>> independence or with a revision that is no full git object name.
 
 
-NOTE: ADR-EMG-230, ADR-EMG-238. independence says how far the accepting person is from the author of what they accept: author (the accepting person wrote it) or other-person (a person other than its author accepts it). same-model and other-model, the review values of an approval line, describe a check by an AI <<REF_IDX-ENGMODEL_TERM_MODEL,model>> and are no acceptance (<<REF_IDX-REQ_REQ_EMG_239,REQ-EMG-239>>). It is required: a record without it is incomplete, so an accepted <<REF_IDX-ENGMODEL_TERM_RISK,risk>> or <<REF_IDX-ENGMODEL_TERM_THREAT_SCENARIO,threat scenario>> is acceptance.independence_missing (<<REF_IDX-REQ_REQ_EMG_238,REQ-EMG-238>>, in rollout) and an accepted DEC-TIER-* or DEC-INFO-CLASS decision decision.acceptance_unrecorded (<<REF_IDX-REQ_REQ_EMG_232,REQ-EMG-232>>). Another value, and a revision that is not 40 or 64 lowercase hexadecimal digits (an abbreviated SHA can become ambiguous and a policy compares it exactly), is <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.invalid_acceptance (error) at the field; AcceptanceRefs.Resolves is false for such a record, so the Gemara policy does not list the <<REF_IDX-ENGMODEL_TERM_RISK,risk>> as accepted.
+NOTE: ADR-EMG-230, ADR-EMG-238. independence says how far the accepting person is from the author of what they accept: author (the accepting person wrote it) or other-person (a person other than its author accepts it). same-model and other-model, the review values of an approval line, describe a check by an AI <<REF_IDX-ENGMODEL_TERM_MODEL,model>> and are no acceptance (<<REF_IDX-REQ_REQ_EMG_239,REQ-EMG-239>>), except in the acceptance of a decision by an <<REF_IDX-CATALOG_ACT_AI_AGENT,AI agent>> under the AI decides option (<<REF_IDX-REQ_REQ_EMG_301,REQ-EMG-301>>). It is required: a record without it is incomplete, so an accepted <<REF_IDX-ENGMODEL_TERM_RISK,risk>> or <<REF_IDX-ENGMODEL_TERM_THREAT_SCENARIO,threat scenario>> is acceptance.independence_missing (<<REF_IDX-REQ_REQ_EMG_238,REQ-EMG-238>>, in rollout) and an accepted DEC-TIER-* or DEC-INFO-CLASS decision decision.acceptance_unrecorded (<<REF_IDX-REQ_REQ_EMG_232,REQ-EMG-232>>). Another value, and a revision that is not 40 or 64 lowercase hexadecimal digits (an abbreviated SHA can become ambiguous and a policy compares it exactly), is <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.invalid_acceptance (error) at the field; AcceptanceRefs.Resolves is false for such a record, so the Gemara policy does not list the <<REF_IDX-ENGMODEL_TERM_RISK,risk>> as accepted.
 
 
 
@@ -44283,10 +44283,10 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 [[REF_REQ_REQ_EMG_233]]
 ==== REQ-EMG-233
 
-When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall reject each acceptance record whose <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> is not a person.
+When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall reject each acceptance record whose <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> is not a person except as <<REF_IDX-REQ_REQ_EMG_301,REQ-EMG-301>> allows.
 
 
-NOTE: ADR-EMG-230. acceptance.actor_not_person (error, rank-0 core code, never deferred) at acceptedBy.<<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> of a decision, a <<REF_IDX-ENGMODEL_TERM_RISK,risk>> or a <<REF_IDX-ENGMODEL_TERM_THREAT_SCENARIO,threat scenario>> when the <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> is an AI <<REF_IDX-ENGMODEL_TERM_MODEL,model>> id (a word claude, opus, sonnet, haiku, gpt or gpt*, chatgpt, codex, copilot, gemini, llama, mistral, deepseek or grok, case-insensitive), a provider/<<REF_IDX-ENGMODEL_TERM_MODEL,model>> form (anthropic/claude-opus, openai/o3; an @org/team handle is not one), a bot account (*[bot]), a registered engineering-flow agent name or an ACT-* <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> ID with the word AI, LLM, AGENT or BOT. An ACT-* <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> of the <<REF_IDX-ENGMODEL_TERM_MODEL,model>>, an @login and a name pass (Ai Tanaka and Claudette Ng are people). An agent never accepts on the owner's behalf: a <<REF_IDX-ENGMODEL_TERM_MODEL,model>> id goes in a review, never in an acceptance. An <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> in a form other than ACT-* is not looked up in the <<REF_IDX-ENGMODEL_TERM_ACTOR,actors>> of the <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.
+NOTE: ADR-EMG-230. acceptance.actor_not_person (error, rank-0 core code, never deferred) at acceptedBy.<<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> of a decision, a <<REF_IDX-ENGMODEL_TERM_RISK,risk>> or a <<REF_IDX-ENGMODEL_TERM_THREAT_SCENARIO,threat scenario>> when the <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> is an AI <<REF_IDX-ENGMODEL_TERM_MODEL,model>> id (a word claude, opus, sonnet, haiku, gpt or gpt*, chatgpt, codex, copilot, gemini, llama, mistral, deepseek or grok, case-insensitive), a provider/<<REF_IDX-ENGMODEL_TERM_MODEL,model>> form (anthropic/claude-opus, openai/o3; an @org/team handle is not one), a bot account (*[bot]), a registered engineering-flow agent name or an ACT-* <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> ID with the word AI, LLM, AGENT or BOT. An ACT-* <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> of the <<REF_IDX-ENGMODEL_TERM_MODEL,model>>, an @login and a name pass (Ai Tanaka and Claudette Ng are people). An agent never accepts on the owner's behalf: a <<REF_IDX-ENGMODEL_TERM_MODEL,model>> id goes in a review, never in an acceptance. An <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> in a form other than ACT-* is not looked up in the <<REF_IDX-ENGMODEL_TERM_ACTOR,actors>> of the <<REF_IDX-ENGMODEL_TERM_MODEL,model>>. The one exception is the AI decides option (ADR-EMG-301): the acceptance of a decision, never of a <<REF_IDX-ENGMODEL_TERM_RISK,risk>> or a <<REF_IDX-ENGMODEL_TERM_THREAT_SCENARIO,threat scenario>>, by an <<REF_IDX-CATALOG_ACT_AI_AGENT,AI agent>> with role ai-decides counts while the option is on (<<REF_IDX-REQ_REQ_EMG_301,REQ-EMG-301>>) and, with an explicit AI decides: no line in the tier decision, when dated on or before its acceptance (<<REF_IDX-REQ_REQ_EMG_303,REQ-EMG-303>>); a project whose tier decision never had the line gets the error for every such acceptance. Narrowed on 2026-12-11 to name the exception; the narrowed text awaits the owner's approval.
 
 
 
@@ -44621,10 +44621,10 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 [[REF_REQ_REQ_EMG_239]]
 ==== REQ-EMG-239
 
-When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall reject each acceptance record whose independence is not the independence of a person.
+When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall reject each acceptance record whose independence is not the independence of a person except as <<REF_IDX-REQ_REQ_EMG_301,REQ-EMG-301>> allows.
 
 
-NOTE: ADR-EMG-238. An acceptance is a person's, so acceptedBy.independence is author (the accepting person wrote what they accept) or other-person (a person other than its author accepts it). same-model and other-model are values of a review line: they describe a check by an AI <<REF_IDX-ENGMODEL_TERM_MODEL,model>> and are <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.invalid_acceptance at acceptedBy.independence, with a message that says so, at every tier (rank 0, <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.invalid_*). The field is new in v0.13, so no released <<REF_IDX-ENGMODEL_TERM_MODEL,model>> writes it and the check needs no rollout. <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.Independences and the <<REF_IDX-CATALOG_AUTHORING,authoring>> contract enum acceptanceRecord.independence are author and other-person.
+NOTE: ADR-EMG-238. An acceptance is a person's, so acceptedBy.independence is author (the accepting person wrote what they accept) or other-person (a person other than its author accepts it). same-model and other-model are values of a review line: they describe a check by an AI <<REF_IDX-ENGMODEL_TERM_MODEL,model>> and are <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.invalid_acceptance at acceptedBy.independence, with a message that says so, at every tier (rank 0, <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.invalid_*). The field is new in v0.13, so no released <<REF_IDX-ENGMODEL_TERM_MODEL,model>> writes it and the check needs no rollout. <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.Independences and the <<REF_IDX-CATALOG_AUTHORING,authoring>> contract enum acceptanceRecord.independence are author and other-person. The exception is the AI decides option (ADR-EMG-301): the acceptance of a decision by an <<REF_IDX-CATALOG_ACT_AI_AGENT,AI agent>> that <<REF_IDX-REQ_REQ_EMG_301,REQ-EMG-301>> or <<REF_IDX-REQ_REQ_EMG_303,REQ-EMG-303>> counts takes same-model or other-model, and author or other-person there is <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.invalid_acceptance (<<REF_IDX-REQ_REQ_EMG_302,REQ-EMG-302>>). Narrowed on 2026-12-11 to name the exception; the narrowed text awaits the owner's approval.
 
 
 
@@ -44680,10 +44680,10 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 [[REF_REQ_REQ_EMG_240]]
 ==== REQ-EMG-240
 
-When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall reject each acceptance record whose <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> is an <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> of kind agent or system.
+When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall reject each acceptance record whose <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> is an <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> of kind agent or system except as <<REF_IDX-REQ_REQ_EMG_301,REQ-EMG-301>> allows.
 
 
-NOTE: ADR-EMG-238, extends <<REF_IDX-REQ_REQ_EMG_233,REQ-EMG-233>>. An architecture <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> takes an optional kind: person (a person or a role people hold), agent (an AI <<REF_IDX-ENGMODEL_TERM_MODEL,model>>, agent or bot) or system (a pipeline, service or other automation). acceptance.actor_not_person is reported for an ACT-* <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> of kind agent or system and for an ACT-* <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> whose name names an agent or automation (<<REF_IDX-CATALOG_ACT_AI_AGENT,AI Agent>>, <<REF_IDX-CATALOG_ACT_CI_PIPELINE,CI Pipeline>>); a kind of person cannot clear an ID or a name that names an agent. ActorNotPerson also strips @ before the lookup of the engineering-flow agent names (@ef-implementer), names an @login or ACT-* ID with the word bot, agent, ai, llm, assistant, automation or pipeline (@ci-bot, @deploy-agent), the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> and assistant names qwen, cursor, windsurf, aider and openhands, and the o-series ids o1 to o9; devin, kimi and assistant, which are also people's names or common words, name a <<REF_IDX-ENGMODEL_TERM_MODEL,model>> only in a compound written without spaces (devin-ai, kimi-k2), never as a name (Devin Miller) or a plain login (@devin). Homoglyphs are not normalised (no Unicode normalisation dependency); an impersonating spelling stays the reviewer's finding.
+NOTE: ADR-EMG-238, extends <<REF_IDX-REQ_REQ_EMG_233,REQ-EMG-233>>. An architecture <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> takes an optional kind: person (a person or a role people hold), agent (an AI <<REF_IDX-ENGMODEL_TERM_MODEL,model>>, agent or bot) or system (a pipeline, service or other automation). acceptance.actor_not_person is reported for an ACT-* <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> of kind agent or system and for an ACT-* <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> whose name names an agent or automation (<<REF_IDX-CATALOG_ACT_AI_AGENT,AI Agent>>, <<REF_IDX-CATALOG_ACT_CI_PIPELINE,CI Pipeline>>); a kind of person cannot clear an ID or a name that names an agent. ActorNotPerson also strips @ before the lookup of the engineering-flow agent names (@ef-implementer), names an @login or ACT-* ID with the word bot, agent, ai, llm, assistant, automation or pipeline (@ci-bot, @deploy-agent), the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> and assistant names qwen, cursor, windsurf, aider and openhands, and the o-series ids o1 to o9; devin, kimi and assistant, which are also people's names or common words, name a <<REF_IDX-ENGMODEL_TERM_MODEL,model>> only in a compound written without spaces (devin-ai, kimi-k2), never as a name (Devin Miller) or a plain login (@devin). Homoglyphs are not normalised (no Unicode normalisation dependency); an impersonating spelling stays the reviewer's finding. The exception is the AI decides option (ADR-EMG-301): the acceptance of a decision by an <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> of kind agent counts as <<REF_IDX-REQ_REQ_EMG_301,REQ-EMG-301>> and <<REF_IDX-REQ_REQ_EMG_303,REQ-EMG-303>> allow; an <<REF_IDX-ENGMODEL_TERM_ACTOR,actor>> of kind system and a bot account never count. Narrowed on 2026-12-11 to name the exception; the narrowed text awaits the owner's approval.
 
 
 
@@ -45081,7 +45081,7 @@ flowchart TB
   CODE_REQ_EMG_246_DEFER_MATCH_GO["defer_match.go: 28, 38, 67, 79, 122, 134"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_246_DEFER_MATCH_GO
   REQC_REQ_EMG_246 -->|code trace| CODE_REQ_EMG_246_DEFER_MATCH_GO
-  CODE_REQ_EMG_246_TIER_POLICY_GO["tier_policy.go: 619"]:::code_element
+  CODE_REQ_EMG_246_TIER_POLICY_GO["tier_policy.go: 618"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_246_TIER_POLICY_GO
   REQC_REQ_EMG_246 -->|code trace| CODE_REQ_EMG_246_TIER_POLICY_GO
   CODE_REQ_EMG_246_VALIDATE_LIFECYCLE_GO["validate/lifecycle.go: 164, 221, 240, 255"]:::code_element
@@ -45256,7 +45256,7 @@ flowchart TB
   REQC_REQ_EMG_249 -->|applies_to| FU_FU_VALIDATION_ENGINE
   RTC_FU_VALIDATION_ENGINE_RUNTIME["Validation Engine runtime (inferred)"]:::runtime_element
   FU_FU_VALIDATION_ENGINE -->|runtime evidence| RTC_FU_VALIDATION_ENGINE_RUNTIME
-  CODE_REQ_EMG_249_ROLLOUT_GO["rollout.go: 141, 162"]:::code_element
+  CODE_REQ_EMG_249_ROLLOUT_GO["rollout.go: 125, 146"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_249_ROLLOUT_GO
   REQC_REQ_EMG_249 -->|code trace| CODE_REQ_EMG_249_ROLLOUT_GO
   VERC_VER_INF_TEST_ROLLOUT_TEST_734E6D["VER-INF-TEST-ROLLOUT_TEST-734E6D (not-run)"]:::verification
@@ -47016,7 +47016,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report each <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> whose kind fields break a <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> kind rule.
 
 
-NOTE: ADR-EMG-275. <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.kind_unknown (a kind none of the five), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.deadline_missing (bounded-response without deadline), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.deadline_invalid (a bound that is not positive, a unit that is not a <<REF_IDX-ENGMODEL_TERM_CATALOG,catalog>> term, a clock that is not an Integer variable of a local machine), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.order_unresolved (until or after names no <<REF_IDX-ENGMODEL_TERM_CATALOG,catalog>> or behavior <<REF_IDX-ENGMODEL_TERM_EVENT,event>>), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.foreach_unresolved (forEach names no <<REF_IDX-ENGMODEL_TERM_CATALOG,catalog>> term), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.relational_evidence_missing (relational without <<REF_IDX-ENGMODEL_TERM_EVIDENCE,evidence>>) and <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.kind_mismatch_hint (no kind, and the text says always, never, shall not, eventually or within; an explicit kind, reaction included, answers it; retired and rejected <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirements>> are not asked). Each is a warning of validate.Bundle with the tier row WWWEE (the hint WWWWW); the rules were in rollout at warn in v0.16 and are at enforce-new since v0.17, so a finding is an error at product and operational unless a located POA&M defers entry defers it. Imported alias::REQ-* <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirements>> and alias::ID references are not asked.
+NOTE: ADR-EMG-275. <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.kind_unknown (a kind none of the five), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.deadline_missing (bounded-response without deadline), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.deadline_invalid (a bound that is not positive, a unit that is not a <<REF_IDX-ENGMODEL_TERM_CATALOG,catalog>> term, a clock that is not an Integer variable of a local machine), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.order_unresolved (until or after names no <<REF_IDX-ENGMODEL_TERM_CATALOG,catalog>> or behavior <<REF_IDX-ENGMODEL_TERM_EVENT,event>>), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.foreach_unresolved (forEach names no <<REF_IDX-ENGMODEL_TERM_CATALOG,catalog>> term), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.relational_evidence_missing (relational without <<REF_IDX-ENGMODEL_TERM_EVIDENCE,evidence>>) and <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.kind_mismatch_hint (no kind, and the text says always, never, shall not, eventually or within; an explicit kind, reaction included, answers it; retired and rejected <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirements>> are not asked). Each is a warning of validate.Bundle with the tier row WWWEE (the hint WWWWW); the rules were in rollout at warn in v0.16 and at enforce-new in v0.17 and are enforced since v0.18, so a finding is an error at product and operational unless a located POA&M defers entry defers it, as for every tier-keyed code. Imported alias::REQ-* <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirements>> and alias::ID references are not asked.
 
 
 
@@ -47037,12 +47037,12 @@ flowchart TB
   REQC_REQ_EMG_276 -->|applies_to| FU_FU_VALIDATION_ENGINE
   RTC_FU_VALIDATION_ENGINE_RUNTIME["Validation Engine runtime (inferred)"]:::runtime_element
   FU_FU_VALIDATION_ENGINE -->|runtime evidence| RTC_FU_VALIDATION_ENGINE_RUNTIME
-  CODE_REQ_EMG_276_REQUIREMENT_KINDS_GO["requirement_kinds.go: 62, 75, 93, 102, 125, 156, 168, 189, 206, 213"]:::code_element
+  CODE_REQ_EMG_276_REQUIREMENT_KINDS_GO["requirement_kinds.go: 63, 76, 94, 103, 126, 157, 169, 190, 207, 214"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_276_REQUIREMENT_KINDS_GO
   REQC_REQ_EMG_276 -->|code trace| CODE_REQ_EMG_276_REQUIREMENT_KINDS_GO
   VERC_VER_INF_TEST_REQUIREMENT_KINDS_TEST_2B9DC9["VER-INF-TEST-REQUIREMENT_KINDS_TEST-2B9DC9 (not-run)"]:::verification
   VERC_VER_INF_TEST_REQUIREMENT_KINDS_TEST_2B9DC9 -->|verifies| REQC_REQ_EMG_276
-  VERCODE_REQ_EMG_276_VER_INF_TEST_REQUIREMENT_KINDS_TEST_2B9DC9_REQUIREMENT_KINDS_TEST_GO["requirement_kinds_test.go: 79, 104, 125, 146, 165"]:::code_element
+  VERCODE_REQ_EMG_276_VER_INF_TEST_REQUIREMENT_KINDS_TEST_2B9DC9_REQUIREMENT_KINDS_TEST_GO["requirement_kinds_test.go: 79, 104, 125, 146, 166"]:::code_element
   VERC_VER_INF_TEST_REQUIREMENT_KINDS_TEST_2B9DC9 --->|implemented_by| VERCODE_REQ_EMG_276_VER_INF_TEST_REQUIREMENT_KINDS_TEST_2B9DC9_REQUIREMENT_KINDS_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -48069,7 +48069,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report each stable ID whose prefix the prefix registry gives to another document or reserves.
 
 
-NOTE: ADR-EMG-293. The prefix registry (<<REF_IDX-ENGMODEL_TERM_MODEL,model>>.StrategyPrefixes, the <<REF_IDX-CATALOG_AUTHORING,authoring>> contract stableIdentifiers.registry) gives each strategy record kind its prefix and the documents that may define it, and reserves NSET-, MIS-, CRD-, CMP-, CMO-, TEC-, OPP-, THEME-, PRIN-, POL-, INT- and WS- for planned records. The prefixes of other documents (PH-, ROLE-, ASM-) are not taken: strategy phases are CPH-, assessments ASMT-. <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.prefix_reserved can fire on an existing <<REF_IDX-ENGMODEL_TERM_MODEL,model>>, so it enters the rollout table at warn (v0.17).
+NOTE: ADR-EMG-293. The prefix registry (<<REF_IDX-ENGMODEL_TERM_MODEL,model>>.StrategyPrefixes, the <<REF_IDX-CATALOG_AUTHORING,authoring>> contract stableIdentifiers.registry) gives each strategy record kind its prefix and the documents that may define it, and reserves NSET-, MIS-, CRD-, CMP-, CMO-, TEC-, OPP-, THEME-, PRIN-, POL-, INT- and WS- for planned records. The prefixes of other documents (PH-, ROLE-, ASM-) are not taken: strategy phases are CPH-, assessments ASMT-. <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.prefix_reserved can fire on an existing <<REF_IDX-ENGMODEL_TERM_MODEL,model>>, so it entered the rollout table at warn (v0.17); v0.18 promotes it to enforce-new (it is neither core nor non-deferrable), so a finding is an error unless a located POA&M defers entry defers it.
 
 
 
@@ -48414,7 +48414,7 @@ flowchart TB
   REQC_REQ_EMG_301 -->|applies_to| FU_FU_VALIDATION_ENGINE
   RTC_FU_VALIDATION_ENGINE_RUNTIME["Validation Engine runtime (inferred)"]:::runtime_element
   FU_FU_VALIDATION_ENGINE -->|runtime evidence| RTC_FU_VALIDATION_ENGINE_RUNTIME
-  CODE_REQ_EMG_301_AI_DECIDES_GO["ai_decides.go: 58, 78, 94, 112, 131, 174, 190, 205, 212, 224, 258, 277, 293, 308"]:::code_element
+  CODE_REQ_EMG_301_AI_DECIDES_GO["ai_decides.go: 63, 88, 104, 122, 141, 185, 198, 214, 229, 236, 248, 282, 304, 320, 335"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_301_AI_DECIDES_GO
   REQC_REQ_EMG_301 -->|code trace| CODE_REQ_EMG_301_AI_DECIDES_GO
   CODE_REQ_EMG_301_DECISION_ACCEPTANCE_GO["decision_acceptance.go: 232"]:::code_element
@@ -48422,7 +48422,7 @@ flowchart TB
   REQC_REQ_EMG_301 -->|code trace| CODE_REQ_EMG_301_DECISION_ACCEPTANCE_GO
   VERC_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C["VER-INF-TEST-AI_DECIDES_TEST-C5DC1C (not-run)"]:::verification
   VERC_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C -->|verifies| REQC_REQ_EMG_301
-  VERCODE_REQ_EMG_301_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C_AI_DECIDES_TEST_GO["ai_decides_test.go: 78, 102, 137, 193, 223"]:::code_element
+  VERCODE_REQ_EMG_301_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C_AI_DECIDES_TEST_GO["ai_decides_test.go: 86, 111, 155, 212, 242, 273, 323"]:::code_element
   VERC_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C --->|implemented_by| VERCODE_REQ_EMG_301_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C_AI_DECIDES_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -48476,7 +48476,7 @@ flowchart TB
   CODE_REQ_EMG_302_ACCEPTANCE_GO["acceptance.go: 419"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_302_ACCEPTANCE_GO
   REQC_REQ_EMG_302 -->|code trace| CODE_REQ_EMG_302_ACCEPTANCE_GO
-  CODE_REQ_EMG_302_AI_DECIDES_GO["ai_decides.go: 233, 258"]:::code_element
+  CODE_REQ_EMG_302_AI_DECIDES_GO["ai_decides.go: 257, 282"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_302_AI_DECIDES_GO
   REQC_REQ_EMG_302 -->|code trace| CODE_REQ_EMG_302_AI_DECIDES_GO
   CODE_REQ_EMG_302_DECISION_ACCEPTANCE_GO["decision_acceptance.go: 232"]:::code_element
@@ -48484,7 +48484,7 @@ flowchart TB
   REQC_REQ_EMG_302 -->|code trace| CODE_REQ_EMG_302_DECISION_ACCEPTANCE_GO
   VERC_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C["VER-INF-TEST-AI_DECIDES_TEST-C5DC1C (not-run)"]:::verification
   VERC_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C -->|verifies| REQC_REQ_EMG_302
-  VERCODE_REQ_EMG_302_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C_AI_DECIDES_TEST_GO["ai_decides_test.go: 78, 102, 137, 193, 223"]:::code_element
+  VERCODE_REQ_EMG_302_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C_AI_DECIDES_TEST_GO["ai_decides_test.go: 86, 111, 155, 212, 242, 273, 323"]:::code_element
   VERC_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C --->|implemented_by| VERCODE_REQ_EMG_302_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C_AI_DECIDES_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -48511,10 +48511,10 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 [[REF_REQ_REQ_EMG_303]]
 ==== REQ-EMG-303
 
-When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report each acceptance by an <<REF_IDX-CATALOG_ACT_AI_AGENT,AI agent>> made while the AI decides option was on once the option is off.
+When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report each acceptance by an <<REF_IDX-CATALOG_ACT_AI_AGENT,AI agent>> dated on or before the acceptance of a tier decision with an explicit AI decides: no line.
 
 
-NOTE: ADR-EMG-301. With the option off, an AI-decided acceptance (role ai-decides) dated on or before the acceptedBy.date of the tier decision, the date a person accepted the tier decision that turned it off, was made while it was on: it stays <<REF_IDX-CATALOG_VALID,valid>> and is acceptance.ai_decided_while_off (warning), so a person reviews it and records their own acceptance. One dated after that date, or without a calendar date, is acceptance.actor_not_person as before the option (the message says AI decides is off). The engine cannot read when the option was on from the <<REF_IDX-ENGMODEL_TERM_MODEL,model>>; the acceptance date of the tier decision is the bound the person sets when turning it off, and git history is the <<REF_IDX-ENGMODEL_TERM_EVIDENCE,evidence>> of the dates.
+NOTE: ADR-EMG-301. The grace applies only with an explicit AI decides: no line in the accepted tier decision that lifecycle.tierDecision names: an AI-decided acceptance (role ai-decides) dated on or before the acceptedBy.date of that tier decision stays <<REF_IDX-CATALOG_VALID,valid>> and is acceptance.ai_decided_while_off (warning), so a person reviews it and records their own acceptance; one dated after that date, or without a calendar date, is acceptance.actor_not_person (the message says AI decides is off). A project whose tier decision never had the line gets the error: every acceptance by an <<REF_IDX-CATALOG_ACT_AI_AGENT,AI agent>> is acceptance.actor_not_person, whatever its date (<<REF_IDX-REQ_REQ_EMG_233,REQ-EMG-233>>). The engine cannot read when the option was on from the <<REF_IDX-ENGMODEL_TERM_MODEL,model>>; the acceptance date of the tier decision is the bound the person sets when turning it off, and git history is the <<REF_IDX-ENGMODEL_TERM_EVIDENCE,evidence>> of the dates.
 
 
 
@@ -48535,7 +48535,7 @@ flowchart TB
   REQC_REQ_EMG_303 -->|applies_to| FU_FU_VALIDATION_ENGINE
   RTC_FU_VALIDATION_ENGINE_RUNTIME["Validation Engine runtime (inferred)"]:::runtime_element
   FU_FU_VALIDATION_ENGINE -->|runtime evidence| RTC_FU_VALIDATION_ENGINE_RUNTIME
-  CODE_REQ_EMG_303_AI_DECIDES_GO["ai_decides.go: 141, 151, 164, 258, 277, 293, 308"]:::code_element
+  CODE_REQ_EMG_303_AI_DECIDES_GO["ai_decides.go: 151, 161, 177, 185, 282, 304, 320, 335"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_303_AI_DECIDES_GO
   REQC_REQ_EMG_303 -->|code trace| CODE_REQ_EMG_303_AI_DECIDES_GO
   CODE_REQ_EMG_303_DECISION_ACCEPTANCE_GO["decision_acceptance.go: 232"]:::code_element
@@ -48543,7 +48543,7 @@ flowchart TB
   REQC_REQ_EMG_303 -->|code trace| CODE_REQ_EMG_303_DECISION_ACCEPTANCE_GO
   VERC_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C["VER-INF-TEST-AI_DECIDES_TEST-C5DC1C (not-run)"]:::verification
   VERC_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C -->|verifies| REQC_REQ_EMG_303
-  VERCODE_REQ_EMG_303_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C_AI_DECIDES_TEST_GO["ai_decides_test.go: 78, 102, 137, 193, 223"]:::code_element
+  VERCODE_REQ_EMG_303_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C_AI_DECIDES_TEST_GO["ai_decides_test.go: 86, 111, 155, 212, 242, 273, 323"]:::code_element
   VERC_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C --->|implemented_by| VERCODE_REQ_EMG_303_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C_AI_DECIDES_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -48573,7 +48573,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report each <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> that an <<REF_IDX-CATALOG_ACT_AI_AGENT,AI agent>> approved under the AI decides option.
 
 
-NOTE: ADR-EMG-301. A <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> has no approval record, only its status; the smallest sound record of an AI approval is a notes line AI approved: <agent> <YYYY-MM-DD>, which an agent writes when it sets status approved under the option. With lifecycle the line is acceptance.ai_decided (warning) at <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirements>>[i].notes while the option is on, acceptance.ai_decided_while_off (warning) once it is off for an approval dated on or before the acceptance of the tier decision, and otherwise the approval does not count: a <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> with a status past proposed is lifecycle.requirement_unapproved (tier keyed, an error from product) at its status. A <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> without the line is not listed.
+NOTE: ADR-EMG-301. A <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> has no approval record, only its status; the smallest sound record of an AI approval is a notes line AI approved: <agent> <YYYY-MM-DD>, which an agent writes when it sets status approved under the option. With lifecycle the line is acceptance.ai_decided (warning) at <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirements>>[i].notes while the option is on, acceptance.ai_decided_while_off (warning) once an explicit AI decides: no line turned it off (<<REF_IDX-REQ_REQ_EMG_303,REQ-EMG-303>>) for an approval dated on or before the acceptance of the tier decision, and otherwise the approval does not count: a <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> with a status past proposed is lifecycle.requirement_unapproved (tier keyed, an error from product) at its status. A <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> without the line is not listed.
 
 
 
@@ -48594,7 +48594,7 @@ flowchart TB
   REQC_REQ_EMG_304 -->|applies_to| FU_FU_VALIDATION_ENGINE
   RTC_FU_VALIDATION_ENGINE_RUNTIME["Validation Engine runtime (inferred)"]:::runtime_element
   FU_FU_VALIDATION_ENGINE -->|runtime evidence| RTC_FU_VALIDATION_ENGINE_RUNTIME
-  CODE_REQ_EMG_304_AI_DECIDES_GO["ai_decides.go: 308, 324"]:::code_element
+  CODE_REQ_EMG_304_AI_DECIDES_GO["ai_decides.go: 335, 351"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_304_AI_DECIDES_GO
   REQC_REQ_EMG_304 -->|code trace| CODE_REQ_EMG_304_AI_DECIDES_GO
   CODE_REQ_EMG_304_VALIDATE_LIFECYCLE_GO["validate/lifecycle.go: 112"]:::code_element
@@ -48602,7 +48602,7 @@ flowchart TB
   REQC_REQ_EMG_304 -->|code trace| CODE_REQ_EMG_304_VALIDATE_LIFECYCLE_GO
   VERC_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C["VER-INF-TEST-AI_DECIDES_TEST-C5DC1C (not-run)"]:::verification
   VERC_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C -->|verifies| REQC_REQ_EMG_304
-  VERCODE_REQ_EMG_304_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C_AI_DECIDES_TEST_GO["ai_decides_test.go: 78, 102, 137, 193, 223"]:::code_element
+  VERCODE_REQ_EMG_304_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C_AI_DECIDES_TEST_GO["ai_decides_test.go: 86, 111, 155, 212, 242, 273, 323"]:::code_element
   VERC_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C --->|implemented_by| VERCODE_REQ_EMG_304_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C_AI_DECIDES_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -49022,7 +49022,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |test
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_301,REQ-EMG-301>>, <<REF_IDX-REQ_REQ_EMG_302,REQ-EMG-302>>, <<REF_IDX-REQ_REQ_EMG_303,REQ-EMG-303>>, <<REF_IDX-REQ_REQ_EMG_304,REQ-EMG-304>>
-|Test Code Elements |ai_decides_test.go:78, 102, 137, 193, 223
+|Test Code Elements |ai_decides_test.go:86, 111, 155, 212, 242, 273, 323
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-CATALOG_FU_VALIDATION_ENGINE,FU-VALIDATION-ENGINE>>
 |Result Summary |not-run:4
 |Evidence |internal/validate/ai_decides_test.go
@@ -54082,7 +54082,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |test
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_276,REQ-EMG-276>>
-|Test Code Elements |requirement_kinds_test.go:79, 104, 125, 146, 165
+|Test Code Elements |requirement_kinds_test.go:79, 104, 125, 146, 166
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-CATALOG_FU_VALIDATION_ENGINE,FU-VALIDATION-ENGINE>>
 |Result Summary |not-run:1
 |Evidence |internal/validate/requirement_kinds_test.go
@@ -55679,11 +55679,11 @@ Realized by:
 * `REQ-EMG-207`: When model check is requested, the engineering model go shall report each architectural dependency that names no interface.
 * `REQ-EMG-208`: When model check is requested, the engineering model go shall report each interface that no data object is sent over.
 * `REQ-EMG-231`: When model check is requested, the engineering model go shall report each acceptance record without a valid independence or with a revision that is no full git object name.
-* `REQ-EMG-233`: When model check is requested, the engineering model go shall reject each acceptance record whose actor is not a person.
+* `REQ-EMG-233`: When model check is requested, the engineering model go shall reject each acceptance record whose actor is not a person except as REQ-EMG-301 allows.
 * `REQ-EMG-234`: When model check is requested, the engineering model go shall report each accepted risk that accepts blocking findings without the revision it accepts them for.
 * `REQ-EMG-238`: When model check is requested, the engineering model go shall report each accepted risk or threat scenario whose acceptance record has no independence.
-* `REQ-EMG-239`: When model check is requested, the engineering model go shall reject each acceptance record whose independence is not the independence of a person.
-* `REQ-EMG-240`: When model check is requested, the engineering model go shall reject each acceptance record whose actor is an actor of kind agent or system.
+* `REQ-EMG-239`: When model check is requested, the engineering model go shall reject each acceptance record whose independence is not the independence of a person except as REQ-EMG-301 allows.
+* `REQ-EMG-240`: When model check is requested, the engineering model go shall reject each acceptance record whose actor is an actor of kind agent or system except as REQ-EMG-301 allows.
 * `REQ-EMG-241`: The engineering model go shall count a risk as accepted only when its owner accepted it with a complete acceptance record that resolves.
 * `REQ-EMG-265`: When model check is requested, the engineering model go shall report each process step that breaks a step rule of the process documents.
 * `REQ-EMG-266`: When model check is requested, the engineering model go shall report each standards mapping that breaks a mapping rule of the process documents.
@@ -55696,7 +55696,7 @@ Realized by:
 * `REQ-EMG-298`: When model check is requested, the engineering model go shall warn about each strategy statement that does not start with a verb or that reverses its means-end link.
 * `REQ-EMG-301`: When model check is requested, the engineering model go shall accept the acceptance of a decision by an AI agent and report it for audit while the accepted tier decision turns the AI decides option on with a risk accepted by a person.
 * `REQ-EMG-302`: When model check is requested, the engineering model go shall reject the acceptance by an AI agent of each risk, threat scenario, tier decision, information class decision and decision that sets the AI decides option, also while the option is on.
-* `REQ-EMG-303`: When model check is requested, the engineering model go shall report each acceptance by an AI agent made while the AI decides option was on once the option is off.
+* `REQ-EMG-303`: When model check is requested, the engineering model go shall report each acceptance by an AI agent dated on or before the acceptance of a tier decision with an explicit AI decides: no line.
 
 === CAP-EMG-PUBLICATION (capability)
 
@@ -61371,14 +61371,14 @@ When model check is requested, the engineering model go shall report each accept
 [discrete]
 ==== REQ-EMG-233
 
-When model check is requested, the engineering model go shall reject each acceptance record whose actor is not a person.
+When model check is requested, the engineering model go shall reject each acceptance record whose actor is not a person except as REQ-EMG-301 allows.
 
 [cols="1,4",options="header"]
 |===
 |Key |Value
 |Kind |Requirement
 |Name |REQ-EMG-233
-|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_REQ_REQ_EMG_230,REQ-EMG-230>>, <<REF_REQ_REQ_EMG_240,REQ-EMG-240>>, <<REF_VERIFY_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD,Decision Acceptance Test>>
+|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_REQ_REQ_EMG_230,REQ-EMG-230>>, <<REF_REQ_REQ_EMG_240,REQ-EMG-240>>, <<REF_REQ_REQ_EMG_303,REQ-EMG-303>>, <<REF_VERIFY_VER_INF_TEST_DECISION_ACCEPTANCE_TEST_E025AD,Decision Acceptance Test>>
 |===
 [[REF_IDX-REQ_REQ_EMG_234]]
 [discrete]
@@ -61449,7 +61449,7 @@ When model check is requested, the engineering model go shall report each accept
 [discrete]
 ==== REQ-EMG-239
 
-When model check is requested, the engineering model go shall reject each acceptance record whose independence is not the independence of a person.
+When model check is requested, the engineering model go shall reject each acceptance record whose independence is not the independence of a person except as REQ-EMG-301 allows.
 
 [cols="1,4",options="header"]
 |===
@@ -61462,7 +61462,7 @@ When model check is requested, the engineering model go shall reject each accept
 [discrete]
 ==== REQ-EMG-240
 
-When model check is requested, the engineering model go shall reject each acceptance record whose actor is an actor of kind agent or system.
+When model check is requested, the engineering model go shall reject each acceptance record whose actor is an actor of kind agent or system except as REQ-EMG-301 allows.
 
 [cols="1,4",options="header"]
 |===
@@ -62197,7 +62197,7 @@ When model check is requested, the engineering model go shall accept the accepta
 |Key |Value
 |Kind |Requirement
 |Name |REQ-EMG-301
-|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_VERIFY_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C,Ai Decides Test>>
+|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_REQ_REQ_EMG_230,REQ-EMG-230>>, <<REF_REQ_REQ_EMG_231,REQ-EMG-231>>, <<REF_REQ_REQ_EMG_233,REQ-EMG-233>>, <<REF_REQ_REQ_EMG_239,REQ-EMG-239>>, <<REF_REQ_REQ_EMG_240,REQ-EMG-240>>, <<REF_VERIFY_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C,Ai Decides Test>>
 |===
 [[REF_IDX-REQ_REQ_EMG_302]]
 [discrete]
@@ -62210,20 +62210,20 @@ When model check is requested, the engineering model go shall reject the accepta
 |Key |Value
 |Kind |Requirement
 |Name |REQ-EMG-302
-|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_VERIFY_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C,Ai Decides Test>>
+|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_REQ_REQ_EMG_239,REQ-EMG-239>>, <<REF_VERIFY_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C,Ai Decides Test>>
 |===
 [[REF_IDX-REQ_REQ_EMG_303]]
 [discrete]
 ==== REQ-EMG-303
 
-When model check is requested, the engineering model go shall report each acceptance by an AI agent made while the AI decides option was on once the option is off.
+When model check is requested, the engineering model go shall report each acceptance by an AI agent dated on or before the acceptance of a tier decision with an explicit AI decides: no line.
 
 [cols="1,4",options="header"]
 |===
 |Key |Value
 |Kind |Requirement
 |Name |REQ-EMG-303
-|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_VERIFY_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C,Ai Decides Test>>
+|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_REQ_REQ_EMG_230,REQ-EMG-230>>, <<REF_REQ_REQ_EMG_233,REQ-EMG-233>>, <<REF_REQ_REQ_EMG_239,REQ-EMG-239>>, <<REF_REQ_REQ_EMG_240,REQ-EMG-240>>, <<REF_REQ_REQ_EMG_304,REQ-EMG-304>>, <<REF_VERIFY_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C,Ai Decides Test>>
 |===
 [[REF_IDX-REQ_REQ_EMG_304]]
 [discrete]
@@ -62316,7 +62316,7 @@ Consumes MCP outputs to plan and execute model-guided edits.
 |Key |Value
 |Kind |Catalog Actor
 |Name |ai agent
-|Mentioned In |<<SEC_VIEW_VIEW-SECURITY,Security View>>, <<REF_REQ_REQ_EMG_133,REQ-EMG-133>>, <<REF_REQ_REQ_EMG_240,REQ-EMG-240>>, <<REF_REQ_REQ_EMG_301,REQ-EMG-301>>, <<REF_REQ_REQ_EMG_302,REQ-EMG-302>>, <<REF_REQ_REQ_EMG_303,REQ-EMG-303>>, <<REF_REQ_REQ_EMG_304,REQ-EMG-304>>
+|Mentioned In |<<SEC_VIEW_VIEW-SECURITY,Security View>>, <<REF_REQ_REQ_EMG_133,REQ-EMG-133>>, <<REF_REQ_REQ_EMG_230,REQ-EMG-230>>, <<REF_REQ_REQ_EMG_231,REQ-EMG-231>>, <<REF_REQ_REQ_EMG_233,REQ-EMG-233>>, <<REF_REQ_REQ_EMG_239,REQ-EMG-239>>, <<REF_REQ_REQ_EMG_240,REQ-EMG-240>>, <<REF_REQ_REQ_EMG_301,REQ-EMG-301>>, <<REF_REQ_REQ_EMG_302,REQ-EMG-302>>, <<REF_REQ_REQ_EMG_303,REQ-EMG-303>>, <<REF_REQ_REQ_EMG_304,REQ-EMG-304>>
 |===
 [[REF_IDX-CATALOG_ACT_ARCHITECTURE_AUTHOR]]
 [discrete]

@@ -6,6 +6,8 @@ semantic versioning.
 
 ## [Unreleased]
 
+## [0.18.0] — 2026-12-11: the AI decides option
+
 ### Added
 
 - **The AI decides option (ADR-EMG-301, REQ-EMG-301 to REQ-EMG-304).** The accepted tier decision that
@@ -17,12 +19,39 @@ semantic versioning.
   to audit. Even with the option on, an AI agent never accepts a risk, a threat scenario, a `DEC-TIER-*` or
   `DEC-INFO-CLASS` decision or a decision whose text has an `AI decides` line: those stay `acceptance.actor_not_person`,
   as does an AI acceptance without `role: ai-decides`; an AI-decided acceptance with a person's independence is
-  `model.invalid_acceptance`. A bot account and an actor of kind `system` are not AI agents. With the option off (the
-  line deleted or `no`, or the risk not so accepted), records dated on or before the tier decision's acceptance date
-  are `acceptance.ai_decided_while_off` (warning, review them), and later ones do not count
-  (`acceptance.actor_not_person`, or `lifecycle.requirement_unapproved` for a requirement). Both new codes fire only on
-  records a model opts into, so they need no rollout. `AcceptanceRefs.Resolves` stays person-only: a `decisionRef` to an
+  `model.invalid_acceptance`. A bot account and an actor of kind `system` are not AI agents. The option has three
+  states. Turned off by an explicit `AI decides: no` line, records dated on or before the tier decision's acceptance
+  date are `acceptance.ai_decided_while_off` (warning, review them), and later or undated ones do not count
+  (`acceptance.actor_not_person`, or `lifecycle.requirement_unapproved` for a requirement). Never on (no `AI decides`
+  line, another value, or `AI decides: yes` whose risk is not, or no longer, accepted by a person), no record of an AI
+  agent counts, whatever its date: each stays `acceptance.actor_not_person`, so a model that never opted in keeps the
+  rule of earlier releases. To turn the option off and keep the records made while it was on, write `AI decides: no`
+  and have the person accept the tier decision again. Both new codes fire only on records a model opts into, so they
+  need no rollout. `AcceptanceRefs.Resolves` stays person-only: a `decisionRef` to an
   AI-decided decision resolves no risk acceptance.
+
+### Changed
+
+- **Breaking: `model.prefix_reserved` is at `enforce-new` (ADR-EMG-293, ADR-EMG-095).** At `warn` in v0.17, it is an
+  error at every tier unless a located POA&M defers entry defers the finding, as the v0.17 notes planned. It is neither
+  a core nor a non-deferrable code, so it goes from `warn` to `enforce-new`, not straight to `enforce`. Fix a finding
+  by renaming the ID with a prefix of its own kind (the prefix registry, `stableIdentifiers.registry` of the authoring
+  contract, lists the prefixes the strategy documents own or reserve), or defer one that existed before with a
+  `defers` entry `{code: model.prefix_reserved, path: <the location of the finding>}` of an open POA&M item with
+  milestone `tier:<project tier>`, a `reason` and a `dueDate`. Findings carry `maturity: enforce-new`; `enforce` is
+  planned for v0.19.
+- **Breaking: the seven requirement kind rules are enforced (ADR-EMG-275, ADR-EMG-095).** `requirement.kind_unknown`,
+  `requirement.deadline_missing`, `requirement.deadline_invalid`, `requirement.order_unresolved`,
+  `requirement.foreach_unresolved`, `requirement.relational_evidence_missing` and `requirement.kind_mismatch_hint`, at
+  `enforce-new` in v0.17, left the rollout table and are listed in `testdata/enforced-codes.txt`, as the v0.17
+  convention planned. Each keeps its tier row: the six resolution codes are errors at product and operational and
+  warnings up to mvp; `requirement.kind_mismatch_hint` stays a warning at every tier. Fix a finding by correcting the
+  kind fields the code names (a known `kind`, a `deadline` for a bounded response, a catalog or behavior event in
+  `until` and `after`, a catalog term in `forEach`, `evidence` for a relational requirement) or, for the hint, by
+  setting the kind the text states or `kind: reaction`. They are tier-keyed codes, so a located POA&M defers entry
+  (`{code: requirement.deadline_missing, ref: REQ-…}`) of an open item of the project tier still defers a finding, as
+  for any tier-keyed code; the deferred set is no longer limited to findings of a rule at `enforce-new`. Findings no
+  longer carry `maturity: enforce-new`.
 
 ## [0.17.1] — 2026-12-09: the strategy API
 
