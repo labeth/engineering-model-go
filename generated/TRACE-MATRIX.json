@@ -25917,17 +25917,17 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--CODESCANSKIPPER",
           "path": "internal/codescan/code_scope.go",
-          "line": 129
+          "line": 130
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--EXCLUDEDPATH",
           "path": "internal/codescan/code_scope.go",
-          "line": 191
+          "line": 207
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--GITVISIBLEFILES",
           "path": "internal/codescan/code_scope.go",
-          "line": 258
+          "line": 274
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--GITWORKTREEROOT",
@@ -25942,17 +25942,17 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--ISNESTEDMODULE",
           "path": "internal/codescan/code_scope.go",
-          "line": 169
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--ISREGULARFILE",
           "path": "internal/codescan/code_scope.go",
-          "line": 383
+          "line": 399
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--MATCHESSELFORANCESTOR",
           "path": "internal/codescan/code_scope.go",
-          "line": 203
+          "line": 219
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--MODULECODEROOT",
@@ -25962,12 +25962,12 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--RELATIVEPATH",
           "path": "internal/codescan/code_scope.go",
-          "line": 177
+          "line": 193
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--SKIP",
           "path": "internal/codescan/code_scope.go",
-          "line": 152
+          "line": 168
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--WITHDEFAULTCODEROOT",
@@ -26044,37 +26044,37 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--ADD",
           "path": "internal/codescan/code_scope.go",
-          "line": 310
+          "line": 326
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--ADDFILE",
           "path": "internal/codescan/code_scope.go",
-          "line": 349
+          "line": 365
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--ADDSYMBOLS",
           "path": "internal/codescan/code_scope.go",
-          "line": 358
+          "line": 374
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--BUILDCODEINDEX",
           "path": "internal/codescan/code_scope.go",
-          "line": 283
+          "line": 299
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--SYMBOLLOCATION",
           "path": "internal/codescan/code_scope.go",
-          "line": 374
+          "line": 390
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--VISIT",
           "path": "internal/codescan/code_scope.go",
-          "line": 333
+          "line": 349
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--WALKER",
           "path": "internal/codescan/code_scope.go",
-          "line": 320
+          "line": 336
         }
       ],
       "verifications": [
@@ -26099,22 +26099,22 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--ADD",
           "path": "internal/codescan/code_scope.go",
-          "line": 310
+          "line": 326
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--ADDFILE",
           "path": "internal/codescan/code_scope.go",
-          "line": 349
+          "line": 365
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--ADDSYMBOLS",
           "path": "internal/codescan/code_scope.go",
-          "line": 358
+          "line": 374
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--BUILDCODEINDEX",
           "path": "internal/codescan/code_scope.go",
-          "line": 283
+          "line": 299
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--LOADBUNDLE",
@@ -26124,17 +26124,17 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--SYMBOLLOCATION",
           "path": "internal/codescan/code_scope.go",
-          "line": 374
+          "line": 390
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--VISIT",
           "path": "internal/codescan/code_scope.go",
-          "line": 333
+          "line": 349
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--WALKER",
           "path": "internal/codescan/code_scope.go",
-          "line": 320
+          "line": 336
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--WITHCODEINDEX",
@@ -28713,7 +28713,7 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--GITVISIBLEFILES",
           "path": "internal/codescan/code_scope.go",
-          "line": 258
+          "line": 274
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--HASENCLOSINGMODULE",
@@ -33043,37 +33043,37 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--ADD",
           "path": "internal/codescan/code_scope.go",
-          "line": 310
+          "line": 326
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--ADDFILE",
           "path": "internal/codescan/code_scope.go",
-          "line": 349
+          "line": 365
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--ADDSYMBOLS",
           "path": "internal/codescan/code_scope.go",
-          "line": 358
+          "line": 374
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--BUILDCODEINDEX",
           "path": "internal/codescan/code_scope.go",
-          "line": 283
+          "line": 299
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--SYMBOLLOCATION",
           "path": "internal/codescan/code_scope.go",
-          "line": 374
+          "line": 390
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--VISIT",
           "path": "internal/codescan/code_scope.go",
-          "line": 333
+          "line": 349
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--WALKER",
           "path": "internal/codescan/code_scope.go",
-          "line": 320
+          "line": 336
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-INFERRED-CODE-GO--ARTIFACTMETADATA",
@@ -39586,27 +39586,27 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--CODESCOPESKIP",
           "path": "internal/codescan/code_scope.go",
-          "line": 231
+          "line": 247
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--EXCLUDEDPATH",
           "path": "internal/codescan/code_scope.go",
-          "line": 191
+          "line": 207
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--MATCHESSELFORANCESTOR",
           "path": "internal/codescan/code_scope.go",
-          "line": 203
+          "line": 219
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--NORMALIZEEXCLUDEPATTERN",
           "path": "internal/codescan/code_scope.go",
-          "line": 216
+          "line": 232
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--SCANCODESCOPE",
           "path": "internal/codescan/code_scope.go",
-          "line": 240
+          "line": 256
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-EXCLUDE-GO--EXCLUDEFORMPROBLEM",
@@ -56775,7 +56775,7 @@
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--LISTDECLARATIONS",
           "path": "internal/codescan/code_scope.go",
-          "line": 248
+          "line": 264
         }
       ],
       "verifications": [
@@ -66550,9 +66550,14 @@
           "line": 414
         },
         {
+          "symbol": "CODE-INTERNAL-KICAD-SCHEMATIC-GO--INSIDE",
+          "path": "internal/kicad/schematic.go",
+          "line": 432
+        },
+        {
           "symbol": "CODE-INTERNAL-KICAD-SCHEMATIC-GO--INSIDEORNEW",
           "path": "internal/kicad/schematic.go",
-          "line": 444
+          "line": 423
         },
         {
           "symbol": "CODE-INTERNAL-KICAD-SCHEMATIC-GO--INSTANCEREFERENCE",
@@ -66575,11 +66580,6 @@
           "line": 307
         },
         {
-          "symbol": "CODE-INTERNAL-KICAD-SCHEMATIC-GO--NOSYMLINKEDDIR",
-          "path": "internal/kicad/schematic.go",
-          "line": 425
-        },
-        {
           "symbol": "CODE-INTERNAL-KICAD-SCHEMATIC-GO--PATHOF",
           "path": "internal/kicad/schematic.go",
           "line": 278
@@ -66588,6 +66588,11 @@
           "symbol": "CODE-INTERNAL-KICAD-SCHEMATIC-GO--PINLESS",
           "path": "internal/kicad/schematic.go",
           "line": 325
+        },
+        {
+          "symbol": "CODE-INTERNAL-KICAD-SCHEMATIC-GO--PLAINFOLDER",
+          "path": "internal/kicad/schematic.go",
+          "line": 451
         },
         {
           "symbol": "CODE-INTERNAL-KICAD-SCHEMATIC-GO--PROBLEM",
@@ -67449,12 +67454,12 @@
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--CHECKGENERATED",
           "path": "cmd/engkicad/main.go",
-          "line": 245
+          "line": 267
         },
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--GENERATE",
           "path": "cmd/engkicad/main.go",
-          "line": 214
+          "line": 236
         },
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--MAIN",
@@ -67464,7 +67469,7 @@
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--RUN",
           "path": "cmd/engkicad/main.go",
-          "line": 235
+          "line": 257
         },
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--RUNGENERATE",
@@ -67472,9 +67477,19 @@
           "line": 186
         },
         {
+          "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--VALIDMODEL",
+          "path": "cmd/engkicad/main.go",
+          "line": 211
+        },
+        {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--WRITEGENERATED",
           "path": "cmd/engkicad/main.go",
-          "line": 257
+          "line": 281
+        },
+        {
+          "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--WRITEINROOT",
+          "path": "cmd/engkicad/main.go",
+          "line": 299
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--GENERATEDDIAGNOSTICS",
@@ -67754,12 +67769,12 @@
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--CHECKGENERATED",
           "path": "cmd/engkicad/main.go",
-          "line": 245
+          "line": 267
         },
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--GENERATE",
           "path": "cmd/engkicad/main.go",
-          "line": 214
+          "line": 236
         },
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--MAIN",
@@ -67769,7 +67784,7 @@
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--RUN",
           "path": "cmd/engkicad/main.go",
-          "line": 235
+          "line": 257
         },
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--RUNGENERATE",
@@ -67777,9 +67792,19 @@
           "line": 186
         },
         {
+          "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--VALIDMODEL",
+          "path": "cmd/engkicad/main.go",
+          "line": 211
+        },
+        {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--WRITEGENERATED",
           "path": "cmd/engkicad/main.go",
-          "line": 257
+          "line": 281
+        },
+        {
+          "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--WRITEINROOT",
+          "path": "cmd/engkicad/main.go",
+          "line": 299
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-CONTRACT-GO--CONTRACTOF",
@@ -69030,7 +69055,7 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--BOARDVERIFICATIONS",
           "path": "internal/electronics/release_run.go",
-          "line": 449
+          "line": 455
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--CLEARPACKAGE",
@@ -69055,7 +69080,7 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--HASHSOURCES",
           "path": "internal/electronics/release_run.go",
-          "line": 380
+          "line": 386
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--LISTEDFILES",
@@ -69065,17 +69090,17 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--MANIFEST",
           "path": "internal/electronics/release_run.go",
-          "line": 361
+          "line": 367
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--MANIFESTFILE",
           "path": "internal/electronics/release_run.go",
-          "line": 422
+          "line": 428
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--MANIFESTJSON",
           "path": "internal/electronics/release_run.go",
-          "line": 471
+          "line": 477
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--OUTARG",
@@ -69085,7 +69110,7 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--PACKAGEFILES",
           "path": "internal/electronics/release_run.go",
-          "line": 396
+          "line": 402
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--PREPARE",
@@ -69110,7 +69135,7 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--RELEASEELEMENTS",
           "path": "internal/electronics/release_run.go",
-          "line": 435
+          "line": 441
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--RELEASEFOLDER",
@@ -69140,7 +69165,7 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--VERIFIES",
           "path": "internal/electronics/release_run.go",
-          "line": 463
+          "line": 469
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--WITHBOARDFILE",
@@ -69150,7 +69175,7 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--WRITEFILE",
           "path": "internal/electronics/release_run.go",
-          "line": 350
+          "line": 351
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--WRITENORMALBOM",
@@ -69163,9 +69188,19 @@
           "line": 307
         },
         {
+          "symbol": "CODE-INTERNAL-KICAD-SCHEMATIC-GO--INSIDE",
+          "path": "internal/kicad/schematic.go",
+          "line": 432
+        },
+        {
           "symbol": "CODE-INTERNAL-KICAD-SCHEMATIC-GO--INSIDEORNEW",
           "path": "internal/kicad/schematic.go",
-          "line": 444
+          "line": 423
+        },
+        {
+          "symbol": "CODE-INTERNAL-KICAD-SCHEMATIC-GO--PLAINFOLDER",
+          "path": "internal/kicad/schematic.go",
+          "line": 451
         }
       ],
       "verifications": [
@@ -70005,17 +70040,22 @@
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--GENERATE",
           "path": "cmd/engkicad/main.go",
-          "line": 214
+          "line": 236
         },
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--RUN",
           "path": "cmd/engkicad/main.go",
-          "line": 235
+          "line": 257
         },
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--RUNGENERATE",
           "path": "cmd/engkicad/main.go",
           "line": 186
+        },
+        {
+          "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--VALIDMODEL",
+          "path": "cmd/engkicad/main.go",
+          "line": 211
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--SCRIPT",
@@ -70056,6 +70096,16 @@
           "symbol": "CODE-INTERNAL-CODEMAP-VERILOG-GO--OPENPACKAGE",
           "path": "internal/codemap/verilog.go",
           "line": 260
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--CODESCANSKIPPER",
+          "path": "internal/codescan/code_scope.go",
+          "line": 130
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--ISSYSTEMVERILOG",
+          "path": "internal/codescan/code_scope.go",
+          "line": 153
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-C-GO--CHEADER",
@@ -70169,6 +70219,7 @@
         }
       ],
       "verifications": [
+        "VER-INF-TEST-CONSISTENCY_TEST-2717DD",
         "VER-INF-TEST-CONTRACT_MARKERS_TEST-D53448",
         "VER-INF-TEST-GENERATE_LANGS_TEST-3A2A2E",
         "VER-INF-TEST-GEN_LANGS_TEST-91368A"
