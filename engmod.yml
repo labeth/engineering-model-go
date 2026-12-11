@@ -533,7 +533,7 @@ lifecycle:
   tierDecision: DEC-TIER-OPERATIONAL
 requirementLinks: strict
 health:
-  policyDecision: DEC-HEALTH-ELECTRONICS-2026-12-11
+  policyDecision: DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11
   exclude:
   - generated/**
   - internal/model/sysml_metamodel_generated.go

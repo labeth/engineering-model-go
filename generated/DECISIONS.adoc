@@ -3455,8 +3455,10 @@ port by port ID with documented fields; both are checked for drift.
 [[ADR-EMG-323]]
 == ADR-EMG-323: The electronics design package is checked against the board file, the DRC report, the project file and the BOM exports of each variant
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-11
+Accepted by:: @labeth, on 2026-12-11, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "all as recommended", in answer to the supervising agent's recommendation to accept ADR-EMG-323 to ADR-EMG-328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics design package. Recorded by the supervising agent.
 
 === Context
 
@@ -3492,8 +3494,10 @@ board.rules generates the rules next to the project, where KiCad reads them.
 [[ADR-EMG-324]]
 == ADR-EMG-324: engkicad release makes the design package of a board with kicad-cli and a manifest of hashes that the release checks hold
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-11
+Accepted by:: @labeth, on 2026-12-11, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "all as recommended", in answer to the supervising agent's recommendation to accept ADR-EMG-323 to ADR-EMG-328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics design package. Recorded by the supervising agent.
 
 === Context
 
@@ -3524,8 +3528,10 @@ counts it.
 [[ADR-EMG-325]]
 == ADR-EMG-325: The normalized BOM engkicad-bom/1 is the stable hand-off format of a board variant
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-11
+Accepted by:: @labeth, on 2026-12-11, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "all as recommended", in answer to the supervising agent's recommendation to accept ADR-EMG-323 to ADR-EMG-328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics design package. Recorded by the supervising agent.
 
 === Context
 
@@ -3548,8 +3554,10 @@ the same bytes. A change of a field is a new format version.
 [[ADR-EMG-326]]
 == ADR-EMG-326: A model holds several boards, and a mate joins the connectors of two boards pin by pin
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-11
+Accepted by:: @labeth, on 2026-12-11, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "all as recommended", in answer to the supervising agent's recommendation to accept ADR-EMG-323 to ADR-EMG-328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics design package. Recorded by the supervising agent.
 
 === Context
 
@@ -3572,8 +3580,10 @@ open-drain interface net counts on any board that has the net.
 [[ADR-EMG-327]]
 == ADR-EMG-327: Small electrical analyses of the netlist and the power tree, and simulation results by a declared measure
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-11
+Accepted by:: @labeth, on 2026-12-11, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "all as recommended", in answer to the supervising agent's recommendation to accept ADR-EMG-323 to ADR-EMG-328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics design package. Recorded by the supervising agent.
 
 === Context
 
@@ -3602,8 +3612,10 @@ ngspice output line name = value is within the limits.
 [[ADR-EMG-328]]
 == ADR-EMG-328: Generated constants are the contract of a hardware interface, in every language, and carry its data objects
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-11
+Accepted by:: @labeth, on 2026-12-11, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "all as recommended", in answer to the supervising agent's recommendation to accept ADR-EMG-323 to ADR-EMG-328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics design package. Recorded by the supervising agent.
 
 === Context
 
@@ -3716,8 +3728,10 @@ enghealth check.
 [[DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11]]
 == DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11: The requirements of the electronics design package stay implemented, deferred by one POA&M item, until a person reviews them
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-11
+Accepted by:: @labeth, on 2026-12-11, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "all as recommended", in answer to the supervising agent's recommendation to accept ADR-EMG-323 to ADR-EMG-328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics design package. Recorded by the supervising agent.
 
 === Context
 

@@ -3311,7 +3311,13 @@ decisions:
   - 'Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified.'
 - id: ADR-EMG-323
   title: The electronics design package is checked against the board file, the DRC report, the project file and the BOM exports of each variant
-  status: proposed
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-11"
+    statement: 'Accepted by the repository owner, verbatim: "all as recommended", in answer to the supervising agent''s recommendation to accept ADR-EMG-323 to ADR-EMG-328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics design package. Recorded by the supervising agent.'
+    role: owner
+    independence: author
   date: 2026-12-11
   context: |-
     ADR-EMG-310 checks the schematic and its netlist only and lists PCB and DRC parity, net class parity and a BOM as out of
@@ -3340,7 +3346,13 @@ decisions:
   - 'Not in this decision: tracks and zones beyond what DRC judges, ODB++ and IPC-2581, production orders, stock and prices.'
 - id: ADR-EMG-324
   title: engkicad release makes the design package of a board with kicad-cli and a manifest of hashes that the release checks hold
-  status: proposed
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-11"
+    statement: 'Accepted by the repository owner, verbatim: "all as recommended", in answer to the supervising agent''s recommendation to accept ADR-EMG-323 to ADR-EMG-328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics design package. Recorded by the supervising agent.'
+    role: owner
+    independence: author
   date: 2026-12-11
   context: |-
     A released board needs a fixed package for the steps after design: the schematic PDF, Gerbers, drill files, the
@@ -3364,7 +3376,13 @@ decisions:
   - 'A released package is committed with its manifest; any change of a source needs a new release, normally with a new revision.'
 - id: ADR-EMG-325
   title: The normalized BOM engkicad-bom/1 is the stable hand-off format of a board variant
-  status: proposed
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-11"
+    statement: 'Accepted by the repository owner, verbatim: "all as recommended", in answer to the supervising agent''s recommendation to accept ADR-EMG-323 to ADR-EMG-328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics design package. Recorded by the supervising agent.'
+    role: owner
+    independence: author
   date: 2026-12-11
   context: |-
     The steps after design (purchasing, stock, assembly) need the parts of each variant in one format that does not change
@@ -3380,7 +3398,13 @@ decisions:
   - 'Production and inventory tools read engkicad-bom/1 and never the KiCad BOM presets.'
 - id: ADR-EMG-326
   title: A model holds several boards, and a mate joins the connectors of two boards pin by pin
-  status: proposed
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-11"
+    statement: 'Accepted by the repository owner, verbatim: "all as recommended", in answer to the supervising agent''s recommendation to accept ADR-EMG-323 to ADR-EMG-328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics design package. Recorded by the supervising agent.'
+    role: owner
+    independence: author
   date: 2026-12-11
   context: |-
     A product often has several boards on cables or board-to-board connectors (a main board and a sensor breakout). The
@@ -3396,7 +3420,13 @@ decisions:
   - 'A model with several boards sets the board of its ports and rails; a model with one board needs no change.'
 - id: ADR-EMG-327
   title: Small electrical analyses of the netlist and the power tree, and simulation results by a declared measure
-  status: proposed
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-11"
+    statement: 'Accepted by the repository owner, verbatim: "all as recommended", in answer to the supervising agent''s recommendation to accept ADR-EMG-323 to ADR-EMG-328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics design package. Recorded by the supervising agent.'
+    role: owner
+    independence: author
   date: 2026-12-11
   context: |-
     A schematic can pass ERC and still have an I2C bus without pull-ups, an IC without decoupling, a connector pin outside
@@ -3418,7 +3448,13 @@ decisions:
   - 'The analyses recognize parts by reference prefix and pins by KiCad electrical type; a design that names them otherwise needs a waiver or a rename.'
 - id: ADR-EMG-328
   title: Generated constants are the contract of a hardware interface, in every language, and carry its data objects
-  status: proposed
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-11"
+    statement: 'Accepted by the repository owner, verbatim: "all as recommended", in answer to the supervising agent''s recommendation to accept ADR-EMG-323 to ADR-EMG-328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics design package. Recorded by the supervising agent.'
+    role: owner
+    independence: author
   date: 2026-12-11
   context: |-
     The Rust constants of the hardware interfaces were one language; firmware, host tools, tests and RTL also use the
@@ -3438,7 +3474,13 @@ decisions:
   - 'Golden files and compile checks keep the six outputs stable; each compile check runs where its tool is installed, and CI installs a pinned tsc and verilator so all six run there.'
 - id: DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11
   title: The requirements of the electronics design package stay implemented, deferred by one POA&M item, until a person reviews them
-  status: proposed
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-11"
+    statement: 'Accepted by the repository owner, verbatim: "all as recommended", in answer to the supervising agent''s recommendation to accept ADR-EMG-323 to ADR-EMG-328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics design package. Recorded by the supervising agent.'
+    role: owner
+    independence: author
   date: 2026-12-11
   context: |-
     REQ-EMG-323 to REQ-EMG-338 (the design package and its generated hardware contract, ADR-EMG-323 to ADR-EMG-328) are

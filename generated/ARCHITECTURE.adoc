@@ -991,27 +991,27 @@ Architecture decision records are generated separately and linked here as a comp
 |2026-12-11
 |xref:DECISIONS.adoc#ADR-EMG-323[ADR-EMG-323]
 |The electronics design package is checked against the board file, the DRC report, the project file and the BOM exports of each variant
-|proposed
+|accepted
 |2026-12-11
 |xref:DECISIONS.adoc#ADR-EMG-324[ADR-EMG-324]
 |engkicad release makes the design package of a board with kicad-cli and a manifest of hashes that the release checks hold
-|proposed
+|accepted
 |2026-12-11
 |xref:DECISIONS.adoc#ADR-EMG-325[ADR-EMG-325]
 |The normalized BOM engkicad-bom/1 is the stable hand-off format of a board variant
-|proposed
+|accepted
 |2026-12-11
 |xref:DECISIONS.adoc#ADR-EMG-326[ADR-EMG-326]
 |A model holds several boards, and a mate joins the connectors of two boards pin by pin
-|proposed
+|accepted
 |2026-12-11
 |xref:DECISIONS.adoc#ADR-EMG-327[ADR-EMG-327]
 |Small electrical analyses of the netlist and the power tree, and simulation results by a declared measure
-|proposed
+|accepted
 |2026-12-11
 |xref:DECISIONS.adoc#ADR-EMG-328[ADR-EMG-328]
 |Generated constants are the contract of a hardware interface, in every language, and carry its data objects
-|proposed
+|accepted
 |2026-12-11
 |xref:DECISIONS.adoc#DEC-CODE-EXEMPT-MODEL-ONLY[DEC-CODE-EXEMPT-MODEL-ONLY]
 |Eight machine elements are model-only and have no code site, so they are exempt from element to code coverage
@@ -1027,7 +1027,7 @@ Architecture decision records are generated separately and linked here as a comp
 |2026-12-11
 |xref:DECISIONS.adoc#DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11[DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11]
 |The requirements of the electronics design package stay implemented, deferred by one POA&M item, until a person reviews them
-|proposed
+|accepted
 |2026-12-11
 |xref:DECISIONS.adoc#DEC-HEALTH-HUMAN-REVIEW-2026-11-27[DEC-HEALTH-HUMAN-REVIEW-2026-11-27]
 |The requirements of the integration of 2026-11-27 stay implemented, deferred by one POA&M item, until a person reviews them
