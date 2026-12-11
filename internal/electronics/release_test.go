@@ -128,8 +128,9 @@ func checkRuns(t *testing.T, runs [][]string) {
 }
 
 // A released board without a package, of another revision, with a lite
-// position file that places a DNP part or with a DRC that did not pass is
-// reported.
+// position file that places a DNP part or cannot be read, or with a DRC
+// that did not pass is reported.
+// Mutation: ignoring an unreadable position file leaves its DNP unchecked.
 // TRLC-LINKS: REQ-EMG-328, REQ-EMG-329
 func TestReleaseCheckFindings(t *testing.T) {
 	runRed(t, []redCase{
@@ -145,6 +146,10 @@ func TestReleaseCheckFindings(t *testing.T) {
 	testutil.WriteFile(t, filepath.Join(root, "release", "A", "positions", "lite", "positions.csv"), "Ref,Val,Package,PosX,PosY,Rot,Side\n\"U3\",\"24LC02\",\"SOIC-8\",1,2,0,top\n")
 	if got := lines(withCode(findings(t, manifest), CodeVariantMismatch)); !strings.Contains(got, "places U3") {
 		t.Errorf("a lite position file that places the DNP U3 is not reported:\n%s", got)
+	}
+	testutil.WriteFile(t, filepath.Join(root, "release", "A", "positions", "lite", "positions.csv"), "Ref,Val\n\"U3,24LC02\n")
+	if got := lines(withCode(findings(t, manifest), CodeReleaseIncomplete)); !strings.Contains(got, "positions.csv of variant \"lite\" is unreadable") {
+		t.Errorf("an unreadable lite position file is not reported:\n%s", got)
 	}
 	testutil.ApplyEdit(t, root, edit(drcFile, `"violations": []`, `"violations": [{"type": "clearance", "severity": "error", "description": "x"}]`))
 	if got := lines(withCode(findings(t, manifest), CodeReleaseUnclean)); !strings.Contains(got, "DRC is fail") {

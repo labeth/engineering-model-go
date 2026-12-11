@@ -15,6 +15,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -221,13 +222,14 @@ func (c *checker) positionFiles(m *Manifest) map[string]string {
 // TRLC-LINKS: REQ-EMG-328, REQ-EMG-329
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
 func (c *checker) checkPlacement(at, rel string, v model.BoardVariant) {
-	data, err := kicad.ReadBounded(c.x.root, c.abs(rel))
+	refs, err := c.positionReferences(rel)
 	if err != nil {
+		c.report(CodeReleaseIncomplete, at, fmt.Sprintf("the position file %s of variant %q is unreadable, so its placements are unchecked: %v", rel, v.Name, err))
 		return
 	}
 	dnp := c.variantDNP(v)
 	var placed []string
-	for _, ref := range kicad.PositionReferences(data) {
+	for _, ref := range refs {
 		if dnp[ref] {
 			placed = append(placed, ref)
 		}
@@ -235,6 +237,22 @@ func (c *checker) checkPlacement(at, rel string, v model.BoardVariant) {
 	if len(placed) > 0 {
 		c.report(CodeVariantMismatch, at, fmt.Sprintf("the position file %s of variant %q places %s, which the variant leaves out; mark them DNP in the variant on the board file (Update PCB from Schematic)", rel, v.Name, bounded(placed)))
 	}
+}
+
+// positionReferences are the references of a position file of the
+// package; a missing file has none (checkOutputs reports it), and a file
+// that cannot be read or parsed is an error.
+// TRLC-LINKS: REQ-EMG-328, REQ-EMG-329
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func (c *checker) positionReferences(rel string) ([]string, error) {
+	data, err := kicad.ReadBounded(c.x.root, c.abs(rel))
+	if errors.Is(err, os.ErrNotExist) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	return kicad.PositionReferences(data)
 }
 
 // perVariant are the output kinds the package holds once per variant.
