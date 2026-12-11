@@ -93,7 +93,7 @@ var listKinds = map[string]string{
 // documentOrder is the order documents are read in. The catalog is last, so a catalog entry for an ID
 // that another document defines joins that entity instead of defining a second one.
 var documentOrder = []string{"requirements", "architecture", "behavior", "assurance", "compliance", "views", "decisions", "reqLinks", "aviation",
-	"needs", "intelligence", "strategy", "measures", "roadmap", "capacity", "traceLinks", "catalog"}
+	"electronics", "needs", "intelligence", "strategy", "measures", "roadmap", "capacity", "traceLinks", "catalog"}
 
 // documentListKinds are the kinds of the lists of a strategy document whose key another document uses for
 // another kind (needs stakeholders are not NAF stakeholders) or that a plain singular would misname.
@@ -108,6 +108,8 @@ var documentListKinds = map[string]map[string]string{
 		"workPackages": "work_package", "handoffs": "handoff"},
 	"capacity":   {"teams": "team", "skills": "skill", "intervals": "planning_interval", "plans": "capacity_plan"},
 	"traceLinks": {"traceLinks": "trace_link"},
+	"electronics": {"boards": "board", "blocks": "block", "ports": "port", "rails": "rail", "netClasses": "net_class",
+		"constraints": "layout_constraint", "parts": "part", "verifications": "electronics_verification"},
 }
 
 // fieldLists are the lists of IDs that are local to their record (the acceptance criteria AC-1 of a work
@@ -130,7 +132,7 @@ func BuildEntityIndex(b Bundle) (EntityIndex, error) {
 		"requirements": b.Requirements, "architecture": b.Architecture, "behavior": b.Behavior, "assurance": b.Assurance,
 		"compliance": b.Compliance, "views": b.Views, "decisions": b.Decisions, "reqLinks": b.ReqLinks, "catalog": b.Catalog,
 	}
-	addStrategyDocuments(docs, b)
+	addOptionalDocuments(docs, b)
 	if b.Aviation != nil {
 		docs["aviation"] = *b.Aviation
 	}
@@ -161,12 +163,13 @@ func BuildEntityIndex(b Bundle) (EntityIndex, error) {
 	return idx, nil
 }
 
-// addStrategyDocuments adds the strategy documents the bundle has.
-// TRLC-LINKS: REQ-EMG-299
-func addStrategyDocuments(docs map[string]any, b Bundle) {
+// addOptionalDocuments adds the strategy documents and the electronics
+// document the bundle has.
+// TRLC-LINKS: REQ-EMG-299, REQ-EMG-310
+func addOptionalDocuments(docs map[string]any, b Bundle) {
 	for name, doc := range map[string]any{
 		"needs": b.Needs, "intelligence": b.Intelligence, "strategy": b.Strategy, "measures": b.Measures,
-		"roadmap": b.Roadmap, "capacity": b.Capacity, "traceLinks": b.TraceLinks,
+		"roadmap": b.Roadmap, "capacity": b.Capacity, "traceLinks": b.TraceLinks, "electronics": b.Electronics,
 	} {
 		if b.Sources.Has(name) {
 			docs[name] = doc

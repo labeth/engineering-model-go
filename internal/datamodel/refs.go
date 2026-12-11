@@ -102,6 +102,12 @@ const (
 	kAPPR   = "aviation:aviation.approvals[]"
 	kOBJ    = "aviation:aviation.objectives[]"
 	kLCD    = "aviation:aviation.lifecycleData[]"
+	kHWIF   = "architecture:architecture.hardwareInterfaces[]"
+	kBRD    = "electronics:electronics.boards[]"
+	kBLK    = "electronics:electronics.blocks[]"
+	kRAIL   = "electronics:electronics.rails[]"
+	kNC     = "electronics:electronics.netClasses[]"
+	kPART   = "electronics:electronics.parts[]"
 	kCATDAT = "catalog:catalog.dataTerms[]"
 	kCATEVT = "catalog:catalog.events[]"
 )
@@ -124,6 +130,18 @@ func probe(r refSpec, value string) refSpec {
 func noProbe(r refSpec, reason string) refSpec {
 	r.NoProbe = reason
 	return r
+}
+
+// checkedByElectronics is why the electronics references are not probed
+// here: no example model has an electronics document, and
+// TestElectronicsReferencesResolve (internal/validate) probes each field on
+// the electronics fixture.
+const checkedByElectronics = "checked by validate.Bundle (electronics.reference_unknown); probed on the electronics fixture by TestElectronicsReferencesResolve in internal/validate"
+
+// eref is a checked electronics reference, probed by the validate test.
+// TRLC-LINKS: REQ-EMG-310
+func eref(field string, to ...string) refSpec {
+	return noProbe(ref(field, Checked, to...), checkedByElectronics)
 }
 
 // checkedByTrace is why the code coverage exemptions are not probed.
@@ -159,6 +177,7 @@ var systemRefs = []refSpec{
 	ref("architecture:architecture.hardwareInterfaces[].from", Checked, kHW),
 	ref("architecture:architecture.hardwareInterfaces[].to", Checked, kHW),
 	ref("architecture:architecture.hardwareInterfaces[].softwareInterfaceRef", Checked, kIF),
+	ref("architecture:architecture.hardwareInterfaces[].dataObjects", Checked, kDO),
 	ref(kSEMEL+".owner", Checked, kSEMEL, AnyElement),
 	ref(kSEMEL+".typeRef", Convention, kSEMEL, AnyElement),
 	ref("architecture:architecture.semantics.relationships[].source", Checked, kSEMEL, AnyElement),
@@ -370,6 +389,28 @@ var systemRefs = []refSpec{
 	ref("aviation:aviation.independence[].approvalRef", Checked, kAPPR),
 	ref("aviation:aviation.problemReports[].affectedRefs", Checked, AnyElement),
 	ref("aviation:aviation.liaison[].submissionRefs", Checked, AnyElement),
+
+	// Electronics.
+	eref(kBRD+".hardwareItem", kHW),
+	eref(kBLK+".board", kBRD),
+	eref(kBLK+".realizes", kFU, kHW),
+	eref(kBLK+".requirements", kREQ),
+	eref("electronics:electronics.ports[].interface", kHWIF),
+	eref(kRAIL+".source", kBLK),
+	eref(kRAIL+".loads[].block", kBLK),
+	eref("electronics:electronics.constraints[].netClass", kNC),
+	eref("electronics:electronics.constraints[].reasons", kREQ, kDEC),
+	eref(kPART+".i2c.interface", kHWIF),
+	eref("electronics:electronics.verifications[].requirements", kREQ),
+	eref("electronics:electronics.verifications[].board", kBRD),
+	eref("electronics:electronics.ports[].board", kBRD),
+	eref(kRAIL+".board", kBRD),
+	eref(kRAIL+".supply.from", kRAIL),
+	eref(kRAIL+".supply.part", kPART),
+	eref(kPART+".lifecycleDecision", kDEC),
+	eref("electronics:electronics.mates[].interface", kHWIF),
+	eref("electronics:electronics.mates[].a.board", kBRD),
+	eref("electronics:electronics.mates[].b.board", kBRD),
 }
 
 // notReferences lists the schema fields that hold a string equal to some

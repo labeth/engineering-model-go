@@ -43,3 +43,36 @@ func isGeneratedHeaderLine(line string) bool {
 	}
 	return strings.Contains(text, "@generated") || (strings.Contains(text, "Code generated") && strings.Contains(text, "DO NOT EDIT"))
 }
+
+// generatedMarker names the engine generator that wrote a file
+// (ENGMODEL-GENERATED: engkicad rust, ADR-EMG-328).
+const generatedMarker = "ENGMODEL-GENERATED:"
+
+// GeneratedBy is the generator the ENGMODEL-GENERATED marker in the leading
+// comment lines of a file names (engkicad rust), or "" when it has none or
+// cannot be read. Any comment syntax the scan reads holds it: //, #, /* */.
+// TRLC-LINKS: REQ-EMG-336
+// ENGMODEL-LINKS: FU-CODEMAP-INFERENCE
+func GeneratedBy(absPath string) string {
+	f, err := os.Open(absPath)
+	if err != nil {
+		return ""
+	}
+	defer f.Close()
+	scanner := bufio.NewScanner(f)
+	for n := 0; n < generatedHeaderLines && scanner.Scan(); n++ {
+		if v, ok := extractMarkerValue(scanner.Text(), generatedMarker); ok && v != "" {
+			return v
+		}
+	}
+	return ""
+}
+
+// IsContractSource reports whether a file is generated, by the Go
+// convention or an ENGMODEL-GENERATED marker: its links make it the
+// contract of what it links, never the implementation.
+// TRLC-LINKS: REQ-EMG-336
+// ENGMODEL-LINKS: FU-CODEMAP-INFERENCE
+func IsContractSource(absPath string) bool {
+	return GeneratedBy(absPath) != "" || IsGeneratedSource(absPath)
+}

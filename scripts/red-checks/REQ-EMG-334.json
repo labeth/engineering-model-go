@@ -1,0 +1,12 @@
+{
+  "requirement": "REQ-EMG-334",
+  "checks": [
+    {
+      "file": "internal/validate/electronics_design.go",
+      "find": "c.add(Diagnostic{Code: codeMatePinMismatch,",
+      "replace": "_ = (Diagnostic{Code: codeMatePinMismatch,",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/validate", "./cmd/engkicad", "-run", "TestBoard|TestFootprint|TestDRC|TestProject|TestBOM|TestNormalized|TestNetlist|TestSimulation|TestConstraint|TestRelease|TestPower|TestPartLifecycle|TestElectronics|TestPartsAre|TestRun"],
+      "expected": { "verdict": "RED", "assertion": "TestBoardMatesCarryTheSameSignals" }
+    }
+  ]
+}

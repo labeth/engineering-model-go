@@ -67,8 +67,12 @@ type VerificationScan struct {
 	CodeRoot     string
 }
 
+// InferVerificationChecks infers the verification checks of the bundle:
+// the linked tests, the result artifacts, the Kani proofs and the
+// verifications of the electronics document, whose evidence files belong
+// to their own check.
 // ENGMODEL-LINKS: FU-CODEMAP-INFERENCE, CTRL-TRACEABILITY-COVERAGE, DEP-LOCAL-WORKSPACE
-// TRLC-LINKS: REQ-EMG-010
+// TRLC-LINKS: REQ-EMG-010, REQ-EMG-320
 func InferVerificationChecks(scan VerificationScan) ([]VerificationCheck, []validate.Diagnostic) {
 	bundle, requirements, inferredCode, codeRootOption := scan.Bundle, scan.Requirements, scan.InferredCode, scan.CodeRoot
 	baseDir := ModelRootDir(bundle)
@@ -90,11 +94,14 @@ func InferVerificationChecks(scan VerificationScan) ([]VerificationCheck, []vali
 		inf.scanTestRoot(root)
 	}
 	artifacts := inf.collectArtifacts(resultRoots)
+	owned := electronicsEvidence(bundle)
 	for _, a := range artifacts {
-		inf.attachArtifact(a)
+		if !owned[a.Path] {
+			inf.attachArtifact(a)
+		}
 	}
 	inf.inferProofs(scan)
-	out := inf.finalChecks()
+	out := append(inf.finalChecks(), electronicsChecks(bundle)...)
 	if len(out) == 0 {
 		inf.diags = append(inf.diags, validate.Diagnostic{
 			Code:     "verification.no_artifacts_found",
@@ -220,7 +227,7 @@ func (inf *verificationInference) visitTestPath(root, path string, d fs.DirEntry
 // verificationSourceExtensions are the test source extensions scanned for requirement links.
 var verificationSourceExtensions = map[string]bool{
 	".go": true, ".ts": true, ".tsx": true, ".rs": true, ".py": true, ".js": true,
-	".mjs": true, ".cjs": true, ".java": true, ".yaml": true, ".yml": true, ".v": true,
+	".mjs": true, ".cjs": true, ".java": true, ".yaml": true, ".yml": true, ".v": true, ".sv": true,
 	".c": true, ".h": true, ".cc": true, ".cpp": true, ".cxx": true, ".hh": true, ".hpp": true, ".hxx": true,
 }
 
@@ -336,7 +343,7 @@ func (inf *verificationInference) linkedRequirements(src testSource) (testLinks,
 		inf.diags = append(inf.diags, helperDiags...)
 		return links, nil
 	}
-	if ext := strings.ToLower(filepath.Ext(path)); ext == ".v" || ext == ".py" {
+	if ext := strings.ToLower(filepath.Ext(path)); ext == ".v" || ext == ".sv" || ext == ".py" {
 		return inf.symbolRequirements(path)
 	}
 	return testLinks{reqs: extractTRLCLinkedRequirements(src.content)}, nil
@@ -1044,7 +1051,7 @@ func verificationCodeElementsForPath(path string, index map[string][]string) []s
 	if isVerificationTestPath(p) {
 		ext := strings.ToLower(filepath.Ext(p))
 		switch ext {
-		case ".go", ".ts", ".tsx", ".rs", ".py", ".js", ".mjs", ".cjs", ".java", ".yaml", ".yml", ".v",
+		case ".go", ".ts", ".tsx", ".rs", ".py", ".js", ".mjs", ".cjs", ".java", ".yaml", ".yml", ".v", ".sv",
 			".c", ".h", ".cc", ".cpp", ".cxx", ".hh", ".hpp", ".hxx":
 			return []string{p}
 		}

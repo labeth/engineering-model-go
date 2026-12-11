@@ -121,7 +121,9 @@ func facadePackages2() []implPackage {
 			// and internal/asciidoc; none of it is public API.
 			"CodeItem", "EvidenceFileKey", "EvidenceLabel", "EvidenceLabelLookup",
 			"GroupedEvidenceLabels", "GroupedFileLabels", "InferCodeItems",
-			"InferRuntimeItems", "InferVerificationChecks", "IsGeneratedSource", "IsVerificationCodeItem",
+			"InferRuntimeItems", "InferVerificationChecks", "IsGeneratedSource", "IsHardwareItem", "IsVerificationCodeItem",
+			// the generated contract files of the electronics document (ADR-EMG-328).
+			"GeneratedBy", "GeneratedContracts", "IsContractSource",
 			"ItemDisplayName", "ItemEvidenceElement", "ItemPath", "JoinLineNumbers",
 			"LanguageFromPath", "ModelRootDir", "NormalizeResultStatus",
 			"ParseLineNumberList", "RuntimeItem", "SanitizeNode", "SanitizeSourcePath",
@@ -151,6 +153,10 @@ func facadePackages2() []implPackage {
 			"TierGapFromFiles": "TierGapFromFilesWith",
 			// the request struct of BuildFromFilesWith and TierGapFromFiles.
 			"FileRequest": "TraceFiles",
+			// the interface rows of the matrix (REQ-EMG-319).
+			"InterfaceRow": "TraceInterfaceRow", "InterfaceBoth": "TraceInterfaceBoth",
+			"InterfaceHardware": "TraceInterfaceHardware", "InterfaceSoftware": "TraceInterfaceSoftware",
+			"InterfaceNone": "TraceInterfaceNone",
 		}, internalOnly: []string{
 			// used by internal/asciidoc and internal/reqdelta.
 			"EffectiveCodeRoots", "KnownModelIDs", "ScopeCodeToModel", "ValidateIntegrity",

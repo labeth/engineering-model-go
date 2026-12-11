@@ -1,0 +1,18 @@
+[
+ {
+  "file": "internal/trace/interfaces.go",
+  "find": "\tcase InterfaceHardware:\n",
+  "replace": "\tcase \"\":\n",
+  "req": [
+   "REQ-EMG-322"
+  ]
+ },
+ {
+  "file": "internal/trace/interfaces.go",
+  "find": "\t\tcase codescan.IsHardwareItem(it):",
+  "replace": "\t\tcase false:",
+  "req": [
+   "REQ-EMG-322"
+  ]
+ }
+]

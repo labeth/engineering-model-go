@@ -12,6 +12,52 @@ import (
 // TRLC-LINKS: REQ-EMG-010
 func isJavaScript(ext string) bool { return ext == ".js" || ext == ".mjs" || ext == ".cjs" }
 
+// isScript reports whether an extension is JavaScript or TypeScript.
+// TRLC-LINKS: REQ-EMG-338
+func isScript(ext string) bool { return isJavaScript(ext) || ext == ".ts" || ext == ".tsx" }
+
+// scriptConstant reads an exported module-level const or let of one name
+// whose value is no function (export const HwifHostI2c = {...} as const):
+// it takes markers but needs none, so a marker block on an exported
+// constants object attaches (ADR-EMG-328). An unexported binding, a
+// declaration of several names, a function value (the JavaScript reader
+// declares that one) or one inside a body is none.
+// TRLC-LINKS: REQ-EMG-338
+func scriptConstant(n *sitter.Node, src []byte) (declaration, bool) {
+	declarators := namedChildrenOfKind(n, "variable_declarator")
+	if !exportedAtModuleLevel(n) || len(declarators) != 1 {
+		return declaration{}, false
+	}
+	name := javascriptIdentifier(declarators[0].ChildByFieldName("name"))
+	if name == nil || javascriptFunctionValue(declarators[0].ChildByFieldName("value")) {
+		return declaration{}, false
+	}
+	return declaration{Name: strings.TrimSpace(name.Utf8Text(src)), Kind: n.Kind(), Line: int(n.StartPosition().Row) + 1, Signature: firstLine(strings.TrimSpace(n.Utf8Text(src)))}, true
+}
+
+// exportedAtModuleLevel reports whether a declaration is exported at the
+// top of a module.
+// TRLC-LINKS: REQ-EMG-338
+func exportedAtModuleLevel(n *sitter.Node) bool {
+	p := n.Parent()
+	if p == nil || p.Kind() != "export_statement" {
+		return false
+	}
+	return p.Parent() != nil && p.Parent().Kind() == "program"
+}
+
+// namedChildrenOfKind are the named children of n of one kind.
+// TRLC-LINKS: REQ-EMG-338
+func namedChildrenOfKind(n *sitter.Node, kind string) []*sitter.Node {
+	var out []*sitter.Node
+	for _, c := range namedChildren(n) {
+		if c.Kind() == kind {
+			out = append(out, c)
+		}
+	}
+	return out
+}
+
 // TRLC-LINKS: REQ-EMG-010
 func javascriptFunctionValue(n *sitter.Node) bool {
 	if n == nil {

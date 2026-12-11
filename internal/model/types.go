@@ -81,6 +81,9 @@ type Requirement struct {
 	// requirement no machine models: test, translation-validation or
 	// analysis (RequirementEvidenceKinds); a relational requirement needs one.
 	Evidence []string `yaml:"evidence,omitempty" json:"evidence,omitempty"`
+	// Quantity is the value and limits a parametric requirement states
+	// (kind parametric, ADR-EMG-310).
+	Quantity *RequirementQuantity `yaml:"quantity,omitempty" json:"quantity,omitempty"`
 }
 
 // LintWaiver records an accepted EARS lint warning for one requirement, with
@@ -159,6 +162,8 @@ type DocumentReferences struct {
 	Views        []string `yaml:"views"`
 	Decisions    []string `yaml:"decisions"`
 	Aviation     []string `yaml:"aviation,omitempty"`
+	// Electronics is the optional electronics document (ADR-EMG-310).
+	Electronics []string `yaml:"electronics,omitempty"`
 	// ReqLinks is the optional requirement link document (model/req-links.yml):
 	// links from this model's requirements to dependency contract items.
 	ReqLinks []string `yaml:"reqLinks,omitempty"`
@@ -1156,6 +1161,15 @@ type HardwareInterface struct {
 	Direction            string `yaml:"direction"`
 	SoftwareInterfaceRef string `yaml:"softwareInterfaceRef"`
 	Description          string `yaml:"description"`
+	// SpeedHz is the bus speed and Signals the signals of the interface with
+	// the KiCad nets that carry them (ADR-EMG-310); the ports of the
+	// electronics document place the signals on connector pins.
+	SpeedHz int              `yaml:"speedHz,omitempty"`
+	Signals []HardwareSignal `yaml:"signals,omitempty"`
+	// DataObjects are the data objects (DATA-*) the interface carries; the
+	// code that produces or consumes each is marked with its ID in a unit
+	// linked to the interface (ADR-EMG-328).
+	DataObjects []string `yaml:"dataObjects,omitempty"`
 }
 
 // ContractModel is a system's published, parent-agnostic boundary: what it provides and requires.
@@ -1248,6 +1262,9 @@ type Bundle struct {
 	Requirements RequirementsDocument
 	Design       DesignDocument
 	Aviation     *AviationDocument
+	// Electronics is the electronics document; empty when the manifest names
+	// none (Sources.Has tells, ADR-EMG-310).
+	Electronics ElectronicsDocument
 	// ReqLinks is the requirement link file; empty when the manifest names none.
 	ReqLinks ReqLinksDocument
 	// Process and Method are the process and method documents; empty when the

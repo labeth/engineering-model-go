@@ -18,6 +18,11 @@ type verilogToken struct {
 	line int
 }
 
+// isVerilog reports whether an extension is Verilog (.v) or SystemVerilog
+// (.sv), which the lexical reader reads alike.
+// TRLC-LINKS: REQ-EMG-010, REQ-EMG-338
+func isVerilog(ext string) bool { return ext == ".v" || ext == ".sv" }
+
 // extractVerilogDeclarations is a lexical module-boundary extractor, not an
 // elaborator or HDL syntax validator. Conditional branches are all inspected;
 // preprocessing and module-internal behavior require independent build evidence.
@@ -244,7 +249,21 @@ func (l *verilogLexer) declare(i int, t verilogToken) {
 		l.active = false
 	case "module", "macromodule":
 		l.openModule(i, t)
+	case "package":
+		l.openPackage(i, t)
 	}
+}
+
+// openPackage declares the SystemVerilog package whose keyword is the
+// token at i: it takes markers but needs none (ADR-EMG-328).
+// TRLC-LINKS: REQ-EMG-338
+func (l *verilogLexer) openPackage(i int, t verilogToken) {
+	if i+1 >= len(l.tokens) || !verilogIdentifier(l.tokens[i+1].text) || l.declarationLines[t.line] {
+		return
+	}
+	l.declarationLines[t.line] = true
+	name := l.tokens[i+1].text
+	l.decls = append(l.decls, declaration{Name: name, Kind: "package_declaration", Line: t.line, Signature: "package " + name})
 }
 
 // openModule declares the module whose keyword is the token at i.
@@ -272,7 +291,7 @@ func (l *verilogLexer) openModule(i int, t verilogToken) {
 
 // TRLC-LINKS: REQ-EMG-010
 func verilogIdentifier(s string) bool {
-	if slices.Contains([]string{"", "module", "macromodule", "endmodule"}, s) {
+	if slices.Contains([]string{"", "module", "macromodule", "endmodule", "package", "endpackage"}, s) {
 		return false
 	}
 	if strings.HasPrefix(s, "\\") {

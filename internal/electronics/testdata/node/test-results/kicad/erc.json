@@ -1,0 +1,167 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-11T10:18:28",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/6afdcd8e-5c3a-536e-b7f6-5c47a9aa739e",
+            "violations": [
+                {
+                    "description": "The current configuration does not include the symbol library 'fixture'",
+                    "items": [
+                        {
+                            "description": "Symbol J1 [Conn4]",
+                            "pos": {
+                                "x": 50.8,
+                                "y": 50.8
+                            },
+                            "uuid": "312c485d-1c1f-59c7-8090-292fb683fafb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'fixture'",
+                    "items": [
+                        {
+                            "description": "Symbol D1 [D_TVS]",
+                            "pos": {
+                                "x": 76.2,
+                                "y": 50.8
+                            },
+                            "uuid": "8dc07da1-e560-5516-b86c-2528b86a5c56"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'fixture'",
+                    "items": [
+                        {
+                            "description": "Symbol U1 [Reg]",
+                            "pos": {
+                                "x": 76.2,
+                                "y": 76.2
+                            },
+                            "uuid": "00facbdc-7052-53e5-844e-a917764cb9d7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'fixture'",
+                    "items": [
+                        {
+                            "description": "Symbol C1 [C]",
+                            "pos": {
+                                "x": 101.6,
+                                "y": 76.2
+                            },
+                            "uuid": "04039835-2986-52f9-8a0a-04c8698be6b9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'fixture'",
+                    "items": [
+                        {
+                            "description": "Symbol U2 [I2CDev]",
+                            "pos": {
+                                "x": 76.2,
+                                "y": 76.2
+                            },
+                            "uuid": "f1699f3e-2a45-57fd-ad82-27d886db6307"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'fixture'",
+                    "items": [
+                        {
+                            "description": "Symbol R1 [R]",
+                            "pos": {
+                                "x": 76.2,
+                                "y": 114.3
+                            },
+                            "uuid": "fb74a1c6-82bd-5fbf-86f1-13dd1ef9dc3e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'fixture'",
+                    "items": [
+                        {
+                            "description": "Symbol R2 [R]",
+                            "pos": {
+                                "x": 101.6,
+                                "y": 114.3
+                            },
+                            "uuid": "8d102243-0178-5f7e-89da-4fcfd37ed17d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'fixture'",
+                    "items": [
+                        {
+                            "description": "Symbol U3 [I2CDev]",
+                            "pos": {
+                                "x": 127.0,
+                                "y": 76.2
+                            },
+                            "uuid": "cfd8ada1-aea9-5086-9209-780ddbc86ade"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                }
+            ]
+        },
+        {
+            "path": "/power/",
+            "uuid_path": "/6afdcd8e-5c3a-536e-b7f6-5c47a9aa739e/59f3b25b-b2bd-5c0e-8aec-7570f6bf0414",
+            "violations": []
+        },
+        {
+            "path": "/sensor/",
+            "uuid_path": "/6afdcd8e-5c3a-536e-b7f6-5c47a9aa739e/e186fba0-24bd-54aa-af42-42371f21e867",
+            "violations": []
+        }
+    ],
+    "source": "node.kicad_sch"
+}

@@ -21,6 +21,7 @@ resolves. Derived kinds are found or produced by the tools, not written in YAML.
 | Views document | `engmod.yml: documents.views` | - | - |
 | Decisions document | `engmod.yml: documents.decisions` | - | - |
 | Aviation document | `engmod.yml: documents.aviation` | - | - |
+| Electronics document | `engmod.yml: documents.electronics` | - | - |
 | Req links document | `engmod.yml: documents.reqLinks` | - | - |
 | Process document | `engmod.yml: documents.process` | - | - |
 | Method document | `engmod.yml: documents.method` | - | - |
@@ -162,7 +163,7 @@ A strategy: in its Rumelt form one diagnosis, one guiding policy, the chosen opt
 | Required item | `architecture: architecture.contract.requires[]` | NEED-… | - |
 | Expected requirement | `requirements: expected[]` | - | - |
 | Lint run | `requirements: lintRun` | - | `catalogRef` → Catalog document (not checked) |
-| Requirement | `requirements: requirements[]` | REQ-… | `kind` → kind: reaction, kind: invariant, kind: bounded-response, kind: liveness, kind: relational<br>`appliesTo` → Functional unit, any model element (checked)<br>`sourceRefs` → Referenced element, any model element (checked)<br>`realizes` → Provided item (capability), Assumption of use (checked)<br>`forEach` → any catalog term (checked)<br>`deadline.unit` → any catalog term (checked)<br>`deadline.clock` → Machine variable (checked)<br>`until` → Event, Event term (checked)<br>`after` → Event, Event term (checked)<br>`text names terms (EARS lint)` → any catalog term |
+| Requirement | `requirements: requirements[]` | REQ-… | `kind` → kind: reaction, kind: invariant, kind: bounded-response, kind: liveness, kind: relational, kind: parametric<br>`appliesTo` → Functional unit, any model element (checked)<br>`sourceRefs` → Referenced element, any model element (checked)<br>`realizes` → Provided item (capability), Assumption of use (checked)<br>`forEach` → any catalog term (checked)<br>`deadline.unit` → any catalog term (checked)<br>`deadline.clock` → Machine variable (checked)<br>`until` → Event, Event term (checked)<br>`after` → Event, Event term (checked)<br>`text names terms (EARS lint)` → any catalog term |
 
 ### Assumption of use
 
@@ -200,7 +201,7 @@ One requirement. Besides id and text it may declare title, category, rationale, 
 
 | Field | Meaning |
 |---|---|
-| `kind` | kind is the property the requirement states (ADR-EMG-275): reaction (the default), invariant (a machine invariant lists it), bounded-response (needs deadline: requirement.deadline_missing), liveness (eventually, checked in verify mode) or relational (two runs; needs evidence: requirement.relational_evidence_missing). Any other text loads and is requirement.kind_unknown; no kind on a text that says always, never, shall not, eventually or within is requirement.kind_mismatch_hint. |
+| `kind` | kind is the property the requirement states (ADR-EMG-275): reaction (the default), invariant (a machine invariant lists it), bounded-response (needs deadline: requirement.deadline_missing), liveness (eventually, checked in verify mode) or relational (two runs; needs evidence: requirement.relational_evidence_missing) or parametric (a quantity with limits, ADR-EMG-310: needs quantity, requirement.quantity_missing; no machine models it). Any other text loads and is requirement.kind_unknown; no kind on a text that says always, never, shall not, eventually or within is requirement.kind_mismatch_hint. |
 | `forEach` | forEach quantifies the requirement over a catalog entry ID (requirement.foreach_unresolved). |
 | `until` | until is the catalog or behavior event that ends the While scope; after the one that has to happen first (requirement.order_unresolved). |
 | `evidence` | evidence names the evidence of a relational requirement. |
@@ -214,7 +215,7 @@ One requirement. Besides id and text it may declare title, category, rationale, 
 | Deployment target | `architecture: architecture.deploymentTargets[]` | DEP-… | - |
 | Functional group | `architecture: architecture.functionalGroups[]` | FG-… | - |
 | Functional unit | `architecture: architecture.functionalUnits[]` | FU-… | `group` → Functional group (checked) |
-| Hardware interface | `architecture: architecture.hardwareInterfaces[]` | HWIF-… | `from` → Hardware item (checked)<br>`to` → Hardware item (checked)<br>`softwareInterfaceRef` → Interface (checked) |
+| Hardware interface | `architecture: architecture.hardwareInterfaces[]` | HWIF-… | `from` → Hardware item (checked)<br>`to` → Hardware item (checked)<br>`softwareInterfaceRef` → Interface (checked)<br>`dataObjects` → Data object (checked) |
 | Hardware item | `architecture: architecture.hardwareItems[]` | HW-… | `hosts` → Functional unit, Deployment target, any model element (checked) |
 | Interface | `architecture: architecture.interfaces[]` | IF-… | `owner` → Functional unit, Referenced element (checked) |
 | Referenced element | `architecture: architecture.referencedElements[]` | REF-… | - |
@@ -229,6 +230,11 @@ An actor of the architecture; kind says whether it is a person (or a role people
 ### Hardware interface
 
 A HW/SW interface contract (ICD/IRS) between two hardware items over a bus (busType, for example arinc429, can, spi, i2c, ethernet or cellular), optionally realizing a software interface.
+
+| Field | Meaning |
+|---|---|
+| `speedHz` | speedHz is the bus speed; signals are the signals of the interface and the KiCad net each is on (ADR-EMG-310). The ports of the electronics document place them on connector pins. |
+| `dataObjects` | dataObjects are the data objects the interface carries (ADR-EMG-328). |
 
 ### Hardware item
 
@@ -255,6 +261,7 @@ A physical item: its kind, part number, supplier, DO-254 design assurance level 
 | kind: bounded-response | requirements: requirements[].kind (derived) | - | `deadline.clock counts on` → Machine variable<br>`deadline check` → Quint module |
 | kind: liveness | requirements: requirements[].kind (derived) | - | `temporal check, verify mode` → Quint module |
 | kind: relational | requirements: requirements[].kind (derived) | - | `evidence, no machine` → Test |
+| kind: parametric | requirements: requirements[].kind (derived) | - | `analysis or test, no machine` → Test |
 
 ### Flow step
 
@@ -633,3 +640,53 @@ One projected view of the model. View IDs are free-form.
 | Field | Meaning |
 |---|---|
 | `rationale` | rationale explains a not-applicable state (ADR-EMG-035). |
+
+## Electronics
+
+| Kind | Where | ID prefix | References |
+|---|---|---|---|
+| Block | `electronics: electronics.blocks[]` | BLK-… *required* | `board` → Board (checked)<br>`realizes` → Functional unit, Hardware item (checked)<br>`requirements` → Requirement (checked) |
+| Board | `electronics: electronics.boards[]` | BRD-… *required* | `hardwareItem` → Hardware item (checked) |
+| Layout constraint | `electronics: electronics.constraints[]` | CON-… *required* | `netClass` → Net class (checked)<br>`reasons` → Requirement, Decision (checked) |
+| Board mate | `electronics: electronics.mates[]` | MATE-… *required* | `interface` → Hardware interface (checked)<br>`a.board` → Board (checked)<br>`b.board` → Board (checked) |
+| Net class | `electronics: electronics.netClasses[]` | NC-… *required* | - |
+| Part | `electronics: electronics.parts[]` | PART-… *required* | `i2c.interface` → Hardware interface (checked)<br>`lifecycleDecision` → Decision (checked) |
+| Port | `electronics: electronics.ports[]` | PORT-… *required* | `interface` → Hardware interface (checked)<br>`board` → Board (checked) |
+| Rail | `electronics: electronics.rails[]` | RAIL-… *required* | `source` → Block (checked)<br>`loads.block` → Block (checked)<br>`board` → Board (checked)<br>`supply.from` → Rail (checked)<br>`supply.part` → Part (checked) |
+| Electronics verification | `electronics: electronics.verifications[]` | VER-… *required* | `requirements` → Requirement (checked)<br>`board` → Board (checked) |
+
+### Block
+
+A functional block: one hierarchical sheet, by its sheet path of sheet names from the root (/power/; / is the root sheet), the functional units (FU-*) or hardware items (HW-*) it realizes and the requirements allocated to it. A requirement allocated to a block (here or by its appliesTo) is implemented in hardware once the block's sheet has a part.
+
+### Board
+
+A printed circuit board: its root schematic sheet and the XML netlist kicad-cli exports from it (kicad-cli sch export netlist --format kicadxml), the only source of nets. Without a netlist the net checks do not run (electronics.netlist_missing). groundNets count as ground for the power pin check (default GND). The design package fields (ADR-EMG-323): revision (the title block rev of the schematic and the board file), pcb (the .kicad_pcb), project (the .kicad_pro with the net classes; default the schematic's), rules (the generated .kicad_dru of this board, next to the project), bom (the kicad-cli BOM export per variant, {variant} in the path), ambientC (the ambient temperature of the thermal estimate, default 25), the assembly variants and the release package.
+
+### Layout constraint
+
+A layout rule on a net class, with the requirements or decisions it exists for (a constraint without one is electronics.constraint_unreasoned). engkicad rules writes it to the .kicad_dru file of generate.kicadRules as a rule on A.NetName matching the class pattern; bound defaults to min (max for length, skew and via_count). The units are those KiCad 10 rules accept: mm, mil, in, and ps for a length or skew in time; via_count takes none (electronics.constraint_invalid).
+
+### Board mate
+
+Joins a connector of one board to a connector of another: pin a of one carries what the mated pin b of the other carries, by pinMap or pin for pin (electronics.mate_pin_mismatch).
+
+### Net class
+
+A class of nets by a KiCad wildcard pattern over net names (* and ?) and its voltage class.
+
+### Part
+
+A part that matters: its identity (mpn, manufacturer), life cycle, export class, rated supply voltage per pin name and I2C address. The four identity fields are asked by electronics.part_incomplete, so a part can be listed before they are known. The design package fields (ADR-EMG-323): footprint (the KiCad footprint library ID the symbols and the board use), value, alternates (second sources), lifecycleDecision (the accepted decision that keeps an eol or obsolete part, electronics.part_eol), thermal (thetaJA and maxTjC of the thermal estimate) and regulator (dropoutV and quiescentA of a regulator).
+
+### Port
+
+Places a signal of a hardware interface on a connector pin: the connector reference designator, the pin number, the signal (one of the interface's signals) and the net, which must be the signal's net and the net the netlist puts the pin on (electronics.port_net_mismatch).
+
+### Rail
+
+A power rail: its net, nominal voltage and tolerance, the current it delivers and its loads. The loads times 1 + marginPct/100 (default 20) must not exceed maxCurrentA (electronics.rail_overloaded); every power input pin must sit on a rail or ground net (electronics.power_pin_unrailed). supply names the regulator that makes the rail from the rail from; the power tree adds its input current to that rail (ADR-EMG-327), and the dropout and thermal checks read its part. board limits the rail to one board.
+
+### Electronics verification
+
+A verification of a board: kind erc or drc (the evidence is the kicad-cli JSON report; passed without a violation of severity error), netlist (passed when the KiCad checks of the board report no error), simulation, test or inspection (the evidence is a result file of the usual formats). It verifies its requirements like a test does. Kind release is the design package of its board: passed when the release checks report no error (ADR-EMG-324). A simulation with a measure reads the .meas value of that name from its ngspice output and passes within min..max. waivers accept ERC or DRC violations of a type for a reason.

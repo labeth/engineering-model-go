@@ -29,8 +29,12 @@ import (
 // Matrix is the consolidated, machine-readable traceability matrix for one model.
 // ENGMODEL-LINKS: FU-ALLOCATION-TRACE, CTRL-TRACEABILITY-COVERAGE
 type Matrix struct {
-	Model         string         `json:"model"`
-	Requirements  []Row          `json:"requirements"`
+	Model        string `json:"model"`
+	Requirements []Row  `json:"requirements"`
+	// Interfaces has one row per hardware interface of a model with an
+	// electronics document: its hardware (KiCad) and software (code)
+	// implementation (ADR-EMG-310).
+	Interfaces    []InterfaceRow `json:"interfaces,omitempty"`
 	DanglingLinks []DanglingLink `json:"danglingLinks"`
 	Orphans       []string       `json:"orphanRequirements"`
 	Summary       Summary        `json:"summary"`
@@ -160,6 +164,9 @@ type CodeRef struct {
 	Symbol string `json:"symbol"`
 	Path   string `json:"path"`
 	Line   int    `json:"line,omitempty"`
+	// Kind is kicad_sheet or kicad_symbol for a piece of a board (the
+	// hardware implementation, ADR-EMG-310), empty for code.
+	Kind string `json:"kind,omitempty"`
 }
 
 // DanglingLink is a code trace link that resolves to nothing in the model.
@@ -241,9 +248,10 @@ func addMachineIDs(a model.AuthoredArchitecture, add func(string)) {
 	}
 }
 
-// KnownModelIDs is every id the model defines (catalog, authored architecture, and
-// requirements) — the oracle against which an ENGMODEL-LINKS target is resolved.
-// TRLC-LINKS: REQ-EMG-028
+// KnownModelIDs is every id the model defines (catalog, authored architecture,
+// electronics records and requirements) — the oracle against which an
+// ENGMODEL-LINKS target is resolved.
+// TRLC-LINKS: REQ-EMG-028, REQ-EMG-322
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE, FU-MODEL-LOADER
 func KnownModelIDs(bundle model.Bundle, requirements model.RequirementsDocument) map[string]bool {
 	ids := idCollector{}
@@ -261,6 +269,8 @@ func KnownModelIDs(bundle model.Bundle, requirements model.RequirementsDocument)
 	}
 	ids.addAll(a.ControlVerifications, a.POAMItems, a.ThreatScenarios, a.ThreatAssumptions,
 		a.ThreatOutOfScope, a.ThreatMitigations)
+	e := bundle.Electronics.Electronics
+	ids.addAll(e.Boards, e.Blocks, e.Ports, e.Rails, e.NetClasses, e.Constraints, e.Parts, e.Verifications, e.Mates)
 	c := bundle.Catalog.Catalog
 	ids.addAll(c.Systems, c.FunctionalGroups, c.FunctionalUnits, c.ReferencedElements, c.Actors,
 		c.AttackVectors, c.Events, c.States, c.Features, c.Modes, c.Conditions, c.DataTerms,
@@ -807,6 +817,7 @@ func buildTraceMatrixWithIDs(bundle model.Bundle, modelIDs map[string]bool, evid
 		return dangling[i].Target < dangling[j].Target
 	})
 	matrix.DanglingLinks = dangling
+	matrix.Interfaces = interfaceRows(bundle, evidence.Code)
 	for _, row := range matrix.Requirements {
 		matrix.Summary.count(row)
 	}
@@ -881,10 +892,10 @@ func (s rowSources) addCode(it codescan.CodeItem, reqIDs map[string]bool) {
 	if codescan.IsVerificationCodeItem(it) {
 		return
 	}
-	path, line := codescan.SplitSourceLine(it.Source)
+	ref := codeRefOf(it)
 	for _, raw := range it.Implements {
 		if link := strings.TrimSpace(raw); link != "" && reqIDs[link] {
-			s.code[link] = append(s.code[link], CodeRef{Symbol: it.Element, Path: path, Line: line})
+			s.code[link] = append(s.code[link], ref)
 		}
 	}
 }

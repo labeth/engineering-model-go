@@ -110,12 +110,12 @@ func loadBundle(manifestPath string, published bool) (Bundle, error) {
 }
 
 // optionalSlots are the optional documents a bundle decodes when the
-// manifest names them: requirement links, process and method (ADR-EMG-264)
-// and the strategy documents (ADR-EMG-293).
-// TRLC-LINKS: REQ-EMG-053, REQ-EMG-263, REQ-EMG-293
+// manifest names them: electronics (ADR-EMG-310), requirement links, process
+// and method (ADR-EMG-264) and the strategy documents (ADR-EMG-293).
+// TRLC-LINKS: REQ-EMG-053, REQ-EMG-263, REQ-EMG-293, REQ-EMG-310
 func optionalSlots(b *Bundle) []documentSlot {
 	return []documentSlot{
-		{"reqLinks", &b.ReqLinks}, {"process", &b.Process}, {"method", &b.Method},
+		{"electronics", &b.Electronics}, {"reqLinks", &b.ReqLinks}, {"process", &b.Process}, {"method", &b.Method},
 		{"needs", &b.Needs}, {"intelligence", &b.Intelligence}, {"strategy", &b.Strategy},
 		{"measures", &b.Measures}, {"roadmap", &b.Roadmap}, {"capacity", &b.Capacity},
 		{"traceLinks", &b.TraceLinks},

@@ -17,7 +17,7 @@ New here? Start with the [README](../README.md).
 
 ## Diagnostics
 
-The model link, acceptance, code coverage, requirement kind and strategy rules (`validate.RuleDocs`). Severity is
+The model link, acceptance, code coverage, requirement kind, strategy and electronics rules (`validate.RuleDocs`). Severity is
 the tier row (poc, prototype, mvp, product, operational; D deferred, W warning, E error), `core error`
 for a rank-0 code that is an error at every tier and that no POA&M item defers, or the severity the
 rule has at every tier. Warnings do not fail `engdoc`; errors do.
@@ -79,8 +79,9 @@ rule has at every tier. Warnings do not fail `engdoc`; errors do.
 | `controlVerification.risk_control_unlinked` | `…controlVerifications[i].riskRefs[j]` | warning | the verification names a risk whose `relatedControls` omit the verification's `controlRef` (trace both ways) |  |
 | `threat.attack_vector_missing` | `…threatScenarios[i].attackVectorRef` | warning | the scenario names no attack vector while other threat scenarios of the model name theirs |  |
 | `gemara.control_needs_review` | `…controls[i]` | D D D W E | the Gemara evaluation log marks the control Needs Review: no control verification names it (the message names another control's verification when that is its only evidence), or its verifications need review (for example `partial`) and none failed |  |
-| `requirement.kind_unknown` | `requirements[i].kind` | W W W E E | a requirement `kind` that is not `reaction`, `invariant`, `bounded-response`, `liveness` or `relational` (ADR-EMG-275; the fields are documented in [data-model.md](data-model.md)). The seven `requirement.*` kind rows have the tier row W W W E E and are in rollout at `warn` in v0.16: warnings at every tier until v0.17 promotes them or `lifecycle.raise` names them |  |
+| `requirement.kind_unknown` | `requirements[i].kind` | W W W E E | a requirement `kind` that is not `reaction`, `invariant`, `bounded-response`, `liveness`, `relational` or `parametric` (ADR-EMG-275, ADR-EMG-310; the fields are documented in [data-model.md](data-model.md)). The seven `requirement.*` kind rows have the tier row W W W E E and are in rollout at `warn` in v0.16: warnings at every tier until v0.17 promotes them or `lifecycle.raise` names them |  |
 | `requirement.deadline_missing` | `requirements[i]` | W W W E E | a `kind: bounded-response` requirement without `deadline {bound, unit, clock}` |  |
+| `requirement.quantity_missing` | `requirements[i]` | W W W E E | a `kind: parametric` requirement without `quantity {name, min, max, unit}`, or with neither `min` nor `max` (ADR-EMG-310) |  |
 | `requirement.deadline_invalid` | `requirements[i].deadline.bound`, `.unit`, `.clock` | W W W E E | a `deadline` whose `bound` is not a positive number, whose `unit` is not a catalog term, or whose `clock` is not an `Integer` variable of a local machine (`MACHINE-ID.variable`, or the bare name when one machine declares it) |  |
 | `requirement.order_unresolved` | `requirements[i].until`, `requirements[i].after` | W W W E E | an `until` or `after` that names neither a catalog event nor a behavior event |  |
 | `requirement.foreach_unresolved` | `requirements[i].forEach` | W W W E E | a `forEach` that names no catalog term |  |
@@ -98,6 +99,60 @@ rule has at every tier. Warnings do not fail `engdoc`; errors do.
 | `statement.verb_first` | `strategy.<list>[i].statement`, `roadmap.<list>[i].title` | warning, every tier | the statement of a vision, mission, goal or objective, or the title of an initiative, bet, work package or hand-off, whose first word reads as no imperative verb: an article, determiner or pronoun, a number, a gerund, a past form or a plural noun (a heuristic, `validate.VerbFirst`) | start the statement (the title of an initiative, bet, work package or hand-off) with the verb of what is done, read as "child in order to parent" |
 | `coherence.means_end` | `strategy.goals[i].drives[j].to`, `strategy.objectives[i].drives[j].to` | warning, every tier | a goal or objective that drives a record that is not broader on the means-end ladder (vision and mission, then goal, then objective), a reversed pair, or whose statement or title repeats its parent's, a tautology | let each goal or objective drive a broader record (objective to goal, goal to mission or vision) that says something else; swap a reversed pair and merge a tautology |
 | `model.prefix_reserved` | `<document>[ID]` | error, every tier; a warning while in rollout (v0.17) | an ID of any document with a prefix that the prefix registry of the strategy documents gives to the records of another document (`GOAL-` outside `documents.strategy`), or reserves for a planned kind (`NSET-`, `MIS-`, `CRD-`, `CMP-`, `CMO-`, `TEC-`, `OPP-`, `THEME-`, `PRIN-`, `POL-`, `INT-`, `WS-`); `LNK-` belongs to both `traceLinks` and `reqLinks` | rename the ID with a prefix of its own kind; the prefix registry (engmod authoring contract, stableIdentifiers.registry) lists the prefixes the strategy documents own |
+| `electronics.reference_unknown` | `electronics.<list>[i].<field>` | error, every tier | a field of the electronics document that names no record, or a record of a kind the field does not take: a block's `board` (BRD-*), `realizes` (FU-* or HW-*) and `requirements`; a port's `interface` (HWIF-*); a rail's `source` and the `block` of its loads; a constraint's `netClass` and `reasons` (REQ-* or a decision); a part's `i2c.interface`; a verification's `requirements` and `board`. Asked only of a model with `documents.electronics` (ADR-EMG-310) | name a record the model defines, of the kind the field takes |
+| `electronics.port_signal_mismatch` | `electronics.ports[i].signal`, `.net` | error, every tier | a port whose `signal` is not a signal of its interface, or whose `net` is not that signal's `net` | give the port a signal of its interface and that signal's net, or add the signal to the interface |
+| `electronics.signal_without_port` | `authoredArchitecture.hardwareInterfaces[i].signals[j]` | warning, every tier | a signal of an interface that has ports for other signals but none for it | add a port for the signal on the connector, or remove the signal from the interface |
+| `electronics.rail_overloaded` | `electronics.rails[i]` | error, every tier | a rail whose loads, with the margin, exceed its maximum current: sum(`loads[].currentA`) × (1 + `marginPct`/100) > `maxCurrentA`; `marginPct` defaults to 20 | raise the rail's maxCurrentA (a larger regulator), lower the loads or move a load to another rail |
+| `electronics.rail_out_of_requirement` | `requirements[i].quantity` | error, every tier | a `kind: parametric` requirement with `quantity.unit: V` that applies to a rail whose band (`nominalV` ± `tolerancePct`) leaves `quantity.min`..`quantity.max` | tighten the rail's tolerance or change its nominal voltage, or correct the requirement's quantity |
+| `electronics.part_incomplete` | `electronics.parts[i]` | error, every tier | a part without `mpn`, `manufacturer`, `lifecycle` or `exportClass`, or without `footprint` or `value` in a model with a board file | fill in the fields the part lacks: mpn, manufacturer, lifecycle and exportClass, and footprint and value when a board has a board file |
+| `electronics.i2c_address_duplicate` | `electronics.parts[i].i2c.address`, a symbol of the schematic | error, every tier | two parts with one 7-bit I2C address on one interface (model), or two symbols whose parts have one address on one SDA net of the netlist (KiCad) | give each part on the bus its own address (address pins), or move one to another bus |
+| `electronics.constraint_invalid` | `electronics.constraints[i].unit`, `electronics.netClasses[i].pattern` | error, every tier | a layout constraint whose unit does not fit its kind (`via_count` takes none, `length` and `skew` a length or `ps`, every other kind `mm`, `mil` or `in`), or a net class pattern with a quote, backslash or newline, which a KiCad rule condition cannot hold | use a unit the constraint kind takes (mm, mil or in; ps only for length and skew; none for via_count) and a net class pattern without quotes or backslashes |
+| `electronics.kicad_unreadable` | the KiCad file | error, every tier | a schematic sheet or netlist that cannot be read: missing, not a regular file, a symlink or behind a symlinked folder, outside the model folder, larger than 8 MiB, more than 512 sheet files or 32 levels, a sheet cycle, unbalanced s-expressions, more than 256 nested lists or 4 Mi nodes, or XML that does not parse | keep the KiCad file a regular file inside the model folder, within the size limit, and let KiCad save it again |
+| `electronics.netlist_missing` | `electronics.boards[i].netlist` | warning, every tier | a board without a netlist: the port, interface net, power pin, supply voltage and I2C bus checks need the connectivity of the XML netlist and do not run | export the netlist (kicad-cli sch export netlist --format kicadxml -o <board>.net.xml <root>.kicad_sch) and name it in the board's netlist |
+| `electronics.netlist_stale` | `electronics.boards[i].netlist` | error, every tier | a netlist whose component references are not the schematic's | export the netlist again from the current schematic |
+| `electronics.sheet_orphan` | a sheet of the schematic | error, every tier | a sheet below the root with no `EM_BLOCK`, no block that names it and no parent sheet below the root with an `EM_BLOCK` | set the EM_BLOCK property of the sheet to its block |
+| `electronics.block_marker_missing` | a sheet of the schematic | error, every tier | a sheet below the root that a block names in `sheet` but that has no `EM_BLOCK` of its own or from a parent sheet below the root: the schematic must carry the link | set the EM_BLOCK property of the sheet to the block that names it |
+| `electronics.symbol_orphan` | a symbol of the schematic | error, every tier | a symbol that is in no block: no `EM_BLOCK` of its own and its sheet is in none. Power symbols (reference starting with `#`) are left out | place the symbol on a sheet of a block, or set its EM_BLOCK property |
+| `electronics.link_unknown` | a sheet or symbol of the schematic | error, every tier | an `EM_BLOCK`, `EM_IF`, `EM_REQ` or `EM_PART` value that names no BLK-*, HWIF-*, REQ-* or PART-* record of the model | name a record the model defines: EM_BLOCK a BLK-*, EM_IF a HWIF-*, EM_REQ a REQ-*, EM_PART a PART-* |
+| `electronics.block_sheet_mismatch` | a sheet, `electronics.blocks[i].sheet` | error, every tier | a sheet whose `EM_BLOCK` names a block of another sheet, or a block whose `sheet` the schematic of its board does not have | make the block's sheet the sheet path that carries its EM_BLOCK |
+| `electronics.port_net_mismatch` | `electronics.ports[i]` | error, every tier | a port whose connector pin is on another net in the netlist (swapped or misrouted pins), or whose connector or pin the netlist does not have | wire the connector pin to the port's net, or correct the port's pin or net in the model |
+| `electronics.interface_net_unconnected` | a symbol of the schematic, `electronics.boards[i]` | error, every tier | a symbol with `EM_IF` that has no pin on any signal net of the interface, or a signal net of an interface that no symbol with its `EM_IF` has a pin on; a pull-up or a test point on one signal may carry `EM_IF` | connect a part with the EM_IF to each signal net of the interface, or correct the EM_IF |
+| `electronics.power_pin_unrailed` | a symbol of the schematic | error, every tier | a `power_in` pin on a net that is no rail of the model and no ground net of the board (`groundNets`, default `GND`) | connect the power input to a rail of the model, or model the rail (or list the net in the board's groundNets) |
+| `electronics.supply_voltage_out_of_range` | a symbol of the schematic | error, every tier | a supply pin of a symbol's part (`EM_PART`, `supplyPins` by pin name) on a rail whose band leaves `minV`..`maxV` | supply the pin from a rail within the part's rated voltage, or correct the rating |
+| `electronics.part_mismatch` | a symbol of the schematic | error, every tier | a symbol whose `MPN` is not the `mpn` of its `EM_PART` | make the symbol's MPN the part's mpn, or link the symbol to the right part |
+| `electronics.symbol_part_incomplete` | a symbol of the schematic | warning, every tier | a symbol with an `MPN` but no `Manufacturer` | add the Manufacturer property next to the MPN |
+| `electronics.generated_stale` | `electronics.generate.kicadRules`, `.rustConstants`, `.c`, `.go`, `.ts`, `.py`, `.sv`, `electronics.boards[i].rules` | error, every tier | a generated file (the KiCad custom rules, of the document or of a board, or the constants of the hardware interfaces in Rust, C, Go, TypeScript, Python or SystemVerilog) that differs from what the model generates | regenerate the file with the subcommand its ENGMODEL-GENERATED marker names: engkicad rules, rust, c, go, ts, py or sv |
+| `electronics.generated_marker_foreign` | a source file | error, every tier | a file with an `ENGMODEL-GENERATED:` marker in its first ten lines that is no generated file of the electronics document, or whose marker names another `engkicad` subcommand than the one that writes it. A generated file is the contract of its interfaces, never their implementation, so a hand-written file must not claim to be one. Reported by the trace | remove the ENGMODEL-GENERATED marker from a hand-written file (link it with ENGMODEL-LINKS instead), or regenerate the file with the engkicad subcommand that writes it |
+| `electronics.footprint_missing` | a symbol of the schematic | error, every tier | a fitted symbol on the board (not DNP, not a power symbol, not `on_board no`) with no `Footprint` property, or with no footprint of its reference on the board file (`boards[i].pcb`) | set the symbol's Footprint property, place its footprint on the board (Update PCB from Schematic), or mark the symbol DNP or not on board |
+| `electronics.footprint_extra` | a footprint of the board file | error, every tier | a footprint whose reference no symbol has and that is not board-only (`board_only`): a mounting hole or logo carries the attribute | delete the footprint from the board, add its symbol to the schematic, or mark it board-only (Footprint Properties > Not in schematic) |
+| `electronics.footprint_mismatch` | a symbol, a footprint | error, every tier | a symbol whose `Footprint` is not the `footprint` of its `EM_PART`, or a footprint on the board whose library ID is not its symbol's `Footprint` | make the symbol's Footprint the part's footprint and update the board from the schematic, or correct the part's footprint |
+| `electronics.pcb_net_mismatch` | a footprint of the board file | error, every tier | a footprint whose pad is on another net than the netlist puts its pin on, or that lacks the pad: the board was not updated from the schematic | update the board from the schematic (Tools > Update PCB from Schematic) and route the changed nets |
+| `electronics.pcb_stackup_mismatch` | `electronics.boards[i].pcb` | error, every tier | a board file whose copper layer count is not the board's `layers`, or that has no outline on Edge.Cuts | make the board's copper layer count the model's layers (Board Setup > Physical Stackup) and draw the outline on Edge.Cuts |
+| `electronics.drc_report_missing` | `electronics.boards[i].pcb`, a drc verification | W W W E E | a board with a board file but no drc verification with a readable kicad-cli JSON report as its evidence. Tier row WWWEE | run kicad-cli pcb drc --format json --schematic-parity --severity-all -o <report> <board>.kicad_pcb and name the report as the evidence of a drc verification of the board |
+| `electronics.drc_violation` | the DRC report | W W W E E | a DRC item of severity error in `violations` (clearance, track width, hole, courtyard, silkscreen and the others KiCad checks) that no waiver of the drc verification accepts. A waiver accepts the items of its `type` whose text holds `match`. Tier row WWWEE | fix the violation in the layout and run DRC again, or accept it with a waiver (type, match, reason) on the drc verification |
+| `electronics.drc_unrouted` | the DRC report | W W W E E | an `unconnected_items` entry of severity error (an unrouted connection) without a waiver. Tier row WWWEE | route the connection and run DRC again |
+| `electronics.drc_parity` | the DRC report | W W W E E | a `schematic_parity` entry of severity error (a footprint or net the schematic and the board disagree on; DRC run with `--schematic-parity`) without a waiver. Tier row WWWEE | update the board from the schematic so footprints and nets match, then run DRC again |
+| `electronics.drc_warning` | the DRC report | warning, every tier | a DRC item of severity warning without a waiver; KiCad's ignored items are not reported | fix the warning, or accept it with a waiver on the drc verification |
+| `electronics.netclass_drift` | the project file (`.kicad_pro`) | error, every tier | a net class of an NC record that the project lacks, whose patterns are not the record's one `pattern`, a project class (other than Default) no NC names, or a class default (`track_width`, `clearance`, `diff_pair_gap`, in mm) below a min or opt constraint of the class. Read for a board with `pcb` or `project` | make the net classes of the .kicad_pro the NC records: one class per NC with its ID as the name, its pattern as the only assignment, and defaults at or above the constraints |
+| `electronics.bom_incomplete` | a BOM export (`electronics.boards[i].bom`) | W W W E E | a variant whose kicad-cli BOM export cannot be read, or a fitted reference in it without MPN or Manufacturer. Tier row WWWEE | export the BOM of each variant (kicad-cli sch export bom) to the board's bom path, and give each fitted symbol MPN and Manufacturer |
+| `electronics.bom_inconsistent` | a BOM export | W W W E E | one MPN with several values or footprints among the fitted references. Tier row WWWEE | give every symbol of one MPN the same Value and Footprint, or correct the MPN |
+| `electronics.variant_mismatch` | `electronics.boards[i].variants`, a BOM export | error, every tier | variants without exactly one default or with a repeated name; a DNP or substituted reference the schematic lacks; a BOM export that fits a reference the variant does not fit, does not list it, marks a fitted one DNP, or has a substituted reference without the part's MPN and footprint | make the KiCad design variant the model's (DNP references, substituted parts) and export its BOM again; keep one default variant with unique names |
+| `electronics.revision_mismatch` | the title block, the release manifest | error, every tier | a schematic root sheet or board file whose title block `rev` is not the board's `revision`, or a release manifest of another revision | set the title block revision of the schematic and the board file to the board's revision, and release again after a revision change |
+| `electronics.release_incomplete` | `electronics.boards[i].release` | error, every tier | a released board (`release.status: released`) without a readable `manifest.json` of format engkicad-release/1 of the board, or whose manifest lacks a required output (the BOM and positions per variant) | run engkicad release for the board, with the outputs the release lists |
+| `electronics.release_stale` | `electronics.boards[i].release` | error, every tier | a released board whose package file is missing or differs from its sha256 in the manifest, or whose source (sheet files, board file, project file, rules) differs from its hash or is not listed: the outputs are older than the sources | run engkicad release again from the current sources, or restore the released files; a new revision is a new release |
+| `electronics.release_unclean` | `electronics.boards[i].release` | error, every tier | a released board whose ERC or DRC verification is missing or not pass, waived violations excepted | make ERC and DRC pass, or accept each remaining violation with a waiver and a reason, before releasing |
+| `electronics.pullup_missing` | a hardware interface, the netlist | W W W E E | an open-drain net (an I2C SDA or SCL, or a signal with `openDrain: true`) that a board has and that no board pulls up with a fitted two-pin R from the net to a rail; or a net with open-collector pins of two parts and no pull-up on the board. Tier row WWWEE | add a pull-up resistor from the open-drain net to a rail on a board that has the net |
+| `electronics.decoupling_missing` | a symbol of the schematic | W W W E E | a fitted IC (reference U or IC) whose `power_in` pin on a rail has no fitted two-pin C from that net to a ground net on the IC's sheet. Tier row WWWEE | place a capacitor from the supply net to ground on the IC's sheet |
+| `electronics.connector_pin_unmapped` | a connector symbol | W W W W W | a fitted connector (reference J, P or CN) with a port on the board that has a used pin (not on an unconnected-* net, a rail or ground) without a port. Tier row WWWWW | add a port for the pin to its interface, or leave the pin unconnected |
+| `electronics.constraint_unreasoned` | `electronics.constraints[i].reasons` | error, every tier | a layout constraint with no requirement or decision in `reasons`; each constraint is a trace item of kind kicad_rule at its rule | name the requirements or decisions the constraint exists for in its reasons |
+| `electronics.part_eol` | `electronics.parts[i].lifecycle` | W W W E E | a part with lifecycle `eol` or `obsolete` without a `lifecycleDecision` that names an accepted decision. Tier row WWWEE | replace the part (an alternate of the same footprint), or record an accepted decision that keeps it and name it in lifecycleDecision |
+| `electronics.mate_pin_mismatch` | `electronics.mates[i]` | error, every tier | a mate pin whose ports on the two boards carry different signals, or a port of the mate's interface on one end that has no mated port on the other (a pin swap across a cable or board-to-board connector) | make each pin of the mate carry the same interface signal on both boards: correct the ports, the pinMap or the wiring |
+| `electronics.power_tree_invalid` | `electronics.rails[i].supply` | error, every tier | a rail supply that draws from no rail of its board or from itself through a loop of supplies | make each supply draw from an existing rail of its board, with no loop |
+| `electronics.regulator_dropout` | `electronics.rails[i].supply` | W W E E E | an LDO whose lowest input (input band low) less the nominal output is below the part's `regulator.dropoutV`. Tier row WWEEE | raise the input rail, choose a regulator with a lower dropout, or lower the output |
+| `electronics.regulator_thermal` | `electronics.rails[i].supply` | W W E E E | a regulator whose junction temperature Ta + P·thetaJA exceeds the part's `thermal.maxTjC`: P = (Vin − Vout)·I + Vin·Iq for an LDO and Pout·(1/η − 1) for a switching supply, I the rail's demand with margin through the power tree, Ta the board's `ambientC` (default 25). Tier row WWEEE | lower the dissipation (a switching regulator, a lower input voltage or less load) or improve thetaJA (copper area, a larger package) |
+| `architecture.interface_one_sided` | `authoredArchitecture.hardwareInterfaces[i]` | W W W E E | in a model with `documents.electronics`, a hardware interface that only one side implements: a port or a symbol with `EM_IF` and no code with `ENGMODEL-LINKS` to it or to its `softwareInterfaceRef`, or such code and nothing on a board. A file the engine generates (`ENGMODEL-GENERATED`) is the interface's contract and does not count as code. Reported by the trace | implement the interface on both sides: link the driver code with // ENGMODEL-LINKS: HWIF-..., or put a port or a symbol with EM_IF on the board; an interface that one side does not need is removed or split |
+| `architecture.interface_data_unlinked` | `authoredArchitecture.hardwareInterfaces[i].dataObjects` | W W W E E | a data object a hardware interface carries that no hand-written code of a unit on the interface (a unit whose code links the interface) links with `ENGMODEL-LINKS`; generated files and tests do not count. Reported by the trace. Tier row WWWEE | mark the type or function that produces or consumes the data object with // ENGMODEL-LINKS: DATA-..., in a unit whose code links the interface; or remove the data object from the interface's dataObjects |
+| `architecture.interface_data_undeclared` | a code item | W W W E E | hand-written code that links a hardware interface and a data object of the model the interface does not carry in `dataObjects`. Reported by the trace. Tier row WWWEE | add the data object to the interface's dataObjects, or drop the DATA- link from the code that links the interface |
 
 Core codes (rank 0; a trailing `*` matches a code prefix): `model.duplicate_id`, `model.broken_reference`, `model.invalid_*`, `model.missing_*`, `code.dangling_*`, `composition.cycle`, `composition.lock_*`, `link.version_mismatch`, `link.broken`, `link.parent_unknown`, `link.parent_missing`, `link.child_unpublished`, `link.review_unrecorded`, `link.invalid_status`, `contract.realizer_unpublished`, `requirement.realizes_unknown`, `risk.acceptance_unrecorded`, `acceptance.actor_not_person`, `lifecycle.invalid_tier`, `lifecycle.invalid_bundle`, `lifecycle.tier_decision_mismatch`, `lifecycle.requirement_links_conflict`, `lifecycle.poam_defers_core`, `lifecycle.missing`, `lifecycle.bundles_missing`, `lifecycle.tier_decision_missing`, `model.requirement_links_missing`, `model.unsupported_schema_version`, `model.id_missing`, `lint.mode_missing`, `lint.mode_invalid`, `lint.mode_guided_at_tier`, `health.block_missing`, `aviation.ai_actor_as_credit`, `aviation.authority_state_unevidenced`, `composition.dependency_tier_unknown`.
 
@@ -136,6 +191,9 @@ safety bundle. The rules of the tier, the bundles and the POA&M deferred set are
 | Code | poc | prototype | mvp | product | operational |
 |---|---|---|---|---|---|
 | `architecture.dependency_without_interface` | W | W | W | E | E |
+| `architecture.interface_data_undeclared` | W | W | W | E | E |
+| `architecture.interface_data_unlinked` | W | W | W | E | E |
+| `architecture.interface_one_sided` | W | W | W | E | E |
 | `architecture.interface_without_data` | W | W | W | E | E |
 | `aviation.derived.incomplete_safety_feedback` | D | D | E | E | E |
 | `aviation.lifecycle.missing_category` | D | D | E | E | E |
@@ -173,6 +231,18 @@ safety bundle. The rules of the tier, the bundles and the POA&M deferred set are
 | `code.unit_unlinked` | D | D | W | E | E |
 | `composition.dependency_below_tier` | D | D | W | E | E |
 | `contract.unrealized` | D | D | W | W | E |
+| `electronics.bom_incomplete` | W | W | W | E | E |
+| `electronics.bom_inconsistent` | W | W | W | E | E |
+| `electronics.connector_pin_unmapped` | W | W | W | W | W |
+| `electronics.decoupling_missing` | W | W | W | E | E |
+| `electronics.drc_parity` | W | W | W | E | E |
+| `electronics.drc_report_missing` | W | W | W | E | E |
+| `electronics.drc_unrouted` | W | W | W | E | E |
+| `electronics.drc_violation` | W | W | W | E | E |
+| `electronics.part_eol` | W | W | W | E | E |
+| `electronics.pullup_missing` | W | W | W | E | E |
+| `electronics.regulator_dropout` | W | W | E | E | E |
+| `electronics.regulator_thermal` | W | W | E | E | E |
 | `gemara.control_needs_review` | D | D | D | W | E |
 | `health.baseline_stale` | W | W | W | E | E |
 | `health.brain_method` | W | W | W | E | E |
@@ -217,6 +287,7 @@ safety bundle. The rules of the tier, the bundles and the POA&M deferred set are
 | `requirement.no_parent` | D | D | E | E | E |
 | `requirement.order_unresolved` | W | W | W | E | E |
 | `requirement.orphan` | D | D | W | E | E |
+| `requirement.quantity_missing` | W | W | W | E | E |
 | `requirement.relational_evidence_missing` | W | W | W | E | E |
 | `requirement.unsatisfied` | D | D | E | E | E |
 | `threat.verification_missing` | D | D | W | E | E |
@@ -228,6 +299,9 @@ safety bundle. The rules of the tier, the bundles and the POA&M deferred set are
 Notes:
 
 - `architecture.dependency_without_interface`: an architectural dependency (depends_on, calls, publishes, subscribes, reads, writes, streams, implements or interacts_with between functional units, actors, referenced elements, composed alias::ID elements or hardware items) that names no interface: neither end is an interface (a local one needs an owner), and two hardware items are joined by no hardware interface; self dependencies, containment and relationships to data objects or deployment targets are not asked (ADR-EMG-085)
+- `architecture.interface_data_undeclared`: hand-written code that links a hardware interface and a data object the interface does not carry (ADR-EMG-328)
+- `architecture.interface_data_unlinked`: a data object a hardware interface carries (dataObjects) that no hand-written code of a unit on the interface links with ENGMODEL-LINKS (ADR-EMG-328)
+- `architecture.interface_one_sided`: a hardware interface of a model with an electronics document that only one side implements: a port or a symbol with EM_IF and no code with ENGMODEL-LINKS to it, or the reverse (ADR-EMG-310)
 - `architecture.interface_without_data`: a local software interface that no flow step names in interfaceRef together with a data object in dataRefs, dataIn or dataOut (a composed alias::IF-* interface is checked in its own model; ADR-EMG-086)
 - `aviation.derived.incomplete_safety_feedback`: load-fatal without lifecycle
 - `aviation.lifecycle.missing_category`: load-fatal without lifecycle
@@ -261,6 +335,18 @@ Notes:
 - `code.transition_unlinked`: a transition of a machine owned by a local functional unit that no scanned non-test source names in ENGMODEL-LINKS
 - `code.unit_unlinked`: a functional unit that no scanned non-test source names in ENGMODEL-OWNER-UNIT or ENGMODEL-LINKS (only with scanned source; an element in codeCoverage.exempt excepted)
 - `composition.dependency_below_tier`: unless a risk with recorded acceptance names the dependency alias in dependencies (or the composing subsystem in appliesTo)
+- `electronics.bom_incomplete`: a variant whose kicad-cli BOM export cannot be read, or a fitted reference in it without MPN or Manufacturer (ADR-EMG-323)
+- `electronics.bom_inconsistent`: one MPN with several values or footprints among the fitted references (ADR-EMG-323)
+- `electronics.connector_pin_unmapped`: a fitted connector (reference J, P or CN) with a port on the board that has a used pin (not on an unconnected-* net, a rail or ground) without a port (ADR-EMG-323)
+- `electronics.decoupling_missing`: a fitted IC (reference U or IC) whose `power_in` pin on a rail has no fitted two-pin C from that net to a ground net on the IC's sheet (ADR-EMG-323)
+- `electronics.drc_parity`: a `schematic_parity` entry of severity error (a footprint or net the schematic and the board disagree on; DRC run with `--schematic-parity`) without a waiver (ADR-EMG-323)
+- `electronics.drc_report_missing`: a board with a board file but no drc verification with a readable kicad-cli JSON report as its evidence (ADR-EMG-323)
+- `electronics.drc_unrouted`: an `unconnected_items` entry of severity error (an unrouted connection) without a waiver (ADR-EMG-323)
+- `electronics.drc_violation`: a DRC item of severity error in `violations` (clearance, track width, hole, courtyard, silkscreen and the others KiCad checks) that no waiver of the drc verification accepts. A waiver accepts the items of its `type` whose text holds `match` (ADR-EMG-323)
+- `electronics.part_eol`: a part with lifecycle `eol` or `obsolete` without a `lifecycleDecision` that names an accepted decision (ADR-EMG-323)
+- `electronics.pullup_missing`: an open-drain net (an I2C SDA or SCL, or a signal with `openDrain: true`) that a board has and that no board pulls up with a fitted two-pin R from the net to a rail; or a net with open-collector pins of two parts and no pull-up on the board (ADR-EMG-323)
+- `electronics.regulator_dropout`: an LDO whose lowest input (input band low) less the nominal output is below the part's `regulator.dropoutV` (ADR-EMG-323)
+- `electronics.regulator_thermal`: a regulator whose junction temperature Ta + P·thetaJA exceeds the part's `thermal.maxTjC`: P = (Vin − Vout)·I + Vin·Iq for an LDO and Pout·(1/η − 1) for a switching supply, I the rail's demand with margin through the power tree, Ta the board's `ambientC` (default 25) (ADR-EMG-323)
 - `gemara.control_needs_review`: the Gemara evaluation log marks the control Needs Review
 - `health.baseline_stale`: a health baseline entry that matches no finding, so it can be removed (only with a health baseline)
 - `health.brain_method`: code health debt (only with a health block); a warning up to mvp, an error at product and operational (from mvp with the safety bundle), an error at any tier with lifecycle.raise: [health.*]
@@ -284,9 +370,10 @@ Notes:
 - `requirement.deadline_missing`: a bounded-response requirement without deadline (ADR-EMG-275)
 - `requirement.foreach_unresolved`: a requirement forEach that names no catalog term (ADR-EMG-275)
 - `requirement.kind_mismatch_hint`: a requirement without kind whose text says always, never, shall not, eventually or within; an explicit kind, reaction included, answers it (ADR-EMG-275)
-- `requirement.kind_unknown`: a requirement kind that is not reaction, invariant, bounded-response, liveness or relational (ADR-EMG-275)
+- `requirement.kind_unknown`: a requirement kind that is not reaction, invariant, bounded-response, liveness, relational or parametric (ADR-EMG-275, ADR-EMG-310)
 - `requirement.no_parent`: an error at every tier with requirementLinks: strict; strict from mvp
 - `requirement.order_unresolved`: a requirement until or after that names no catalog or behavior event (ADR-EMG-275)
+- `requirement.quantity_missing`: a parametric requirement without quantity (ADR-EMG-310)
 - `requirement.relational_evidence_missing`: a relational requirement without evidence (test, translation-validation or analysis; ADR-EMG-275)
 - `requirement.unsatisfied`: an error at every tier with requirementLinks: strict; strict from mvp
 - `verification.failed`: a linked test result failed
@@ -337,6 +424,7 @@ Each command of `cmd/` with the text it prints for `-h`. Run one with `go run ./
 - [enggemara](#enggemara)
 - [enghealth](#enghealth)
 - [engkani](#engkani)
+- [engkicad](#engkicad)
 - [englobster](#englobster)
 - [engmcp](#engmcp)
 - [engnaf](#engnaf)
@@ -768,6 +856,154 @@ flags:
     	path to the engmod.yml manifest; the record is written next to it
   -results string
     	run record to update; defaults to generated/kani/results.json next to the model
+````
+
+### engkicad
+
+````text
+usage: engkicad <command> --model <engmod.yml> [flags]
+
+engkicad checks a KiCad design against the electronics document of the model
+(documents.electronics): every sheet and symbol in a block, the EM_BLOCK,
+EM_IF, EM_REQ and EM_PART properties resolving, the connector pins of the
+interface ports on their nets, the rail budgets, the power inputs on rails,
+the supply voltages within the part ratings, unique I2C addresses per bus and
+complete parts. It reads the .kicad_sch files directly and the nets from the
+XML netlist of each board:
+
+  kicad-cli sch export netlist --format kicadxml -o hw/board.net.xml hw/board.kicad_sch
+  engkicad check --model engmod.yml
+  engkicad rules --model engmod.yml          # writes electronics.generate.kicadRules
+  engkicad rust --model engmod.yml --check   # fails when the Rust constants drift
+  engkicad c --model engmod.yml              # the C header; go, ts, py and sv alike
+
+commands:
+  bom      write the normalized BOM (engkicad-bom/1, JSON and CSV) of each variant of a board
+  c        write the C header (C99 and C++) of the hardware interfaces (electronics.generate.c)
+  check    check the KiCad sources of the boards against the model
+  go       write the Go package of the hardware interfaces (electronics.generate.go)
+  py       write the Python module of the hardware interfaces (electronics.generate.py)
+  release  run the kicad-cli exports of a board into its release folder and write manifest.json
+  rules    write the .kicad_dru of the layout constraints (electronics.generate.kicadRules and each board's rules)
+  rust     write the Rust constants of the hardware interfaces (electronics.generate.rustConstants)
+  sv       write the SystemVerilog packages of the hardware interfaces (electronics.generate.sv)
+  ts       write the TypeScript module of the hardware interfaces (electronics.generate.ts)
+
+run engkicad <command> -h for the flags of a command
+````
+
+#### engkicad bom
+
+````text
+Usage of bom:
+  -board string
+    	the board ID (BRD-*)
+  -commit string
+    	release: the commit of the sources, recorded in the manifest
+  -kicad-cli string
+    	release: the kicad-cli program, or a wrapper that runs it (no shell) (default "kicad-cli")
+  -model string
+    	path to engmod.yml manifest
+  -out string
+    	model-relative output folder (bom: the folder of the BOM exports; release: the board's release.dir)
+engkicad: --board is required
+````
+
+#### engkicad c
+
+````text
+Usage of c:
+  -check
+    	write nothing; exit 1 when a file differs from what the model generates
+  -model string
+    	path to engmod.yml manifest
+````
+
+#### engkicad check
+
+````text
+Usage of check:
+  -format string
+    	output format: text or json (default "text")
+  -model string
+    	path to engmod.yml manifest
+````
+
+#### engkicad go
+
+````text
+Usage of go:
+  -check
+    	write nothing; exit 1 when a file differs from what the model generates
+  -model string
+    	path to engmod.yml manifest
+````
+
+#### engkicad py
+
+````text
+Usage of py:
+  -check
+    	write nothing; exit 1 when a file differs from what the model generates
+  -model string
+    	path to engmod.yml manifest
+````
+
+#### engkicad release
+
+````text
+Usage of release:
+  -board string
+    	the board ID (BRD-*)
+  -commit string
+    	release: the commit of the sources, recorded in the manifest
+  -kicad-cli string
+    	release: the kicad-cli program, or a wrapper that runs it (no shell) (default "kicad-cli")
+  -model string
+    	path to engmod.yml manifest
+  -out string
+    	model-relative output folder (bom: the folder of the BOM exports; release: the board's release.dir)
+engkicad: --board is required
+````
+
+#### engkicad rules
+
+````text
+Usage of rules:
+  -check
+    	write nothing; exit 1 when a file differs from what the model generates
+  -model string
+    	path to engmod.yml manifest
+````
+
+#### engkicad rust
+
+````text
+Usage of rust:
+  -check
+    	write nothing; exit 1 when a file differs from what the model generates
+  -model string
+    	path to engmod.yml manifest
+````
+
+#### engkicad sv
+
+````text
+Usage of sv:
+  -check
+    	write nothing; exit 1 when a file differs from what the model generates
+  -model string
+    	path to engmod.yml manifest
+````
+
+#### engkicad ts
+
+````text
+Usage of ts:
+  -check
+    	write nothing; exit 1 when a file differs from what the model generates
+  -model string
+    	path to engmod.yml manifest
 ````
 
 ### englobster

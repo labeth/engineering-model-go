@@ -4,6 +4,8 @@ package validate
 import (
 	"fmt"
 	"strings"
+
+	"github.com/labeth/engineering-model-go/internal/model"
 )
 
 // registerIDs registers every authored id in a fixed order, so a duplicate id
@@ -23,6 +25,46 @@ func (v *bundleValidator) registerIDs() {
 	v.registerEventsAndFlows()
 	v.registerThreatIDs()
 	v.registerComplianceAndViewIDs()
+	v.registerElectronics()
+}
+
+// registerElectronics registers the records of the electronics document
+// (ADR-EMG-310), so a duplicate ID is model.duplicate_id and a requirement
+// may apply to a block, rail, part or board.
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE, FU-ELECTRONICS-CHECKS
+// TRLC-LINKS: REQ-EMG-310, REQ-EMG-313
+func (v *bundleValidator) registerElectronics() {
+	e := v.b.Electronics.Electronics
+	lists := []struct {
+		kind, path string
+		ids        []string
+	}{
+		{"board", "electronics.boards", idsOf(e.Boards, func(x model.Board) string { return x.ID })},
+		{"block", "electronics.blocks", idsOf(e.Blocks, func(x model.Block) string { return x.ID })},
+		{"port", "electronics.ports", idsOf(e.Ports, func(x model.Port) string { return x.ID })},
+		{"rail", "electronics.rails", idsOf(e.Rails, func(x model.Rail) string { return x.ID })},
+		{"net_class", "electronics.netClasses", idsOf(e.NetClasses, func(x model.NetClass) string { return x.ID })},
+		{"layout_constraint", "electronics.constraints", idsOf(e.Constraints, func(x model.LayoutConstraint) string { return x.ID })},
+		{"part", "electronics.parts", idsOf(e.Parts, func(x model.Part) string { return x.ID })},
+		{"electronics_verification", "electronics.verifications", idsOf(e.Verifications, func(x model.ElectronicsVerification) string { return x.ID })},
+		{"board_mate", "electronics.mates", idsOf(e.Mates, func(x model.BoardMate) string { return x.ID })},
+	}
+	for _, list := range lists {
+		for i, id := range list.ids {
+			v.register(idKind{list.kind, nil}, id, indexedPath(list.path, i))
+		}
+	}
+}
+
+// idsOf is the ID of each record of a list.
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+// TRLC-LINKS: REQ-EMG-310
+func idsOf[T any](records []T, id func(T) string) []string {
+	out := make([]string, 0, len(records))
+	for _, r := range records {
+		out = append(out, id(r))
+	}
+	return out
 }
 
 // registerDecisionsRequirementsGroups registers decisions, requirements and functional groups.

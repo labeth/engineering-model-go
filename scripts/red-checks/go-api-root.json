@@ -656,7 +656,7 @@
   ]
  },
  {
-  "file": "internal/trace/trace_matrix.go",
+  "file": "internal/trace/interfaces.go",
   "find": "CodeRef{Symbol: it.Element, Path: path, Line: line}",
   "replace": "CodeRef{Symbol: it.Element, Path: path, Line: line * 0}",
   "req": [
@@ -697,8 +697,8 @@
  },
  {
   "file": "internal/trace/trace_matrix.go",
-  "find": "if codescan.IsVerificationCodeItem(it) {\n\t\treturn\n\t}\n\tpath, line := codescan.SplitSourceLine(it.Source)",
-  "replace": "if false {\n\t\treturn\n\t}\n\tpath, line := codescan.SplitSourceLine(it.Source)",
+  "find": "if codescan.IsVerificationCodeItem(it) {\n\t\treturn\n\t}\n\tref := codeRefOf(it)",
+  "replace": "if false {\n\t\treturn\n\t}\n\tref := codeRefOf(it)",
   "req": [
    "REQ-EMG-198"
   ]

@@ -3301,3 +3301,260 @@ decisions:
   consequences:
   - 'Until the owner accepts it, engmod.yml keeps health.policyDecision at DEC-HEALTH-STRATEGY-API-2026-12-09 and enghealth check against the base reports health.policy_weakened for the larger deferred set; once accepted, health.policyDecision names this decision, which records it.'
   - 'Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; the item then matches nothing and is lifecycle.poam_defers_unused, so it is removed with the review.'
+- id: ADR-EMG-310
+  title: Electronics is an optional document of the engine core, checked against the KiCad schematic and its netlist
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-11"
+    statement: 'Accepted by the repository owner, verbatim: "yes accept both", in answer to the supervising agent''s question "Do you accept ADR-EMG-310 and DEC-HEALTH-ELECTRONICS-2026-12-11 for the engine''s electronics support?". Recorded by the supervising agent.'
+    role: owner
+    independence: author
+  date: 2026-12-11
+  context: |-
+    A board designed in KiCad had none of the checks code has in the engine: nothing said which functional unit a sheet
+    realizes, whether the pins of a connector carry the signals of the interface the firmware drives, whether a rail can feed
+    its loads, whether a part is rated for its supply or whether two parts share an I2C address. The engine already models
+    hardware items and hardware interfaces (HWIF-*), allocates requirements, traces code by markers and reports diagnostics by
+    tier. KiCad 10 writes its schematic as s-expressions and exports an XML netlist with the connectivity, pin names and pin
+    types (kicad-cli sch export netlist --format kicadxml), and accepts custom design rules in a .kicad_dru file. The owner
+    asked for electronics in the engine. Recommended by the implementing agent; accepted by the owner on 2026-12-11.
+  decision: |-
+    documents.electronics is an optional document of every module with boards (BRD-), blocks (BLK-) that own sheets, ports
+    (PORT-) that put an interface signal on a connector pin, rails (RAIL-) with a load budget, net classes (NC-), layout
+    constraints (CON-) with their reasons, parts (PART-) with their identity, supply ratings and I2C address, verifications
+    (VER-, shared with the control verifications; erc, drc, netlist, simulation, test, inspection) and the generated files.
+    The hardware interface gains speedHz and signals (name, net); the requirement gains kind parametric with a quantity
+    (name, unit, min, max). The family is in the engine core: internal/kicad reads the files, internal/electronics checks
+    them, validate holds the model rules, and the trace and the code inference show the result. KiCad properties on sheets
+    and symbols link the design to the model: EM_BLOCK (required on every sheet below the root, inherited by nested sheets),
+    EM_IF, EM_REQ, EM_PART, MPN and Manufacturer. Connectivity comes from the XML netlist only, never from the raw schematic
+    wires; without a netlist the net checks do not run and the engine says so (a warning), and a netlist whose references
+    are not the schematic's is stale. The readers are bounded: files inside the model folder, no symlinks, 8 MiB per file,
+    512 sheet files, 32 levels, 256 nested lists, 4 Mi nodes. Every finding is a diagnostic with an electronics.* code and
+    a remedy; they fire only on the opt-in document, so none needs a rollout. A rail budget passes when
+    sum(loads) x (1 + margin) <= max, margin 20 % by default; ground nets default to GND. Blocks become hardware trace items
+    (kicad_sheet) that implement the requirements allocated to them, symbols with markers kicad_symbol items, and the
+    verifications join the verification checks. The trace matrix gains one row per hardware interface with its hardware and
+    its software only for a model with the document, so no existing output changes; architecture.interface_one_sided
+    reports an interface that only one side implements (tier row WWWEE). engkicad rules writes the .kicad_dru (mm, mil, in
+    and ps only, because KiCad rejects a whole rules file with another unit) and engkicad rust the Rust constants, one per
+    port by port ID with documented fields; both are checked for drift.
+  consequences:
+  - 'Breaking for Go consumers: the Bundle has the electronics document, DocumentKinds lists it, HardwareInterface and Requirement have new optional fields and the facade aliases the new types; no existing model changes.'
+  - 'A KiCad project runs kicad-cli to export the netlist and the ERC and DRC reports; the engine never runs KiCad.'
+  - 'Not in this decision: PCB and DRC parity with the board file, net class parity with the .kicad_pro, simulation, ODB++ and IPC-2581 exports, a BOM export, connectivity from the raw schematic, generators for several boards in one file and symbol pin maps.'
+- id: DEC-HEALTH-ELECTRONICS-2026-12-11
+  title: The requirements of the electronics document stay implemented, deferred by one POA&M item, until a person reviews them
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-11"
+    statement: 'Accepted by the repository owner, verbatim: "yes accept both", in answer to the supervising agent''s question "Do you accept ADR-EMG-310 and DEC-HEALTH-ELECTRONICS-2026-12-11 for the engine''s electronics support?". Recorded by the supervising agent.'
+    role: owner
+    independence: author
+  date: 2026-12-11
+  context: |-
+    REQ-EMG-310 to REQ-EMG-322 (the electronics document, the KiCad checks, the trace rows and the generators, ADR-EMG-310)
+    are new. A requirement is never verified without a person's review; an AI review does not count as one. At the
+    operational tier a requirement that is not verified is lifecycle.requirement_unverified, an error, so the model check
+    fails unless a POA&M item defers it. The new item POAM-HUMAN-REVIEW-ELECTRONICS-2026-12-11 grows the deferred set against
+    the base revision, which enghealth check reports as health.policy_weakened until health.policyDecision names an accepted
+    decision that records it. Recommended by the implementing agent; accepted by the owner on 2026-12-11.
+  decision: |-
+    REQ-EMG-310 to REQ-EMG-322 stay implemented and POAM-HUMAN-REVIEW-ELECTRONICS-2026-12-11 (due 2027-01-31, with a reason)
+    defers their lifecycle.requirement_unverified until a person reviews the change and records verified. When the owner
+    accepts this decision, health.policyDecision of engmod.yml names it, which records the growth of the deferred set for
+    enghealth check.
+  consequences:
+  - 'Until the owner accepts it, enghealth check against a base without the item reports health.policy_weakened.'
+  - 'Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified.'
+- id: ADR-EMG-323
+  title: The electronics design package is checked against the board file, the DRC report, the project file and the BOM exports of each variant
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-11"
+    statement: 'Accepted by the repository owner, verbatim: "all as recommended", in answer to the supervising agent''s recommendation to accept ADR-EMG-323 to ADR-EMG-328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics design package. Recorded by the supervising agent.'
+    role: owner
+    independence: author
+  date: 2026-12-11
+  context: |-
+    ADR-EMG-310 checks the schematic and its netlist only and lists PCB and DRC parity, net class parity and a BOM as out of
+    scope. A board is not designed until its layout matches the schematic, passes DRC, keeps the net classes of the model,
+    lists a complete BOM per assembly variant and traces each layout rule to its reason. KiCad 10 writes the board as
+    s-expressions, its DRC report as JSON (kicad-cli pcb drc --format json --schematic-parity), its project file as JSON
+    with the net classes and their patterns, and its BOM per design variant as CSV (kicad-cli sch export bom --variant);
+    the variant overrides are in the BOM export and not in the netlist. The owner asked for everything needed to create the
+    design of a board, up to the step before production. Recommended by the implementing agent.
+  decision: |-
+    A board gains pcb, project, rules, bom (a path with {variant}), revision, ambientC, variants and release. The engine reads
+    the .kicad_pcb directly with the bounded parser (footprints, pads and nets, copper layers, Edge.Cuts outline, title
+    block), and the DRC report, the project file and the BOM exports as kicad-cli writes them. Each finding has a code:
+    footprint_missing, footprint_extra, footprint_mismatch, pcb_net_mismatch, pcb_stackup_mismatch and netclass_drift are
+    errors; drc_violation, drc_unrouted, drc_parity, drc_report_missing, bom_incomplete, bom_inconsistent and part_eol are
+    tier rows WWWEE, so a prototype sees them as warnings and product and operational as errors; drc_warning is a warning.
+    A DRC item is accepted only by a waiver (type, match, reason) on the drc verification. A variant is the KiCad 10 design
+    variant of its name; exactly one is the default; its DNP and substituted references are checked against its BOM export
+    (variant_mismatch). A part gains footprint, value, alternates, lifecycleDecision (an accepted decision keeps an eol
+    part), thermal and regulator data. A layout constraint without reasons loads and is constraint_unreasoned instead of a
+    load error, and each constraint is a hardware trace item of kind kicad_rule at its rule in the generated .kicad_dru;
+    board.rules generates the rules next to the project, where KiCad reads them.
+  consequences:
+  - 'Breaking for Go consumers: Board, Part, Rail, Port, HardwareSignal and ElectronicsVerification have new optional fields, the facade aliases the new types and a constraint without reasons loads; no existing model changes.'
+  - 'A KiCad project runs kicad-cli for the DRC report and the BOM exports; engkicad check reads them and never runs KiCad.'
+  - 'Not in this decision: tracks and zones beyond what DRC judges, ODB++ and IPC-2581, production orders, stock and prices.'
+- id: ADR-EMG-324
+  title: engkicad release makes the design package of a board with kicad-cli and a manifest of hashes that the release checks hold
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-11"
+    statement: 'Accepted by the repository owner, verbatim: "all as recommended", in answer to the supervising agent''s recommendation to accept ADR-EMG-323 to ADR-EMG-328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics design package. Recorded by the supervising agent.'
+    role: owner
+    independence: author
+  date: 2026-12-11
+  context: |-
+    A released board needs a fixed package for the steps after design: the schematic PDF, Gerbers, drill files, the
+    pick-and-place and BOM of each variant, a STEP model and the fabrication and assembly drawings, all from one revision
+    of the sources, with ERC and DRC clean. kicad-cli writes each of them. A checked-in package goes stale when a source
+    changes after the release; git does not keep file times, so newer than the sources cannot be read from the files.
+    Recommended by the implementing agent.
+  decision: |-
+    engkicad release --model --board [--out] [--kicad-cli] [--commit] runs the kicad-cli exports of the board with no shell
+    in the model folder (a wrapper may start kicad-cli in a container), each into its own folder of the release folder,
+    adds the normalized BOM of each variant and writes manifest.json (engkicad-release/1): board, revision, KiCad version,
+    commit, the model elements of the board, the variants, the sha256 of each source (sheet files, board file, project file,
+    rules) and of each file with its kind and variant. It empties only a folder that already holds a manifest. A board with
+    release.status released is held to its package: release_incomplete (no manifest, another format or board, a missing
+    output kind or variant), release_stale (a file or source that differs from its hash, a source not listed),
+    revision_mismatch (a manifest, schematic or board file of another revision) and release_unclean (ERC or DRC not pass,
+    waived items excepted). A verification of kind release passes when the package checks find no error, and the trace
+    counts it.
+  consequences:
+  - 'engkicad gains the release command; it is the only engine command that runs KiCad, and only when asked.'
+  - 'A released package is committed with its manifest; any change of a source needs a new release, normally with a new revision.'
+- id: ADR-EMG-325
+  title: The normalized BOM engkicad-bom/1 is the stable hand-off format of a board variant
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-11"
+    statement: 'Accepted by the repository owner, verbatim: "all as recommended", in answer to the supervising agent''s recommendation to accept ADR-EMG-323 to ADR-EMG-328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics design package. Recorded by the supervising agent.'
+    role: owner
+    independence: author
+  date: 2026-12-11
+  context: |-
+    The steps after design (purchasing, stock, assembly) need the parts of each variant in one format that does not change
+    with the BOM presets of a KiCad project. Recommended by the implementing agent.
+  decision: |-
+    engkicad bom --model --board [--out] writes, per variant, <variant>.bom.json and <variant>.bom.csv from the kicad-cli
+    BOM export of the variant and the parts of the model; engkicad release writes them into the package. The JSON is
+    {format: engkicad-bom/1, board, revision, variant, lines[{part, mpn, manufacturer, value, footprint, quantity,
+    references, fitted, lifecycle, exportClass, alternates}]}, one line per fitted state, MPN, value, footprint and part,
+    fitted lines first, references in natural order; the CSV has the same columns. No time stamps: the same design gives
+    the same bytes. A change of a field is a new format version.
+  consequences:
+  - 'Production and inventory tools read engkicad-bom/1 and never the KiCad BOM presets.'
+- id: ADR-EMG-326
+  title: A model holds several boards, and a mate joins the connectors of two boards pin by pin
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-11"
+    statement: 'Accepted by the repository owner, verbatim: "all as recommended", in answer to the supervising agent''s recommendation to accept ADR-EMG-323 to ADR-EMG-328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics design package. Recorded by the supervising agent.'
+    role: owner
+    independence: author
+  date: 2026-12-11
+  context: |-
+    A product often has several boards on cables or board-to-board connectors (a main board and a sensor breakout). The
+    checks of ADR-EMG-310 ran per board but a port named no board, a rail was on every board and nothing checked that two
+    boards agree on the pins of the connectors that join them. Recommended by the implementing agent.
+  decision: |-
+    A port and a rail may name their board; a port without one is on each board that has its connector, and a port without
+    a board on several boards is port_net_mismatch with the remedy to set the board. A mate (MATE-) names an interface, two
+    ends (board and connector) and an optional pin map (pin for pin without one); mate_pin_mismatch reports a pin whose
+    ports on the two ends carry different signals and a port of one end with no mated port on the other. The pull-up of an
+    open-drain interface net counts on any board that has the net.
+  consequences:
+  - 'A model with several boards sets the board of its ports and rails; a model with one board needs no change.'
+- id: ADR-EMG-327
+  title: Small electrical analyses of the netlist and the power tree, and simulation results by a declared measure
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-11"
+    statement: 'Accepted by the repository owner, verbatim: "all as recommended", in answer to the supervising agent''s recommendation to accept ADR-EMG-323 to ADR-EMG-328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics design package. Recorded by the supervising agent.'
+    role: owner
+    independence: author
+  date: 2026-12-11
+  context: |-
+    A schematic can pass ERC and still have an I2C bus without pull-ups, an IC without decoupling, a connector pin outside
+    the interface contract or an LDO that overheats. Each of these is a small rule on the netlist and the model. A
+    simulation (ngspice) proves a circuit value but its result was a file the engine could not read. Recommended by the
+    implementing agent.
+  decision: |-
+    A rail may have a supply (ldo or switching, part, from, efficiencyPct); the demand of a rail is its loads plus the
+    input current of the rails it feeds, recursively, so the budget of an input rail includes its regulators
+    (power_tree_invalid for a supply from no rail or a loop). regulator_dropout: an LDO whose input band low less the
+    nominal output is below the dropout. regulator_thermal: Ta + P x thetaJA above maxTjC, P = (Vin - Vout) x I + Vin x Iq
+    for an LDO, Pout x (1/eta - 1) for a switching supply, I the demand with margin, Ta the board's ambientC (25 by
+    default); both tier rows WWEEE. pullup_missing (an I2C SDA or SCL or an openDrain signal with no fitted R to a rail on
+    any board, or open-collector pins of two parts without one) and decoupling_missing (a fitted U or IC supply pin on a
+    rail with no fitted C to ground on its sheet) are WWWEE; connector_pin_unmapped (a used signal pin of a connector with
+    ports and no port) is a warning. A simulation verification with a measure (name, min, max, unit) passes when the
+    ngspice output line name = value is within the limits.
+  consequences:
+  - 'The analyses recognize parts by reference prefix and pins by KiCad electrical type; a design that names them otherwise needs a waiver or a rename.'
+- id: ADR-EMG-328
+  title: Generated constants are the contract of a hardware interface, in every language, and carry its data objects
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-11"
+    statement: 'Accepted by the repository owner, verbatim: "all as recommended", in answer to the supervising agent''s recommendation to accept ADR-EMG-323 to ADR-EMG-328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics design package. Recorded by the supervising agent.'
+    role: owner
+    independence: author
+  date: 2026-12-11
+  context: |-
+    The Rust constants of the hardware interfaces were one language; firmware, host tools, tests and RTL also use the
+    pins, speeds and addresses, in C, Go, TypeScript, Python and SystemVerilog. A generated file that links an interface
+    would make architecture.interface_one_sided pass without any driver, and nothing said which data an interface carries.
+    Recommended by the implementing agent.
+  decision: |-
+    engkicad c, go, ts, py and sv write the contract of electronics.generate next to rust, from one model of sections
+    (speed, ports, I2C addresses), each file marked ENGMODEL-OWNER-UNIT (electronics.generate.ownerUnit) and
+    ENGMODEL-GENERATED: engkicad <subcommand>, each section ENGMODEL-LINKS: HWIF-..., DATA-.... A marked file is the
+    contract, never the implementation: the trace keeps it out of the software side of an interface, and a marker on any
+    other file is electronics.generated_marker_foreign. A hardware interface lists dataObjects; a data object no
+    hand-written code of a unit on the interface links, and code that links an interface and a data object it does not
+    carry, are findings with tier row WWWEE. engkicad rules also writes the rules path of each board.
+  consequences:
+  - 'A device tree overlay is not generated yet; it is a follow-up.'
+  - 'Golden files and compile checks keep the six outputs stable; each compile check runs where its tool is installed, and CI installs a pinned tsc and verilator so all six run there.'
+- id: DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11
+  title: The requirements of the electronics design package stay implemented, deferred by one POA&M item, until a person reviews them
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-11"
+    statement: 'Accepted by the repository owner, verbatim: "all as recommended", in answer to the supervising agent''s recommendation to accept ADR-EMG-323 to ADR-EMG-328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics design package. Recorded by the supervising agent.'
+    role: owner
+    independence: author
+  date: 2026-12-11
+  context: |-
+    REQ-EMG-323 to REQ-EMG-338 (the design package and its generated hardware contract, ADR-EMG-323 to ADR-EMG-328) are
+    new. A requirement is never verified without a person's review; an AI review does not count as one. At the
+    operational tier a requirement that is not verified is lifecycle.requirement_unverified, an error, so the model
+    check fails unless a POA&M item defers it. The new item POAM-HUMAN-REVIEW-ELECTRONICS-DESIGN-2026-12-11 grows the
+    deferred set against the base revision, which enghealth check reports as health.policy_weakened until
+    health.policyDecision names an accepted decision that records it.
+    Recommended by the implementing agent.
+  decision: |-
+    REQ-EMG-323 to REQ-EMG-338 stay implemented and POAM-HUMAN-REVIEW-ELECTRONICS-DESIGN-2026-12-11 (due 2027-01-31, with a
+    reason) defers their lifecycle.requirement_unverified until a person reviews the change and records verified. When the
+    owner accepts this decision, health.policyDecision of engmod.yml names it, which records the growth of the deferred
+    set for enghealth check.
+  consequences:
+  - 'Until the owner accepts it, enghealth check against a base without the item reports health.policy_weakened.'
+  - 'Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified.'

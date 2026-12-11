@@ -1,0 +1,26 @@
+{
+  "requirement": "REQ-EMG-332",
+  "checks": [
+    {
+      "file": "internal/electronics/analysis.go",
+      "find": "c.report(CodeDecouplingMissing,",
+      "replace": "_ = fmt.Sprint(CodeDecouplingMissing,",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/validate", "./cmd/engkicad", "-run", "TestBoard|TestFootprint|TestDRC|TestProject|TestBOM|TestNormalized|TestNetlist|TestSimulation|TestConstraint|TestRelease|TestPower|TestPartLifecycle|TestElectronics|TestPartsAre|TestRun"],
+      "expected": { "verdict": "RED", "assertion": "TestNetlistAnalyses" }
+    },
+    {
+      "file": "internal/electronics/analysis.go",
+      "find": "c.report(CodeConnectorPinUnmapped,",
+      "replace": "_ = fmt.Sprint(CodeConnectorPinUnmapped,",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/validate", "./cmd/engkicad", "-run", "TestBoard|TestFootprint|TestDRC|TestProject|TestBOM|TestNormalized|TestNetlist|TestSimulation|TestConstraint|TestRelease|TestPower|TestPartLifecycle|TestElectronics|TestPartsAre|TestRun"],
+      "expected": { "verdict": "RED", "assertion": "TestNetlistAnalyses" }
+    },
+    {
+      "file": "internal/electronics/analysis.go",
+      "find": "c.report(CodePullupMissing,",
+      "replace": "_ = fmt.Sprint(CodePullupMissing,",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestNetlistAnalyses|TestProjectNetClasses"],
+      "expected": { "verdict": "RED", "assertion": "TestNetlistAnalyses" }
+    }
+  ]
+}

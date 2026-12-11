@@ -1,0 +1,26 @@
+{
+  "requirement": "REQ-EMG-314",
+  "checks": [
+    {
+      "file": "internal/electronics/nets.go",
+      "find": "if !onNet || net != strings.TrimSpace(p.Net) {",
+      "replace": "if !onNet {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./cmd/engkicad"],
+      "expected": { "verdict": "RED", "assertion": "TestSwappedPinsAreAPortNetMismatch" }
+    },
+    {
+      "file": "internal/electronics/nets.go",
+      "find": "\tif len(signals) == 0 || len(missingNets(signals, nets)) < len(signals) {",
+      "replace": "\tif len(signals) == 0 || len(missingNets(signals, nets)) == 0 {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./cmd/engkicad"],
+      "expected": { "verdict": "RED", "assertion": "TestInterfaceNetsAreReachedByTheMarkedParts" }
+    },
+    {
+      "file": "internal/electronics/nets.go",
+      "find": "\tif missing := missingNets(signalNets(h), nets); len(missing) > 0 {",
+      "replace": "\tif missing := missingNets(signalNets(h), nets); len(missing) > 2 {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./cmd/engkicad"],
+      "expected": { "verdict": "RED", "assertion": "TestInterfaceNetsAreReachedByTheMarkedParts" }
+    }
+  ]
+}

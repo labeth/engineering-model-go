@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-// TRLC-LINKS: REQ-EMG-001, REQ-EMG-009, REQ-EMG-050
+// TRLC-LINKS: REQ-EMG-001, REQ-EMG-009, REQ-EMG-050, REQ-EMG-337
 func TestHardwareViewsAndEndpointValidation(t *testing.T) {
 	base := func() model.Bundle {
 		return schemaV2TestBundle(model.Bundle{Architecture: model.ArchitectureDocument{
@@ -28,6 +28,9 @@ func TestHardwareViewsAndEndpointValidation(t *testing.T) {
 		{"wrong endpoint kind", "model.invalid_hardware_endpoint", func(b *model.Bundle) { b.Architecture.AuthoredArchitecture.HardwareInterfaces[0].To = "IF-ADC" }},
 		{"unknown software interface", "model.invalid_hardware_software_interface", func(b *model.Bundle) {
 			b.Architecture.AuthoredArchitecture.HardwareInterfaces[0].SoftwareInterfaceRef = "IF-MISSING"
+		}},
+		{"unknown data object", "model.invalid_hardware_data_object", func(b *model.Bundle) {
+			b.Architecture.AuthoredArchitecture.HardwareInterfaces[0].DataObjects = []string{"DATA-MISSING"}
 		}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {

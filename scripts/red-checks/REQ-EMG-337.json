@@ -1,0 +1,62 @@
+{
+  "requirement": "REQ-EMG-337",
+  "checks": [
+    {
+      "file": "internal/trace/interfaces_data.go",
+      "find": "!codescan.IsHardwareItem(it) && !contract[it.AbsPath] &&",
+      "replace": "!codescan.IsHardwareItem(it) && (contract[it.AbsPath] || true) &&",
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-p",
+        "1",
+        "./internal/trace",
+        "-run",
+        "TestAGeneratedContract|TestADataObject|TestCodeNaming|TestAForeign|TestInterfaceRow|TestOneSidedInterface|TestNoInterfaceRows"
+      ],
+      "expected": {
+        "verdict": "RED",
+        "assertion": "TestADataObjectNoDriverLinksIsReported"
+      }
+    },
+    {
+      "file": "internal/trace/interfaces_data.go",
+      "find": "data[l] && !carried[l]",
+      "replace": "false && !carried[l]",
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-p",
+        "1",
+        "./internal/trace",
+        "-run",
+        "TestAGeneratedContract|TestADataObject|TestCodeNaming|TestAForeign|TestInterfaceRow|TestOneSidedInterface|TestNoInterfaceRows"
+      ],
+      "expected": {
+        "verdict": "RED",
+        "assertion": "TestCodeNamingADataObjectTheInterfaceDoesNotCarryIsReported"
+      }
+    },
+    {
+      "file": "internal/validate/bundle_architecture.go",
+      "find": "refSpec{ok: inSet(v.ids.dataObjects), code: \"model.invalid_hardware_data_object\"",
+      "replace": "refSpec{ok: func(string) bool { return true }, code: \"model.invalid_hardware_data_object\"",
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-p",
+        "1",
+        "./internal/validate",
+        "-run",
+        "TestHardwareViewsAndEndpointValidation"
+      ],
+      "expected": {
+        "verdict": "RED",
+        "assertion": "TestHardwareViewsAndEndpointValidation"
+      }
+    }
+  ]
+}

@@ -75,6 +75,13 @@ catalog:
     definition: Generates SysML v2 model artifacts from the canonical semantic model and reports conformance coverage.
     aliases:
     - engsysml
+  - id: FU-ELECTRONICS-CHECKS
+    name: electronics checks
+    definition: Checks a KiCad schematic and its netlist against the electronics document of the model and generates the KiCad
+      custom rules and the Rust constants of its hardware interfaces.
+    aliases:
+    - engkicad
+    - KiCad checks
   - id: FU-CODE-HEALTH
     name: code health
     definition: Analyses source functions for maintainability smells, scores files with our own explainable model and checks
@@ -364,6 +371,11 @@ catalog:
     definition: Event indicating the root Go package could not load the model documents of a manifest.
     aliases:
     - bundle load failed
+  - id: EVT-ELECTRONICS-CHECK-REQUESTED
+    name: electronics check is requested
+    definition: Event indicating a caller asked engkicad to check the KiCad design of a model or to write or check its generated files.
+    aliases:
+    - engkicad requested
   - id: EVT-HEALTH-SCAN-REQUESTED
     name: health scan is requested
     definition: Event indicating a caller asked enghealth to scan the source files of a model and report the findings and the score of each file.
@@ -743,6 +755,11 @@ catalog:
     definition: The entities added, removed and changed between two revisions of a model, with an optional change of requirement traceability.
     aliases:
     - revision diff
+  - id: DATA-KICAD-DESIGN
+    name: KiCad design
+    definition: The schematic sheets, symbols and pins of a board read from its .kicad_sch files, with the nets of its XML netlist.
+    aliases:
+    - KiCad schematic and netlist
   - id: DATA-TRACE-MATRIX
     name: trace matrix
     definition: The requirements of a model with the code, tests and verifications that trace to each, the orphan requirements and the dangling links.

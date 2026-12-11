@@ -373,6 +373,86 @@ assurance:
       ref: REQ-EMG-303
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-304
+  - id: POAM-HUMAN-REVIEW-ELECTRONICS-2026-12-11
+    riskRef: RISK-TRACEABILITY-DRIFT
+    milestone: tier:operational
+    dueDate: '2027-01-31'
+    reason: 'The requirements of the electronics document are implemented and tested, but only AI agents reviewed them; a requirement is never verified without a person''s review (an AI review does not count as one), so they stay implemented until the owner or another person reviews the change and records verified (engws status-suggest).'
+    status: planned
+    responsibleRole: ACT-ARCHITECTURE-AUTHOR
+    artifacts:
+    - path: model/requirements.yml
+      description: 'Human review debt of the electronics document (ADR-EMG-310): 13 requirements implemented with linked tests, reviewed by AI agents only. Requirements: REQ-EMG-310 to REQ-EMG-322.'
+    defers:
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-310
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-311
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-312
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-313
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-314
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-315
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-316
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-317
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-318
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-319
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-320
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-321
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-322
+  - id: POAM-HUMAN-REVIEW-ELECTRONICS-DESIGN-2026-12-11
+    riskRef: RISK-TRACEABILITY-DRIFT
+    milestone: tier:operational
+    dueDate: '2027-01-31'
+    reason: 'The requirements of the electronics design package are implemented and tested, but only AI agents reviewed them; a requirement is never verified without a person''s review (an AI review does not count as one), so they stay implemented until the owner or another person reviews the change and records verified (engws status-suggest).'
+    status: planned
+    responsibleRole: ACT-ARCHITECTURE-AUTHOR
+    artifacts:
+    - path: model/requirements.yml
+      description: 'Human review debt of the electronics design package (ADR-EMG-323 to ADR-EMG-328): 16 requirements implemented with linked tests, reviewed by AI agents only. Requirements: REQ-EMG-323 to REQ-EMG-338.'
+    defers:
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-323
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-324
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-325
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-326
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-327
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-328
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-329
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-330
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-331
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-332
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-333
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-334
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-335
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-336
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-337
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-338
   - id: POAM-HUMAN-REVIEW-STRATEGY-API-2026-12-09
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational

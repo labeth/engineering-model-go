@@ -24,6 +24,56 @@ semantic versioning.
   records a model opts into, so they need no rollout. `AcceptanceRefs.Resolves` stays person-only: a `decisionRef` to an
   AI-decided decision resolves no risk acceptance.
 
+- **Generated hardware contract (ADR-EMG-328, REQ-EMG-336 to REQ-EMG-338).** `engkicad c`, `go`, `ts`, `py` and `sv`
+  write the constants of the hardware interfaces (speeds, ports, I2C addresses) to `electronics.generate.c`, `.go`,
+  `.ts`, `.py` and `.sv`, next to `engkicad rust`; `engkicad rules` also writes the `rules` path of each board, and
+  `--check` fails on drift. Each generated file carries `ENGMODEL-OWNER-UNIT` (`electronics.generate.ownerUnit`) and
+  `ENGMODEL-GENERATED: engkicad <subcommand>`, and each interface section `ENGMODEL-LINKS` with the HWIF ID and its data
+  objects. A generated file is the contract and never the implementation: `architecture.interface_one_sided` still fires
+  when only a generated file links an interface. Hardware interfaces gain `dataObjects`. Three new codes:
+  `electronics.generated_marker_foreign` (the marker on a hand-written file or of another subcommand),
+  `architecture.interface_data_unlinked` and `architecture.interface_data_undeclared` (tier row W W W E E). The code
+  scanner reads the markers of a Rust module, a grouped Go var block, an exported TypeScript const and a SystemVerilog
+  package; `.sv` files are scanned only for a model with the electronics document, so a model without it gets no new
+  finding. The generators validate the electronics document first and write nothing on an error.
+- **Electronics design package (ADR-EMG-323 to ADR-EMG-327, REQ-EMG-323 to REQ-EMG-335).** A board gains `pcb`,
+  `project`, `rules`, `bom`, `revision`, `ambientC`, `variants` and `release`; parts gain `footprint`, `value`,
+  `alternates`, `lifecycleDecision`, `thermal` and `regulator`; rails gain `board` and `supply`; ports gain `board`;
+  hardware signals gain `openDrain`; verifications gain `measure`, `waivers` and the kind `release`; the document gains
+  `mates`. The checks read the `.kicad_pcb` (footprint parity with the symbols and parts, pad nets, copper layers,
+  outline), the kicad-cli DRC JSON report (unrouted, violation and schematic parity items at a tier-set severity, with
+  waivers), the `.kicad_pro` net classes against the NC records, the kicad-cli BOM export of each variant, the variants,
+  the release package against its manifest, the power tree with LDO dropout and junction temperature, pull-ups, decoupling,
+  connector pin maps, board-to-board mates and constraint reasons (a constraint without reasons now loads and is
+  `electronics.constraint_unreasoned`), with 27 new `electronics.*` codes. Constraints are `kicad_rule` trace items.
+  `engkicad check` applies the tier policy. `engkicad bom` writes the normalized BOM `engkicad-bom/1` (JSON and CSV);
+  `engkicad release` runs the kicad-cli exports of a board and writes `manifest.json` (`engkicad-release/1`); a rerun
+  removes only the files the previous manifest of the same board lists, and the model folder or a folder with a source
+  of the board is refused.
+- **Electronics document (ADR-EMG-310, REQ-EMG-310 to REQ-EMG-322).** `documents.electronics` is a new optional document
+  that models a KiCad design: boards (`BRD-`), blocks that own sheets (`BLK-`), ports that put an interface signal on a
+  connector pin (`PORT-`), rails with a load budget (`RAIL-`), net classes (`NC-`), layout constraints with their reasons
+  (`CON-`), parts with their identity, supply ratings and I2C address (`PART-`) and verifications (`VER-`: erc, drc,
+  netlist, simulation, test, inspection). Hardware interfaces gain `speedHz` and `signals`; requirements gain
+  `kind: parametric` with a `quantity` (`requirement.quantity_missing` follows the requirement kind tier row).
+- **KiCad checks.** `internal/kicad` reads the `.kicad_sch` hierarchy (s-expressions) and the kicadxml netlist, inside the
+  model folder, without symlinks and within limits (8 MiB per file, 512 sheet files, 32 levels, 256 nested lists, 4 Mi
+  nodes). Connectivity comes from the netlist only. `internal/electronics` checks the design against the model through the
+  sheet and symbol properties `EM_BLOCK`, `EM_IF`, `EM_REQ`, `EM_PART`, `MPN` and `Manufacturer`, with 23 `electronics.*`
+  codes, each with a remedy and a rule doc in `docs/reference.md` (sheet and symbol ownership, marker links, swapped
+  connector pins, interface nets, power inputs off a rail, rail budgets, supply voltages and parametric rail
+  requirements, duplicate I2C addresses, part identity, stale netlists and stale generated files). They fire only on a
+  model with the document, so none needs a rollout.
+- **`engkicad`.** `engkicad check` prints the findings (exit 1 on an error); `engkicad rules` writes the `.kicad_dru` of
+  the layout constraints and `engkicad rust` the Rust constants of the hardware interfaces (one `Pin` per port, named by
+  port ID, and one address per I2C part); `--check` fails when a committed file drifts.
+- **Hardware in the trace.** A block with parts is a `kicad_sheet` code item that implements the requirements allocated to
+  it, and a symbol with a marker or a port a `kicad_symbol` item; the `VER-` verifications join the verification checks
+  (erc and drc from the kicad-cli JSON report). A model with the document gets `interfaces` in the trace matrix, one row
+  per hardware interface with its hardware, its software (code with `ENGMODEL-LINKS: HWIF-...`, Rust included) and a
+  status, and `architecture.interface_one_sided` (tier row W W W E E) for an interface that only one side implements.
+  Models without the document produce the same outputs as before.
+
 ## [0.17.1] — 2026-12-09: the strategy API
 
 ### Added
