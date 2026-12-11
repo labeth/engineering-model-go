@@ -313,13 +313,13 @@ type Port struct {
 // TRLC-LINKS: REQ-EMG-310, REQ-EMG-315
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type Rail struct {
-	ID           string     `yaml:"id" json:"id"`
-	Name         string     `yaml:"name,omitempty" json:"name,omitempty"`
-	Net          string     `yaml:"net" json:"net"`
-	NominalV     float64    `yaml:"nominalV" json:"nominalV"`
-	TolerancePct float64    `yaml:"tolerancePct,omitempty" json:"tolerancePct,omitempty"`
-	MaxCurrentA  float64    `yaml:"maxCurrentA" json:"maxCurrentA"`
-	MarginPct    *float64   `yaml:"marginPct,omitempty" json:"marginPct,omitempty"`
+	ID           string      `yaml:"id" json:"id"`
+	Name         string      `yaml:"name,omitempty" json:"name,omitempty"`
+	Net          string      `yaml:"net" json:"net"`
+	NominalV     float64     `yaml:"nominalV" json:"nominalV"`
+	TolerancePct float64     `yaml:"tolerancePct,omitempty" json:"tolerancePct,omitempty"`
+	MaxCurrentA  float64     `yaml:"maxCurrentA" json:"maxCurrentA"`
+	MarginPct    *float64    `yaml:"marginPct,omitempty" json:"marginPct,omitempty"`
 	Source       string      `yaml:"source,omitempty" json:"source,omitempty"`
 	Board        string      `yaml:"board,omitempty" json:"board,omitempty"`
 	Supply       *RailSupply `yaml:"supply,omitempty" json:"supply,omitempty"`
