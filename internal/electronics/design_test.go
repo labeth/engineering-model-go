@@ -77,7 +77,8 @@ func TestFootprintPropertyIsRequired(t *testing.T) {
 // The DRC report gives one finding per item by its list, accepts waived
 // items and is required for a board with a board file; its errors fail the
 // drc verification, tier-set warnings below product.
-// Mutation: dropping the waiver match reports the waived item.
+// Mutation: dropping the waiver match reports the waived item, and failing
+// the verification on a waived item fails the waived case.
 // TRLC-LINKS: REQ-EMG-324
 func TestDRCReportItemsAreFindings(t *testing.T) {
 	unrouted := `"unconnected_items": [{"type": "unconnected_items", "severity": "error", "description": "Missing connection", "items": [{"description": "Pad 3 [I2C_SDA] of J1"}]}]`
@@ -92,16 +93,29 @@ func TestDRCReportItemsAreFindings(t *testing.T) {
 	if diags := findings(t, waived); len(diags) != 0 {
 		t.Errorf("a waived item is reported:\n%s", lines(diags))
 	}
+	if got := drcStatus(t, waived); got != "pass" {
+		t.Errorf("the drc verification is %q with only a waived item, want pass", got)
+	}
 	b := load(t, copyFixture(t, edit(drcFile, `"unconnected_items": []`, unrouted)))
-	for _, v := range Verifications(b, Scan(b)) {
-		if v.ID == "VER-NODE-DRC" && v.Status != "fail" {
-			t.Errorf("the drc verification is %q with an unrouted item", v.Status)
-		}
+	if got := drcStatus(t, b.ManifestPath); got != "fail" {
+		t.Errorf("the drc verification is %q with an unrouted item", got)
 	}
 	tiered := validate.ApplyTierPolicy(b, Scan(b).Diagnostics)
 	if d := withCode(tiered, CodeDRCUnrouted); len(d) != 1 || d[0].Severity != validate.SeverityWarning {
 		t.Errorf("drc_unrouted at prototype is not a warning: %s", lines(d))
 	}
+}
+
+// drcStatus is the status of the verification VER-NODE-DRC of the model.
+func drcStatus(t *testing.T, manifest string) string {
+	t.Helper()
+	b := load(t, manifest)
+	for _, v := range Verifications(b, Scan(b)) {
+		if v.ID == "VER-NODE-DRC" {
+			return v.Status
+		}
+	}
+	return "missing"
 }
 
 // The net classes of the project file are the NC records: a class the

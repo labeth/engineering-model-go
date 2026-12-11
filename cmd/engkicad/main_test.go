@@ -25,7 +25,7 @@ func runCLI(args ...string) (int, string, string) {
 // TRLC-LINKS: REQ-EMG-311
 func TestHelpListsTheCommands(t *testing.T) {
 	code, stdout, _ := runCLI("-h")
-	if code != exitOK {
+	if code != 0 {
 		t.Errorf("engkicad -h exits %d", code)
 	}
 	for _, want := range []string{"usage: engkicad <command>", "commands:\n", "  check ", "  rules ", "  rust ", "  bom ", "  release "} {
@@ -33,10 +33,10 @@ func TestHelpListsTheCommands(t *testing.T) {
 			t.Errorf("help lacks %q:\n%s", want, stdout)
 		}
 	}
-	if code, _, _ := runCLI(); code != exitUsage {
+	if code, _, _ := runCLI(); code != 2 {
 		t.Errorf("no command exits %d", code)
 	}
-	if code, _, _ := runCLI("nope"); code != exitUsage {
+	if code, _, _ := runCLI("nope"); code != 2 {
 		t.Errorf("an unknown command exits %d", code)
 	}
 }
@@ -46,11 +46,11 @@ func TestHelpListsTheCommands(t *testing.T) {
 // TRLC-LINKS: REQ-EMG-311, REQ-EMG-317
 func TestCheckExitCodes(t *testing.T) {
 	clean := testutil.ElectronicsFixture(t)
-	if code, stdout, stderr := runCLI("check", "--model", clean); code != exitOK || !strings.Contains(stdout, "ok: no electronics findings") {
+	if code, stdout, stderr := runCLI("check", "--model", clean); code != 0 || !strings.Contains(stdout, "ok: no electronics findings") {
 		t.Fatalf("clean check = %d\n%s%s", code, stdout, stderr)
 	}
 	plain := testutil.ElectronicsFixture(t, testutil.Edit{File: "engmod.yml", Old: "  electronics: [model/electronics.yml]\n", New: ""})
-	if code, _, stderr := runCLI("check", "--model", plain); code != exitUsage || !strings.Contains(stderr, "documents.electronics") {
+	if code, _, stderr := runCLI("check", "--model", plain); code != 2 || !strings.Contains(stderr, "documents.electronics") {
 		t.Errorf("check without the document = %d: %s", code, stderr)
 	}
 }
@@ -61,7 +61,7 @@ func TestCheckReportsFindingsInJSON(t *testing.T) {
 	broken := testutil.ElectronicsFixture(t, testutil.Edit{File: "model/electronics.yml", Old: "address: 0x50", New: "address: 0x48"})
 	code, stdout, _ := runCLI("check", "--model", broken, "--format", "json")
 	var diags []struct{ Code, Severity string }
-	if code != exitFail || json.Unmarshal([]byte(stdout), &diags) != nil {
+	if code != 1 || json.Unmarshal([]byte(stdout), &diags) != nil {
 		t.Fatalf("broken check = %d\n%s", code, stdout)
 	}
 	codes := map[string]bool{}
@@ -97,17 +97,17 @@ func TestCheckReportsTheSimulatorFindings(t *testing.T) {
 // TRLC-LINKS: REQ-EMG-319, REQ-EMG-321
 func TestGeneratorsWriteAndCheck(t *testing.T) {
 	manifest := testutil.ElectronicsFixture(t, testutil.Edit{File: "model/electronics.yml", Old: "    value: 0.4\n", New: "    value: 0.6\n"})
-	if code, _, _ := runCLI("rust", "--model", manifest, "--check"); code != exitOK {
+	if code, _, _ := runCLI("rust", "--model", manifest, "--check"); code != 0 {
 		t.Errorf("rust --check fails on the committed constants")
 	}
-	if code, _, stderr := runCLI("rules", "--model", manifest, "--check"); code != exitFail || !strings.Contains(stderr, "stale") {
+	if code, _, stderr := runCLI("rules", "--model", manifest, "--check"); code != 1 || !strings.Contains(stderr, "stale") {
 		t.Fatalf("rules --check after a change = %d: %s", code, stderr)
 	}
-	if code, stdout, _ := runCLI("rules", "--model", manifest); code != exitOK || !strings.Contains(stdout, "wrote hardware/node.kicad_dru") {
+	if code, stdout, _ := runCLI("rules", "--model", manifest); code != 0 || !strings.Contains(stdout, "wrote hardware/node.kicad_dru") {
 		t.Fatalf("rules = %d: %s", code, stdout)
 	}
 	assertWritten(t, filepath.Join(filepath.Dir(manifest), "hardware", "node.kicad_dru"), "(min 0.6mm)")
-	if code, _, _ := runCLI("rules", "--model", manifest, "--check"); code != exitOK {
+	if code, _, _ := runCLI("rules", "--model", manifest, "--check"); code != 0 {
 		t.Errorf("rules --check fails after writing")
 	}
 }
@@ -125,7 +125,7 @@ func assertWritten(t *testing.T, path, text string) {
 // TRLC-LINKS: REQ-EMG-319
 func TestGeneratorRefusesPathsOutsideTheModel(t *testing.T) {
 	manifest := testutil.ElectronicsFixture(t, testutil.Edit{File: "model/electronics.yml", Old: "    kicadRules: hardware/node.kicad_dru\n", New: "    kicadRules: ../escape.kicad_dru\n"})
-	if code, _, stderr := runCLI("rules", "--model", manifest); code != exitUsage || !strings.Contains(stderr, "outside the model folder") {
+	if code, _, stderr := runCLI("rules", "--model", manifest); code != 2 || !strings.Contains(stderr, "outside the model folder") {
 		t.Errorf("rules outside the model = %d: %s", code, stderr)
 	}
 	if _, err := os.Stat(filepath.Join(filepath.Dir(filepath.Dir(manifest)), "escape.kicad_dru")); err == nil {

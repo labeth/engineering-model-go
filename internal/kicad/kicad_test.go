@@ -42,7 +42,7 @@ func TestParseRejectsBadInput(t *testing.T) {
 		"extra close":  "(a))",
 		"unterminated": `(a "b)`,
 		"stray atom":   "a (b)",
-		"too deep":     strings.Repeat("(", MaxExprDepth+1) + strings.Repeat(")", MaxExprDepth+1),
+		"too deep":     strings.Repeat("(", 257) + strings.Repeat(")", 257),
 		"empty":        "",
 	}
 	for name, src := range cases {
@@ -66,7 +66,7 @@ func TestReadBoundedRefusesUnsafeFiles(t *testing.T) {
 		t.Skip("symlinks are not available")
 	}
 	big := filepath.Join(tree, "big.kicad_sch")
-	testutil.WriteFile(t, big, "("+strings.Repeat(" ", MaxFileBytes)+")")
+	testutil.WriteFile(t, big, "("+strings.Repeat(" ", 8388608)+")")
 	if _, err := ReadBounded(tree, filepath.Join(tree, "ok.kicad_sch")); err != nil {
 		t.Fatalf("a plain file is refused: %v", err)
 	}

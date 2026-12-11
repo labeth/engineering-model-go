@@ -219,17 +219,21 @@ func RefPrefix(ref string) string {
 }
 
 // PositionReferences are the references of a kicad-cli position file
-// (CSV, a Ref column first), in file order.
+// (CSV, a Ref column first), in file order; a file that is not CSV is an
+// error, never an empty list.
 // TRLC-LINKS: REQ-EMG-328
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
-func PositionReferences(data []byte) []string {
+func PositionReferences(data []byte) ([]string, error) {
 	rows, err := csv.NewReader(bytes.NewReader(data)).ReadAll()
-	if err != nil || len(rows) < 2 {
-		return nil
+	if err != nil {
+		return nil, fmt.Errorf("position file: %w", err)
+	}
+	if len(rows) < 2 {
+		return nil, nil
 	}
 	out := make([]string, 0, len(rows)-1)
 	for _, r := range rows[1:] {
 		out = append(out, strings.TrimSpace(r[0]))
 	}
-	return out
+	return out, nil
 }

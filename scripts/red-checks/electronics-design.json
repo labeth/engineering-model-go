@@ -230,5 +230,13 @@
   "req": [
    "REQ-EMG-323"
   ]
+ },
+ {
+  "file": "internal/electronics/trace.go",
+  "find": "if item.Severity == \"error\" && !Waived(v.Waivers, item) {",
+  "replace": "if item.Severity == \"error\" {",
+  "req": [
+   "REQ-EMG-324"
+  ]
  }
 ]

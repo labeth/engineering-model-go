@@ -4,11 +4,13 @@ package electronics
 // The release runner (ADR-EMG-324): engkicad release runs the plan with a
 // runner (kicad-cli, or a wrapper that starts it in a container), adds the
 // normalized BOM of each variant and writes manifest.json with the sha256
-// of every file of the package and of every source. A previous package is
-// removed first, and only the files its engkicad-release/1 manifest of the
-// same board lists, so a release never deletes a file it did not write. The
-// model folder and a folder that holds a source of the board are never a
-// release folder.
+// of every file of the package and of every source. The package is made in
+// a staging folder next to the release folder and swapped in only when it is
+// complete, so a failed run leaves the previous package as it was and can be
+// rerun. The swap removes only the files the previous engkicad-release/1
+// manifest of the same board lists, so a release never deletes a file it did
+// not write. The model folder and a folder that holds a source of the board
+// are never a release folder.
 
 import (
 	"encoding/json"
@@ -46,10 +48,79 @@ type ReleaseRequest struct {
 // TRLC-LINKS: REQ-EMG-330
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
 func Release(req ReleaseRequest, run Runner) (*Manifest, error) {
+	version, err := run.Version()
+	if err != nil {
+		return nil, fmt.Errorf("kicad-cli version: %w", err)
+	}
 	r := &releaser{req: req, root: filepath.Dir(req.Bundle.ManifestPath)}
 	if err := r.prepare(); err != nil {
 		return nil, err
 	}
+	m, err := r.build(run, version)
+	if err != nil {
+		_ = os.RemoveAll(r.abs(r.stage))
+		return nil, err
+	}
+	return m, r.swap()
+}
+
+// releaser is the state of one release: the request, the model folder,
+// the release folder, the staging folder the package is made in and the
+// scan of the board.
+type releaser struct {
+	req   ReleaseRequest
+	root  string
+	out   string
+	stage string
+	scan  BoardScan
+}
+
+// abs is the absolute path of a model-relative path.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func (r *releaser) abs(rel string) string {
+	return filepath.Join(r.root, filepath.FromSlash(rel))
+}
+
+// prepare scans the board, checks the release folder and makes the
+// staging folder next to it.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
+func (r *releaser) prepare() error {
+	scan, err := scannedBoard(r.req.Bundle, r.req.Board)
+	if err != nil {
+		return err
+	}
+	r.scan = scan
+	if r.out, err = releaseDir(r.root, releaseFolder(scan.Board, r.req.Out), scan); err != nil {
+		return err
+	}
+	r.stage, err = stagingDir(r.root, r.out)
+	return err
+}
+
+// stagingDir makes a new, empty staging folder next to the release folder
+// and returns its model-relative path.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
+func stagingDir(root, out string) (string, error) {
+	parent := filepath.Join(root, filepath.FromSlash(path.Dir(out)))
+	if err := os.MkdirAll(parent, 0o755); err != nil {
+		return "", err
+	}
+	dir, err := os.MkdirTemp(parent, ".engkicad-release-")
+	if err != nil {
+		return "", err
+	}
+	rel, err := filepath.Rel(root, dir)
+	return filepath.ToSlash(rel), err
+}
+
+// build makes the package in the staging folder: the kicad-cli runs, the
+// normalized BOMs and the manifest.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func (r *releaser) build(run Runner, version string) (*Manifest, error) {
 	if err := r.runPlan(run); err != nil {
 		return nil, err
 	}
@@ -60,32 +131,23 @@ func Release(req ReleaseRequest, run Runner) (*Manifest, error) {
 	if err != nil {
 		return nil, err
 	}
-	if m.KicadVersion, err = run.Version(); err != nil {
-		return nil, fmt.Errorf("kicad-cli version: %w", err)
-	}
-	return m, writeFile(r.root, path.Join(r.out, ManifestName), manifestJSON(m))
+	m.KicadVersion = version
+	return m, writeFile(r.root, path.Join(r.stage, ManifestName), manifestJSON(m))
 }
 
-// releaser is the state of one release: the request, the model folder,
-// the release folder and the scan of the board.
-type releaser struct {
-	req  ReleaseRequest
-	root string
-	out  string
-	scan BoardScan
-}
-
-// prepare scans the board and makes the release folder.
+// swap replaces the previous package with the staged one: it removes the
+// files of the previous package and moves the staging folder in its place.
 // TRLC-LINKS: REQ-EMG-330
-// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
-func (r *releaser) prepare() error {
-	scan, err := scannedBoard(r.req.Bundle, r.req.Board)
-	if err != nil {
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
+func (r *releaser) swap() error {
+	out := r.abs(r.out)
+	if err := clearPackage(out, r.out, r.scan.Board.ID); err != nil {
 		return err
 	}
-	r.scan = scan
-	r.out, err = releaseDir(r.root, releaseFolder(scan.Board, r.req.Out), scan)
-	return err
+	if err := os.Remove(out); err != nil && !errors.Is(err, fs.ErrNotExist) {
+		return fmt.Errorf("%s: %w", r.out, err)
+	}
+	return os.Rename(r.abs(r.stage), out)
 }
 
 // scannedBoard is the scan of the board of the ID.
@@ -100,12 +162,17 @@ func scannedBoard(b model.Bundle, id string) (BoardScan, error) {
 	return BoardScan{}, fmt.Errorf("the model has no readable board %q", id)
 }
 
-// withBoardFile is the scan, or an error for a board without a board file.
+// withBoardFile is the scan, or an error for a board without a board file
+// or whose board file could not be read: the Gerbers take their copper
+// layers from it, and without it a package would lack the inner layers.
 // TRLC-LINKS: REQ-EMG-330
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
 func withBoardFile(s BoardScan) (BoardScan, error) {
 	if strings.TrimSpace(s.Board.PCB) == "" {
 		return BoardScan{}, fmt.Errorf("board %q names no board file (pcb)", s.Board.ID)
+	}
+	if s.PCB == nil {
+		return BoardScan{}, fmt.Errorf("the board file %s of board %q could not be read (engkicad check says why), so no package is made", s.Board.PCB, s.Board.ID)
 	}
 	return s, nil
 }
@@ -120,9 +187,10 @@ func releaseFolder(b model.Board, out string) string {
 	return out
 }
 
-// releaseDir makes the release folder empty: an existing folder must be
-// empty or hold a previous package of the board, and it is never the model
-// folder or a folder that holds a source of the board.
+// releaseDir checks the release folder: an existing folder must be empty
+// or hold a previous package of the board whose files its manifest lists,
+// and it is never the model folder or a folder that holds a source of the
+// board. Nothing is removed yet (swap does).
 // TRLC-LINKS: REQ-EMG-330
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
 func releaseDir(root, out string, scan BoardScan) (string, error) {
@@ -137,10 +205,20 @@ func releaseDir(root, out string, scan BoardScan) (string, error) {
 	if src := sourceIn(clean, ReleaseSources(scan)); src != "" {
 		return "", fmt.Errorf("the release folder %q holds the source %s of board %q; name a folder of its own", out, src, scan.Board.ID)
 	}
-	if err := clearPackage(abs, out, scan.Board.ID); err != nil {
-		return "", err
+	return clean, removablePackage(abs, out, scan.Board.ID)
+}
+
+// removablePackage reports why the previous package of the board in the
+// folder could not be removed whole, or nil when it can or there is none.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
+func removablePackage(abs, out, board string) error {
+	m, err := previousPackage(abs, out, board)
+	if m == nil || err != nil {
+		return err
 	}
-	return clean, os.MkdirAll(abs, 0o755)
+	_, err = listedFiles(abs, out, m)
+	return err
 }
 
 // sourceIn is the first model-relative source inside the folder dir, or "".
@@ -272,7 +350,7 @@ func fileExists(abs string) bool {
 // TRLC-LINKS: REQ-EMG-330
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
 func (r *releaser) runPlan(run Runner) error {
-	for _, st := range ReleasePlan(r.scan, r.out) {
+	for _, st := range ReleasePlan(r.scan, r.stage) {
 		if err := os.MkdirAll(filepath.Join(r.root, filepath.FromSlash(outArg(st.Args))), 0o755); err != nil {
 			return err
 		}
@@ -320,7 +398,7 @@ func (r *releaser) writeNormalBOMs() error {
 // TRLC-LINKS: REQ-EMG-327, REQ-EMG-330
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
 func (r *releaser) writeNormalBOM(variant string) error {
-	dir := path.Join(r.out, model.OutputBOM, variant)
+	dir := path.Join(r.stage, model.OutputBOM, variant)
 	rows, err := kicad.ReadBOM(r.root, filepath.Join(r.root, filepath.FromSlash(path.Join(dir, "kicad-bom.csv"))))
 	if err != nil {
 		return err
@@ -371,7 +449,7 @@ func (r *releaser) manifest() (*Manifest, error) {
 	for _, v := range b.AllVariants() {
 		m.Variants = append(m.Variants, v.Name)
 	}
-	files, err := packageFiles(r.root, r.out)
+	files, err := packageFiles(r.root, r.stage)
 	if err != nil {
 		return nil, err
 	}

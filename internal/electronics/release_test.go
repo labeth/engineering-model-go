@@ -128,8 +128,9 @@ func checkRuns(t *testing.T, runs [][]string) {
 }
 
 // A released board without a package, of another revision, with a lite
-// position file that places a DNP part or with a DRC that did not pass is
-// reported.
+// position file that places a DNP part or cannot be read, or with a DRC
+// that did not pass is reported.
+// Mutation: ignoring an unreadable position file leaves its DNP unchecked.
 // TRLC-LINKS: REQ-EMG-328, REQ-EMG-329
 func TestReleaseCheckFindings(t *testing.T) {
 	runRed(t, []redCase{
@@ -145,6 +146,10 @@ func TestReleaseCheckFindings(t *testing.T) {
 	testutil.WriteFile(t, filepath.Join(root, "release", "A", "positions", "lite", "positions.csv"), "Ref,Val,Package,PosX,PosY,Rot,Side\n\"U3\",\"24LC02\",\"SOIC-8\",1,2,0,top\n")
 	if got := lines(withCode(findings(t, manifest), CodeVariantMismatch)); !strings.Contains(got, "places U3") {
 		t.Errorf("a lite position file that places the DNP U3 is not reported:\n%s", got)
+	}
+	testutil.WriteFile(t, filepath.Join(root, "release", "A", "positions", "lite", "positions.csv"), "Ref,Val\n\"U3,24LC02\n")
+	if got := lines(withCode(findings(t, manifest), CodeReleaseIncomplete)); !strings.Contains(got, "positions.csv of variant \"lite\" is unreadable") {
+		t.Errorf("an unreadable lite position file is not reported:\n%s", got)
 	}
 	testutil.ApplyEdit(t, root, edit(drcFile, `"violations": []`, `"violations": [{"type": "clearance", "severity": "error", "description": "x"}]`))
 	if got := lines(withCode(findings(t, manifest), CodeReleaseUnclean)); !strings.Contains(got, "DRC is fail") {
@@ -228,5 +233,67 @@ func mustExist(t *testing.T, paths ...string) {
 		if _, err := os.Lstat(p); err != nil {
 			t.Errorf("%s was removed: %v", filepath.Base(p), err)
 		}
+	}
+}
+
+// failingKicad is a kicad-cli whose STEP export fails, after the runs
+// before it wrote their files.
+type failingKicad struct{ fakeKicad }
+
+// Run fails the STEP export and runs the others.
+func (f *failingKicad) Run(args []string) error {
+	if args[2] == "step" {
+		return os.ErrPermission
+	}
+	return f.fakeKicad.Run(args)
+}
+
+// A failed release leaves the previous package as it was and no staging
+// folder, so the checks still accept it and a rerun replaces it; a failed
+// first release leaves no release folder.
+// Mutation: making the package in the release folder itself leaves a
+// folder with files but no manifest, which the rerun refuses.
+// TRLC-LINKS: REQ-EMG-330
+func TestAFailedReleaseCanBeRerun(t *testing.T) {
+	manifest, run := released(t)
+	root := filepath.Dir(manifest)
+	b := load(t, manifest)
+	failing := &failingKicad{fakeKicad{t: t, root: root}}
+	refuseRelease(t, releaseErr(failing, ReleaseRequest{Bundle: b, Board: "BRD-NODE"}), "step")
+	onlyEntry(t, filepath.Join(root, "release"), "A")
+	if diags := findings(t, manifest); len(diags) != 0 {
+		t.Errorf("the previous package has findings after a failed release:\n%s", lines(diags))
+	}
+	if _, err := Release(ReleaseRequest{Bundle: b, Board: "BRD-NODE"}, run); err != nil {
+		t.Fatalf("a rerun after a failed release: %v", err)
+	}
+	onlyEntry(t, filepath.Join(root, "release"), "A")
+	refuseRelease(t, releaseErr(failing, ReleaseRequest{Bundle: b, Board: "BRD-NODE", Out: "first/A"}), "step")
+	onlyEntry(t, filepath.Join(root, "first"))
+}
+
+// onlyEntry fails the test unless the folder holds exactly the names.
+func onlyEntry(t *testing.T, dir string, names ...string) {
+	t.Helper()
+	entries, _ := os.ReadDir(dir)
+	var got []string
+	for _, e := range entries {
+		got = append(got, e.Name())
+	}
+	if strings.Join(got, ",") != strings.Join(names, ",") {
+		t.Errorf("%s holds %v, want %v", filepath.Base(dir), got, names)
+	}
+}
+
+// A board whose board file cannot be read gets no package: the Gerbers
+// would fall back to F.Cu and B.Cu and miss the inner copper.
+// Mutation: releasing with an unread board file runs kicad-cli.
+// TRLC-LINKS: REQ-EMG-330
+func TestReleaseNeedsAReadableBoardFile(t *testing.T) {
+	manifest := copyFixture(t, edit("hardware/node.kicad_pcb", "(kicad_pcb", "(kicad_pcb ("))
+	run := &fakeKicad{t: t, root: filepath.Dir(manifest)}
+	refuseRelease(t, releaseErr(run, ReleaseRequest{Bundle: load(t, manifest), Board: "BRD-NODE", Out: "out"}), "node.kicad_pcb", "could not be read")
+	if len(run.runs) != 0 {
+		t.Errorf("kicad-cli ran %d times for an unreadable board file", len(run.runs))
 	}
 }
