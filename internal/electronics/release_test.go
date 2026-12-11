@@ -235,3 +235,52 @@ func mustExist(t *testing.T, paths ...string) {
 		}
 	}
 }
+
+// failingKicad is a kicad-cli whose STEP export fails, after the runs
+// before it wrote their files.
+type failingKicad struct{ fakeKicad }
+
+// Run fails the STEP export and runs the others.
+func (f *failingKicad) Run(args []string) error {
+	if args[2] == "step" {
+		return os.ErrPermission
+	}
+	return f.fakeKicad.Run(args)
+}
+
+// A failed release leaves the previous package as it was and no staging
+// folder, so the checks still accept it and a rerun replaces it; a failed
+// first release leaves no release folder.
+// Mutation: making the package in the release folder itself leaves a
+// folder with files but no manifest, which the rerun refuses.
+// TRLC-LINKS: REQ-EMG-330
+func TestAFailedReleaseCanBeRerun(t *testing.T) {
+	manifest, run := released(t)
+	root := filepath.Dir(manifest)
+	b := load(t, manifest)
+	failing := &failingKicad{fakeKicad{t: t, root: root}}
+	refuseRelease(t, releaseErr(failing, ReleaseRequest{Bundle: b, Board: "BRD-NODE"}), "step")
+	onlyEntry(t, filepath.Join(root, "release"), "A")
+	if diags := findings(t, manifest); len(diags) != 0 {
+		t.Errorf("the previous package has findings after a failed release:\n%s", lines(diags))
+	}
+	if _, err := Release(ReleaseRequest{Bundle: b, Board: "BRD-NODE"}, run); err != nil {
+		t.Fatalf("a rerun after a failed release: %v", err)
+	}
+	onlyEntry(t, filepath.Join(root, "release"), "A")
+	refuseRelease(t, releaseErr(failing, ReleaseRequest{Bundle: b, Board: "BRD-NODE", Out: "first/A"}), "step")
+	onlyEntry(t, filepath.Join(root, "first"))
+}
+
+// onlyEntry fails the test unless the folder holds exactly the names.
+func onlyEntry(t *testing.T, dir string, names ...string) {
+	t.Helper()
+	entries, _ := os.ReadDir(dir)
+	var got []string
+	for _, e := range entries {
+		got = append(got, e.Name())
+	}
+	if strings.Join(got, ",") != strings.Join(names, ",") {
+		t.Errorf("%s holds %v, want %v", filepath.Base(dir), got, names)
+	}
+}
