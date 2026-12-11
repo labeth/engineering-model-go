@@ -3272,7 +3272,13 @@ decisions:
   - 'The engine cannot tell from the model when the option was on: the acceptance date of the tier decision bounds the records counted after it is turned off, and git history is the evidence of their dates.'
 - id: DEC-HEALTH-AI-DECIDES-2026-12-11
   title: The requirements of the AI decides option stay implemented, deferred by one POA&M item, until a person reviews them
-  status: proposed
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-11"
+    statement: 'Accepted by the repository owner, verbatim: "accept the health decisions too", given when the supervising agent listed this decision among the health decisions of the AI decides change. Recorded by the supervising agent.'
+    role: owner
+    independence: author
   date: 2026-12-11
   context: |-
     REQ-EMG-301 to REQ-EMG-304 (the AI decides option, ADR-EMG-301) are new. A requirement is never verified without a
@@ -3280,7 +3286,7 @@ decisions:
     lifecycle.requirement_unverified, an error, so the model check fails unless a POA&M item defers it. The new item
     POAM-HUMAN-REVIEW-AI-DECIDES-2026-12-11 grows the deferred set against the base revision, which enghealth check reports
     as health.policy_weakened until health.policyDecision names an accepted decision that records it. Recommended by the
-    implementing agent; awaiting the owner.
+    implementing agent; accepted by the owner on 2026-12-11.
   decision: |-
     REQ-EMG-301 to REQ-EMG-304 stay implemented and POAM-HUMAN-REVIEW-AI-DECIDES-2026-12-11 (due 2027-01-31, with a reason)
     defers their lifecycle.requirement_unverified until a person reviews the change and records verified. Once the owner

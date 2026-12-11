@@ -505,7 +505,7 @@ lifecycle:
   tierDecision: DEC-TIER-OPERATIONAL
 requirementLinks: strict
 health:
-  policyDecision: DEC-HEALTH-STRATEGY-API-2026-12-09
+  policyDecision: DEC-HEALTH-AI-DECIDES-2026-12-11
   exclude:
   - generated/**
   - internal/model/sysml_metamodel_generated.go
