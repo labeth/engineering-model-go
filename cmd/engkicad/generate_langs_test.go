@@ -23,7 +23,7 @@ func TestLanguageGeneratorsWriteAndCheck(t *testing.T) {
 		regenerate(t, manifest, langFile{cmd: cmd, file: file})
 	}
 	bare := testutil.ElectronicsFixture(t, testutil.Edit{File: "model/electronics.yml", Old: "    py: host/board.py\n", New: ""})
-	if code, _, stderr := runCLI("py", "--model", bare); code != exitUsage || !strings.Contains(stderr, "electronics.generate.py") {
+	if code, _, stderr := runCLI("py", "--model", bare); code != 2 || !strings.Contains(stderr, "electronics.generate.py") {
 		t.Errorf("py without a path = %d: %s", code, stderr)
 	}
 }
@@ -37,16 +37,16 @@ func regenerate(t *testing.T, manifest string, lf langFile) {
 	t.Helper()
 	cmd, file := lf.cmd, lf.file
 	abs := filepath.Join(filepath.Dir(manifest), filepath.FromSlash(file))
-	if code, _, stderr := runCLI(cmd, "--model", manifest, "--check"); code != exitOK {
+	if code, _, stderr := runCLI(cmd, "--model", manifest, "--check"); code != 0 {
 		t.Errorf("%s --check fails on the committed file: %s", cmd, stderr)
 	}
 	if err := os.Remove(abs); err != nil {
 		t.Fatal(err)
 	}
-	if code, _, _ := runCLI(cmd, "--model", manifest, "--check"); code != exitFail {
+	if code, _, _ := runCLI(cmd, "--model", manifest, "--check"); code != 1 {
 		t.Errorf("%s --check passes without %s", cmd, file)
 	}
-	if code, stdout, stderr := runCLI(cmd, "--model", manifest); code != exitOK || !strings.Contains(stdout, "wrote "+file) {
+	if code, stdout, stderr := runCLI(cmd, "--model", manifest); code != 0 || !strings.Contains(stdout, "wrote "+file) {
 		t.Fatalf("%s = %d: %s%s", cmd, code, stdout, stderr)
 	}
 	assertWritten(t, abs, "ENGMODEL-GENERATED: engkicad "+cmd)
@@ -58,13 +58,13 @@ func regenerate(t *testing.T, manifest string, lf langFile) {
 // TRLC-LINKS: REQ-EMG-338
 func TestRulesWritesTheRulesOfEachBoard(t *testing.T) {
 	manifest := testutil.ElectronicsFixture(t, testutil.Edit{File: "model/electronics.yml", Old: "    rules: hardware/node.kicad_dru\n", New: "    rules: hardware/board.kicad_dru\n"})
-	if code, _, _ := runCLI("rules", "--model", manifest, "--check"); code != exitFail {
+	if code, _, _ := runCLI("rules", "--model", manifest, "--check"); code != 1 {
 		t.Fatalf("rules --check passes without the board's file")
 	}
-	if code, stdout, _ := runCLI("rules", "--model", manifest); code != exitOK || !strings.Contains(stdout, "wrote hardware/board.kicad_dru") {
+	if code, stdout, _ := runCLI("rules", "--model", manifest); code != 0 || !strings.Contains(stdout, "wrote hardware/board.kicad_dru") {
 		t.Fatalf("rules = %d: %s", code, stdout)
 	}
-	if code, _, stderr := runCLI("rules", "--model", manifest, "--check"); code != exitOK {
+	if code, _, stderr := runCLI("rules", "--model", manifest, "--check"); code != 0 {
 		t.Errorf("rules --check fails after writing: %s", stderr)
 	}
 }
