@@ -153,3 +153,29 @@ func assertOutsideUntouched(t *testing.T, outside string) {
 		t.Errorf("the file outside the model was overwritten: %q", data)
 	}
 }
+
+// A generator validates the electronics document first: a layout constraint
+// on an unknown net class is an error, so rules prints it, writes nothing and
+// exits 1 instead of writing a rule with an empty net class pattern.
+// Mutation: generating without validModel writes the rule with an empty pattern.
+// TRLC-LINKS: REQ-EMG-319
+func TestGeneratorWritesNothingForAnInvalidModel(t *testing.T) {
+	manifest := testutil.ElectronicsFixture(t, testutil.Edit{File: "model/electronics.yml", Old: "    netClass: NC-POWER\n", New: "    netClass: NC-GHOST\n"})
+	rules := filepath.Join(filepath.Dir(manifest), "hardware", "node.kicad_dru")
+	before, err := os.ReadFile(rules)
+	if err != nil {
+		t.Fatal(err)
+	}
+	code, stdout, stderr := runCLI("rules", "--model", manifest)
+	if code != 1 || stdout != "" {
+		t.Fatalf("rules on an invalid model = %d\n%s%s", code, stdout, stderr)
+	}
+	for _, want := range []string{"NC-GHOST", "nothing is written"} {
+		if !strings.Contains(stderr, want) {
+			t.Errorf("the error output lacks %q:\n%s", want, stderr)
+		}
+	}
+	if after, _ := os.ReadFile(rules); string(after) != string(before) {
+		t.Errorf("rules on an invalid model changed %s:\n%s", filepath.Base(rules), after)
+	}
+}

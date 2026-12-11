@@ -196,8 +196,30 @@ func runGenerate(name string) func(args []string, s streams) int {
 		if !ok {
 			return exitUsage
 		}
+		if !validModel(b, s) {
+			return exitFail
+		}
 		return generate(b, genRequest{command: name, check: *check}, s)
 	}
+}
+
+// validModel reports whether the electronics document has no error at the
+// tier; it prints the errors otherwise, and the generators then write
+// nothing (INV-MODEL-GENERATION-ONLY-WHEN-VALID).
+// TRLC-LINKS: REQ-EMG-319, REQ-EMG-321, REQ-EMG-338
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, DO-MODEL-DIAGNOSTICS
+func validModel(b model.Bundle, s streams) bool {
+	diags := validate.SortDiagnostics(validate.ApplyTierPolicy(b, validate.ElectronicsDiagnostics(b)))
+	if !validate.HasErrors(diags) {
+		return true
+	}
+	for _, d := range diags {
+		if d.Severity == validate.SeverityError {
+			fmt.Fprintln(s.err, d.Line())
+		}
+	}
+	fmt.Fprintln(s.err, "engkicad: the electronics document has errors (engkicad check lists them with their fixes); nothing is written")
+	return false
 }
 
 // genRequest is the engkicad subcommand whose generated files a run
