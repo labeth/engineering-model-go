@@ -21,7 +21,11 @@ import (
 // requirement. Each such record is listed for a person to audit
 // (acceptance.ai_decided). A risk, a threat scenario, a tier or information
 // class decision and a decision that sets the option are never accepted by
-// an AI agent.
+// an AI agent. The option has three states: on; turned off, an explicit AI
+// decides: no line, under which the records an AI agent dated on or before
+// the acceptance of the tier decision still count; and never on (no AI
+// decides line, another value, or yes without a risk a person accepted),
+// under which no record of an AI agent counts.
 
 // AIDecidesRole is the acceptedBy.role of an acceptance an AI agent recorded
 // under the AI decides option.
@@ -41,14 +45,15 @@ var calendarDate = regexp.MustCompile(`\b\d{4}-\d{2}-\d{2}\b`)
 // agent; bot, automation and pipeline mark automation, which never decides.
 var aiAgentWords = setOf([]string{"ai", "llm", "agent", "agents", "assistant"})
 
-// aiDecides is the state of the option in a model: on, the risk it names,
-// why it is off although requested, and the acceptance date of the tier
-// decision (records an AI agent dated after it while the option is off do
-// not count).
+// aiDecides is the state of the option in a model: on, turned off (an
+// explicit AI decides: no line), the risk it names, why it is not on, and the
+// acceptance date of the tier decision (records an AI agent dated after it
+// do not count once the option is turned off; none counts when it was never
+// on).
 type aiDecides struct {
-	on, requested bool
-	risk, reason  string
-	since         time.Time
+	on, requested, turnedOff bool
+	risk, reason             string
+	since                    time.Time
 }
 
 // readAIDecides reads the option from the accepted tier decision that
@@ -62,9 +67,14 @@ func readAIDecides(b model.Bundle, refs AcceptanceRefs) aiDecides {
 	}
 	state := aiDecides{since: acceptanceDate(dec.AcceptedBy)}
 	value, risk := aiDecidesLabels(dec.Decision)
-	state.requested, state.risk = strings.EqualFold(firstWord(value), "yes"), risk
+	word, id := firstWord(value), strings.TrimSpace(dec.ID)
+	state.requested, state.risk = strings.EqualFold(word, "yes"), risk
 	if !state.requested {
-		state.reason = fmt.Sprintf("tier decision %s has no AI decides: yes line", strings.TrimSpace(dec.ID))
+		state.turnedOff = strings.EqualFold(word, "no")
+		state.reason = fmt.Sprintf("tier decision %s has no AI decides: yes line", id)
+		if state.turnedOff {
+			state.reason = fmt.Sprintf("tier decision %s says AI decides: no", id)
+		}
 		return state
 	}
 	state.reason = aiDecidesRiskProblem(b, refs, risk)
@@ -157,12 +167,26 @@ func parseDate(value string) time.Time {
 }
 
 // madeWhileOn reports whether a record of an AI agent dated date counts
-// while the option is off: it is dated, and on or before the acceptance date
-// of the tier decision that turned the option off.
+// while the option is off: the tier decision turned it off with an explicit
+// AI decides: no line, and the record is dated on or before the acceptance
+// date of that tier decision (an undated tier acceptance bounds nothing: every
+// dated record is after the zero time). A model that never turned the option
+// on has no such record.
 // TRLC-LINKS: REQ-EMG-303
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func (s aiDecides) madeWhileOn(date time.Time) bool {
-	return !date.IsZero() && !s.since.IsZero() && !date.After(s.since)
+	return s.turnedOff && !date.IsZero() && !date.After(s.since)
+}
+
+// refusal says why a record of an AI agent does not count while the option
+// is not on.
+// TRLC-LINKS: REQ-EMG-301, REQ-EMG-303
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func (s aiDecides) refusal() string {
+	if s.turnedOff {
+		return "AI decides is off (" + s.reason + ") and the record is not dated on or before the acceptance of the tier decision"
+	}
+	return "AI decides is off (" + s.reason + ")"
 }
 
 // IsAIActor reports whether an acceptance actor is an AI agent: an AI model
@@ -264,14 +288,17 @@ func (s aiDecides) decisionVerdict(refs AcceptanceRefs, d model.Decision) (aiVer
 		return aiRefused, why + ", even with AI decides on"
 	}
 	if strings.TrimSpace(rec.Role) != AIDecidesRole {
+		if !s.on && !s.turnedOff {
+			return aiRefused, s.refusal()
+		}
 		return aiRefused, "an acceptance an AI agent records under AI decides has role " + AIDecidesRole
 	}
 	return s.verdictAt(parseDate(rec.Date))
 }
 
 // verdictAt is the verdict of a record of an AI agent dated date: allowed
-// while the option is on, counted with a warning when made while it was on,
-// refused otherwise.
+// while the option is on, counted with a warning when dated on or before the
+// acceptance of a tier decision that turned it off, refused otherwise.
 // TRLC-LINKS: REQ-EMG-301, REQ-EMG-303
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func (s aiDecides) verdictAt(date time.Time) (aiVerdict, string) {
@@ -281,7 +308,7 @@ func (s aiDecides) verdictAt(date time.Time) (aiVerdict, string) {
 	case s.madeWhileOn(date):
 		return aiWhileOn, ""
 	}
-	return aiRefused, "AI decides is off (" + s.reason + ") and the record is dated after the acceptance of the tier decision"
+	return aiRefused, s.refusal()
 }
 
 // aiDecisionDiagnostics reports the acceptance of a decision by an AI agent

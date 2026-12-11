@@ -17,11 +17,15 @@ semantic versioning.
   to audit. Even with the option on, an AI agent never accepts a risk, a threat scenario, a `DEC-TIER-*` or
   `DEC-INFO-CLASS` decision or a decision whose text has an `AI decides` line: those stay `acceptance.actor_not_person`,
   as does an AI acceptance without `role: ai-decides`; an AI-decided acceptance with a person's independence is
-  `model.invalid_acceptance`. A bot account and an actor of kind `system` are not AI agents. With the option off (the
-  line deleted or `no`, or the risk not so accepted), records dated on or before the tier decision's acceptance date
-  are `acceptance.ai_decided_while_off` (warning, review them), and later ones do not count
-  (`acceptance.actor_not_person`, or `lifecycle.requirement_unapproved` for a requirement). Both new codes fire only on
-  records a model opts into, so they need no rollout. `AcceptanceRefs.Resolves` stays person-only: a `decisionRef` to an
+  `model.invalid_acceptance`. A bot account and an actor of kind `system` are not AI agents. The option has three
+  states. Turned off by an explicit `AI decides: no` line, records dated on or before the tier decision's acceptance
+  date are `acceptance.ai_decided_while_off` (warning, review them), and later or undated ones do not count
+  (`acceptance.actor_not_person`, or `lifecycle.requirement_unapproved` for a requirement). Never on (no `AI decides`
+  line, another value, or `AI decides: yes` whose risk is not, or no longer, accepted by a person), no record of an AI
+  agent counts, whatever its date: each stays `acceptance.actor_not_person`, so a model that never opted in keeps the
+  rule of earlier releases. To turn the option off and keep the records made while it was on, write `AI decides: no`
+  and have the person accept the tier decision again. Both new codes fire only on records a model opts into, so they
+  need no rollout. `AcceptanceRefs.Resolves` stays person-only: a `decisionRef` to an
   AI-decided decision resolves no risk acceptance.
 
 ## [0.17.1] — 2026-12-09: the strategy API

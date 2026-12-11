@@ -1,6 +1,12 @@
 [
  {
   "file": "internal/validate/ai_decides.go",
+  "find": "\t\tif !riskRecordedAccepted(r) || !refs.Resolves(r) {",
+  "replace": "\t\tif !refs.Resolves(r) {",
+  "req": "REQ-EMG-301"
+ },
+ {
+  "file": "internal/validate/ai_decides.go",
   "find": "\tcase s.on:\n\t\treturn aiAllowed, \"\"\n",
   "replace": "",
   "req": "REQ-EMG-301"
@@ -9,6 +15,36 @@
   "file": "internal/validate/ai_decides.go",
   "find": "\t\tif !riskRecordedAccepted(r) || !refs.Resolves(r) {",
   "replace": "\t\tif !riskRecordedAccepted(r) {",
+  "req": "REQ-EMG-301"
+ },
+ {
+  "file": "internal/validate/decision_acceptance.go",
+  "find": "\t\tif !counts || p.Field != \"independence\" {",
+  "replace": "\t\tif true {",
+  "req": "REQ-EMG-301"
+ },
+ {
+  "file": "internal/validate/decision_acceptance.go",
+  "find": "\tif counts {\n\t\treturn append(diags, ai.aiDecisionDiagnostics(path, d, verdict)...)\n\t}",
+  "replace": "\tif counts {\n\t\treturn append(append(diags, r.notPersonDiagnostics(path, d.AcceptedBy, why)...), ai.aiDecisionDiagnostics(path, d, verdict)...)\n\t}",
+  "req": "REQ-EMG-301"
+ },
+ {
+  "file": "internal/validate/ai_decides.go",
+  "find": "\treturn \"AI decides is off (\" + s.reason + \")\"\n}",
+  "replace": "\treturn \"\"\n}",
+  "req": "REQ-EMG-301"
+ },
+ {
+  "file": "internal/validate/ai_decides.go",
+  "find": "Message: who + \" under AI decides (\" + s.risk + \"): a person audits it\"}",
+  "replace": "Message: who}",
+  "req": "REQ-EMG-301"
+ },
+ {
+  "file": "internal/validate/ai_decides.go",
+  "find": "\t\treturn kind == model.ActorKindAgent\n",
+  "replace": "\t\treturn false\n",
   "req": "REQ-EMG-301"
  },
  {
@@ -28,6 +64,42 @@
   "find": "\tif strings.TrimSpace(rec.Role) != AIDecidesRole {",
   "replace": "\tif false {",
   "req": "REQ-EMG-302"
+ },
+ {
+  "file": "internal/validate/ai_decides.go",
+  "find": "id == \"DEC-INFO-CLASS\", strings.HasPrefix(id, \"DEC-INFO-CLASS-\"):",
+  "replace": "id == \"DEC-INFO-CLASS\":",
+  "req": "REQ-EMG-302"
+ },
+ {
+  "file": "internal/validate/ai_decides.go",
+  "find": "value != \"\" && !reviewIndependences[value]",
+  "replace": "false && value != \"\"",
+  "req": "REQ-EMG-302"
+ },
+ {
+  "file": "internal/validate/ai_decides.go",
+  "find": "\"an engineering-flow agent\"})",
+  "replace": "\"an engineering-flow agent\", \"a bot account\"})",
+  "req": "REQ-EMG-302"
+ },
+ {
+  "file": "internal/validate/ai_decides.go",
+  "find": "\t\treturn kind == model.ActorKindAgent\n",
+  "replace": "\t\treturn kind != model.ActorKindPerson\n",
+  "req": "REQ-EMG-302"
+ },
+ {
+  "file": "internal/validate/acceptance.go",
+  "find": "\treturn append(diags, r.notPersonDiagnostics(path, rec, \"\")...)\n",
+  "replace": "\treturn diags\n",
+  "req": "REQ-EMG-302"
+ },
+ {
+  "file": "internal/validate/ai_decides.go",
+  "find": "\treturn s.turnedOff && !date.IsZero()",
+  "replace": "\treturn !date.IsZero()",
+  "req": "REQ-EMG-303"
  },
  {
   "file": "internal/validate/ai_decides.go",

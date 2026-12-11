@@ -59086,7 +59086,7 @@
     },
     {
       "id": "REQ-EMG-233",
-      "text": "When model check is requested, the engineering model go shall reject each acceptance record whose actor is not a person.",
+      "text": "When model check is requested, the engineering model go shall reject each acceptance record whose actor is not a person except as REQ-EMG-301 allows.",
       "units": [
         "EVT-MODEL-CHECK-REQUESTED",
         "FLOW-MODEL-CHECK",
@@ -59359,7 +59359,7 @@
     },
     {
       "id": "REQ-EMG-239",
-      "text": "When model check is requested, the engineering model go shall reject each acceptance record whose independence is not the independence of a person.",
+      "text": "When model check is requested, the engineering model go shall reject each acceptance record whose independence is not the independence of a person except as REQ-EMG-301 allows.",
       "units": [
         "EVT-MODEL-CHECK-REQUESTED",
         "FLOW-MODEL-CHECK",
@@ -59393,7 +59393,7 @@
     },
     {
       "id": "REQ-EMG-240",
-      "text": "When model check is requested, the engineering model go shall reject each acceptance record whose actor is an actor of kind agent or system.",
+      "text": "When model check is requested, the engineering model go shall reject each acceptance record whose actor is an actor of kind agent or system except as REQ-EMG-301 allows.",
       "units": [
         "EVT-MODEL-CHECK-REQUESTED",
         "FLOW-MODEL-CHECK",
@@ -65971,72 +65971,77 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AIDECIDESLABELS",
           "path": "internal/validate/ai_decides.go",
-          "line": 94
+          "line": 104
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AIDECIDESRISKPROBLEM",
           "path": "internal/validate/ai_decides.go",
-          "line": 112
+          "line": 122
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AIDECISIONDIAGNOSTICS",
           "path": "internal/validate/ai_decides.go",
-          "line": 293
+          "line": 320
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AUDITDIAGNOSTIC",
           "path": "internal/validate/ai_decides.go",
-          "line": 308
+          "line": 335
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--DECISIONVERDICT",
           "path": "internal/validate/ai_decides.go",
-          "line": 258
+          "line": 282
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--FIRSTWORD",
           "path": "internal/validate/ai_decides.go",
-          "line": 131
+          "line": 141
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--HASAIAGENTNAME",
           "path": "internal/validate/ai_decides.go",
-          "line": 205
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--HASAIAGENTWORD",
           "path": "internal/validate/ai_decides.go",
-          "line": 212
+          "line": 236
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--ISAIACTOR",
           "path": "internal/validate/ai_decides.go",
-          "line": 174
+          "line": 198
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--ISAIMODELACTOR",
           "path": "internal/validate/ai_decides.go",
-          "line": 190
+          "line": 214
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--NAMEDTIERDECISION",
           "path": "internal/validate/ai_decides.go",
-          "line": 78
+          "line": 88
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--READAIDECIDES",
           "path": "internal/validate/ai_decides.go",
-          "line": 58
+          "line": 63
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--REFUSAL",
+          "path": "internal/validate/ai_decides.go",
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--VERDICTAT",
           "path": "internal/validate/ai_decides.go",
-          "line": 277
+          "line": 304
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--WORDS",
           "path": "internal/validate/ai_decides.go",
-          "line": 224
+          "line": 248
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-DECISION-ACCEPTANCE-GO--DECISIONFIELDDIAGNOSTICS",
@@ -66070,12 +66075,12 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AIEXCLUDED",
           "path": "internal/validate/ai_decides.go",
-          "line": 233
+          "line": 257
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--DECISIONVERDICT",
           "path": "internal/validate/ai_decides.go",
-          "line": 258
+          "line": 282
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-DECISION-ACCEPTANCE-GO--DECISIONFIELDDIAGNOSTICS",
@@ -66094,7 +66099,7 @@
     },
     {
       "id": "REQ-EMG-303",
-      "text": "When model check is requested, the engineering model go shall report each acceptance by an AI agent made while the AI decides option was on once the option is off.",
+      "text": "When model check is requested, the engineering model go shall report each acceptance by an AI agent dated on or before the acceptance of a tier decision with an explicit AI decides: no line.",
       "units": [
         "EVT-MODEL-CHECK-REQUESTED",
         "FLOW-MODEL-CHECK",
@@ -66104,37 +66109,42 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--ACCEPTANCEDATE",
           "path": "internal/validate/ai_decides.go",
-          "line": 141
+          "line": 151
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AIDECISIONDIAGNOSTICS",
           "path": "internal/validate/ai_decides.go",
-          "line": 293
+          "line": 320
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AUDITDIAGNOSTIC",
           "path": "internal/validate/ai_decides.go",
-          "line": 308
+          "line": 335
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--DECISIONVERDICT",
           "path": "internal/validate/ai_decides.go",
-          "line": 258
+          "line": 282
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--MADEWHILEON",
           "path": "internal/validate/ai_decides.go",
-          "line": 164
+          "line": 177
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--PARSEDATE",
           "path": "internal/validate/ai_decides.go",
-          "line": 151
+          "line": 161
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--REFUSAL",
+          "path": "internal/validate/ai_decides.go",
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--VERDICTAT",
           "path": "internal/validate/ai_decides.go",
-          "line": 277
+          "line": 304
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-DECISION-ACCEPTANCE-GO--DECISIONFIELDDIAGNOSTICS",
@@ -66163,12 +66173,12 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AIREQUIREMENTDIAGNOSTICS",
           "path": "internal/validate/ai_decides.go",
-          "line": 324
+          "line": 351
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AUDITDIAGNOSTIC",
           "path": "internal/validate/ai_decides.go",
-          "line": 308
+          "line": 335
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--LIFECYCLEREQUIREMENTDIAGNOSTICS",
