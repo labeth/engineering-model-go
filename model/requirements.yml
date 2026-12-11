@@ -3421,3 +3421,65 @@ requirements:
       - EVT-GENERATION-RUN-REQUESTED
       - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
     realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-339
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall load the simulators of each board with their level, source, unit, tool, configuration file and covered parts, reject a simulator whose kind, source or source fields do not hold, and report a simulator whose board or unit names no board or functional unit.'
+    notes: 'ADR-EMG-329, ADR-EMG-331. electronics.simulators[] (SIM-*): board, kind firmware_emulator or host_model, source project (unit required; no tool, no covers) or external (tool with name, version and digest, and config required; no unit), covers, command. The CUE schema rejects the rest; an unknown board or unit is electronics.reference_unknown. A part may say firmwareVisible.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a simulator names an unknown board or unit, then reference_unknown is reported at that field; when an external simulator has a unit or no config, or an in-project one has a tool, then the document does not load.'
+    appliesTo:
+      - FU-MODEL-LOADER
+      - FU-VALIDATION-ENGINE
+      - FU-ELECTRONICS-CHECKS
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-340
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall read the ENGMODEL-SIMULATES markers of the source files with the owner unit of each file, and report a marker that names an unknown board or part or that lies outside the in-project simulators of its board, and an in-project simulator whose unit carries no marker of its board.'
+    notes: 'ADR-EMG-331. // ENGMODEL-SIMULATES: <BRD-ID>: <part>, <part> on any comment line of a source file; a part is a reference designator of a symbol of the board or a PART-* record with a symbol on it. electronics.simulator_marker_unknown (an error at every tier; also an unknown covers entry of an external simulator) and electronics.simulator_unit_missing (tier row DDWEE). engkicad check reads the markers of the code under the model folder.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the host model marker names U9, then simulator_marker_unknown is reported at the marker; when the marker is removed, then simulator_unit_missing is reported at the simulator''s unit.'
+    appliesTo:
+      - FU-CODEMAP-INFERENCE
+      - FU-ELECTRONICS-CHECKS
+      - IF-CLI-ENGKICAD
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-341
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall report each board without a simulator and each board part the firmware sees that no simulator of the board covers, deferred at poc and prototype, a warning at mvp and an error from product.'
+    notes: 'ADR-EMG-330, ADR-EMG-331. electronics.simulator_missing and electronics.simulator_part_uncovered, tier row DDWEE (a warning without a tier). The firmware sees a fitted IC (U, IC) that is no rail regulator and whose EM_IF names a hardware interface, whose part has an I2C address or that shares a signal net with another such IC; firmwareVisible on the part overrides it. Passives, connectors and power parts need no simulator.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the fixture loses its simulators, then simulator_missing is reported at the board; when only U2 is covered, then U3 is uncovered, a deferred warning at prototype, a warning at mvp and an error at product.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - FU-VALIDATION-ENGINE
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-342
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall report an external simulator whose tool has no exact version or a malformed digest, and a simulator whose configuration file is not a readable file inside the model folder.'
+    notes: 'ADR-EMG-331. electronics.simulator_external_unpinned (tier row WWWEE): tool.version must be an exact release (latest, ranges and wildcards are not), tool.digest when set sha256:<64 hex> or sha512:<128 hex>. electronics.simulator_config_missing (tier row DDWEE): config missing, outside the model folder, a symlink or larger than 8 MiB.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the Renode version is latest, ^1.15 or 1.x, then simulator_external_unpinned is reported at tool.version; when config names a missing file, then simulator_config_missing is reported.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-343
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall show each board simulator in the trace matrix with the board parts it covers and the markers or configuration file that record them.'
+    notes: 'ADR-EMG-331. The code index has one item of kind simulator per marker and per external simulator (its config file), linking the simulator, the board and the PART records it covers. The trace matrix has simulators: one row per simulator with board, kind, source, unit, tool@version, config, covers, parts, code and status covering or none.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the fixture is traced, then the Renode row covers U2 at sim/node.repl and the host model row covers U2 and U3 at its marker; without the marker the host model row covers none.'
+    appliesTo:
+      - FU-ALLOCATION-TRACE
+      - FU-CODEMAP-INFERENCE
+      - FU-ELECTRONICS-CHECKS
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-ELECTRONICS]

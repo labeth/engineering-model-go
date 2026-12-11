@@ -48,6 +48,7 @@ func (v *bundleValidator) registerElectronics() {
 		{"part", "electronics.parts", idsOf(e.Parts, func(x model.Part) string { return x.ID })},
 		{"electronics_verification", "electronics.verifications", idsOf(e.Verifications, func(x model.ElectronicsVerification) string { return x.ID })},
 		{"board_mate", "electronics.mates", idsOf(e.Mates, func(x model.BoardMate) string { return x.ID })},
+		{"board_simulator", "electronics.simulators", idsOf(e.Simulators, func(x model.BoardSimulator) string { return x.ID })},
 	}
 	for _, list := range lists {
 		for i, id := range list.ids {

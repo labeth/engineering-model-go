@@ -117,4 +117,8 @@ check electronics-design.json ./internal/electronics ./internal/kicad ./internal
 # contract that never implements an interface, the data objects of the hardware interfaces, and the C, Go, TypeScript,
 # Python and SystemVerilog generators with the scanner reading their markers and the rules of each board.
 check electronics-contract.json ./internal/trace ./internal/electronics ./internal/codemap ./internal/validate ./cmd/engkicad -run 'TestAGeneratedContract|TestADataObject|TestCodeNaming|TestAForeign|TestInterfaceRow|TestOneSidedInterface|TestNoInterfaceRows|TestGenerators|TestTheScannerReads|TestGeneratedFilesCompile|TestABoardRules|TestKicadRules|TestRust|TestLanguageGenerators|TestRulesWrites|TestGeneratorsWriteAndCheck|TestContractDeclarationsTakeMarkers|TestHardwareViewsAndEndpointValidation'
+# REQ-EMG-339 to REQ-EMG-343: the board simulators (ADR-EMG-329 to ADR-EMG-331): the schema and references, the
+# ENGMODEL-SIMULATES markers and the unknown or missing ones, the boards without a simulator and the uncovered parts
+# the firmware sees by tier, the pinned tool and configuration of an external simulator, and the trace rows.
+check board-simulators.json ./internal/electronics ./internal/codescan ./internal/validate ./internal/trace ./cmd/engkicad -run 'TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings'
 exit $status

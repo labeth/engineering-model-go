@@ -1,0 +1,47 @@
+{
+  "requirement": "REQ-EMG-343",
+  "checks": [
+    {
+      "file": "internal/codescan/electronics.go",
+      "find": "electronics.CheckSimulators(bundle, result, markers)",
+      "replace": "electronics.CheckSimulators(bundle, result, nil)",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestCodeItemsCarryTheSimulators" }
+    },
+    {
+      "file": "internal/trace/simulators.go",
+      "find": "it.Kind != simulatorKind || it.Element != sim.ID",
+      "replace": "it.Kind != simulatorKind",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestSimulatorRowsOfTheFixture" }
+    },
+    {
+      "file": "internal/trace/trace_matrix.go",
+      "find": "matrix.Simulators = simulatorRows(bundle, evidence.Code)",
+      "replace": "_ = simulatorRows(bundle, evidence.Code)",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestSimulatorRowsOfTheFixture" }
+    },
+    {
+      "file": "internal/codescan/electronics.go",
+      "find": "item.Simulates = t.Covers",
+      "replace": "item.Simulates = nil",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestCodeItemsCarryTheSimulators" }
+    },
+    {
+      "file": "internal/electronics/simulators.go",
+      "find": "links = append(links, c.partOf(board, ref))",
+      "replace": "_ = c.partOf(board, ref)",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestSimulatorsOfTheFixtureAreClean" }
+    },
+    {
+      "file": "internal/trace/simulators.go",
+      "find": "row.Parts = append(row.Parts, partLinks(it.ModelLinks)...)",
+      "replace": "_ = partLinks(it.ModelLinks)",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestSimulatorRowsOfTheFixture" }
+    }
+  ]
+}

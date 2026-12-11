@@ -411,6 +411,8 @@ var systemRefs = []refSpec{
 	eref("electronics:electronics.mates[].interface", kHWIF),
 	eref("electronics:electronics.mates[].a.board", kBRD),
 	eref("electronics:electronics.mates[].b.board", kBRD),
+	eref("electronics:electronics.simulators[].board", kBRD),
+	eref("electronics:electronics.simulators[].unit", kFU),
 }
 
 // notReferences lists the schema fields that hold a string equal to some

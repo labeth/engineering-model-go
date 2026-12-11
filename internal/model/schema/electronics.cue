@@ -223,7 +223,11 @@ package model
 	i2c?: #I2CAddress
 	thermal?: {thetaJA: number & >0, maxTjC: number}
 	regulator?: {dropoutV?: number & >=0, quiescentA?: number & >=0}
-	description?: string
+	// firmwareVisible says whether the firmware sees the part, so a
+	// simulator of its board must cover it (ADR-EMG-331); without it the
+	// checks decide from the board.
+	firmwareVisible?: bool
+	description?:     string
 }
 
 // #ElectronicsVerification is a verification of a board: kind erc or drc
@@ -266,6 +270,53 @@ package model
 	sv?:            #NonEmpty & =~"\\.sv$"
 }
 
+// #BoardSimulator is a simulator of a board (ADR-EMG-329 to ADR-EMG-331).
+// kind is its level: firmware_emulator runs the real firmware binary on an
+// emulated MCU with simulated peripherals (Renode, QEMU), host_model runs
+// the application on the host against simulated devices behind the HAL.
+// source project is code of the functional unit unit: its source files
+// carry the marker ENGMODEL-SIMULATES: <BRD-ID>: <part>, <part> naming the
+// board and each part (reference designator or PART-*) they simulate.
+// source external is a tool pinned to an exact version (and the digest of
+// its release or image where it publishes one), with its platform or
+// configuration file in the repository (config) and the parts it covers.
+// A board without a simulator is electronics.simulator_missing and a part
+// the firmware sees that no simulator covers simulator_part_uncovered
+// (tier row DDWEE).
+#BoardSimulator: {
+	id:           =~"^SIM-"
+	name?:        #NonEmpty
+	board:        #NonEmpty
+	kind:         "firmware_emulator" | "host_model"
+	source:       "project" | "external"
+	unit?:        #NonEmpty
+	tool?:        #SimulatorTool
+	config?:      #NonEmpty
+	covers?:      [...#NonEmpty]
+	command?:     #NonEmpty
+	description?: string
+	if source == "project" {
+		unit:    #NonEmpty
+		tool?:   error("an in-project simulator (source: project) has no tool: its code is the simulator")
+		covers?: error("an in-project simulator (source: project) has no covers: the ENGMODEL-SIMULATES markers of its code name the parts")
+	}
+	if source == "external" {
+		tool:   #SimulatorTool
+		config: #NonEmpty
+		unit?:  error("an external simulator (source: external) has no unit: name its tool, config and covers")
+	}
+}
+
+// #SimulatorTool is the external tool of a simulator: its name, the exact
+// version (a release such as 1.15.3; latest, a range or a wildcard is
+// electronics.simulator_external_unpinned) and the digest of its release or
+// image (sha256:<64 hex>) where the tool publishes one.
+#SimulatorTool: {
+	name:     #NonEmpty
+	version?: #NonEmpty
+	digest?:  #NonEmpty
+}
+
 #ElectronicsModel: {
 	boards?: [...#Board]
 	blocks?: [...#Block]
@@ -276,6 +327,7 @@ package model
 	parts?: [...#Part]
 	verifications?: [...#ElectronicsVerification]
 	mates?: [...#BoardMate]
+	simulators?: [...#BoardSimulator]
 	generate?: #ElectronicsOutputs
 }
 

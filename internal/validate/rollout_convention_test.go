@@ -83,6 +83,14 @@ var optInCodes = map[string]string{
 	"electronics.power_tree_invalid":          "documents.electronics",
 	"electronics.regulator_dropout":           "documents.electronics",
 	"electronics.regulator_thermal":           "documents.electronics",
+	// The board simulator rules (ADR-EMG-329 to ADR-EMG-331) fire only on
+	// a model with the electronics document, which no release has yet.
+	"electronics.simulator_missing":           "documents.electronics",
+	"electronics.simulator_part_uncovered":    "documents.electronics",
+	"electronics.simulator_external_unpinned": "documents.electronics",
+	"electronics.simulator_config_missing":    "documents.electronics",
+	"electronics.simulator_marker_unknown":    "documents.electronics",
+	"electronics.simulator_unit_missing":      "documents.electronics",
 	"method.step_unknown":                     "documents.method",
 	"process.accepted_by_missing":             "documents.process",
 	"process.artifact_type_unknown":           "documents.process",

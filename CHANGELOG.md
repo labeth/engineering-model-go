@@ -8,6 +8,18 @@ semantic versioning.
 
 ### Added
 
+- **Board simulators (ADR-EMG-329 to ADR-EMG-331, REQ-EMG-339 to REQ-EMG-343).** The electronics document gains
+  `simulators` (`SIM-`): per board a firmware emulator (`kind: firmware_emulator`, the real firmware binary on an emulated
+  MCU) or a host board model (`kind: host_model`, the application on the host against simulated devices behind the HAL),
+  either code of the project (`source: project`, `unit`) or an external tool (`source: external`, `tool` with `name`,
+  `version` and `digest`, `config`, `covers`); parts gain `firmwareVisible`. The code of an in-project simulator carries
+  `ENGMODEL-SIMULATES: <BRD-ID>: <part>, <part>`, which `internal/codescan` reads. Six new codes:
+  `electronics.simulator_missing`, `simulator_part_uncovered`, `simulator_unit_missing` and `simulator_config_missing`
+  (tier row D D W E E: not asked at poc and prototype, a warning at mvp, an error from product),
+  `simulator_external_unpinned` (W W W E E) and `simulator_marker_unknown` (an error). A part needs a simulator when the
+  firmware sees it: a fitted IC that is no rail regulator and is on a hardware interface, has an I2C address or shares a
+  signal net with another such IC. `engkicad check` reports them; the code index has `simulator` items and the trace
+  matrix a `simulators` row per simulator.
 - **Electronics design package (ADR-EMG-323 to ADR-EMG-327, REQ-EMG-323 to REQ-EMG-335).** A board gains `pcb`,
   `project`, `rules`, `bom`, `revision`, `ambientC`, `variants` and `release`; parts gain `footprint`, `value`,
   `alternates`, `lifecycleDecision`, `thermal` and `regulator`; rails gain `board` and `supply`; ports gain `board`;

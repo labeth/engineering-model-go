@@ -434,6 +434,27 @@ assurance:
       ref: REQ-EMG-337
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-338
+  - id: POAM-HUMAN-REVIEW-BOARD-SIMULATORS-2026-12-11
+    riskRef: RISK-TRACEABILITY-DRIFT
+    milestone: tier:operational
+    dueDate: '2027-01-31'
+    reason: 'The requirements of the board simulators are implemented and tested, but only AI agents reviewed them; a requirement is never verified without a person''s review (an AI review does not count as one), so they stay implemented until the owner or another person reviews the change and records verified (engws status-suggest).'
+    status: planned
+    responsibleRole: ACT-ARCHITECTURE-AUTHOR
+    artifacts:
+    - path: model/requirements.yml
+      description: 'Human review debt of the board simulators (ADR-EMG-329 to ADR-EMG-331): 5 requirements implemented with linked tests, reviewed by AI agents only. Requirements: REQ-EMG-339 to REQ-EMG-343.'
+    defers:
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-339
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-340
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-341
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-342
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-343
   - id: POAM-HUMAN-REVIEW-STRATEGY-API-2026-12-09
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational

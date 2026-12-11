@@ -40,6 +40,19 @@ type TraceCodeRef = trace.CodeRef
 // ENGMODEL-LINKS: FU-ALLOCATION-TRACE, FU-ELECTRONICS-CHECKS
 type TraceInterfaceRow = trace.InterfaceRow
 
+// TraceSimulatorRow is one board simulator of the matrix with the board
+// parts it covers and the markers or configuration file that record it.
+// TRLC-LINKS: REQ-EMG-343
+// ENGMODEL-LINKS: FU-ALLOCATION-TRACE, FU-ELECTRONICS-CHECKS
+type TraceSimulatorRow = trace.SimulatorRow
+
+// The status values of a TraceSimulatorRow: it covers board parts, or none.
+// TRLC-LINKS: REQ-EMG-343
+const (
+	TraceSimulatorCovering = trace.SimulatorCovering
+	TraceSimulatorNone     = trace.SimulatorNone
+)
+
 // The status values of a TraceInterfaceRow: realized by both hardware and
 // software, by one of them, or by neither.
 // TRLC-LINKS: REQ-EMG-319

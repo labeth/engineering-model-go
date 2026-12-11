@@ -126,7 +126,7 @@ flowchart LR
   family_aviation -->|"parentRefs, requirementId,<br/>requirementRefs"| family_requirements
   family_aviation -->|"target, architectureRefs"| family_architecture
   family_aviation -->|"codeRefs"| family_evidence
-  family_electronics -->|"interface, realizes,<br/>hardwareItem +1 more"| family_architecture
+  family_electronics -->|"interface, realizes,<br/>hardwareItem +2 more"| family_architecture
   family_electronics -->|"requirements, reasons"| family_requirements
   family_electronics -->|"lifecycleDecision, reasons"| family_governance
   family_strategy -->|"scope.subject, capability,<br/>about +3 more"| family_requirements
@@ -143,7 +143,7 @@ flowchart LR
   class family_documents,family_vocabulary,family_strategy,family_requirements,family_architecture,family_behavior,family_evidence,family_assurance,family_compliance,family_governance,family_process,family_composition,family_views,family_aviation,family_electronics family
 ```
 
-Each box is a family of record kinds. See the full data model, all 186 kinds and 609 links between them: [docs/data-model-full.md](docs/data-model-full.md).
+Each box is a family of record kinds. See the full data model, all 187 kinds and 612 links between them: [docs/data-model-full.md](docs/data-model-full.md).
 <!-- END GENERATED: data-model overview -->
 
 ### Vocabulary
@@ -1313,6 +1313,7 @@ flowchart LR
   requirements_requirements["<b>Requirement</b><br/>requirements[] · REQ-…<br/><i>Needs and requirements</i>"]
   electronics_electronics_verifications["<b>Electronics verification</b><br/>verifications[] · VER-…<br/>(required)"]
   electronics_electronics_parts["<b>Part</b><br/>parts[] · PART-… (required)"]
+  electronics_electronics_simulators["<b>Board simulator</b><br/>simulators[] · SIM-…<br/>(required)"]
   architecture_architecture_hardwareInterfaces -->|"from, to"| architecture_architecture_hardwareItems
   electronics_electronics_boards -->|"hardwareItem"| architecture_architecture_hardwareItems
   electronics_electronics_blocks -->|"board"| electronics_electronics_boards
@@ -1328,8 +1329,9 @@ flowchart LR
   electronics_electronics_rails -->|"supply.part"| electronics_electronics_parts
   electronics_electronics_mates -->|"interface"| architecture_architecture_hardwareInterfaces
   electronics_electronics_mates -->|"a.board, b.board"| electronics_electronics_boards
+  electronics_electronics_simulators -->|"board"| electronics_electronics_boards
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class architecture_architecture_hardwareInterfaces,architecture_architecture_hardwareItems,architecture_architecture_functionalUnits,requirements_requirements,electronics_electronics_verifications,electronics_electronics_parts other
+  class architecture_architecture_hardwareInterfaces,architecture_architecture_hardwareItems,architecture_architecture_functionalUnits,requirements_requirements,electronics_electronics_verifications,electronics_electronics_parts,electronics_electronics_simulators other
 ```
 <!-- END GENERATED: data-model electronics/boards -->
 
@@ -1442,6 +1444,94 @@ per tier is in [docs/reference.md](docs/reference.md).
    to the manifest: a missing output or variant is `release_incomplete`,
    a changed output or source is `release_stale`, and a failing ERC, DRC or
    other verification is `release_unclean`.
+
+#### Board simulators
+
+<!-- BEGIN GENERATED: data-model electronics/simulators -->
+```mermaid
+flowchart LR
+  electronics_electronics_simulators["<b>Board simulator</b><br/>simulators[] · SIM-…<br/>(required)"]
+  electronics_electronics_boards["<b>Board</b><br/>boards[] · BRD-… (required)"]
+  architecture_architecture_functionalUnits["<b>Functional unit</b><br/>functionalUnits[] · FU-…<br/><i>Architecture</i>"]
+  electronics_electronics_simulators -->|"board"| electronics_electronics_boards
+  electronics_electronics_simulators -->|"unit"| architecture_architecture_functionalUnits
+  classDef other fill:#eeeeee,stroke:#888888,color:#222222
+  class electronics_electronics_boards,architecture_architecture_functionalUnits other
+```
+<!-- END GENERATED: data-model electronics/simulators -->
+
+Each board has simulators in `simulators` (`SIM-`), so firmware and
+application code run without the hardware. A simulator has one of two
+levels (`kind`):
+
+- `firmware_emulator` runs the real firmware binary on an emulated MCU with
+  simulated peripherals, for example Renode.
+- `host_model` runs the application on the host against simulated devices
+  behind the HAL.
+
+A simulator in the project (`source: project`) is code of a functional
+unit (`unit`). Its files carry `ENGMODEL-OWNER-UNIT` of that unit and a
+marker that names the board and each part they simulate, by reference
+designator or PART record:
+
+```c
+// ENGMODEL-OWNER-UNIT: FU-NODE-SIM
+// ENGMODEL-SIMULATES: BRD-NODE: U2, PART-EEPROM
+```
+
+An external simulator (`source: external`) names its `tool` with an exact
+`version` (and a `digest` such as `sha256:...` where the tool publishes
+one), its platform or configuration file in the repository (`config`) and
+the parts it `covers`:
+
+```yaml
+simulators:
+- id: SIM-NODE-RENODE
+  board: BRD-NODE
+  kind: firmware_emulator
+  source: external
+  tool: {name: renode, version: 1.15.3, digest: "sha256:..."}
+  config: sim/node.repl
+  covers: [U2]
+- id: SIM-NODE-HOST
+  board: BRD-NODE
+  kind: host_model
+  source: project
+  unit: FU-NODE-SIM
+```
+
+The checks report:
+
+- a board without a simulator (`simulator_missing`);
+- a part the firmware sees that no simulator of its board covers
+  (`simulator_part_uncovered`);
+- an in-project simulator whose unit has no marker of its board
+  (`simulator_unit_missing`);
+- an external simulator without a readable `config`
+  (`simulator_config_missing`) or without an exact version
+  (`simulator_external_unpinned`);
+- a marker or a `covers` entry that names an unknown board or part
+  (`simulator_marker_unknown`).
+
+The firmware sees the active parts with a firmware-visible interface. Such
+a part is an IC (reference U or IC) that does not regulate a rail and that
+meets one of these:
+
+- its `EM_IF` names a hardware interface;
+- its part has an I2C address;
+- it shares a signal net with another such IC, such as an SPI bus, a chip
+  select, an interrupt or a GPIO line.
+
+Passives, connectors and power parts need no simulator. A part's
+`firmwareVisible` overrides the rule for its symbols: `false` for an
+analog IC, `true` for an LED or a button on a GPIO.
+
+A board without a simulator, an uncovered part and a simulator without
+its code or configuration are not asked at poc and prototype. They are
+warnings at mvp and errors from product. An unpinned tool is a warning up
+to mvp and an error from product. An unknown marker is an error at every
+tier. The trace matrix has one row per simulator (`simulators`), with the
+parts it covers and the markers or configuration file that record it.
 
 ## A larger ecosystem
 

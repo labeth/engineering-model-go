@@ -34,7 +34,10 @@ type Matrix struct {
 	// Interfaces has one row per hardware interface of a model with an
 	// electronics document: its hardware (KiCad) and software (code)
 	// implementation (ADR-EMG-310).
-	Interfaces    []InterfaceRow `json:"interfaces,omitempty"`
+	Interfaces []InterfaceRow `json:"interfaces,omitempty"`
+	// Simulators has one row per board simulator of the electronics
+	// document: the board parts it covers and where (ADR-EMG-331).
+	Simulators    []SimulatorRow `json:"simulators,omitempty"`
 	DanglingLinks []DanglingLink `json:"danglingLinks"`
 	Orphans       []string       `json:"orphanRequirements"`
 	Summary       Summary        `json:"summary"`
@@ -270,7 +273,7 @@ func KnownModelIDs(bundle model.Bundle, requirements model.RequirementsDocument)
 	ids.addAll(a.ControlVerifications, a.POAMItems, a.ThreatScenarios, a.ThreatAssumptions,
 		a.ThreatOutOfScope, a.ThreatMitigations)
 	e := bundle.Electronics.Electronics
-	ids.addAll(e.Boards, e.Blocks, e.Ports, e.Rails, e.NetClasses, e.Constraints, e.Parts, e.Verifications, e.Mates)
+	ids.addAll(e.Boards, e.Blocks, e.Ports, e.Rails, e.NetClasses, e.Constraints, e.Parts, e.Verifications, e.Mates, e.Simulators)
 	c := bundle.Catalog.Catalog
 	ids.addAll(c.Systems, c.FunctionalGroups, c.FunctionalUnits, c.ReferencedElements, c.Actors,
 		c.AttackVectors, c.Events, c.States, c.Features, c.Modes, c.Conditions, c.DataTerms,
@@ -818,6 +821,7 @@ func buildTraceMatrixWithIDs(bundle model.Bundle, modelIDs map[string]bool, evid
 	})
 	matrix.DanglingLinks = dangling
 	matrix.Interfaces = interfaceRows(bundle, evidence.Code)
+	matrix.Simulators = simulatorRows(bundle, evidence.Code)
 	for _, row := range matrix.Requirements {
 		matrix.Summary.count(row)
 	}
