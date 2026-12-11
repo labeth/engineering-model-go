@@ -6,6 +6,24 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- **The AI decides option (ADR-EMG-301, REQ-EMG-301 to REQ-EMG-304).** The accepted tier decision that
+  `lifecycle.tierDecision` names may hold the lines `AI decides: yes` and `AI decides risk: RISK-<ID>`. When that risk is
+  accepted by a person (status `accepted` or response `accept`, with a complete, resolving `acceptedBy`), an AI agent may
+  accept a decision with `acceptedBy` `{actor: <the agent>, date, statement: <rationale and options considered>, role:
+  ai-decides, independence: same-model}` and approve a requirement (status `approved` with a notes line
+  `AI approved: <agent> <YYYY-MM-DD>`). Each such record is `acceptance.ai_decided`, a warning that lists it for a person
+  to audit. Even with the option on, an AI agent never accepts a risk, a threat scenario, a `DEC-TIER-*` or
+  `DEC-INFO-CLASS` decision or a decision whose text has an `AI decides` line: those stay `acceptance.actor_not_person`,
+  as does an AI acceptance without `role: ai-decides`; an AI-decided acceptance with a person's independence is
+  `model.invalid_acceptance`. A bot account and an actor of kind `system` are not AI agents. With the option off (the
+  line deleted or `no`, or the risk not so accepted), records dated on or before the tier decision's acceptance date
+  are `acceptance.ai_decided_while_off` (warning, review them), and later ones do not count
+  (`acceptance.actor_not_person`, or `lifecycle.requirement_unapproved` for a requirement). Both new codes fire only on
+  records a model opts into, so they need no rollout. `AcceptanceRefs.Resolves` stays person-only: a `decisionRef` to an
+  AI-decided decision resolves no risk acceptance.
+
 ## [0.17.1] — 2026-12-09: the strategy API
 
 ### Added

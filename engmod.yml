@@ -467,6 +467,10 @@ publications:
   - REQ-EMG-298
   - REQ-EMG-299
   - REQ-EMG-300
+  - REQ-EMG-301
+  - REQ-EMG-302
+  - REQ-EMG-303
+  - REQ-EMG-304
   views:
   - VIEW-ARCHITECTURE-INTENT
   - VIEW-TRACEABILITY
@@ -501,7 +505,7 @@ lifecycle:
   tierDecision: DEC-TIER-OPERATIONAL
 requirementLinks: strict
 health:
-  policyDecision: DEC-HEALTH-STRATEGY-API-2026-12-09
+  policyDecision: DEC-HEALTH-AI-DECIDES-2026-12-11
   exclude:
   - generated/**
   - internal/model/sysml_metamodel_generated.go

@@ -3241,3 +3241,63 @@ decisions:
   consequences:
   - 'engmod.yml names this decision in health.policyDecision, so enghealth check against a base without the item records the larger deferred set instead of failing with health.policy_weakened.'
   - 'The requirement leaves the item when a person has reviewed it and engws status-suggest records verified; the item then matches nothing and is lifecycle.poam_defers_unused, so it is removed with the review.'
+- id: ADR-EMG-301
+  title: An AI agent may accept decisions and approve requirements while the tier decision turns AI decides on with a risk a person accepted
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-11"
+    statement: 'Accepted by the repository owner, verbatim: "yes accept all six as built", in answer to the supervising agent''s six questions on the AI decides design as built. Recorded by the supervising agent.'
+    role: owner
+    independence: author
+  date: 2026-12-11
+  context: |-
+    acceptance.actor_not_person (ADR-EMG-230) rejects every acceptance whose actor is an AI model or agent: an agent never
+    accepts on the owner's behalf. A project owner wants to let an AI agent take design decisions and approve requirements
+    for some work, and to turn that off for normal work, recording the choice as a risk. The tier decision already holds
+    labelled lines that the engine and its consumers read (Tier:, Bundles:), and acceptance records already carry a free-text
+    role. Requirements have no approval record, only a status. Options considered: (a) a lifecycle field in engmod.yml;
+    (b) labelled lines in the accepted tier decision, which a person accepts and which carries the risk; (c) no engine change,
+    leaving AI-made records as errors. (b) keeps the switch where the person's acceptance of the tier already is and needs no
+    schema change. Recommended by the implementing agent; accepted by the owner on 2026-12-11.
+  decision: |-
+    The accepted tier decision that lifecycle.tierDecision names turns the option on with AI decides: yes and AI decides
+    risk: RISK-<ID>, when that risk is recorded accepted with a resolving acceptedBy of a person. An AI agent may then accept a
+    decision with acceptedBy {actor: the agent, date, statement: rationale and options considered, role: ai-decides,
+    independence: same-model or other-model} and approve a requirement with a notes line AI approved: <agent> <YYYY-MM-DD>;
+    each is acceptance.ai_decided (warning), the audit list. Never under the option: a risk, a threat scenario, a DEC-TIER-*
+    or DEC-INFO-CLASS decision or a decision that sets the option (acceptance.actor_not_person). With the option off (the
+    line deleted or no, or the risk not so accepted) records dated on or before the tier decision's acceptance date are
+    acceptance.ai_decided_while_off (warning) and later ones do not count (acceptance.actor_not_person, or
+    lifecycle.requirement_unapproved for a requirement). AcceptanceRefs.Resolves stays person-only. Covers REQ-EMG-301 to
+    REQ-EMG-304.
+  consequences:
+  - 'No schema change: the option is two labelled lines of a decision a person accepts, and the records use the existing role, independence and notes fields.'
+  - 'acceptance.ai_decided and acceptance.ai_decided_while_off fire only on records a model opts into (role ai-decides, AI approved:), so they need no rollout.'
+  - 'A consumer such as a project template parses the same two lines to show the option; a consumer gate that needs a person (a pull request approval, a release) is not changed by the option.'
+  - 'The engine cannot tell from the model when the option was on: the acceptance date of the tier decision bounds the records counted after it is turned off, and git history is the evidence of their dates.'
+- id: DEC-HEALTH-AI-DECIDES-2026-12-11
+  title: The requirements of the AI decides option stay implemented, deferred by one POA&M item, until a person reviews them
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-11"
+    statement: 'Accepted by the repository owner, verbatim: "accept the health decisions too", given when the supervising agent listed this decision among the health decisions of the AI decides change. Recorded by the supervising agent.'
+    role: owner
+    independence: author
+  date: 2026-12-11
+  context: |-
+    REQ-EMG-301 to REQ-EMG-304 (the AI decides option, ADR-EMG-301) are new. A requirement is never verified without a
+    person's review; an AI review does not count as one. At the operational tier a requirement that is not verified is
+    lifecycle.requirement_unverified, an error, so the model check fails unless a POA&M item defers it. The new item
+    POAM-HUMAN-REVIEW-AI-DECIDES-2026-12-11 grows the deferred set against the base revision, which enghealth check reports
+    as health.policy_weakened until health.policyDecision names an accepted decision that records it. Recommended by the
+    implementing agent; accepted by the owner on 2026-12-11.
+  decision: |-
+    REQ-EMG-301 to REQ-EMG-304 stay implemented and POAM-HUMAN-REVIEW-AI-DECIDES-2026-12-11 (due 2027-01-31, with a reason)
+    defers their lifecycle.requirement_unverified until a person reviews the change and records verified. Once the owner
+    accepts this decision, health.policyDecision of engmod.yml names it, which records the growth of the deferred set for
+    enghealth check.
+  consequences:
+  - 'Until the owner accepts it, engmod.yml keeps health.policyDecision at DEC-HEALTH-STRATEGY-API-2026-12-09 and enghealth check against the base reports health.policy_weakened for the larger deferred set; once accepted, health.policyDecision names this decision, which records it.'
+  - 'Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; the item then matches nothing and is lifecycle.poam_defers_unused, so it is removed with the review.'

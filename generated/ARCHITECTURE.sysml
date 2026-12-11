@@ -668,6 +668,12 @@ package 'engineering-model-go' {
     attribute 'ADR-EMG-293';
 
     @EngineeringElement {
+        sourceId = "ADR-EMG-301";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-301';
+
+    @EngineeringElement {
         sourceId = "AV-COMPOSED-MODEL-CONTENT";
         conceptKind = "engineering_extension";
     }
@@ -2310,6 +2316,12 @@ package 'engineering-model-go' {
     attribute 'DEC-CODE-EXEMPT-MODEL-ONLY';
 
     @EngineeringElement {
+        sourceId = "DEC-HEALTH-AI-DECIDES-2026-12-11";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'DEC-HEALTH-AI-DECIDES-2026-12-11';
+
+    @EngineeringElement {
         sourceId = "DEC-HEALTH-BASELINE";
         conceptKind = "engineering_extension";
     }
@@ -2725,6 +2737,12 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
+        sourceId = "EVIDENCE-0B3B1871E227CA9B";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-0B3B1871E227CA9B';
+
+    @EngineeringElement {
         sourceId = "EVIDENCE-139EC30ED19D5D0E";
         conceptKind = "engineering_extension";
     }
@@ -2737,40 +2755,46 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-1F759AEA9CF11C3A';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-27FC050186599108";
+        sourceId = "EVIDENCE-24B110F0F1407280";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-27FC050186599108';
+    attribute 'EVIDENCE-24B110F0F1407280';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-2D7B12A0B56E48DB";
+        sourceId = "EVIDENCE-2666F376583A4B3E";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-2D7B12A0B56E48DB';
+    attribute 'EVIDENCE-2666F376583A4B3E';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-36F1DC6CD1E78A83";
+        sourceId = "EVIDENCE-2CA38F4BA2BE7939";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-36F1DC6CD1E78A83';
+    attribute 'EVIDENCE-2CA38F4BA2BE7939';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-37C020B41ADC798F";
+        sourceId = "EVIDENCE-38830490F81A29B6";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-37C020B41ADC798F';
+    attribute 'EVIDENCE-38830490F81A29B6';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-3B024A1C8921EDD5";
+        sourceId = "EVIDENCE-388CEC0672A495B5";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-3B024A1C8921EDD5';
+    attribute 'EVIDENCE-388CEC0672A495B5';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-4E791563296875A3";
+        sourceId = "EVIDENCE-40CB4476DBB1B45C";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-4E791563296875A3';
+    attribute 'EVIDENCE-40CB4476DBB1B45C';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-48652A19A80E078D";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-48652A19A80E078D';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-50D15D4C9AB1DB2D";
@@ -2779,28 +2803,28 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-50D15D4C9AB1DB2D';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-54ED5B8EECDC47C4";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-54ED5B8EECDC47C4';
-
-    @EngineeringElement {
         sourceId = "EVIDENCE-5737A7EFE782046F";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-5737A7EFE782046F';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-5C4D5272B1EAA8B0";
+        sourceId = "EVIDENCE-58A3ABD4EFC8F5CB";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-5C4D5272B1EAA8B0';
+    attribute 'EVIDENCE-58A3ABD4EFC8F5CB';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-6762A9DFD20CA41E";
+        sourceId = "EVIDENCE-5D8128418A1FC41F";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-6762A9DFD20CA41E';
+    attribute 'EVIDENCE-5D8128418A1FC41F';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-5DC0703617E8EFF9";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-5DC0703617E8EFF9';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-6928AC0C3411FE08";
@@ -2815,34 +2839,28 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-73A27A3950E0B1C9';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-832E4ABA0B84AE3D";
+        sourceId = "EVIDENCE-7E7FE3F0ADE2BE59";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-832E4ABA0B84AE3D';
+    attribute 'EVIDENCE-7E7FE3F0ADE2BE59';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-8848463DF9E8CC20";
+        sourceId = "EVIDENCE-859D482F6417E2B3";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-8848463DF9E8CC20';
+    attribute 'EVIDENCE-859D482F6417E2B3';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-8C7FBF52498B353D";
+        sourceId = "EVIDENCE-8877CF93422ABC5D";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-8C7FBF52498B353D';
+    attribute 'EVIDENCE-8877CF93422ABC5D';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-8E40F4E494745ED1";
+        sourceId = "EVIDENCE-8FC1E2B2F00D4C98";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-8E40F4E494745ED1';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-9454562B7604ECBD";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-9454562B7604ECBD';
+    attribute 'EVIDENCE-8FC1E2B2F00D4C98';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-95186CA263D4A74D";
@@ -2851,40 +2869,52 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-95186CA263D4A74D';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-9E820628E8CE5F8A";
+        sourceId = "EVIDENCE-9FFCADF6BA8CB517";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-9E820628E8CE5F8A';
+    attribute 'EVIDENCE-9FFCADF6BA8CB517';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-A3C119F255C35767";
+        sourceId = "EVIDENCE-A3522BC2558E4F86";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-A3C119F255C35767';
+    attribute 'EVIDENCE-A3522BC2558E4F86';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-B6C9A0E9DDC2555A";
+        sourceId = "EVIDENCE-AE327FE12E0EFEF1";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-B6C9A0E9DDC2555A';
+    attribute 'EVIDENCE-AE327FE12E0EFEF1';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-C5CDFDFA606F7251";
+        sourceId = "EVIDENCE-B02149E12A4F4CB4";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-C5CDFDFA606F7251';
+    attribute 'EVIDENCE-B02149E12A4F4CB4';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-C6326FFC26B7DCA7";
+        sourceId = "EVIDENCE-B977C396D587C5C2";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-C6326FFC26B7DCA7';
+    attribute 'EVIDENCE-B977C396D587C5C2';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-C9A62114FEA8ED2A";
+        sourceId = "EVIDENCE-C56B8234DBDEE499";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-C9A62114FEA8ED2A';
+    attribute 'EVIDENCE-C56B8234DBDEE499';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-CAA2B1B5E384355D";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-CAA2B1B5E384355D';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-CDA1C024B8D3D276";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-CDA1C024B8D3D276';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-D1A0C0EF613B1206";
@@ -2899,34 +2929,22 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-D5906DEC190EAB1E';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-DD4BD761CF2FFA37";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-DD4BD761CF2FFA37';
-
-    @EngineeringElement {
         sourceId = "EVIDENCE-E4E9DF285AEBDD56";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-E4E9DF285AEBDD56';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-E625A36CC1E536EB";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-E625A36CC1E536EB';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-EE48145DEAAF22BA";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-EE48145DEAAF22BA';
-
-    @EngineeringElement {
         sourceId = "EVIDENCE-EF5710F27BBD8EC7";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-EF5710F27BBD8EC7';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-EF93FB3E93BFCBCF";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-EF93FB3E93BFCBCF';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-FEACEF702B8F0028";
@@ -4108,6 +4126,12 @@ package 'engineering-model-go' {
         conceptKind = "engineering_extension";
     }
     attribute 'POAM-HUMAN-REVIEW-2026-12-08';
+
+    @EngineeringElement {
+        sourceId = "POAM-HUMAN-REVIEW-AI-DECIDES-2026-12-11";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'POAM-HUMAN-REVIEW-AI-DECIDES-2026-12-11';
 
     @EngineeringElement {
         sourceId = "POAM-HUMAN-REVIEW-STRATEGY-2026-12-08";
@@ -6828,6 +6852,42 @@ package 'engineering-model-go' {
     requirement def 'REQ-EMG-300' {
         attribute 'text' : 'String' = "When go api call is received, the engineering model go shall provide the strategy record types with their checks through the Go API.";
         attribute 'notes' : 'String' = "ADR-EMG-293. strategy_api.go aliases every exported type of internal/model/strategy_types.go at the root (NeedsDocument, Goal, TraceLink and the others; no name clashes with the root, so none is renamed), with StrategyIndex, StrategyRecord, StrategyRef, PrefixRule and StrategyImport, and wraps the engine code a strategy tool reuses: HasStrategyDocuments, NewStrategyIndex, StrategyPrefixes, PrefixRuleOf (internal/model) and VerbFirst, StrategyRemedy, StrategyImportDiagnostics (internal/validate). It adds no validation rule. model_api.go gains the aliases of the health, machine and code coverage types the facade missed, so every exported type reachable from Bundle and the other model roots has an alias.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-301";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-301' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall accept the acceptance of a decision by an AI agent and report it for audit while the accepted tier decision turns the AI decides option on with a risk accepted by a person.";
+        attribute 'notes' : 'String' = "ADR-EMG-301. The accepted tier decision that lifecycle.tierDecision names turns the option on with the lines AI decides: yes and AI decides risk: RISK-<ID>, when that risk of the model is recorded accepted (status accepted or response accept) and AcceptanceRefs.Resolves holds (a complete acceptedBy of a person, its owner when it has one). An AI agent (AcceptanceRefs.IsAIActor: an AI model id, a provider/model id, an engineering-flow agent, an ACT-* actor of kind agent or whose ID or name has the word ai, llm, agent or assistant; not a bot account or an actor of kind system) may then accept a decision with acceptedBy role ai-decides and independence same-model or other-model: no acceptance.actor_not_person, no model.invalid_acceptance at the review independence, and acceptance.ai_decided (warning) at its acceptedBy.actor naming the decision, the agent, the date and the risk, the list a person audits. AcceptanceRefs.Resolves stays person-only, so a decisionRef to such a decision resolves no risk acceptance. Without the risk so accepted the option is off and the message of acceptance.actor_not_person says why. The rule fires only on a record with role ai-decides, which no released model writes, so it needs no rollout (optInCodes).";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-302";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-302' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall reject the acceptance by an AI agent of each risk, threat scenario, tier decision, information class decision and decision that sets the AI decides option, also while the option is on.";
+        attribute 'notes' : 'String' = "ADR-EMG-301. aiExcluded: a DEC-TIER-*, DEC-INFO-CLASS or DEC-INFO-CLASS-* decision (whatever its status) and a decision whose text has an AI decides: or AI decides risk: line; risks and threat scenarios keep the person rules unchanged. Each is acceptance.actor_not_person (error, rank 0) whose message says the record always needs a person, even with AI decides on. An AI acceptance of another decision without role ai-decides is acceptance.actor_not_person too (the role tells a record made under the option from one that was not), and one with a person's independence (author, other-person) is model.invalid_acceptance. A bot account and an actor of kind system are no AI agent: the person rules apply to them.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-303";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-303' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each acceptance by an AI agent made while the AI decides option was on once the option is off.";
+        attribute 'notes' : 'String' = "ADR-EMG-301. With the option off, an AI-decided acceptance (role ai-decides) dated on or before the acceptedBy.date of the tier decision, the date a person accepted the tier decision that turned it off, was made while it was on: it stays valid and is acceptance.ai_decided_while_off (warning), so a person reviews it and records their own acceptance. One dated after that date, or without a calendar date, is acceptance.actor_not_person as before the option (the message says AI decides is off). The engine cannot read when the option was on from the model; the acceptance date of the tier decision is the bound the person sets when turning it off, and git history is the evidence of the dates.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-304";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-304' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each requirement that an AI agent approved under the AI decides option.";
+        attribute 'notes' : 'String' = "ADR-EMG-301. A requirement has no approval record, only its status; the smallest sound record of an AI approval is a notes line AI approved: <agent> <YYYY-MM-DD>, which an agent writes when it sets status approved under the option. With lifecycle the line is acceptance.ai_decided (warning) at requirements[i].notes while the option is on, acceptance.ai_decided_while_off (warning) once it is off for an approval dated on or before the acceptance of the tier decision, and otherwise the approval does not count: a requirement with a status past proposed is lifecycle.requirement_unapproved (tier keyed, an error from product) at its status. A requirement without the line is not listed.";
     }
 
     @EngineeringElement {
