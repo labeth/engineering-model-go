@@ -251,23 +251,37 @@ func checkGenerated(g electronics.Generated, root string, s streams) int {
 	return exitOK
 }
 
-// writeGenerated writes a generated file inside the model folder.
+// writeGenerated writes a generated file inside the model folder. The write
+// goes through an os.Root of the model folder, so a symlinked folder or
+// target that leads out of it is refused instead of followed.
 // TRLC-LINKS: REQ-EMG-319, REQ-EMG-321
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
 func writeGenerated(g electronics.Generated, root string, s streams) int {
-	path := filepath.Join(root, filepath.FromSlash(g.Path))
-	if rel, err := filepath.Rel(root, path); err != nil || strings.HasPrefix(rel, "..") {
+	rel := filepath.FromSlash(g.Path)
+	if !filepath.IsLocal(rel) {
 		fmt.Fprintf(s.err, "engkicad: %s is outside the model folder\n", g.Path)
 		return exitUsage
 	}
-	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
-		fmt.Fprintln(s.err, "error:", err)
-		return exitFail
-	}
-	if err := os.WriteFile(path, []byte(g.Content), 0o644); err != nil {
+	if err := writeInRoot(root, rel, []byte(g.Content)); err != nil {
 		fmt.Fprintln(s.err, "error:", err)
 		return exitFail
 	}
 	fmt.Fprintf(s.out, "wrote %s\n", g.Path)
 	return exitOK
+}
+
+// writeInRoot writes the file rel below root through an os.Root, making its
+// folders; no symlink on the way may leave root.
+// TRLC-LINKS: REQ-EMG-319, REQ-EMG-321
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
+func writeInRoot(root, rel string, data []byte) error {
+	r, err := os.OpenRoot(root)
+	if err != nil {
+		return err
+	}
+	defer r.Close()
+	if err := r.MkdirAll(filepath.Dir(rel), 0o755); err != nil {
+		return err
+	}
+	return r.WriteFile(rel, data, 0o644)
 }

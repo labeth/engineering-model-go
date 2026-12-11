@@ -344,7 +344,8 @@ func contains(list []string, v string) bool {
 	return false
 }
 
-// writeFile writes a model-relative file inside the model folder.
+// writeFile writes a model-relative file inside the model folder, through an
+// os.Root so that a symlinked target that leads out of it is refused.
 // TRLC-LINKS: REQ-EMG-330
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
 func writeFile(root, rel string, data []byte) error {
@@ -352,7 +353,12 @@ func writeFile(root, rel string, data []byte) error {
 	if !kicad.Inside(root, abs) {
 		return fmt.Errorf("%s is outside the model folder", rel)
 	}
-	return os.WriteFile(abs, data, 0o644)
+	r, err := os.OpenRoot(root)
+	if err != nil {
+		return err
+	}
+	defer r.Close()
+	return r.WriteFile(filepath.FromSlash(rel), data, 0o644)
 }
 
 // manifest hashes the files of the package and the sources.

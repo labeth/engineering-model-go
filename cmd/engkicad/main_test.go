@@ -115,3 +115,41 @@ func TestGeneratorRefusesPathsOutsideTheModel(t *testing.T) {
 		t.Error("the file outside the model was written")
 	}
 }
+
+// A generated file is never written through a symlink that leads out of the
+// model folder: neither a symlinked folder on its path nor a symlinked
+// target. The file outside stays as it was and the run exits 1.
+// Mutation: os.MkdirAll and os.WriteFile on the joined path follow both.
+// TRLC-LINKS: REQ-EMG-319
+func TestGeneratorRefusesSymlinksOutOfTheModel(t *testing.T) {
+	for _, c := range []struct{ name, rules, link, target string }{
+		{"folder", "gen/node.kicad_dru", "gen", ""},
+		{"target", "hardware/out.kicad_dru", "hardware/out.kicad_dru", "outside.kicad_dru"},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			manifest := testutil.ElectronicsFixture(t, testutil.Edit{File: "model/electronics.yml", Old: "    kicadRules: hardware/node.kicad_dru\n", New: "    kicadRules: " + c.rules + "\n"})
+			outside := t.TempDir()
+			testutil.WriteFile(t, filepath.Join(outside, "outside.kicad_dru"), "mine")
+			if err := os.Symlink(filepath.Join(outside, c.target), filepath.Join(filepath.Dir(manifest), filepath.FromSlash(c.link))); err != nil {
+				t.Fatal(err)
+			}
+			if code, _, stderr := runCLI("rules", "--model", manifest); code != 1 {
+				t.Errorf("rules through a symlinked %s = %d: %s", c.name, code, stderr)
+			}
+			assertOutsideUntouched(t, outside)
+		})
+	}
+}
+
+// assertOutsideUntouched asserts that the folder outside the model holds
+// only its own file, unchanged.
+func assertOutsideUntouched(t *testing.T, outside string) {
+	t.Helper()
+	entries, err := os.ReadDir(outside)
+	if err != nil || len(entries) != 1 {
+		t.Fatalf("the folder outside the model holds %v: %v", entries, err)
+	}
+	if data, _ := os.ReadFile(filepath.Join(outside, "outside.kicad_dru")); string(data) != "mine" {
+		t.Errorf("the file outside the model was overwritten: %q", data)
+	}
+}
