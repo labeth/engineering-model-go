@@ -3408,8 +3408,10 @@ records, and the trace links are edges.
 [[ADR-EMG-301]]
 == ADR-EMG-301: An AI agent may accept decisions and approve requirements while the tier decision turns AI decides on with a risk a person accepted
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-11
+Accepted by:: @labeth, on 2026-12-11, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "yes accept all six as built", in answer to the supervising agent's six questions on the AI decides design as built. Recorded by the supervising agent.
 
 === Context
 
@@ -3420,7 +3422,7 @@ labelled lines that the engine and its consumers read (Tier:, Bundles:), and acc
 role. Requirements have no approval record, only a status. Options considered: (a) a lifecycle field in engmod.yml;
 (b) labelled lines in the accepted tier decision, which a person accepts and which carries the risk; (c) no engine change,
 leaving AI-made records as errors. (b) keeps the switch where the person's acceptance of the tier already is and needs no
-schema change. Recommended by the implementing agent; awaiting the owner.
+schema change. Recommended by the implementing agent; accepted by the owner on 2026-12-11.
 
 === Decision
 

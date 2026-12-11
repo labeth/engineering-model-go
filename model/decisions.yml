@@ -3243,7 +3243,13 @@ decisions:
   - 'The requirement leaves the item when a person has reviewed it and engws status-suggest records verified; the item then matches nothing and is lifecycle.poam_defers_unused, so it is removed with the review.'
 - id: ADR-EMG-301
   title: An AI agent may accept decisions and approve requirements while the tier decision turns AI decides on with a risk a person accepted
-  status: proposed
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-11"
+    statement: 'Accepted by the repository owner, verbatim: "yes accept all six as built", in answer to the supervising agent''s six questions on the AI decides design as built. Recorded by the supervising agent.'
+    role: owner
+    independence: author
   date: 2026-12-11
   context: |-
     acceptance.actor_not_person (ADR-EMG-230) rejects every acceptance whose actor is an AI model or agent: an agent never
@@ -3253,7 +3259,7 @@ decisions:
     role. Requirements have no approval record, only a status. Options considered: (a) a lifecycle field in engmod.yml;
     (b) labelled lines in the accepted tier decision, which a person accepts and which carries the risk; (c) no engine change,
     leaving AI-made records as errors. (b) keeps the switch where the person's acceptance of the tier already is and needs no
-    schema change. Recommended by the implementing agent; awaiting the owner.
+    schema change. Recommended by the implementing agent; accepted by the owner on 2026-12-11.
   decision: |-
     The accepted tier decision that lifecycle.tierDecision names turns the option on with AI decides: yes and AI decides
     risk: RISK-<ID>, when that risk is recorded accepted with a resolving acceptedBy of a person. An AI agent may then accept a
