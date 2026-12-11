@@ -112,6 +112,10 @@ var optInCodes = map[string]string{
 	"process.step_unknown":                    "documents.process",
 	"process.target_missing":                  "documents.process",
 	"process.tool_unknown":                    "documents.process",
+	// The AI decides rules (ADR-EMG-301) fire only on an acceptance with role
+	// ai-decides or a requirement note AI approved:, which no released model writes.
+	"acceptance.ai_decided":           "acceptedBy.role ai-decides, requirement notes AI approved:",
+	"acceptance.ai_decided_while_off": "acceptedBy.role ai-decides, requirement notes AI approved:",
 	// The strategy rules (ADR-EMG-293) fire only on the strategy documents.
 	"strategy.duplicate_id":           "documents.strategy",
 	"strategy.reference_unknown":      "documents.strategy",

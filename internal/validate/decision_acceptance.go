@@ -209,7 +209,7 @@ func acceptanceExpected(d model.Decision) bool {
 //
 // TRLC-LINKS: REQ-EMG-232, REQ-EMG-233
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE, CTRL-TRACEABILITY-COVERAGE
-func decisionAcceptanceDiagnostics(refs AcceptanceRefs, decisions []model.Decision) []Diagnostic {
+func decisionAcceptanceDiagnostics(refs AcceptanceRefs, ai aiDecides, decisions []model.Decision) []Diagnostic {
 	var diags []Diagnostic
 	for i, d := range decisions {
 		path := indexedPath("decisions", i) + ".acceptedBy"
@@ -217,7 +217,29 @@ func decisionAcceptanceDiagnostics(refs AcceptanceRefs, decisions []model.Decisi
 			diags = append(diags, Diagnostic{Code: "decision.acceptance_unrecorded", Severity: SeverityError, Path: path,
 				Message: fmt.Sprintf("decision %s is accepted without a record of who accepted it; add acceptedBy with %s (%s)", strings.TrimSpace(d.ID), strings.Join(missing, ", "), acceptanceFieldHelp)})
 		}
-		diags = append(diags, refs.fieldDiagnostics(path, d.AcceptedBy)...)
+		diags = append(diags, refs.decisionFieldDiagnostics(path, ai, d)...)
 	}
 	return diags
+}
+
+// decisionFieldDiagnostics checks the fields of a decision's acceptedBy: as
+// for risks, except that under the AI decides option the acceptance of an AI
+// agent counts (ADR-EMG-301) and is listed for audit instead of being
+// acceptance.actor_not_person, with same-model or other-model as its
+// independence.
+// TRLC-LINKS: REQ-EMG-232, REQ-EMG-233, REQ-EMG-301, REQ-EMG-302, REQ-EMG-303
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE, CTRL-TRACEABILITY-COVERAGE
+func (r AcceptanceRefs) decisionFieldDiagnostics(path string, ai aiDecides, d model.Decision) []Diagnostic {
+	verdict, why := ai.decisionVerdict(r, d)
+	counts := verdict == aiAllowed || verdict == aiWhileOn
+	var diags []Diagnostic
+	for _, p := range r.Problems(d.AcceptedBy) {
+		if !counts || p.Field != "independence" {
+			diags = append(diags, invalidAcceptance(path, p))
+		}
+	}
+	if counts {
+		return append(diags, ai.aiDecisionDiagnostics(path, d, verdict)...)
+	}
+	return append(diags, r.notPersonDiagnostics(path, d.AcceptedBy, why)...)
 }
