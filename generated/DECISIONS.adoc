@@ -3408,10 +3408,10 @@ records, and the trace links are edges.
 [[ADR-EMG-301]]
 == ADR-EMG-301: An AI agent may accept decisions and approve requirements while the tier decision turns AI decides on with a risk a person accepted
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-11
 Accepted by:: @labeth, on 2026-12-11, role owner, independence author
-Acceptance statement:: Accepted by the repository owner, verbatim: "yes accept all six as built", in answer to the supervising agent's six questions on the AI decides design as built. Recorded by the supervising agent.
+Acceptance statement:: Accepted by the repository owner, verbatim: "yes accept it", in answer to the supervising agent's question, verbatim: "Do you accept the ADR-EMG-301 change, where the grace applies only with an explicit `AI decides: no` and a project that never had the line gets the error?" Earlier on 2026-12-11 the owner had accepted the first text, verbatim: "yes accept all six as built", in answer to the supervising agent's six questions on the AI decides design as built. Recorded by the supervising agent.
 
 === Context
 

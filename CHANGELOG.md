@@ -6,6 +6,8 @@ semantic versioning.
 
 ## [Unreleased]
 
+## [0.18.0] — 2026-12-11: the AI decides option
+
 ### Added
 
 - **The AI decides option (ADR-EMG-301, REQ-EMG-301 to REQ-EMG-304).** The accepted tier decision that

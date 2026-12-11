@@ -981,7 +981,7 @@ Architecture decision records are generated separately and linked here as a comp
 |2026-12-08
 |xref:DECISIONS.adoc#ADR-EMG-301[ADR-EMG-301]
 |An AI agent may accept decisions and approve requirements while the tier decision turns AI decides on with a risk a person accepted
-|proposed
+|accepted
 |2026-12-11
 |xref:DECISIONS.adoc#DEC-CODE-EXEMPT-MODEL-ONLY[DEC-CODE-EXEMPT-MODEL-ONLY]
 |Eight machine elements are model-only and have no code site, so they are exempt from element to code coverage

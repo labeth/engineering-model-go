@@ -3243,11 +3243,15 @@ decisions:
   - 'The requirement leaves the item when a person has reviewed it and engws status-suggest records verified; the item then matches nothing and is lifecycle.poam_defers_unused, so it is removed with the review.'
 - id: ADR-EMG-301
   title: An AI agent may accept decisions and approve requirements while the tier decision turns AI decides on with a risk a person accepted
-  status: proposed
+  status: accepted
   acceptedBy:
     actor: "@labeth"
     date: "2026-12-11"
-    statement: 'Accepted by the repository owner, verbatim: "yes accept all six as built", in answer to the supervising agent''s six questions on the AI decides design as built. Recorded by the supervising agent.'
+    statement: 'Accepted by the repository owner, verbatim: "yes accept it", in answer to the supervising agent''s question,
+      verbatim: "Do you accept the ADR-EMG-301 change, where the grace applies only with an explicit `AI decides: no` and a
+      project that never had the line gets the error?" Earlier on 2026-12-11 the owner had accepted the first text, verbatim:
+      "yes accept all six as built", in answer to the supervising agent''s six questions on the AI decides design as built.
+      Recorded by the supervising agent.'
     role: owner
     independence: author
   date: 2026-12-11
