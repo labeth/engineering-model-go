@@ -155,3 +155,20 @@ func TestParseNetlistOfTheFixture(t *testing.T) {
 		t.Error("a truncated netlist parses")
 	}
 }
+
+// A board file escapes the slash and the other characters of a net name;
+// the reader gives the name the netlist writes.
+// Mutation: reading the raw name reports every unconnected pad of a
+// multi-function pin as on another net.
+// TRLC-LINKS: REQ-EMG-323
+func TestBoardFileNetNamesAreUnescaped(t *testing.T) {
+	for raw, want := range map[string]string{
+		"unconnected-(U1-PB7{slash}PB8-Pad1)": "unconnected-(U1-PB7/PB8-Pad1)",
+		"A{colon}B{dblquote}C{lt}D{gt}":       `A:B"C<D>`,
+		"+3V3":                                "+3V3",
+	} {
+		if got := UnescapeNet(raw); got != want {
+			t.Errorf("UnescapeNet(%q) = %q, want %q", raw, got, want)
+		}
+	}
+}

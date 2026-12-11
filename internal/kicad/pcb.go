@@ -190,12 +190,24 @@ func padNet(net *Expr, nets map[string]string) string {
 	case net == nil:
 		return ""
 	case len(net.List) >= 3:
-		return net.Arg(2)
+		return UnescapeNet(net.Arg(2))
 	}
 	if name, ok := nets[net.Arg(1)]; ok {
-		return name
+		return UnescapeNet(name)
 	}
-	return net.Arg(1)
+	return UnescapeNet(net.Arg(1))
+}
+
+// netEscapes are the escapes KiCad writes in the net names of a board file
+// for the characters a net name may hold; the netlist writes them plain.
+var netEscapes = strings.NewReplacer("{slash}", "/", "{backslash}", `\`, "{colon}", ":", "{dblquote}", `"`,
+	"{quote}", "'", "{lt}", "<", "{gt}", ">", "{bar}", "|", "{comma}", ",", "{space}", " ", "{tab}", "\t", "{return}", "\n")
+
+// UnescapeNet is the net name of a board file as the netlist writes it.
+// TRLC-LINKS: REQ-EMG-323
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func UnescapeNet(name string) string {
+	return netEscapes.Replace(name)
 }
 
 // outlineShapes are the heads of the drawings that can form an outline.

@@ -387,11 +387,12 @@ func ReadExprFile(tree, abs string) (*Expr, error) {
 	return doc, nil
 }
 
-// ReadBounded reads a file inside tree within the limits of the reader.
+// ReadBounded reads a file inside tree within the limits of the reader; a
+// file in a folder that does not exist is missing, not outside the tree.
 // TRLC-LINKS: REQ-EMG-311
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
 func ReadBounded(tree, abs string) ([]byte, error) {
-	if !Inside(tree, abs) {
+	if !InsideOrNew(tree, abs) {
 		return nil, fmt.Errorf("%s is outside the model folder", filepath.Base(abs))
 	}
 	info, err := os.Lstat(abs)
@@ -438,7 +439,7 @@ func noSymlinkedDir(tree, rel string) bool {
 // InsideOrNew reports whether abs lies inside tree with no symlinked
 // folder on the way, where the folders from the first missing one on are
 // yet to be made.
-// TRLC-LINKS: REQ-EMG-330
+// TRLC-LINKS: REQ-EMG-311, REQ-EMG-330
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
 func InsideOrNew(tree, abs string) bool {
 	rel, err := filepath.Rel(tree, abs)

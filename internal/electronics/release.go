@@ -145,6 +145,7 @@ func (c *checker) checkRelease(reports map[string]string) {
 	c.scan.Release.Manifest = m
 	c.checkManifestHead(at, m)
 	c.checkOutputs(at, m)
+	c.checkPlacements(at, m)
 	c.checkSources(at, m)
 	c.checkClean(at, reports)
 }
@@ -184,6 +185,55 @@ func (c *checker) checkOutputs(at string, m *Manifest) {
 	}
 	if missing := c.missingOutputs(have); len(missing) > 0 {
 		c.report(CodeReleaseIncomplete, at, fmt.Sprintf("the package of board %q lacks %s", c.scan.Board.ID, strings.Join(missing, ", ")))
+	}
+}
+
+// checkPlacements reports each position file of the package that places
+// a reference its variant leaves out: kicad-cli takes the DNP of a variant
+// from the board file, which may not carry the variants of the schematic.
+// TRLC-LINKS: REQ-EMG-328, REQ-EMG-329
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func (c *checker) checkPlacements(at string, m *Manifest) {
+	positions := c.positionFiles(m)
+	for _, v := range c.scan.Board.AllVariants() {
+		if rel, ok := positions[v.Name]; ok {
+			c.checkPlacement(at, rel, v)
+		}
+	}
+}
+
+// positionFiles are the model paths of the position files of the package
+// by variant.
+// TRLC-LINKS: REQ-EMG-328, REQ-EMG-329
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func (c *checker) positionFiles(m *Manifest) map[string]string {
+	out := map[string]string{}
+	for _, f := range m.Files {
+		if f.Kind == model.OutputPositions {
+			out[f.Variant] = path.Join(c.scan.Board.Release.Dir, f.Path)
+		}
+	}
+	return out
+}
+
+// checkPlacement reports the references of one position file that its
+// variant leaves out.
+// TRLC-LINKS: REQ-EMG-328, REQ-EMG-329
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func (c *checker) checkPlacement(at, rel string, v model.BoardVariant) {
+	data, err := kicad.ReadBounded(c.x.root, c.abs(rel))
+	if err != nil {
+		return
+	}
+	dnp := c.variantDNP(v)
+	var placed []string
+	for _, ref := range kicad.PositionReferences(data) {
+		if dnp[ref] {
+			placed = append(placed, ref)
+		}
+	}
+	if len(placed) > 0 {
+		c.report(CodeVariantMismatch, at, fmt.Sprintf("the position file %s of variant %q places %s, which the variant leaves out; mark them DNP in the variant on the board file (Update PCB from Schematic)", rel, v.Name, bounded(placed)))
 	}
 }
 

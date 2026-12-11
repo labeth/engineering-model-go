@@ -217,3 +217,19 @@ func RefPrefix(ref string) string {
 	}
 	return ref[:i]
 }
+
+// PositionReferences are the references of a kicad-cli position file
+// (CSV, a Ref column first), in file order.
+// TRLC-LINKS: REQ-EMG-328
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func PositionReferences(data []byte) []string {
+	rows, err := csv.NewReader(bytes.NewReader(data)).ReadAll()
+	if err != nil || len(rows) < 2 {
+		return nil
+	}
+	out := make([]string, 0, len(rows)-1)
+	for _, r := range rows[1:] {
+		out = append(out, strings.TrimSpace(r[0]))
+	}
+	return out
+}

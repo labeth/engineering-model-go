@@ -21,6 +21,13 @@
       "replace": "_ = fmt.Sprint(CodePCBNetMismatch,",
       "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/validate", "./cmd/engkicad", "-run", "TestBoard|TestFootprint|TestDRC|TestProject|TestBOM|TestNormalized|TestNetlist|TestSimulation|TestConstraint|TestRelease|TestPower|TestPartLifecycle|TestElectronics|TestPartsAre|TestRun"],
       "expected": { "verdict": "RED", "assertion": "TestBoardFileIsHeldToTheSchematic" }
+    },
+    {
+      "file": "internal/kicad/pcb.go",
+      "find": "strings.NewReplacer(\"{slash}\", \"/\",",
+      "replace": "strings.NewReplacer(\"{slash}\", \"{slash}\",",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/kicad", "-run", "TestRelease|TestBoardFile"],
+      "expected": { "verdict": "RED", "assertion": "TestBoardFileNetNamesAreUnescaped" }
     }
   ]
 }

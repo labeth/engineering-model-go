@@ -112,5 +112,5 @@ check electronics-trace.json ./internal/trace -run 'TestInterfaceRow|TestOneSide
 # REQ-EMG-323 to REQ-EMG-335: the design package (ADR-EMG-323 to ADR-EMG-327): the board file, the DRC report, the
 # project net classes, parts and BOM per variant, the release manifest, the power tree and netlist analyses, the
 # simulation measure, board mates and the constraint rule items.
-check electronics-design.json ./internal/electronics ./internal/validate ./cmd/engkicad -run 'TestBoard|TestFootprint|TestDRC|TestProject|TestBOM|TestNormalized|TestNetlist|TestSimulation|TestConstraint|TestRelease|TestPower|TestPartLifecycle|TestElectronics|TestPartsAre|TestRun'
+check electronics-design.json ./internal/electronics ./internal/kicad ./internal/validate ./cmd/engkicad -run 'TestBoard|TestFootprint|TestDRC|TestProject|TestBOM|TestNormalized|TestNetlist|TestSimulation|TestConstraint|TestRelease|TestPower|TestPartLifecycle|TestElectronics|TestPartsAre|TestRun'
 exit $status

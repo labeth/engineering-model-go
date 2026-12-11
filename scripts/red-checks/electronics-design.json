@@ -214,5 +214,21 @@
   "req": [
    "REQ-EMG-335"
   ]
+ },
+ {
+  "file": "internal/electronics/release.go",
+  "find": "c.report(CodeVariantMismatch, at, fmt.Sprintf(\"the position file",
+  "replace": "_ = fmt.Sprint(CodeVariantMismatch, at, fmt.Sprintf(\"the position file",
+  "req": [
+   "REQ-EMG-328"
+  ]
+ },
+ {
+  "file": "internal/kicad/pcb.go",
+  "find": "strings.NewReplacer(\"{slash}\", \"/\",",
+  "replace": "strings.NewReplacer(\"{slash}\", \"{slash}\",",
+  "req": [
+   "REQ-EMG-323"
+  ]
  }
 ]

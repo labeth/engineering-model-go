@@ -14,6 +14,13 @@
       "replace": "_ = (Diagnostic{Code: codeVariantMismatch, Severity: SeverityError, Path: at,",
       "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/validate", "./cmd/engkicad", "-run", "TestBoard|TestFootprint|TestDRC|TestProject|TestBOM|TestNormalized|TestNetlist|TestSimulation|TestConstraint|TestRelease|TestPower|TestPartLifecycle|TestElectronics|TestPartsAre|TestRun"],
       "expected": { "verdict": "RED", "assertion": "TestPartLifecycleVariantsAndReasons" }
+    },
+    {
+      "file": "internal/electronics/release.go",
+      "find": "c.report(CodeVariantMismatch, at, fmt.Sprintf(\"the position file",
+      "replace": "_ = fmt.Sprint(CodeVariantMismatch, at, fmt.Sprintf(\"the position file",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/kicad", "-run", "TestRelease|TestBoardFile"],
+      "expected": { "verdict": "RED", "assertion": "TestReleaseCheckFindings" }
     }
   ]
 }

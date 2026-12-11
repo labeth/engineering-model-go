@@ -127,19 +127,24 @@ func checkRuns(t *testing.T, runs [][]string) {
 	}
 }
 
-// A released board without a package, of another revision or with a DRC
-// that did not pass is reported.
-// TRLC-LINKS: REQ-EMG-329
+// A released board without a package, of another revision, with a lite
+// position file that places a DNP part or with a DRC that did not pass is
+// reported.
+// TRLC-LINKS: REQ-EMG-328, REQ-EMG-329
 func TestReleaseCheckFindings(t *testing.T) {
 	runRed(t, []redCase{
 		{"no manifest", []mutation{edit(electronicsFile, "    revision: A\n", "    revision: A\n    release: {status: released, dir: release/none}\n")},
-			want(CodeReleaseIncomplete, "no readable manifest")},
+			want(CodeReleaseIncomplete, "no readable manifest", "file does not exist")},
 	})
 	manifest, _ := released(t)
 	root := filepath.Dir(manifest)
 	testutil.ApplyEdit(t, root, edit("release/A/manifest.json", `"revision": "A"`, `"revision": "0"`))
 	if got := lines(withCode(findings(t, manifest), CodeRevisionMismatch)); !strings.Contains(got, `revision "0"`) {
 		t.Errorf("a manifest of another revision is not reported:\n%s", got)
+	}
+	testutil.WriteFile(t, filepath.Join(root, "release", "A", "positions", "lite", "positions.csv"), "Ref,Val,Package,PosX,PosY,Rot,Side\n\"U3\",\"24LC02\",\"SOIC-8\",1,2,0,top\n")
+	if got := lines(withCode(findings(t, manifest), CodeVariantMismatch)); !strings.Contains(got, "places U3") {
+		t.Errorf("a lite position file that places the DNP U3 is not reported:\n%s", got)
 	}
 	testutil.ApplyEdit(t, root, edit(drcFile, `"violations": []`, `"violations": [{"type": "clearance", "severity": "error", "description": "x"}]`))
 	if got := lines(withCode(findings(t, manifest), CodeReleaseUnclean)); !strings.Contains(got, "DRC is fail") {
