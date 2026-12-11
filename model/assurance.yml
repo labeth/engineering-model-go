@@ -354,6 +354,25 @@ assurance:
       ref: REQ-EMG-290
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-291
+  - id: POAM-HUMAN-REVIEW-AI-DECIDES-2026-12-11
+    riskRef: RISK-TRACEABILITY-DRIFT
+    milestone: tier:operational
+    dueDate: '2027-01-31'
+    reason: 'The AI decides option of the acceptance checks is implemented and tested, but only AI agents reviewed it; a requirement is never verified without a person''s review (an AI review does not count as one), so it stays implemented until the owner or another person reviews the change and records verified (engws status-suggest).'
+    status: planned
+    responsibleRole: ACT-ARCHITECTURE-AUTHOR
+    artifacts:
+    - path: model/requirements.yml
+      description: 'Human review debt of the AI decides option (ADR-EMG-301): 4 requirements implemented with linked tests, reviewed by AI agents only. Requirements: REQ-EMG-301, REQ-EMG-302, REQ-EMG-303, REQ-EMG-304.'
+    defers:
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-301
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-302
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-303
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-304
   - id: POAM-HUMAN-REVIEW-ELECTRONICS-2026-12-11
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational

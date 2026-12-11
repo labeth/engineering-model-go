@@ -1,0 +1,26 @@
+{
+  "requirement": "REQ-EMG-302",
+  "checks": [
+    {
+      "file": "internal/validate/ai_decides.go",
+      "find": "\tcase strings.HasPrefix(id, \"DEC-TIER-\"), id == \"DEC-INFO-CLASS\",",
+      "replace": "\tcase id == \"DEC-INFO-CLASS\",",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestAIDecides"],
+      "expected": { "verdict": "RED", "assertion": "TestAIDecidesNeverCoversTheExcludedRecords" }
+    },
+    {
+      "file": "internal/validate/ai_decides.go",
+      "find": "\tcase aiDecidesLine.MatchString(d.Decision):",
+      "replace": "\tcase false:",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestAIDecides"],
+      "expected": { "verdict": "RED", "assertion": "TestAIDecidesNeverCoversTheExcludedRecords" }
+    },
+    {
+      "file": "internal/validate/ai_decides.go",
+      "find": "\tif strings.TrimSpace(rec.Role) != AIDecidesRole {",
+      "replace": "\tif false {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestAIDecides"],
+      "expected": { "verdict": "RED", "assertion": "TestAIDecidesNeverCoversTheExcludedRecords" }
+    }
+  ]
+}

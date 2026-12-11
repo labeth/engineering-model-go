@@ -1,0 +1,19 @@
+{
+  "requirement": "REQ-EMG-301",
+  "checks": [
+    {
+      "file": "internal/validate/ai_decides.go",
+      "find": "\tcase s.on:\n\t\treturn aiAllowed, \"\"\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestAIDecides"],
+      "expected": { "verdict": "RED", "assertion": "TestAIDecidesLetsAnAIAgentAcceptADecision" }
+    },
+    {
+      "file": "internal/validate/ai_decides.go",
+      "find": "\t\tif !riskRecordedAccepted(r) || !refs.Resolves(r) {",
+      "replace": "\t\tif !riskRecordedAccepted(r) {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestAIDecides"],
+      "expected": { "verdict": "RED", "assertion": "TestAIDecidesNeedsTheRiskAcceptedByAPerson" }
+    }
+  ]
+}

@@ -33228,6 +33228,11 @@
           "line": 406
         },
         {
+          "symbol": "CODE-INTERNAL-VALIDATE-ACCEPTANCE-GO--INVALIDACCEPTANCE",
+          "path": "internal/validate/acceptance.go",
+          "line": 438
+        },
+        {
           "symbol": "CODE-INTERNAL-VALIDATE-ACCEPTANCE-GO--ISACTOR",
           "path": "internal/validate/acceptance.go",
           "line": 132
@@ -40996,27 +41001,27 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--ADD",
           "path": "internal/validate/lifecycle.go",
-          "line": 443
+          "line": 447
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--BUNDLESPROBLEM",
           "path": "internal/validate/lifecycle.go",
-          "line": 471
+          "line": 475
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--CLOSEDREQUIREMENTSTATUS",
           "path": "internal/validate/lifecycle.go",
-          "line": 140
+          "line": 144
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--DISPLAYTIER",
           "path": "internal/validate/lifecycle.go",
-          "line": 484
+          "line": 488
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--FINDDECISION",
           "path": "internal/validate/lifecycle.go",
-          "line": 411
+          "line": 415
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--LIFECYCLEBUNDLES",
@@ -41031,7 +41036,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--LIFECYCLEREQUIREMENTDIAGNOSTICS",
           "path": "internal/validate/lifecycle.go",
-          "line": 110
+          "line": 112
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--LIFECYCLESAFETYDIAGNOSTICS",
@@ -41051,22 +41056,22 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--PARSEDECISIONRECORD",
           "path": "internal/validate/lifecycle.go",
-          "line": 432
+          "line": 436
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--REQUIREMENTSTATUS",
           "path": "internal/validate/lifecycle.go",
-          "line": 123
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--SPLITBUNDLELIST",
           "path": "internal/validate/lifecycle.go",
-          "line": 458
+          "line": 462
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--TIERDECISIONPROBLEM",
           "path": "internal/validate/lifecycle.go",
-          "line": 387
+          "line": 391
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-REMEDIES-GO--REMEDYFOR",
@@ -41459,7 +41464,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--CLOSEDREQUIREMENTSTATUS",
           "path": "internal/validate/lifecycle.go",
-          "line": 140
+          "line": 144
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--LIFECYCLEBUNDLES",
@@ -41474,7 +41479,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--LIFECYCLEREQUIREMENTDIAGNOSTICS",
           "path": "internal/validate/lifecycle.go",
-          "line": 110
+          "line": 112
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--LIFECYCLESAFETYDIAGNOSTICS",
@@ -41494,7 +41499,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--REQUIREMENTSTATUS",
           "path": "internal/validate/lifecycle.go",
-          "line": 123
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-REMEDIES-GO--CONSISTENCYREMEDY",
@@ -42330,17 +42335,17 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--ACCEPTEDRISKDEPENDENCIES",
           "path": "internal/validate/lifecycle.go",
-          "line": 511
+          "line": 515
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--ACCEPTEDRISKSCOPES",
           "path": "internal/validate/lifecycle.go",
-          "line": 502
+          "line": 506
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--ACCEPTEDRISKVALUES",
           "path": "internal/validate/lifecycle.go",
-          "line": 518
+          "line": 522
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLY",
@@ -42415,7 +42420,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--CLOSEDREQUIREMENTSTATUS",
           "path": "internal/validate/lifecycle.go",
-          "line": 140
+          "line": 144
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--LIFECYCLEBUNDLES",
@@ -42430,7 +42435,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--LIFECYCLEREQUIREMENTDIAGNOSTICS",
           "path": "internal/validate/lifecycle.go",
-          "line": 110
+          "line": 112
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--LIFECYCLESAFETYDIAGNOSTICS",
@@ -42450,7 +42455,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--REQUIREMENTSTATUS",
           "path": "internal/validate/lifecycle.go",
-          "line": 123
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-REQLINKS-GO--REQUIREMENTLINKRULES",
@@ -43077,7 +43082,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--CLOSEDREQUIREMENTSTATUS",
           "path": "internal/validate/lifecycle.go",
-          "line": 140
+          "line": 144
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--LIFECYCLEBUNDLES",
@@ -43092,7 +43097,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--LIFECYCLEREQUIREMENTDIAGNOSTICS",
           "path": "internal/validate/lifecycle.go",
-          "line": 110
+          "line": 112
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--LIFECYCLESAFETYDIAGNOSTICS",
@@ -43112,7 +43117,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--REQUIREMENTSTATUS",
           "path": "internal/validate/lifecycle.go",
-          "line": 123
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-VALIDATE-GO--APPENDAMBIGUOUSCODEREFERENCES",
@@ -43177,22 +43182,22 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--CLOSEDREQUIREMENTSTATUS",
           "path": "internal/validate/lifecycle.go",
-          "line": 140
+          "line": 144
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--DEFERCOVERAGE",
           "path": "internal/validate/lifecycle.go",
-          "line": 368
+          "line": 372
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--DEFERTARGET",
           "path": "internal/validate/lifecycle.go",
-          "line": 352
+          "line": 356
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--ITEM",
           "path": "internal/validate/lifecycle.go",
-          "line": 318
+          "line": 322
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--LIFECYCLEBUNDLES",
@@ -43207,7 +43212,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--LIFECYCLEREQUIREMENTDIAGNOSTICS",
           "path": "internal/validate/lifecycle.go",
-          "line": 110
+          "line": 112
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--LIFECYCLESAFETYDIAGNOSTICS",
@@ -43227,52 +43232,52 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--POAMDEFERENTRYDIAGNOSTIC",
           "path": "internal/validate/lifecycle.go",
-          "line": 236
+          "line": 240
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--POAMDEFERSENTRYDIAGNOSTICS",
           "path": "internal/validate/lifecycle.go",
-          "line": 217
+          "line": 221
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--POAMDIAGNOSTICS",
           "path": "internal/validate/lifecycle.go",
-          "line": 160
+          "line": 164
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--POAMOVERDUEDIAGNOSTIC",
           "path": "internal/validate/lifecycle.go",
-          "line": 262
+          "line": 266
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--POAMOVERDUESEVERITY",
           "path": "internal/validate/lifecycle.go",
-          "line": 179
+          "line": 183
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--REQUIREMENTSTATUS",
           "path": "internal/validate/lifecycle.go",
-          "line": 123
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--UNUSEDDEFERDIAGNOSTIC",
           "path": "internal/validate/lifecycle.go",
-          "line": 342
+          "line": 346
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--UNUSEDDEFERS",
           "path": "internal/validate/lifecycle.go",
-          "line": 282
+          "line": 286
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--UNUSEDDEFERS",
           "path": "internal/validate/lifecycle.go",
-          "line": 295
+          "line": 299
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--USED",
           "path": "internal/validate/lifecycle.go",
-          "line": 330
+          "line": 334
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--ACTIVEPOAMITEMS",
@@ -54365,7 +54370,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--CLOSEDREQUIREMENTSTATUS",
           "path": "internal/validate/lifecycle.go",
-          "line": 140
+          "line": 144
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--LIFECYCLEBUNDLES",
@@ -54380,7 +54385,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--LIFECYCLEREQUIREMENTDIAGNOSTICS",
           "path": "internal/validate/lifecycle.go",
-          "line": 110
+          "line": 112
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--LIFECYCLESAFETYDIAGNOSTICS",
@@ -54400,7 +54405,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--REQUIREMENTSTATUS",
           "path": "internal/validate/lifecycle.go",
-          "line": 123
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-REQUIRED-SWITCHES-GO--LINTMODESWITCH",
@@ -54454,7 +54459,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--CLOSEDREQUIREMENTSTATUS",
           "path": "internal/validate/lifecycle.go",
-          "line": 140
+          "line": 144
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--LIFECYCLEBUNDLES",
@@ -54469,7 +54474,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--LIFECYCLEREQUIREMENTDIAGNOSTICS",
           "path": "internal/validate/lifecycle.go",
-          "line": 110
+          "line": 112
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--LIFECYCLESAFETYDIAGNOSTICS",
@@ -54489,7 +54494,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--REQUIREMENTSTATUS",
           "path": "internal/validate/lifecycle.go",
-          "line": 123
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-REQUIRED-SWITCHES-GO--LINTMODESWITCH",
@@ -58856,52 +58861,52 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--ITEM",
           "path": "internal/validate/lifecycle.go",
-          "line": 318
+          "line": 322
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--PATTERNDEFERDIAGNOSTIC",
           "path": "internal/validate/lifecycle.go",
-          "line": 251
+          "line": 255
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--POAMDEFERENTRYDIAGNOSTIC",
           "path": "internal/validate/lifecycle.go",
-          "line": 236
+          "line": 240
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--POAMDEFERSENTRYDIAGNOSTICS",
           "path": "internal/validate/lifecycle.go",
-          "line": 217
+          "line": 221
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--POAMDIAGNOSTICS",
           "path": "internal/validate/lifecycle.go",
-          "line": 160
+          "line": 164
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--POAMOVERDUEDIAGNOSTIC",
           "path": "internal/validate/lifecycle.go",
-          "line": 262
+          "line": 266
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--POAMOVERDUESEVERITY",
           "path": "internal/validate/lifecycle.go",
-          "line": 179
+          "line": 183
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--UNUSEDDEFERS",
           "path": "internal/validate/lifecycle.go",
-          "line": 282
+          "line": 286
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--UNUSEDDEFERS",
           "path": "internal/validate/lifecycle.go",
-          "line": 295
+          "line": 299
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--USED",
           "path": "internal/validate/lifecycle.go",
-          "line": 330
+          "line": 334
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--UNUSEDDEFERS",
@@ -58934,12 +58939,12 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--POAMDIAGNOSTICS",
           "path": "internal/validate/lifecycle.go",
-          "line": 160
+          "line": 164
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--POAMINCOMPLETEDIAGNOSTICS",
           "path": "internal/validate/lifecycle.go",
-          "line": 195
+          "line": 199
         }
       ],
       "verifications": [
@@ -59021,6 +59026,11 @@
           "line": 406
         },
         {
+          "symbol": "CODE-INTERNAL-VALIDATE-ACCEPTANCE-GO--INVALIDACCEPTANCE",
+          "path": "internal/validate/acceptance.go",
+          "line": 438
+        },
+        {
           "symbol": "CODE-INTERNAL-VALIDATE-ACCEPTANCE-GO--PROBLEMS",
           "path": "internal/validate/acceptance.go",
           "line": 104
@@ -59073,6 +59083,11 @@
           "symbol": "CODE-INTERNAL-VALIDATE-DECISION-ACCEPTANCE-GO--DECISIONACCEPTANCEDIAGNOSTICS",
           "path": "internal/validate/decision_acceptance.go",
           "line": 212
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-DECISION-ACCEPTANCE-GO--DECISIONFIELDDIAGNOSTICS",
+          "path": "internal/validate/decision_acceptance.go",
+          "line": 232
         }
       ],
       "verifications": [
@@ -59109,6 +59124,11 @@
           "line": 144
         },
         {
+          "symbol": "CODE-INTERNAL-VALIDATE-ACCEPTANCE-GO--NOTPERSONDIAGNOSTICS",
+          "path": "internal/validate/acceptance.go",
+          "line": 419
+        },
+        {
           "symbol": "CODE-INTERNAL-VALIDATE-ACCEPTANCE-GO--RECORDDIAGNOSTICS",
           "path": "internal/validate/acceptance.go",
           "line": 359
@@ -59137,6 +59157,11 @@
           "symbol": "CODE-INTERNAL-VALIDATE-DECISION-ACCEPTANCE-GO--DECISIONACCEPTANCEDIAGNOSTICS",
           "path": "internal/validate/decision_acceptance.go",
           "line": 212
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-DECISION-ACCEPTANCE-GO--DECISIONFIELDDIAGNOSTICS",
+          "path": "internal/validate/decision_acceptance.go",
+          "line": 232
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-DECISION-ACCEPTANCE-GO--HASAGENTWORD",
@@ -59405,6 +59430,11 @@
           "symbol": "CODE-INTERNAL-VALIDATE-ACCEPTANCE-GO--NOTPERSON",
           "path": "internal/validate/acceptance.go",
           "line": 144
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-ACCEPTANCE-GO--NOTPERSONDIAGNOSTICS",
+          "path": "internal/validate/acceptance.go",
+          "line": 419
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-DECISION-ACCEPTANCE-GO--ACTORNOTPERSON",
@@ -59760,22 +59790,22 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--PATTERNDEFERDIAGNOSTIC",
           "path": "internal/validate/lifecycle.go",
-          "line": 251
+          "line": 255
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--POAMDEFERENTRYDIAGNOSTIC",
           "path": "internal/validate/lifecycle.go",
-          "line": 236
+          "line": 240
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--POAMDEFERSENTRYDIAGNOSTICS",
           "path": "internal/validate/lifecycle.go",
-          "line": 217
+          "line": 221
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--POAMDIAGNOSTICS",
           "path": "internal/validate/lifecycle.go",
-          "line": 160
+          "line": 164
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYDEFER",
@@ -65945,6 +65975,232 @@
       ]
     },
     {
+      "id": "REQ-EMG-301",
+      "text": "When model check is requested, the engineering model go shall accept the acceptance of a decision by an AI agent and report it for audit while the accepted tier decision turns the AI decides option on with a risk accepted by a person.",
+      "units": [
+        "EVT-MODEL-CHECK-REQUESTED",
+        "FLOW-MODEL-CHECK",
+        "FU-VALIDATION-ENGINE"
+      ],
+      "code": [
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AIDECIDESLABELS",
+          "path": "internal/validate/ai_decides.go",
+          "line": 94
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AIDECIDESRISKPROBLEM",
+          "path": "internal/validate/ai_decides.go",
+          "line": 112
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AIDECISIONDIAGNOSTICS",
+          "path": "internal/validate/ai_decides.go",
+          "line": 293
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AUDITDIAGNOSTIC",
+          "path": "internal/validate/ai_decides.go",
+          "line": 308
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--DECISIONVERDICT",
+          "path": "internal/validate/ai_decides.go",
+          "line": 258
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--FIRSTWORD",
+          "path": "internal/validate/ai_decides.go",
+          "line": 131
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--HASAIAGENTNAME",
+          "path": "internal/validate/ai_decides.go",
+          "line": 205
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--HASAIAGENTWORD",
+          "path": "internal/validate/ai_decides.go",
+          "line": 212
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--ISAIACTOR",
+          "path": "internal/validate/ai_decides.go",
+          "line": 174
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--ISAIMODELACTOR",
+          "path": "internal/validate/ai_decides.go",
+          "line": 190
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--NAMEDTIERDECISION",
+          "path": "internal/validate/ai_decides.go",
+          "line": 78
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--READAIDECIDES",
+          "path": "internal/validate/ai_decides.go",
+          "line": 58
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--VERDICTAT",
+          "path": "internal/validate/ai_decides.go",
+          "line": 277
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--WORDS",
+          "path": "internal/validate/ai_decides.go",
+          "line": 224
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-DECISION-ACCEPTANCE-GO--DECISIONFIELDDIAGNOSTICS",
+          "path": "internal/validate/decision_acceptance.go",
+          "line": 232
+        }
+      ],
+      "verifications": [
+        "VER-INF-TEST-AI_DECIDES_TEST-C5DC1C"
+      ],
+      "result": "not-run",
+      "status": "implemented",
+      "parents": [
+        "CAP-EMG-MODEL-VALIDATION"
+      ]
+    },
+    {
+      "id": "REQ-EMG-302",
+      "text": "When model check is requested, the engineering model go shall reject the acceptance by an AI agent of each risk, threat scenario, tier decision, information class decision and decision that sets the AI decides option, also while the option is on.",
+      "units": [
+        "EVT-MODEL-CHECK-REQUESTED",
+        "FLOW-MODEL-CHECK",
+        "FU-VALIDATION-ENGINE"
+      ],
+      "code": [
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-ACCEPTANCE-GO--NOTPERSONDIAGNOSTICS",
+          "path": "internal/validate/acceptance.go",
+          "line": 419
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AIEXCLUDED",
+          "path": "internal/validate/ai_decides.go",
+          "line": 233
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--DECISIONVERDICT",
+          "path": "internal/validate/ai_decides.go",
+          "line": 258
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-DECISION-ACCEPTANCE-GO--DECISIONFIELDDIAGNOSTICS",
+          "path": "internal/validate/decision_acceptance.go",
+          "line": 232
+        }
+      ],
+      "verifications": [
+        "VER-INF-TEST-AI_DECIDES_TEST-C5DC1C"
+      ],
+      "result": "not-run",
+      "status": "implemented",
+      "parents": [
+        "CAP-EMG-MODEL-VALIDATION"
+      ]
+    },
+    {
+      "id": "REQ-EMG-303",
+      "text": "When model check is requested, the engineering model go shall report each acceptance by an AI agent made while the AI decides option was on once the option is off.",
+      "units": [
+        "EVT-MODEL-CHECK-REQUESTED",
+        "FLOW-MODEL-CHECK",
+        "FU-VALIDATION-ENGINE"
+      ],
+      "code": [
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--ACCEPTANCEDATE",
+          "path": "internal/validate/ai_decides.go",
+          "line": 141
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AIDECISIONDIAGNOSTICS",
+          "path": "internal/validate/ai_decides.go",
+          "line": 293
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AUDITDIAGNOSTIC",
+          "path": "internal/validate/ai_decides.go",
+          "line": 308
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--DECISIONVERDICT",
+          "path": "internal/validate/ai_decides.go",
+          "line": 258
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--MADEWHILEON",
+          "path": "internal/validate/ai_decides.go",
+          "line": 164
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--PARSEDATE",
+          "path": "internal/validate/ai_decides.go",
+          "line": 151
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--VERDICTAT",
+          "path": "internal/validate/ai_decides.go",
+          "line": 277
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-DECISION-ACCEPTANCE-GO--DECISIONFIELDDIAGNOSTICS",
+          "path": "internal/validate/decision_acceptance.go",
+          "line": 232
+        }
+      ],
+      "verifications": [
+        "VER-INF-TEST-AI_DECIDES_TEST-C5DC1C"
+      ],
+      "result": "not-run",
+      "status": "implemented",
+      "parents": [
+        "CAP-EMG-MODEL-VALIDATION"
+      ]
+    },
+    {
+      "id": "REQ-EMG-304",
+      "text": "When model check is requested, the engineering model go shall report each requirement that an AI agent approved under the AI decides option.",
+      "units": [
+        "EVT-MODEL-CHECK-REQUESTED",
+        "FLOW-MODEL-CHECK",
+        "FU-VALIDATION-ENGINE"
+      ],
+      "code": [
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AIREQUIREMENTDIAGNOSTICS",
+          "path": "internal/validate/ai_decides.go",
+          "line": 324
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AUDITDIAGNOSTIC",
+          "path": "internal/validate/ai_decides.go",
+          "line": 308
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--LIFECYCLEREQUIREMENTDIAGNOSTICS",
+          "path": "internal/validate/lifecycle.go",
+          "line": 112
+        }
+      ],
+      "verifications": [
+        "VER-INF-TEST-AI_DECIDES_TEST-C5DC1C"
+      ],
+      "result": "not-run",
+      "status": "implemented",
+      "parents": [
+        "CAP-EMG-LIFECYCLE-POLICY"
+      ]
+    },
+    {
       "id": "REQ-EMG-310",
       "text": "When model check is requested, the engineering model go shall report each field of the electronics document that names no record of the kind the field takes.",
       "units": [
@@ -70312,10 +70568,10 @@
     "REQ-EMG-184"
   ],
   "summary": {
-    "requirements": 317,
-    "implemented": 308,
-    "tested": 301,
-    "testLinked": 301,
+    "requirements": 321,
+    "implemented": 312,
+    "tested": 305,
+    "testLinked": 305,
     "passed": 13,
     "delegated": 0,
     "orphan": 3,

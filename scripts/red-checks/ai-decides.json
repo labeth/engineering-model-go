@@ -1,0 +1,56 @@
+[
+ {
+  "file": "internal/validate/ai_decides.go",
+  "find": "\tcase s.on:\n\t\treturn aiAllowed, \"\"\n",
+  "replace": "",
+  "req": "REQ-EMG-301"
+ },
+ {
+  "file": "internal/validate/ai_decides.go",
+  "find": "\t\tif !riskRecordedAccepted(r) || !refs.Resolves(r) {",
+  "replace": "\t\tif !riskRecordedAccepted(r) {",
+  "req": "REQ-EMG-301"
+ },
+ {
+  "file": "internal/validate/ai_decides.go",
+  "find": "\tcase strings.HasPrefix(id, \"DEC-TIER-\"), id == \"DEC-INFO-CLASS\",",
+  "replace": "\tcase id == \"DEC-INFO-CLASS\",",
+  "req": "REQ-EMG-302"
+ },
+ {
+  "file": "internal/validate/ai_decides.go",
+  "find": "\tcase aiDecidesLine.MatchString(d.Decision):",
+  "replace": "\tcase false:",
+  "req": "REQ-EMG-302"
+ },
+ {
+  "file": "internal/validate/ai_decides.go",
+  "find": "\tif strings.TrimSpace(rec.Role) != AIDecidesRole {",
+  "replace": "\tif false {",
+  "req": "REQ-EMG-302"
+ },
+ {
+  "file": "internal/validate/ai_decides.go",
+  "find": "!date.After(s.since)",
+  "replace": "date.Before(s.since)",
+  "req": "REQ-EMG-303"
+ },
+ {
+  "file": "internal/validate/ai_decides.go",
+  "find": "\tcase s.madeWhileOn(date):\n\t\treturn aiWhileOn, \"\"\n",
+  "replace": "",
+  "req": "REQ-EMG-303"
+ },
+ {
+  "file": "internal/validate/lifecycle.go",
+  "find": "\t\t\ts.diags = append(s.diags, ai.aiRequirementDiagnostics(path, r)...)\n",
+  "replace": "",
+  "req": "REQ-EMG-304"
+ },
+ {
+  "file": "internal/validate/ai_decides.go",
+  "find": "\tif verdict != aiRefused {\n\t\treturn []Diagnostic{s.auditDiagnostic(path+\".notes\", who, verdict)}\n\t}",
+  "replace": "\treturn []Diagnostic{s.auditDiagnostic(path+\".notes\", who, verdict)}",
+  "req": "REQ-EMG-304"
+ }
+]
