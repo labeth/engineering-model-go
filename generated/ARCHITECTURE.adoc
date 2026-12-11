@@ -53351,7 +53351,7 @@ flowchart TB
   CODE_REQ_EMG_327_NORMALIZED_GO["normalized.go: 64, 90, 98, 108, 124, 135, 150"]:::code_element
   RTC_FU_ELECTRONICS_CHECKS_RUNTIME --->|implemented_by| CODE_REQ_EMG_327_NORMALIZED_GO
   REQC_REQ_EMG_327 -->|code trace| CODE_REQ_EMG_327_NORMALIZED_GO
-  CODE_REQ_EMG_327_RELEASE_RUN_GO["release_run.go: 197, 212"]:::code_element
+  CODE_REQ_EMG_327_RELEASE_RUN_GO["release_run.go: 307, 322"]:::code_element
   RTC_FU_ELECTRONICS_CHECKS_RUNTIME --->|implemented_by| CODE_REQ_EMG_327_RELEASE_RUN_GO
   REQC_REQ_EMG_327 -->|code trace| CODE_REQ_EMG_327_RELEASE_RUN_GO
   FU_IF_CLI_ENGKICAD["engkicad CLI"]:::functional_unit
@@ -53444,7 +53444,7 @@ flowchart TB
   VERC_VER_INF_TEST_ELECTRONICS_DESIGN_TEST_885733 --->|implemented_by| VERCODE_REQ_EMG_328_VER_INF_TEST_ELECTRONICS_DESIGN_TEST_885733_ELECTRONICS_DESIGN_TEST_GO
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4["VER-INF-TEST-RELEASE_TEST-39A6A4 (not-run)"]:::verification
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4 -->|verifies| REQC_REQ_EMG_328
-  VERCODE_REQ_EMG_328_VER_INF_TEST_RELEASE_TEST_39A6A4_RELEASE_TEST_GO["release_test.go: 80, 134, 157"]:::code_element
+  VERCODE_REQ_EMG_328_VER_INF_TEST_RELEASE_TEST_39A6A4_RELEASE_TEST_GO["release_test.go: 80, 134, 157, 177"]:::code_element
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4 --->|implemented_by| VERCODE_REQ_EMG_328_VER_INF_TEST_RELEASE_TEST_39A6A4_RELEASE_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -53514,7 +53514,7 @@ flowchart TB
   REQC_REQ_EMG_329 -->|applies_to| FU_FU_VALIDATION_ENGINE
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4["VER-INF-TEST-RELEASE_TEST-39A6A4 (not-run)"]:::verification
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4 -->|verifies| REQC_REQ_EMG_329
-  VERCODE_REQ_EMG_329_VER_INF_TEST_RELEASE_TEST_39A6A4_RELEASE_TEST_GO["release_test.go: 80, 134, 157"]:::code_element
+  VERCODE_REQ_EMG_329_VER_INF_TEST_RELEASE_TEST_39A6A4_RELEASE_TEST_GO["release_test.go: 80, 134, 157, 177"]:::code_element
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4 --->|implemented_by| VERCODE_REQ_EMG_329_VER_INF_TEST_RELEASE_TEST_39A6A4_RELEASE_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -53574,7 +53574,7 @@ flowchart TB
   CODE_REQ_EMG_330_RELEASE_PLAN_GO["release_plan.go: 54, 68, 85, 90, 95, 102, 109, 123, 140, 156, 171, 182"]:::code_element
   RTC_FU_ELECTRONICS_CHECKS_RUNTIME --->|implemented_by| CODE_REQ_EMG_330_RELEASE_PLAN_GO
   REQC_REQ_EMG_330 -->|code trace| CODE_REQ_EMG_330_RELEASE_PLAN_GO
-  CODE_REQ_EMG_330_RELEASE_RUN_GO["release_run.go: 46, 79, 92, 104, 114, 125, 140, 156, 164, 180, 197, 212, 228, 240, 251, 270, 286, 312, 325, 339, 353, 361"]:::code_element
+  CODE_REQ_EMG_330_RELEASE_RUN_GO["release_run.go: 48, 81, 94, 106, 116, 128, 149, 165, 187, 207, 220, 249, 266, 274, 290, 307, 322, 338, 350, 361, 380, 396, 422, 435, 449, 463, 471"]:::code_element
   RTC_FU_ELECTRONICS_CHECKS_RUNTIME --->|implemented_by| CODE_REQ_EMG_330_RELEASE_RUN_GO
   REQC_REQ_EMG_330 -->|code trace| CODE_REQ_EMG_330_RELEASE_RUN_GO
   CODE_REQ_EMG_330_SCHEMATIC_GO["schematic.go: 444"]:::code_element
@@ -53584,7 +53584,7 @@ flowchart TB
   REQC_REQ_EMG_330 -->|applies_to| FU_IF_CLI_ENGKICAD
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4["VER-INF-TEST-RELEASE_TEST-39A6A4 (not-run)"]:::verification
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4 -->|verifies| REQC_REQ_EMG_330
-  VERCODE_REQ_EMG_330_VER_INF_TEST_RELEASE_TEST_39A6A4_RELEASE_TEST_GO["release_test.go: 80, 134, 157"]:::code_element
+  VERCODE_REQ_EMG_330_VER_INF_TEST_RELEASE_TEST_39A6A4_RELEASE_TEST_GO["release_test.go: 80, 134, 157, 177"]:::code_element
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4 --->|implemented_by| VERCODE_REQ_EMG_330_VER_INF_TEST_RELEASE_TEST_39A6A4_RELEASE_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -59598,7 +59598,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |test
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_328,REQ-EMG-328>>, <<REF_IDX-REQ_REQ_EMG_329,REQ-EMG-329>>, <<REF_IDX-REQ_REQ_EMG_330,REQ-EMG-330>>
-|Test Code Elements |release_test.go:80, 134, 157
+|Test Code Elements |release_test.go:80, 134, 157, 177
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_GENERATION_RUN_REQUESTED,EVT-GENERATION-RUN-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MODEL_CHANGE_TO_VERIFIED_ARTIFACTS,FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS>>, <<REF_IDX-CATALOG_FU_ELECTRONICS_CHECKS,FU-ELECTRONICS-CHECKS>>, <<REF_IDX-CATALOG_FU_VALIDATION_ENGINE,FU-VALIDATION-ENGINE>>, <<REF_IDX-IF_IF_CLI_ENGKICAD,IF-CLI-ENGKICAD>>
 |Result Summary |not-run:3
 |Evidence |internal/electronics/release_test.go

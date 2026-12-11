@@ -166,3 +166,67 @@ func TestReleaseRefusesAForeignFolder(t *testing.T) {
 		t.Fatal("release outside the model folder succeeds")
 	}
 }
+
+// A release never removes what it did not write: the model folder and a
+// folder that holds a source of the board are refused, even with a
+// manifest.json in them, and so is a folder whose manifest is of another
+// board or that holds a file its manifest does not list. A rerun over the
+// board's own package replaces it.
+// Mutation: os.RemoveAll of a folder with any manifest.json deletes the model.
+// TRLC-LINKS: REQ-EMG-330
+func TestReleaseRemovesOnlyItsOwnPackage(t *testing.T) {
+	manifest, run := released(t)
+	root := filepath.Dir(manifest)
+	b := load(t, manifest)
+	for _, out := range []string{".", "./", "hardware"} {
+		testutil.WriteFile(t, filepath.Join(root, filepath.FromSlash(out), "manifest.json"), `{"format": "engkicad-release/1", "board": "BRD-NODE"}`)
+		refuseRelease(t, releaseErr(run, ReleaseRequest{Bundle: b, Board: "BRD-NODE", Out: out}))
+		mustExist(t, manifest, filepath.Join(root, "hardware", "node.kicad_pcb"))
+	}
+	testutil.WriteFile(t, filepath.Join(root, "other", "manifest.json"), `{"format": "engkicad-release/1", "board": "BRD-OTHER"}`)
+	testutil.WriteFile(t, filepath.Join(root, "other", "keep.txt"), "mine")
+	refuseRelease(t, releaseErr(run, ReleaseRequest{Bundle: b, Board: "BRD-NODE", Out: "other"}), `"BRD-OTHER"`)
+	mustExist(t, filepath.Join(root, "other", "keep.txt"))
+	pkg := filepath.Join(root, "release", "A")
+	testutil.WriteFile(t, filepath.Join(pkg, "notes.txt"), "mine")
+	refuseRelease(t, releaseErr(run, ReleaseRequest{Bundle: b, Board: "BRD-NODE"}), "notes.txt")
+	mustExist(t, filepath.Join(pkg, "notes.txt"), filepath.Join(pkg, "manifest.json"), filepath.Join(pkg, "step", "BRD-NODE.step"))
+	if err := os.Remove(filepath.Join(pkg, "notes.txt")); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Release(ReleaseRequest{Bundle: b, Board: "BRD-NODE"}, run); err != nil {
+		t.Fatalf("a rerun over the board's own package: %v", err)
+	}
+	mustExist(t, filepath.Join(pkg, "manifest.json"))
+}
+
+// releaseErr is the error of a release.
+func releaseErr(run Runner, req ReleaseRequest) error {
+	_, err := Release(req, run)
+	return err
+}
+
+// refuseRelease fails the test unless a release was refused with an error
+// that holds each of want.
+func refuseRelease(t *testing.T, err error, want ...string) {
+	t.Helper()
+	if err == nil {
+		t.Error("the release succeeds, want a refusal")
+		return
+	}
+	for _, w := range want {
+		if !strings.Contains(err.Error(), w) {
+			t.Errorf("release: %v, want a refusal with %q", err, w)
+		}
+	}
+}
+
+// mustExist fails the test for each path that is not there.
+func mustExist(t *testing.T, paths ...string) {
+	t.Helper()
+	for _, p := range paths {
+		if _, err := os.Lstat(p); err != nil {
+			t.Errorf("%s was removed: %v", filepath.Base(p), err)
+		}
+	}
+}

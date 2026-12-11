@@ -4,9 +4,11 @@ package electronics
 // The release runner (ADR-EMG-324): engkicad release runs the plan with a
 // runner (kicad-cli, or a wrapper that starts it in a container), adds the
 // normalized BOM of each variant and writes manifest.json with the sha256
-// of every file of the package and of every source. The release folder is
-// emptied first only when it holds a previous package (a manifest), so a
-// release never deletes a folder it did not write.
+// of every file of the package and of every source. A previous package is
+// removed first, and only the files its engkicad-release/1 manifest of the
+// same board lists, so a release never deletes a file it did not write. The
+// model folder and a folder that holds a source of the board are never a
+// release folder.
 
 import (
 	"encoding/json"
@@ -82,7 +84,7 @@ func (r *releaser) prepare() error {
 		return err
 	}
 	r.scan = scan
-	r.out, err = releaseDir(r.root, releaseFolder(scan.Board, r.req.Out))
+	r.out, err = releaseDir(r.root, releaseFolder(scan.Board, r.req.Out), scan)
 	return err
 }
 
@@ -119,35 +121,143 @@ func releaseFolder(b model.Board, out string) string {
 }
 
 // releaseDir makes the release folder empty: an existing folder must be
-// empty or hold a previous package.
+// empty or hold a previous package of the board, and it is never the model
+// folder or a folder that holds a source of the board.
 // TRLC-LINKS: REQ-EMG-330
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
-func releaseDir(root, out string) (string, error) {
+func releaseDir(root, out string, scan BoardScan) (string, error) {
 	abs := filepath.Join(root, filepath.FromSlash(out))
 	if out == "" || !kicad.InsideOrNew(root, filepath.Join(abs, ManifestName)) {
 		return "", fmt.Errorf("the release folder %q is not a folder inside the model folder", out)
 	}
-	if err := clearPackage(abs, out); err != nil {
+	clean := path.Clean(filepath.ToSlash(out))
+	if clean == "." {
+		return "", fmt.Errorf("the release folder %q is the model folder; name a folder of its own", out)
+	}
+	if src := sourceIn(clean, ReleaseSources(scan)); src != "" {
+		return "", fmt.Errorf("the release folder %q holds the source %s of board %q; name a folder of its own", out, src, scan.Board.ID)
+	}
+	if err := clearPackage(abs, out, scan.Board.ID); err != nil {
 		return "", err
 	}
-	return path.Clean(filepath.ToSlash(out)), os.MkdirAll(abs, 0o755)
+	return clean, os.MkdirAll(abs, 0o755)
 }
 
-// clearPackage removes a previous package from the folder; a folder with
-// files but no manifest is an error.
+// sourceIn is the first model-relative source inside the folder dir, or "".
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func sourceIn(dir string, sources []string) string {
+	for _, src := range sources {
+		if strings.HasPrefix(path.Clean(src), dir+"/") {
+			return src
+		}
+	}
+	return ""
+}
+
+// clearPackage removes a previous package of the board from the folder: the
+// files its manifest lists, the manifest and the folders they leave empty.
+// A folder with files but no manifest, with a manifest of another format or
+// board, or with files the manifest does not list is an error, and then
+// nothing is removed.
 // TRLC-LINKS: REQ-EMG-330
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
-func clearPackage(abs, out string) error {
-	entries, err := os.ReadDir(abs)
-	switch {
-	case errors.Is(err, fs.ErrNotExist):
-		return nil
-	case err != nil:
+func clearPackage(abs, out, board string) error {
+	m, err := previousPackage(abs, out, board)
+	if m == nil || err != nil {
 		return err
-	case len(entries) > 0 && !fileExists(filepath.Join(abs, ManifestName)):
-		return fmt.Errorf("%s holds files but no %s; release into an empty folder", out, ManifestName)
 	}
-	return os.RemoveAll(abs)
+	listed, err := listedFiles(abs, out, m)
+	if err != nil {
+		return err
+	}
+	for _, p := range listed {
+		if err := os.Remove(p); err != nil && !errors.Is(err, fs.ErrNotExist) {
+			return err
+		}
+	}
+	return removeEmptyDirs(abs)
+}
+
+// previousPackage is the manifest of the package of the board in the
+// folder; nil for a missing or empty folder, an error for files without a
+// manifest or a manifest of another format or board.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
+func previousPackage(abs, out, board string) (*Manifest, error) {
+	if empty, err := emptyFolder(abs); empty || err != nil {
+		return nil, err
+	}
+	if !fileExists(filepath.Join(abs, ManifestName)) {
+		return nil, fmt.Errorf("%s holds files but no %s; release into an empty folder", out, ManifestName)
+	}
+	m, err := ReadManifest(abs, ".")
+	if err != nil {
+		return nil, fmt.Errorf("%s: the previous package is unreadable, so nothing is removed: %w", out, err)
+	}
+	if m.Format != ManifestFormat || m.Board != board {
+		return nil, fmt.Errorf("%s holds a package of format %q for board %q, not %q for %q; release into an empty folder", out, m.Format, m.Board, ManifestFormat, board)
+	}
+	return m, nil
+}
+
+// emptyFolder reports whether the folder is missing or holds nothing.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func emptyFolder(abs string) (bool, error) {
+	entries, err := os.ReadDir(abs)
+	if errors.Is(err, fs.ErrNotExist) {
+		return true, nil
+	}
+	return err == nil && len(entries) == 0, err
+}
+
+// listedFiles are the files of the folder the manifest lists, with the
+// manifest; a file it does not list, a symlink or a listed path that leaves
+// the folder is an error.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
+func listedFiles(abs, out string, m *Manifest) ([]string, error) {
+	listed := map[string]bool{ManifestName: true}
+	for _, f := range m.Files {
+		rel := path.Clean(f.Path)
+		if !filepath.IsLocal(filepath.FromSlash(rel)) {
+			return nil, fmt.Errorf("%s: the manifest lists %q outside the folder, so nothing is removed", out, f.Path)
+		}
+		listed[rel] = true
+	}
+	var files []string
+	err := filepath.WalkDir(abs, func(p string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() {
+			return err
+		}
+		rel, _ := filepath.Rel(abs, p)
+		if !listed[filepath.ToSlash(rel)] || !d.Type().IsRegular() {
+			return fmt.Errorf("%s holds %s, which the manifest does not list; nothing is removed", out, filepath.ToSlash(rel))
+		}
+		files = append(files, p)
+		return nil
+	})
+	return files, err
+}
+
+// removeEmptyDirs removes the folders below abs that hold no file, deepest
+// first, and abs itself when it is empty; os.Remove leaves a folder that
+// still holds something.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
+func removeEmptyDirs(abs string) error {
+	var dirs []string
+	err := filepath.WalkDir(abs, func(p string, d fs.DirEntry, err error) error {
+		if err == nil && d.IsDir() {
+			dirs = append(dirs, p)
+		}
+		return err
+	})
+	for i := len(dirs) - 1; i >= 0; i-- {
+		_ = os.Remove(dirs[i])
+	}
+	return err
 }
 
 // fileExists reports whether a regular file is at abs.
