@@ -36695,7 +36695,7 @@ flowchart TB
   CODE_REQ_EMG_124_REQUIRED_SWITCHES_GO["required_switches.go: 22, 44, 63"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_124_REQUIRED_SWITCHES_GO
   REQC_REQ_EMG_124 -->|code trace| CODE_REQ_EMG_124_REQUIRED_SWITCHES_GO
-  CODE_REQ_EMG_124_TIER_POLICY_GO["tier_policy.go: 366"]:::code_element
+  CODE_REQ_EMG_124_TIER_POLICY_GO["tier_policy.go: 365"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_124_TIER_POLICY_GO
   REQC_REQ_EMG_124 -->|code trace| CODE_REQ_EMG_124_TIER_POLICY_GO
   CODE_REQ_EMG_124_VALIDATE_GO["validate.go: 348, 391, 414, 425, 438"]:::code_element
@@ -36794,7 +36794,7 @@ flowchart TB
   CODE_REQ_EMG_125_RULE_DOCS_GO["rule_docs.go: 23"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_125_RULE_DOCS_GO
   REQC_REQ_EMG_125 -->|code trace| CODE_REQ_EMG_125_RULE_DOCS_GO
-  CODE_REQ_EMG_125_TIER_POLICY_GO["tier_policy.go: 210, 251, 263, 273, 285, 295, 309, 329, 356, 366, 392, 466, 475, 519, 544, 563, 582, 603"]:::code_element
+  CODE_REQ_EMG_125_TIER_POLICY_GO["tier_policy.go: 209, 250, 262, 272, 284, 294, 308, 328, 355, 365, 391, 465, 474, 518, 543, 562, 581, 602"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_125_TIER_POLICY_GO
   REQC_REQ_EMG_125 -->|code trace| CODE_REQ_EMG_125_TIER_POLICY_GO
   CODE_REQ_EMG_125_VALIDATE_GO["validate.go: 298, 339"]:::code_element
@@ -36959,7 +36959,7 @@ flowchart TB
   CODE_REQ_EMG_127_REQUIRED_SWITCHES_GO["required_switches.go: 22, 63"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_127_REQUIRED_SWITCHES_GO
   REQC_REQ_EMG_127 -->|code trace| CODE_REQ_EMG_127_REQUIRED_SWITCHES_GO
-  CODE_REQ_EMG_127_TIER_POLICY_GO["tier_policy.go: 382, 466, 475, 519, 563, 582"]:::code_element
+  CODE_REQ_EMG_127_TIER_POLICY_GO["tier_policy.go: 381, 465, 474, 518, 562, 581"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_127_TIER_POLICY_GO
   REQC_REQ_EMG_127 -->|code trace| CODE_REQ_EMG_127_TIER_POLICY_GO
   CODE_REQ_EMG_127_VALIDATE_LIFECYCLE_GO["validate/lifecycle.go: 32, 48, 66, 80, 91, 112, 127, 144"]:::code_element
@@ -37129,7 +37129,7 @@ flowchart TB
   CODE_REQ_EMG_129_DEFER_MATCH_GO["defer_match.go: 67, 122, 134"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_129_DEFER_MATCH_GO
   REQC_REQ_EMG_129 -->|code trace| CODE_REQ_EMG_129_DEFER_MATCH_GO
-  CODE_REQ_EMG_129_TIER_POLICY_GO["tier_policy.go: 232, 239, 251, 432, 446, 466, 475, 519, 563, 619, 632, 648, 663, 672, 680"]:::code_element
+  CODE_REQ_EMG_129_TIER_POLICY_GO["tier_policy.go: 231, 238, 250, 431, 445, 465, 474, 518, 562, 618, 631, 647, 662, 671, 679"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_129_TIER_POLICY_GO
   REQC_REQ_EMG_129 -->|code trace| CODE_REQ_EMG_129_TIER_POLICY_GO
   CODE_REQ_EMG_129_VALIDATE_LIFECYCLE_GO["validate/lifecycle.go: 32, 48, 66, 80, 91, 112, 127, 144, 164, 183, 221, 240, 266, 286, 299, 322, 334, 346, 356, 372"]:::code_element
@@ -37204,7 +37204,7 @@ flowchart TB
   REQC_REQ_EMG_130 -->|applies_to| FU_FU_VALIDATION_ENGINE
   RTC_FU_VALIDATION_ENGINE_RUNTIME["Validation Engine runtime (inferred)"]:::runtime_element
   FU_FU_VALIDATION_ENGINE -->|runtime evidence| RTC_FU_VALIDATION_ENGINE_RUNTIME
-  CODE_REQ_EMG_130_TIER_POLICY_GO["tier_policy.go: 356, 411"]:::code_element
+  CODE_REQ_EMG_130_TIER_POLICY_GO["tier_policy.go: 355, 410"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_130_TIER_POLICY_GO
   REQC_REQ_EMG_130 -->|code trace| CODE_REQ_EMG_130_TIER_POLICY_GO
   CODE_REQ_EMG_130_VALIDATE_API_GO["validate_api.go: 113"]:::code_element
@@ -43741,10 +43741,10 @@ flowchart TB
   CODE_REQ_EMG_220_AUTHORING_RULES_GO["authoring_rules.go: 388"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_220_AUTHORING_RULES_GO
   REQC_REQ_EMG_220 -->|code trace| CODE_REQ_EMG_220_AUTHORING_RULES_GO
-  CODE_REQ_EMG_220_ROLLOUT_GO["rollout.go: 110, 119, 141, 174, 218"]:::code_element
+  CODE_REQ_EMG_220_ROLLOUT_GO["rollout.go: 94, 103, 125, 158, 202"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_220_ROLLOUT_GO
   REQC_REQ_EMG_220 -->|code trace| CODE_REQ_EMG_220_ROLLOUT_GO
-  CODE_REQ_EMG_220_TIER_POLICY_GO["tier_policy.go: 475, 519, 544, 563"]:::code_element
+  CODE_REQ_EMG_220_TIER_POLICY_GO["tier_policy.go: 474, 518, 543, 562"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_220_TIER_POLICY_GO
   REQC_REQ_EMG_220 -->|code trace| CODE_REQ_EMG_220_TIER_POLICY_GO
   CODE_REQ_EMG_220_VALIDATE_API_GO["validate_api.go: 183, 192"]:::code_element
@@ -43809,10 +43809,10 @@ flowchart TB
   CODE_REQ_EMG_221_LOCATION_GO["location.go: 42, 52, 64, 73, 92, 115, 134, 144, 157, 166, 177, 190, 209"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_221_LOCATION_GO
   REQC_REQ_EMG_221 -->|code trace| CODE_REQ_EMG_221_LOCATION_GO
-  CODE_REQ_EMG_221_ROLLOUT_GO["rollout.go: 141, 174, 192, 203, 218"]:::code_element
+  CODE_REQ_EMG_221_ROLLOUT_GO["rollout.go: 125, 158, 176, 187, 202"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_221_ROLLOUT_GO
   REQC_REQ_EMG_221 -->|code trace| CODE_REQ_EMG_221_ROLLOUT_GO
-  CODE_REQ_EMG_221_TIER_POLICY_GO["tier_policy.go: 475, 519, 619"]:::code_element
+  CODE_REQ_EMG_221_TIER_POLICY_GO["tier_policy.go: 474, 518, 618"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_221_TIER_POLICY_GO
   REQC_REQ_EMG_221 -->|code trace| CODE_REQ_EMG_221_TIER_POLICY_GO
   CODE_REQ_EMG_221_VALIDATE_API_GO["validate_api.go: 192"]:::code_element
@@ -43878,7 +43878,7 @@ flowchart TB
   CODE_REQ_EMG_222_DEFER_MATCH_GO["defer_match.go: 28, 46, 67, 79, 89, 96, 104"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_222_DEFER_MATCH_GO
   REQC_REQ_EMG_222 -->|code trace| CODE_REQ_EMG_222_DEFER_MATCH_GO
-  CODE_REQ_EMG_222_TIER_POLICY_GO["tier_policy.go: 519"]:::code_element
+  CODE_REQ_EMG_222_TIER_POLICY_GO["tier_policy.go: 518"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_222_TIER_POLICY_GO
   REQC_REQ_EMG_222 -->|code trace| CODE_REQ_EMG_222_TIER_POLICY_GO
   VERC_VER_INF_TEST_DEFER_MATCH_TEST_82F67F["VER-INF-TEST-DEFER_MATCH_TEST-82F67F (not-run)"]:::verification
@@ -45081,7 +45081,7 @@ flowchart TB
   CODE_REQ_EMG_246_DEFER_MATCH_GO["defer_match.go: 28, 38, 67, 79, 122, 134"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_246_DEFER_MATCH_GO
   REQC_REQ_EMG_246 -->|code trace| CODE_REQ_EMG_246_DEFER_MATCH_GO
-  CODE_REQ_EMG_246_TIER_POLICY_GO["tier_policy.go: 619"]:::code_element
+  CODE_REQ_EMG_246_TIER_POLICY_GO["tier_policy.go: 618"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_246_TIER_POLICY_GO
   REQC_REQ_EMG_246 -->|code trace| CODE_REQ_EMG_246_TIER_POLICY_GO
   CODE_REQ_EMG_246_VALIDATE_LIFECYCLE_GO["validate/lifecycle.go: 164, 221, 240, 255"]:::code_element
@@ -45256,7 +45256,7 @@ flowchart TB
   REQC_REQ_EMG_249 -->|applies_to| FU_FU_VALIDATION_ENGINE
   RTC_FU_VALIDATION_ENGINE_RUNTIME["Validation Engine runtime (inferred)"]:::runtime_element
   FU_FU_VALIDATION_ENGINE -->|runtime evidence| RTC_FU_VALIDATION_ENGINE_RUNTIME
-  CODE_REQ_EMG_249_ROLLOUT_GO["rollout.go: 141, 162"]:::code_element
+  CODE_REQ_EMG_249_ROLLOUT_GO["rollout.go: 125, 146"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_249_ROLLOUT_GO
   REQC_REQ_EMG_249 -->|code trace| CODE_REQ_EMG_249_ROLLOUT_GO
   VERC_VER_INF_TEST_ROLLOUT_TEST_734E6D["VER-INF-TEST-ROLLOUT_TEST-734E6D (not-run)"]:::verification
@@ -47016,7 +47016,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report each <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> whose kind fields break a <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> kind rule.
 
 
-NOTE: ADR-EMG-275. <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.kind_unknown (a kind none of the five), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.deadline_missing (bounded-response without deadline), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.deadline_invalid (a bound that is not positive, a unit that is not a <<REF_IDX-ENGMODEL_TERM_CATALOG,catalog>> term, a clock that is not an Integer variable of a local machine), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.order_unresolved (until or after names no <<REF_IDX-ENGMODEL_TERM_CATALOG,catalog>> or behavior <<REF_IDX-ENGMODEL_TERM_EVENT,event>>), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.foreach_unresolved (forEach names no <<REF_IDX-ENGMODEL_TERM_CATALOG,catalog>> term), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.relational_evidence_missing (relational without <<REF_IDX-ENGMODEL_TERM_EVIDENCE,evidence>>) and <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.kind_mismatch_hint (no kind, and the text says always, never, shall not, eventually or within; an explicit kind, reaction included, answers it; retired and rejected <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirements>> are not asked). Each is a warning of validate.Bundle with the tier row WWWEE (the hint WWWWW); the rules were in rollout at warn in v0.16 and are at enforce-new since v0.17, so a finding is an error at product and operational unless a located POA&M defers entry defers it. Imported alias::REQ-* <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirements>> and alias::ID references are not asked.
+NOTE: ADR-EMG-275. <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.kind_unknown (a kind none of the five), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.deadline_missing (bounded-response without deadline), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.deadline_invalid (a bound that is not positive, a unit that is not a <<REF_IDX-ENGMODEL_TERM_CATALOG,catalog>> term, a clock that is not an Integer variable of a local machine), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.order_unresolved (until or after names no <<REF_IDX-ENGMODEL_TERM_CATALOG,catalog>> or behavior <<REF_IDX-ENGMODEL_TERM_EVENT,event>>), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.foreach_unresolved (forEach names no <<REF_IDX-ENGMODEL_TERM_CATALOG,catalog>> term), <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.relational_evidence_missing (relational without <<REF_IDX-ENGMODEL_TERM_EVIDENCE,evidence>>) and <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>>.kind_mismatch_hint (no kind, and the text says always, never, shall not, eventually or within; an explicit kind, reaction included, answers it; retired and rejected <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirements>> are not asked). Each is a warning of validate.Bundle with the tier row WWWEE (the hint WWWWW); the rules were in rollout at warn in v0.16 and at enforce-new in v0.17 and are enforced since v0.18, so a finding is an error at product and operational unless a located POA&M defers entry defers it, as for every tier-keyed code. Imported alias::REQ-* <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirements>> and alias::ID references are not asked.
 
 
 
@@ -47037,12 +47037,12 @@ flowchart TB
   REQC_REQ_EMG_276 -->|applies_to| FU_FU_VALIDATION_ENGINE
   RTC_FU_VALIDATION_ENGINE_RUNTIME["Validation Engine runtime (inferred)"]:::runtime_element
   FU_FU_VALIDATION_ENGINE -->|runtime evidence| RTC_FU_VALIDATION_ENGINE_RUNTIME
-  CODE_REQ_EMG_276_REQUIREMENT_KINDS_GO["requirement_kinds.go: 62, 75, 93, 102, 125, 156, 168, 189, 206, 213"]:::code_element
+  CODE_REQ_EMG_276_REQUIREMENT_KINDS_GO["requirement_kinds.go: 63, 76, 94, 103, 126, 157, 169, 190, 207, 214"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_276_REQUIREMENT_KINDS_GO
   REQC_REQ_EMG_276 -->|code trace| CODE_REQ_EMG_276_REQUIREMENT_KINDS_GO
   VERC_VER_INF_TEST_REQUIREMENT_KINDS_TEST_2B9DC9["VER-INF-TEST-REQUIREMENT_KINDS_TEST-2B9DC9 (not-run)"]:::verification
   VERC_VER_INF_TEST_REQUIREMENT_KINDS_TEST_2B9DC9 -->|verifies| REQC_REQ_EMG_276
-  VERCODE_REQ_EMG_276_VER_INF_TEST_REQUIREMENT_KINDS_TEST_2B9DC9_REQUIREMENT_KINDS_TEST_GO["requirement_kinds_test.go: 79, 104, 125, 146, 165"]:::code_element
+  VERCODE_REQ_EMG_276_VER_INF_TEST_REQUIREMENT_KINDS_TEST_2B9DC9_REQUIREMENT_KINDS_TEST_GO["requirement_kinds_test.go: 79, 104, 125, 146, 166"]:::code_element
   VERC_VER_INF_TEST_REQUIREMENT_KINDS_TEST_2B9DC9 --->|implemented_by| VERCODE_REQ_EMG_276_VER_INF_TEST_REQUIREMENT_KINDS_TEST_2B9DC9_REQUIREMENT_KINDS_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -48069,7 +48069,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report each stable ID whose prefix the prefix registry gives to another document or reserves.
 
 
-NOTE: ADR-EMG-293. The prefix registry (<<REF_IDX-ENGMODEL_TERM_MODEL,model>>.StrategyPrefixes, the <<REF_IDX-CATALOG_AUTHORING,authoring>> contract stableIdentifiers.registry) gives each strategy record kind its prefix and the documents that may define it, and reserves NSET-, MIS-, CRD-, CMP-, CMO-, TEC-, OPP-, THEME-, PRIN-, POL-, INT- and WS- for planned records. The prefixes of other documents (PH-, ROLE-, ASM-) are not taken: strategy phases are CPH-, assessments ASMT-. <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.prefix_reserved can fire on an existing <<REF_IDX-ENGMODEL_TERM_MODEL,model>>, so it enters the rollout table at warn (v0.17).
+NOTE: ADR-EMG-293. The prefix registry (<<REF_IDX-ENGMODEL_TERM_MODEL,model>>.StrategyPrefixes, the <<REF_IDX-CATALOG_AUTHORING,authoring>> contract stableIdentifiers.registry) gives each strategy record kind its prefix and the documents that may define it, and reserves NSET-, MIS-, CRD-, CMP-, CMO-, TEC-, OPP-, THEME-, PRIN-, POL-, INT- and WS- for planned records. The prefixes of other documents (PH-, ROLE-, ASM-) are not taken: strategy phases are CPH-, assessments ASMT-. <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.prefix_reserved can fire on an existing <<REF_IDX-ENGMODEL_TERM_MODEL,model>>, so it entered the rollout table at warn (v0.17); v0.18 promotes it to enforce-new (it is neither core nor non-deferrable), so a finding is an error unless a located POA&M defers entry defers it.
 
 
 
@@ -54082,7 +54082,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |test
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_276,REQ-EMG-276>>
-|Test Code Elements |requirement_kinds_test.go:79, 104, 125, 146, 165
+|Test Code Elements |requirement_kinds_test.go:79, 104, 125, 146, 166
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-CATALOG_FU_VALIDATION_ENGINE,FU-VALIDATION-ENGINE>>
 |Result Summary |not-run:1
 |Evidence |internal/validate/requirement_kinds_test.go

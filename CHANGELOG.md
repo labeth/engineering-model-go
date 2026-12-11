@@ -30,6 +30,29 @@ semantic versioning.
   need no rollout. `AcceptanceRefs.Resolves` stays person-only: a `decisionRef` to an
   AI-decided decision resolves no risk acceptance.
 
+### Changed
+
+- **Breaking: `model.prefix_reserved` is at `enforce-new` (ADR-EMG-293, ADR-EMG-095).** At `warn` in v0.17, it is an
+  error at every tier unless a located POA&M defers entry defers the finding, as the v0.17 notes planned. It is neither
+  a core nor a non-deferrable code, so it goes from `warn` to `enforce-new`, not straight to `enforce`. Fix a finding
+  by renaming the ID with a prefix of its own kind (the prefix registry, `stableIdentifiers.registry` of the authoring
+  contract, lists the prefixes the strategy documents own or reserve), or defer one that existed before with a
+  `defers` entry `{code: model.prefix_reserved, path: <the location of the finding>}` of an open POA&M item with
+  milestone `tier:<project tier>`, a `reason` and a `dueDate`. Findings carry `maturity: enforce-new`; `enforce` is
+  planned for v0.19.
+- **Breaking: the seven requirement kind rules are enforced (ADR-EMG-275, ADR-EMG-095).** `requirement.kind_unknown`,
+  `requirement.deadline_missing`, `requirement.deadline_invalid`, `requirement.order_unresolved`,
+  `requirement.foreach_unresolved`, `requirement.relational_evidence_missing` and `requirement.kind_mismatch_hint`, at
+  `enforce-new` in v0.17, left the rollout table and are listed in `testdata/enforced-codes.txt`, as the v0.17
+  convention planned. Each keeps its tier row: the six resolution codes are errors at product and operational and
+  warnings up to mvp; `requirement.kind_mismatch_hint` stays a warning at every tier. Fix a finding by correcting the
+  kind fields the code names (a known `kind`, a `deadline` for a bounded response, a catalog or behavior event in
+  `until` and `after`, a catalog term in `forEach`, `evidence` for a relational requirement) or, for the hint, by
+  setting the kind the text states or `kind: reaction`. They are tier-keyed codes, so a located POA&M defers entry
+  (`{code: requirement.deadline_missing, ref: REQ-…}`) of an open item of the project tier still defers a finding, as
+  for any tier-keyed code; the deferred set is no longer limited to findings of a rule at `enforce-new`. Findings no
+  longer carry `maturity: enforce-new`.
+
 ## [0.17.1] — 2026-12-09: the strategy API
 
 ### Added

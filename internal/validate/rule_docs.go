@@ -194,7 +194,7 @@ var ruleDocs = []RuleDoc{
 		Rule: "the Gemara evaluation log marks the control Needs Review: no control verification names it (the message names another control's verification when that is its only evidence), or its verifications need review (for example `partial`) and none failed"},
 	{Code: "requirement.kind_unknown", Variant: "", Severity: "",
 		At:   "`requirements[i].kind`",
-		Rule: "a requirement `kind` that is not `reaction`, `invariant`, `bounded-response`, `liveness` or `relational` (ADR-EMG-275; the fields are documented in [data-model.md](data-model.md)). The seven `requirement.*` kind rows have the tier row W W W E E and are in rollout at `warn` in v0.16: warnings at every tier until v0.17 promotes them or `lifecycle.raise` names them"},
+		Rule: "a requirement `kind` that is not `reaction`, `invariant`, `bounded-response`, `liveness` or `relational` (ADR-EMG-275; the fields are documented in [data-model.md](data-model.md)). The six `requirement.*` kind resolution rows have the tier row W W W E E (`requirement.kind_mismatch_hint` W W W W W); they were in rollout at `warn` in v0.16 and at `enforce-new` in v0.17 and are enforced since v0.18: errors at product and operational, which a located POA&M defers entry defers as for every tier-keyed code"},
 	{Code: "requirement.deadline_missing", Variant: "", Severity: "",
 		At:   "`requirements[i]`",
 		Rule: "a `kind: bounded-response` requirement without `deadline {bound, unit, clock}`"},
@@ -246,7 +246,7 @@ var ruleDocs = []RuleDoc{
 	{Code: "coherence.means_end", Variant: "", Severity: strategyWarning,
 		At:   "`strategy.goals[i].drives[j].to`, `strategy.objectives[i].drives[j].to`",
 		Rule: "a goal or objective that drives a record that is not broader on the means-end ladder (vision and mission, then goal, then objective), a reversed pair, or whose statement or title repeats its parent's, a tautology"},
-	{Code: "model.prefix_reserved", Variant: "", Severity: "error, every tier; a warning while in rollout (v0.17)",
+	{Code: "model.prefix_reserved", Variant: "", Severity: "error, every tier; a warning in v0.17, `enforce-new` since v0.18: a located POA&M defers entry defers a finding that existed before",
 		At:   "`<document>[ID]`",
 		Rule: "an ID of any document with a prefix that the prefix registry of the strategy documents gives to the records of another document (`GOAL-` outside `documents.strategy`), or reserves for a planned kind (`NSET-`, `MIS-`, `CRD-`, `CMP-`, `CMO-`, `TEC-`, `OPP-`, `THEME-`, `PRIN-`, `POL-`, `INT-`, `WS-`); `LNK-` belongs to both `traceLinks` and `reqLinks`"},
 }
