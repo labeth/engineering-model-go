@@ -19,14 +19,22 @@ func aiRecord(actor, date string) *model.AcceptanceRecord {
 	return &model.AcceptanceRecord{Actor: actor, Date: date, Statement: "Options A and B; A is cheaper to undo.", Role: AIDecidesRole, Independence: "same-model"}
 }
 
+// aiBundle is the model aiDecidesBundle builds.
+type aiBundle struct {
+	tierDate   string           // the date the owner accepted the tier decision
+	riskStatus string           // the status of RISK-AI-DECIDES
+	tierLines  []string         // the AI decides lines of the tier decision
+	decisions  []model.Decision // the decisions after the tier decision
+}
+
 // aiDecidesBundle is a model at tier product whose tier decision (accepted
-// by the owner on tierDate) has the AI decides lines given, with the risk
-// RISK-AI-DECIDES of the status given (accepted by the owner when accepted),
-// the agent actor ACT-AI-AGENT and the system actor ACT-CI, and the
-// decisions given after the tier decision.
-func aiDecidesBundle(tierDate, riskStatus string, tierLines []string, decisions ...model.Decision) model.Bundle {
-	risk := model.Risk{ID: "RISK-AI-DECIDES", Title: "AI decides", Statement: "AI agents decide without a person.", Status: riskStatus, Response: "accept"}
-	if riskStatus == "accepted" {
+// by the owner on o.tierDate) has the AI decides lines o.tierLines, with the
+// risk RISK-AI-DECIDES of status o.riskStatus (accepted by the owner when
+// accepted), the agent actor ACT-AI-AGENT and the system actor ACT-CI, and
+// the decisions o.decisions after the tier decision.
+func aiDecidesBundle(o aiBundle) model.Bundle {
+	risk := model.Risk{ID: "RISK-AI-DECIDES", Title: "AI decides", Statement: "AI agents decide without a person.", Status: o.riskStatus, Response: "accept"}
+	if o.riskStatus == "accepted" {
 		risk.AcceptedBy = ownerRecord()
 	}
 	b := acceptanceTestBundle([]model.Risk{risk}, nil)
@@ -34,9 +42,9 @@ func aiDecidesBundle(tierDate, riskStatus string, tierLines []string, decisions 
 	a.Actors = append(a.Actors, model.Actor{ID: "ACT-AI-AGENT", Name: "Coding agent", Kind: model.ActorKindAgent}, model.Actor{ID: "ACT-CI", Name: "Build", Kind: model.ActorKindSystem})
 	b.Manifest.Lifecycle = &model.ManifestLifecycle{Tier: "product", Bundles: []string{"foundation"}, TierDecision: "DEC-TIER-PRODUCT"}
 	tier := decision("DEC-TIER-PRODUCT", "accepted", ownerRecord())
-	tier.AcceptedBy.Date, tier.Decision = tierDate, aiTierText(tierLines...)
+	tier.AcceptedBy.Date, tier.Decision = o.tierDate, aiTierText(o.tierLines...)
 	b.Architecture.Decisions = append(b.Architecture.Decisions, tier)
-	b.Architecture.Decisions = append(b.Architecture.Decisions, decisions...)
+	b.Architecture.Decisions = append(b.Architecture.Decisions, o.decisions...)
 	return b
 }
 
@@ -45,12 +53,10 @@ var aiOn = []string{"AI decides: yes", "AI decides risk: RISK-AI-DECIDES"}
 
 // codesAt maps the path of each diagnostic of the codes given to its code.
 func codesAt(diags []Diagnostic, codes ...string) map[string]string {
-	out := map[string]string{}
+	wanted, out := setOf(codes), map[string]string{}
 	for _, d := range diags {
-		for _, c := range codes {
-			if d.Code == c {
-				out[d.Path] = d.Code
-			}
+		if wanted[d.Code] {
+			out[d.Path] = d.Code
 		}
 	}
 	return out
@@ -70,9 +76,9 @@ var aiCodes = []string{"acceptance.actor_not_person", "acceptance.ai_decided", "
 // TRLC-LINKS: REQ-EMG-301
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func TestAIDecidesLetsAnAIAgentAcceptADecision(t *testing.T) {
-	b := aiDecidesBundle("2026-11-27", "accepted", aiOn,
+	b := aiDecidesBundle(aiBundle{tierDate: "2026-11-27", riskStatus: "accepted", tierLines: aiOn, decisions: []model.Decision{
 		decision("DEC-OQ-CACHE", "accepted", aiRecord("claude-opus-5-5", "2026-12-11")),
-		decision("DEC-OQ-PORT", "accepted", aiRecord("ACT-AI-AGENT", "2026-12-12")))
+		decision("DEC-OQ-PORT", "accepted", aiRecord("ACT-AI-AGENT", "2026-12-12"))}})
 	got := codesAt(acceptanceDiagnostics(b), aiCodes...)
 	want := map[string]string{"decisions[2].acceptedBy.actor": "acceptance.ai_decided", "decisions[3].acceptedBy.actor": "acceptance.ai_decided"}
 	if !equalMaps(got, want) {
@@ -94,33 +100,26 @@ func TestAIDecidesLetsAnAIAgentAcceptADecision(t *testing.T) {
 // TRLC-LINKS: REQ-EMG-301
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func TestAIDecidesNeedsTheRiskAcceptedByAPerson(t *testing.T) {
-	agentAccepted := aiDecidesBundle("2026-11-27", "accepted", aiOn)
+	agentAccepted := aiDecidesBundle(aiBundle{tierDate: "2026-11-27", riskStatus: "accepted", tierLines: aiOn})
 	agentAccepted.Architecture.AuthoredArchitecture.Risks[0].AcceptedBy = aiRecord("claude-opus-5-5", "2026-12-11")
+	tier := func(riskStatus string, lines ...string) model.Bundle {
+		return aiDecidesBundle(aiBundle{tierDate: "2026-11-27", riskStatus: riskStatus, tierLines: lines})
+	}
 	for name, tc := range map[string]struct {
 		b    model.Bundle
 		want string
 	}{
-		"proposed risk":      {aiDecidesBundle("2026-11-27", "open", aiOn), "RISK-AI-DECIDES is not accepted by a person"},
+		"proposed risk":      {tier("open", aiOn...), "RISK-AI-DECIDES is not accepted by a person"},
 		"risk by an agent":   {agentAccepted, "RISK-AI-DECIDES is not accepted by a person"},
-		"no risk line":       {aiDecidesBundle("2026-11-27", "accepted", aiOn[:1]), "without an AI decides risk: RISK-<ID> line"},
-		"unknown risk":       {aiDecidesBundle("2026-11-27", "accepted", []string{"AI decides: yes", "AI decides risk: RISK-OTHER"}), "RISK-OTHER is no risk of the model"},
-		"AI decides: no":     {aiDecidesBundle("2026-11-27", "accepted", []string{"AI decides: no", "AI decides risk: RISK-AI-DECIDES"}), "has no AI decides: yes line"},
-		"no AI decides line": {aiDecidesBundle("2026-11-27", "accepted", nil), "has no AI decides: yes line"},
+		"no risk line":       {tier("accepted", aiOn[:1]...), "without an AI decides risk: RISK-<ID> line"},
+		"unknown risk":       {tier("accepted", "AI decides: yes", "AI decides risk: RISK-OTHER"), "RISK-OTHER is no risk of the model"},
+		"AI decides: no":     {tier("accepted", "AI decides: no", "AI decides risk: RISK-AI-DECIDES"), "has no AI decides: yes line"},
+		"no AI decides line": {tier("accepted"), "has no AI decides: yes line"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			b := tc.b
 			b.Architecture.Decisions = append(b.Architecture.Decisions, decision("DEC-OQ-CACHE", "accepted", aiRecord("claude-opus-5-5", "2026-12-11")))
-			path := indexedPath("decisions", len(b.Architecture.Decisions)-1) + ".acceptedBy.actor"
-			var found bool
-			for _, d := range codesOf(acceptanceDiagnostics(b), "acceptance.actor_not_person") {
-				if d.Path == path {
-					found = true
-					assertMessageHas(t, d, "AI decides is off", tc.want)
-				}
-			}
-			if !found {
-				t.Fatalf("the acceptance of an AI agent must stay acceptance.actor_not_person at %s: %+v", path, acceptanceDiagnostics(b))
-			}
+			assertMessageHas(t, notPersonAt(t, acceptanceDiagnostics(b), indexedPath("decisions", len(b.Architecture.Decisions)-1)), "AI decides is off", tc.want)
 		})
 	}
 }
@@ -140,14 +139,14 @@ func TestAIDecidesNeverCoversTheExcludedRecords(t *testing.T) {
 	noRole.Role, personIndependence.Independence = "decide", model.IndependenceAuthor
 	widen := decision("DEC-WIDEN", "accepted", aiRecord("claude-opus-5-5", "2026-12-11"))
 	widen.Decision = "AI decides: yes"
-	b := aiDecidesBundle("2026-11-27", "accepted", aiOn,
+	b := aiDecidesBundle(aiBundle{tierDate: "2026-11-27", riskStatus: "accepted", tierLines: aiOn, decisions: []model.Decision{
 		decision("DEC-TIER-POC", "superseded", aiRecord("claude-opus-5-5", "2026-12-11")),
 		decision("DEC-INFO-CLASS", "accepted", aiRecord("ACT-AI-AGENT", "2026-12-11")),
 		widen,
 		decision("DEC-NO-ROLE", "accepted", noRole),
 		decision("DEC-AUTHOR", "accepted", personIndependence),
 		decision("DEC-BOT", "accepted", aiRecord("github-actions[bot]", "2026-12-11")),
-		decision("DEC-CI", "accepted", aiRecord("ACT-CI", "2026-12-11")))
+		decision("DEC-CI", "accepted", aiRecord("ACT-CI", "2026-12-11"))}})
 	a := &b.Architecture.AuthoredArchitecture
 	a.Risks = append(a.Risks, model.Risk{ID: "RISK-OTHER", Title: "o", Statement: "o", Status: "accepted", AcceptedBy: aiRecord("claude-opus-5-5", "2026-12-11")})
 	a.ThreatScenarios = []model.ThreatScenario{{ID: "TS-A", Title: "t", AppliesTo: []string{"FU-A"}, Status: "accepted", AcceptedBy: aiRecord("ACT-AI-AGENT", "2026-12-11")}}
@@ -158,9 +157,9 @@ func TestAIDecidesNeverCoversTheExcludedRecords(t *testing.T) {
 			t.Errorf("%s: an AI agent's acceptance must stay acceptance.actor_not_person, got %v", path, notPerson)
 		}
 	}
-	assertNotPersonSays(t, diags, "decisions[2]", "tier or information class decision", "even with AI decides on")
-	assertNotPersonSays(t, diags, "decisions[4]", "sets the AI decides option")
-	assertNotPersonSays(t, diags, "decisions[5]", "has role ai-decides")
+	assertMessageHas(t, notPersonAt(t, diags, "decisions[2]"), "tier or information class decision", "even with AI decides on")
+	assertMessageHas(t, notPersonAt(t, diags, "decisions[4]"), "sets the AI decides option")
+	assertMessageHas(t, notPersonAt(t, diags, "decisions[5]"), "has role ai-decides")
 	if got := codesAt(diags, "model.invalid_acceptance")["decisions[6].acceptedBy.independence"]; got == "" {
 		t.Errorf("an AI-decided acceptance with independence author must be model.invalid_acceptance: %+v", diags)
 	}
@@ -169,16 +168,17 @@ func TestAIDecidesNeverCoversTheExcludedRecords(t *testing.T) {
 	}
 }
 
-// assertNotPersonSays checks the acceptance.actor_not_person of a record says why.
-func assertNotPersonSays(t *testing.T, diags []Diagnostic, record string, fragments ...string) {
+// notPersonAt is the acceptance.actor_not_person of a record; the test stops
+// when the record has none.
+func notPersonAt(t *testing.T, diags []Diagnostic, record string) Diagnostic {
 	t.Helper()
 	for _, d := range codesOf(diags, "acceptance.actor_not_person") {
 		if d.Path == record+".acceptedBy.actor" {
-			assertMessageHas(t, d, fragments...)
-			return
+			return d
 		}
 	}
-	t.Errorf("%s has no acceptance.actor_not_person", record)
+	t.Fatalf("%s has no acceptance.actor_not_person: %+v", record, diags)
+	return Diagnostic{}
 }
 
 // When the option is off again, an AI agent's acceptance dated on or before
@@ -191,11 +191,11 @@ func assertNotPersonSays(t *testing.T, diags []Diagnostic, record string, fragme
 // TRLC-LINKS: REQ-EMG-303
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func TestAIDecidesOffKeepsTheRecordsMadeWhileOn(t *testing.T) {
-	b := aiDecidesBundle("2026-12-20", "accepted", []string{"AI decides: no"},
+	b := aiDecidesBundle(aiBundle{tierDate: "2026-12-20", riskStatus: "accepted", tierLines: []string{"AI decides: no"}, decisions: []model.Decision{
 		decision("DEC-OQ-EARLY", "accepted", aiRecord("claude-opus-5-5", "2026-12-11")),
 		decision("DEC-OQ-SAME-DAY", "accepted", aiRecord("claude-opus-5-5", "2026-12-20")),
 		decision("DEC-OQ-LATE", "accepted", aiRecord("claude-opus-5-5", "2026-12-21")),
-		decision("DEC-OQ-UNDATED", "accepted", aiRecord("claude-opus-5-5", "")))
+		decision("DEC-OQ-UNDATED", "accepted", aiRecord("claude-opus-5-5", ""))}})
 	got := codesAt(acceptanceDiagnostics(b), "acceptance.ai_decided_while_off", "acceptance.actor_not_person")
 	want := map[string]string{
 		"decisions[2].acceptedBy.actor": "acceptance.ai_decided_while_off",
@@ -226,8 +226,8 @@ func TestAIDecidesListsTheRequirementsAnAIAgentApproved(t *testing.T) {
 		{ID: "REQ-B", Text: "b", Status: "implemented", Notes: "AI approved: ACT-AI-AGENT on 2026-12-21"},
 		{ID: "REQ-C", Text: "c", Status: "approved", Notes: "Approved by the owner."},
 	}
-	on := aiDecidesBundle("2026-12-20", "accepted", aiOn)
-	off := aiDecidesBundle("2026-12-20", "accepted", []string{"AI decides: no"})
+	on := aiDecidesBundle(aiBundle{tierDate: "2026-12-20", riskStatus: "accepted", tierLines: aiOn})
+	off := aiDecidesBundle(aiBundle{tierDate: "2026-12-20", riskStatus: "accepted", tierLines: []string{"AI decides: no"}})
 	on.Requirements.Requirements, off.Requirements.Requirements = reqs, reqs
 	codes := []string{"acceptance.ai_decided", "acceptance.ai_decided_while_off", "lifecycle.requirement_unapproved"}
 	if got, want := codesAt(lifecycleDiagnostics(on, time.Time{}), codes...), map[string]string{"requirements[0].notes": "acceptance.ai_decided", "requirements[1].notes": "acceptance.ai_decided"}; !equalMaps(got, want) {

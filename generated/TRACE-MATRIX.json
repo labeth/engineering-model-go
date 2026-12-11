@@ -65981,17 +65981,17 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AIDECISIONDIAGNOSTICS",
           "path": "internal/validate/ai_decides.go",
-          "line": 274
+          "line": 293
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AUDITDIAGNOSTIC",
           "path": "internal/validate/ai_decides.go",
-          "line": 289
+          "line": 308
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--DECISIONVERDICT",
           "path": "internal/validate/ai_decides.go",
-          "line": 239
+          "line": 258
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--FIRSTWORD",
@@ -65999,14 +65999,24 @@
           "line": 131
         },
         {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--HASAIAGENTNAME",
+          "path": "internal/validate/ai_decides.go",
+          "line": 205
+        },
+        {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--HASAIAGENTWORD",
           "path": "internal/validate/ai_decides.go",
-          "line": 193
+          "line": 212
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--ISAIACTOR",
           "path": "internal/validate/ai_decides.go",
           "line": 174
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--ISAIMODELACTOR",
+          "path": "internal/validate/ai_decides.go",
+          "line": 190
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--NAMEDTIERDECISION",
@@ -66021,12 +66031,12 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--VERDICTAT",
           "path": "internal/validate/ai_decides.go",
-          "line": 258
+          "line": 277
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--WORDS",
           "path": "internal/validate/ai_decides.go",
-          "line": 205
+          "line": 224
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-DECISION-ACCEPTANCE-GO--DECISIONFIELDDIAGNOSTICS",
@@ -66060,12 +66070,12 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AIEXCLUDED",
           "path": "internal/validate/ai_decides.go",
-          "line": 214
+          "line": 233
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--DECISIONVERDICT",
           "path": "internal/validate/ai_decides.go",
-          "line": 239
+          "line": 258
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-DECISION-ACCEPTANCE-GO--DECISIONFIELDDIAGNOSTICS",
@@ -66099,17 +66109,17 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AIDECISIONDIAGNOSTICS",
           "path": "internal/validate/ai_decides.go",
-          "line": 274
+          "line": 293
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AUDITDIAGNOSTIC",
           "path": "internal/validate/ai_decides.go",
-          "line": 289
+          "line": 308
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--DECISIONVERDICT",
           "path": "internal/validate/ai_decides.go",
-          "line": 239
+          "line": 258
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--MADEWHILEON",
@@ -66124,7 +66134,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--VERDICTAT",
           "path": "internal/validate/ai_decides.go",
-          "line": 258
+          "line": 277
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-DECISION-ACCEPTANCE-GO--DECISIONFIELDDIAGNOSTICS",
@@ -66153,12 +66163,12 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AIREQUIREMENTDIAGNOSTICS",
           "path": "internal/validate/ai_decides.go",
-          "line": 305
+          "line": 324
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AUDITDIAGNOSTIC",
           "path": "internal/validate/ai_decides.go",
-          "line": 289
+          "line": 308
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--LIFECYCLEREQUIREMENTDIAGNOSTICS",

@@ -173,18 +173,37 @@ func (s aiDecides) madeWhileOn(date time.Time) bool {
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func (r AcceptanceRefs) IsAIActor(actor string) bool {
 	actor = strings.TrimSpace(actor)
-	switch ActorNotPerson(actor) {
-	case "an AI model id", "a provider/model id", "an engineering-flow agent":
+	if aiNotPersonKinds[ActorNotPerson(actor)] {
 		return true
 	}
-	if !strings.HasPrefix(actor, "ACT-") {
-		return false
+	return strings.HasPrefix(actor, "ACT-") && r.isAIModelActor(actor)
+}
+
+// aiNotPersonKinds are the ActorNotPerson answers that name an AI agent.
+var aiNotPersonKinds = setOf([]string{"an AI model id", "a provider/model id", "an engineering-flow agent"})
+
+// isAIModelActor reports whether an ACT-* actor is an AI agent: of kind
+// agent when the model gives its kind, otherwise when its ID or name has an
+// AI or agent word.
+// TRLC-LINKS: REQ-EMG-301
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func (r AcceptanceRefs) isAIModelActor(id string) bool {
+	a, ok := r.actors[id]
+	if !ok {
+		return hasAIAgentWord(id)
 	}
-	a, ok := r.actors[actor]
-	if ok && strings.TrimSpace(a.Kind) != "" {
-		return strings.TrimSpace(a.Kind) == model.ActorKindAgent
+	if kind := strings.TrimSpace(a.Kind); kind != "" {
+		return kind == model.ActorKindAgent
 	}
-	return hasAIAgentWord(actor) || (ok && (hasAIAgentWord(a.Name) || hasModelWord(words(a.Name))))
+	return hasAIAgentWord(id) || hasAIAgentName(a.Name)
+}
+
+// hasAIAgentName reports whether an actor name has an AI agent word or a
+// model word.
+// TRLC-LINKS: REQ-EMG-301
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func hasAIAgentName(name string) bool {
+	return hasAIAgentWord(name) || hasModelWord(words(name))
 }
 
 // hasAIAgentWord reports whether a text has an AI agent word.

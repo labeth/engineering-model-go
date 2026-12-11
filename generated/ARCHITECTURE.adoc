@@ -48414,7 +48414,7 @@ flowchart TB
   REQC_REQ_EMG_301 -->|applies_to| FU_FU_VALIDATION_ENGINE
   RTC_FU_VALIDATION_ENGINE_RUNTIME["Validation Engine runtime (inferred)"]:::runtime_element
   FU_FU_VALIDATION_ENGINE -->|runtime evidence| RTC_FU_VALIDATION_ENGINE_RUNTIME
-  CODE_REQ_EMG_301_AI_DECIDES_GO["ai_decides.go: 58, 78, 94, 112, 131, 174, 193, 205, 239, 258, 274, 289"]:::code_element
+  CODE_REQ_EMG_301_AI_DECIDES_GO["ai_decides.go: 58, 78, 94, 112, 131, 174, 190, 205, 212, 224, 258, 277, 293, 308"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_301_AI_DECIDES_GO
   REQC_REQ_EMG_301 -->|code trace| CODE_REQ_EMG_301_AI_DECIDES_GO
   CODE_REQ_EMG_301_DECISION_ACCEPTANCE_GO["decision_acceptance.go: 232"]:::code_element
@@ -48422,7 +48422,7 @@ flowchart TB
   REQC_REQ_EMG_301 -->|code trace| CODE_REQ_EMG_301_DECISION_ACCEPTANCE_GO
   VERC_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C["VER-INF-TEST-AI_DECIDES_TEST-C5DC1C (not-run)"]:::verification
   VERC_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C -->|verifies| REQC_REQ_EMG_301
-  VERCODE_REQ_EMG_301_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C_AI_DECIDES_TEST_GO["ai_decides_test.go: 72, 96, 138, 193, 223"]:::code_element
+  VERCODE_REQ_EMG_301_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C_AI_DECIDES_TEST_GO["ai_decides_test.go: 78, 102, 137, 193, 223"]:::code_element
   VERC_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C --->|implemented_by| VERCODE_REQ_EMG_301_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C_AI_DECIDES_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -48476,7 +48476,7 @@ flowchart TB
   CODE_REQ_EMG_302_ACCEPTANCE_GO["acceptance.go: 419"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_302_ACCEPTANCE_GO
   REQC_REQ_EMG_302 -->|code trace| CODE_REQ_EMG_302_ACCEPTANCE_GO
-  CODE_REQ_EMG_302_AI_DECIDES_GO["ai_decides.go: 214, 239"]:::code_element
+  CODE_REQ_EMG_302_AI_DECIDES_GO["ai_decides.go: 233, 258"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_302_AI_DECIDES_GO
   REQC_REQ_EMG_302 -->|code trace| CODE_REQ_EMG_302_AI_DECIDES_GO
   CODE_REQ_EMG_302_DECISION_ACCEPTANCE_GO["decision_acceptance.go: 232"]:::code_element
@@ -48484,7 +48484,7 @@ flowchart TB
   REQC_REQ_EMG_302 -->|code trace| CODE_REQ_EMG_302_DECISION_ACCEPTANCE_GO
   VERC_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C["VER-INF-TEST-AI_DECIDES_TEST-C5DC1C (not-run)"]:::verification
   VERC_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C -->|verifies| REQC_REQ_EMG_302
-  VERCODE_REQ_EMG_302_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C_AI_DECIDES_TEST_GO["ai_decides_test.go: 72, 96, 138, 193, 223"]:::code_element
+  VERCODE_REQ_EMG_302_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C_AI_DECIDES_TEST_GO["ai_decides_test.go: 78, 102, 137, 193, 223"]:::code_element
   VERC_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C --->|implemented_by| VERCODE_REQ_EMG_302_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C_AI_DECIDES_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -48535,7 +48535,7 @@ flowchart TB
   REQC_REQ_EMG_303 -->|applies_to| FU_FU_VALIDATION_ENGINE
   RTC_FU_VALIDATION_ENGINE_RUNTIME["Validation Engine runtime (inferred)"]:::runtime_element
   FU_FU_VALIDATION_ENGINE -->|runtime evidence| RTC_FU_VALIDATION_ENGINE_RUNTIME
-  CODE_REQ_EMG_303_AI_DECIDES_GO["ai_decides.go: 141, 151, 164, 239, 258, 274, 289"]:::code_element
+  CODE_REQ_EMG_303_AI_DECIDES_GO["ai_decides.go: 141, 151, 164, 258, 277, 293, 308"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_303_AI_DECIDES_GO
   REQC_REQ_EMG_303 -->|code trace| CODE_REQ_EMG_303_AI_DECIDES_GO
   CODE_REQ_EMG_303_DECISION_ACCEPTANCE_GO["decision_acceptance.go: 232"]:::code_element
@@ -48543,7 +48543,7 @@ flowchart TB
   REQC_REQ_EMG_303 -->|code trace| CODE_REQ_EMG_303_DECISION_ACCEPTANCE_GO
   VERC_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C["VER-INF-TEST-AI_DECIDES_TEST-C5DC1C (not-run)"]:::verification
   VERC_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C -->|verifies| REQC_REQ_EMG_303
-  VERCODE_REQ_EMG_303_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C_AI_DECIDES_TEST_GO["ai_decides_test.go: 72, 96, 138, 193, 223"]:::code_element
+  VERCODE_REQ_EMG_303_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C_AI_DECIDES_TEST_GO["ai_decides_test.go: 78, 102, 137, 193, 223"]:::code_element
   VERC_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C --->|implemented_by| VERCODE_REQ_EMG_303_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C_AI_DECIDES_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -48594,7 +48594,7 @@ flowchart TB
   REQC_REQ_EMG_304 -->|applies_to| FU_FU_VALIDATION_ENGINE
   RTC_FU_VALIDATION_ENGINE_RUNTIME["Validation Engine runtime (inferred)"]:::runtime_element
   FU_FU_VALIDATION_ENGINE -->|runtime evidence| RTC_FU_VALIDATION_ENGINE_RUNTIME
-  CODE_REQ_EMG_304_AI_DECIDES_GO["ai_decides.go: 289, 305"]:::code_element
+  CODE_REQ_EMG_304_AI_DECIDES_GO["ai_decides.go: 308, 324"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_304_AI_DECIDES_GO
   REQC_REQ_EMG_304 -->|code trace| CODE_REQ_EMG_304_AI_DECIDES_GO
   CODE_REQ_EMG_304_VALIDATE_LIFECYCLE_GO["validate/lifecycle.go: 112"]:::code_element
@@ -48602,7 +48602,7 @@ flowchart TB
   REQC_REQ_EMG_304 -->|code trace| CODE_REQ_EMG_304_VALIDATE_LIFECYCLE_GO
   VERC_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C["VER-INF-TEST-AI_DECIDES_TEST-C5DC1C (not-run)"]:::verification
   VERC_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C -->|verifies| REQC_REQ_EMG_304
-  VERCODE_REQ_EMG_304_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C_AI_DECIDES_TEST_GO["ai_decides_test.go: 72, 96, 138, 193, 223"]:::code_element
+  VERCODE_REQ_EMG_304_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C_AI_DECIDES_TEST_GO["ai_decides_test.go: 78, 102, 137, 193, 223"]:::code_element
   VERC_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C --->|implemented_by| VERCODE_REQ_EMG_304_VER_INF_TEST_AI_DECIDES_TEST_C5DC1C_AI_DECIDES_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -49022,7 +49022,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |test
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_301,REQ-EMG-301>>, <<REF_IDX-REQ_REQ_EMG_302,REQ-EMG-302>>, <<REF_IDX-REQ_REQ_EMG_303,REQ-EMG-303>>, <<REF_IDX-REQ_REQ_EMG_304,REQ-EMG-304>>
-|Test Code Elements |ai_decides_test.go:72, 96, 138, 193, 223
+|Test Code Elements |ai_decides_test.go:78, 102, 137, 193, 223
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-CATALOG_FU_VALIDATION_ENGINE,FU-VALIDATION-ENGINE>>
 |Result Summary |not-run:4
 |Evidence |internal/validate/ai_decides_test.go
