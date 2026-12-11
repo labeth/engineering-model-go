@@ -3074,3 +3074,47 @@ requirements:
       - EVT-GO-API-CALL-RECEIVED
       - FLOW-GO-READ-MODEL
     realizes: [CAP-EMG-GO-API]
+  - id: REQ-EMG-301
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall accept the acceptance of a decision by an AI agent and report it for audit while the accepted tier decision turns the AI decides option on with a risk accepted by a person.'
+    notes: 'ADR-EMG-301. The accepted tier decision that lifecycle.tierDecision names turns the option on with the lines AI decides: yes and AI decides risk: RISK-<ID>, when that risk of the model is recorded accepted (status accepted or response accept) and AcceptanceRefs.Resolves holds (a complete acceptedBy of a person, its owner when it has one). An AI agent (AcceptanceRefs.IsAIActor: an AI model id, a provider/model id, an engineering-flow agent, an ACT-* actor of kind agent or whose ID or name has the word ai, llm, agent or assistant; not a bot account or an actor of kind system) may then accept a decision with acceptedBy role ai-decides and independence same-model or other-model: no acceptance.actor_not_person, no model.invalid_acceptance at the review independence, and acceptance.ai_decided (warning) at its acceptedBy.actor naming the decision, the agent, the date and the risk, the list a person audits. AcceptanceRefs.Resolves stays person-only, so a decisionRef to such a decision resolves no risk acceptance. Without the risk so accepted the option is off and the message of acceptance.actor_not_person says why. The rule fires only on a record with role ai-decides, which no released model writes, so it needs no rollout (optInCodes).'
+    verificationMethods: [test]
+    verificationCriteria: 'When the tier decision has AI decides: yes and AI decides risk: RISK-AI-DECIDES, the risk is accepted by the owner and two decisions are accepted by claude-opus-5-5 and by ACT-AI-AGENT of kind agent with role ai-decides and independence same-model, then each is acceptance.ai_decided, a warning at its acceptedBy.actor naming the decision, agent, date and risk, with no acceptance.actor_not_person and no model.invalid_acceptance; when the risk is open, accepted by an AI agent, unknown or not named, or the tier decision says AI decides: no or nothing, then the acceptance is acceptance.actor_not_person and its message says why the option is off.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-VALIDATION]
+  - id: REQ-EMG-302
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall reject the acceptance by an AI agent of each risk, threat scenario, tier decision, information class decision and decision that sets the AI decides option, also while the option is on.'
+    notes: 'ADR-EMG-301. aiExcluded: a DEC-TIER-*, DEC-INFO-CLASS or DEC-INFO-CLASS-* decision (whatever its status) and a decision whose text has an AI decides: or AI decides risk: line; risks and threat scenarios keep the person rules unchanged. Each is acceptance.actor_not_person (error, rank 0) whose message says the record always needs a person, even with AI decides on. An AI acceptance of another decision without role ai-decides is acceptance.actor_not_person too (the role tells a record made under the option from one that was not), and one with a person''s independence (author, other-person) is model.invalid_acceptance. A bot account and an actor of kind system are no AI agent: the person rules apply to them.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the option is on and an AI agent accepted DEC-TIER-POC, DEC-INFO-CLASS, a decision whose text says AI decides: yes, a decision without role ai-decides, a risk and a threat scenario, and github-actions[bot] and ACT-CI of kind system accepted decisions, then each is acceptance.actor_not_person, the messages naming the tier or information class decision, the option and the role; a decision an AI agent accepted with independence author is model.invalid_acceptance at its independence.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-VALIDATION]
+  - id: REQ-EMG-303
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall report each acceptance by an AI agent made while the AI decides option was on once the option is off.'
+    notes: 'ADR-EMG-301. With the option off, an AI-decided acceptance (role ai-decides) dated on or before the acceptedBy.date of the tier decision, the date a person accepted the tier decision that turned it off, was made while it was on: it stays valid and is acceptance.ai_decided_while_off (warning), so a person reviews it and records their own acceptance. One dated after that date, or without a calendar date, is acceptance.actor_not_person as before the option (the message says AI decides is off). The engine cannot read when the option was on from the model; the acceptance date of the tier decision is the bound the person sets when turning it off, and git history is the evidence of the dates.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the tier decision, accepted on 2026-12-20, says AI decides: no and decisions are accepted by an AI agent with role ai-decides on 2026-12-11, 2026-12-20, 2026-12-21 and without a date, then the first two are acceptance.ai_decided_while_off and the last two acceptance.actor_not_person.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-VALIDATION]
+  - id: REQ-EMG-304
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall report each requirement that an AI agent approved under the AI decides option.'
+    notes: 'ADR-EMG-301. A requirement has no approval record, only its status; the smallest sound record of an AI approval is a notes line AI approved: <agent> <YYYY-MM-DD>, which an agent writes when it sets status approved under the option. With lifecycle the line is acceptance.ai_decided (warning) at requirements[i].notes while the option is on, acceptance.ai_decided_while_off (warning) once it is off for an approval dated on or before the acceptance of the tier decision, and otherwise the approval does not count: a requirement with a status past proposed is lifecycle.requirement_unapproved (tier keyed, an error from product) at its status. A requirement without the line is not listed.'
+    verificationMethods: [test]
+    verificationCriteria: 'When requirements approved and implemented carry AI approved: lines dated 2026-12-11 and 2026-12-21 and another has none, then with the option on both are acceptance.ai_decided at their notes; with it off since 2026-12-20 the first is acceptance.ai_decided_while_off and the second lifecycle.requirement_unapproved at its status, saying the approval does not count; the third is never listed.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-LIFECYCLE-POLICY]

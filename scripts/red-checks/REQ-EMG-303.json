@@ -1,0 +1,19 @@
+{
+  "requirement": "REQ-EMG-303",
+  "checks": [
+    {
+      "file": "internal/validate/ai_decides.go",
+      "find": "!date.After(s.since)",
+      "replace": "date.Before(s.since)",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestAIDecides"],
+      "expected": { "verdict": "RED", "assertion": "TestAIDecidesOffKeepsTheRecordsMadeWhileOn" }
+    },
+    {
+      "file": "internal/validate/ai_decides.go",
+      "find": "\tcase s.madeWhileOn(date):\n\t\treturn aiWhileOn, \"\"\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestAIDecides"],
+      "expected": { "verdict": "RED", "assertion": "TestAIDecidesOffKeepsTheRecordsMadeWhileOn" }
+    }
+  ]
+}
