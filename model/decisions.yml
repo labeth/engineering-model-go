@@ -3243,7 +3243,13 @@ decisions:
   - 'The requirement leaves the item when a person has reviewed it and engws status-suggest records verified; the item then matches nothing and is lifecycle.poam_defers_unused, so it is removed with the review.'
 - id: ADR-EMG-310
   title: Electronics is an optional document of the engine core, checked against the KiCad schematic and its netlist
-  status: proposed
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-11"
+    statement: 'Accepted by the repository owner, verbatim: "yes accept both", in answer to the supervising agent''s question "Do you accept ADR-EMG-310 and DEC-HEALTH-ELECTRONICS-2026-12-11 for the engine''s electronics support?". Recorded by the supervising agent.'
+    role: owner
+    independence: author
   date: 2026-12-11
   context: |-
     A board designed in KiCad had none of the checks code has in the engine: nothing said which functional unit a sheet
@@ -3252,7 +3258,7 @@ decisions:
     hardware items and hardware interfaces (HWIF-*), allocates requirements, traces code by markers and reports diagnostics by
     tier. KiCad 10 writes its schematic as s-expressions and exports an XML netlist with the connectivity, pin names and pin
     types (kicad-cli sch export netlist --format kicadxml), and accepts custom design rules in a .kicad_dru file. The owner
-    asked for electronics in the engine. Recommended by the implementing agent; awaiting the owner.
+    asked for electronics in the engine. Recommended by the implementing agent; accepted by the owner on 2026-12-11.
   decision: |-
     documents.electronics is an optional document of every module with boards (BRD-), blocks (BLK-) that own sheets, ports
     (PORT-) that put an interface signal on a connector pin, rails (RAIL-) with a load budget, net classes (NC-), layout
@@ -3280,7 +3286,13 @@ decisions:
   - 'Not in this decision: PCB and DRC parity with the board file, net class parity with the .kicad_pro, simulation, ODB++ and IPC-2581 exports, a BOM export, connectivity from the raw schematic, generators for several boards in one file and symbol pin maps.'
 - id: DEC-HEALTH-ELECTRONICS-2026-12-11
   title: The requirements of the electronics document stay implemented, deferred by one POA&M item, until a person reviews them
-  status: proposed
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-11"
+    statement: 'Accepted by the repository owner, verbatim: "yes accept both", in answer to the supervising agent''s question "Do you accept ADR-EMG-310 and DEC-HEALTH-ELECTRONICS-2026-12-11 for the engine''s electronics support?". Recorded by the supervising agent.'
+    role: owner
+    independence: author
   date: 2026-12-11
   context: |-
     REQ-EMG-310 to REQ-EMG-322 (the electronics document, the KiCad checks, the trace rows and the generators, ADR-EMG-310)
@@ -3288,7 +3300,7 @@ decisions:
     operational tier a requirement that is not verified is lifecycle.requirement_unverified, an error, so the model check
     fails unless a POA&M item defers it. The new item POAM-HUMAN-REVIEW-ELECTRONICS-2026-12-11 grows the deferred set against
     the base revision, which enghealth check reports as health.policy_weakened until health.policyDecision names an accepted
-    decision that records it. Recommended by the implementing agent; awaiting the owner.
+    decision that records it. Recommended by the implementing agent; accepted by the owner on 2026-12-11.
   decision: |-
     REQ-EMG-310 to REQ-EMG-322 stay implemented and POAM-HUMAN-REVIEW-ELECTRONICS-2026-12-11 (due 2027-01-31, with a reason)
     defers their lifecycle.requirement_unverified until a person reviews the change and records verified. When the owner
