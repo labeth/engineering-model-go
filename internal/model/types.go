@@ -1166,6 +1166,10 @@ type HardwareInterface struct {
 	// electronics document place the signals on connector pins.
 	SpeedHz int              `yaml:"speedHz,omitempty"`
 	Signals []HardwareSignal `yaml:"signals,omitempty"`
+	// DataObjects are the data objects (DATA-*) the interface carries; the
+	// code that produces or consumes each is marked with its ID in a unit
+	// linked to the interface (ADR-EMG-328).
+	DataObjects []string `yaml:"dataObjects,omitempty"`
 }
 
 // ContractModel is a system's published, parent-agnostic boundary: what it provides and requires.

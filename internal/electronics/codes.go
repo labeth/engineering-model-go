@@ -24,12 +24,45 @@ const (
 	CodeGeneratedStale       = "electronics.generated_stale"
 )
 
-// severityOf is the severity of a code: the missing netlist and an
-// incomplete symbol part are warnings, every other finding an error.
-// TRLC-LINKS: REQ-EMG-311
+// The codes of the design package checks (ADR-EMG-323 to ADR-EMG-327).
+const (
+	CodeFootprintMissing     = "electronics.footprint_missing"
+	CodeFootprintExtra       = "electronics.footprint_extra"
+	CodeFootprintMismatch    = "electronics.footprint_mismatch"
+	CodePCBNetMismatch       = "electronics.pcb_net_mismatch"
+	CodePCBStackupMismatch   = "electronics.pcb_stackup_mismatch"
+	CodeDRCReportMissing     = "electronics.drc_report_missing"
+	CodeDRCViolation         = "electronics.drc_violation"
+	CodeDRCUnrouted          = "electronics.drc_unrouted"
+	CodeDRCParity            = "electronics.drc_parity"
+	CodeDRCWarning           = "electronics.drc_warning"
+	CodeNetClassDrift        = "electronics.netclass_drift"
+	CodeBOMIncomplete        = "electronics.bom_incomplete"
+	CodeBOMInconsistent      = "electronics.bom_inconsistent"
+	CodeVariantMismatch      = "electronics.variant_mismatch"
+	CodeRevisionMismatch     = "electronics.revision_mismatch"
+	CodeReleaseIncomplete    = "electronics.release_incomplete"
+	CodeReleaseStale         = "electronics.release_stale"
+	CodeReleaseUnclean       = "electronics.release_unclean"
+	CodePullupMissing        = "electronics.pullup_missing"
+	CodeDecouplingMissing    = "electronics.decoupling_missing"
+	CodeConnectorPinUnmapped = "electronics.connector_pin_unmapped"
+)
+
+// warningCodes are the codes the checks report as warnings; the tier policy
+// may raise a tier-keyed one (validate.TierPolicy).
+var warningCodes = map[string]bool{
+	CodeNetlistMissing: true, CodeSymbolPartIncomplete: true, CodeDRCReportMissing: true,
+	CodeDRCWarning: true, CodeConnectorPinUnmapped: true,
+}
+
+// severityOf is the severity of a code: the missing netlist and DRC
+// report, an incomplete symbol part, a DRC warning and an unmapped
+// connector pin are warnings, every other finding an error.
+// TRLC-LINKS: REQ-EMG-311, REQ-EMG-324
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
 func severityOf(code string) validate.Severity {
-	if code == CodeNetlistMissing || code == CodeSymbolPartIncomplete {
+	if warningCodes[code] {
 		return validate.SeverityWarning
 	}
 	return validate.SeverityError

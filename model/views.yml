@@ -361,12 +361,14 @@ design:
           schematic and its netlist against the electronics document and reporting each finding as a diagnostic with a code.
       communication:
         title: Electronics Checks Communication
-        narrative: Reads the electronics document, the .kicad_sch files and the XML netlist, reports through engkicad check, the
-          model validation and the trace, and writes the .kicad_dru and Rust constants that engkicad rules and rust generate.
+        narrative: Reads the electronics document, the .kicad_sch files, the XML netlist, the .kicad_pcb, the .kicad_pro, the DRC
+          report and the BOM exports, reports through engkicad check, the model validation and the trace, writes the .kicad_dru
+          and the generated constants, the normalized BOM (engkicad bom) and the design package with its manifest (engkicad release).
       deployment:
         title: Electronics Checks Deployment
-        narrative: Runs locally and in CI as a Go library and the engkicad CLI; it never runs KiCad, which a project runs to
-          export the netlist and the ERC and DRC reports.
+        narrative: Runs locally and in CI as a Go library and the engkicad CLI. The checks never run KiCad, which a project runs to
+          export the netlist, the ERC and DRC reports and the BOMs; only engkicad release runs kicad-cli (or a wrapper that starts
+          it in a container), with no shell, in the model folder.
       security:
         title: Electronics Checks Security
         narrative: Parses KiCad files as data inside the model folder only, refuses symlinks, bounds the file size, the sheet

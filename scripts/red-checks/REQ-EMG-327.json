@@ -1,0 +1,19 @@
+{
+  "requirement": "REQ-EMG-327",
+  "checks": [
+    {
+      "file": "internal/electronics/bom.go",
+      "find": "c.report(CodeBOMIncomplete, file, fmt.Sprintf(\"fitted references",
+      "replace": "_ = fmt.Sprint(CodeBOMIncomplete, file, fmt.Sprintf(\"fitted references",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/validate", "./cmd/engkicad", "-run", "TestBoard|TestFootprint|TestDRC|TestProject|TestBOM|TestNormalized|TestNetlist|TestSimulation|TestConstraint|TestRelease|TestPower|TestPartLifecycle|TestElectronics|TestPartsAre|TestRun"],
+      "expected": { "verdict": "RED", "assertion": "TestBOMExportsAreCheckedPerVariant" }
+    },
+    {
+      "file": "internal/electronics/bom.go",
+      "find": "c.report(CodeBOMInconsistent,",
+      "replace": "_ = fmt.Sprint(CodeBOMInconsistent,",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/validate", "./cmd/engkicad", "-run", "TestBoard|TestFootprint|TestDRC|TestProject|TestBOM|TestNormalized|TestNetlist|TestSimulation|TestConstraint|TestRelease|TestPower|TestPartLifecycle|TestElectronics|TestPartsAre|TestRun"],
+      "expected": { "verdict": "RED", "assertion": "TestBOMExportsAreCheckedPerVariant" }
+    }
+  ]
+}

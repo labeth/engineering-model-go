@@ -8,6 +8,18 @@ semantic versioning.
 
 ### Added
 
+- **Electronics design package (ADR-EMG-323 to ADR-EMG-327, REQ-EMG-323 to REQ-EMG-335).** A board gains `pcb`,
+  `project`, `rules`, `bom`, `revision`, `ambientC`, `variants` and `release`; parts gain `footprint`, `value`,
+  `alternates`, `lifecycleDecision`, `thermal` and `regulator`; rails gain `board` and `supply`; ports gain `board`;
+  hardware signals gain `openDrain`; verifications gain `measure`, `waivers` and the kind `release`; the document gains
+  `mates`. The checks read the `.kicad_pcb` (footprint parity with the symbols and parts, pad nets, copper layers,
+  outline), the kicad-cli DRC JSON report (unrouted, violation and schematic parity items at a tier-set severity, with
+  waivers), the `.kicad_pro` net classes against the NC records, the kicad-cli BOM export of each variant, the variants,
+  the release package against its manifest, the power tree with LDO dropout and junction temperature, pull-ups, decoupling,
+  connector pin maps, board-to-board mates and constraint reasons (a constraint without reasons now loads and is
+  `electronics.constraint_unreasoned`), with 27 new `electronics.*` codes. Constraints are `kicad_rule` trace items.
+  `engkicad check` applies the tier policy. `engkicad bom` writes the normalized BOM `engkicad-bom/1` (JSON and CSV);
+  `engkicad release` runs the kicad-cli exports of a board and writes `manifest.json` (`engkicad-release/1`).
 - **Electronics document (ADR-EMG-310, REQ-EMG-310 to REQ-EMG-322).** `documents.electronics` is a new optional document
   that models a KiCad design: boards (`BRD-`), blocks that own sheets (`BLK-`), ports that put an interface signal on a
   connector pin (`PORT-`), rails with a load budget (`RAIL-`), net classes (`NC-`), layout constraints with their reasons

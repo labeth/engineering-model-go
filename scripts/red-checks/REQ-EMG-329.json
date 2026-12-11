@@ -1,0 +1,26 @@
+{
+  "requirement": "REQ-EMG-329",
+  "checks": [
+    {
+      "file": "internal/electronics/release.go",
+      "find": "c.report(CodeReleaseStale, at, fmt.Sprintf(\"the sources of board",
+      "replace": "_ = fmt.Sprint(CodeReleaseStale, at, fmt.Sprintf(\"the sources of board",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/validate", "./cmd/engkicad", "-run", "TestBoard|TestFootprint|TestDRC|TestProject|TestBOM|TestNormalized|TestNetlist|TestSimulation|TestConstraint|TestRelease|TestPower|TestPartLifecycle|TestElectronics|TestPartsAre|TestRun"],
+      "expected": { "verdict": "RED", "assertion": "TestReleasePackageAndItsChecks" }
+    },
+    {
+      "file": "internal/electronics/release.go",
+      "find": "c.report(CodeReleaseStale, at, fmt.Sprintf(\"outputs of the package",
+      "replace": "_ = fmt.Sprint(CodeReleaseStale, at, fmt.Sprintf(\"outputs of the package",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/validate", "./cmd/engkicad", "-run", "TestBoard|TestFootprint|TestDRC|TestProject|TestBOM|TestNormalized|TestNetlist|TestSimulation|TestConstraint|TestRelease|TestPower|TestPartLifecycle|TestElectronics|TestPartsAre|TestRun"],
+      "expected": { "verdict": "RED", "assertion": "TestReleasePackageAndItsChecks" }
+    },
+    {
+      "file": "internal/electronics/release.go",
+      "find": "c.report(CodeReleaseUnclean,",
+      "replace": "_ = fmt.Sprint(CodeReleaseUnclean,",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/validate", "./cmd/engkicad", "-run", "TestBoard|TestFootprint|TestDRC|TestProject|TestBOM|TestNormalized|TestNetlist|TestSimulation|TestConstraint|TestRelease|TestPower|TestPartLifecycle|TestElectronics|TestPartsAre|TestRun"],
+      "expected": { "verdict": "RED", "assertion": "TestReleaseCheckFindings" }
+    }
+  ]
+}

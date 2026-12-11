@@ -148,10 +148,27 @@ func TestParseNetlistOfTheFixture(t *testing.T) {
 		t.Fatalf("no U2.1 in %+v", pins)
 	}
 	got := fmt.Sprintf("J1.3=%s U2.1=%s/%s/%s refs=%s", net, pins[i].Name, pins[i].Type, pins[i].Net, strings.Join(n.References(), ","))
-	if want := "J1.3=I2C_SDA U2.1=VDD/power_in/+3V3 refs=C1,D1,J1,R1,R2,U1,U2,U3"; got != want {
+	if want := "J1.3=I2C_SDA U2.1=VDD/power_in/+3V3 refs=C1,C2,C3,D1,J1,R1,R2,U1,U2,U3"; got != want {
 		t.Errorf("netlist = %s\nwant      %s", got, want)
 	}
 	if _, err := ParseNetlist([]byte("<export><nets>")); err == nil {
 		t.Error("a truncated netlist parses")
+	}
+}
+
+// A board file escapes the slash and the other characters of a net name;
+// the reader gives the name the netlist writes.
+// Mutation: reading the raw name reports every unconnected pad of a
+// multi-function pin as on another net.
+// TRLC-LINKS: REQ-EMG-323
+func TestBoardFileNetNamesAreUnescaped(t *testing.T) {
+	for raw, want := range map[string]string{
+		"unconnected-(U1-PB7{slash}PB8-Pad1)": "unconnected-(U1-PB7/PB8-Pad1)",
+		"A{colon}B{dblquote}C{lt}D{gt}":       `A:B"C<D>`,
+		"+3V3":                                "+3V3",
+	} {
+		if got := UnescapeNet(raw); got != want {
+			t.Errorf("UnescapeNet(%q) = %q, want %q", raw, got, want)
+		}
 	}
 }

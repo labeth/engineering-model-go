@@ -1,0 +1,19 @@
+{
+  "requirement": "REQ-EMG-330",
+  "checks": [
+    {
+      "file": "internal/electronics/release_run.go",
+      "find": "m.Sources, err = hashSources(r.root, ReleaseSources(r.scan))",
+      "replace": "m.Sources, err = hashSources(r.root, nil)",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/validate", "./cmd/engkicad", "-run", "TestBoard|TestFootprint|TestDRC|TestProject|TestBOM|TestNormalized|TestNetlist|TestSimulation|TestConstraint|TestRelease|TestPower|TestPartLifecycle|TestElectronics|TestPartsAre|TestRun"],
+      "expected": { "verdict": "RED", "assertion": "TestReleasePackageAndItsChecks" }
+    },
+    {
+      "file": "internal/electronics/release_plan.go",
+      "find": "\"--side\", \"both\", \"--exclude-dnp\", ",
+      "replace": "\"--side\", \"both\", ",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/validate", "./cmd/engkicad", "-run", "TestBoard|TestFootprint|TestDRC|TestProject|TestBOM|TestNormalized|TestNetlist|TestSimulation|TestConstraint|TestRelease|TestPower|TestPartLifecycle|TestElectronics|TestPartsAre|TestRun"],
+      "expected": { "verdict": "RED", "assertion": "TestReleasePackageAndItsChecks" }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "requirement": "REQ-EMG-336",
+  "checks": [
+    {
+      "file": "internal/trace/interfaces.go",
+      "find": "\t\tcase set.contract[it.AbsPath]:",
+      "replace": "\t\tcase false:",
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-p",
+        "1",
+        "./internal/trace",
+        "-run",
+        "TestAGeneratedContract|TestADataObject|TestCodeNaming|TestAForeign|TestInterfaceRow|TestOneSidedInterface|TestNoInterfaceRows"
+      ],
+      "expected": {
+        "verdict": "RED",
+        "assertion": "TestAGeneratedContractDoesNotImplementTheInterface"
+      }
+    },
+    {
+      "file": "internal/trace/interfaces_data.go",
+      "find": "\tcase got != generator:",
+      "replace": "\tcase false:",
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-p",
+        "1",
+        "./internal/trace",
+        "-run",
+        "TestAGeneratedContract|TestADataObject|TestCodeNaming|TestAForeign|TestInterfaceRow|TestOneSidedInterface|TestNoInterfaceRows"
+      ],
+      "expected": {
+        "verdict": "RED",
+        "assertion": "TestAForeignGeneratedMarkerIsReported"
+      }
+    },
+    {
+      "file": "internal/electronics/gen_contract.go",
+      "find": "const GeneratedMarker = \"ENGMODEL-GENERATED:\"",
+      "replace": "const GeneratedMarker = \"ENGMODEL-GENERATOR:\"",
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-p",
+        "1",
+        "./internal/electronics",
+        "-run",
+        "TestGenerators|TestTheScannerReads|TestGeneratedFilesCompile|TestABoardRules|TestKicadRules|TestRust"
+      ],
+      "expected": {
+        "verdict": "RED",
+        "assertion": "TestGeneratorsWriteTheGoldenContract"
+      }
+    }
+  ]
+}

@@ -270,7 +270,7 @@ func KnownModelIDs(bundle model.Bundle, requirements model.RequirementsDocument)
 	ids.addAll(a.ControlVerifications, a.POAMItems, a.ThreatScenarios, a.ThreatAssumptions,
 		a.ThreatOutOfScope, a.ThreatMitigations)
 	e := bundle.Electronics.Electronics
-	ids.addAll(e.Boards, e.Blocks, e.Ports, e.Rails, e.NetClasses, e.Constraints, e.Parts, e.Verifications)
+	ids.addAll(e.Boards, e.Blocks, e.Ports, e.Rails, e.NetClasses, e.Constraints, e.Parts, e.Verifications, e.Mates)
 	c := bundle.Catalog.Catalog
 	ids.addAll(c.Systems, c.FunctionalGroups, c.FunctionalUnits, c.ReferencedElements, c.Actors,
 		c.AttackVectors, c.Events, c.States, c.Features, c.Modes, c.Conditions, c.DataTerms,

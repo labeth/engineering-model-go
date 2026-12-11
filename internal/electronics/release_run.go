@@ -1,0 +1,364 @@
+// ENGMODEL-OWNER-UNIT: FU-ELECTRONICS-CHECKS
+package electronics
+
+// The release runner (ADR-EMG-324): engkicad release runs the plan with a
+// runner (kicad-cli, or a wrapper that starts it in a container), adds the
+// normalized BOM of each variant and writes manifest.json with the sha256
+// of every file of the package and of every source. The release folder is
+// emptied first only when it holds a previous package (a manifest), so a
+// release never deletes a folder it did not write.
+
+import (
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io/fs"
+	"os"
+	"path"
+	"path/filepath"
+	"sort"
+	"strings"
+
+	"github.com/labeth/engineering-model-go/internal/kicad"
+	"github.com/labeth/engineering-model-go/internal/model"
+)
+
+// Runner runs kicad-cli with the arguments in the model folder and
+// returns its output; version runs "kicad-cli version".
+type Runner interface {
+	Run(args []string) error
+	Version() (string, error)
+}
+
+// ReleaseRequest is one release: the model, the board, the model-relative
+// release folder (the board's release.dir when empty) and the commit the
+// sources are at.
+type ReleaseRequest struct {
+	Bundle model.Bundle
+	Board  string
+	Out    string
+	Commit string
+}
+
+// Release makes the design package of a board and returns its manifest.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
+func Release(req ReleaseRequest, run Runner) (*Manifest, error) {
+	r := &releaser{req: req, root: filepath.Dir(req.Bundle.ManifestPath)}
+	if err := r.prepare(); err != nil {
+		return nil, err
+	}
+	if err := r.runPlan(run); err != nil {
+		return nil, err
+	}
+	if err := r.writeNormalBOMs(); err != nil {
+		return nil, err
+	}
+	m, err := r.manifest()
+	if err != nil {
+		return nil, err
+	}
+	if m.KicadVersion, err = run.Version(); err != nil {
+		return nil, fmt.Errorf("kicad-cli version: %w", err)
+	}
+	return m, writeFile(r.root, path.Join(r.out, ManifestName), manifestJSON(m))
+}
+
+// releaser is the state of one release: the request, the model folder,
+// the release folder and the scan of the board.
+type releaser struct {
+	req  ReleaseRequest
+	root string
+	out  string
+	scan BoardScan
+}
+
+// prepare scans the board and makes the release folder.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func (r *releaser) prepare() error {
+	scan, err := scannedBoard(r.req.Bundle, r.req.Board)
+	if err != nil {
+		return err
+	}
+	r.scan = scan
+	r.out, err = releaseDir(r.root, releaseFolder(scan.Board, r.req.Out))
+	return err
+}
+
+// scannedBoard is the scan of the board of the ID.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func scannedBoard(b model.Bundle, id string) (BoardScan, error) {
+	for _, s := range Scan(b).Boards {
+		if s.Board.ID == id {
+			return withBoardFile(s)
+		}
+	}
+	return BoardScan{}, fmt.Errorf("the model has no readable board %q", id)
+}
+
+// withBoardFile is the scan, or an error for a board without a board file.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func withBoardFile(s BoardScan) (BoardScan, error) {
+	if strings.TrimSpace(s.Board.PCB) == "" {
+		return BoardScan{}, fmt.Errorf("board %q names no board file (pcb)", s.Board.ID)
+	}
+	return s, nil
+}
+
+// releaseFolder is the requested folder, else the board's release.dir.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func releaseFolder(b model.Board, out string) string {
+	if out = strings.TrimSpace(out); out == "" && b.Release != nil {
+		return strings.TrimSpace(b.Release.Dir)
+	}
+	return out
+}
+
+// releaseDir makes the release folder empty: an existing folder must be
+// empty or hold a previous package.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
+func releaseDir(root, out string) (string, error) {
+	abs := filepath.Join(root, filepath.FromSlash(out))
+	if out == "" || !kicad.InsideOrNew(root, filepath.Join(abs, ManifestName)) {
+		return "", fmt.Errorf("the release folder %q is not a folder inside the model folder", out)
+	}
+	if err := clearPackage(abs, out); err != nil {
+		return "", err
+	}
+	return path.Clean(filepath.ToSlash(out)), os.MkdirAll(abs, 0o755)
+}
+
+// clearPackage removes a previous package from the folder; a folder with
+// files but no manifest is an error.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
+func clearPackage(abs, out string) error {
+	entries, err := os.ReadDir(abs)
+	switch {
+	case errors.Is(err, fs.ErrNotExist):
+		return nil
+	case err != nil:
+		return err
+	case len(entries) > 0 && !fileExists(filepath.Join(abs, ManifestName)):
+		return fmt.Errorf("%s holds files but no %s; release into an empty folder", out, ManifestName)
+	}
+	return os.RemoveAll(abs)
+}
+
+// fileExists reports whether a regular file is at abs.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func fileExists(abs string) bool {
+	info, err := os.Lstat(abs)
+	return err == nil && info.Mode().IsRegular()
+}
+
+// runPlan makes the output folder of each step and runs it.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func (r *releaser) runPlan(run Runner) error {
+	for _, st := range ReleasePlan(r.scan, r.out) {
+		if err := os.MkdirAll(filepath.Join(r.root, filepath.FromSlash(outArg(st.Args))), 0o755); err != nil {
+			return err
+		}
+		if err := run.Run(st.Args); err != nil {
+			return fmt.Errorf("%s: kicad-cli %s: %w", st.Kind, strings.Join(st.Args[:3], " "), err)
+		}
+	}
+	return nil
+}
+
+// outArg is the folder of the -o argument of a step: the argument when it
+// ends in a slash, else its folder.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func outArg(args []string) string {
+	o := "."
+	for i := 0; i+1 < len(args); i++ {
+		if args[i] == "-o" {
+			o = args[i+1]
+		}
+	}
+	if strings.HasSuffix(o, "/") {
+		return o
+	}
+	return path.Dir(o)
+}
+
+// writeNormalBOMs writes the normalized BOM of each variant next to its
+// kicad-cli export.
+// TRLC-LINKS: REQ-EMG-327, REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func (r *releaser) writeNormalBOMs() error {
+	if !contains(requiredOutputs(r.scan.Board), model.OutputBOM) {
+		return nil
+	}
+	for _, v := range r.scan.Board.AllVariants() {
+		if err := r.writeNormalBOM(v.Name); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// writeNormalBOM writes the normalized BOM of one variant as JSON and CSV.
+// TRLC-LINKS: REQ-EMG-327, REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func (r *releaser) writeNormalBOM(variant string) error {
+	dir := path.Join(r.out, model.OutputBOM, variant)
+	rows, err := kicad.ReadBOM(r.root, filepath.Join(r.root, filepath.FromSlash(path.Join(dir, "kicad-bom.csv"))))
+	if err != nil {
+		return err
+	}
+	n := NormalizeBOM(r.scan.Board, BOMInput{Variant: variant, Rows: rows, Parts: r.req.Bundle.Electronics.Electronics.Parts})
+	if err := writeFile(r.root, path.Join(dir, "bom.json"), n.JSON()); err != nil {
+		return err
+	}
+	return writeFile(r.root, path.Join(dir, "bom.csv"), n.CSV())
+}
+
+// contains reports whether a list holds a value.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func contains(list []string, v string) bool {
+	for _, x := range list {
+		if x == v {
+			return true
+		}
+	}
+	return false
+}
+
+// writeFile writes a model-relative file inside the model folder.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
+func writeFile(root, rel string, data []byte) error {
+	abs := filepath.Join(root, filepath.FromSlash(rel))
+	if !kicad.Inside(root, abs) {
+		return fmt.Errorf("%s is outside the model folder", rel)
+	}
+	return os.WriteFile(abs, data, 0o644)
+}
+
+// manifest hashes the files of the package and the sources.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func (r *releaser) manifest() (*Manifest, error) {
+	b := r.scan.Board
+	m := &Manifest{Format: ManifestFormat, Board: b.ID, Revision: b.Revision, Commit: strings.TrimSpace(r.req.Commit),
+		Elements: releaseElements(r.req.Bundle, b.ID)}
+	for _, v := range b.AllVariants() {
+		m.Variants = append(m.Variants, v.Name)
+	}
+	files, err := packageFiles(r.root, r.out)
+	if err != nil {
+		return nil, err
+	}
+	m.Files = files
+	m.Sources, err = hashSources(r.root, ReleaseSources(r.scan))
+	return m, err
+}
+
+// hashSources hashes the model-relative sources.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func hashSources(root string, sources []string) ([]ManifestFile, error) {
+	var out []ManifestFile
+	for _, src := range sources {
+		sum, err := HashFile(root, filepath.Join(root, filepath.FromSlash(src)))
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, ManifestFile{Path: src, SHA256: sum})
+	}
+	return out, nil
+}
+
+// packageFiles are the files of the release folder, hashed, with the kind
+// and variant their folder names.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
+func packageFiles(root, out string) ([]ManifestFile, error) {
+	base := filepath.Join(root, filepath.FromSlash(out))
+	var files []ManifestFile
+	err := filepath.WalkDir(base, func(p string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() || len(files) >= MaxManifestFiles {
+			return err
+		}
+		sum, err := HashFile(root, p)
+		rel, _ := filepath.Rel(base, p)
+		files = append(files, manifestFile(filepath.ToSlash(rel), sum))
+		return err
+	})
+	sort.Slice(files, func(i, j int) bool { return files[i].Path < files[j].Path })
+	return files, err
+}
+
+// folderKinds are the output kinds of the folders of a package.
+var folderKinds = map[string]string{
+	"schematic": model.OutputSchematicPDF, "gerbers": model.OutputGerbers, "drill": model.OutputDrill,
+	model.OutputPositions: model.OutputPositions, model.OutputBOM: model.OutputBOM, "step": model.OutputSTEP,
+	"fab": model.OutputFabDrawing, "assembly": model.OutputAssemblyDrawing, "reports": "report",
+}
+
+// manifestFile is the manifest entry of a package file.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func manifestFile(rel, sum string) ManifestFile {
+	parts := strings.Split(rel, "/")
+	f := ManifestFile{Path: rel, Kind: folderKinds[parts[0]], SHA256: sum}
+	if perVariant[f.Kind] && len(parts) > 2 {
+		f.Variant = parts[1]
+	}
+	return f
+}
+
+// releaseElements are the model elements a package is of: the board, its
+// blocks and its verifications.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func releaseElements(b model.Bundle, board string) []string {
+	e := b.Electronics.Electronics
+	out := []string{board}
+	for _, x := range e.Blocks {
+		if x.Board == board {
+			out = append(out, x.ID)
+		}
+	}
+	return uniqueSorted(append(out, boardVerifications(e, board)...))
+}
+
+// boardVerifications are the IDs of the verifications of a board.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func boardVerifications(e model.ElectronicsModel, board string) []string {
+	var out []string
+	for _, v := range e.Verifications {
+		if verifies(v, board, len(e.Boards)) {
+			out = append(out, v.ID)
+		}
+	}
+	return out
+}
+
+// verifies reports whether a verification is of the board: its board, or
+// none in a model of one board.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func verifies(v model.ElectronicsVerification, board string, boards int) bool {
+	id := strings.TrimSpace(v.Board)
+	return id == board || id == "" && boards == 1
+}
+
+// manifestJSON is a manifest as indented JSON with a final newline.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func manifestJSON(m *Manifest) []byte {
+	data, _ := json.MarshalIndent(m, "", "  ")
+	return append(data, '\n')
+}

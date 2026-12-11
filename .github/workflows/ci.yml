@@ -37,6 +37,24 @@ jobs:
       - name: Vet
         run: go vet ./...
 
+      # TestGeneratedFilesCompile compiles the generated hardware contract with
+      # each language's tool on PATH (ADR-EMG-328): rustc, gcc, g++, go and
+      # python3 come with the runner; tsc and verilator are pinned here.
+      - name: Install the TypeScript and SystemVerilog checkers
+        env:
+          VERILATOR_IMAGE: verilator/verilator@sha256:f95cdc070ef5de2f6b0feb913dc4b708a140baa8b582cbc2654f2251938d2a1f # v5.030
+        run: |
+          tools="${RUNNER_TEMP}/contract-tools"
+          npm install --prefix "${tools}" --no-audit --no-fund --ignore-scripts typescript@5.9.3
+          mkdir -p "${tools}/bin"
+          ln -s "${tools}/node_modules/.bin/tsc" "${tools}/bin/tsc"
+          docker pull "${VERILATOR_IMAGE}"
+          printf '#!/usr/bin/env bash\nexec docker run --rm -v "$PWD":/w -w /w %s "$@"\n' "${VERILATOR_IMAGE}" > "${tools}/bin/verilator"
+          chmod +x "${tools}/bin/verilator"
+          echo "${tools}/bin" >> "${GITHUB_PATH}"
+          "${tools}/bin/tsc" --version
+          "${tools}/bin/verilator" --version
+
       - name: Test
         run: go test ./...
 

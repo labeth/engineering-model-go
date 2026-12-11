@@ -483,6 +483,22 @@ publications:
   - REQ-EMG-320
   - REQ-EMG-321
   - REQ-EMG-322
+  - REQ-EMG-323
+  - REQ-EMG-324
+  - REQ-EMG-325
+  - REQ-EMG-326
+  - REQ-EMG-327
+  - REQ-EMG-328
+  - REQ-EMG-329
+  - REQ-EMG-330
+  - REQ-EMG-331
+  - REQ-EMG-332
+  - REQ-EMG-333
+  - REQ-EMG-334
+  - REQ-EMG-335
+  - REQ-EMG-336
+  - REQ-EMG-337
+  - REQ-EMG-338
   views:
   - VIEW-ARCHITECTURE-INTENT
   - VIEW-TRACEABILITY
@@ -517,7 +533,7 @@ lifecycle:
   tierDecision: DEC-TIER-OPERATIONAL
 requirementLinks: strict
 health:
-  policyDecision: DEC-HEALTH-ELECTRONICS-2026-12-11
+  policyDecision: DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11
   exclude:
   - generated/**
   - internal/model/sysml_metamodel_generated.go

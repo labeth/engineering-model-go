@@ -32,15 +32,30 @@ const (
 )
 
 // BoardScan is what the scan read of one board: the schematic, the netlist
-// (nil without one), the block of each sheet and symbol and the number of
-// errors its checks found.
+// (nil without one), the board file, the project file, the DRC report and
+// the BOM export of each variant (each nil or empty without one), the
+// block of each sheet and symbol, the nets with a pull-up, the number of
+// errors its checks found and the release state of its package.
 type BoardScan struct {
 	Board       model.Board
 	Schematic   kicad.Schematic
 	Netlist     *kicad.Netlist
+	PCB         *kicad.PCB
+	Project     *kicad.Project
+	DRC         *kicad.Report
+	BOMs        map[string][]kicad.BOMRow
 	SheetBlock  map[string]string
 	SymbolBlock map[string]string
+	PulledUp    map[string]bool
 	Errors      int
+	Release     ReleaseState
+}
+
+// ReleaseState is the state of a board's design package: whether its
+// manifest was read and how many release errors the checks found.
+type ReleaseState struct {
+	Manifest *Manifest
+	Errors   int
 }
 
 // Result is the scan of every board of a model and its diagnostics.
@@ -57,7 +72,7 @@ type index struct {
 	blocks     map[string]model.Block
 	parts      map[string]model.Part
 	interfaces map[string]model.HardwareInterface
-	rails      map[string]model.Rail
+	rails      map[string][]model.Rail
 }
 
 // newIndex indexes the model for the checks.
@@ -66,7 +81,7 @@ type index struct {
 func newIndex(b model.Bundle) *index {
 	e := b.Electronics.Electronics
 	x := &index{b: b, root: filepath.Dir(b.ManifestPath), kinds: validate.ElectronicsKinds(b),
-		blocks: map[string]model.Block{}, parts: map[string]model.Part{}, interfaces: map[string]model.HardwareInterface{}, rails: map[string]model.Rail{}}
+		blocks: map[string]model.Block{}, parts: map[string]model.Part{}, interfaces: map[string]model.HardwareInterface{}, rails: map[string][]model.Rail{}}
 	for _, v := range e.Blocks {
 		x.blocks[strings.TrimSpace(v.ID)] = v
 	}
@@ -77,14 +92,35 @@ func newIndex(b model.Bundle) *index {
 		x.interfaces[strings.TrimSpace(v.ID)] = v
 	}
 	for _, v := range e.Rails {
-		x.rails[strings.TrimSpace(v.Net)] = v
+		net := strings.TrimSpace(v.Net)
+		x.rails[net] = append(x.rails[net], v)
 	}
 	return x
 }
 
+// railOn is the rail of a net on a board: the rail of that board, else a
+// rail of every board.
+// TRLC-LINKS: REQ-EMG-315, REQ-EMG-334
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func (x *index) railOn(board, net string) (model.Rail, bool) {
+	var shared *model.Rail
+	for i, r := range x.rails[net] {
+		switch strings.TrimSpace(r.Board) {
+		case board:
+			return r, true
+		case "":
+			shared = &x.rails[net][i]
+		}
+	}
+	if shared == nil {
+		return model.Rail{}, false
+	}
+	return *shared, true
+}
+
 // Scan reads and checks the KiCad sources of the boards of b; a model
 // without an electronics document yields nothing.
-// TRLC-LINKS: REQ-EMG-311, REQ-EMG-312, REQ-EMG-313, REQ-EMG-314, REQ-EMG-315, REQ-EMG-316, REQ-EMG-317, REQ-EMG-318, REQ-EMG-319, REQ-EMG-321
+// TRLC-LINKS: REQ-EMG-311, REQ-EMG-312, REQ-EMG-313, REQ-EMG-314, REQ-EMG-315, REQ-EMG-316, REQ-EMG-317, REQ-EMG-318, REQ-EMG-319, REQ-EMG-321, REQ-EMG-323, REQ-EMG-324, REQ-EMG-325, REQ-EMG-327, REQ-EMG-328, REQ-EMG-329, REQ-EMG-332, REQ-EMG-334
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, FLOW-ELECTRONICS-CHECK, DO-KICAD-DESIGN
 func Scan(b model.Bundle) Result {
 	if !b.Sources.Has("electronics") {
@@ -92,36 +128,45 @@ func Scan(b model.Bundle) Result {
 	}
 	x := newIndex(b)
 	var out Result
-	placed := map[string]bool{}
+	placed := map[string][]string{}
+	var checkers []*checker
 	for i, board := range b.Electronics.Electronics.Boards {
 		c := &checker{x: x, scan: BoardScan{Board: board}, path: fmt.Sprintf("electronics.boards[%d]", i)}
 		c.run(placed)
+		checkers = append(checkers, c)
+	}
+	reports := reportStatuses(b)
+	for _, c := range checkers {
+		c.checkRelease(reports)
 		out.Boards = append(out.Boards, c.scan)
 		out.Diagnostics = append(out.Diagnostics, c.diags...)
 	}
 	out.Diagnostics = append(out.Diagnostics, unplacedPorts(b, placed)...)
+	out.Diagnostics = append(out.Diagnostics, pullupDiagnostics(x, out.Boards)...)
 	out.Diagnostics = append(out.Diagnostics, GeneratedDiagnostics(b)...)
 	return out
 }
 
 // checker runs the checks of one board.
 type checker struct {
-	x     *index
-	scan  BoardScan
-	path  string
-	diags []validate.Diagnostic
+	x        *index
+	scan     BoardScan
+	path     string
+	diags    []validate.Diagnostic
+	bySymbol map[string]kicad.Symbol
 }
 
-// run reads the board and runs its checks; placed collects the ports whose
-// connector the board has.
-// TRLC-LINKS: REQ-EMG-311
+// run reads the board and runs its checks; placed collects the boards each
+// port is on.
+// TRLC-LINKS: REQ-EMG-311, REQ-EMG-323, REQ-EMG-332
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
-func (c *checker) run(placed map[string]bool) {
+func (c *checker) run(placed map[string][]string) {
 	if !c.read() {
 		return
 	}
 	c.checkOwnership()
 	c.checkSymbols()
+	c.checkDesignPackage()
 	if c.scan.Netlist == nil {
 		return
 	}
@@ -130,6 +175,24 @@ func (c *checker) run(placed map[string]bool) {
 	c.checkInterfaceNets()
 	c.checkPowerPins()
 	c.checkI2CBuses()
+	c.checkPCBNets()
+	c.collectPullups()
+	c.checkDecoupling()
+	c.checkConnectorPins()
+}
+
+// checkDesignPackage reads and checks the design package files of the
+// board that need no netlist: the revision, the board file, the project
+// file, the DRC report and the BOM exports.
+// TRLC-LINKS: REQ-EMG-323, REQ-EMG-324, REQ-EMG-325, REQ-EMG-327, REQ-EMG-328, REQ-EMG-329
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func (c *checker) checkDesignPackage() {
+	c.checkRevision()
+	c.checkLayout()
+	c.checkProject()
+	c.checkDRC()
+	c.checkVariantReferences()
+	c.checkBOMs()
 }
 
 // report records a diagnostic with the severity of its code, counting the
@@ -142,6 +205,17 @@ func (c *checker) report(code, path, message string) {
 		c.scan.Errors++
 	}
 	c.diags = append(c.diags, validate.Diagnostic{Code: code, Severity: severity, Path: path, Message: message, Remedy: validate.ElectronicsRemedy(code)})
+}
+
+// optionalFile is a model path of the board that is read when it is set,
+// and the absolute path.
+// TRLC-LINKS: REQ-EMG-323
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func (c *checker) optionalFile(rel string) (string, bool) {
+	if strings.TrimSpace(rel) == "" {
+		return "", false
+	}
+	return c.abs(rel), true
 }
 
 // read reads the schematic and the netlist of the board; false when the

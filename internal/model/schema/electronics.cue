@@ -22,6 +22,14 @@ package model
 // kicadxml), the only source of nets. Without a netlist the net checks do
 // not run (electronics.netlist_missing). groundNets count as ground for the
 // power pin check (default GND).
+//
+// The design package fields (ADR-EMG-323): revision (the title block rev of
+// the schematic and the board file), pcb (the .kicad_pcb), project (the
+// .kicad_pro with the net classes; default the schematic's), rules (the
+// generated .kicad_dru of this board, next to the project), bom (the
+// kicad-cli BOM export per variant, {variant} in the path), ambientC (the
+// ambient temperature of the thermal estimate, default 25), the assembly
+// variants and the release package.
 #Board: {
 	id:            =~"^BRD-"
 	name:          #NonEmpty
@@ -30,7 +38,53 @@ package model
 	schematic:     #NonEmpty & =~"\\.kicad_sch$"
 	netlist?:      #NonEmpty
 	groundNets?: [...#NonEmpty]
+	revision?: #NonEmpty
+	pcb?:      #NonEmpty & =~"\\.kicad_pcb$"
+	project?:  #NonEmpty & =~"\\.kicad_pro$"
+	rules?:    #NonEmpty & =~"\\.kicad_dru$"
+	bom?:      #NonEmpty & =~"\\{variant\\}"
+	ambientC?: number
+	variants?: [...#BoardVariant]
+	release?:     #BoardRelease
 	description?: string
+}
+
+// #BoardVariant is an assembly variant: the KiCad 10 design variant of its
+// name (the one default variant is KiCad's default), the references it does
+// not fit and the parts it fits instead of the schematic's
+// (electronics.variant_mismatch).
+#BoardVariant: {
+	name:     #NonEmpty
+	default?: bool
+	dnp?: [...#NonEmpty]
+	substitutions?: [...#PartSubstitution]
+	description?: string
+}
+
+// #PartSubstitution fits another part at one reference in a variant.
+#PartSubstitution: {
+	reference: #NonEmpty
+	part:      #NonEmpty
+}
+
+// #BoardRelease is the design package engkicad release writes to dir with
+// its manifest.json; outputs default to all of them. A board whose status
+// is released is held to its manifest (electronics.release_*).
+#BoardRelease: {
+	status: "draft" | "released"
+	dir:    #NonEmpty
+	outputs?: [..."schematic_pdf" | "gerbers" | "drill" | "positions" | "bom" | "step" | "fab_drawing" | "assembly_drawing"]
+}
+
+// #BoardMate joins a connector of one board to a connector of another: pin
+// a of one carries what the mated pin b of the other carries, by pinMap or
+// pin for pin (electronics.mate_pin_mismatch).
+#BoardMate: {
+	id:         =~"^MATE-"
+	interface?: #NonEmpty
+	a: {board: #NonEmpty, connector: #NonEmpty}
+	b: {board: #NonEmpty, connector: #NonEmpty}
+	pinMap?: [...{a: #NonEmpty, b: #NonEmpty}]
 }
 
 // #Block is a functional block: one hierarchical sheet, by its sheet path
@@ -56,6 +110,7 @@ package model
 #Port: {
 	id:         =~"^PORT-"
 	interface:  #NonEmpty
+	board?:     #NonEmpty
 	connector:  #NonEmpty
 	pin:        #NonEmpty
 	signal:     #NonEmpty
@@ -75,6 +130,11 @@ package model
 // (default 20) must not exceed maxCurrentA (electronics.rail_overloaded);
 // every power input pin must sit on a rail or ground net
 // (electronics.power_pin_unrailed).
+//
+// supply names the regulator that makes the rail from the rail from; the
+// power tree adds its input current to that rail (ADR-EMG-327), and the
+// dropout and thermal checks read its part. board limits the rail to one
+// board.
 #Rail: {
 	id:            =~"^RAIL-"
 	name?:         #NonEmpty
@@ -84,7 +144,19 @@ package model
 	maxCurrentA:   number & >0
 	marginPct?:    number & >=0
 	source?:       #NonEmpty
+	board?:        #NonEmpty
+	supply?:       #RailSupply
 	loads?: [...#RailLoad]
+}
+
+// #RailSupply is the regulator of a rail: kind ldo or switching, its part,
+// the rail it draws from and the efficiency of a switching one (default
+// 85 %).
+#RailSupply: {
+	kind:           "ldo" | "switching"
+	part?:          #NonEmpty
+	from:           #NonEmpty
+	efficiencyPct?: number & >0 & <=100
 }
 
 // #NetClass is a class of nets by a KiCad wildcard pattern over net names
@@ -97,7 +169,8 @@ package model
 }
 
 // #LayoutConstraint is a layout rule on a net class, with the requirements
-// or decisions it exists for. engkicad rules writes it to the .kicad_dru
+// or decisions it exists for (a constraint without one is
+// electronics.constraint_unreasoned). engkicad rules writes it to the .kicad_dru
 // file of generate.kicadRules as a rule on A.NetName matching the class
 // pattern; bound defaults to min (max for length, skew and via_count). The
 // units are those KiCad 10 rules accept: mm, mil, in, and ps for a length
@@ -109,7 +182,7 @@ package model
 	unit?:    "mm" | "mil" | "in" | "ps"
 	bound?:   "min" | "opt" | "max"
 	netClass: #NonEmpty
-	reasons: [#NonEmpty, ...#NonEmpty]
+	reasons?: [...#NonEmpty]
 }
 
 // #SupplyPin is the rated supply voltage of the pins of a part with one pin
@@ -130,14 +203,26 @@ package model
 // cycle, export class, rated supply voltage per pin name and I2C address.
 // The four identity fields are asked by electronics.part_incomplete, so a
 // part can be listed before they are known.
+//
+// The design package fields (ADR-EMG-323): footprint (the KiCad footprint
+// library ID the symbols and the board use), value, alternates (second
+// sources), lifecycleDecision (the accepted decision that keeps an eol or
+// obsolete part, electronics.part_eol), thermal (thetaJA and maxTjC of the
+// thermal estimate) and regulator (dropoutV and quiescentA of a regulator).
 #Part: {
-	id:            =~"^PART-"
-	mpn?:          #NonEmpty
-	manufacturer?: #NonEmpty
-	lifecycle?:    "active" | "nrnd" | "eol" | "obsolete" | "unknown"
-	exportClass?:  #NonEmpty
+	id:                 =~"^PART-"
+	mpn?:               #NonEmpty
+	manufacturer?:      #NonEmpty
+	footprint?:         #NonEmpty
+	value?:             #NonEmpty
+	lifecycle?:         "active" | "nrnd" | "eol" | "obsolete" | "unknown"
+	lifecycleDecision?: #NonEmpty
+	exportClass?:       #NonEmpty
+	alternates?: [...{mpn: #NonEmpty, manufacturer: #NonEmpty}]
 	supplyPins?: [...#SupplyPin]
-	i2c?:         #I2CAddress
+	i2c?: #I2CAddress
+	thermal?: {thetaJA: number & >0, maxTjC: number}
+	regulator?: {dropoutV?: number & >=0, quiescentA?: number & >=0}
 	description?: string
 }
 
@@ -146,23 +231,39 @@ package model
 // severity error), netlist (passed when the KiCad checks of the board report
 // no error), simulation, test or inspection (the evidence is a result file
 // of the usual formats). It verifies its requirements like a test does.
+//
+// Kind release is the design package of its board: passed when the release
+// checks report no error (ADR-EMG-324). A simulation with a measure reads
+// the .meas value of that name from its ngspice output and passes within
+// min..max. waivers accept ERC or DRC violations of a type for a reason.
 #ElectronicsVerification: {
 	id:        =~"^VER-"
 	name?:     #NonEmpty
-	kind:      "erc" | "drc" | "netlist" | "simulation" | "test" | "inspection"
+	kind:      "erc" | "drc" | "netlist" | "simulation" | "test" | "inspection" | "release"
 	board?:    #NonEmpty
 	command?:  #NonEmpty
 	evidence?: #NonEmpty
+	measure?: {name: #NonEmpty, min?: number, max?: number, unit?: #NonEmpty}
+	waivers?: [...{type: #NonEmpty, match?: #NonEmpty, reason: #NonEmpty}]
 	requirements: [#NonEmpty, ...#NonEmpty]
 }
 
 // #ElectronicsOutputs names the files the engine generates: kicadRules the
-// .kicad_dru of the constraints, rustConstants the Rust constants of the
-// hardware interfaces (pins, I2C addresses, bus speeds). A file that differs
-// from what the engine writes is electronics.generated_stale.
+// .kicad_dru of the constraints; rustConstants, c, go, ts, py and sv the
+// constants of the hardware interfaces (pins, I2C addresses, bus speeds) in
+// Rust, a C header (C++ compatible), Go, TypeScript, Python and a
+// SystemVerilog package. ownerUnit is the functional unit each generated
+// source names in ENGMODEL-OWNER-UNIT. A file that differs from what the
+// engine writes is electronics.generated_stale (ADR-EMG-328).
 #ElectronicsOutputs: {
+	ownerUnit?:     #NonEmpty & =~"^FU-"
 	kicadRules?:    #NonEmpty & =~"\\.kicad_dru$"
 	rustConstants?: #NonEmpty & =~"\\.rs$"
+	c?:             #NonEmpty & =~"\\.h$"
+	go?:            #NonEmpty & =~"\\.go$"
+	ts?:            #NonEmpty & =~"\\.ts$"
+	py?:            #NonEmpty & =~"\\.py$"
+	sv?:            #NonEmpty & =~"\\.sv$"
 }
 
 #ElectronicsModel: {
@@ -174,6 +275,7 @@ package model
 	constraints?: [...#LayoutConstraint]
 	parts?: [...#Part]
 	verifications?: [...#ElectronicsVerification]
+	mates?: [...#BoardMate]
 	generate?: #ElectronicsOutputs
 }
 

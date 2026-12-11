@@ -8,6 +8,13 @@ electronics:
     schematic: hardware/node.kicad_sch
     netlist: hardware/node.net.xml
     groundNets: [GND]
+    revision: A
+    pcb: hardware/node.kicad_pcb
+    rules: hardware/node.kicad_dru
+    bom: hardware/bom/{variant}.csv
+    variants:
+    - {name: full, default: true}
+    - {name: lite, dnp: [U3], description: Without the EEPROM}
   blocks:
   - id: BLK-CONN
     name: Host connector
@@ -57,6 +64,7 @@ electronics:
     tolerancePct: 3
     maxCurrentA: 0.15
     source: BLK-POWER
+    supply: {kind: ldo, part: PART-REG, from: RAIL-5V}
     loads:
     - {block: BLK-SENSOR, currentA: 0.012}
   netClasses:
@@ -85,13 +93,19 @@ electronics:
   - id: PART-REG
     mpn: LDO-3V3-EX
     manufacturer: Example Semiconductors
+    footprint: Package_TO_SOT_SMD:SOT-223-3_TabPin2
+    value: LDO 3.3 V
     lifecycle: active
     exportClass: EAR99
     supplyPins:
     - {pin: VIN, minV: 4.0, maxV: 6.0}
+    regulator: {dropoutV: 1.1, quiescentA: 0.005}
+    thermal: {thetaJA: 60, maxTjC: 125}
   - id: PART-TEMP
     mpn: TEMP-I2C-01
     manufacturer: Example Semiconductors
+    footprint: Package_SON:WSON-6_1.5x1.5mm_P0.5mm
+    value: Temperature sensor
     lifecycle: active
     exportClass: EAR99
     supplyPins:
@@ -100,7 +114,11 @@ electronics:
   - id: PART-EEPROM
     mpn: EEPROM-I2C-02
     manufacturer: Example Memories
+    footprint: Package_SO:SOIC-8_3.9x4.9mm_P1.27mm
+    value: EEPROM
     lifecycle: nrnd
+    alternates:
+    - {mpn: EEPROM-I2C-02B, manufacturer: Other Memories}
     exportClass: EAR99
     supplyPins:
     - {pin: VDD, minV: 1.7, maxV: 3.6}
@@ -116,10 +134,21 @@ electronics:
     command: kicad-cli sch erc --format json -o test-results/kicad/erc.json hardware/node.kicad_sch
     evidence: test-results/kicad/erc.json
     requirements: [REQ-NODE-003]
+  - id: VER-NODE-DRC
+    kind: drc
+    command: kicad-cli pcb drc --format json --schematic-parity --severity-all -o test-results/kicad/drc.json hardware/node.kicad_pcb
+    evidence: test-results/kicad/drc.json
+    requirements: [REQ-NODE-003]
   - id: VER-NODE-BRINGUP
     kind: test
     evidence: test-results/bringup.json
     requirements: [REQ-NODE-002]
   generate:
+    ownerUnit: FU-SENSING
     kicadRules: hardware/node.kicad_dru
     rustConstants: firmware/src/board.rs
+    c: firmware/include/board.h
+    go: host/hwcontract/board.go
+    ts: host/board.ts
+    py: host/board.py
+    sv: rtl/board.sv

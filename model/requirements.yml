@@ -3228,3 +3228,196 @@ requirements:
       - EVT-GENERATION-RUN-REQUESTED
       - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
     realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-323
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall read the board file of each board with a pcb and report each fitted symbol without its footprint, each footprint without a symbol that is not board-only, each footprint that is not the symbol''s or the part''s, each pad not on its netlist net and a copper layer count or outline that is not the board''s.'
+    notes: 'ADR-EMG-323. internal/kicad reads the .kicad_pcb with the bounded parser (footprints with reference, library ID, side, position, attributes and pad nets; the copper layers; the Edge.Cuts outline; the title block). Codes electronics.footprint_missing, footprint_extra, footprint_mismatch, pcb_net_mismatch, pcb_stackup_mismatch.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the fixture board file matches the schematic, then no footprint or PCB finding is reported; when a footprint, a pad net, the layer count or the outline is changed, then the matching code is reported with its remedy.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - FU-VALIDATION-ENGINE
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-324
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall read the kicad-cli DRC JSON report of each board with a board file and report each unrouted connection, violation and schematic parity item that no waiver of the drc verification accepts, at the severity of the tier.'
+    notes: 'ADR-EMG-323. The drc verification evidence is read with kicad.ReadReport; violations map to electronics.drc_violation, unconnected_items to drc_unrouted, schematic_parity to drc_parity (tier row WWWEE), KiCad warnings to drc_warning; a waiver matches the type and an optional substring and needs a reason. A board file without a DRC report is drc_report_missing. The drc verification status is pass only without an unwaived error.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the fixture DRC report holds an unrouted item, then drc_unrouted is reported and the verification fails; when a waiver accepts it, then neither is.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - FU-VALIDATION-ENGINE
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-325
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall read the project file of each board with a board file and report each net class of an NC record that it lacks or assigns other nets, each project class no NC record names, each class default below a constraint and generated rules that KiCad does not read.'
+    notes: 'ADR-EMG-323. kicad.ReadProject reads net_settings.classes and netclass_patterns; the class name is the NC ID. electronics.netclass_drift; a board.rules that is not <project>.kicad_dru is electronics.generated_stale; board.rules is also generated.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the fixture project file matches the NC records, then nothing is reported; when a pattern, a class or a track width drifts, then netclass_drift is reported.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - FU-VALIDATION-ENGINE
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-326
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall report each part with an end-of-life life cycle and no accepted decision that keeps it, and each part of a model with a board file without a footprint or value.'
+    notes: 'ADR-EMG-323. A part gains footprint, value, lifecycle active/nrnd/eol/obsolete/unknown, lifecycleDecision, alternates (mpn, manufacturer), thermal and regulator data. electronics.part_eol (tier row WWWEE); electronics.part_incomplete gains footprint and value when a board has a pcb.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a part is eol without a decision, then part_eol is reported; with an accepted decision in lifecycleDecision it is not.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - FU-VALIDATION-ENGINE
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-327
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall read the kicad-cli BOM export of each variant of a board and report each fitted reference without an MPN or a manufacturer and each MPN with several values or footprints, and write the normalized BOM of each variant.'
+    notes: 'ADR-EMG-325. board.bom is a path with {variant}; kicad.ReadBOM takes the columns by header and expands reference ranges. electronics.bom_incomplete and bom_inconsistent (tier row WWWEE). engkicad bom writes engkicad-bom/1 JSON and CSV per variant, sorted and without time stamps.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a fitted row has no MPN, then bom_incomplete is reported; when the normalized BOM is written twice, then the bytes are equal and DNP lines are listed as not fitted.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - IF-CLI-ENGKICAD
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-328
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall check the assembly variants of each board against the schematic and their BOM exports and report a variant whose DNP and substituted references are not the export''s.'
+    notes: 'ADR-EMG-323. A board has variants (name, default, dnp, substitutions); one is the default. electronics.variant_mismatch: no or several defaults, a repeated name, a reference the schematic lacks, a DNP reference fitted or missing in the export, a DNP in the export the model fits, a substitution without the part''s MPN and footprint.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the lite export fits a reference the lite variant does not fit, then variant_mismatch is reported.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - FU-VALIDATION-ENGINE
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-329
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall check the design package of each released board against its manifest and report a missing output, a file or source that differs from its hash, a revision that is not the board''s and ERC or DRC that did not pass.'
+    notes: 'ADR-EMG-324. A board has revision and release (status draft or released, dir, outputs). electronics.revision_mismatch (schematic, board file, manifest), release_incomplete, release_stale (source hashes stand for file times, which git does not keep), release_unclean. A verification of kind release passes when the package checks find no error.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a released package is intact, then nothing is reported; when a Gerber or a source changes after the release, then release_stale is reported.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - FU-VALIDATION-ENGINE
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-330
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall run the kicad-cli exports of a board into its release folder and write a manifest with the sha256 of every file and source, the KiCad version, the revision, the commit and the model elements.'
+    notes: 'ADR-EMG-324. engkicad release runs kicad-cli with no shell in the model folder (--kicad-cli names a wrapper): schematic PDF, Gerbers, drill, positions and BOM per variant, STEP, fab and assembly drawings, ERC and DRC reports, the normalized BOMs and manifest.json (engkicad-release/1). It empties only a folder that holds a previous package.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the release runs with a fake runner, then each step has its arguments, the manifest lists every file with its hash and the release checks pass.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - IF-CLI-ENGKICAD
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-331
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall report a rail supply that draws from no rail or loops, an LDO whose input is below its output plus its dropout and a regulator whose junction temperature exceeds its maximum.'
+    notes: 'ADR-EMG-327. A rail has supply (kind ldo or switching, part, from, efficiencyPct); the demand of a rail is its loads plus the input currents of the rails it feeds, recursively. electronics.power_tree_invalid; regulator_dropout and regulator_thermal (tier row WWEEE); Tj = Ta + P x thetaJA, P = (Vin - Vout) x I + Vin x Iq for an LDO.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the fixture LDO carries its loads at 25 C, then nothing is reported; when the load rises past the junction limit, then regulator_thermal is reported.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - FU-VALIDATION-ENGINE
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-332
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall report each open-drain net without a pull-up, each IC supply pin without a decoupling capacitor on its sheet and each used connector pin without a port.'
+    notes: 'ADR-EMG-327. electronics.pullup_missing and decoupling_missing (tier row WWWEE), connector_pin_unmapped (WWWWW). Parts are recognized by reference prefix (R, C, U/IC, J/P/CN) and pins by KiCad electrical type.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the fixture pull-ups or the decoupling capacitor are removed, then the matching code is reported.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - FU-VALIDATION-ENGINE
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-333
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall decide the result of a simulation verification from the measure of its ngspice output.'
+    notes: 'ADR-EMG-327. A verification of kind simulation has measure (name, min, max, unit); the engine reads the first ''name = value'' line of the evidence; pass within the limits, fail outside them or without the line, not-run without the file.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the measure is inside the limits, then the verification passes; outside them it fails.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - FU-VALIDATION-ENGINE
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-334
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall check the ports and rails of every board of a model and report a board-to-board mate whose pins do not carry the same interface signal on both boards.'
+    notes: 'ADR-EMG-326. A port and a rail may name their board; a model has mates (id, interface, a and b with board and connector, pinMap). electronics.mate_pin_mismatch; a port without a board on several boards is port_net_mismatch; pull-ups count across boards.'
+    verificationMethods: [test]
+    verificationCriteria: 'When two boards mate pin for pin, then nothing is reported; when the pin map swaps two pins, then mate_pin_mismatch is reported.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - FU-VALIDATION-ENGINE
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-335
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall report each layout constraint that names no reason and show each constraint as a hardware trace item at its rule.'
+    notes: 'ADR-EMG-323. A constraint without reasons loads and is electronics.constraint_unreasoned; each constraint with a rule in a generated rules file is a trace item of kind kicad_rule implementing the requirements among its reasons.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a constraint loses its reasons, then constraint_unreasoned is reported; the fixture rules give one kicad_rule item per constraint.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - FU-ALLOCATION-TRACE
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-336
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall mark each generated source with its owner unit, its generator and the links of each interface section, and report each interface whose only code is a generated file as one-sided.'
+    notes: 'ADR-EMG-328. Every generated constants file carries ENGMODEL-OWNER-UNIT from electronics.generate.ownerUnit and ENGMODEL-GENERATED: engkicad <subcommand>; each interface section carries ENGMODEL-LINKS with the HWIF ID and its data objects. A file with the marker is the contract of its interfaces and never their implementation: architecture.interface_one_sided still fires when only a generated file links an interface. A hand-written file with the marker, or one whose marker names another subcommand, is electronics.generated_marker_foreign; a generated file that differs is electronics.generated_stale.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the driver loses its interface marker and the generated Rust and C files keep theirs, then the interface is hardware-only, one-sided and lists both files as its contract; when a hand-written file carries the marker or the C header names engkicad rust, then each is generated_marker_foreign.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - FU-ALLOCATION-TRACE
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-337
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall check the data objects of each hardware interface and report each data object no code of a unit on the interface links and each code item that links an interface and a data object it does not carry.'
+    notes: 'ADR-EMG-328. A hardware interface lists dataObjects: [DATA-...]; an unknown ID is model.invalid_hardware_data_object. A unit on the interface owns hand-written code that links it; generated files and tests do not count. architecture.interface_data_unlinked and architecture.interface_data_undeclared have tier row WWWEE.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the driver loses its DATA-TEMP-SAMPLE marker, then the interface data object is unlinked; when the driver links a data object the interface does not carry, then it is undeclared; an unknown data object ID is invalid_hardware_data_object.'
+    appliesTo:
+      - FU-ALLOCATION-TRACE
+      - FU-VALIDATION-ENGINE
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-338
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall write the constants of the hardware interfaces in C, Go, TypeScript, Python and SystemVerilog and the rules of each board with a rules path, read the trace markers of each, and report each such file that differs from them.'
+    notes: 'ADR-EMG-328. engkicad c, go, ts, py and sv write electronics.generate.c (a C99 and C++ header with an include guard), .go (consts and a Pin struct), .ts (as const objects), .py (Final constants and a frozen dataclass) and .sv (a package of localparams per interface). engkicad rules also writes electronics.boards[i].rules. The code scanner reads the markers of a Rust module, a grouped Go var block, an exported TypeScript const and a SystemVerilog package.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the fixture is generated, then each file equals its golden file, the scanner reads the interface links in each, and gcc, g++, go vet, python3 and rustc accept it (tsc and verilator when on PATH); a board with its own rules path is stale at electronics.boards[i].rules until engkicad rules writes it.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - FU-CODEMAP-INFERENCE
+      - IF-CLI-ENGKICAD
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-ELECTRONICS]

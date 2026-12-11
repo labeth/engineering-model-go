@@ -84,19 +84,20 @@ func (c *checker) symbols() map[string]kicad.Symbol {
 	return out
 }
 
-// checkPorts reports each port whose connector the board has and whose pin
-// the netlist does not put on the port's net (two swapped pins, a wrong
-// pin number); placed collects the ports the board has.
-// TRLC-LINKS: REQ-EMG-314
+// checkPorts reports each port of the board (its board, or any board for a
+// port without one) whose connector the board has and whose pin the
+// netlist does not put on the port's net (two swapped pins, a wrong pin
+// number); placed collects the boards each port is on.
+// TRLC-LINKS: REQ-EMG-314, REQ-EMG-334
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
-func (c *checker) checkPorts(placed map[string]bool) {
+func (c *checker) checkPorts(placed map[string][]string) {
 	symbols := c.symbols()
 	for i, p := range c.x.b.Electronics.Electronics.Ports {
 		s, ok := symbols[strings.TrimSpace(p.Connector)]
-		if !ok {
+		if !ok || !c.onBoard(p.Board) {
 			continue
 		}
-		placed[p.ID] = true
+		placed[p.ID] = append(placed[p.ID], c.scan.Board.ID)
 		net, onNet := c.scan.Netlist.PinNet(s.Reference, strings.TrimSpace(p.Pin))
 		if !onNet || net != strings.TrimSpace(p.Net) {
 			c.report(CodePortNetMismatch, fmt.Sprintf("electronics.ports[%d]", i), fmt.Sprintf("port %q: pin %s of %s (%s) is on net %s, not on %q", p.ID, p.Pin, s.Reference, s.Source, netOrNone(net, onNet), p.Net))
@@ -114,20 +115,36 @@ func netOrNone(net string, ok bool) string {
 	return fmt.Sprintf("%q", net)
 }
 
-// unplacedPorts reports each port whose connector no board with a netlist
-// has.
-// TRLC-LINKS: REQ-EMG-314
+// onBoard reports whether a record with the board field is on the board
+// of the checker: its board, or every board when it names none.
+// TRLC-LINKS: REQ-EMG-334
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
-func unplacedPorts(b model.Bundle, placed map[string]bool) []validate.Diagnostic {
+func (c *checker) onBoard(board string) bool {
+	board = strings.TrimSpace(board)
+	return board == "" || board == c.scan.Board.ID
+}
+
+// unplacedPorts reports each port whose connector no board with a netlist
+// has, and each port without a board whose connector several boards have.
+// TRLC-LINKS: REQ-EMG-314, REQ-EMG-334
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func unplacedPorts(b model.Bundle, placed map[string][]string) []validate.Diagnostic {
 	if len(placed) == 0 && !anyNetlist(b) {
 		return nil
 	}
 	var out []validate.Diagnostic
 	for i, p := range b.Electronics.Electronics.Ports {
-		if !placed[p.ID] {
-			out = append(out, validate.Diagnostic{Code: CodePortNetMismatch, Severity: validate.SeverityError, Path: fmt.Sprintf("electronics.ports[%d].connector", i),
-				Message: fmt.Sprintf("port %q is on connector %s, which no board's schematic has", p.ID, p.Connector), Remedy: validate.ElectronicsRemedy(CodePortNetMismatch)})
+		message := ""
+		switch boards := placed[p.ID]; {
+		case len(boards) == 0:
+			message = fmt.Sprintf("port %q is on connector %s, which no board's schematic has", p.ID, p.Connector)
+		case len(boards) > 1:
+			message = fmt.Sprintf("port %q names no board, and boards %s all have connector %s; set the port's board", p.ID, strings.Join(boards, ", "), p.Connector)
+		default:
+			continue
 		}
+		out = append(out, validate.Diagnostic{Code: CodePortNetMismatch, Severity: validate.SeverityError, Path: fmt.Sprintf("electronics.ports[%d].connector", i),
+			Message: message, Remedy: validate.ElectronicsRemedy(CodePortNetMismatch)})
 	}
 	return out
 }
@@ -285,7 +302,7 @@ func (c *checker) checkPowerPin(s kicad.Symbol, p kicad.PinOnNet, ground map[str
 	if p.Type != "power_in" || ground[p.Net] {
 		return
 	}
-	if _, rail := c.x.rails[p.Net]; !rail {
+	if _, rail := c.x.railOn(c.scan.Board.ID, p.Net); !rail {
 		c.report(CodePowerPinUnrailed, s.Source, fmt.Sprintf("power input %s (pin %s) of %s is on net %q, which is no rail of the model and no ground net", p.Name, p.Pin, s.Reference, p.Net))
 	}
 }
@@ -295,7 +312,7 @@ func (c *checker) checkPowerPin(s kicad.Symbol, p kicad.PinOnNet, ground map[str
 // TRLC-LINKS: REQ-EMG-316
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
 func (c *checker) checkSupplyPin(s kicad.Symbol, p kicad.PinOnNet, part model.Part) {
-	rail, ok := c.x.rails[p.Net]
+	rail, ok := c.x.railOn(c.scan.Board.ID, p.Net)
 	if !ok {
 		return
 	}

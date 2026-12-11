@@ -28,7 +28,7 @@ func TestHelpListsTheCommands(t *testing.T) {
 	if code != exitOK {
 		t.Errorf("engkicad -h exits %d", code)
 	}
-	for _, want := range []string{"usage: engkicad <command>", "commands:\n  check ", "  rules ", "  rust "} {
+	for _, want := range []string{"usage: engkicad <command>", "commands:\n", "  check ", "  rules ", "  rust ", "  bom ", "  release "} {
 		if !strings.Contains(stdout, want) {
 			t.Errorf("help lacks %q:\n%s", want, stdout)
 		}

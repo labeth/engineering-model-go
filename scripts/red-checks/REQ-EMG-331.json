@@ -1,0 +1,26 @@
+{
+  "requirement": "REQ-EMG-331",
+  "checks": [
+    {
+      "file": "internal/validate/electronics_power.go",
+      "find": "c.add(Diagnostic{Code: codePowerTreeInvalid,",
+      "replace": "_ = (Diagnostic{Code: codePowerTreeInvalid,",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/validate", "./cmd/engkicad", "-run", "TestBoard|TestFootprint|TestDRC|TestProject|TestBOM|TestNormalized|TestNetlist|TestSimulation|TestConstraint|TestRelease|TestPower|TestPartLifecycle|TestElectronics|TestPartsAre|TestRun"],
+      "expected": { "verdict": "RED", "assertion": "TestPowerTreeAndRegulators" }
+    },
+    {
+      "file": "internal/validate/electronics_power.go",
+      "find": "c.add(Diagnostic{Code: codeRegulatorDropout,",
+      "replace": "_ = (Diagnostic{Code: codeRegulatorDropout,",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/validate", "./cmd/engkicad", "-run", "TestBoard|TestFootprint|TestDRC|TestProject|TestBOM|TestNormalized|TestNetlist|TestSimulation|TestConstraint|TestRelease|TestPower|TestPartLifecycle|TestElectronics|TestPartsAre|TestRun"],
+      "expected": { "verdict": "RED", "assertion": "TestPowerTreeAndRegulators" }
+    },
+    {
+      "file": "internal/validate/electronics_power.go",
+      "find": "c.add(Diagnostic{Code: codeRegulatorThermal,",
+      "replace": "_ = (Diagnostic{Code: codeRegulatorThermal,",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/validate", "./cmd/engkicad", "-run", "TestBoard|TestFootprint|TestDRC|TestProject|TestBOM|TestNormalized|TestNetlist|TestSimulation|TestConstraint|TestRelease|TestPower|TestPartLifecycle|TestElectronics|TestPartsAre|TestRun"],
+      "expected": { "verdict": "RED", "assertion": "TestPowerTreeAndRegulators" }
+    }
+  ]
+}

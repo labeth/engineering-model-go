@@ -10,6 +10,10 @@ import (
 	"github.com/labeth/engineering-model-go/internal/validate"
 )
 
+// withoutBoardFile drops the board file of the fixture, for the tests of
+// a netlist mutation the board file would also report.
+var withoutBoardFile = edit(electronicsFile, "    pcb: hardware/node.kicad_pcb\n", "")
+
 // The paths of the fixture files the mutations edit.
 const (
 	netlistFile     = "hardware/node.net.xml"
@@ -44,7 +48,7 @@ func TestCleanFixtureHasNoFinding(t *testing.T) {
 // of the netlist net of the pin lets the swap pass.
 // TRLC-LINKS: REQ-EMG-314
 func TestSwappedPinsAreAPortNetMismatch(t *testing.T) {
-	manifest := copyFixture(t,
+	manifest := copyFixture(t, withoutBoardFile,
 		edit(netlistFile, `<node ref="J1" pin="4" pinfunction="Pin_4_4"`, `<node ref="J1" pin="X" pinfunction="Pin_4_4"`),
 		edit(netlistFile, `<node ref="J1" pin="3" pinfunction="Pin_3_3"`, `<node ref="J1" pin="4" pinfunction="Pin_3_3"`),
 		edit(netlistFile, `<node ref="J1" pin="X" pinfunction="Pin_4_4"`, `<node ref="J1" pin="3" pinfunction="Pin_4_4"`),
@@ -135,7 +139,7 @@ func TestOvervoltageIsReported(t *testing.T) {
 // A power input on a net that is no rail and no ground is reported.
 // TRLC-LINKS: REQ-EMG-315
 func TestPowerPinOffRailIsReported(t *testing.T) {
-	manifest := copyFixture(t, edit(netlistFile, `<net code="2" name="+5V" class="Default">`, `<net code="2" name="+5V_RAW" class="Default">`))
+	manifest := copyFixture(t, withoutBoardFile, edit(netlistFile, `<net code="2" name="+5V" class="Default">`, `<net code="2" name="+5V_RAW" class="Default">`))
 	expectOnly(t, findings(t, manifest), want(CodePowerPinUnrailed, "VIN", "U1", "+5V_RAW"))
 }
 

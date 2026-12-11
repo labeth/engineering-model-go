@@ -451,7 +451,7 @@ func (m metadataScan) skipDir(path, name string) bool {
 
 // metadataExtensions are the source file extensions scanned for ownership markers.
 var metadataExtensions = map[string]bool{
-	".go": true, ".ts": true, ".tsx": true, ".rs": true, ".v": true,
+	".go": true, ".ts": true, ".tsx": true, ".rs": true, ".v": true, ".sv": true,
 	".js": true, ".mjs": true, ".cjs": true, ".py": true,
 	".c": true, ".h": true, ".cc": true, ".cpp": true, ".cxx": true, ".hh": true, ".hpp": true, ".hxx": true,
 }

@@ -40,7 +40,7 @@ type electronicsChecker struct {
 
 // ElectronicsDiagnostics reports the findings of the electronics document
 // of b that the model alone decides.
-// TRLC-LINKS: REQ-EMG-310, REQ-EMG-314, REQ-EMG-315, REQ-EMG-316, REQ-EMG-317, REQ-EMG-318, REQ-EMG-319
+// TRLC-LINKS: REQ-EMG-310, REQ-EMG-314, REQ-EMG-315, REQ-EMG-316, REQ-EMG-317, REQ-EMG-318, REQ-EMG-319, REQ-EMG-326, REQ-EMG-328, REQ-EMG-331, REQ-EMG-334, REQ-EMG-335
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE, FU-ELECTRONICS-CHECKS
 func ElectronicsDiagnostics(b model.Bundle) []Diagnostic {
 	if !b.Sources.Has(electronicsDocumentKey) {
@@ -51,7 +51,11 @@ func ElectronicsDiagnostics(b model.Bundle) []Diagnostic {
 	c.checkPorts()
 	c.checkRails()
 	c.checkParts()
+	c.checkPartLifecycle()
 	c.checkConstraints()
+	c.checkConstraintReasons()
+	c.checkVariants()
+	c.checkMates()
 	return c.diags
 }
 
@@ -99,6 +103,7 @@ func addElectronicsKinds(e model.ElectronicsModel, add func(kind string, ids ...
 	add("layout_constraint", idsOf(e.Constraints, func(x model.LayoutConstraint) string { return x.ID })...)
 	add("part", idsOf(e.Parts, func(x model.Part) string { return x.ID })...)
 	add("electronics_verification", idsOf(e.Verifications, func(x model.ElectronicsVerification) string { return x.ID })...)
+	add("board_mate", idsOf(e.Mates, func(x model.BoardMate) string { return x.ID })...)
 }
 
 // electronicsRef is one reference field of an electronics record: its path,
@@ -173,6 +178,7 @@ func (c *electronicsChecker) references() []electronicsRef {
 	var refs []electronicsRef
 	refs = append(refs, c.boardAndBlockRefs()...)
 	refs = append(refs, c.railAndPortRefs()...)
+	refs = append(refs, c.designRefs()...)
 	return append(refs, c.partAndVerificationRefs()...)
 }
 
@@ -335,28 +341,29 @@ func (c *electronicsChecker) checkInterfaceSignals(path string, h model.Hardware
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func (c *electronicsChecker) checkRails() {
 	byID := map[string]model.Rail{}
+	tree := newPowerTree(c.e)
 	for i, r := range c.e.Rails {
 		byID[strings.TrimSpace(r.ID)] = r
-		c.checkRailBudget(indexedPath("electronics.rails", i), r)
+		c.checkRailBudget(indexedPath("electronics.rails", i), r, tree)
 	}
+	c.checkPowerTree(tree)
 	for i, r := range c.b.Requirements.Requirements {
 		c.checkRailRequirement(indexedPath("requirements", i), r, byID)
 	}
 }
 
-// checkRailBudget reports a rail whose loads, with the margin, exceed its
+// checkRailBudget reports a rail whose demand (its loads and the input
+// current of the regulators it feeds), with the margin, exceeds its
 // maximum current.
-// TRLC-LINKS: REQ-EMG-315
+// TRLC-LINKS: REQ-EMG-315, REQ-EMG-331
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
-func (c *electronicsChecker) checkRailBudget(path string, r model.Rail) {
-	sum := 0.0
-	for _, l := range r.Loads {
-		sum += l.CurrentA
-	}
+func (c *electronicsChecker) checkRailBudget(path string, r model.Rail, tree *powerTree) {
+	id := strings.TrimSpace(r.ID)
+	sum := tree.Demand(id)
 	need := sum * (1 + r.Margin()/100)
 	if need > r.MaxCurrentA+1e-9 {
 		c.add(Diagnostic{Code: codeRailOverloaded, Severity: SeverityError, Path: path + ".loads",
-			Message: fmt.Sprintf("rail %q: its loads draw %s A, %s A with the %s%% margin, more than its %s A", r.ID, num(sum), num(need), num(r.Margin()), num(r.MaxCurrentA))})
+			Message: fmt.Sprintf("rail %q: its loads draw %s A%s, %s A with the %s%% margin, more than its %s A", r.ID, num(sum), tree.feedsOf(id), num(need), num(r.Margin()), num(r.MaxCurrentA))})
 	}
 }
 
@@ -417,9 +424,10 @@ func limits(q *model.RequirementQuantity) string {
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func (c *electronicsChecker) checkParts() {
 	first := map[string]string{}
+	layout := c.hasLayout()
 	for i, p := range c.e.Parts {
 		path := indexedPath("electronics.parts", i)
-		if missing := missingPartFields(p); len(missing) > 0 {
+		if missing := missingPartFields(p, layout); len(missing) > 0 {
 			c.add(Diagnostic{Code: codePartIncomplete, Severity: SeverityError, Path: path,
 				Message: fmt.Sprintf("part %q lacks %s", p.ID, strings.Join(missing, ", "))})
 		}
@@ -427,12 +435,17 @@ func (c *electronicsChecker) checkParts() {
 	}
 }
 
-// missingPartFields are the identity fields a part leaves out.
-// TRLC-LINKS: REQ-EMG-318
+// missingPartFields are the identity fields a part leaves out; once a board
+// has a layout, a part needs its footprint and value too.
+// TRLC-LINKS: REQ-EMG-318, REQ-EMG-326
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
-func missingPartFields(p model.Part) []string {
+func missingPartFields(p model.Part, layout bool) []string {
 	var missing []string
-	for _, f := range []struct{ name, value string }{{"mpn", p.MPN}, {"manufacturer", p.Manufacturer}, {"lifecycle", p.Lifecycle}, {"exportClass", p.ExportClass}} {
+	fields := []struct{ name, value string }{{"mpn", p.MPN}, {"manufacturer", p.Manufacturer}, {"lifecycle", p.Lifecycle}, {"exportClass", p.ExportClass}}
+	if layout {
+		fields = append(fields, struct{ name, value string }{"footprint", p.Footprint}, struct{ name, value string }{"value", p.Value})
+	}
+	for _, f := range fields {
 		if strings.TrimSpace(f.value) == "" {
 			missing = append(missing, f.name)
 		}

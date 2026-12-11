@@ -4,6 +4,10 @@
 	(generator_version "9.0")
 	(uuid "6afdcd8e-5c3a-536e-b7f6-5c47a9aa739e")
 	(paper "A4")
+	(title_block
+		(title "Sensor node")
+		(rev "A")
+	)
 	(lib_symbols
 		(symbol "fixture:Conn4"
 			(exclude_from_sim no) (in_bom yes) (on_board yes)
@@ -33,6 +37,7 @@
 	(symbol (lib_id "fixture:Conn4") (at 50.8 50.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "312c485d-1c1f-59c7-8090-292fb683fafb")
 		(property "Reference" "J1" (at 50.8 43.8 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Value" "Host" (at 50.8 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "EM_IF" "HWIF-HOST-I2C" (at 50.8 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "MPN" "CONN-4P-254" (at 50.8 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -54,6 +59,7 @@
 	(symbol (lib_id "fixture:D_TVS") (at 76.2 50.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "8dc07da1-e560-5516-b86c-2528b86a5c56")
 		(property "Reference" "D1" (at 76.2 43.8 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Diode_SMD:D_SOD-323" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Value" "TVS" (at 76.2 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "EM_REQ" "REQ-NODE-003" (at 76.2 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "85073faa-7ef1-56dc-87fd-0f000a300f53"))
