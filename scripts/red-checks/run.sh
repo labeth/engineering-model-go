@@ -8,7 +8,8 @@
 # stale exception rows at product (REQ-EMG-161, REQ-EMG-176 and REQ-EMG-188, ADR-EMG-263) and of the process and method
 # documents REQ-EMG-263 to REQ-EMG-274 (ADR-EMG-264), of the POA&M defers compared as sets of findings (REQ-EMG-223) and
 # of the requirement kinds REQ-EMG-275 to REQ-EMG-279 (ADR-EMG-275) and of their Quint checks
-# REQ-EMG-285 to REQ-EMG-291, and of the data model diagrams generated from the CUE schema (REQ-EMG-292).
+# REQ-EMG-285 to REQ-EMG-291, of the data model diagrams generated from the CUE schema (REQ-EMG-292) and of the
+# electronics checks REQ-EMG-310 to REQ-EMG-335.
 #
 # Every file here is a list of mutations of the engine's own source for red-check.mjs of engineering-flow: the
 # requirement the mutation is evidence for, the file, the text to find and the text to put in its place. A mutation is
@@ -108,4 +109,8 @@ check electronics-checks.json ./internal/electronics ./cmd/engkicad
 check electronics-kicad.json ./internal/kicad
 check electronics-validate.json ./internal/validate -run 'TestElectronics|TestPortSignals|TestRailBudget|TestParametricRail|TestPartsAre|TestConstraintsFit'
 check electronics-trace.json ./internal/trace -run 'TestInterfaceRow|TestOneSidedInterface|TestNoInterfaceRows'
+# REQ-EMG-323 to REQ-EMG-335: the design package (ADR-EMG-323 to ADR-EMG-327): the board file, the DRC report, the
+# project net classes, parts and BOM per variant, the release manifest, the power tree and netlist analyses, the
+# simulation measure, board mates and the constraint rule items.
+check electronics-design.json ./internal/electronics ./internal/validate ./cmd/engkicad -run 'TestBoard|TestFootprint|TestDRC|TestProject|TestBOM|TestNormalized|TestNetlist|TestSimulation|TestConstraint|TestRelease|TestPower|TestPartLifecycle|TestElectronics|TestPartsAre|TestRun'
 exit $status

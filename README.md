@@ -126,9 +126,9 @@ flowchart LR
   family_aviation -->|"parentRefs, requirementId,<br/>requirementRefs"| family_requirements
   family_aviation -->|"target, architectureRefs"| family_architecture
   family_aviation -->|"codeRefs"| family_evidence
-  family_electronics -->|"realizes, hardwareItem,<br/>i2c.interface +1 more"| family_architecture
+  family_electronics -->|"interface, realizes,<br/>hardwareItem +1 more"| family_architecture
   family_electronics -->|"requirements, reasons"| family_requirements
-  family_electronics -->|"reasons"| family_governance
+  family_electronics -->|"lifecycleDecision, reasons"| family_governance
   family_strategy -->|"scope.subject, capability,<br/>about +3 more"| family_requirements
   family_strategy -->|"actor, reviewedBy"| family_architecture
   family_strategy -->|"decision"| family_governance
@@ -143,7 +143,7 @@ flowchart LR
   class family_documents,family_vocabulary,family_strategy,family_requirements,family_architecture,family_behavior,family_evidence,family_assurance,family_compliance,family_governance,family_process,family_composition,family_views,family_aviation,family_electronics family
 ```
 
-Each box is a family of record kinds. See the full data model, all 185 kinds and 600 links between them: [docs/data-model-full.md](docs/data-model-full.md).
+Each box is a family of record kinds. See the full data model, all 186 kinds and 608 links between them: [docs/data-model-full.md](docs/data-model-full.md).
 <!-- END GENERATED: data-model overview -->
 
 ### Vocabulary
@@ -961,6 +961,7 @@ flowchart LR
   assurance_assurance_risks["<b>Risk</b><br/>risks[] · RISK-…<br/><i>Assurance and security</i>"]
   ANY_ELEMENT[["Any model element"]]
   electronics_electronics_constraints["<b>Layout constraint</b><br/>constraints[] · CON-…<br/>(required)<br/><i>Electronics</i>"]
+  electronics_electronics_parts["<b>Part</b><br/>parts[] · PART-… (required)<br/><i>Electronics</i>"]
   strategy_strategies["<b>Strategy</b><br/>strategies[] · STRAT-…<br/>(required)<br/><i>Strategy</i>"]
   file_engmod_yml --o|"codeCoverage.exempt[]"| engmod_yml_codeCoverage_exempt
   file_engmod_yml --o|"health"| engmod_yml_health
@@ -975,11 +976,12 @@ flowchart LR
   engmod_yml_codeCoverage_exempt -->|"decision"| decisions_decisions
   engmod_yml_codeCoverage_exempt -->|"id"| ANY_ELEMENT
   electronics_electronics_constraints -->|"reasons"| decisions_decisions
+  electronics_electronics_parts -->|"lifecycleDecision"| decisions_decisions
   strategy_strategies -->|"decision"| decisions_decisions
   classDef any fill:#ffffff,stroke:#888888,color:#444444
   class ANY_ELEMENT any
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class file_engmod_yml,assurance_assurance_threatScenarios,assurance_assurance_risks,electronics_electronics_constraints,strategy_strategies other
+  class file_engmod_yml,assurance_assurance_threatScenarios,assurance_assurance_risks,electronics_electronics_constraints,electronics_electronics_parts,strategy_strategies other
 ```
 <!-- END GENERATED: data-model governance/governance -->
 
@@ -1300,6 +1302,7 @@ reads the schematic and its netlist and reports each finding as a diagnostic.
 flowchart LR
   electronics_electronics_blocks["<b>Block</b><br/>blocks[] · BLK-… (required)"]
   electronics_electronics_boards["<b>Board</b><br/>boards[] · BRD-… (required)"]
+  electronics_electronics_mates["<b>Board mate</b><br/>mates[] · MATE-… (required)"]
   electronics_electronics_ports["<b>Port</b><br/>ports[] · PORT-… (required)"]
   electronics_electronics_rails["<b>Rail</b><br/>rails[] · RAIL-… (required)"]
   architecture_architecture_hardwareInterfaces["<b>Hardware interface</b><br/>hardwareInterfaces[] ·<br/>HWIF-…<br/><i>Architecture</i>"]
@@ -1307,6 +1310,7 @@ flowchart LR
   architecture_architecture_functionalUnits["<b>Functional unit</b><br/>functionalUnits[] · FU-…<br/><i>Architecture</i>"]
   requirements_requirements["<b>Requirement</b><br/>requirements[] · REQ-…<br/><i>Needs and requirements</i>"]
   electronics_electronics_verifications["<b>Electronics verification</b><br/>verifications[] · VER-…<br/>(required)"]
+  electronics_electronics_parts["<b>Part</b><br/>parts[] · PART-… (required)"]
   architecture_architecture_hardwareInterfaces -->|"from, to"| architecture_architecture_hardwareItems
   electronics_electronics_boards -->|"hardwareItem"| architecture_architecture_hardwareItems
   electronics_electronics_blocks -->|"board"| electronics_electronics_boards
@@ -1316,8 +1320,14 @@ flowchart LR
   electronics_electronics_ports -->|"interface"| architecture_architecture_hardwareInterfaces
   electronics_electronics_rails -->|"source, loads.block"| electronics_electronics_blocks
   electronics_electronics_verifications -->|"board"| electronics_electronics_boards
+  electronics_electronics_ports -->|"board"| electronics_electronics_boards
+  electronics_electronics_rails -->|"board"| electronics_electronics_boards
+  electronics_electronics_rails -->|"supply.from"| electronics_electronics_rails
+  electronics_electronics_rails -->|"supply.part"| electronics_electronics_parts
+  electronics_electronics_mates -->|"interface"| architecture_architecture_hardwareInterfaces
+  electronics_electronics_mates -->|"a.board, b.board"| electronics_electronics_boards
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class architecture_architecture_hardwareInterfaces,architecture_architecture_hardwareItems,architecture_architecture_functionalUnits,requirements_requirements,electronics_electronics_verifications other
+  class architecture_architecture_hardwareInterfaces,architecture_architecture_hardwareItems,architecture_architecture_functionalUnits,requirements_requirements,electronics_electronics_verifications,electronics_electronics_parts other
 ```
 <!-- END GENERATED: data-model electronics/boards -->
 
@@ -1345,10 +1355,91 @@ flowchart LR
   electronics_electronics_parts -->|"i2c.interface"| architecture_architecture_hardwareInterfaces
   electronics_electronics_verifications -->|"requirements"| requirements_requirements
   electronics_electronics_verifications -->|"board"| electronics_electronics_boards
+  electronics_electronics_parts -->|"lifecycleDecision"| decisions_decisions
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
   class doc_electronics,requirements_requirements,decisions_decisions,architecture_architecture_hardwareInterfaces,electronics_electronics_boards other
 ```
 <!-- END GENERATED: data-model electronics/layout -->
+
+#### Designing a board
+
+The checks follow a board from its schematic to a released design package.
+They read only files KiCad writes; `engkicad release` is the one command
+that runs `kicad-cli`.
+
+**Symbol properties.** Each sheet names its block with `EM_BLOCK`. A symbol
+names its interface with `EM_IF` and the requirements it serves with
+`EM_REQ`. `EM_PART` names its PART record, and `MPN` and `Manufacturer`
+identify it. Its `Footprint` must be the `footprint` of that part and the
+footprint of the same reference on the board file (`footprint_mismatch`,
+`footprint_missing`). A footprint without a symbol must be marked board-only
+(`footprint_extra`).
+
+**Board file, rules and DRC.** A board with `pcb` is held to its schematic.
+Its stackup must have the model's copper layers and an outline on
+Edge.Cuts. Each pad must be on the net the netlist gives it, and the title
+block must carry the board's `revision`. The net classes of the `.kicad_pro`
+file must be the NC records, with the same patterns and nothing below their
+widths and clearances (`netclass_drift`). `engkicad rules` writes the
+constraints to the `.kicad_dru` file KiCad reads. Each constraint names its
+`reasons` (`constraint_unreasoned`) and is a `kicad_rule` trace item at its
+rule. The drc verification's evidence is the kicad-cli DRC JSON report. Each
+violation, unrouted connection and schematic parity item is a finding,
+unless a waiver of that verification accepts its `type` and `match`.
+
+**Parts, BOM and variants.** A part has `footprint`, `value` and
+`lifecycle`. An `eol` part needs a `lifecycleDecision`, an accepted decision
+that keeps it (`part_eol`). `alternates` list the parts that may replace it.
+Each variant of `variants` (one is `default`) lists its `dnp` references and
+its `substitutions`. `bom` names the kicad-cli BOM export of each variant
+(`{variant}` in the path). Each fitted reference there must have an MPN and a
+Manufacturer (`bom_incomplete`), and one MPN must have one value and one
+footprint (`bom_inconsistent`). The export must fit what the variant leaves
+out and replaces (`variant_mismatch`). `engkicad bom` writes the normalized
+BOM of each variant, `<variant>.bom.json` and `.bom.csv` (format
+`engkicad-bom/1`). It has one line per MPN and variant, with the fitted
+references in natural order, the quantity, the part, the alternates and the
+life cycle.
+
+**Analyses.** A rail's `supply` names the rail it draws from and its
+regulator part. The tree must have no loops (`power_tree_invalid`). An LDO
+must keep its dropout (`regulator_dropout`) and stay under its maximum
+junction temperature at `ambientC`, from its `thermal` data
+(`regulator_thermal`). From the netlist the checks report an open-drain or
+I2C net without a pull-up (`pullup_missing`), an IC supply pin without a
+capacitor to ground on its sheet (`decoupling_missing`) and a used
+connector pin with no port (`connector_pin_unmapped`). A simulation
+verification with a `measure` passes when the ngspice value is within
+`min` and `max`. Each entry of `mates` joins the ports of two boards, and the mated
+pins must carry the same interface and rail (`mate_pin_mismatch`).
+
+**Severities.** The design codes rise with the tier. DRC items, BOM
+completeness, end-of-life parts, pull-ups and decoupling are warnings
+up to mvp and errors from product. Regulator dropout and heat are errors
+from mvp. Unmapped connector pins stay warnings. The table of every code
+per tier is in [docs/reference.md](docs/reference.md).
+
+**Release.** For revision A:
+
+1. Set `revision: A` on the board and in the title blocks. Then run
+   `engkicad check` and the ERC and DRC verifications.
+2. Run `engkicad release --board BRD-… --out release/A`. It runs the
+   kicad-cli exports into the folder:
+   - the schematic PDF;
+   - Gerbers and drill files;
+   - per variant, positions and the BOM;
+   - STEP, the fabrication and assembly PDFs;
+   - the ERC and DRC reports.
+
+   It writes the normalized BOMs and `manifest.json` (format
+   `engkicad-release/1`). The manifest holds the sha256 of every output
+   and source, the KiCad version and the commit. The command refuses a
+   folder that holds files but no manifest.
+3. Record `release: {status: released, dir: release/A}` on the board and
+   add a `release` verification. From then on the checks hold the package
+   to the manifest: a missing output or variant is `release_incomplete`,
+   a changed output or source is `release_stale`, and a failing ERC, DRC or
+   other verification is `release_unclean`.
 
 ## A larger ecosystem
 

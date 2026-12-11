@@ -148,7 +148,7 @@ func runCheck(args []string, s streams) int {
 	if !ok {
 		return exitUsage
 	}
-	diags := validate.SortDiagnostics(append(validate.ElectronicsDiagnostics(b), electronics.Scan(b).Diagnostics...))
+	diags := validate.SortDiagnostics(validate.ApplyTierPolicy(b, append(validate.ElectronicsDiagnostics(b), electronics.Scan(b).Diagnostics...)))
 	printDiagnostics(s, diags, *format)
 	if validate.HasErrors(diags) {
 		return exitFail

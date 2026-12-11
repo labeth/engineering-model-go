@@ -30,13 +30,16 @@ type Net struct {
 	Pins []NetPin
 }
 
-// Component is one component of the netlist: its reference, value, sheet
-// path and fields.
+// Component is one component of the netlist: its reference, value,
+// footprint, sheet path and fields, and whether the default variant does
+// not fit it (DNP).
 type Component struct {
-	Ref    string
-	Value  string
-	Sheet  string
-	Fields map[string]string
+	Ref       string
+	Value     string
+	Footprint string
+	Sheet     string
+	Fields    map[string]string
+	DNP       bool
 }
 
 // PinOnNet is a pin of a reference and the net it is on.
@@ -57,8 +60,12 @@ type Netlist struct {
 // xmlNetlist is the XML form of the netlist (export version E).
 type xmlNetlist struct {
 	Components []struct {
-		Ref    string `xml:"ref,attr"`
-		Value  string `xml:"value"`
+		Ref       string `xml:"ref,attr"`
+		Value     string `xml:"value"`
+		Footprint string `xml:"footprint"`
+		Props     []struct {
+			Name string `xml:"name,attr"`
+		} `xml:"property"`
 		Fields []struct {
 			Name  string `xml:"name,attr"`
 			Value string `xml:",chardata"`
@@ -114,11 +121,13 @@ func ParseNetlist(data []byte) (*Netlist, error) {
 		return nil, fmt.Errorf("netlist: %w", err)
 	}
 	n := &Netlist{pinNet: map[string]string{}, byRef: map[string][]PinOnNet{}}
-	libPins, compLib := x.libPins(), map[string]string{}
+	compLib := map[string]string{}
 	for _, c := range x.Components {
 		compLib[c.Ref] = c.Lib.Lib + ":" + c.Lib.Part
-		n.Components = append(n.Components, Component{Ref: c.Ref, Value: c.Value, Sheet: c.Sheet.Names, Fields: fieldMap(c.Fields)})
+		n.Components = append(n.Components, Component{Ref: c.Ref, Value: c.Value, Footprint: strings.TrimSpace(c.Footprint),
+			Sheet: c.Sheet.Names, Fields: fieldMap(c.Fields), DNP: hasDNP(c.Props)})
 	}
+	libPins := x.libPins()
 	for _, net := range x.Nets {
 		out := Net{Name: net.Name}
 		for _, node := range net.Nodes {
@@ -131,6 +140,21 @@ func ParseNetlist(data []byte) (*Netlist, error) {
 		n.Nets = append(n.Nets, out)
 	}
 	return n, nil
+}
+
+// hasDNP reports whether a component's properties hold the dnp property
+// KiCad writes for a part the default variant does not fit.
+// TRLC-LINKS: REQ-EMG-328
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func hasDNP(props []struct {
+	Name string `xml:"name,attr"`
+}) bool {
+	for _, p := range props {
+		if p.Name == "dnp" {
+			return true
+		}
+	}
+	return false
 }
 
 // libPins indexes the library part pins by lib:part|number.
@@ -194,6 +218,30 @@ func (n *Netlist) NetsOf(ref string) map[string]bool {
 		out[p.Net] = true
 	}
 	return out
+}
+
+// Component is the component of a reference.
+// TRLC-LINKS: REQ-EMG-323
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func (n *Netlist) Component(ref string) (Component, bool) {
+	for _, c := range n.Components {
+		if c.Ref == ref {
+			return c, true
+		}
+	}
+	return Component{}, false
+}
+
+// NetPins are the pins on a net, in netlist order.
+// TRLC-LINKS: REQ-EMG-332
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func (n *Netlist) NetPins(name string) []NetPin {
+	for _, net := range n.Nets {
+		if net.Name == name {
+			return net.Pins
+		}
+	}
+	return nil
 }
 
 // References are the sorted references of the components.

@@ -95,8 +95,17 @@ func TestElectronicsReferencesResolve(t *testing.T) {
 		{"    netClass: NC-POWER\n", "    netClass: NC-NONE\n", "electronics.constraints[0].netClass"},
 		{"    reasons: [REQ-NODE-004]\n", "    reasons: [RAIL-5V]\n", "electronics.constraints[0].reasons[0]"},
 		{"i2c: {interface: HWIF-HOST-I2C, address: 0x48}", "i2c: {interface: HWIF-NONE, address: 0x48}", "electronics.parts[1].i2c.interface"},
-		{"    requirements: [REQ-NODE-002]\n", "    requirements: [REQ-NODE-999]\n", "electronics.verifications[2].requirements[0]"},
-		{"    kind: test\n", "    kind: test\n    board: BRD-NONE\n", "electronics.verifications[2].board"},
+		{"    requirements: [REQ-NODE-002]\n", "    requirements: [REQ-NODE-999]\n", "electronics.verifications[3].requirements[0]"},
+		{"    kind: test\n", "    kind: test\n    board: BRD-NONE\n", "electronics.verifications[3].board"},
+		{"    connector: J1\n    pin: \"3\"", "    board: BRD-NONE\n    connector: J1\n    pin: \"3\"", "electronics.ports[0].board"},
+		{"    source: BLK-POWER\n", "    source: BLK-POWER\n    board: BRD-NONE\n", "electronics.rails[1].board"},
+		{"part: PART-REG, from: RAIL-5V}", "part: PART-REG, from: RAIL-NONE}", "electronics.rails[1].supply.from"},
+		{"part: PART-REG, from: RAIL-5V}", "part: PART-NONE, from: RAIL-5V}", "electronics.rails[1].supply.part"},
+		{"    lifecycle: nrnd\n", "    lifecycle: nrnd\n    lifecycleDecision: REQ-NODE-001\n", "electronics.parts[2].lifecycleDecision"},
+		{"dnp: [U3],", "dnp: [U3], substitutions: [{reference: U2, part: PART-NONE}],", "electronics.boards[0].variants[1].substitutions[0].part"},
+		{"  generate:\n", "  mates:\n  - {id: MATE-X, interface: HWIF-NONE, a: {board: BRD-NODE, connector: J1}, b: {board: BRD-NODE, connector: J1}}\n  generate:\n", "electronics.mates[0].interface"},
+		{"  generate:\n", "  mates:\n  - {id: MATE-X, a: {board: BRD-NONE, connector: J1}, b: {board: BRD-NODE, connector: J1}}\n  generate:\n", "electronics.mates[0].a.board"},
+		{"  generate:\n", "  mates:\n  - {id: MATE-X, a: {board: BRD-NODE, connector: J1}, b: {board: BRD-NONE, connector: J1}}\n  generate:\n", "electronics.mates[0].b.board"},
 	}
 	for _, p := range probes {
 		diags := electronicsFindings(t, electronicsEdit(p.old, p.new))
@@ -189,7 +198,7 @@ func TestParametricRailRequirement(t *testing.T) {
 // TRLC-LINKS: REQ-EMG-317, REQ-EMG-318
 func TestPartsAreCompleteAndUnique(t *testing.T) {
 	diags := electronicsFindings(t,
-		electronicsEdit("    lifecycle: nrnd\n    exportClass: EAR99\n", "    lifecycle: nrnd\n"),
+		electronicsEdit("    lifecycle: nrnd\n    alternates:\n    - {mpn: EEPROM-I2C-02B, manufacturer: Other Memories}\n    exportClass: EAR99\n", "    lifecycle: nrnd\n"),
 		electronicsEdit("address: 0x50", "address: 0x48"))
 	if !hasFinding(diags, finding{codePartIncomplete, "electronics.parts[2]", "exportClass"}) {
 		t.Errorf("no part_incomplete:\n%s", diagLines(diags))

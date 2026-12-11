@@ -19,11 +19,16 @@ import (
 	"github.com/labeth/engineering-model-go/internal/validate"
 )
 
-// IsHardwareItem reports whether a code item is a KiCad sheet or symbol.
-// TRLC-LINKS: REQ-EMG-320, REQ-EMG-322
+// IsHardwareItem reports whether a code item is a KiCad sheet, symbol or
+// layout rule.
+// TRLC-LINKS: REQ-EMG-320, REQ-EMG-322, REQ-EMG-335
 // ENGMODEL-LINKS: FU-CODEMAP-INFERENCE, FU-ELECTRONICS-CHECKS
 func IsHardwareItem(it CodeItem) bool {
-	return it.Kind == electronics.KindSheet || it.Kind == electronics.KindSymbol
+	switch it.Kind {
+	case electronics.KindSheet, electronics.KindSymbol, electronics.KindRule:
+		return true
+	}
+	return false
 }
 
 // electronicsCodeItems scans the KiCad sources of the bundle: the hardware

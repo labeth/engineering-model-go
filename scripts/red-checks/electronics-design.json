@@ -1,0 +1,218 @@
+[
+ {
+  "file": "internal/electronics/layout.go",
+  "find": "c.report(CodeFootprintMismatch, s.Source, fmt.Sprintf(\"symbol %s has footprint",
+  "replace": "_ = fmt.Sprint(CodeFootprintMismatch, s.Source, fmt.Sprintf(\"symbol %s has footprint",
+  "req": [
+   "REQ-EMG-323"
+  ]
+ },
+ {
+  "file": "internal/electronics/layout.go",
+  "find": "c.report(CodeFootprintMissing, s.Source, fmt.Sprintf(\"symbol %s (%s) has no footprint",
+  "replace": "_ = fmt.Sprint(CodeFootprintMissing, s.Source, fmt.Sprintf(\"symbol %s (%s) has no footprint",
+  "req": [
+   "REQ-EMG-323"
+  ]
+ },
+ {
+  "file": "internal/electronics/layout.go",
+  "find": "c.report(CodePCBNetMismatch,",
+  "replace": "_ = fmt.Sprint(CodePCBNetMismatch,",
+  "req": [
+   "REQ-EMG-323"
+  ]
+ },
+ {
+  "file": "internal/electronics/drc.go",
+  "find": "\t\tif !Waived(v.Waivers, item) {",
+  "replace": "\t\tif Waived(v.Waivers, item) {",
+  "req": [
+   "REQ-EMG-324"
+  ]
+ },
+ {
+  "file": "internal/electronics/drc.go",
+  "find": "\tcase \"error\":\n",
+  "replace": "\tcase \"fatal\":\n",
+  "req": [
+   "REQ-EMG-324"
+  ]
+ },
+ {
+  "file": "internal/electronics/drc.go",
+  "find": "c.report(CodeNetClassDrift, file, fmt.Sprintf(\"the project file of board %q has no net class",
+  "replace": "_ = fmt.Sprint(CodeNetClassDrift, file, fmt.Sprintf(\"the project file of board %q has no net class",
+  "req": [
+   "REQ-EMG-325"
+  ]
+ },
+ {
+  "file": "internal/electronics/drc.go",
+  "find": "c.report(CodeNetClassDrift, file, fmt.Sprintf(\"net class %q of board %q has %s",
+  "replace": "_ = fmt.Sprint(CodeNetClassDrift, file, fmt.Sprintf(\"net class %q of board %q has %s",
+  "req": [
+   "REQ-EMG-325"
+  ]
+ },
+ {
+  "file": "internal/validate/electronics_design.go",
+  "find": "c.add(Diagnostic{Code: codePartEOL,",
+  "replace": "_ = (Diagnostic{Code: codePartEOL,",
+  "req": [
+   "REQ-EMG-326"
+  ]
+ },
+ {
+  "file": "internal/electronics/bom.go",
+  "find": "c.report(CodeBOMIncomplete, file, fmt.Sprintf(\"fitted references",
+  "replace": "_ = fmt.Sprint(CodeBOMIncomplete, file, fmt.Sprintf(\"fitted references",
+  "req": [
+   "REQ-EMG-327"
+  ]
+ },
+ {
+  "file": "internal/electronics/bom.go",
+  "find": "c.report(CodeBOMInconsistent,",
+  "replace": "_ = fmt.Sprint(CodeBOMInconsistent,",
+  "req": [
+   "REQ-EMG-327"
+  ]
+ },
+ {
+  "file": "internal/electronics/bom.go",
+  "find": "c.report(CodeVariantMismatch, file,",
+  "replace": "_ = fmt.Sprint(CodeVariantMismatch, file,",
+  "req": [
+   "REQ-EMG-328"
+  ]
+ },
+ {
+  "file": "internal/validate/electronics_design.go",
+  "find": "c.add(Diagnostic{Code: codeVariantMismatch, Severity: SeverityError, Path: at,",
+  "replace": "_ = (Diagnostic{Code: codeVariantMismatch, Severity: SeverityError, Path: at,",
+  "req": [
+   "REQ-EMG-328"
+  ]
+ },
+ {
+  "file": "internal/electronics/release.go",
+  "find": "c.report(CodeReleaseStale, at, fmt.Sprintf(\"the sources of board",
+  "replace": "_ = fmt.Sprint(CodeReleaseStale, at, fmt.Sprintf(\"the sources of board",
+  "req": [
+   "REQ-EMG-329"
+  ]
+ },
+ {
+  "file": "internal/electronics/release.go",
+  "find": "c.report(CodeReleaseStale, at, fmt.Sprintf(\"outputs of the package",
+  "replace": "_ = fmt.Sprint(CodeReleaseStale, at, fmt.Sprintf(\"outputs of the package",
+  "req": [
+   "REQ-EMG-329"
+  ]
+ },
+ {
+  "file": "internal/electronics/release.go",
+  "find": "c.report(CodeReleaseUnclean,",
+  "replace": "_ = fmt.Sprint(CodeReleaseUnclean,",
+  "req": [
+   "REQ-EMG-329"
+  ]
+ },
+ {
+  "file": "internal/electronics/release_run.go",
+  "find": "m.Sources, err = hashSources(r.root, ReleaseSources(r.scan))",
+  "replace": "m.Sources, err = hashSources(r.root, nil)",
+  "req": [
+   "REQ-EMG-330"
+  ]
+ },
+ {
+  "file": "internal/electronics/release_plan.go",
+  "find": "\"--side\", \"both\", \"--exclude-dnp\", ",
+  "replace": "\"--side\", \"both\", ",
+  "req": [
+   "REQ-EMG-330"
+  ]
+ },
+ {
+  "file": "internal/validate/electronics_power.go",
+  "find": "c.add(Diagnostic{Code: codePowerTreeInvalid,",
+  "replace": "_ = (Diagnostic{Code: codePowerTreeInvalid,",
+  "req": [
+   "REQ-EMG-331"
+  ]
+ },
+ {
+  "file": "internal/validate/electronics_power.go",
+  "find": "c.add(Diagnostic{Code: codeRegulatorDropout,",
+  "replace": "_ = (Diagnostic{Code: codeRegulatorDropout,",
+  "req": [
+   "REQ-EMG-331"
+  ]
+ },
+ {
+  "file": "internal/validate/electronics_power.go",
+  "find": "c.add(Diagnostic{Code: codeRegulatorThermal,",
+  "replace": "_ = (Diagnostic{Code: codeRegulatorThermal,",
+  "req": [
+   "REQ-EMG-331"
+  ]
+ },
+ {
+  "file": "internal/electronics/analysis.go",
+  "find": "c.report(CodePullupMissing,",
+  "replace": "_ = fmt.Sprint(CodePullupMissing,",
+  "req": [
+   "REQ-EMG-332"
+  ]
+ },
+ {
+  "file": "internal/electronics/analysis.go",
+  "find": "c.report(CodeDecouplingMissing,",
+  "replace": "_ = fmt.Sprint(CodeDecouplingMissing,",
+  "req": [
+   "REQ-EMG-332"
+  ]
+ },
+ {
+  "file": "internal/electronics/analysis.go",
+  "find": "c.report(CodeConnectorPinUnmapped,",
+  "replace": "_ = fmt.Sprint(CodeConnectorPinUnmapped,",
+  "req": [
+   "REQ-EMG-332"
+  ]
+ },
+ {
+  "file": "internal/electronics/simulation.go",
+  "find": "\treturn m.Max == nil || v <= *m.Max\n",
+  "replace": "\treturn true\n",
+  "req": [
+   "REQ-EMG-333"
+  ]
+ },
+ {
+  "file": "internal/validate/electronics_design.go",
+  "find": "c.add(Diagnostic{Code: codeMatePinMismatch,",
+  "replace": "_ = (Diagnostic{Code: codeMatePinMismatch,",
+  "req": [
+   "REQ-EMG-334"
+  ]
+ },
+ {
+  "file": "internal/validate/electronics_design.go",
+  "find": "c.add(Diagnostic{Code: codeConstraintUnreasoned,",
+  "replace": "_ = (Diagnostic{Code: codeConstraintUnreasoned,",
+  "req": [
+   "REQ-EMG-335"
+  ]
+ },
+ {
+  "file": "internal/electronics/rules_trace.go",
+  "find": "strings.CutPrefix(strings.TrimSpace(sc.Text()), \"(rule \\\"\")",
+  "replace": "strings.CutPrefix(strings.TrimSpace(sc.Text()), \"(rules \\\"\")",
+  "req": [
+   "REQ-EMG-335"
+  ]
+ }
+]

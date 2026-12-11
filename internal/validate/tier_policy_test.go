@@ -269,7 +269,7 @@ var notCodeLiterals = map[string]bool{
 	"process.applicability": true, "method.bindings": true,
 	"process.flow": true, "process.step": true, "process.criteria": true, "process.clauses": true, "process.coverage": true,
 	"electronics.boards": true, "electronics.blocks": true, "electronics.ports": true, "electronics.rails": true,
-	"electronics.constraints": true, "electronics.parts": true, "electronics.verifications": true,
+	"electronics.constraints": true, "electronics.parts": true, "electronics.verifications": true, "electronics.mates": true,
 }
 
 // documentFileName matches a literal of the code form that is a model or schema

@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/w/node.kicad_sch</source>
-    <date>2026-12-11T10:18:27</date>
+    <source>/w/hardware/node.kicad_sch</source>
+    <date>2026-12-11T15:10:25</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
-        <title/>
+        <title>Sensor node</title>
         <company/>
-        <rev/>
+        <rev>A</rev>
         <date/>
         <source>node.kicad_sch</source>
         <comment number="1" value=""/>
@@ -62,9 +62,10 @@
   <components>
     <comp ref="D1">
       <value>TVS</value>
+      <footprint>Diode_SMD:D_SOD-323</footprint>
       <fields>
         <field name="EM_REQ">REQ-NODE-003</field>
-        <field name="Footprint"/>
+        <field name="Footprint">Diode_SMD:D_SOD-323</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -85,11 +86,12 @@
     </comp>
     <comp ref="J1">
       <value>Host</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical</footprint>
       <fields>
         <field name="EM_IF">HWIF-HOST-I2C</field>
         <field name="MPN">CONN-4P-254</field>
         <field name="Manufacturer">Example Connectors</field>
-        <field name="Footprint"/>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -114,8 +116,9 @@
     </comp>
     <comp ref="C1">
       <value>10u</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Footprint"/>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -134,13 +137,37 @@
         </unit>
       </units>
     </comp>
+    <comp ref="C3">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="fixture" part="C" description=""/>
+      <property name="Sheetname" value="power"/>
+      <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="EM_BLOCK" value="BLK-POWER"/>
+      <sheetpath names="/power/" tstamps="/59f3b25b-b2bd-5c0e-8aec-7570f6bf0414/"/>
+      <tstamps>0c2b161b-31a5-4f81-bca7-9692e48baace</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
     <comp ref="U1">
       <value>LDO 3.3 V</value>
+      <footprint>Package_TO_SOT_SMD:SOT-223-3_TabPin2</footprint>
       <fields>
         <field name="EM_PART">PART-REG</field>
         <field name="MPN">LDO-3V3-EX</field>
         <field name="Manufacturer">Example Semiconductors</field>
-        <field name="Footprint"/>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-223-3_TabPin2</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -163,10 +190,34 @@
         </unit>
       </units>
     </comp>
+    <comp ref="C2">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="fixture" part="C" description=""/>
+      <property name="Sheetname" value="sensor"/>
+      <property name="Sheetfile" value="sensor.kicad_sch"/>
+      <property name="EM_BLOCK" value="BLK-SENSOR"/>
+      <sheetpath names="/sensor/" tstamps="/e186fba0-24bd-54aa-af42-42371f21e867/"/>
+      <tstamps>e45d9e53-f3bf-4cea-b667-3e5254b99267</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
     <comp ref="R1">
       <value>4k7</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <fields>
-        <field name="Footprint"/>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -187,8 +238,9 @@
     </comp>
     <comp ref="R2">
       <value>4k7</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <fields>
-        <field name="Footprint"/>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -209,12 +261,13 @@
     </comp>
     <comp ref="U2">
       <value>Temperature sensor</value>
+      <footprint>Package_SON:WSON-6_1.5x1.5mm_P0.5mm</footprint>
       <fields>
         <field name="EM_PART">PART-TEMP</field>
         <field name="EM_IF">HWIF-HOST-I2C</field>
         <field name="MPN">TEMP-I2C-01</field>
         <field name="Manufacturer">Example Semiconductors</field>
-        <field name="Footprint"/>
+        <field name="Footprint">Package_SON:WSON-6_1.5x1.5mm_P0.5mm</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -241,12 +294,13 @@
     </comp>
     <comp ref="U3">
       <value>EEPROM</value>
+      <footprint>Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</footprint>
       <fields>
         <field name="EM_PART">PART-EEPROM</field>
         <field name="EM_IF">HWIF-HOST-I2C</field>
         <field name="MPN">EEPROM-I2C-02</field>
         <field name="Manufacturer">Example Memories</field>
-        <field name="Footprint"/>
+        <field name="Footprint">Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -361,6 +415,7 @@
   <nets>
     <net code="1" name="+3V3" class="Default">
       <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="C2" pin="1" pintype="passive"/>
       <node ref="R1" pin="1" pintype="passive"/>
       <node ref="R2" pin="1" pintype="passive"/>
       <node ref="U1" pin="3" pinfunction="VOUT_3" pintype="power_out"/>
@@ -368,11 +423,14 @@
       <node ref="U3" pin="1" pinfunction="VDD_1" pintype="power_in"/>
     </net>
     <net code="2" name="+5V" class="Default">
+      <node ref="C3" pin="1" pintype="passive"/>
       <node ref="J1" pin="1" pinfunction="VBUS_1" pintype="power_out"/>
       <node ref="U1" pin="1" pinfunction="VIN_1" pintype="power_in"/>
     </net>
     <net code="3" name="GND" class="Default">
       <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
       <node ref="D1" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="J1" pin="2" pinfunction="GND_2" pintype="power_out"/>
       <node ref="U1" pin="2" pinfunction="GND_2" pintype="power_in"/>

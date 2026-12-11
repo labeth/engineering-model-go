@@ -1,0 +1,19 @@
+{
+  "requirement": "REQ-EMG-325",
+  "checks": [
+    {
+      "file": "internal/electronics/drc.go",
+      "find": "c.report(CodeNetClassDrift, file, fmt.Sprintf(\"net class %q of board %q has %s",
+      "replace": "_ = fmt.Sprint(CodeNetClassDrift, file, fmt.Sprintf(\"net class %q of board %q has %s",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/validate", "./cmd/engkicad", "-run", "TestBoard|TestFootprint|TestDRC|TestProject|TestBOM|TestNormalized|TestNetlist|TestSimulation|TestConstraint|TestRelease|TestPower|TestPartLifecycle|TestElectronics|TestPartsAre|TestRun"],
+      "expected": { "verdict": "RED", "assertion": "TestProjectNetClassesAreTheModel" }
+    },
+    {
+      "file": "internal/electronics/drc.go",
+      "find": "c.report(CodeNetClassDrift, file, fmt.Sprintf(\"the project file of board %q has no net class",
+      "replace": "_ = fmt.Sprint(CodeNetClassDrift, file, fmt.Sprintf(\"the project file of board %q has no net class",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestNetlistAnalyses|TestProjectNetClasses"],
+      "expected": { "verdict": "RED", "assertion": "TestProjectNetClassesAreTheModel" }
+    }
+  ]
+}

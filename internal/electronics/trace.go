@@ -2,7 +2,6 @@
 package electronics
 
 import (
-	"encoding/json"
 	"path/filepath"
 	"sort"
 	"strings"
@@ -15,6 +14,7 @@ import (
 const (
 	KindSheet  = "kicad_sheet"
 	KindSymbol = "kicad_symbol"
+	KindRule   = "kicad_rule"
 )
 
 // TraceItem is a piece of the board the trace counts like a code item: the
@@ -30,7 +30,7 @@ type TraceItem struct {
 }
 
 // TraceItems are the hardware trace items of a scan.
-// TRLC-LINKS: REQ-EMG-320, REQ-EMG-322
+// TRLC-LINKS: REQ-EMG-320, REQ-EMG-322, REQ-EMG-335
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, FU-ALLOCATION-TRACE
 func TraceItems(b model.Bundle, r Result) []TraceItem {
 	allocated := allocations(b)
@@ -41,7 +41,7 @@ func TraceItems(b model.Bundle, r Result) []TraceItem {
 		out = append(out, sheetItems(board, allocated)...)
 		out = append(out, symbolItems(board, connectors, known)...)
 	}
-	return out
+	return append(out, ruleItems(b, known)...)
 }
 
 // validKinds is the set of the IDs a link of a trace item may name.
@@ -194,7 +194,7 @@ func Verifications(b model.Bundle, r Result) []Verification {
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
 func verificationMethod(kind string) string {
 	switch kind {
-	case "erc", "drc", "netlist", "simulation":
+	case "erc", "drc", "netlist", "simulation", "release":
 		return "analysis"
 	}
 	return ""
@@ -206,10 +206,14 @@ func verificationMethod(kind string) string {
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
 func decidedStatus(root string, v model.ElectronicsVerification, r Result) string {
 	switch v.Kind {
-	case "erc", "drc":
-		return reportStatus(root, v.Evidence)
-	case "netlist":
+	case model.VerificationERC, model.VerificationDRC:
+		return reportStatus(root, v)
+	case model.VerificationNetlist:
 		return netlistStatus(v, r)
+	case model.VerificationRelease:
+		return releaseStatus(v, r)
+	case model.VerificationSimulation:
+		return simulationStatus(root, v)
 	}
 	return ""
 }
@@ -220,7 +224,7 @@ func decidedStatus(root string, v model.ElectronicsVerification, r Result) strin
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
 func netlistStatus(v model.ElectronicsVerification, r Result) string {
 	for _, board := range r.Boards {
-		if board.Board.ID != strings.TrimSpace(v.Board) && !(v.Board == "" && len(r.Boards) == 1) {
+		if !boardOfVerification(v, board, r) {
 			continue
 		}
 		switch {
@@ -234,43 +238,52 @@ func netlistStatus(v model.ElectronicsVerification, r Result) string {
 	return "not-run"
 }
 
-// kicadReport is the part of a kicad-cli ERC or DRC JSON report the result
-// needs: the violations of each sheet (ERC) or of the board (DRC).
-type kicadReport struct {
-	Sheets []struct {
-		Violations []kicadViolation `json:"violations"`
-	} `json:"sheets"`
-	Violations  []kicadViolation `json:"violations"`
-	Unconnected []kicadViolation `json:"unconnected_items"`
-	Parity      []kicadViolation `json:"schematic_parity"`
-}
-
-// kicadViolation is one violation of a report.
-type kicadViolation struct {
-	Severity string `json:"severity"`
-}
-
-// reportStatus is pass for a kicad-cli report without a violation of
-// severity error, fail with one and not-run without a readable report.
-// TRLC-LINKS: REQ-EMG-320
+// reportStatus is pass for a kicad-cli report of a verification without
+// a violation of severity error that its waivers do not accept, fail with
+// one and not-run without a readable report.
+// TRLC-LINKS: REQ-EMG-320, REQ-EMG-324
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
-func reportStatus(root, evidence string) string {
-	if strings.TrimSpace(evidence) == "" {
+func reportStatus(root string, v model.ElectronicsVerification) string {
+	if strings.TrimSpace(v.Evidence) == "" {
 		return "not-run"
 	}
-	data, err := kicad.ReadBounded(root, filepath.Join(root, filepath.FromSlash(evidence)))
-	var rep kicadReport
-	if err != nil || json.Unmarshal(data, &rep) != nil {
+	rep, err := kicad.ReadReport(root, filepath.Join(root, filepath.FromSlash(v.Evidence)))
+	if err != nil {
 		return "not-run"
 	}
-	all := append(append(append([]kicadViolation(nil), rep.Violations...), rep.Unconnected...), rep.Parity...)
-	for _, s := range rep.Sheets {
-		all = append(all, s.Violations...)
-	}
-	for _, v := range all {
-		if v.Severity == "error" {
+	for _, item := range rep.All() {
+		if item.Severity == "error" && !Waived(v.Waivers, item) {
 			return "fail"
 		}
 	}
 	return "pass"
+}
+
+// boardOfVerification reports whether a verification is of a board: its
+// board, or the only board when it names none.
+// TRLC-LINKS: REQ-EMG-320
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func boardOfVerification(v model.ElectronicsVerification, board BoardScan, r Result) bool {
+	id := strings.TrimSpace(v.Board)
+	return board.Board.ID == id || id == "" && len(r.Boards) == 1
+}
+
+// releaseStatus is pass when the board of a release verification is
+// released and its package checks found no error, fail when they found
+// one and not-run when the board is not released.
+// TRLC-LINKS: REQ-EMG-329
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func releaseStatus(v model.ElectronicsVerification, r Result) string {
+	for _, board := range r.Boards {
+		switch {
+		case !boardOfVerification(v, board, r):
+			continue
+		case !board.Board.Released():
+			return "not-run"
+		case board.Release.Errors > 0 || board.Release.Manifest == nil:
+			return "fail"
+		}
+		return "pass"
+	}
+	return "not-run"
 }

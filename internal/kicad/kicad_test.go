@@ -148,7 +148,7 @@ func TestParseNetlistOfTheFixture(t *testing.T) {
 		t.Fatalf("no U2.1 in %+v", pins)
 	}
 	got := fmt.Sprintf("J1.3=%s U2.1=%s/%s/%s refs=%s", net, pins[i].Name, pins[i].Type, pins[i].Net, strings.Join(n.References(), ","))
-	if want := "J1.3=I2C_SDA U2.1=VDD/power_in/+3V3 refs=C1,D1,J1,R1,R2,U1,U2,U3"; got != want {
+	if want := "J1.3=I2C_SDA U2.1=VDD/power_in/+3V3 refs=C1,C2,C3,D1,J1,R1,R2,U1,U2,U3"; got != want {
 		t.Errorf("netlist = %s\nwant      %s", got, want)
 	}
 	if _, err := ParseNetlist([]byte("<export><nets>")); err == nil {

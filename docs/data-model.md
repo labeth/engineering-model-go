@@ -647,10 +647,11 @@ One projected view of the model. View IDs are free-form.
 | Block | `electronics: electronics.blocks[]` | BLK-… *required* | `board` → Board (checked)<br>`realizes` → Functional unit, Hardware item (checked)<br>`requirements` → Requirement (checked) |
 | Board | `electronics: electronics.boards[]` | BRD-… *required* | `hardwareItem` → Hardware item (checked) |
 | Layout constraint | `electronics: electronics.constraints[]` | CON-… *required* | `netClass` → Net class (checked)<br>`reasons` → Requirement, Decision (checked) |
+| Board mate | `electronics: electronics.mates[]` | MATE-… *required* | `interface` → Hardware interface (checked)<br>`a.board` → Board (checked)<br>`b.board` → Board (checked) |
 | Net class | `electronics: electronics.netClasses[]` | NC-… *required* | - |
-| Part | `electronics: electronics.parts[]` | PART-… *required* | `i2c.interface` → Hardware interface (checked) |
-| Port | `electronics: electronics.ports[]` | PORT-… *required* | `interface` → Hardware interface (checked) |
-| Rail | `electronics: electronics.rails[]` | RAIL-… *required* | `source` → Block (checked)<br>`loads.block` → Block (checked) |
+| Part | `electronics: electronics.parts[]` | PART-… *required* | `i2c.interface` → Hardware interface (checked)<br>`lifecycleDecision` → Decision (checked) |
+| Port | `electronics: electronics.ports[]` | PORT-… *required* | `interface` → Hardware interface (checked)<br>`board` → Board (checked) |
+| Rail | `electronics: electronics.rails[]` | RAIL-… *required* | `source` → Block (checked)<br>`loads.block` → Block (checked)<br>`board` → Board (checked)<br>`supply.from` → Rail (checked)<br>`supply.part` → Part (checked) |
 | Electronics verification | `electronics: electronics.verifications[]` | VER-… *required* | `requirements` → Requirement (checked)<br>`board` → Board (checked) |
 
 ### Block
@@ -659,11 +660,15 @@ A functional block: one hierarchical sheet, by its sheet path of sheet names fro
 
 ### Board
 
-A printed circuit board: its root schematic sheet and the XML netlist kicad-cli exports from it (kicad-cli sch export netlist --format kicadxml), the only source of nets. Without a netlist the net checks do not run (electronics.netlist_missing). groundNets count as ground for the power pin check (default GND).
+A printed circuit board: its root schematic sheet and the XML netlist kicad-cli exports from it (kicad-cli sch export netlist --format kicadxml), the only source of nets. Without a netlist the net checks do not run (electronics.netlist_missing). groundNets count as ground for the power pin check (default GND). The design package fields (ADR-EMG-323): revision (the title block rev of the schematic and the board file), pcb (the .kicad_pcb), project (the .kicad_pro with the net classes; default the schematic's), rules (the generated .kicad_dru of this board, next to the project), bom (the kicad-cli BOM export per variant, {variant} in the path), ambientC (the ambient temperature of the thermal estimate, default 25), the assembly variants and the release package.
 
 ### Layout constraint
 
-A layout rule on a net class, with the requirements or decisions it exists for. engkicad rules writes it to the .kicad_dru file of generate.kicadRules as a rule on A.NetName matching the class pattern; bound defaults to min (max for length, skew and via_count). The units are those KiCad 10 rules accept: mm, mil, in, and ps for a length or skew in time; via_count takes none (electronics.constraint_invalid).
+A layout rule on a net class, with the requirements or decisions it exists for (a constraint without one is electronics.constraint_unreasoned). engkicad rules writes it to the .kicad_dru file of generate.kicadRules as a rule on A.NetName matching the class pattern; bound defaults to min (max for length, skew and via_count). The units are those KiCad 10 rules accept: mm, mil, in, and ps for a length or skew in time; via_count takes none (electronics.constraint_invalid).
+
+### Board mate
+
+Joins a connector of one board to a connector of another: pin a of one carries what the mated pin b of the other carries, by pinMap or pin for pin (electronics.mate_pin_mismatch).
 
 ### Net class
 
@@ -671,7 +676,7 @@ A class of nets by a KiCad wildcard pattern over net names (* and ?) and its vol
 
 ### Part
 
-A part that matters: its identity (mpn, manufacturer), life cycle, export class, rated supply voltage per pin name and I2C address. The four identity fields are asked by electronics.part_incomplete, so a part can be listed before they are known.
+A part that matters: its identity (mpn, manufacturer), life cycle, export class, rated supply voltage per pin name and I2C address. The four identity fields are asked by electronics.part_incomplete, so a part can be listed before they are known. The design package fields (ADR-EMG-323): footprint (the KiCad footprint library ID the symbols and the board use), value, alternates (second sources), lifecycleDecision (the accepted decision that keeps an eol or obsolete part, electronics.part_eol), thermal (thetaJA and maxTjC of the thermal estimate) and regulator (dropoutV and quiescentA of a regulator).
 
 ### Port
 
@@ -679,8 +684,8 @@ Places a signal of a hardware interface on a connector pin: the connector refere
 
 ### Rail
 
-A power rail: its net, nominal voltage and tolerance, the current it delivers and its loads. The loads times 1 + marginPct/100 (default 20) must not exceed maxCurrentA (electronics.rail_overloaded); every power input pin must sit on a rail or ground net (electronics.power_pin_unrailed).
+A power rail: its net, nominal voltage and tolerance, the current it delivers and its loads. The loads times 1 + marginPct/100 (default 20) must not exceed maxCurrentA (electronics.rail_overloaded); every power input pin must sit on a rail or ground net (electronics.power_pin_unrailed). supply names the regulator that makes the rail from the rail from; the power tree adds its input current to that rail (ADR-EMG-327), and the dropout and thermal checks read its part. board limits the rail to one board.
 
 ### Electronics verification
 
-A verification of a board: kind erc or drc (the evidence is the kicad-cli JSON report; passed without a violation of severity error), netlist (passed when the KiCad checks of the board report no error), simulation, test or inspection (the evidence is a result file of the usual formats). It verifies its requirements like a test does.
+A verification of a board: kind erc or drc (the evidence is the kicad-cli JSON report; passed without a violation of severity error), netlist (passed when the KiCad checks of the board report no error), simulation, test or inspection (the evidence is a result file of the usual formats). It verifies its requirements like a test does. Kind release is the design package of its board: passed when the release checks report no error (ADR-EMG-324). A simulation with a measure reads the .meas value of that name from its ngspice output and passes within min..max. waivers accept ERC or DRC violations of a type for a reason.

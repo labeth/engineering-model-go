@@ -402,6 +402,14 @@ var systemRefs = []refSpec{
 	eref(kPART+".i2c.interface", kHWIF),
 	eref("electronics:electronics.verifications[].requirements", kREQ),
 	eref("electronics:electronics.verifications[].board", kBRD),
+	eref("electronics:electronics.ports[].board", kBRD),
+	eref(kRAIL+".board", kBRD),
+	eref(kRAIL+".supply.from", kRAIL),
+	eref(kRAIL+".supply.part", kPART),
+	eref(kPART+".lifecycleDecision", kDEC),
+	eref("electronics:electronics.mates[].interface", kHWIF),
+	eref("electronics:electronics.mates[].a.board", kBRD),
+	eref("electronics:electronics.mates[].b.board", kBRD),
 }
 
 // notReferences lists the schema fields that hold a string equal to some

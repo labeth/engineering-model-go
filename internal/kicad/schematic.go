@@ -10,7 +10,9 @@ package kicad
 // netlist (netlist.go).
 
 import (
+	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"sort"
@@ -67,14 +69,17 @@ type Symbol struct {
 	// OnBoard is false for a symbol marked (on_board no), which the netlist
 	// leaves out.
 	OnBoard bool
+	// DNP is true for a symbol the default variant does not fit (dnp yes).
+	DNP bool
 }
 
-// Schematic is the hierarchy of a board: its sheets in visit order and its
-// symbols by reference.
+// Schematic is the hierarchy of a board: its sheets in visit order, its
+// symbols by reference and the revision of the root sheet's title block.
 type Schematic struct {
-	Root    string
-	Sheets  []Sheet
-	Symbols []Symbol
+	Root     string
+	Sheets   []Sheet
+	Symbols  []Symbol
+	Revision string
 }
 
 // Problem is a file the reader could not read, or a structure it skipped.
@@ -87,6 +92,7 @@ type Problem struct {
 // in, the sheets and symbols read so far and the problems.
 type reader struct {
 	tree     string
+	revision string
 	files    int
 	sheets   []Sheet
 	symbols  map[string]*Symbol
@@ -112,7 +118,7 @@ func ReadSchematic(tree, root string) (Schematic, []Problem) {
 	r := &reader{tree: tree, symbols: map[string]*Symbol{}}
 	rel := r.rel(root)
 	r.visit(sheetVisit{sheet: Sheet{Path: "/", File: rel, Properties: map[string]string{}, Source: rel + ":1"}, abs: root, chain: map[string]bool{}})
-	out := Schematic{Root: rel, Sheets: r.sheets}
+	out := Schematic{Root: rel, Sheets: r.sheets, Revision: r.revision}
 	for _, ref := range r.order {
 		out.Symbols = append(out.Symbols, *r.symbols[ref])
 	}
@@ -147,6 +153,7 @@ func (r *reader) visit(v sheetVisit) {
 	}
 	if v.sheet.UUIDPath == "" {
 		v.sheet.UUIDPath = "/" + doc.Value("uuid")
+		r.revision = doc.First("title_block").Value("rev")
 	}
 	r.sheets = append(r.sheets, v.sheet)
 	pins := libraryPins(doc)
@@ -245,7 +252,7 @@ func (r *reader) addSymbol(sheet Sheet, s *Expr, lib map[string]libSymbol) {
 	r.symbols[ref] = &Symbol{
 		Reference: ref, Value: props["Value"], LibID: s.Value("lib_id"), Sheet: sheet.Path, Properties: props,
 		Pins: ls.unitPins(unit), Source: fmt.Sprintf("%s:%d", sheet.File, s.Line),
-		Power: ls.power || strings.HasPrefix(ref, "#"), OnBoard: s.Value("on_board") != "no",
+		Power: ls.power || strings.HasPrefix(ref, "#"), OnBoard: s.Value("on_board") != "no", DNP: s.Value("dnp") == "yes",
 	}
 	r.order = append(r.order, ref)
 }
@@ -422,6 +429,30 @@ func noSymlinkedDir(tree, rel string) bool {
 		}
 		dir = filepath.Join(dir, part)
 		if info, err := os.Lstat(dir); err != nil || info.Mode()&os.ModeSymlink != 0 {
+			return false
+		}
+	}
+	return true
+}
+
+// InsideOrNew reports whether abs lies inside tree with no symlinked
+// folder on the way, where the folders from the first missing one on are
+// yet to be made.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
+func InsideOrNew(tree, abs string) bool {
+	rel, err := filepath.Rel(tree, abs)
+	if err != nil || !filepath.IsLocal(rel) {
+		return false
+	}
+	dir := tree
+	for _, part := range strings.Split(filepath.ToSlash(filepath.Dir(rel)), "/") {
+		dir = filepath.Join(dir, part)
+		info, err := os.Lstat(dir)
+		if errors.Is(err, fs.ErrNotExist) {
+			return true
+		}
+		if err != nil || info.Mode()&os.ModeSymlink != 0 {
 			return false
 		}
 	}

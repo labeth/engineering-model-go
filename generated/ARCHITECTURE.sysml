@@ -674,6 +674,36 @@ package 'engineering-model-go' {
     attribute 'ADR-EMG-310';
 
     @EngineeringElement {
+        sourceId = "ADR-EMG-323";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-323';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-324";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-324';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-325";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-325';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-326";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-326';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-327";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-327';
+
+    @EngineeringElement {
         sourceId = "AV-COMPOSED-MODEL-CONTENT";
         conceptKind = "engineering_extension";
     }
@@ -1160,7 +1190,7 @@ package 'engineering-model-go' {
         conceptKind = "concern_usage";
     }
     concern 'CONCERN-3729090B431FBA25' : EngineeringConcern {
-        attribute 'narrative' : 'String' = "Reads the electronics document, the .kicad_sch files and the XML netlist, reports through engkicad check, the model validation and the trace, and writes the .kicad_dru and Rust constants that engkicad rules and rust generate.";
+        attribute 'narrative' : 'String' = "Reads the electronics document, the .kicad_sch files, the XML netlist, the .kicad_pcb, the .kicad_pro, the DRC report and the BOM exports, reports through engkicad check, the model validation and the trace, writes the .kicad_dru and the generated constants, the normalized BOM (engkicad bom) and the design package with its manifest (engkicad release).";
     }
 
     @EngineeringElement {
@@ -1904,7 +1934,7 @@ package 'engineering-model-go' {
         conceptKind = "concern_usage";
     }
     concern 'CONCERN-F658BD7AF5B1F68A' : EngineeringConcern {
-        attribute 'narrative' : 'String' = "Runs locally and in CI as a Go library and the engkicad CLI; it never runs KiCad, which a project runs to export the netlist and the ERC and DRC reports.";
+        attribute 'narrative' : 'String' = "Runs locally and in CI as a Go library and the engkicad CLI. The checks never run KiCad, which a project runs to export the netlist, the ERC and DRC reports and the BOMs; only engkicad release runs kicad-cli (or a wrapper that starts it in a container), with no shell, in the model folder.";
     }
 
     @EngineeringElement {
@@ -2382,6 +2412,12 @@ package 'engineering-model-go' {
     attribute 'DEC-HEALTH-ELECTRONICS-2026-12-11';
 
     @EngineeringElement {
+        sourceId = "DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11';
+
+    @EngineeringElement {
         sourceId = "DEC-HEALTH-HUMAN-REVIEW-2026-11-27";
         conceptKind = "engineering_extension";
     }
@@ -2800,12 +2836,6 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-0B3B1871E227CA9B";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-0B3B1871E227CA9B';
-
-    @EngineeringElement {
         sourceId = "EVIDENCE-139EC30ED19D5D0E";
         conceptKind = "engineering_extension";
     }
@@ -2818,46 +2848,28 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-1F759AEA9CF11C3A';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-24B110F0F1407280";
+        sourceId = "EVIDENCE-34FC0BE7ECC321B3";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-24B110F0F1407280';
+    attribute 'EVIDENCE-34FC0BE7ECC321B3';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-2666F376583A4B3E";
+        sourceId = "EVIDENCE-447C9F25879C65D0";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-2666F376583A4B3E';
+    attribute 'EVIDENCE-447C9F25879C65D0';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-2CA38F4BA2BE7939";
+        sourceId = "EVIDENCE-4824728E966855C5";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-2CA38F4BA2BE7939';
+    attribute 'EVIDENCE-4824728E966855C5';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-38830490F81A29B6";
+        sourceId = "EVIDENCE-4E47A96BB767E27B";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-38830490F81A29B6';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-388CEC0672A495B5";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-388CEC0672A495B5';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-40CB4476DBB1B45C";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-40CB4476DBB1B45C';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-48652A19A80E078D";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-48652A19A80E078D';
+    attribute 'EVIDENCE-4E47A96BB767E27B';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-50D15D4C9AB1DB2D";
@@ -2866,28 +2878,28 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-50D15D4C9AB1DB2D';
 
     @EngineeringElement {
+        sourceId = "EVIDENCE-55BB6E7A21558DCD";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-55BB6E7A21558DCD';
+
+    @EngineeringElement {
         sourceId = "EVIDENCE-5737A7EFE782046F";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-5737A7EFE782046F';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-58A3ABD4EFC8F5CB";
+        sourceId = "EVIDENCE-5CE0D00E985D3202";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-58A3ABD4EFC8F5CB';
+    attribute 'EVIDENCE-5CE0D00E985D3202';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-5D8128418A1FC41F";
+        sourceId = "EVIDENCE-64FF98A61F044E06";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-5D8128418A1FC41F';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-5DC0703617E8EFF9";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-5DC0703617E8EFF9';
+    attribute 'EVIDENCE-64FF98A61F044E06';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-6928AC0C3411FE08";
@@ -2896,28 +2908,58 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-6928AC0C3411FE08';
 
     @EngineeringElement {
+        sourceId = "EVIDENCE-694B1385D3E7FE23";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-694B1385D3E7FE23';
+
+    @EngineeringElement {
         sourceId = "EVIDENCE-73A27A3950E0B1C9";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-73A27A3950E0B1C9';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-7E7FE3F0ADE2BE59";
+        sourceId = "EVIDENCE-78FF9CD6F34CCD9E";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-7E7FE3F0ADE2BE59';
+    attribute 'EVIDENCE-78FF9CD6F34CCD9E';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-859D482F6417E2B3";
+        sourceId = "EVIDENCE-7B482D7C275A9D79";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-859D482F6417E2B3';
+    attribute 'EVIDENCE-7B482D7C275A9D79';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-8877CF93422ABC5D";
+        sourceId = "EVIDENCE-7D8025853376C24E";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-8877CF93422ABC5D';
+    attribute 'EVIDENCE-7D8025853376C24E';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-89B612B67AD665D4";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-89B612B67AD665D4';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-8F2603B2C6F701E1";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-8F2603B2C6F701E1';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-903B634FC6449D23";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-903B634FC6449D23';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-909C1CA5E7B03DA1";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-909C1CA5E7B03DA1';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-95186CA263D4A74D";
@@ -2926,22 +2968,16 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-95186CA263D4A74D';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-9FFCADF6BA8CB517";
+        sourceId = "EVIDENCE-99D519988850C07D";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-9FFCADF6BA8CB517';
+    attribute 'EVIDENCE-99D519988850C07D';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-A3522BC2558E4F86";
+        sourceId = "EVIDENCE-A23D74934E6C7938";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-A3522BC2558E4F86';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-AE327FE12E0EFEF1";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-AE327FE12E0EFEF1';
+    attribute 'EVIDENCE-A23D74934E6C7938';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-AEE1518D11D9852C";
@@ -2950,34 +2986,22 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-AEE1518D11D9852C';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-B02149E12A4F4CB4";
+        sourceId = "EVIDENCE-AF21EFDC1F4CAC1B";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-B02149E12A4F4CB4';
+    attribute 'EVIDENCE-AF21EFDC1F4CAC1B';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-B977C396D587C5C2";
+        sourceId = "EVIDENCE-B22C26CB33B3B7A6";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-B977C396D587C5C2';
+    attribute 'EVIDENCE-B22C26CB33B3B7A6';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-C56B8234DBDEE499";
+        sourceId = "EVIDENCE-BDA05E4A41CE5987";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-C56B8234DBDEE499';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-CAA2B1B5E384355D";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-CAA2B1B5E384355D';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-CDA1C024B8D3D276";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-CDA1C024B8D3D276';
+    attribute 'EVIDENCE-BDA05E4A41CE5987';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-D1A0C0EF613B1206";
@@ -2992,10 +3016,22 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-D5906DEC190EAB1E';
 
     @EngineeringElement {
+        sourceId = "EVIDENCE-E16383C73E8E6C0D";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-E16383C73E8E6C0D';
+
+    @EngineeringElement {
         sourceId = "EVIDENCE-E4E9DF285AEBDD56";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-E4E9DF285AEBDD56';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-EA423B68DD8C9CD2";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-EA423B68DD8C9CD2';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-EF5710F27BBD8EC7";
@@ -3004,16 +3040,22 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-EF5710F27BBD8EC7';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-EF93FB3E93BFCBCF";
+        sourceId = "EVIDENCE-F4BC770AC67C0663";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-EF93FB3E93BFCBCF';
+    attribute 'EVIDENCE-F4BC770AC67C0663';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-FEACEF702B8F0028";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-FEACEF702B8F0028';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-FEB0ECD70499E583";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-FEB0ECD70499E583';
 
     @EngineeringElement {
         sourceId = "EVT-ARTIFACT-GENERATED";
@@ -4229,6 +4271,12 @@ package 'engineering-model-go' {
         conceptKind = "engineering_extension";
     }
     attribute 'POAM-HUMAN-REVIEW-ELECTRONICS-2026-12-11';
+
+    @EngineeringElement {
+        sourceId = "POAM-HUMAN-REVIEW-ELECTRONICS-DESIGN-2026-12-11";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'POAM-HUMAN-REVIEW-ELECTRONICS-DESIGN-2026-12-11';
 
     @EngineeringElement {
         sourceId = "POAM-HUMAN-REVIEW-STRATEGY-2026-12-08";
@@ -7066,6 +7114,123 @@ package 'engineering-model-go' {
     requirement def 'REQ-EMG-322' {
         attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall show one trace row for each hardware interface with its hardware and its software and report each interface that only one side implements.";
         attribute 'notes' : 'String' = "ADR-EMG-310. In a model with documents.electronics the trace matrix gains interfaces: per HWIF its ports, the kicad_symbol items whose EM_IF names it or that carry its port, the code with ENGMODEL-LINKS to it or to its softwareInterfaceRef (Rust included), and a status both, hardware-only, software-only or none. architecture.interface_one_sided reports hardware-only and software-only with the tier row WWWEE.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-323";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-323' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall read the board file of each board with a pcb and report each fitted symbol without its footprint, each footprint without a symbol that is not board-only, each footprint that is not the symbol's or the part's, each pad not on its netlist net and a copper layer count or outline that is not the board's.";
+        attribute 'notes' : 'String' = "ADR-EMG-323. internal/kicad reads the .kicad_pcb with the bounded parser (footprints with reference, library ID, side, position, attributes and pad nets; the copper layers; the Edge.Cuts outline; the title block). Codes electronics.footprint_missing, footprint_extra, footprint_mismatch, pcb_net_mismatch, pcb_stackup_mismatch.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-324";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-324' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall read the kicad-cli DRC JSON report of each board with a board file and report each unrouted connection, violation and schematic parity item that no waiver of the drc verification accepts, at the severity of the tier.";
+        attribute 'notes' : 'String' = "ADR-EMG-323. The drc verification evidence is read with kicad.ReadReport; violations map to electronics.drc_violation, unconnected_items to drc_unrouted, schematic_parity to drc_parity (tier row WWWEE), KiCad warnings to drc_warning; a waiver matches the type and an optional substring and needs a reason. A board file without a DRC report is drc_report_missing. The drc verification status is pass only without an unwaived error.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-325";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-325' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall read the project file of each board with a board file and report each net class of an NC record that it lacks or assigns other nets, each project class no NC record names, each class default below a constraint and generated rules that KiCad does not read.";
+        attribute 'notes' : 'String' = "ADR-EMG-323. kicad.ReadProject reads net_settings.classes and netclass_patterns; the class name is the NC ID. electronics.netclass_drift; a board.rules that is not <project>.kicad_dru is electronics.generated_stale; board.rules is also generated.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-326";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-326' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall report each part with an end-of-life life cycle and no accepted decision that keeps it, and each part of a model with a board file without a footprint or value.";
+        attribute 'notes' : 'String' = "ADR-EMG-323. A part gains footprint, value, lifecycle active/nrnd/eol/obsolete/unknown, lifecycleDecision, alternates (mpn, manufacturer), thermal and regulator data. electronics.part_eol (tier row WWWEE); electronics.part_incomplete gains footprint and value when a board has a pcb.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-327";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-327' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall read the kicad-cli BOM export of each variant of a board and report each fitted reference without an MPN or a manufacturer and each MPN with several values or footprints, and write the normalized BOM of each variant.";
+        attribute 'notes' : 'String' = "ADR-EMG-325. board.bom is a path with {variant}; kicad.ReadBOM takes the columns by header and expands reference ranges. electronics.bom_incomplete and bom_inconsistent (tier row WWWEE). engkicad bom writes engkicad-bom/1 JSON and CSV per variant, sorted and without time stamps.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-328";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-328' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall check the assembly variants of each board against the schematic and their BOM exports and report a variant whose DNP and substituted references are not the export's.";
+        attribute 'notes' : 'String' = "ADR-EMG-323. A board has variants (name, default, dnp, substitutions); one is the default. electronics.variant_mismatch: no or several defaults, a repeated name, a reference the schematic lacks, a DNP reference fitted or missing in the export, a DNP in the export the model fits, a substitution without the part's MPN and footprint.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-329";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-329' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall check the design package of each released board against its manifest and report a missing output, a file or source that differs from its hash, a revision that is not the board's and ERC or DRC that did not pass.";
+        attribute 'notes' : 'String' = "ADR-EMG-324. A board has revision and release (status draft or released, dir, outputs). electronics.revision_mismatch (schematic, board file, manifest), release_incomplete, release_stale (source hashes stand for file times, which git does not keep), release_unclean. A verification of kind release passes when the package checks find no error.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-330";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-330' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall run the kicad-cli exports of a board into its release folder and write a manifest with the sha256 of every file and source, the KiCad version, the revision, the commit and the model elements.";
+        attribute 'notes' : 'String' = "ADR-EMG-324. engkicad release runs kicad-cli with no shell in the model folder (--kicad-cli names a wrapper): schematic PDF, Gerbers, drill, positions and BOM per variant, STEP, fab and assembly drawings, ERC and DRC reports, the normalized BOMs and manifest.json (engkicad-release/1). It empties only a folder that holds a previous package.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-331";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-331' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall report a rail supply that draws from no rail or loops, an LDO whose input is below its output plus its dropout and a regulator whose junction temperature exceeds its maximum.";
+        attribute 'notes' : 'String' = "ADR-EMG-327. A rail has supply (kind ldo or switching, part, from, efficiencyPct); the demand of a rail is its loads plus the input currents of the rails it feeds, recursively. electronics.power_tree_invalid; regulator_dropout and regulator_thermal (tier row WWEEE); Tj = Ta + P x thetaJA, P = (Vin - Vout) x I + Vin x Iq for an LDO.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-332";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-332' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall report each open-drain net without a pull-up, each IC supply pin without a decoupling capacitor on its sheet and each used connector pin without a port.";
+        attribute 'notes' : 'String' = "ADR-EMG-327. electronics.pullup_missing and decoupling_missing (tier row WWWEE), connector_pin_unmapped (WWWWW). Parts are recognized by reference prefix (R, C, U/IC, J/P/CN) and pins by KiCad electrical type.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-333";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-333' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall decide the result of a simulation verification from the measure of its ngspice output.";
+        attribute 'notes' : 'String' = "ADR-EMG-327. A verification of kind simulation has measure (name, min, max, unit); the engine reads the first 'name = value' line of the evidence; pass within the limits, fail outside them or without the line, not-run without the file.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-334";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-334' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall check the ports and rails of every board of a model and report a board-to-board mate whose pins do not carry the same interface signal on both boards.";
+        attribute 'notes' : 'String' = "ADR-EMG-326. A port and a rail may name their board; a model has mates (id, interface, a and b with board and connector, pinMap). electronics.mate_pin_mismatch; a port without a board on several boards is port_net_mismatch; pull-ups count across boards.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-335";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-335' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall report each layout constraint that names no reason and show each constraint as a hardware trace item at its rule.";
+        attribute 'notes' : 'String' = "ADR-EMG-323. A constraint without reasons loads and is electronics.constraint_unreasoned; each constraint with a rule in a generated rules file is a trace item of kind kicad_rule implementing the requirements among its reasons.";
     }
 
     @EngineeringElement {
