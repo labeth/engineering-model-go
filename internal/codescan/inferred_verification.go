@@ -67,8 +67,12 @@ type VerificationScan struct {
 	CodeRoot     string
 }
 
+// InferVerificationChecks infers the verification checks of the bundle:
+// the linked tests, the result artifacts, the Kani proofs and the
+// verifications of the electronics document, whose evidence files belong
+// to their own check.
 // ENGMODEL-LINKS: FU-CODEMAP-INFERENCE, CTRL-TRACEABILITY-COVERAGE, DEP-LOCAL-WORKSPACE
-// TRLC-LINKS: REQ-EMG-010
+// TRLC-LINKS: REQ-EMG-010, REQ-EMG-320
 func InferVerificationChecks(scan VerificationScan) ([]VerificationCheck, []validate.Diagnostic) {
 	bundle, requirements, inferredCode, codeRootOption := scan.Bundle, scan.Requirements, scan.InferredCode, scan.CodeRoot
 	baseDir := ModelRootDir(bundle)
@@ -90,11 +94,14 @@ func InferVerificationChecks(scan VerificationScan) ([]VerificationCheck, []vali
 		inf.scanTestRoot(root)
 	}
 	artifacts := inf.collectArtifacts(resultRoots)
+	owned := electronicsEvidence(bundle)
 	for _, a := range artifacts {
-		inf.attachArtifact(a)
+		if !owned[a.Path] {
+			inf.attachArtifact(a)
+		}
 	}
 	inf.inferProofs(scan)
-	out := inf.finalChecks()
+	out := append(inf.finalChecks(), electronicsChecks(bundle)...)
 	if len(out) == 0 {
 		inf.diags = append(inf.diags, validate.Diagnostic{
 			Code:     "verification.no_artifacts_found",

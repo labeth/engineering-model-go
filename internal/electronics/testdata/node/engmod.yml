@@ -1,0 +1,26 @@
+schemaVersion: 3
+module:
+  path: models.example/sensor-node-fixture@v0
+  version: v0.1.0
+  modelId: sensor-node-fixture
+  title: Sensor node board fixture
+  introduction: A small generic sensor node board in KiCad, used to test the electronics checks.
+  kind: system
+documents:
+  catalog: [model/catalog.yml]
+  requirements: [model/requirements.yml]
+  architecture: [model/architecture.yml]
+  behavior: [model/behavior.yml]
+  assurance: [model/assurance.yml]
+  compliance: [model/compliance.yml]
+  views: [model/views.yml]
+  decisions: [model/decisions.yml]
+  electronics: [model/electronics.yml]
+dependencies: []
+publications: []
+requirementLinks: strict
+lifecycle:
+  tier: prototype
+  bundles:
+  - foundation
+  tierDecision: DEC-TIER-PROTOTYPE

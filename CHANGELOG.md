@@ -6,6 +6,32 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- **Electronics document (ADR-EMG-310, REQ-EMG-310 to REQ-EMG-322).** `documents.electronics` is a new optional document
+  that models a KiCad design: boards (`BRD-`), blocks that own sheets (`BLK-`), ports that put an interface signal on a
+  connector pin (`PORT-`), rails with a load budget (`RAIL-`), net classes (`NC-`), layout constraints with their reasons
+  (`CON-`), parts with their identity, supply ratings and I2C address (`PART-`) and verifications (`VER-`: erc, drc,
+  netlist, simulation, test, inspection). Hardware interfaces gain `speedHz` and `signals`; requirements gain
+  `kind: parametric` with a `quantity` (`requirement.quantity_missing` follows the requirement kind tier row).
+- **KiCad checks.** `internal/kicad` reads the `.kicad_sch` hierarchy (s-expressions) and the kicadxml netlist, inside the
+  model folder, without symlinks and within limits (8 MiB per file, 512 sheet files, 32 levels, 256 nested lists, 4 Mi
+  nodes). Connectivity comes from the netlist only. `internal/electronics` checks the design against the model through the
+  sheet and symbol properties `EM_BLOCK`, `EM_IF`, `EM_REQ`, `EM_PART`, `MPN` and `Manufacturer`, with 23 `electronics.*`
+  codes, each with a remedy and a rule doc in `docs/reference.md` (sheet and symbol ownership, marker links, swapped
+  connector pins, interface nets, power inputs off a rail, rail budgets, supply voltages and parametric rail
+  requirements, duplicate I2C addresses, part identity, stale netlists and stale generated files). They fire only on a
+  model with the document, so none needs a rollout.
+- **`engkicad`.** `engkicad check` prints the findings (exit 1 on an error); `engkicad rules` writes the `.kicad_dru` of
+  the layout constraints and `engkicad rust` the Rust constants of the hardware interfaces (one `Pin` per port, named by
+  port ID, and one address per I2C part); `--check` fails when a committed file drifts.
+- **Hardware in the trace.** A block with parts is a `kicad_sheet` code item that implements the requirements allocated to
+  it, and a symbol with a marker or a port a `kicad_symbol` item; the `VER-` verifications join the verification checks
+  (erc and drc from the kicad-cli JSON report). A model with the document gets `interfaces` in the trace matrix, one row
+  per hardware interface with its hardware, its software (code with `ENGMODEL-LINKS: HWIF-...`, Rust included) and a
+  status, and `architecture.interface_one_sided` (tier row W W W E E) for an interface that only one side implements.
+  Models without the document produce the same outputs as before.
+
 ## [0.17.1] — 2026-12-09: the strategy API
 
 ### Added

@@ -103,6 +103,18 @@ package model
 	direction?:            string
 	softwareInterfaceRef?: string
 	description?:          string
+	// speedHz is the bus speed; signals are the signals of the interface
+	// and the KiCad net each is on (ADR-EMG-310). The ports of the
+	// electronics document place them on connector pins.
+	speedHz?: int & >0
+	signals?: [...#HardwareSignal]
+}
+
+// #HardwareSignal is one signal of a hardware interface (SDA, TX, CS) and
+// the KiCad net name that carries it, as the netlist names it.
+#HardwareSignal: {
+	name: string & !=""
+	net?: string & !=""
 }
 
 // #ArchitectureActor is an actor of the architecture; kind says whether it is a

@@ -1,0 +1,33 @@
+{
+  "requirement": "REQ-EMG-319",
+  "checks": [
+    {
+      "file": "internal/electronics/generate.go",
+      "find": "var defaultBounds = map[string]string{\"length\": \"max\", \"skew\": \"max\", \"via_count\": \"max\"}",
+      "replace": "var defaultBounds = map[string]string{\"skew\": \"max\", \"via_count\": \"max\"}",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./cmd/engkicad"],
+      "expected": { "verdict": "RED", "assertion": "TestKicadRulesOfTheFixture" }
+    },
+    {
+      "file": "internal/validate/electronics.go",
+      "find": "\t\tif strings.ContainsAny(nc.Pattern, \"'\\\"\\\\\\n\") {",
+      "replace": "\t\tif strings.ContainsAny(nc.Pattern, \"\\n\") {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestElectronics|TestPortSignals|TestRailBudget|TestParametricRail|TestPartsAre|TestConstraintsFit"],
+      "expected": { "verdict": "RED", "assertion": "TestConstraintsFitKiCad" }
+    },
+    {
+      "file": "internal/validate/electronics.go",
+      "find": "\tif unit == \"ps\" && !timedKinds[x.Kind] {",
+      "replace": "\tif unit == \"um\" && !timedKinds[x.Kind] {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestElectronics|TestPortSignals|TestRailBudget|TestParametricRail|TestPartsAre|TestConstraintsFit"],
+      "expected": { "verdict": "RED", "assertion": "TestConstraintsFitKiCad" }
+    },
+    {
+      "file": "internal/electronics/generate.go",
+      "find": "\treturn err != nil || !bytes.Equal(data, []byte(g.Content))",
+      "replace": "\treturn err != nil || len(data) != len(g.Content) || bytes.Equal(data, nil)",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./cmd/engkicad"],
+      "expected": { "verdict": "RED", "assertion": "TestStaleGeneratedFilesAreReported" }
+    }
+  ]
+}

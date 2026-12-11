@@ -108,6 +108,8 @@ var requirementKinds = map[string]requirementKindSpec{
 		{requirementKindKey(model.RequirementKindLiveness), dQuintModule, "temporal check, verify mode"}}},
 	model.RequirementKindRelational: {Note: "two runs; needs evidence", Edges: []derivedEdge{
 		{requirementKindKey(model.RequirementKindRelational), dTest, "evidence, no machine"}}},
+	model.RequirementKindParametric: {Note: "a quantity with limits; needs quantity", Edges: []derivedEdge{
+		{requirementKindKey(model.RequirementKindParametric), dTest, "analysis or test, no machine"}}},
 }
 
 // sameIDLinks are the catalog groups whose term and an authored record with

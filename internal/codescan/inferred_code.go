@@ -20,8 +20,11 @@ import (
 	"github.com/labeth/engineering-model-go/internal/validate"
 )
 
+// InferCodeItems scans the code roots of the bundle for its code items and,
+// with an electronics document, the KiCad sources of its boards
+// (electronicsCodeItems).
 // ENGMODEL-LINKS: FU-CODEMAP-INFERENCE, CTRL-TRACEABILITY-COVERAGE, DEP-LOCAL-WORKSPACE
-// TRLC-LINKS: REQ-EMG-010, REQ-EMG-057
+// TRLC-LINKS: REQ-EMG-010, REQ-EMG-057, REQ-EMG-320
 func InferCodeItems(bundle model.Bundle, codeRootOption string) ([]CodeItem, []validate.Diagnostic) {
 	baseDir := ModelRootDir(bundle)
 	roots := []string{}
@@ -42,6 +45,9 @@ func InferCodeItems(bundle model.Bundle, codeRootOption string) ([]CodeItem, []v
 	for _, root := range roots {
 		inf.scanRoot(root)
 	}
+	hardware, hardwareDiags := electronicsCodeItems(bundle)
+	inf.items = append(inf.items, hardware...)
+	inf.diags = append(inf.diags, hardwareDiags...)
 	if failed := relativizeCodeItems(inf.items, baseDir); failed != nil {
 		return nil, failed
 	}
@@ -627,7 +633,7 @@ func UniqueExistingSources(in []string) []string {
 // TRLC-LINKS: REQ-EMG-010, REQ-EMG-030, REQ-EMG-084
 func IsVerificationCodeItem(item CodeItem) bool {
 	path, line := SplitSourceLine(item.Source)
-	if isArtifactItem(item, path) {
+	if isArtifactItem(item, path) || IsHardwareItem(item) {
 		return false
 	}
 	if isVerificationTestPath(item.AbsPath) || isVerificationTestPath(path) {

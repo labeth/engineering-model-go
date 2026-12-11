@@ -21,6 +21,7 @@ const (
 	codeForEachUnresolved        = "requirement.foreach_unresolved"
 	codeRelationalEvidenceMissed = "requirement.relational_evidence_missing"
 	codeKindMismatchHint         = "requirement.kind_mismatch_hint"
+	codeQuantityMissing          = "requirement.quantity_missing"
 )
 
 // kindHint is one wording of a requirement text that suggests a kind other
@@ -111,6 +112,9 @@ func (c *kindChecker) check(path string, r model.Requirement) {
 	c.checkReference(fieldAt{r.ID, path + ".forEach", r.ForEach}, refRule{c.catalog, codeForEachUnresolved, "forEach", "a catalog term"})
 	c.checkReference(fieldAt{r.ID, path + ".until", r.Until}, refRule{c.events, codeOrderUnresolved, "until", "a catalog or behavior event"})
 	c.checkReference(fieldAt{r.ID, path + ".after", r.After}, refRule{c.events, codeOrderUnresolved, "after", "a catalog or behavior event"})
+	if kind == model.RequirementKindParametric && !r.Quantity.Bounded() {
+		c.warn(codeQuantityMissing, path, fmt.Sprintf("parametric requirement %q names no bounded quantity: give the value it bounds as quantity {name, unit, min, max} with min, max or both", r.ID))
+	}
 	if kind == model.RequirementKindRelational && len(r.Evidence) == 0 {
 		c.warn(codeRelationalEvidenceMissed, path, fmt.Sprintf("relational requirement %q names no evidence: no single machine models it, so list where it is verified in evidence (%s)", r.ID, strings.Join(model.RequirementEvidenceKinds, ", ")))
 	}

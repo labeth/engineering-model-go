@@ -76,6 +76,7 @@ var documentNames = map[string]string{
 	"#RoadmapDocument":           "roadmap",
 	"#CapacityDocument":          "capacity",
 	"#TraceLinksDocument":        "traceLinks",
+	"#ElectronicsDocument":       "electronics",
 	"#ManifestDocument":          "engmod.yml",
 	"#WorkspaceDocument":         "engmod.work.yml",
 	"#ArchitectureDocument":      "",

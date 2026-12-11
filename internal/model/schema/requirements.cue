@@ -56,7 +56,9 @@ package model
 	// (the default), invariant (a machine invariant lists it), bounded-response
 	// (needs deadline: requirement.deadline_missing), liveness (eventually,
 	// checked in verify mode) or relational (two runs; needs evidence:
-	// requirement.relational_evidence_missing). Any other text loads and is
+	// requirement.relational_evidence_missing) or parametric (a quantity with
+	// limits, ADR-EMG-310: needs quantity, requirement.quantity_missing; no
+	// machine models it). Any other text loads and is
 	// requirement.kind_unknown; no kind on a text that says always, never,
 	// shall not, eventually or within is requirement.kind_mismatch_hint.
 	kind?: string
@@ -70,6 +72,19 @@ package model
 	after?: string
 	// evidence names the evidence of a relational requirement.
 	evidence?: [...("test" | "translation-validation" | "analysis")]
+	// quantity is the value a parametric requirement bounds: a name, a unit
+	// and min, max or both (ADR-EMG-310). A parametric requirement in volts
+	// that applies to a RAIL-* of the electronics document is
+	// electronics.rail_out_of_requirement when the rail band leaves the limits.
+	quantity?: #RequirementQuantity
+}
+
+// #RequirementQuantity is the quantity of a parametric requirement.
+#RequirementQuantity: {
+	name: string & !=""
+	unit: string & !=""
+	min?: number
+	max?: number
 }
 
 // #RequirementDeadline is the bound of a bounded-response requirement:

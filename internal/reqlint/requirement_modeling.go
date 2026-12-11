@@ -137,12 +137,13 @@ func lifecycleExempt(r model.Requirement) bool {
 
 // kindExempt reports whether the kind of a requirement takes it out of the
 // reaction check (ADR-EMG-275): a relational requirement relates two runs,
-// so no single machine models it and its evidence verifies it, and an
+// so no single machine models it and its evidence verifies it, a parametric
+// one bounds a quantity that analysis or test verifies (ADR-EMG-310), and an
 // invariant has a check of its own (lintInvariantsModeled).
-// TRLC-LINKS: REQ-EMG-277
+// TRLC-LINKS: REQ-EMG-277, REQ-EMG-316
 func kindExempt(r model.Requirement) bool {
 	switch model.RequirementKindOf(r) {
-	case model.RequirementKindRelational, model.RequirementKindInvariant:
+	case model.RequirementKindRelational, model.RequirementKindParametric, model.RequirementKindInvariant:
 		return true
 	}
 	return false

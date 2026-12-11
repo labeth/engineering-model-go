@@ -34,6 +34,12 @@ architecture:
     name: Codemap Inference
     group: FG-VALIDATION-ANALYSIS
     prose: Infers code/runtime ownership and verification links from source and tests.
+  - id: FU-ELECTRONICS-CHECKS
+    name: Electronics checks
+    group: FG-VALIDATION-ANALYSIS
+    prose: Reads the KiCad schematic hierarchy and its XML netlist within bounds, checks them against the electronics document
+      (ownership, links, ports, interface nets, power pins, supply voltages, I2C buses and parts), turns sheets and symbols into
+      trace items and generates the KiCad custom rules and the Rust constants of the hardware interfaces.
   - id: FU-CODE-HEALTH
     name: Code health analysis
     group: FG-VALIDATION-ANALYSIS
@@ -227,6 +233,12 @@ architecture:
     endpoint: cmd/engkani
     schemaRef: internal/kani/results.go
     owner: FU-CODEMAP-INFERENCE
+  - id: IF-CLI-ENGKICAD
+    name: engkicad CLI
+    protocol: cli
+    endpoint: cmd/engkicad
+    schemaRef: internal/model/schema/electronics.cue
+    owner: FU-ELECTRONICS-CHECKS
   - id: IF-CLI-ENGHEALTH
     name: enghealth CLI
     protocol: cli
@@ -569,6 +581,16 @@ architecture:
     confidentiality: low
     integrity: high
     availability: medium
+  - id: DO-KICAD-DESIGN
+    name: KiCad Design
+    termRef: DATA-KICAD-DESIGN
+    schemaRef: internal/kicad/schematic.go
+    sensitivity: internal
+    classification: design-source
+    retention: ephemeral
+    confidentiality: medium
+    integrity: high
+    availability: medium
   - id: DO-ENTITY-INDEX
     name: Entity Index
     termRef: DATA-ENTITY-INDEX
@@ -863,6 +885,9 @@ architecture:
     - id: CAP-EMG-CODE-HEALTH
       kind: capability
       note: Score source files and functions for maintainability with an explainable model, roll the scores up to functional units and requirements, and check new or worsened findings against a base revision under a tier-keyed policy. Owner FU-CODE-HEALTH.
+    - id: CAP-EMG-ELECTRONICS
+      kind: capability
+      note: Model a KiCad design in an electronics document (boards, blocks, ports, rails, net classes, layout constraints, parts and their verifications) and check the schematic and its netlist against it with diagnostics, trace rows per hardware interface and generated KiCad rules and Rust constants. Owner FU-ELECTRONICS-CHECKS.
     - id: CAP-EMG-GO-API
       kind: capability
       note: Let a Go program outside this repository load a model and read it through the root package alone - validate it and read its diagnostics, list its entities and compare two revisions, build its trace matrix, list the declarations of its code and the catalog usage, compose its dependencies and evaluate its requirement links - without importing an internal package. Owner FU-MODEL-LOADER.

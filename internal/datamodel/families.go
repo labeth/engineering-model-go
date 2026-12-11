@@ -94,6 +94,10 @@ var families = []Family{
 	{ID: "aviation", Title: "Airborne evidence", Pictures: []Picture{
 		{ID: "verification", Title: "Requirements to verification"},
 		{ID: "oversight", Title: "Life-cycle data and oversight", Holders: []string{docKey("aviation")}}}},
+	{ID: "electronics", Title: "Electronics", Pictures: []Picture{
+		{ID: "boards", Title: "Boards, blocks, ports and rails", Incoming: true,
+			Also: []string{kHWIF + "->" + kHW}},
+		{ID: "layout", Title: "Parts, layout rules and verification", Holders: []string{docKey("electronics")}}}},
 }
 
 // at is where a kind is drawn: its family and the picture of that family.
@@ -159,6 +163,7 @@ var systemKinds = map[string]kindSpec{
 	// Needs and requirements.
 	"requirements:requirements[]":                      node(at{"requirements", "requirements"}, "Requirement", "REQ"),
 	"requirements:requirements[].deadline":             detail,
+	"requirements:requirements[].quantity":             detail,
 	"requirements:requirements[].lintWaivers[]":        detail,
 	"requirements:lintRun":                             node(at{"requirements", "requirements"}, "Lint run", ""),
 	"requirements:expected[]":                          node(at{"requirements", "requirements"}, "Expected requirement", ""),
@@ -178,6 +183,7 @@ var systemKinds = map[string]kindSpec{
 	"architecture:architecture.deploymentTargets[]":                    node(at{"architecture", "deployment"}, "Deployment target", "DEP"),
 	"architecture:architecture.hardwareItems[]":                        node(at{"architecture", "deployment"}, "Hardware item", "HW"),
 	"architecture:architecture.hardwareInterfaces[]":                   node(at{"architecture", "deployment"}, "Hardware interface", "HWIF"),
+	"architecture:architecture.hardwareInterfaces[].signals[]":         detail,
 	"architecture:architecture.semantics":                              container,
 	"architecture:architecture.semantics.elements[]":                   node(at{"architecture", "semantics"}, "Semantic element", ""),
 	"architecture:architecture.semantics.relationships[]":              node(at{"architecture", "semantics"}, "Semantic relationship", ""),
@@ -332,4 +338,19 @@ var systemKinds = map[string]kindSpec{
 	"aviation:aviation.sqaAudits[]":               node(at{"aviation", "oversight"}, "SQA audit", ""),
 	"aviation:aviation.liaison[]":                 node(at{"aviation", "oversight"}, "Authority liaison", ""),
 	"aviation:aviation.liaison[].authorityRecord": detail,
+
+	// Electronics (the optional electronics document).
+	"electronics:electronics":                      container,
+	"electronics:electronics.boards[]":             node(at{"electronics", "boards"}, "Board", "BRD"),
+	"electronics:electronics.blocks[]":             node(at{"electronics", "boards"}, "Block", "BLK"),
+	"electronics:electronics.ports[]":              node(at{"electronics", "boards"}, "Port", "PORT"),
+	"electronics:electronics.rails[]":              node(at{"electronics", "boards"}, "Rail", "RAIL"),
+	"electronics:electronics.rails[].loads[]":      detail,
+	"electronics:electronics.netClasses[]":         node(at{"electronics", "layout"}, "Net class", "NC"),
+	"electronics:electronics.constraints[]":        node(at{"electronics", "layout"}, "Layout constraint", "CON"),
+	"electronics:electronics.parts[]":              node(at{"electronics", "layout"}, "Part", "PART"),
+	"electronics:electronics.parts[].supplyPins[]": detail,
+	"electronics:electronics.parts[].i2c":          detail,
+	"electronics:electronics.verifications[]":      node(at{"electronics", "layout"}, "Electronics verification", "VER"),
+	"electronics:electronics.generate":             detail,
 }

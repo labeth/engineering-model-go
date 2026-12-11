@@ -24,6 +24,34 @@ var sinceForm = regexp.MustCompile(`^v(\d+)\.(\d+)$`)
 // the field. TestEveryNewRuleStartsInRollout accepts them. The process and
 // method rules (ADR-EMG-264) fire only on the documents a model opts into.
 var optInCodes = map[string]string{
+	// The electronics rules (ADR-EMG-310) fire only on a model with the
+	// electronics document; the quantity of a parametric requirement only on
+	// the kind value new in the release.
+	"architecture.interface_one_sided":        "documents.electronics",
+	"requirement.quantity_missing":            "requirements[].kind: parametric",
+	"electronics.reference_unknown":           "documents.electronics",
+	"electronics.port_signal_mismatch":        "documents.electronics",
+	"electronics.signal_without_port":         "documents.electronics",
+	"electronics.rail_overloaded":             "documents.electronics",
+	"electronics.rail_out_of_requirement":     "documents.electronics",
+	"electronics.part_incomplete":             "documents.electronics",
+	"electronics.i2c_address_duplicate":       "documents.electronics",
+	"electronics.constraint_invalid":          "documents.electronics",
+	"electronics.kicad_unreadable":            "documents.electronics",
+	"electronics.netlist_missing":             "documents.electronics",
+	"electronics.netlist_stale":               "documents.electronics",
+	"electronics.sheet_orphan":                "documents.electronics",
+	"electronics.block_marker_missing":        "documents.electronics",
+	"electronics.symbol_orphan":               "documents.electronics",
+	"electronics.link_unknown":                "documents.electronics",
+	"electronics.block_sheet_mismatch":        "documents.electronics",
+	"electronics.port_net_mismatch":           "documents.electronics",
+	"electronics.interface_net_unconnected":   "documents.electronics",
+	"electronics.power_pin_unrailed":          "documents.electronics",
+	"electronics.supply_voltage_out_of_range": "documents.electronics",
+	"electronics.part_mismatch":               "documents.electronics",
+	"electronics.symbol_part_incomplete":      "documents.electronics",
+	"electronics.generated_stale":             "documents.electronics",
 	"method.step_unknown":                     "documents.method",
 	"process.accepted_by_missing":             "documents.process",
 	"process.artifact_type_unknown":           "documents.process",

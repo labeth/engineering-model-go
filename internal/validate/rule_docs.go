@@ -21,7 +21,7 @@ type RuleDoc struct {
 // TRLC-LINKS: REQ-EMG-125, REQ-EMG-292, REQ-EMG-294
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE, DO-MODEL-AUTHORING-CONTRACT
 func RuleDocs() []RuleDoc {
-	return append([]RuleDoc(nil), ruleDocs...)
+	return append(append([]RuleDoc(nil), ruleDocs...), electronicsRuleDocs...)
 }
 
 // ruleDocs is the one table of rule descriptions. Warnings do not fail
@@ -188,10 +188,13 @@ var ruleDocs = []RuleDoc{
 		Rule: "the Gemara evaluation log marks the control Needs Review: no control verification names it (the message names another control's verification when that is its only evidence), or its verifications need review (for example `partial`) and none failed"},
 	{Code: "requirement.kind_unknown", Variant: "", Severity: "",
 		At:   "`requirements[i].kind`",
-		Rule: "a requirement `kind` that is not `reaction`, `invariant`, `bounded-response`, `liveness` or `relational` (ADR-EMG-275; the fields are documented in [data-model.md](data-model.md)). The seven `requirement.*` kind rows have the tier row W W W E E and are in rollout at `warn` in v0.16: warnings at every tier until v0.17 promotes them or `lifecycle.raise` names them"},
+		Rule: "a requirement `kind` that is not `reaction`, `invariant`, `bounded-response`, `liveness`, `relational` or `parametric` (ADR-EMG-275, ADR-EMG-310; the fields are documented in [data-model.md](data-model.md)). The seven `requirement.*` kind rows have the tier row W W W E E and are in rollout at `warn` in v0.16: warnings at every tier until v0.17 promotes them or `lifecycle.raise` names them"},
 	{Code: "requirement.deadline_missing", Variant: "", Severity: "",
 		At:   "`requirements[i]`",
 		Rule: "a `kind: bounded-response` requirement without `deadline {bound, unit, clock}`"},
+	{Code: "requirement.quantity_missing", Variant: "", Severity: "",
+		At:   "`requirements[i]`",
+		Rule: "a `kind: parametric` requirement without `quantity {name, min, max, unit}`, or with neither `min` nor `max` (ADR-EMG-310)"},
 	{Code: "requirement.deadline_invalid", Variant: "", Severity: "",
 		At:   "`requirements[i].deadline.bound`, `.unit`, `.clock`",
 		Rule: "a `deadline` whose `bound` is not a positive number, whose `unit` is not a catalog term, or whose `clock` is not an `Integer` variable of a local machine (`MACHINE-ID.variable`, or the bare name when one machine declares it)"},

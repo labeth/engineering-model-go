@@ -1,0 +1,19 @@
+{
+  "requirement": "REQ-EMG-312",
+  "checks": [
+    {
+      "file": "internal/electronics/ownership.go",
+      "find": "\tif block := bySheet[s.Path]; block != \"\" {\n\t\tc.report(CodeBlockMarkerMissing",
+      "replace": "\tif block := bySheet[s.Path]; block != \"\" {\n\t\treturn block\n\t\tc.report(CodeBlockMarkerMissing",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./cmd/engkicad"],
+      "expected": { "verdict": "RED", "assertion": "TestMissingBlockMarkerIsReported" }
+    },
+    {
+      "file": "internal/electronics/ownership.go",
+      "find": "\tif s.Parent != \"/\" && c.scan.SheetBlock[s.Parent] != \"\" {",
+      "replace": "\tif c.scan.SheetBlock[s.Parent] != \"\" {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./cmd/engkicad"],
+      "expected": { "verdict": "RED", "assertion": "TestMissingBlockMarkerIsReported" }
+    }
+  ]
+}

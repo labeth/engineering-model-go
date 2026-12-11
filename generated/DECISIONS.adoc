@@ -3405,6 +3405,51 @@ records, and the trace links are edges.
 - A strategy tool reads the engine types (model.NeedsDocument and the others) and the engine diagnostics instead of its own records and checks.
 - A policies document, the unification of requirement links with trace links and an infoClass per record of the existing documents are not part of this decision.
 
+[[ADR-EMG-310]]
+== ADR-EMG-310: Electronics is an optional document of the engine core, checked against the KiCad schematic and its netlist
+
+Status:: proposed
+Date:: 2026-12-11
+
+=== Context
+
+A board designed in KiCad had none of the checks code has in the engine: nothing said which functional unit a sheet
+realizes, whether the pins of a connector carry the signals of the interface the firmware drives, whether a rail can feed
+its loads, whether a part is rated for its supply or whether two parts share an I2C address. The engine already models
+hardware items and hardware interfaces (HWIF-*), allocates requirements, traces code by markers and reports diagnostics by
+tier. KiCad 10 writes its schematic as s-expressions and exports an XML netlist with the connectivity, pin names and pin
+types (kicad-cli sch export netlist --format kicadxml), and accepts custom design rules in a .kicad_dru file. The owner
+asked for electronics in the engine. Recommended by the implementing agent; awaiting the owner.
+
+=== Decision
+
+documents.electronics is an optional document of every module with boards (BRD-), blocks (BLK-) that own sheets, ports
+(PORT-) that put an interface signal on a connector pin, rails (RAIL-) with a load budget, net classes (NC-), layout
+constraints (CON-) with their reasons, parts (PART-) with their identity, supply ratings and I2C address, verifications
+(VER-, shared with the control verifications; erc, drc, netlist, simulation, test, inspection) and the generated files.
+The hardware interface gains speedHz and signals (name, net); the requirement gains kind parametric with a quantity
+(name, unit, min, max). The family is in the engine core: internal/kicad reads the files, internal/electronics checks
+them, validate holds the model rules, and the trace and the code inference show the result. KiCad properties on sheets
+and symbols link the design to the model: EM_BLOCK (required on every sheet below the root, inherited by nested sheets),
+EM_IF, EM_REQ, EM_PART, MPN and Manufacturer. Connectivity comes from the XML netlist only, never from the raw schematic
+wires; without a netlist the net checks do not run and the engine says so (a warning), and a netlist whose references
+are not the schematic's is stale. The readers are bounded: files inside the model folder, no symlinks, 8 MiB per file,
+512 sheet files, 32 levels, 256 nested lists, 4 Mi nodes. Every finding is a diagnostic with an electronics.* code and
+a remedy; they fire only on the opt-in document, so none needs a rollout. A rail budget passes when
+sum(loads) x (1 + margin) <= max, margin 20 % by default; ground nets default to GND. Blocks become hardware trace items
+(kicad_sheet) that implement the requirements allocated to them, symbols with markers kicad_symbol items, and the
+verifications join the verification checks. The trace matrix gains one row per hardware interface with its hardware and
+its software only for a model with the document, so no existing output changes; architecture.interface_one_sided
+reports an interface that only one side implements (tier row WWWEE). engkicad rules writes the .kicad_dru (mm, mil, in
+and ps only, because KiCad rejects a whole rules file with another unit) and engkicad rust the Rust constants, one per
+port by port ID with documented fields; both are checked for drift.
+
+=== Consequences
+
+- Breaking for Go consumers: the Bundle has the electronics document, DocumentKinds lists it, HardwareInterface and Requirement have new optional fields and the facade aliases the new types; no existing model changes.
+- A KiCad project runs kicad-cli to export the netlist and the ERC and DRC reports; the engine never runs KiCad.
+- Not in this decision: PCB and DRC parity with the board file, net class parity with the .kicad_pro, simulation, ODB++ and IPC-2581 exports, a BOM export, connectivity from the raw schematic, generators for several boards in one file and symbol pin maps.
+
 [[DEC-CODE-EXEMPT-MODEL-ONLY]]
 == DEC-CODE-EXEMPT-MODEL-ONLY: Eight machine elements are model-only and have no code site, so they are exempt from element to code coverage
 
@@ -3461,6 +3506,33 @@ is excluded from the scan, not baselined.
 
 - Baselined findings are neither errors nor counted by the gate but still count toward the score.
 - Paying the debt down is done by fixing the code and rewriting the baseline; reversing the decision makes every listed finding an error again.
+
+[[DEC-HEALTH-ELECTRONICS-2026-12-11]]
+== DEC-HEALTH-ELECTRONICS-2026-12-11: The requirements of the electronics document stay implemented, deferred by one POA&M item, until a person reviews them
+
+Status:: proposed
+Date:: 2026-12-11
+
+=== Context
+
+REQ-EMG-310 to REQ-EMG-322 (the electronics document, the KiCad checks, the trace rows and the generators, ADR-EMG-310)
+are new. A requirement is never verified without a person's review; an AI review does not count as one. At the
+operational tier a requirement that is not verified is lifecycle.requirement_unverified, an error, so the model check
+fails unless a POA&M item defers it. The new item POAM-HUMAN-REVIEW-ELECTRONICS-2026-12-11 grows the deferred set against
+the base revision, which enghealth check reports as health.policy_weakened until health.policyDecision names an accepted
+decision that records it. Recommended by the implementing agent; awaiting the owner.
+
+=== Decision
+
+REQ-EMG-310 to REQ-EMG-322 stay implemented and POAM-HUMAN-REVIEW-ELECTRONICS-2026-12-11 (due 2027-01-31, with a reason)
+defers their lifecycle.requirement_unverified until a person reviews the change and records verified. When the owner
+accepts this decision, health.policyDecision of engmod.yml names it, which records the growth of the deferred set for
+enghealth check.
+
+=== Consequences
+
+- Until the owner accepts it, enghealth check against a base without the item reports health.policy_weakened.
+- Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified.
 
 [[DEC-HEALTH-HUMAN-REVIEW-2026-11-27]]
 == DEC-HEALTH-HUMAN-REVIEW-2026-11-27: The requirements of the integration of 2026-11-27 stay implemented, deferred by one POA&M item, until a person reviews them

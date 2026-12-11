@@ -1,0 +1,19 @@
+{
+  "requirement": "REQ-EMG-321",
+  "checks": [
+    {
+      "file": "internal/electronics/generate.go",
+      "find": "rustIdent(p.ID, true), rustString(p.Connector)",
+      "replace": "rustIdent(p.Signal+\"_\"+p.Pin, true), rustString(p.Connector)",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./cmd/engkicad"],
+      "expected": { "verdict": "RED", "assertion": "TestRustConstantsAreStableAcrossPinMoves" }
+    },
+    {
+      "file": "internal/electronics/generate.go",
+      "find": "\treturn err != nil || !bytes.Equal(data, []byte(g.Content))",
+      "replace": "\treturn err != nil || len(data) != len(g.Content) || bytes.Equal(data, nil)",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./cmd/engkicad"],
+      "expected": { "verdict": "RED", "assertion": "TestStaleGeneratedFilesAreReported" }
+    }
+  ]
+}

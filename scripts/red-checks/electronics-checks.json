@@ -1,0 +1,139 @@
+[
+ {
+  "file": "internal/electronics/nets.go",
+  "find": "if !onNet || net != strings.TrimSpace(p.Net) {",
+  "replace": "if !onNet {",
+  "req": [
+   "REQ-EMG-314"
+  ]
+ },
+ {
+  "file": "internal/electronics/ownership.go",
+  "find": "\tfor _, m := range linkMarkers {",
+  "replace": "\tfor _, m := range linkMarkers[1:] {",
+  "req": [
+   "REQ-EMG-313"
+  ]
+ },
+ {
+  "file": "internal/electronics/ownership.go",
+  "find": "\tif c.x.kinds[id] == m.kind {",
+  "replace": "\tif c.x.kinds[id] != \"\" || id != \"\" {",
+  "req": [
+   "REQ-EMG-313"
+  ]
+ },
+ {
+  "file": "internal/electronics/ownership.go",
+  "find": "\tif block := bySheet[s.Path]; block != \"\" {\n\t\tc.report(CodeBlockMarkerMissing",
+  "replace": "\tif block := bySheet[s.Path]; block != \"\" {\n\t\treturn block\n\t\tc.report(CodeBlockMarkerMissing",
+  "req": [
+   "REQ-EMG-312"
+  ]
+ },
+ {
+  "file": "internal/electronics/ownership.go",
+  "find": "\tif s.Parent != \"/\" && c.scan.SheetBlock[s.Parent] != \"\" {",
+  "replace": "\tif c.scan.SheetBlock[s.Parent] != \"\" {",
+  "req": [
+   "REQ-EMG-312"
+  ]
+ },
+ {
+  "file": "internal/electronics/nets.go",
+  "find": "\t\tif other, dup := first[part.I2C.Address]; dup {",
+  "replace": "\t\tif other, dup := first[part.I2C.Address]; dup && other == \"\" {",
+  "req": [
+   "REQ-EMG-317"
+  ]
+ },
+ {
+  "file": "internal/electronics/nets.go",
+  "find": "\tif over || under {",
+  "replace": "\tif under || over && rating.MaxV < 0 {",
+  "req": [
+   "REQ-EMG-316"
+  ]
+ },
+ {
+  "file": "internal/electronics/nets.go",
+  "find": "\tif p.Type != \"power_in\" || ground[p.Net] {",
+  "replace": "\tif p.Type != \"power_in\" || ground[p.Net] || p.Net != \"\" {",
+  "req": [
+   "REQ-EMG-315"
+  ]
+ },
+ {
+  "file": "internal/electronics/nets.go",
+  "find": "\tif len(signals) == 0 || len(missingNets(signals, nets)) < len(signals) {",
+  "replace": "\tif len(signals) == 0 || len(missingNets(signals, nets)) == 0 {",
+  "req": [
+   "REQ-EMG-314"
+  ]
+ },
+ {
+  "file": "internal/electronics/nets.go",
+  "find": "\tif missing := missingNets(signalNets(h), nets); len(missing) > 0 {",
+  "replace": "\tif missing := missingNets(signalNets(h), nets); len(missing) > 2 {",
+  "req": [
+   "REQ-EMG-314"
+  ]
+ },
+ {
+  "file": "internal/electronics/nets.go",
+  "find": "\tif len(only)+len(missing) > 0 {",
+  "replace": "\tif len(missing) > 0 {",
+  "req": [
+   "REQ-EMG-311"
+  ]
+ },
+ {
+  "file": "internal/electronics/ownership.go",
+  "find": "!strings.EqualFold(strings.TrimSpace(p.MPN), mpn)",
+  "replace": "strings.EqualFold(strings.TrimSpace(p.MPN), \"\")",
+  "req": [
+   "REQ-EMG-318"
+  ]
+ },
+ {
+  "file": "internal/electronics/generate.go",
+  "find": "var defaultBounds = map[string]string{\"length\": \"max\", \"skew\": \"max\", \"via_count\": \"max\"}",
+  "replace": "var defaultBounds = map[string]string{\"skew\": \"max\", \"via_count\": \"max\"}",
+  "req": [
+   "REQ-EMG-319"
+  ]
+ },
+ {
+  "file": "internal/electronics/generate.go",
+  "find": "rustIdent(p.ID, true), rustString(p.Connector)",
+  "replace": "rustIdent(p.Signal+\"_\"+p.Pin, true), rustString(p.Connector)",
+  "req": [
+   "REQ-EMG-321"
+  ]
+ },
+ {
+  "file": "internal/electronics/generate.go",
+  "find": "\treturn err != nil || !bytes.Equal(data, []byte(g.Content))",
+  "replace": "\treturn err != nil || len(data) != len(g.Content) || bytes.Equal(data, nil)",
+  "req": [
+   "REQ-EMG-319",
+   "REQ-EMG-321"
+  ]
+ },
+ {
+  "file": "internal/electronics/trace.go",
+  "find": "\t\tallocate(out, r.ID, r.AppliesTo)",
+  "replace": "\t\t_ = r",
+  "req": [
+   "REQ-EMG-320"
+  ]
+ },
+ {
+  "file": "internal/electronics/trace.go",
+  "find": "\t\tif v.Severity == \"error\" {",
+  "replace": "\t\tif v.Severity != \"\" {",
+  "req": [
+   "REQ-EMG-320"
+  ]
+ }
+]

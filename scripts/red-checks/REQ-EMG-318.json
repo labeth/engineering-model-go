@@ -1,0 +1,12 @@
+{
+  "requirement": "REQ-EMG-318",
+  "checks": [
+    {
+      "file": "internal/electronics/ownership.go",
+      "find": "!strings.EqualFold(strings.TrimSpace(p.MPN), mpn)",
+      "replace": "strings.EqualFold(strings.TrimSpace(p.MPN), \"\")",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./cmd/engkicad"],
+      "expected": { "verdict": "RED", "assertion": "TestSymbolPartIsCheckedAgainstTheModel" }
+    }
+  ]
+}

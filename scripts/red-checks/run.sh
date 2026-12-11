@@ -101,4 +101,11 @@ check requirement-kinds-mcp.json ./internal/mcp -run 'TestRequirementsGetReturns
 # REQ-EMG-292: the data model diagrams of the README generated from the CUE schema; a checked reference marked a
 # convention and a schema shape the kind table does not classify fail the internal/datamodel tests.
 check datamodel.json ./internal/datamodel -run 'TestReferenceChecksMatchTheValidator|TestEveryShapeIsClassified'
+# REQ-EMG-310 to REQ-EMG-322: the electronics document, the KiCad readers and checks, the trace rows and the generators
+# (ADR-EMG-310): swapped pins, an unknown EM_IF, a missing EM_BLOCK, an overloaded rail, a duplicate I2C address and an
+# overvoltage among them.
+check electronics-checks.json ./internal/electronics ./cmd/engkicad
+check electronics-kicad.json ./internal/kicad
+check electronics-validate.json ./internal/validate -run 'TestElectronics|TestPortSignals|TestRailBudget|TestParametricRail|TestPartsAre|TestConstraintsFit'
+check electronics-trace.json ./internal/trace -run 'TestInterfaceRow|TestOneSidedInterface|TestNoInterfaceRows'
 exit $status

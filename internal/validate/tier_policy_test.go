@@ -212,7 +212,7 @@ func assertSafetyNotLower(t *testing.T, r TierRule) {
 }
 
 // codeLiteral finds diagnostic code literals in Go source.
-var codeLiteral = regexp.MustCompile(`"((?:model|code|composition|link|risk|acceptance|decision|requirement|verification|threat|behavior|contract|lifecycle|aviation|health|lint|gemara|catalog|architecture|process|method|strategy|statement|coherence)\.[a-z_.]+)"`)
+var codeLiteral = regexp.MustCompile(`"((?:model|code|composition|link|risk|acceptance|decision|requirement|verification|threat|behavior|contract|lifecycle|aviation|health|lint|gemara|catalog|architecture|process|method|strategy|statement|coherence|electronics)\.[a-z0-9_.]+)"`)
 
 // emittedCodes returns every code literal in the module's non-test Go
 // source.
@@ -260,7 +260,7 @@ func addCodeLiterals(codes map[string]bool, path string) error {
 }
 
 // notCodeLiterals are literals of the code form that are YAML paths of the
-// process and method documents, MCP tool names or enum keys of the authoring
+// process, method and electronics documents, MCP tool names or enum keys of the authoring
 // rules (requirement.kind and requirement.evidence, ADR-EMG-275), not
 // diagnostic codes.
 var notCodeLiterals = map[string]bool{
@@ -268,6 +268,8 @@ var notCodeLiterals = map[string]bool{
 	"process.flows": true, "process.roles": true, "process.tools": true, "process.phases": true, "process.standards": true,
 	"process.applicability": true, "method.bindings": true,
 	"process.flow": true, "process.step": true, "process.criteria": true, "process.clauses": true, "process.coverage": true,
+	"electronics.boards": true, "electronics.blocks": true, "electronics.ports": true, "electronics.rails": true,
+	"electronics.constraints": true, "electronics.parts": true, "electronics.verifications": true,
 }
 
 // documentFileName matches a literal of the code form that is a model or schema

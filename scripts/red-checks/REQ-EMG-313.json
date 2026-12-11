@@ -1,0 +1,19 @@
+{
+  "requirement": "REQ-EMG-313",
+  "checks": [
+    {
+      "file": "internal/electronics/ownership.go",
+      "find": "\tfor _, m := range linkMarkers {",
+      "replace": "\tfor _, m := range linkMarkers[1:] {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./cmd/engkicad"],
+      "expected": { "verdict": "RED", "assertion": "TestUnknownInterfaceMarkerIsALinkFinding" }
+    },
+    {
+      "file": "internal/electronics/ownership.go",
+      "find": "\tif c.x.kinds[id] == m.kind {",
+      "replace": "\tif c.x.kinds[id] != \"\" || id != \"\" {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./cmd/engkicad"],
+      "expected": { "verdict": "RED", "assertion": "TestUnknownInterfaceMarkerIsALinkFinding" }
+    }
+  ]
+}

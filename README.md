@@ -82,6 +82,7 @@ flowchart LR
   family_composition["<b>Composition across<br/>repositories</b>"]
   family_views["<b>Views and documents</b>"]
   family_aviation["<b>Airborne evidence</b>"]
+  family_electronics["<b>Electronics</b>"]
   family_composition -->|"contains"| family_documents
   family_documents -->|"contains"| family_architecture
   family_documents -->|"contains"| family_composition
@@ -93,6 +94,7 @@ flowchart LR
   family_documents -->|"contains"| family_vocabulary
   family_documents -->|"contains"| family_compliance
   family_documents -->|"contains"| family_governance
+  family_documents -->|"contains"| family_electronics
   family_composition -->|"contains"| family_governance
   family_documents -->|"contains"| family_process
   family_documents -->|"contains"| family_views
@@ -124,21 +126,24 @@ flowchart LR
   family_aviation -->|"parentRefs, requirementId,<br/>requirementRefs"| family_requirements
   family_aviation -->|"target, architectureRefs"| family_architecture
   family_aviation -->|"codeRefs"| family_evidence
+  family_electronics -->|"realizes, hardwareItem,<br/>i2c.interface +1 more"| family_architecture
+  family_electronics -->|"requirements, reasons"| family_requirements
+  family_electronics -->|"reasons"| family_governance
   family_strategy -->|"scope.subject, capability,<br/>about +3 more"| family_requirements
   family_strategy -->|"actor, reviewedBy"| family_architecture
   family_strategy -->|"decision"| family_governance
   family_evidence -->|"ENGMODEL-OWNER-UNIT"| family_architecture
   family_evidence -->|"TRLC-LINKS (implements),<br/>TRLC-LINKS (proves),<br/>TRLC-LINKS (verifies) +1<br/>more"| family_requirements
   family_evidence -->|"reads"| family_behavior
-  family_behavior -->|"evidence, no machine"| family_evidence
+  family_behavior -->|"analysis or test, no<br/>machine, evidence, no<br/>machine"| family_evidence
   family_vocabulary -->|"same ID"| family_architecture
   family_vocabulary -->|"same ID"| family_assurance
   family_vocabulary -->|"same ID"| family_behavior
   classDef family fill:#fff4d6,stroke:#9a6700,stroke-width:2px,color:#1a1a1a
-  class family_documents,family_vocabulary,family_strategy,family_requirements,family_architecture,family_behavior,family_evidence,family_assurance,family_compliance,family_governance,family_process,family_composition,family_views,family_aviation family
+  class family_documents,family_vocabulary,family_strategy,family_requirements,family_architecture,family_behavior,family_evidence,family_assurance,family_compliance,family_governance,family_process,family_composition,family_views,family_aviation,family_electronics family
 ```
 
-Each box is a family of record kinds. See the full data model, all 175 kinds and 576 links between them: [docs/data-model-full.md](docs/data-model-full.md).
+Each box is a family of record kinds. See the full data model, all 185 kinds and 600 links between them: [docs/data-model-full.md](docs/data-model-full.md).
 <!-- END GENERATED: data-model overview -->
 
 ### Vocabulary
@@ -729,6 +734,7 @@ flowchart LR
   kind_bounded_response{{"<b>kind: bounded-response</b><br/>within a bound; needs<br/>deadline"}}
   kind_liveness{{"<b>kind: liveness</b><br/>eventually"}}
   kind_relational{{"<b>kind: relational</b><br/>two runs; needs evidence"}}
+  kind_parametric{{"<b>kind: parametric</b><br/>a quantity with limits;<br/>needs quantity"}}
   requirements_requirements["<b>Requirement</b><br/>requirements[] · REQ-…<br/><i>Needs and requirements</i>"]
   ANY_TERM[["Any catalog term"]]
   behavior_behavior_machines_variables["<b>Machine variable</b><br/>variables[]"]
@@ -744,6 +750,7 @@ flowchart LR
   requirements_requirements -->|"kind"| kind_bounded_response
   requirements_requirements -->|"kind"| kind_liveness
   requirements_requirements -->|"kind"| kind_relational
+  requirements_requirements -->|"kind"| kind_parametric
   requirements_requirements -->|"forEach"| ANY_TERM
   requirements_requirements -->|"deadline.clock"| behavior_behavior_machines_variables
   requirements_requirements -->|"until, after"| behavior_behavior_events
@@ -760,10 +767,11 @@ flowchart LR
   kind_bounded_response -->|"deadline check"| derived_quint_module
   kind_liveness -->|"temporal check, verify mode"| derived_quint_module
   kind_relational -->|"evidence, no machine"| derived_test
+  kind_parametric -->|"analysis or test, no machine"| derived_test
   classDef any fill:#ffffff,stroke:#888888,color:#444444
   class ANY_TERM any
   classDef derived fill:#e3eefb,stroke:#3d6fb0,color:#111111
-  class derived_quint_module,derived_quint_results,derived_formal_evidence,kind_reaction,kind_invariant,kind_bounded_response,kind_liveness,kind_relational derived
+  class derived_quint_module,derived_quint_results,derived_formal_evidence,kind_reaction,kind_invariant,kind_bounded_response,kind_liveness,kind_relational,kind_parametric derived
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
   class requirements_requirements,behavior_behavior_machines_variables,behavior_behavior_events,catalog_catalog_events,derived_trace_matrix,behavior_behavior_machines,behavior_behavior_machines_invariants,behavior_behavior_machines_transitions,derived_test other
 ```
@@ -952,6 +960,7 @@ flowchart LR
   assurance_assurance_threatScenarios["<b>Threat scenario</b><br/>threatScenarios[] · TS-…<br/><i>Assurance and security</i>"]
   assurance_assurance_risks["<b>Risk</b><br/>risks[] · RISK-…<br/><i>Assurance and security</i>"]
   ANY_ELEMENT[["Any model element"]]
+  electronics_electronics_constraints["<b>Layout constraint</b><br/>constraints[] · CON-…<br/>(required)<br/><i>Electronics</i>"]
   strategy_strategies["<b>Strategy</b><br/>strategies[] · STRAT-…<br/>(required)<br/><i>Strategy</i>"]
   file_engmod_yml --o|"codeCoverage.exempt[]"| engmod_yml_codeCoverage_exempt
   file_engmod_yml --o|"health"| engmod_yml_health
@@ -965,11 +974,12 @@ flowchart LR
   engmod_yml_health_waivers -->|"decision"| decisions_decisions
   engmod_yml_codeCoverage_exempt -->|"decision"| decisions_decisions
   engmod_yml_codeCoverage_exempt -->|"id"| ANY_ELEMENT
+  electronics_electronics_constraints -->|"reasons"| decisions_decisions
   strategy_strategies -->|"decision"| decisions_decisions
   classDef any fill:#ffffff,stroke:#888888,color:#444444
   class ANY_ELEMENT any
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class file_engmod_yml,assurance_assurance_threatScenarios,assurance_assurance_risks,strategy_strategies other
+  class file_engmod_yml,assurance_assurance_threatScenarios,assurance_assurance_risks,electronics_electronics_constraints,strategy_strategies other
 ```
 <!-- END GENERATED: data-model governance/governance -->
 
@@ -1274,6 +1284,71 @@ flowchart LR
   class doc_aviation,aviation_aviation_baselines other
 ```
 <!-- END GENERATED: data-model aviation/oversight -->
+
+### Electronics
+
+An optional electronics document models a KiCad design: boards, the blocks
+that own its sheets, the connector ports of each hardware interface, power
+rails with their load budgets, net classes and layout constraints, parts and
+the checks (ERC, DRC, netlist, bring-up) that verify them. `engkicad check`
+reads the schematic and its netlist and reports each finding as a diagnostic.
+
+#### Boards, blocks, ports and rails
+
+<!-- BEGIN GENERATED: data-model electronics/boards -->
+```mermaid
+flowchart LR
+  electronics_electronics_blocks["<b>Block</b><br/>blocks[] · BLK-… (required)"]
+  electronics_electronics_boards["<b>Board</b><br/>boards[] · BRD-… (required)"]
+  electronics_electronics_ports["<b>Port</b><br/>ports[] · PORT-… (required)"]
+  electronics_electronics_rails["<b>Rail</b><br/>rails[] · RAIL-… (required)"]
+  architecture_architecture_hardwareInterfaces["<b>Hardware interface</b><br/>hardwareInterfaces[] ·<br/>HWIF-…<br/><i>Architecture</i>"]
+  architecture_architecture_hardwareItems["<b>Hardware item</b><br/>hardwareItems[] · HW-…<br/><i>Architecture</i>"]
+  architecture_architecture_functionalUnits["<b>Functional unit</b><br/>functionalUnits[] · FU-…<br/><i>Architecture</i>"]
+  requirements_requirements["<b>Requirement</b><br/>requirements[] · REQ-…<br/><i>Needs and requirements</i>"]
+  electronics_electronics_verifications["<b>Electronics verification</b><br/>verifications[] · VER-…<br/>(required)"]
+  architecture_architecture_hardwareInterfaces -->|"from, to"| architecture_architecture_hardwareItems
+  electronics_electronics_boards -->|"hardwareItem"| architecture_architecture_hardwareItems
+  electronics_electronics_blocks -->|"board"| electronics_electronics_boards
+  electronics_electronics_blocks -->|"realizes"| architecture_architecture_functionalUnits
+  electronics_electronics_blocks -->|"realizes"| architecture_architecture_hardwareItems
+  electronics_electronics_blocks -->|"requirements"| requirements_requirements
+  electronics_electronics_ports -->|"interface"| architecture_architecture_hardwareInterfaces
+  electronics_electronics_rails -->|"source, loads.block"| electronics_electronics_blocks
+  electronics_electronics_verifications -->|"board"| electronics_electronics_boards
+  classDef other fill:#eeeeee,stroke:#888888,color:#222222
+  class architecture_architecture_hardwareInterfaces,architecture_architecture_hardwareItems,architecture_architecture_functionalUnits,requirements_requirements,electronics_electronics_verifications other
+```
+<!-- END GENERATED: data-model electronics/boards -->
+
+#### Parts, layout rules and verification
+
+<!-- BEGIN GENERATED: data-model electronics/layout -->
+```mermaid
+flowchart LR
+  electronics_electronics_constraints["<b>Layout constraint</b><br/>constraints[] · CON-…<br/>(required)"]
+  electronics_electronics_netClasses["<b>Net class</b><br/>netClasses[] · NC-…<br/>(required)"]
+  electronics_electronics_parts["<b>Part</b><br/>parts[] · PART-… (required)"]
+  electronics_electronics_verifications["<b>Electronics verification</b><br/>verifications[] · VER-…<br/>(required)"]
+  doc_electronics["<b>Electronics document</b><br/>electronics"]
+  requirements_requirements["<b>Requirement</b><br/>requirements[] · REQ-…<br/><i>Needs and requirements</i>"]
+  decisions_decisions["<b>Decision</b><br/>decisions[] · ADR-…, DEC-…<br/><i>Decisions and governance</i>"]
+  architecture_architecture_hardwareInterfaces["<b>Hardware interface</b><br/>hardwareInterfaces[] ·<br/>HWIF-…<br/><i>Architecture</i>"]
+  electronics_electronics_boards["<b>Board</b><br/>boards[] · BRD-… (required)"]
+  doc_electronics --o|"electronics.constraints[]"| electronics_electronics_constraints
+  doc_electronics --o|"electronics.netClasses[]"| electronics_electronics_netClasses
+  doc_electronics --o|"electronics.parts[]"| electronics_electronics_parts
+  doc_electronics --o|"electronics.verifications[]"| electronics_electronics_verifications
+  electronics_electronics_constraints -->|"netClass"| electronics_electronics_netClasses
+  electronics_electronics_constraints -->|"reasons"| requirements_requirements
+  electronics_electronics_constraints -->|"reasons"| decisions_decisions
+  electronics_electronics_parts -->|"i2c.interface"| architecture_architecture_hardwareInterfaces
+  electronics_electronics_verifications -->|"requirements"| requirements_requirements
+  electronics_electronics_verifications -->|"board"| electronics_electronics_boards
+  classDef other fill:#eeeeee,stroke:#888888,color:#222222
+  class doc_electronics,requirements_requirements,decisions_decisions,architecture_architecture_hardwareInterfaces,electronics_electronics_boards other
+```
+<!-- END GENERATED: data-model electronics/layout -->
 
 ## A larger ecosystem
 

@@ -1,0 +1,258 @@
+// ENGMODEL-OWNER-UNIT: FU-ELECTRONICS-CHECKS
+package main
+
+// engkicad checks the KiCad sources of the electronics document against the
+// model and writes the files generated from it (ADR-EMG-310). `engkicad
+// check` reads the .kicad_sch hierarchy and the XML netlist of each board and
+// prints the electronics diagnostics, the same engdoc and engtrace report.
+// `engkicad rules` writes the .kicad_dru of the layout constraints and
+// `engkicad rust` the Rust constants of the hardware interfaces; with --check
+// they write nothing and fail when the file differs.
+
+import (
+	"encoding/json"
+	"flag"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+	"sort"
+	"strings"
+
+	"github.com/labeth/engineering-model-go/internal/electronics"
+	"github.com/labeth/engineering-model-go/internal/model"
+	"github.com/labeth/engineering-model-go/internal/validate"
+)
+
+// Exit codes: 0 no error, 1 an error finding or a stale file, 2 a usage or
+// input error.
+const (
+	exitOK    = 0
+	exitFail  = 1
+	exitUsage = 2
+)
+
+// streams are the standard streams of a run.
+type streams struct {
+	out, err io.Writer
+}
+
+// command is one engkicad subcommand.
+type command struct {
+	summary string
+	run     func(args []string, s streams) int
+}
+
+var commands = map[string]command{
+	"check": {summary: "check the KiCad sources of the boards against the model", run: runCheck},
+	"rules": {summary: "write the .kicad_dru of the layout constraints (electronics.generate.kicadRules)", run: runGenerate("rules", "electronics.generate.kicadRules")},
+	"rust":  {summary: "write the Rust constants of the hardware interfaces (electronics.generate.rustConstants)", run: runGenerate("rust", "electronics.generate.rustConstants")},
+}
+
+// TRLC-LINKS: REQ-EMG-311, REQ-EMG-319, REQ-EMG-321
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, IF-CLI-ENGKICAD
+func main() {
+	os.Exit(run(os.Args[1:], streams{out: os.Stdout, err: os.Stderr}))
+}
+
+// run dispatches to the subcommand named by args[0].
+// TRLC-LINKS: REQ-EMG-311
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, IF-CLI-ENGKICAD
+func run(args []string, s streams) int {
+	if len(args) == 0 {
+		usage(s.err)
+		return exitUsage
+	}
+	switch args[0] {
+	case "-h", "--help", "help":
+		usage(s.out)
+		return exitOK
+	}
+	cmd, ok := commands[args[0]]
+	if !ok {
+		fmt.Fprintf(s.err, "engkicad: unknown command %q\n", args[0])
+		usage(s.err)
+		return exitUsage
+	}
+	return cmd.run(args[1:], s)
+}
+
+// guide says what engkicad does.
+const guide = `engkicad checks a KiCad design against the electronics document of the model
+(documents.electronics): every sheet and symbol in a block, the EM_BLOCK,
+EM_IF, EM_REQ and EM_PART properties resolving, the connector pins of the
+interface ports on their nets, the rail budgets, the power inputs on rails,
+the supply voltages within the part ratings, unique I2C addresses per bus and
+complete parts. It reads the .kicad_sch files directly and the nets from the
+XML netlist of each board:
+
+  kicad-cli sch export netlist --format kicadxml -o hw/board.net.xml hw/board.kicad_sch
+  engkicad check --model engmod.yml
+  engkicad rules --model engmod.yml          # writes electronics.generate.kicadRules
+  engkicad rust --model engmod.yml --check   # fails when the Rust constants drift
+`
+
+// usage prints the command list.
+// TRLC-LINKS: REQ-EMG-311
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func usage(w io.Writer) {
+	names := make([]string, 0, len(commands))
+	for name := range commands {
+		names = append(names, name)
+	}
+	sort.Strings(names)
+	fmt.Fprintln(w, "usage: engkicad <command> --model <engmod.yml> [flags]")
+	fmt.Fprintln(w)
+	fmt.Fprint(w, guide)
+	fmt.Fprintln(w)
+	fmt.Fprintln(w, "commands:")
+	for _, name := range names {
+		fmt.Fprintf(w, "  %-8s %s\n", name, commands[name].summary)
+	}
+	fmt.Fprintln(w)
+	fmt.Fprintln(w, "run engkicad <command> -h for the flags of a command")
+}
+
+// loadModel loads the model of --model, or reports why it cannot.
+// TRLC-LINKS: REQ-EMG-311
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, FU-MODEL-LOADER
+func loadModel(path string, s streams) (model.Bundle, bool) {
+	if strings.TrimSpace(path) == "" {
+		fmt.Fprintln(s.err, "engkicad: --model is required")
+		return model.Bundle{}, false
+	}
+	b, err := model.LoadBundle(path)
+	if err != nil {
+		fmt.Fprintln(s.err, "error:", err)
+		return model.Bundle{}, false
+	}
+	if !b.Sources.Has("electronics") {
+		fmt.Fprintln(s.err, "engkicad: the model names no electronics document (documents.electronics in engmod.yml)")
+		return model.Bundle{}, false
+	}
+	return b, true
+}
+
+// runCheck runs engkicad check.
+// TRLC-LINKS: REQ-EMG-311, REQ-EMG-312, REQ-EMG-313, REQ-EMG-314, REQ-EMG-315, REQ-EMG-316, REQ-EMG-317, REQ-EMG-318
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, IF-CLI-ENGKICAD, FLOW-ELECTRONICS-CHECK, DO-MODEL-DIAGNOSTICS
+func runCheck(args []string, s streams) int {
+	fs := flag.NewFlagSet("check", flag.ContinueOnError)
+	fs.SetOutput(s.err)
+	modelPath := fs.String("model", "", "path to engmod.yml manifest")
+	format := fs.String("format", "text", "output format: text or json")
+	if fs.Parse(args) != nil {
+		return exitUsage
+	}
+	b, ok := loadModel(*modelPath, s)
+	if !ok {
+		return exitUsage
+	}
+	diags := validate.SortDiagnostics(append(validate.ElectronicsDiagnostics(b), electronics.Scan(b).Diagnostics...))
+	printDiagnostics(s, diags, *format)
+	if validate.HasErrors(diags) {
+		return exitFail
+	}
+	return exitOK
+}
+
+// printDiagnostics prints the findings as text lines with their fixes, or
+// as a JSON list.
+// TRLC-LINKS: REQ-EMG-311
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func printDiagnostics(s streams, diags []validate.Diagnostic, format string) {
+	if format == "json" {
+		enc := json.NewEncoder(s.out)
+		enc.SetIndent("", "  ")
+		_ = enc.Encode(append([]validate.Diagnostic{}, diags...))
+		return
+	}
+	for _, d := range diags {
+		fmt.Fprintln(s.out, d.Line())
+		if d.Remedy != "" {
+			fmt.Fprintln(s.out, "  fix:", d.Remedy)
+		}
+	}
+	if len(diags) == 0 {
+		fmt.Fprintln(s.out, "ok: no electronics findings")
+	}
+}
+
+// runGenerate is engkicad rules or rust: it writes the generated file the
+// field names, or with --check compares it.
+// TRLC-LINKS: REQ-EMG-319, REQ-EMG-321
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, IF-CLI-ENGKICAD
+func runGenerate(name, field string) func(args []string, s streams) int {
+	return func(args []string, s streams) int {
+		fs := flag.NewFlagSet(name, flag.ContinueOnError)
+		fs.SetOutput(s.err)
+		modelPath := fs.String("model", "", "path to engmod.yml manifest")
+		check := fs.Bool("check", false, "write nothing; exit 1 when the file differs from what the model generates")
+		if fs.Parse(args) != nil {
+			return exitUsage
+		}
+		b, ok := loadModel(*modelPath, s)
+		if !ok {
+			return exitUsage
+		}
+		return generate(b, genRequest{field: field, check: *check}, s)
+	}
+}
+
+// genRequest is the generated file a command writes, by its field under
+// electronics.generate, and whether it only checks it.
+type genRequest struct {
+	field string
+	check bool
+}
+
+// generate writes or checks the generated file of a field.
+// TRLC-LINKS: REQ-EMG-319, REQ-EMG-321
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func generate(b model.Bundle, req genRequest, s streams) int {
+	root := filepath.Dir(b.ManifestPath)
+	for _, g := range electronics.GeneratedFiles(b) {
+		if g.Field != req.field {
+			continue
+		}
+		if req.check {
+			return checkGenerated(g, root, s)
+		}
+		return writeGenerated(g, root, s)
+	}
+	fmt.Fprintf(s.err, "engkicad: the electronics document sets no %s\n", req.field)
+	return exitUsage
+}
+
+// checkGenerated reports whether a generated file is current.
+// TRLC-LINKS: REQ-EMG-319, REQ-EMG-321
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func checkGenerated(g electronics.Generated, root string, s streams) int {
+	if g.Stale(root) {
+		fmt.Fprintf(s.err, "%s is stale: run engkicad without --check to regenerate it\n", g.Path)
+		return exitFail
+	}
+	fmt.Fprintf(s.out, "ok: %s is current\n", g.Path)
+	return exitOK
+}
+
+// writeGenerated writes a generated file inside the model folder.
+// TRLC-LINKS: REQ-EMG-319, REQ-EMG-321
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
+func writeGenerated(g electronics.Generated, root string, s streams) int {
+	path := filepath.Join(root, filepath.FromSlash(g.Path))
+	if rel, err := filepath.Rel(root, path); err != nil || strings.HasPrefix(rel, "..") {
+		fmt.Fprintf(s.err, "engkicad: %s is outside the model folder\n", g.Path)
+		return exitUsage
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		fmt.Fprintln(s.err, "error:", err)
+		return exitFail
+	}
+	if err := os.WriteFile(path, []byte(g.Content), 0o644); err != nil {
+		fmt.Fprintln(s.err, "error:", err)
+		return exitFail
+	}
+	fmt.Fprintf(s.out, "wrote %s\n", g.Path)
+	return exitOK
+}

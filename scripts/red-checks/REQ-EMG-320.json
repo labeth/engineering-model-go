@@ -1,0 +1,19 @@
+{
+  "requirement": "REQ-EMG-320",
+  "checks": [
+    {
+      "file": "internal/electronics/trace.go",
+      "find": "\t\tallocate(out, r.ID, r.AppliesTo)",
+      "replace": "\t\t_ = r",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./cmd/engkicad"],
+      "expected": { "verdict": "RED", "assertion": "TestTraceItemsOfTheFixture" }
+    },
+    {
+      "file": "internal/electronics/trace.go",
+      "find": "\t\tif v.Severity == \"error\" {",
+      "replace": "\t\tif v.Severity != \"\" {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./cmd/engkicad"],
+      "expected": { "verdict": "RED", "assertion": "TestVerificationResults" }
+    }
+  ]
+}

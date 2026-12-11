@@ -3074,3 +3074,157 @@ requirements:
       - EVT-GO-API-CALL-RECEIVED
       - FLOW-GO-READ-MODEL
     realizes: [CAP-EMG-GO-API]
+  - id: REQ-EMG-310
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall report each field of the electronics document that names no record of the kind the field takes.'
+    notes: 'ADR-EMG-310. documents.electronics is an optional document (internal/model/schema/electronics.cue, #ElectronicsDocument) with boards (BRD-), blocks (BLK-), ports (PORT-), rails (RAIL-), net classes (NC-), layout constraints (CON-), parts (PART-) and verifications (VER-, shared with the control verifications), plus generate. The hardware interface gains speedHz and signals, the requirement gains kind parametric and quantity. Its IDs join model.duplicate_id and become appliesTo targets. electronics.reference_unknown is an error at every tier; the electronics rules are opt-in and need no rollout.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the electronics fixture loads, then it validates without finding; when a block names an unknown board, a port an unknown interface, a rail load a functional unit instead of a block, a constraint an unknown net class, a part an unknown interface or a verification an unknown requirement, then one electronics.reference_unknown error names the field path and the value; a model without the document reports none.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - FU-MODEL-LOADER
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-311
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall report each KiCad schematic or netlist file of a board that it cannot read within the file, sheet and nesting limits.'
+    notes: 'ADR-EMG-310. internal/kicad reads the .kicad_sch s-expressions (iteratively, at most 256 nested lists and 4 Mi nodes) and the kicadxml netlist (encoding/xml), each file a regular file inside the model folder, not a symlink and not behind a symlinked folder, at most 8 MiB, at most 512 sheet files and 32 levels, with sheet cycles refused. Connectivity comes from the netlist only: without one the net checks do not run (electronics.netlist_missing, a warning), and a netlist whose references are not the schematic''s is electronics.netlist_stale.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the fixture is read, then its three sheets, its symbols with their properties and pins and its netlist nets load; when the s-expressions do not balance, nest deeper than the limit, the file is larger than the limit, is a symlink, lies outside the model folder or a sheet includes itself, then electronics.kicad_unreadable names the file; a board without a netlist gives electronics.netlist_missing as a warning; a netlist with a component the schematic lacks gives electronics.netlist_stale.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - EVT-ELECTRONICS-CHECK-REQUESTED
+      - FLOW-ELECTRONICS-CHECK
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-312
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall report each schematic sheet below the root and each symbol of a board that is in no block of the model.'
+    notes: 'ADR-EMG-310. A sheet below the root carries EM_BLOCK or inherits it from a parent sheet below the root; a block that names a sheet without its marker is electronics.block_marker_missing, a sheet in no block electronics.sheet_orphan. The root sheet is in the block whose sheet is /. A symbol is in its own EM_BLOCK or its sheet''s block, else electronics.symbol_orphan (power symbols are left out). A sheet EM_BLOCK of a block of another sheet, or a block sheet the schematic lacks, is electronics.block_sheet_mismatch.'
+    verificationMethods: [test]
+    verificationCriteria: 'When EM_BLOCK is removed from a sheet that a block names, then electronics.block_marker_missing names the sheet; when the block is also removed, then electronics.sheet_orphan; when the root has no block, then each root symbol without EM_BLOCK is electronics.symbol_orphan; when a block names a sheet the schematic lacks, then electronics.block_sheet_mismatch.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-313
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall report each EM_BLOCK, EM_IF, EM_REQ and EM_PART value of a schematic that names no record of its kind.'
+    notes: 'ADR-EMG-310. EM_BLOCK takes a BLK-*, EM_IF one or more HWIF-*, EM_REQ one or more REQ-*, EM_PART one PART-*, comma-separated; a value of another kind says which kind it is. The code is electronics.link_unknown, an error at every tier.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the EM_IF of a symbol names HWIF-UNKNOWN, or its EM_PART names a requirement, then electronics.link_unknown names the symbol source, the property and the value.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-314
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall report each port whose connector pin is not on its net and each hardware interface signal net that no part with its EM_IF reaches.'
+    notes: 'ADR-EMG-310. A port signal must be a signal of its interface with that net (electronics.port_signal_mismatch, model), a signal of an interface with ports for others but none for it is electronics.signal_without_port (a warning); in the netlist the connector pin of a port must be on the port net (electronics.port_net_mismatch: swapped pins); each symbol with EM_IF has a pin on at least one signal net and each signal net has a pin of at least one such symbol, so a pull-up may carry EM_IF (electronics.interface_net_unconnected).'
+    verificationMethods: [test]
+    verificationCriteria: 'When the nets of two connector pins of the fixture are swapped in the netlist, then electronics.port_net_mismatch names both ports; when a port signal is not on its interface, then electronics.port_signal_mismatch; when the sensor loses its SCL pin, then electronics.interface_net_unconnected names the SCL net; a symbol with EM_IF on SDA only is no finding while another reaches SCL.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-315
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall report each rail whose loads with the margin exceed its maximum current and each power input pin on a net that is no rail and no ground net.'
+    notes: 'ADR-EMG-310. sum(loads[].currentA) x (1 + marginPct/100) > maxCurrentA is electronics.rail_overloaded (marginPct defaults to 20); a power_in pin of the netlist on a net that is no rail net and not in groundNets (default GND) is electronics.power_pin_unrailed.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a rail load of the fixture rises above the budget, then electronics.rail_overloaded names the rail with the sum and the limit; when a power input is moved to an unmodeled net, then electronics.power_pin_unrailed names the symbol, the pin and the net.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-316
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall report each rail whose voltage band leaves a parametric requirement that applies to it or the rated range of a supply pin on it.'
+    notes: 'ADR-EMG-310. A rail band is nominalV +/- tolerancePct. A kind: parametric requirement with quantity.unit V and the rail in appliesTo is electronics.rail_out_of_requirement when the band leaves min..max; a part supply pin (by lib pin name) on the rail is electronics.supply_voltage_out_of_range when the band leaves minV..maxV. A parametric requirement without a bounded quantity is requirement.quantity_missing (the requirement kind tier row).'
+    verificationMethods: [test]
+    verificationCriteria: 'When the 3.3 V rail of the fixture becomes 5 V, then electronics.rail_out_of_requirement names REQ-NODE-002 and electronics.supply_voltage_out_of_range names the sensor supply pin; a parametric requirement without quantity gives requirement.quantity_missing.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-317
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall report each pair of parts with one I2C address on one I2C bus.'
+    notes: 'ADR-EMG-310. In the model two parts with one i2c.address on one interface are electronics.i2c_address_duplicate; in the netlist the bus of an I2C interface is the net of its SDA signal and two symbols whose parts have one address on it are the same code.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the EEPROM of the fixture takes the sensor address 0x48, then electronics.i2c_address_duplicate is reported for the model and for the bus with both references.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-318
+    status: implemented
+    text: 'When model check is requested, the engineering model go shall report each part without its identity fields and each symbol whose part number differs from its part.'
+    notes: 'ADR-EMG-310. A part needs mpn, manufacturer, lifecycle and exportClass (electronics.part_incomplete); a symbol with EM_PART and an MPN other than the part mpn is electronics.part_mismatch; a symbol with an MPN but no Manufacturer is electronics.symbol_part_incomplete (a warning).'
+    verificationMethods: [test]
+    verificationCriteria: 'When a part loses its exportClass, then electronics.part_incomplete; when a symbol MPN differs from its part, then electronics.part_mismatch; when its Manufacturer is removed, then electronics.symbol_part_incomplete as a warning.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-319
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall write the KiCad custom rules of the layout constraints and report a committed rules file that differs from them.'
+    notes: 'ADR-EMG-310. engkicad rules writes electronics.generate.kicadRules: (version 1), a generated header and one rule per constraint with the condition A.NetName == pattern of its net class and the constraint with its bound (default max for length, skew and via_count, else min). Units are mm, mil and in, ps for length and skew only, because KiCad 10 rejects a whole file with another unit; a unit that does not fit or a pattern with a quote is electronics.constraint_invalid. engkicad rules --check and the model check report a stale file as electronics.generated_stale.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the fixture rules are generated, then they equal the committed .kicad_dru, which KiCad 10.0.8 accepts; when a constraint value changes, then engkicad rules --check exits 1 and the model check gives electronics.generated_stale; when a constraint of kind clearance has unit ps, then electronics.constraint_invalid.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - IF-CLI-ENGKICAD
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-320
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall show each block that realizes a requirement as a hardware trace item and each electronics verification with its result.'
+    notes: 'ADR-EMG-310. The code inference adds a kicad_sheet item per block with parts, linked to the requirements in block.requirements and in appliesTo of the block, and a kicad_symbol item per symbol with EM_IF, EM_REQ or a port; the trace matrix lists them as code refs with their kind. A VER- verification is a check of the trace: erc and drc pass when their kicad-cli JSON report has no error, netlist when the board has no error finding, others from their result file; a missing report is not-run.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the fixture is traced, then REQ-NODE-001 is implemented by the kicad_sheet item of BLK-SENSOR and verified by VER-NODE-BRINGUP, VER-NODE-ERC passes on the committed ERC report and fails on one with an error, and VER-NODE-NETLIST fails when a check finds an error.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - FU-CODEMAP-INFERENCE
+      - FU-ALLOCATION-TRACE
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-321
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall write the Rust constants of the hardware interfaces and report a committed constants file that differs from them.'
+    notes: 'ADR-EMG-310. engkicad rust writes electronics.generate.rustConstants: a Pin struct with documented fields (connector, pin, signal, net) and a module per hardware interface with SPEED_HZ, one Pin const per port named by the port ID (PORT_J1_SDA, so a moved pin changes the value, not the name) and one <PART-ID>_ADDR const per I2C part. engkicad rust --check and the model check report a stale file as electronics.generated_stale.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the fixture constants are generated, then they equal the committed board.rs, which rustc compiles with -D missing_docs -D warnings; when a port pin changes, then the constant keeps its name, takes the new pin and the committed file is electronics.generated_stale.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - IF-CLI-ENGKICAD
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-322
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall show one trace row for each hardware interface with its hardware and its software and report each interface that only one side implements.'
+    notes: 'ADR-EMG-310. In a model with documents.electronics the trace matrix gains interfaces: per HWIF its ports, the kicad_symbol items whose EM_IF names it or that carry its port, the code with ENGMODEL-LINKS to it or to its softwareInterfaceRef (Rust included), and a status both, hardware-only, software-only or none. architecture.interface_one_sided reports hardware-only and software-only with the tier row WWWEE.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the fixture is traced, then HWIF-HOST-I2C has status both with the connector and the sensor as hardware and the Rust driver as software; when the driver loses its marker, then the status is hardware-only and architecture.interface_one_sided is reported, a warning at mvp and an error at operational; a model without the document has no interfaces.'
+    appliesTo:
+      - FU-ALLOCATION-TRACE
+      - FU-ELECTRONICS-CHECKS
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-ELECTRONICS]

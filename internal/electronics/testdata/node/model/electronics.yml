@@ -1,0 +1,125 @@
+schemaVersion: 3
+electronics:
+  boards:
+  - id: BRD-NODE
+    name: Sensor node board
+    layers: 2
+    hardwareItem: HW-NODE-BOARD
+    schematic: hardware/node.kicad_sch
+    netlist: hardware/node.net.xml
+    groundNets: [GND]
+  blocks:
+  - id: BLK-CONN
+    name: Host connector
+    board: BRD-NODE
+    sheet: /
+    realizes: [FU-HOST-LINK]
+  - id: BLK-POWER
+    name: 3.3 V regulator
+    board: BRD-NODE
+    sheet: /power/
+    realizes: [FU-POWER]
+  - id: BLK-SENSOR
+    name: Sensor and memory
+    board: BRD-NODE
+    sheet: /sensor/
+    realizes: [FU-SENSING]
+  ports:
+  - id: PORT-J1-SDA
+    interface: HWIF-HOST-I2C
+    connector: J1
+    pin: "3"
+    signal: SDA
+    net: I2C_SDA
+    direction: bidirectional
+    voltage: 3.3
+  - id: PORT-J1-SCL
+    interface: HWIF-HOST-I2C
+    connector: J1
+    pin: "4"
+    signal: SCL
+    net: I2C_SCL
+    direction: in
+    voltage: 3.3
+  rails:
+  - id: RAIL-5V
+    name: Host supply
+    net: +5V
+    nominalV: 5
+    tolerancePct: 5
+    maxCurrentA: 0.5
+    loads:
+    - {block: BLK-POWER, currentA: 0.05}
+  - id: RAIL-3V3
+    name: 3.3 V
+    net: +3V3
+    nominalV: 3.3
+    tolerancePct: 3
+    maxCurrentA: 0.15
+    source: BLK-POWER
+    loads:
+    - {block: BLK-SENSOR, currentA: 0.012}
+  netClasses:
+  - id: NC-POWER
+    name: Power
+    pattern: "+*"
+    voltageClass: low
+  - id: NC-I2C
+    name: I2C
+    pattern: I2C_*
+    voltageClass: low
+  constraints:
+  - id: CON-POWER-WIDTH
+    kind: track_width
+    value: 0.4
+    unit: mm
+    netClass: NC-POWER
+    reasons: [REQ-NODE-004]
+  - id: CON-I2C-LENGTH
+    kind: length
+    value: 100
+    unit: mm
+    netClass: NC-I2C
+    reasons: [ADR-NODE-001]
+  parts:
+  - id: PART-REG
+    mpn: LDO-3V3-EX
+    manufacturer: Example Semiconductors
+    lifecycle: active
+    exportClass: EAR99
+    supplyPins:
+    - {pin: VIN, minV: 4.0, maxV: 6.0}
+  - id: PART-TEMP
+    mpn: TEMP-I2C-01
+    manufacturer: Example Semiconductors
+    lifecycle: active
+    exportClass: EAR99
+    supplyPins:
+    - {pin: VDD, minV: 1.4, maxV: 3.6}
+    i2c: {interface: HWIF-HOST-I2C, address: 0x48}
+  - id: PART-EEPROM
+    mpn: EEPROM-I2C-02
+    manufacturer: Example Memories
+    lifecycle: nrnd
+    exportClass: EAR99
+    supplyPins:
+    - {pin: VDD, minV: 1.7, maxV: 3.6}
+    i2c: {interface: HWIF-HOST-I2C, address: 0x50}
+  verifications:
+  - id: VER-NODE-NETLIST
+    kind: netlist
+    command: kicad-cli sch export netlist --format kicadxml -o hardware/node.net.xml hardware/node.kicad_sch
+    evidence: hardware/node.net.xml
+    requirements: [REQ-NODE-001, REQ-NODE-003]
+  - id: VER-NODE-ERC
+    kind: erc
+    command: kicad-cli sch erc --format json -o test-results/kicad/erc.json hardware/node.kicad_sch
+    evidence: test-results/kicad/erc.json
+    requirements: [REQ-NODE-003]
+  - id: VER-NODE-BRINGUP
+    kind: test
+    evidence: test-results/bringup.json
+    requirements: [REQ-NODE-002]
+  generate:
+    kicadRules: hardware/node.kicad_dru
+    rustConstants: firmware/src/board.rs

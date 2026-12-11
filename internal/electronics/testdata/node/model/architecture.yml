@@ -1,0 +1,42 @@
+schemaVersion: 3
+architecture:
+  functionalGroups:
+  - id: FG-NODE
+    name: Sensor node
+    prose: The functions of the sensor node board.
+  functionalUnits:
+  - id: FU-POWER
+    group: FG-NODE
+    name: Power conversion
+    prose: Converts the host supply to the 3.3 V rail.
+  - id: FU-SENSING
+    group: FG-NODE
+    name: Sensing
+    prose: Measures the temperature and keeps the calibration.
+  - id: FU-HOST-LINK
+    group: FG-NODE
+    name: Host link
+    prose: Connects the node to its host.
+  interfaces:
+  - id: IF-SENSOR-DRIVER
+    name: Sensor driver
+    protocol: I2C
+    owner: FU-SENSING
+  hardwareItems:
+  - id: HW-NODE-BOARD
+    name: Sensor node board
+    kind: board
+  - id: HW-HOST
+    name: Host
+    kind: processor
+  hardwareInterfaces:
+  - id: HWIF-HOST-I2C
+    name: Host I2C bus
+    busType: I2C
+    from: HW-HOST
+    to: HW-NODE-BOARD
+    softwareInterfaceRef: IF-SENSOR-DRIVER
+    speedHz: 400000
+    signals:
+    - {name: SDA, net: I2C_SDA}
+    - {name: SCL, net: I2C_SCL}

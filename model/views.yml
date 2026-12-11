@@ -352,6 +352,29 @@ design:
         title: Code Health Traceability
         narrative: Joins functions to functional units by the owner marker and to requirements by the TRLC-LINKS of marker-linked
           symbols, and explains each score by the deductions that produced it.
+  - id: FU-ELECTRONICS-CHECKS
+    group: FG-VALIDATION-ANALYSIS
+    views:
+      architecture_intent:
+        title: Electronics Checks Intent
+        narrative: Gives a KiCad design the checks code has (ownership, links, trace, interfaces and types) by reading the
+          schematic and its netlist against the electronics document and reporting each finding as a diagnostic with a code.
+      communication:
+        title: Electronics Checks Communication
+        narrative: Reads the electronics document, the .kicad_sch files and the XML netlist, reports through engkicad check, the
+          model validation and the trace, and writes the .kicad_dru and Rust constants that engkicad rules and rust generate.
+      deployment:
+        title: Electronics Checks Deployment
+        narrative: Runs locally and in CI as a Go library and the engkicad CLI; it never runs KiCad, which a project runs to
+          export the netlist and the ERC and DRC reports.
+      security:
+        title: Electronics Checks Security
+        narrative: Parses KiCad files as data inside the model folder only, refuses symlinks, bounds the file size, the sheet
+          count and depth, the nesting and the node count, and writes generated files only inside the model folder.
+      traceability:
+        title: Electronics Checks Traceability
+        narrative: Turns sheets and symbols with EM_BLOCK, EM_IF, EM_REQ and EM_PART into trace items, so a requirement allocated
+          to a block is implemented by the board and each hardware interface has one row with its hardware and its software.
   - id: FU-VIEW-PROJECTION
     group: FG-ARTIFACT-GENERATION
     views:
