@@ -704,6 +704,12 @@ package 'engineering-model-go' {
     attribute 'ADR-EMG-327';
 
     @EngineeringElement {
+        sourceId = "ADR-EMG-328";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-328';
+
+    @EngineeringElement {
         sourceId = "AV-COMPOSED-MODEL-CONTENT";
         conceptKind = "engineering_extension";
     }
@@ -7231,6 +7237,33 @@ package 'engineering-model-go' {
     requirement def 'REQ-EMG-335' {
         attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall report each layout constraint that names no reason and show each constraint as a hardware trace item at its rule.";
         attribute 'notes' : 'String' = "ADR-EMG-323. A constraint without reasons loads and is electronics.constraint_unreasoned; each constraint with a rule in a generated rules file is a trace item of kind kicad_rule implementing the requirements among its reasons.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-336";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-336' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall mark each generated source with its owner unit, its generator and the links of each interface section, and report each interface whose only code is a generated file as one-sided.";
+        attribute 'notes' : 'String' = "ADR-EMG-328. Every generated constants file carries ENGMODEL-OWNER-UNIT from electronics.generate.ownerUnit and ENGMODEL-GENERATED: engkicad <subcommand>; each interface section carries ENGMODEL-LINKS with the HWIF ID and its data objects. A file with the marker is the contract of its interfaces and never their implementation: architecture.interface_one_sided still fires when only a generated file links an interface. A hand-written file with the marker, or one whose marker names another subcommand, is electronics.generated_marker_foreign; a generated file that differs is electronics.generated_stale.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-337";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-337' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall check the data objects of each hardware interface and report each data object no code of a unit on the interface links and each code item that links an interface and a data object it does not carry.";
+        attribute 'notes' : 'String' = "ADR-EMG-328. A hardware interface lists dataObjects: [DATA-...]; an unknown ID is model.invalid_hardware_data_object. A unit on the interface owns hand-written code that links it; generated files and tests do not count. architecture.interface_data_unlinked and architecture.interface_data_undeclared have tier row WWWEE.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-338";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-338' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall write the constants of the hardware interfaces in C, Go, TypeScript, Python and SystemVerilog and the rules of each board with a rules path, read the trace markers of each, and report each such file that differs from them.";
+        attribute 'notes' : 'String' = "ADR-EMG-328. engkicad c, go, ts, py and sv write electronics.generate.c (a C99 and C++ header with an include guard), .go (consts and a Pin struct), .ts (as const objects), .py (Final constants and a frozen dataclass) and .sv (a package of localparams per interface). engkicad rules also writes electronics.boards[i].rules. The code scanner reads the markers of a Rust module, a grouped Go var block, an exported TypeScript const and a SystemVerilog package.";
     }
 
     @EngineeringElement {

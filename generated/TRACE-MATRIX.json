@@ -688,32 +688,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 165
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEIMPLEMENTATION",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 185
+          "line": 195
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 136
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEPROFILES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 123
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 149
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCESCOPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 175
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKHARDWAREINTERFACE",
@@ -728,72 +728,72 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGENDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 73
+          "line": 83
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGPAIR",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 110
+          "line": 120
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGRULES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 88
+          "line": 98
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 50
+          "line": 60
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGTYPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 63
+          "line": 73
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMARTIFACTS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 278
+          "line": 288
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMITEMS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 259
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKDEPENDENCIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 247
+          "line": 257
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKFIELDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 219
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 232
+          "line": 242
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 207
+          "line": 217
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 37
+          "line": 47
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--COLLECTDEPENDENCYALIASES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 196
+          "line": 206
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--ISGUARD",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 103
+          "line": 113
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-FLOWS-GO--CHECK",
@@ -6479,32 +6479,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 165
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEIMPLEMENTATION",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 185
+          "line": 195
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 136
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEPROFILES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 123
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 149
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCESCOPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 175
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKHARDWAREINTERFACE",
@@ -6519,72 +6519,72 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGENDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 73
+          "line": 83
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGPAIR",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 110
+          "line": 120
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGRULES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 88
+          "line": 98
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 50
+          "line": 60
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGTYPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 63
+          "line": 73
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMARTIFACTS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 278
+          "line": 288
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMITEMS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 259
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKDEPENDENCIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 247
+          "line": 257
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKFIELDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 219
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 232
+          "line": 242
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 207
+          "line": 217
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 37
+          "line": 47
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--COLLECTDEPENDENCYALIASES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 196
+          "line": 206
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--ISGUARD",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 103
+          "line": 113
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-FLOWS-GO--CHECK",
@@ -7233,37 +7233,42 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--GOFACTS",
           "path": "internal/codemap/declarations.go",
-          "line": 341
+          "line": 357
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--ISCOMMENT",
           "path": "internal/codemap/declarations.go",
-          "line": 264
+          "line": 265
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--NAMED",
           "path": "internal/codemap/declarations.go",
-          "line": 304
+          "line": 320
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--NOTECOMMENT",
           "path": "internal/codemap/declarations.go",
-          "line": 253
+          "line": 254
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--PYTHON",
           "path": "internal/codemap/declarations.go",
-          "line": 293
+          "line": 309
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--READ",
           "path": "internal/codemap/declarations.go",
-          "line": 273
+          "line": 274
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--RUSTFACTS",
           "path": "internal/codemap/declarations.go",
-          "line": 329
+          "line": 345
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--SCRIPT",
+          "path": "internal/codemap/declarations.go",
+          "line": 296
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-JAVASCRIPT-GO--ISJAVASCRIPT",
@@ -7273,37 +7278,37 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-JAVASCRIPT-GO--JAVASCRIPTBOUNDNAME",
           "path": "internal/codemap/javascript.go",
-          "line": 63
+          "line": 109
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-JAVASCRIPT-GO--JAVASCRIPTDECLARATION",
           "path": "internal/codemap/javascript.go",
-          "line": 28
+          "line": 74
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-JAVASCRIPT-GO--JAVASCRIPTDECLAREDNAME",
           "path": "internal/codemap/javascript.go",
-          "line": 42
+          "line": 88
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-JAVASCRIPT-GO--JAVASCRIPTDIAGNOSTICS",
           "path": "internal/codemap/javascript.go",
-          "line": 93
+          "line": 139
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-JAVASCRIPT-GO--JAVASCRIPTEXPRESSIONNAME",
           "path": "internal/codemap/javascript.go",
-          "line": 82
+          "line": 128
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-JAVASCRIPT-GO--JAVASCRIPTFUNCTIONVALUE",
           "path": "internal/codemap/javascript.go",
-          "line": 16
+          "line": 62
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-JAVASCRIPT-GO--JAVASCRIPTIDENTIFIER",
           "path": "internal/codemap/javascript.go",
-          "line": 72
+          "line": 118
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-KANI-GO--CFGARGUMENTSNAME",
@@ -7338,212 +7343,212 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--ATTACH",
           "path": "internal/codemap/scan.go",
-          "line": 468
+          "line": 469
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--AUTOTRACEID",
           "path": "internal/codemap/scan.go",
-          "line": 835
+          "line": 832
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--COLLECT",
           "path": "internal/codemap/scan.go",
-          "line": 585
+          "line": 586
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--CONTINUEBLOCK",
           "path": "internal/codemap/scan.go",
-          "line": 400
+          "line": 401
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--DECLARATIONNAME",
           "path": "internal/codemap/scan.go",
-          "line": 703
+          "line": 704
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--DECLARATIONSPEC",
           "path": "internal/codemap/scan.go",
-          "line": 682
+          "line": 683
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--DIAGNOSTICS",
           "path": "internal/codemap/scan.go",
-          "line": 616
+          "line": 617
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--EXTRACTDECLARATIONS",
           "path": "internal/codemap/scan.go",
-          "line": 550
+          "line": 551
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--FINISH",
           "path": "internal/codemap/scan.go",
-          "line": 493
+          "line": 494
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--FIRSTIDENTIFIER",
           "path": "internal/codemap/scan.go",
-          "line": 745
+          "line": 742
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--FIRSTLINE",
           "path": "internal/codemap/scan.go",
-          "line": 760
+          "line": 757
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--INDEX",
           "path": "internal/codemap/scan.go",
-          "line": 356
+          "line": 357
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--ISATTRIBUTELIKE",
           "path": "internal/codemap/scan.go",
-          "line": 829
+          "line": 826
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--ISCOMMENTLIKE",
           "path": "internal/codemap/scan.go",
-          "line": 822
+          "line": 819
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--ISFILLER",
           "path": "internal/codemap/scan.go",
-          "line": 417
+          "line": 418
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--JAVASCRIPTSPEC",
           "path": "internal/codemap/scan.go",
-          "line": 665
+          "line": 666
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--JOINLINENUMBERS",
           "path": "internal/codemap/scan.go",
-          "line": 807
+          "line": 804
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--KINDSET",
           "path": "internal/codemap/scan.go",
-          "line": 693
+          "line": 694
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--MARKERVALUE",
           "path": "internal/codemap/scan.go",
-          "line": 772
+          "line": 769
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--NAMEDCHILDREN",
           "path": "internal/codemap/scan.go",
-          "line": 870
+          "line": 867
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--NEWFILESCAN",
           "path": "internal/codemap/scan.go",
-          "line": 337
+          "line": 338
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--READMARKER",
           "path": "internal/codemap/scan.go",
-          "line": 425
+          "line": 426
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--READSCANFILE",
           "path": "internal/codemap/scan.go",
-          "line": 261
+          "line": 262
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--READTRLCLINKS",
           "path": "internal/codemap/scan.go",
-          "line": 448
+          "line": 449
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--REPORTUNATTACHED",
           "path": "internal/codemap/scan.go",
-          "line": 480
+          "line": 481
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCAN",
           "path": "internal/codemap/scan.go",
-          "line": 134
+          "line": 135
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANBASEOF",
           "path": "internal/codemap/scan.go",
-          "line": 164
+          "line": 165
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANFILE",
           "path": "internal/codemap/scan.go",
-          "line": 294
+          "line": 295
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANLINE",
           "path": "internal/codemap/scan.go",
-          "line": 386
+          "line": 387
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANLINES",
           "path": "internal/codemap/scan.go",
-          "line": 371
+          "line": 372
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANNERFOR",
           "path": "internal/codemap/scan.go",
-          "line": 241
+          "line": 242
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANWITHOPTIONS",
           "path": "internal/codemap/scan.go",
-          "line": 140
+          "line": 141
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SLUGUPPER",
           "path": "internal/codemap/scan.go",
-          "line": 855
+          "line": 852
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SORTSYMBOLS",
           "path": "internal/codemap/scan.go",
-          "line": 174
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SPECNAME",
           "path": "internal/codemap/scan.go",
-          "line": 729
+          "line": 730
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SPLITCSV",
           "path": "internal/codemap/scan.go",
-          "line": 782
+          "line": 779
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SYMBOLFORDECLARATION",
           "path": "internal/codemap/scan.go",
-          "line": 522
+          "line": 523
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--TREESITTERSPEC",
           "path": "internal/codemap/scan.go",
-          "line": 650
+          "line": 651
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--TYPESCRIPTSPEC",
           "path": "internal/codemap/scan.go",
-          "line": 672
+          "line": 673
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--VALIDREQUIREMENTID",
           "path": "internal/codemap/scan.go",
-          "line": 817
+          "line": 814
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--VISIT",
           "path": "internal/codemap/scan.go",
-          "line": 203
+          "line": 204
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--VISITDIRECTORY",
           "path": "internal/codemap/scan.go",
-          "line": 228
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-TESTFUNC-GO--GOTESTFUNCTION",
@@ -7623,107 +7628,112 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-VERILOG-GO--ADVANCE",
           "path": "internal/codemap/verilog.go",
-          "line": 78
+          "line": 83
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-VERILOG-GO--AT",
           "path": "internal/codemap/verilog.go",
-          "line": 72
+          "line": 77
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-VERILOG-GO--BLOCKCOMMENT",
           "path": "internal/codemap/verilog.go",
-          "line": 116
+          "line": 121
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-VERILOG-GO--DECLARE",
           "path": "internal/codemap/verilog.go",
-          "line": 238
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-VERILOG-GO--DIRECTIVE",
           "path": "internal/codemap/verilog.go",
-          "line": 156
+          "line": 161
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-VERILOG-GO--ENDSDIRECTIVE",
           "path": "internal/codemap/verilog.go",
-          "line": 179
+          "line": 184
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-VERILOG-GO--EXPRESSIONMACRO",
           "path": "internal/codemap/verilog.go",
-          "line": 186
+          "line": 191
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-VERILOG-GO--EXTRACTVERILOGDECLARATIONS",
           "path": "internal/codemap/verilog.go",
-          "line": 25
+          "line": 30
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-VERILOG-GO--ISASCIIDIGIT",
           "path": "internal/codemap/verilog.go",
-          "line": 231
+          "line": 236
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-VERILOG-GO--ISVERILOG",
+          "path": "internal/codemap/verilog.go",
+          "line": 24
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-VERILOG-GO--ISVERILOGIDENTIFIERPART",
           "path": "internal/codemap/verilog.go",
-          "line": 225
+          "line": 230
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-VERILOG-GO--ISVERILOGIDENTIFIERSTART",
           "path": "internal/codemap/verilog.go",
-          "line": 219
+          "line": 224
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-VERILOG-GO--MACROINBODY",
           "path": "internal/codemap/verilog.go",
-          "line": 336
+          "line": 355
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-VERILOG-GO--NOTE",
           "path": "internal/codemap/verilog.go",
-          "line": 298
+          "line": 317
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-VERILOG-GO--OPENMODULE",
           "path": "internal/codemap/verilog.go",
-          "line": 252
+          "line": 271
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-VERILOG-GO--PROBLEM",
           "path": "internal/codemap/verilog.go",
-          "line": 66
+          "line": 71
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-VERILOG-GO--SKIPWHILE",
           "path": "internal/codemap/verilog.go",
-          "line": 87
+          "line": 92
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-VERILOG-GO--STEP",
           "path": "internal/codemap/verilog.go",
-          "line": 95
+          "line": 100
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-VERILOG-GO--STRINGLITERAL",
           "path": "internal/codemap/verilog.go",
-          "line": 132
+          "line": 137
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-VERILOG-GO--TOKEN",
           "path": "internal/codemap/verilog.go",
-          "line": 198
+          "line": 203
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-VERILOG-GO--VERILOGEXPRESSIONMACROPOSITION",
           "path": "internal/codemap/verilog.go",
-          "line": 318
+          "line": 337
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-VERILOG-GO--VERILOGIDENTIFIER",
           "path": "internal/codemap/verilog.go",
-          "line": 274
+          "line": 293
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-GENERATED-SOURCE-GO--ISGENERATEDHEADERLINE",
@@ -8869,32 +8879,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 165
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEIMPLEMENTATION",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 185
+          "line": 195
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 136
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEPROFILES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 123
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 149
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCESCOPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 175
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKHARDWAREINTERFACE",
@@ -8909,72 +8919,72 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGENDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 73
+          "line": 83
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGPAIR",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 110
+          "line": 120
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGRULES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 88
+          "line": 98
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 50
+          "line": 60
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGTYPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 63
+          "line": 73
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMARTIFACTS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 278
+          "line": 288
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMITEMS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 259
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKDEPENDENCIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 247
+          "line": 257
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKFIELDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 219
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 232
+          "line": 242
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 207
+          "line": 217
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 37
+          "line": 47
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--COLLECTDEPENDENCYALIASES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 196
+          "line": 206
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--ISGUARD",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 103
+          "line": 113
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-FLOWS-GO--CHECK",
@@ -12878,7 +12888,7 @@
         {
           "symbol": "CODE-INTERNAL-TRACE-INTERFACES-GO--CODEREFOF",
           "path": "internal/trace/interfaces.go",
-          "line": 46
+          "line": 50
         },
         {
           "symbol": "CODE-INTERNAL-TRACE-REQLINKS-TRACE-GO--ORPHANPATH",
@@ -14963,32 +14973,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 165
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEIMPLEMENTATION",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 185
+          "line": 195
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 136
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEPROFILES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 123
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 149
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCESCOPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 175
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKHARDWAREINTERFACE",
@@ -15003,72 +15013,72 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGENDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 73
+          "line": 83
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGPAIR",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 110
+          "line": 120
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGRULES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 88
+          "line": 98
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 50
+          "line": 60
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGTYPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 63
+          "line": 73
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMARTIFACTS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 278
+          "line": 288
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMITEMS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 259
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKDEPENDENCIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 247
+          "line": 257
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKFIELDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 219
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 232
+          "line": 242
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 207
+          "line": 217
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 37
+          "line": 47
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--COLLECTDEPENDENCYALIASES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 196
+          "line": 206
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--ISGUARD",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 103
+          "line": 113
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-FLOWS-GO--CHECK",
@@ -16730,32 +16740,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 165
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEIMPLEMENTATION",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 185
+          "line": 195
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 136
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEPROFILES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 123
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 149
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCESCOPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 175
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKHARDWAREINTERFACE",
@@ -16770,72 +16780,72 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGENDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 73
+          "line": 83
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGPAIR",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 110
+          "line": 120
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGRULES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 88
+          "line": 98
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 50
+          "line": 60
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGTYPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 63
+          "line": 73
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMARTIFACTS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 278
+          "line": 288
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMITEMS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 259
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKDEPENDENCIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 247
+          "line": 257
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKFIELDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 219
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 232
+          "line": 242
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 207
+          "line": 217
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 37
+          "line": 47
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--COLLECTDEPENDENCYALIASES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 196
+          "line": 206
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--ISGUARD",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 103
+          "line": 113
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-FLOWS-GO--CHECK",
@@ -17726,32 +17736,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 165
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEIMPLEMENTATION",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 185
+          "line": 195
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 136
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEPROFILES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 123
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 149
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCESCOPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 175
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKHARDWAREINTERFACE",
@@ -17766,72 +17776,72 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGENDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 73
+          "line": 83
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGPAIR",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 110
+          "line": 120
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGRULES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 88
+          "line": 98
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 50
+          "line": 60
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGTYPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 63
+          "line": 73
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMARTIFACTS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 278
+          "line": 288
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMITEMS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 259
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKDEPENDENCIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 247
+          "line": 257
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKFIELDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 219
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 232
+          "line": 242
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 207
+          "line": 217
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 37
+          "line": 47
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--COLLECTDEPENDENCYALIASES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 196
+          "line": 206
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--ISGUARD",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 103
+          "line": 113
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-FLOWS-GO--CHECK",
@@ -19939,32 +19949,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 165
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEIMPLEMENTATION",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 185
+          "line": 195
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 136
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEPROFILES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 123
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 149
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCESCOPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 175
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKHARDWAREINTERFACE",
@@ -19979,72 +19989,72 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGENDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 73
+          "line": 83
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGPAIR",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 110
+          "line": 120
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGRULES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 88
+          "line": 98
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 50
+          "line": 60
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGTYPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 63
+          "line": 73
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMARTIFACTS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 278
+          "line": 288
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMITEMS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 259
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKDEPENDENCIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 247
+          "line": 257
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKFIELDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 219
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 232
+          "line": 242
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 207
+          "line": 217
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 37
+          "line": 47
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--COLLECTDEPENDENCYALIASES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 196
+          "line": 206
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--ISGUARD",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 103
+          "line": 113
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-FLOWS-GO--CHECK",
@@ -20680,32 +20690,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 165
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEIMPLEMENTATION",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 185
+          "line": 195
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 136
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEPROFILES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 123
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 149
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCESCOPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 175
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKHARDWAREINTERFACE",
@@ -20720,72 +20730,72 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGENDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 73
+          "line": 83
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGPAIR",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 110
+          "line": 120
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGRULES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 88
+          "line": 98
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 50
+          "line": 60
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGTYPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 63
+          "line": 73
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMARTIFACTS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 278
+          "line": 288
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMITEMS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 259
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKDEPENDENCIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 247
+          "line": 257
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKFIELDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 219
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 232
+          "line": 242
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 207
+          "line": 217
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 37
+          "line": 47
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--COLLECTDEPENDENCYALIASES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 196
+          "line": 206
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--ISGUARD",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 103
+          "line": 113
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-FLOWS-GO--CHECK",
@@ -22490,7 +22500,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-TYPES-GO--SUBSYSTEM",
           "path": "internal/model/types.go",
-          "line": 1211
+          "line": 1215
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-WORKSPACE-GO--READCUEMODULEPATH",
@@ -23217,12 +23227,12 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-TYPES-GO--SATISFACTION",
           "path": "internal/model/types.go",
-          "line": 1238
+          "line": 1242
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-TYPES-GO--SUBSYSTEM",
           "path": "internal/model/types.go",
-          "line": 1211
+          "line": 1215
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-WORKSPACE-GO--LOADWORKSPACE",
@@ -23257,32 +23267,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 165
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEIMPLEMENTATION",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 185
+          "line": 195
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 136
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEPROFILES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 123
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 149
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCESCOPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 175
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKHARDWAREINTERFACE",
@@ -23297,72 +23307,72 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGENDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 73
+          "line": 83
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGPAIR",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 110
+          "line": 120
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGRULES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 88
+          "line": 98
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 50
+          "line": 60
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGTYPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 63
+          "line": 73
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMARTIFACTS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 278
+          "line": 288
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMITEMS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 259
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKDEPENDENCIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 247
+          "line": 257
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKFIELDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 219
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 232
+          "line": 242
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 207
+          "line": 217
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 37
+          "line": 47
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--COLLECTDEPENDENCYALIASES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 196
+          "line": 206
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--ISGUARD",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 103
+          "line": 113
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-FLOWS-GO--CHECK",
@@ -24834,12 +24844,12 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-TYPES-GO--SATISFACTION",
           "path": "internal/model/types.go",
-          "line": 1238
+          "line": 1242
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-TYPES-GO--SUBSYSTEM",
           "path": "internal/model/types.go",
-          "line": 1211
+          "line": 1215
         },
         {
           "symbol": "CODE-INTERNAL-TESTUTIL-FILES-GO--WRITEFILE",
@@ -25872,32 +25882,32 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANBASEOF",
           "path": "internal/codemap/scan.go",
-          "line": 164
+          "line": 165
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANNERFOR",
           "path": "internal/codemap/scan.go",
-          "line": 241
+          "line": 242
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANWITHOPTIONS",
           "path": "internal/codemap/scan.go",
-          "line": 140
+          "line": 141
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SORTSYMBOLS",
           "path": "internal/codemap/scan.go",
-          "line": 174
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--VISIT",
           "path": "internal/codemap/scan.go",
-          "line": 203
+          "line": 204
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--VISITDIRECTORY",
           "path": "internal/codemap/scan.go",
-          "line": 228
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--ABSORSELF",
@@ -25994,42 +26004,42 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--AUTOTRACEID",
           "path": "internal/codemap/scan.go",
-          "line": 835
+          "line": 832
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--FILEID",
           "path": "internal/codemap/scan.go",
-          "line": 847
+          "line": 844
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANBASEOF",
           "path": "internal/codemap/scan.go",
-          "line": 164
+          "line": 165
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANNERFOR",
           "path": "internal/codemap/scan.go",
-          "line": 241
+          "line": 242
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANWITHOPTIONS",
           "path": "internal/codemap/scan.go",
-          "line": 140
+          "line": 141
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SORTSYMBOLS",
           "path": "internal/codemap/scan.go",
-          "line": 174
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--VISIT",
           "path": "internal/codemap/scan.go",
-          "line": 203
+          "line": 204
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--VISITDIRECTORY",
           "path": "internal/codemap/scan.go",
-          "line": 228
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--ADD",
@@ -27720,32 +27730,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 165
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEIMPLEMENTATION",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 185
+          "line": 195
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 136
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEPROFILES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 123
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 149
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCESCOPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 175
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKHARDWAREINTERFACE",
@@ -27760,72 +27770,72 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGENDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 73
+          "line": 83
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGPAIR",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 110
+          "line": 120
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGRULES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 88
+          "line": 98
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 50
+          "line": 60
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGTYPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 63
+          "line": 73
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMARTIFACTS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 278
+          "line": 288
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMITEMS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 259
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKDEPENDENCIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 247
+          "line": 257
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKFIELDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 219
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 232
+          "line": 242
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 207
+          "line": 217
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 37
+          "line": 47
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--COLLECTDEPENDENCYALIASES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 196
+          "line": 206
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--ISGUARD",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 103
+          "line": 113
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-FLOWS-GO--CHECK",
@@ -30487,32 +30497,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 165
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEIMPLEMENTATION",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 185
+          "line": 195
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 136
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEPROFILES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 123
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 149
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCESCOPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 175
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKHARDWAREINTERFACE",
@@ -30527,72 +30537,72 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGENDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 73
+          "line": 83
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGPAIR",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 110
+          "line": 120
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGRULES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 88
+          "line": 98
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 50
+          "line": 60
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGTYPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 63
+          "line": 73
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMARTIFACTS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 278
+          "line": 288
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMITEMS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 259
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKDEPENDENCIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 247
+          "line": 257
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKFIELDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 219
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 232
+          "line": 242
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 207
+          "line": 217
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 37
+          "line": 47
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--COLLECTDEPENDENCYALIASES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 196
+          "line": 206
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--ISGUARD",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 103
+          "line": 113
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-FLOWS-GO--CHECK",
@@ -31687,32 +31697,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 165
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEIMPLEMENTATION",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 185
+          "line": 195
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 136
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEPROFILES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 123
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 149
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCESCOPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 175
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKHARDWAREINTERFACE",
@@ -31727,72 +31737,72 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGENDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 73
+          "line": 83
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGPAIR",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 110
+          "line": 120
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGRULES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 88
+          "line": 98
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 50
+          "line": 60
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGTYPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 63
+          "line": 73
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMARTIFACTS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 278
+          "line": 288
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMITEMS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 259
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKDEPENDENCIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 247
+          "line": 257
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKFIELDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 219
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 232
+          "line": 242
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 207
+          "line": 217
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 37
+          "line": 47
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--COLLECTDEPENDENCYALIASES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 196
+          "line": 206
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--ISGUARD",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 103
+          "line": 113
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-FLOWS-GO--CHECK",
@@ -32337,32 +32347,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 165
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEIMPLEMENTATION",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 185
+          "line": 195
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 136
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEPROFILES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 123
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 149
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCESCOPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 175
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKHARDWAREINTERFACE",
@@ -32377,72 +32387,72 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGENDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 73
+          "line": 83
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGPAIR",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 110
+          "line": 120
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGRULES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 88
+          "line": 98
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 50
+          "line": 60
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGTYPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 63
+          "line": 73
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMARTIFACTS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 278
+          "line": 288
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMITEMS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 259
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKDEPENDENCIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 247
+          "line": 257
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKFIELDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 219
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 232
+          "line": 242
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 207
+          "line": 217
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 37
+          "line": 47
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--COLLECTDEPENDENCYALIASES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 196
+          "line": 206
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--ISGUARD",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 103
+          "line": 113
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-FLOWS-GO--CHECK",
@@ -32993,42 +33003,42 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--READSCANFILE",
           "path": "internal/codemap/scan.go",
-          "line": 261
+          "line": 262
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANARTIFACTFILE",
           "path": "internal/codemap/scan.go",
-          "line": 283
+          "line": 284
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANBASEOF",
           "path": "internal/codemap/scan.go",
-          "line": 164
+          "line": 165
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANNERFOR",
           "path": "internal/codemap/scan.go",
-          "line": 241
+          "line": 242
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SCANWITHOPTIONS",
           "path": "internal/codemap/scan.go",
-          "line": 140
+          "line": 141
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SORTSYMBOLS",
           "path": "internal/codemap/scan.go",
-          "line": 174
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--VISIT",
           "path": "internal/codemap/scan.go",
-          "line": 203
+          "line": 204
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--VISITDIRECTORY",
           "path": "internal/codemap/scan.go",
-          "line": 228
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-CODE-SCOPE-GO--ADD",
@@ -33275,32 +33285,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 165
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEIMPLEMENTATION",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 185
+          "line": 195
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 136
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEPROFILES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 123
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 149
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCESCOPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 175
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKHARDWAREINTERFACE",
@@ -33315,72 +33325,72 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGENDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 73
+          "line": 83
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGPAIR",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 110
+          "line": 120
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGRULES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 88
+          "line": 98
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 50
+          "line": 60
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGTYPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 63
+          "line": 73
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMARTIFACTS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 278
+          "line": 288
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMITEMS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 259
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKDEPENDENCIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 247
+          "line": 257
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKFIELDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 219
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 232
+          "line": 242
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 207
+          "line": 217
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 37
+          "line": 47
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--COLLECTDEPENDENCYALIASES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 196
+          "line": 206
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--ISGUARD",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 103
+          "line": 113
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-FLOWS-GO--CHECK",
@@ -34224,32 +34234,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 165
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEIMPLEMENTATION",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 185
+          "line": 195
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 136
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEPROFILES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 123
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 149
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCESCOPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 175
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKHARDWAREINTERFACE",
@@ -34264,72 +34274,72 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGENDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 73
+          "line": 83
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGPAIR",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 110
+          "line": 120
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGRULES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 88
+          "line": 98
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 50
+          "line": 60
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGTYPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 63
+          "line": 73
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMARTIFACTS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 278
+          "line": 288
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMITEMS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 259
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKDEPENDENCIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 247
+          "line": 257
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKFIELDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 219
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 232
+          "line": 242
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 207
+          "line": 217
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 37
+          "line": 47
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--COLLECTDEPENDENCYALIASES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 196
+          "line": 206
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--ISGUARD",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 103
+          "line": 113
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-FLOWS-GO--CHECK",
@@ -34948,7 +34958,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-TYPES-GO--CONTRACTASSUMPTION",
           "path": "internal/model/types.go",
-          "line": 1185
+          "line": 1189
         },
         {
           "symbol": "CODE-INTERNAL-REQLINKS-REQLINKS-GO--ATTACHREALIZER",
@@ -35258,32 +35268,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 165
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEIMPLEMENTATION",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 185
+          "line": 195
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 136
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEPROFILES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 123
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 149
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCESCOPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 175
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKHARDWAREINTERFACE",
@@ -35298,72 +35308,72 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGENDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 73
+          "line": 83
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGPAIR",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 110
+          "line": 120
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGRULES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 88
+          "line": 98
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 50
+          "line": 60
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGTYPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 63
+          "line": 73
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMARTIFACTS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 278
+          "line": 288
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMITEMS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 259
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKDEPENDENCIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 247
+          "line": 257
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKFIELDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 219
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 232
+          "line": 242
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 207
+          "line": 217
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 37
+          "line": 47
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--COLLECTDEPENDENCYALIASES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 196
+          "line": 206
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--ISGUARD",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 103
+          "line": 113
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-FLOWS-GO--CHECK",
@@ -40476,32 +40486,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 165
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEIMPLEMENTATION",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 185
+          "line": 195
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 136
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEPROFILES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 123
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 149
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCESCOPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 175
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKHARDWAREINTERFACE",
@@ -40516,72 +40526,72 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGENDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 73
+          "line": 83
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGPAIR",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 110
+          "line": 120
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGRULES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 88
+          "line": 98
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 50
+          "line": 60
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGTYPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 63
+          "line": 73
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMARTIFACTS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 278
+          "line": 288
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMITEMS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 259
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKDEPENDENCIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 247
+          "line": 257
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKFIELDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 219
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 232
+          "line": 242
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 207
+          "line": 217
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 37
+          "line": 47
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--COLLECTDEPENDENCYALIASES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 196
+          "line": 206
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--ISGUARD",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 103
+          "line": 113
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-FLOWS-GO--CHECK",
@@ -41096,7 +41106,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--EFFECTIVETIER",
           "path": "internal/validate/tier_policy.go",
-          "line": 380
+          "line": 382
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-VALIDATE-GO--APPENDAMBIGUOUSCODEREFERENCES",
@@ -41534,92 +41544,92 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLY",
           "path": "internal/validate/tier_policy.go",
-          "line": 577
+          "line": 579
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYROW",
           "path": "internal/validate/tier_policy.go",
-          "line": 596
+          "line": 598
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 480
+          "line": 482
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 533
+          "line": 535
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICYAT",
           "path": "internal/validate/tier_policy.go",
-          "line": 489
+          "line": 491
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--CORECODES",
           "path": "internal/validate/tier_policy.go",
-          "line": 224
+          "line": 226
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--EFFECTIVETIER",
           "path": "internal/validate/tier_policy.go",
-          "line": 380
+          "line": 382
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--ISCORECODE",
           "path": "internal/validate/tier_policy.go",
-          "line": 265
+          "line": 267
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--LETTERSEVERITY",
           "path": "internal/validate/tier_policy.go",
-          "line": 287
+          "line": 289
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--LINE",
           "path": "internal/validate/tier_policy.go",
-          "line": 617
+          "line": 619
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--MATCHCODEPATTERN",
           "path": "internal/validate/tier_policy.go",
-          "line": 277
+          "line": 279
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--NEWTIERPOLICYRUN",
           "path": "internal/validate/tier_policy.go",
-          "line": 558
+          "line": 560
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--RAISED",
           "path": "internal/validate/tier_policy.go",
-          "line": 406
+          "line": 408
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--REQUIREDFROM",
           "path": "internal/validate/tier_policy.go",
-          "line": 309
+          "line": 311
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--ROWSEVERITIES",
           "path": "internal/validate/tier_policy.go",
-          "line": 299
+          "line": 301
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--TIERKEYED",
           "path": "internal/validate/tier_policy.go",
-          "line": 370
+          "line": 372
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--TIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 323
+          "line": 325
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--TIERPOLICYMARKDOWN",
           "path": "internal/validate/tier_policy.go",
-          "line": 343
+          "line": 345
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-VALIDATE-GO--AVIATIONSCHEMAVERSION",
@@ -41810,32 +41820,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 165
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEIMPLEMENTATION",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 185
+          "line": 195
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 136
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEPROFILES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 123
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 149
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCESCOPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 175
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKHARDWAREINTERFACE",
@@ -41850,72 +41860,72 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGENDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 73
+          "line": 83
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGPAIR",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 110
+          "line": 120
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGRULES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 88
+          "line": 98
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 50
+          "line": 60
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGTYPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 63
+          "line": 73
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMARTIFACTS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 278
+          "line": 288
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMITEMS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 259
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKDEPENDENCIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 247
+          "line": 257
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKFIELDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 219
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 232
+          "line": 242
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 207
+          "line": 217
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 37
+          "line": 47
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--COLLECTDEPENDENCYALIASES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 196
+          "line": 206
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--ISGUARD",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 103
+          "line": 113
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-FLOWS-GO--CHECK",
@@ -42335,22 +42345,22 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLY",
           "path": "internal/validate/tier_policy.go",
-          "line": 577
+          "line": 579
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 480
+          "line": 482
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 533
+          "line": 535
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICYAT",
           "path": "internal/validate/tier_policy.go",
-          "line": 489
+          "line": 491
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-VALIDATE-GO--APPENDAMBIGUOUSCODEREFERENCES",
@@ -42460,32 +42470,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLY",
           "path": "internal/validate/tier_policy.go",
-          "line": 577
+          "line": 579
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYROW",
           "path": "internal/validate/tier_policy.go",
-          "line": 596
+          "line": 598
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 480
+          "line": 482
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 533
+          "line": 535
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICYAT",
           "path": "internal/validate/tier_policy.go",
-          "line": 489
+          "line": 491
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--EFFECTIVEREQUIREMENTLINKMODE",
           "path": "internal/validate/tier_policy.go",
-          "line": 396
+          "line": 398
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--EFFECTIVEREQUIREMENTLINKMODE",
@@ -42557,32 +42567,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 165
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEIMPLEMENTATION",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 185
+          "line": 195
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 136
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEPROFILES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 123
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 149
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCESCOPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 175
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKHARDWAREINTERFACE",
@@ -42597,72 +42607,72 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGENDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 73
+          "line": 83
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGPAIR",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 110
+          "line": 120
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGRULES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 88
+          "line": 98
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 50
+          "line": 60
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGTYPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 63
+          "line": 73
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMARTIFACTS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 278
+          "line": 288
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMITEMS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 259
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKDEPENDENCIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 247
+          "line": 257
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKFIELDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 219
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 232
+          "line": 242
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 207
+          "line": 217
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 37
+          "line": 47
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--COLLECTDEPENDENCYALIASES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 196
+          "line": 206
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--ISGUARD",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 103
+          "line": 113
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-FLOWS-GO--CHECK",
@@ -43267,77 +43277,77 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--ACTIVEPOAMITEMS",
           "path": "internal/validate/tier_policy.go",
-          "line": 662
+          "line": 664
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLY",
           "path": "internal/validate/tier_policy.go",
-          "line": 577
+          "line": 579
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYDEFER",
           "path": "internal/validate/tier_policy.go",
-          "line": 633
+          "line": 635
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 480
+          "line": 482
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 533
+          "line": 535
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICYAT",
           "path": "internal/validate/tier_policy.go",
-          "line": 489
+          "line": 491
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--ASOF",
           "path": "internal/validate/tier_policy.go",
-          "line": 460
+          "line": 462
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--DEFERRABLE",
           "path": "internal/validate/tier_policy.go",
-          "line": 646
+          "line": 648
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--HONOURSDEFERS",
           "path": "internal/validate/tier_policy.go",
-          "line": 677
+          "line": 679
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--ISCORECODE",
           "path": "internal/validate/tier_policy.go",
-          "line": 265
+          "line": 267
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--ISNONDEFERRABLE",
           "path": "internal/validate/tier_policy.go",
-          "line": 253
+          "line": 255
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--NONDEFERRABLECODES",
           "path": "internal/validate/tier_policy.go",
-          "line": 246
+          "line": 248
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--POAMCOMPLETED",
           "path": "internal/validate/tier_policy.go",
-          "line": 686
+          "line": 688
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--POAMOVERDUE",
           "path": "internal/validate/tier_policy.go",
-          "line": 694
+          "line": 696
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--SETASOF",
           "path": "internal/validate/tier_policy.go",
-          "line": 446
+          "line": 448
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--APPLYTIERPOLICY",
@@ -43568,12 +43578,12 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--RENDERSDESPITE",
           "path": "internal/validate/tier_policy.go",
-          "line": 425
+          "line": 427
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--TIERKEYED",
           "path": "internal/validate/tier_policy.go",
-          "line": 370
+          "line": 372
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--RENDERSDESPITE",
@@ -43738,32 +43748,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 165
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEIMPLEMENTATION",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 185
+          "line": 195
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 136
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEPROFILES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 123
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 149
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCESCOPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 175
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKHARDWAREINTERFACE",
@@ -43778,72 +43788,72 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGENDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 73
+          "line": 83
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGPAIR",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 110
+          "line": 120
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGRULES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 88
+          "line": 98
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 50
+          "line": 60
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGTYPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 63
+          "line": 73
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMARTIFACTS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 278
+          "line": 288
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMITEMS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 259
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKDEPENDENCIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 247
+          "line": 257
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKFIELDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 219
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 232
+          "line": 242
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 207
+          "line": 217
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 37
+          "line": 47
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--COLLECTDEPENDENCYALIASES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 196
+          "line": 206
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--ISGUARD",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 103
+          "line": 113
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-FLOWS-GO--CHECK",
@@ -44308,32 +44318,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 165
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEIMPLEMENTATION",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 185
+          "line": 195
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 136
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEPROFILES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 123
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 149
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCESCOPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 175
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKHARDWAREINTERFACE",
@@ -44348,72 +44358,72 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGENDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 73
+          "line": 83
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGPAIR",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 110
+          "line": 120
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGRULES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 88
+          "line": 98
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 50
+          "line": 60
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGTYPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 63
+          "line": 73
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMARTIFACTS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 278
+          "line": 288
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMITEMS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 259
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKDEPENDENCIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 247
+          "line": 257
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKFIELDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 219
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 232
+          "line": 242
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 207
+          "line": 217
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 37
+          "line": 47
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--COLLECTDEPENDENCYALIASES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 196
+          "line": 206
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--ISGUARD",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 103
+          "line": 113
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-FLOWS-GO--CHECK",
@@ -45794,32 +45804,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 165
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEIMPLEMENTATION",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 185
+          "line": 195
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 136
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEPROFILES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 123
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 149
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCESCOPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 175
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKHARDWAREINTERFACE",
@@ -45834,72 +45844,72 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGENDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 73
+          "line": 83
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGPAIR",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 110
+          "line": 120
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGRULES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 88
+          "line": 98
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 50
+          "line": 60
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGTYPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 63
+          "line": 73
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMARTIFACTS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 278
+          "line": 288
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMITEMS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 259
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKDEPENDENCIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 247
+          "line": 257
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKFIELDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 219
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 232
+          "line": 242
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 207
+          "line": 217
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 37
+          "line": 47
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--COLLECTDEPENDENCYALIASES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 196
+          "line": 206
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--ISGUARD",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 103
+          "line": 113
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-FLOWS-GO--CHECK",
@@ -46546,32 +46556,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 165
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEIMPLEMENTATION",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 185
+          "line": 195
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 136
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEPROFILES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 123
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCEREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 149
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCESCOPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 175
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKHARDWAREINTERFACE",
@@ -46586,72 +46596,72 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGENDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 73
+          "line": 83
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGPAIR",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 110
+          "line": 120
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGRULES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 88
+          "line": 98
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 50
+          "line": 60
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKMAPPINGTYPE",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 63
+          "line": 73
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMARTIFACTS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 278
+          "line": 288
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKPOAMITEMS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 259
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKDEPENDENCIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 247
+          "line": 257
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKFIELDS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 219
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKREFS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 232
+          "line": 242
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKRISKS",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 207
+          "line": 217
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 37
+          "line": 47
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--COLLECTDEPENDENCYALIASES",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 196
+          "line": 206
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--ISGUARD",
           "path": "internal/validate/bundle_architecture.go",
-          "line": 103
+          "line": 113
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-FLOWS-GO--CHECK",
@@ -55168,7 +55178,7 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--APPENDUNIQUE",
           "path": "internal/codemap/scan.go",
-          "line": 797
+          "line": 794
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-MACHINE-QUERY-GO--MACHINETRANSITIONS",
@@ -56700,12 +56710,12 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--FRIENDLYKIND",
           "path": "internal/codemap/declarations.go",
-          "line": 234
+          "line": 235
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--GOFACTS",
           "path": "internal/codemap/declarations.go",
-          "line": 341
+          "line": 357
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--GOFURTHERNAMES",
@@ -56725,7 +56735,7 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--READ",
           "path": "internal/codemap/declarations.go",
-          "line": 273
+          "line": 274
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--READS",
@@ -58510,22 +58520,22 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLY",
           "path": "internal/validate/tier_policy.go",
-          "line": 577
+          "line": 579
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 533
+          "line": 535
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICYAT",
           "path": "internal/validate/tier_policy.go",
-          "line": 489
+          "line": 491
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--NEWTIERPOLICYRUN",
           "path": "internal/validate/tier_policy.go",
-          "line": 558
+          "line": 560
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--APPLYTIERPOLICYWITH",
@@ -58664,17 +58674,17 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYDEFER",
           "path": "internal/validate/tier_policy.go",
-          "line": 633
+          "line": 635
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 533
+          "line": 535
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICYAT",
           "path": "internal/validate/tier_policy.go",
-          "line": 489
+          "line": 491
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--APPLYTIERPOLICYWITH",
@@ -58744,7 +58754,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 533
+          "line": 535
         }
       ],
       "verifications": [
@@ -59770,7 +59780,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYDEFER",
           "path": "internal/validate/tier_policy.go",
-          "line": 633
+          "line": 635
         }
       ],
       "verifications": [
@@ -59945,7 +59955,7 @@
         {
           "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--RUSTFACTS",
           "path": "internal/codemap/declarations.go",
-          "line": 329
+          "line": 345
         },
         {
           "symbol": "CODE-INTERNAL-CODEMAP-KANI-GO--ADD",
@@ -64757,7 +64767,7 @@
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-REFS-GO--ALLREFERENCES",
           "path": "internal/datamodel/refs.go",
-          "line": 421
+          "line": 422
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-REFS-GO--NOPROBE",
@@ -66121,7 +66131,7 @@
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--LOADMODEL",
           "path": "cmd/engkicad/main.go",
-          "line": 119
+          "line": 120
         },
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--MAIN",
@@ -66131,7 +66141,7 @@
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--PRINTDIAGNOSTICS",
           "path": "cmd/engkicad/main.go",
-          "line": 163
+          "line": 164
         },
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--RUN",
@@ -66141,12 +66151,12 @@
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--RUNCHECK",
           "path": "cmd/engkicad/main.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--USAGE",
           "path": "cmd/engkicad/main.go",
-          "line": 98
+          "line": 99
         },
         {
           "symbol": "CODE-INTERNAL-CODESCAN-ELECTRONICS-GO--ELECTRONICSCODEITEMS",
@@ -66281,7 +66291,12 @@
         {
           "symbol": "CODE-INTERNAL-KICAD-SCHEMATIC-GO--INSIDE",
           "path": "internal/kicad/schematic.go",
-          "line": 413
+          "line": 414
+        },
+        {
+          "symbol": "CODE-INTERNAL-KICAD-SCHEMATIC-GO--INSIDEORNEW",
+          "path": "internal/kicad/schematic.go",
+          "line": 444
         },
         {
           "symbol": "CODE-INTERNAL-KICAD-SCHEMATIC-GO--INSTANCEREFERENCE",
@@ -66306,7 +66321,7 @@
         {
           "symbol": "CODE-INTERNAL-KICAD-SCHEMATIC-GO--NOSYMLINKEDDIR",
           "path": "internal/kicad/schematic.go",
-          "line": 424
+          "line": 425
         },
         {
           "symbol": "CODE-INTERNAL-KICAD-SCHEMATIC-GO--PATHOF",
@@ -66326,7 +66341,7 @@
         {
           "symbol": "CODE-INTERNAL-KICAD-SCHEMATIC-GO--READBOUNDED",
           "path": "internal/kicad/schematic.go",
-          "line": 393
+          "line": 394
         },
         {
           "symbol": "CODE-INTERNAL-KICAD-SCHEMATIC-GO--READEXPRFILE",
@@ -66456,7 +66471,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-RULES-GO--ELECTRONICSREMEDY",
           "path": "internal/validate/electronics_rules.go",
-          "line": 68
+          "line": 71
         }
       ],
       "verifications": [
@@ -66483,7 +66498,7 @@
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--RUNCHECK",
           "path": "cmd/engkicad/main.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-OWNERSHIP-GO--BLOCKPATH",
@@ -66567,7 +66582,7 @@
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--RUNCHECK",
           "path": "cmd/engkicad/main.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-OWNERSHIP-GO--CHECKOWNERSHIP",
@@ -66672,7 +66687,7 @@
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--RUNCHECK",
           "path": "cmd/engkicad/main.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-NETS-GO--ANYNETLIST",
@@ -66742,7 +66757,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--HARDWARESIGNAL",
           "path": "internal/model/electronics.go",
-          "line": 568
+          "line": 577
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PORT",
@@ -66752,7 +66767,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--SIGNAL",
           "path": "internal/model/electronics.go",
-          "line": 577
+          "line": 586
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKCARRIEDSIGNALS",
@@ -66818,7 +66833,7 @@
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--RUNCHECK",
           "path": "cmd/engkicad/main.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-NETS-GO--CHECKPOWERPIN",
@@ -66919,7 +66934,7 @@
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--RUNCHECK",
           "path": "cmd/engkicad/main.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-NETS-GO--CHECKPOWERPINS",
@@ -66964,7 +66979,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BOUNDED",
           "path": "internal/model/electronics.go",
-          "line": 600
+          "line": 609
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PART",
@@ -66974,7 +66989,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--REQUIREMENTQUANTITY",
           "path": "internal/model/electronics.go",
-          "line": 590
+          "line": 599
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--SUPPLYPIN",
@@ -67035,7 +67050,7 @@
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--RUNCHECK",
           "path": "cmd/engkicad/main.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-NETS-GO--CHECKBUS",
@@ -67107,7 +67122,7 @@
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--RUNCHECK",
           "path": "cmd/engkicad/main.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-OWNERSHIP-GO--CHECKSYMBOLPART",
@@ -67178,12 +67193,12 @@
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--CHECKGENERATED",
           "path": "cmd/engkicad/main.go",
-          "line": 230
+          "line": 245
         },
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--GENERATE",
           "path": "cmd/engkicad/main.go",
-          "line": 212
+          "line": 214
         },
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--MAIN",
@@ -67191,54 +67206,59 @@
           "line": 54
         },
         {
+          "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--RUN",
+          "path": "cmd/engkicad/main.go",
+          "line": 235
+        },
+        {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--RUNGENERATE",
           "path": "cmd/engkicad/main.go",
-          "line": 185
+          "line": 186
         },
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--WRITEGENERATED",
           "path": "cmd/engkicad/main.go",
-          "line": 242
+          "line": 257
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--GENERATEDDIAGNOSTICS",
           "path": "internal/electronics/generate.go",
-          "line": 291
+          "line": 344
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--GENERATEDFILES",
           "path": "internal/electronics/generate.go",
-          "line": 266
+          "line": 303
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--KICADRULES",
           "path": "internal/electronics/generate.go",
-          "line": 31
+          "line": 33
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--ORMIN",
           "path": "internal/electronics/generate.go",
-          "line": 59
+          "line": 61
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--RULETEXT",
           "path": "internal/electronics/generate.go",
-          "line": 77
+          "line": 79
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--STALE",
           "path": "internal/electronics/generate.go",
-          "line": 282
+          "line": 335
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--VALUE",
           "path": "internal/electronics/generate.go",
-          "line": 70
+          "line": 72
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--WRITERULE",
           "path": "internal/electronics/generate.go",
-          "line": 47
+          "line": 49
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--SCAN",
@@ -67248,7 +67268,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--ELECTRONICSOUTPUTS",
           "path": "internal/model/electronics.go",
-          "line": 558
+          "line": 561
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--LAYOUTCONSTRAINT",
@@ -67442,7 +67462,7 @@
         {
           "symbol": "CODE-INTERNAL-TRACE-INTERFACES-GO--CODEREFOF",
           "path": "internal/trace/interfaces.go",
-          "line": 46
+          "line": 50
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--PARTANDVERIFICATIONREFS",
@@ -67471,14 +67491,19 @@
       ],
       "code": [
         {
+          "symbol": "CODE-CMD-ENGKICAD-GENERATE-LANGS-GO--INIT",
+          "path": "cmd/engkicad/generate_langs.go",
+          "line": 23
+        },
+        {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--CHECKGENERATED",
           "path": "cmd/engkicad/main.go",
-          "line": 230
+          "line": 245
         },
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--GENERATE",
           "path": "cmd/engkicad/main.go",
-          "line": 212
+          "line": 214
         },
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--MAIN",
@@ -67486,89 +67511,104 @@
           "line": 54
         },
         {
+          "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--RUN",
+          "path": "cmd/engkicad/main.go",
+          "line": 235
+        },
+        {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--RUNGENERATE",
           "path": "cmd/engkicad/main.go",
-          "line": 185
+          "line": 186
         },
         {
           "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--WRITEGENERATED",
           "path": "cmd/engkicad/main.go",
-          "line": 242
+          "line": 257
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-CONTRACT-GO--CONTRACTOF",
+          "path": "internal/electronics/gen_contract.go",
+          "line": 58
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-CONTRACT-GO--SECTIONOF",
+          "path": "internal/electronics/gen_contract.go",
+          "line": 73
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--GENERATEDDIAGNOSTICS",
           "path": "internal/electronics/generate.go",
-          "line": 291
+          "line": 344
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--GENERATEDFILES",
           "path": "internal/electronics/generate.go",
-          "line": 266
+          "line": 303
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--I2CPARTSOF",
           "path": "internal/electronics/generate.go",
-          "line": 135
+          "line": 134
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--IDENTRUNE",
           "path": "internal/electronics/generate.go",
-          "line": 204
+          "line": 196
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--ISDIGIT",
           "path": "internal/electronics/generate.go",
-          "line": 221
+          "line": 213
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--ISLETTER",
           "path": "internal/electronics/generate.go",
-          "line": 214
+          "line": 206
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--ORELSE",
           "path": "internal/electronics/generate.go",
-          "line": 177
+          "line": 169
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--PORTSOF",
           "path": "internal/electronics/generate.go",
-          "line": 122
+          "line": 121
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--RUSTCONSTANTS",
           "path": "internal/electronics/generate.go",
-          "line": 86
+          "line": 88
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--RUSTDOC",
           "path": "internal/electronics/generate.go",
-          "line": 235
+          "line": 227
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--RUSTIDENT",
           "path": "internal/electronics/generate.go",
-          "line": 189
+          "line": 181
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--RUSTINT",
           "path": "internal/electronics/generate.go",
-          "line": 242
+          "line": 234
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--RUSTSTRING",
           "path": "internal/electronics/generate.go",
-          "line": 228
+          "line": 220
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--STALE",
           "path": "internal/electronics/generate.go",
-          "line": 282
+          "line": 335
         },
         {
-          "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--WRITE",
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--WRITERUSTMODULE",
           "path": "internal/electronics/generate.go",
-          "line": 155
+          "line": 148
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--SCAN",
@@ -67578,7 +67618,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--ELECTRONICSOUTPUTS",
           "path": "internal/model/electronics.go",
-          "line": 558
+          "line": 561
         }
       ],
       "verifications": [
@@ -67630,32 +67670,32 @@
         {
           "symbol": "CODE-INTERNAL-TRACE-INTERFACES-GO--INTERFACEDIAGNOSTICS",
           "path": "internal/trace/interfaces.go",
-          "line": 126
+          "line": 157
         },
         {
           "symbol": "CODE-INTERNAL-TRACE-INTERFACES-GO--INTERFACEROW",
           "path": "internal/trace/interfaces.go",
-          "line": 77
+          "line": 103
         },
         {
           "symbol": "CODE-INTERNAL-TRACE-INTERFACES-GO--INTERFACEROWS",
           "path": "internal/trace/interfaces.go",
-          "line": 59
+          "line": 63
         },
         {
           "symbol": "CODE-INTERNAL-TRACE-INTERFACES-GO--INTERFACESTATUS",
           "path": "internal/trace/interfaces.go",
-          "line": 110
+          "line": 138
         },
         {
           "symbol": "CODE-INTERNAL-TRACE-INTERFACES-GO--LINKSINTERFACE",
           "path": "internal/trace/interfaces.go",
-          "line": 98
+          "line": 126
         },
         {
           "symbol": "CODE-INTERNAL-TRACE-INTERFACES-GO--ONESIDEDMESSAGE",
           "path": "internal/trace/interfaces.go",
-          "line": 140
+          "line": 173
         },
         {
           "symbol": "CODE-INTERNAL-TRACE-TRACE-MATRIX-GO--KNOWNMODELIDS",
@@ -67776,12 +67816,12 @@
         {
           "symbol": "CODE-INTERNAL-KICAD-PCB-GO--ADD",
           "path": "internal/kicad/pcb.go",
-          "line": 238
+          "line": 250
         },
         {
           "symbol": "CODE-INTERNAL-KICAD-PCB-GO--ADDPOINTS",
           "path": "internal/kicad/pcb.go",
-          "line": 223
+          "line": 235
         },
         {
           "symbol": "CODE-INTERNAL-KICAD-PCB-GO--ATTRIBUTES",
@@ -67826,7 +67866,7 @@
         {
           "symbol": "CODE-INTERNAL-KICAD-PCB-GO--READOUTLINE",
           "path": "internal/kicad/pcb.go",
-          "line": 208
+          "line": 220
         },
         {
           "symbol": "CODE-INTERNAL-KICAD-PCB-GO--READPCB",
@@ -67846,7 +67886,12 @@
         {
           "symbol": "CODE-INTERNAL-KICAD-PCB-GO--SIZE",
           "path": "internal/kicad/pcb.go",
-          "line": 251
+          "line": 263
+        },
+        {
+          "symbol": "CODE-INTERNAL-KICAD-PCB-GO--UNESCAPENET",
+          "path": "internal/kicad/pcb.go",
+          "line": 209
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BOARD",
@@ -67855,7 +67900,8 @@
         }
       ],
       "verifications": [
-        "VER-INF-TEST-DESIGN_TEST-885BC0"
+        "VER-INF-TEST-DESIGN_TEST-885BC0",
+        "VER-INF-TEST-KICAD_TEST-C6D0D9"
       ],
       "result": "not-run",
       "status": "implemented",
@@ -67997,6 +68043,11 @@
           "symbol": "CODE-INTERNAL-ELECTRONICS-DRC-GO--QUOTED",
           "path": "internal/electronics/drc.go",
           "line": 93
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--GENERATEDFILES",
+          "path": "internal/electronics/generate.go",
+          "line": 303
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--CHECKDESIGNPACKAGE",
@@ -68349,6 +68400,21 @@
           "line": 172
         },
         {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--CHECKPLACEMENT",
+          "path": "internal/electronics/release.go",
+          "line": 223
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--CHECKPLACEMENTS",
+          "path": "internal/electronics/release.go",
+          "line": 196
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--POSITIONFILES",
+          "path": "internal/electronics/release.go",
+          "line": 209
+        },
+        {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--CHECKDESIGNPACKAGE",
           "path": "internal/electronics/scan.go",
           "line": 189
@@ -68362,6 +68428,11 @@
           "symbol": "CODE-INTERNAL-KICAD-BOM-GO--DNPCELL",
           "path": "internal/kicad/bom.go",
           "line": 129
+        },
+        {
+          "symbol": "CODE-INTERNAL-KICAD-BOM-GO--POSITIONREFERENCES",
+          "path": "internal/kicad/bom.go",
+          "line": 225
         },
         {
           "symbol": "CODE-INTERNAL-KICAD-NETLIST-GO--HASDNP",
@@ -68416,7 +68487,8 @@
       ],
       "verifications": [
         "VER-INF-TEST-DESIGN_TEST-885BC0",
-        "VER-INF-TEST-ELECTRONICS_DESIGN_TEST-885733"
+        "VER-INF-TEST-ELECTRONICS_DESIGN_TEST-885733",
+        "VER-INF-TEST-RELEASE_TEST-39A6A4"
       ],
       "result": "not-run",
       "status": "implemented",
@@ -68457,22 +68529,32 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--CHANGEDSOURCES",
           "path": "internal/electronics/release.go",
-          "line": 258
+          "line": 308
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--CHECKCLEAN",
           "path": "internal/electronics/release.go",
-          "line": 310
+          "line": 360
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--CHECKMANIFESTHEAD",
           "path": "internal/electronics/release.go",
-          "line": 156
+          "line": 157
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--CHECKOUTPUTS",
           "path": "internal/electronics/release.go",
-          "line": 173
+          "line": 174
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--CHECKPLACEMENT",
+          "path": "internal/electronics/release.go",
+          "line": 223
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--CHECKPLACEMENTS",
+          "path": "internal/electronics/release.go",
+          "line": 196
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--CHECKRELEASE",
@@ -68482,7 +68564,7 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--CHECKSOURCES",
           "path": "internal/electronics/release.go",
-          "line": 247
+          "line": 297
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--HASHFILE",
@@ -68492,22 +68574,27 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--HASHOF",
           "path": "internal/electronics/release.go",
-          "line": 235
+          "line": 285
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--MISSINGOFKIND",
           "path": "internal/electronics/release.go",
-          "line": 208
+          "line": 258
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--MISSINGOUTPUTS",
           "path": "internal/electronics/release.go",
-          "line": 196
+          "line": 246
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--MISSINGVARIANTS",
           "path": "internal/electronics/release.go",
-          "line": 222
+          "line": 272
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--POSITIONFILES",
+          "path": "internal/electronics/release.go",
+          "line": 209
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--READMANIFEST",
@@ -68517,7 +68604,7 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--RELEASESOURCES",
           "path": "internal/electronics/release.go",
-          "line": 287
+          "line": 337
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--REPORTSTATUSES",
@@ -68527,7 +68614,7 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--UNLISTEDSOURCES",
           "path": "internal/electronics/release.go",
-          "line": 273
+          "line": 323
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--CHECKDESIGNPACKAGE",
@@ -68622,7 +68709,7 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--RELEASESOURCES",
           "path": "internal/electronics/release.go",
-          "line": 287
+          "line": 337
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-PLAN-GO--ADD",
@@ -68797,7 +68884,7 @@
         {
           "symbol": "CODE-INTERNAL-KICAD-SCHEMATIC-GO--INSIDEORNEW",
           "path": "internal/kicad/schematic.go",
-          "line": 443
+          "line": 444
         }
       ],
       "verifications": [
@@ -69349,6 +69436,467 @@
       "parents": [
         "CAP-EMG-ELECTRONICS"
       ]
+    },
+    {
+      "id": "REQ-EMG-336",
+      "text": "When generation run is requested, the engineering model go shall mark each generated source with its owner unit, its generator and the links of each interface section, and report each interface whose only code is a generated file as one-sided.",
+      "units": [
+        "EVT-GENERATION-RUN-REQUESTED",
+        "FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS",
+        "FU-ALLOCATION-TRACE",
+        "FU-ELECTRONICS-CHECKS"
+      ],
+      "code": [
+        {
+          "symbol": "CODE-INTERNAL-CODESCAN-GENERATED-CONTRACT-GO--GENERATEDCONTRACTS",
+          "path": "internal/codescan/generated_contract.go",
+          "line": 17
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODESCAN-GENERATED-SOURCE-GO--GENERATEDBY",
+          "path": "internal/codescan/generated_source.go",
+          "line": 56
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODESCAN-GENERATED-SOURCE-GO--ISCONTRACTSOURCE",
+          "path": "internal/codescan/generated_source.go",
+          "line": 76
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-C-GO--CHEADER",
+          "path": "internal/electronics/gen_c.go",
+          "line": 32
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-C-GO--WRITECSECTION",
+          "path": "internal/electronics/gen_c.go",
+          "line": 50
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-CONTRACT-GO--COMMENTLINES",
+          "path": "internal/electronics/gen_contract.go",
+          "line": 107
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-CONTRACT-GO--CONTRACTOF",
+          "path": "internal/electronics/gen_contract.go",
+          "line": 58
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-CONTRACT-GO--HEADERLINES",
+          "path": "internal/electronics/gen_contract.go",
+          "line": 96
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-CONTRACT-GO--LINKS",
+          "path": "internal/electronics/gen_contract.go",
+          "line": 88
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-GO-GO--GOCONSTANTS",
+          "path": "internal/electronics/gen_go.go",
+          "line": 37
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-GO-GO--WRITEGOSECTION",
+          "path": "internal/electronics/gen_go.go",
+          "line": 56
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-PY-GO--PYCONSTANTS",
+          "path": "internal/electronics/gen_py.go",
+          "line": 42
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-PY-GO--WRITEPYSECTION",
+          "path": "internal/electronics/gen_py.go",
+          "line": 56
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-SV-GO--SVPACKAGE",
+          "path": "internal/electronics/gen_sv.go",
+          "line": 24
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-SV-GO--WRITESVPACKAGE",
+          "path": "internal/electronics/gen_sv.go",
+          "line": 40
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-TS-GO--TSCONSTANTS",
+          "path": "internal/electronics/gen_ts.go",
+          "line": 35
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-TS-GO--WRITETSSECTION",
+          "path": "internal/electronics/gen_ts.go",
+          "line": 50
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--GENERATORNAME",
+          "path": "internal/electronics/generate.go",
+          "line": 287
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--RUSTCONSTANTS",
+          "path": "internal/electronics/generate.go",
+          "line": 88
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--WRITERUSTMODULE",
+          "path": "internal/electronics/generate.go",
+          "line": 148
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--ELECTRONICSOUTPUTS",
+          "path": "internal/model/electronics.go",
+          "line": 561
+        },
+        {
+          "symbol": "CODE-INTERNAL-TRACE-INTERFACES-DATA-GO--FOREIGNMARKER",
+          "path": "internal/trace/interfaces_data.go",
+          "line": 215
+        },
+        {
+          "symbol": "CODE-INTERNAL-TRACE-INTERFACES-DATA-GO--GENERATEDMARKERDIAGNOSTICS",
+          "path": "internal/trace/interfaces_data.go",
+          "line": 181
+        },
+        {
+          "symbol": "CODE-INTERNAL-TRACE-INTERFACES-DATA-GO--IMPLEMENTINGITEMS",
+          "path": "internal/trace/interfaces_data.go",
+          "line": 35
+        },
+        {
+          "symbol": "CODE-INTERNAL-TRACE-INTERFACES-DATA-GO--RELORABS",
+          "path": "internal/trace/interfaces_data.go",
+          "line": 233
+        },
+        {
+          "symbol": "CODE-INTERNAL-TRACE-INTERFACES-DATA-GO--SOURCEFILES",
+          "path": "internal/trace/interfaces_data.go",
+          "line": 198
+        },
+        {
+          "symbol": "CODE-INTERNAL-TRACE-INTERFACES-GO--CONTRACTNOTE",
+          "path": "internal/trace/interfaces.go",
+          "line": 187
+        },
+        {
+          "symbol": "CODE-INTERNAL-TRACE-INTERFACES-GO--CONTRACTSOURCES",
+          "path": "internal/trace/interfaces.go",
+          "line": 83
+        },
+        {
+          "symbol": "CODE-INTERNAL-TRACE-INTERFACES-GO--INTERFACEDIAGNOSTICS",
+          "path": "internal/trace/interfaces.go",
+          "line": 157
+        },
+        {
+          "symbol": "CODE-INTERNAL-TRACE-INTERFACES-GO--INTERFACEROW",
+          "path": "internal/trace/interfaces.go",
+          "line": 103
+        },
+        {
+          "symbol": "CODE-INTERNAL-TRACE-INTERFACES-GO--INTERFACEROWS",
+          "path": "internal/trace/interfaces.go",
+          "line": 63
+        },
+        {
+          "symbol": "CODE-INTERNAL-TRACE-INTERFACES-GO--ONESIDEDMESSAGE",
+          "path": "internal/trace/interfaces.go",
+          "line": 173
+        }
+      ],
+      "verifications": [
+        "VER-INF-TEST-CONTRACT_MARKERS_TEST-D53448",
+        "VER-INF-TEST-GEN_LANGS_TEST-91368A",
+        "VER-INF-TEST-INTERFACES_DATA_TEST-424C79"
+      ],
+      "result": "not-run",
+      "status": "implemented",
+      "parents": [
+        "CAP-EMG-ELECTRONICS"
+      ]
+    },
+    {
+      "id": "REQ-EMG-337",
+      "text": "When generation run is requested, the engineering model go shall check the data objects of each hardware interface and report each data object no code of a unit on the interface links and each code item that links an interface and a data object it does not carry.",
+      "units": [
+        "EVT-GENERATION-RUN-REQUESTED",
+        "FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS",
+        "FU-ALLOCATION-TRACE",
+        "FU-VALIDATION-ENGINE"
+      ],
+      "code": [
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-CONTRACT-GO--LINKS",
+          "path": "internal/electronics/gen_contract.go",
+          "line": 88
+        },
+        {
+          "symbol": "CODE-INTERNAL-TRACE-INTERFACES-DATA-GO--DATALINKEDIN",
+          "path": "internal/trace/interfaces_data.go",
+          "line": 101
+        },
+        {
+          "symbol": "CODE-INTERNAL-TRACE-INTERFACES-DATA-GO--IMPLEMENTINGITEMS",
+          "path": "internal/trace/interfaces_data.go",
+          "line": 35
+        },
+        {
+          "symbol": "CODE-INTERNAL-TRACE-INTERFACES-DATA-GO--INTERFACEDATADIAGNOSTICS",
+          "path": "internal/trace/interfaces_data.go",
+          "line": 51
+        },
+        {
+          "symbol": "CODE-INTERNAL-TRACE-INTERFACES-DATA-GO--UNDECLAREDDATA",
+          "path": "internal/trace/interfaces_data.go",
+          "line": 128
+        },
+        {
+          "symbol": "CODE-INTERNAL-TRACE-INTERFACES-DATA-GO--UNDECLAREDLINKS",
+          "path": "internal/trace/interfaces_data.go",
+          "line": 146
+        },
+        {
+          "symbol": "CODE-INTERNAL-TRACE-INTERFACES-DATA-GO--UNIQUESORTEDSTRINGS",
+          "path": "internal/trace/interfaces_data.go",
+          "line": 161
+        },
+        {
+          "symbol": "CODE-INTERNAL-TRACE-INTERFACES-DATA-GO--UNITLIST",
+          "path": "internal/trace/interfaces_data.go",
+          "line": 113
+        },
+        {
+          "symbol": "CODE-INTERNAL-TRACE-INTERFACES-DATA-GO--UNITSON",
+          "path": "internal/trace/interfaces_data.go",
+          "line": 70
+        },
+        {
+          "symbol": "CODE-INTERNAL-TRACE-INTERFACES-DATA-GO--UNLINKEDDATA",
+          "path": "internal/trace/interfaces_data.go",
+          "line": 84
+        },
+        {
+          "symbol": "CODE-INTERNAL-TRACE-INTERFACES-GO--INTERFACEDIAGNOSTICS",
+          "path": "internal/trace/interfaces.go",
+          "line": 157
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKHARDWAREDATAOBJECTS",
+          "path": "internal/validate/bundle_architecture.go",
+          "line": 39
+        }
+      ],
+      "verifications": [
+        "VER-INF-TEST-HARDWARE_TEST-61BFD1",
+        "VER-INF-TEST-INTERFACES_DATA_TEST-424C79"
+      ],
+      "result": "not-run",
+      "status": "implemented",
+      "parents": [
+        "CAP-EMG-ELECTRONICS"
+      ]
+    },
+    {
+      "id": "REQ-EMG-338",
+      "text": "When generation run is requested, the engineering model go shall write the constants of the hardware interfaces in C, Go, TypeScript, Python and SystemVerilog and the rules of each board with a rules path, read the trace markers of each, and report each such file that differs from them.",
+      "units": [
+        "EVT-GENERATION-RUN-REQUESTED",
+        "FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS",
+        "FU-CODEMAP-INFERENCE",
+        "FU-ELECTRONICS-CHECKS",
+        "IF-CLI-ENGKICAD"
+      ],
+      "code": [
+        {
+          "symbol": "CODE-CMD-ENGKICAD-GENERATE-LANGS-GO--FIELDOF",
+          "path": "cmd/engkicad/generate_langs.go",
+          "line": 35
+        },
+        {
+          "symbol": "CODE-CMD-ENGKICAD-GENERATE-LANGS-GO--INIT",
+          "path": "cmd/engkicad/generate_langs.go",
+          "line": 23
+        },
+        {
+          "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--GENERATE",
+          "path": "cmd/engkicad/main.go",
+          "line": 214
+        },
+        {
+          "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--RUN",
+          "path": "cmd/engkicad/main.go",
+          "line": 235
+        },
+        {
+          "symbol": "CODE-CMD-ENGKICAD-MAIN-GO--RUNGENERATE",
+          "path": "cmd/engkicad/main.go",
+          "line": 186
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-DECLARATIONS-GO--SCRIPT",
+          "path": "internal/codemap/declarations.go",
+          "line": 296
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-JAVASCRIPT-GO--EXPORTEDATMODULELEVEL",
+          "path": "internal/codemap/javascript.go",
+          "line": 41
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-JAVASCRIPT-GO--ISSCRIPT",
+          "path": "internal/codemap/javascript.go",
+          "line": 17
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-JAVASCRIPT-GO--NAMEDCHILDRENOFKIND",
+          "path": "internal/codemap/javascript.go",
+          "line": 51
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-JAVASCRIPT-GO--SCRIPTCONSTANT",
+          "path": "internal/codemap/javascript.go",
+          "line": 26
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-SCAN-GO--SPECNAME",
+          "path": "internal/codemap/scan.go",
+          "line": 730
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-VERILOG-GO--ISVERILOG",
+          "path": "internal/codemap/verilog.go",
+          "line": 24
+        },
+        {
+          "symbol": "CODE-INTERNAL-CODEMAP-VERILOG-GO--OPENPACKAGE",
+          "path": "internal/codemap/verilog.go",
+          "line": 260
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-C-GO--CHEADER",
+          "path": "internal/electronics/gen_c.go",
+          "line": 32
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-C-GO--WRITECSECTION",
+          "path": "internal/electronics/gen_c.go",
+          "line": 50
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-CONTRACT-GO--ASCIIQUOTE",
+          "path": "internal/electronics/gen_contract.go",
+          "line": 143
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-CONTRACT-GO--CAMELIDENT",
+          "path": "internal/electronics/gen_contract.go",
+          "line": 127
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-CONTRACT-GO--COMMENTTEXT",
+          "path": "internal/electronics/gen_contract.go",
+          "line": 119
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-CONTRACT-GO--CONTRACTOF",
+          "path": "internal/electronics/gen_contract.go",
+          "line": 58
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-CONTRACT-GO--CSTRING",
+          "path": "internal/electronics/gen_contract.go",
+          "line": 151
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-CONTRACT-GO--PACKAGEIDENT",
+          "path": "internal/electronics/gen_contract.go",
+          "line": 173
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-CONTRACT-GO--SECTIONOF",
+          "path": "internal/electronics/gen_contract.go",
+          "line": 73
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-GO-GO--GOCONSTANTS",
+          "path": "internal/electronics/gen_go.go",
+          "line": 37
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-GO-GO--WRITEGOSECTION",
+          "path": "internal/electronics/gen_go.go",
+          "line": 56
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-PY-GO--PYCONSTANTS",
+          "path": "internal/electronics/gen_py.go",
+          "line": 42
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-PY-GO--PYDOC",
+          "path": "internal/electronics/gen_py.go",
+          "line": 73
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-PY-GO--WRITEPYSECTION",
+          "path": "internal/electronics/gen_py.go",
+          "line": 56
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-SV-GO--SVPACKAGE",
+          "path": "internal/electronics/gen_sv.go",
+          "line": 24
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-SV-GO--WRITESVPACKAGE",
+          "path": "internal/electronics/gen_sv.go",
+          "line": 40
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-TS-GO--TSCONSTANTS",
+          "path": "internal/electronics/gen_ts.go",
+          "line": 35
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GEN-TS-GO--WRITETSSECTION",
+          "path": "internal/electronics/gen_ts.go",
+          "line": 50
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--BOARDRULES",
+          "path": "internal/electronics/generate.go",
+          "line": 320
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--GENERATEDFILES",
+          "path": "internal/electronics/generate.go",
+          "line": 303
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-GENERATE-GO--GENERATEFIELD",
+          "path": "internal/electronics/generate.go",
+          "line": 294
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--ELECTRONICSOUTPUTS",
+          "path": "internal/model/electronics.go",
+          "line": 561
+        }
+      ],
+      "verifications": [
+        "VER-INF-TEST-CONTRACT_MARKERS_TEST-D53448",
+        "VER-INF-TEST-GENERATE_LANGS_TEST-3A2A2E",
+        "VER-INF-TEST-GEN_LANGS_TEST-91368A"
+      ],
+      "result": "not-run",
+      "status": "implemented",
+      "parents": [
+        "CAP-EMG-ELECTRONICS"
+      ]
     }
   ],
   "danglingLinks": null,
@@ -69358,10 +69906,10 @@
     "REQ-EMG-184"
   ],
   "summary": {
-    "requirements": 309,
-    "implemented": 300,
-    "tested": 293,
-    "testLinked": 293,
+    "requirements": 312,
+    "implemented": 303,
+    "tested": 296,
+    "testLinked": 296,
     "passed": 13,
     "delegated": 0,
     "orphan": 3,
