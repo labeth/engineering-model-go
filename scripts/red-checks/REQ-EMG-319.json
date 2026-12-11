@@ -6,7 +6,7 @@
       "find": "var defaultBounds = map[string]string{\"length\": \"max\", \"skew\": \"max\", \"via_count\": \"max\"}",
       "replace": "var defaultBounds = map[string]string{\"skew\": \"max\", \"via_count\": \"max\"}",
       "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./cmd/engkicad"],
-      "expected": { "verdict": "RED", "assertion": "TestKicadRulesOfTheFixture" }
+      "expected": { "verdict": "RED", "assertion": "TestBoardFileIsHeldToTheSchematic" }
     },
     {
       "file": "internal/validate/electronics.go",

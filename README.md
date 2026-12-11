@@ -1437,8 +1437,11 @@ per tier is in [docs/reference.md](docs/reference.md).
 
    It writes the normalized BOMs and `manifest.json` (format
    `engkicad-release/1`). The manifest holds the sha256 of every output
-   and source, the KiCad version and the commit. The command refuses a
-   folder that holds files but no manifest.
+   and source, the KiCad version and the commit. A rerun removes only the
+   files that the previous manifest of the same board lists. The command
+   refuses the model folder, a folder that holds a source of the board, a
+   folder that holds files but no manifest and a file the manifest does not
+   list.
 3. Record `release: {status: released, dir: release/A}` on the board and
    add a `release` verification. From then on the checks hold the package
    to the manifest: a missing output or variant is `release_incomplete`,

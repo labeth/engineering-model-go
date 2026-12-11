@@ -10,10 +10,10 @@
     },
     {
       "file": "internal/electronics/trace.go",
-      "find": "\t\tif v.Severity == \"error\" {",
-      "replace": "\t\tif v.Severity != \"\" {",
+      "find": "\t\tif item.Severity == \"error\" && !Waived(v.Waivers, item) {",
+      "replace": "\t\tif item.Severity != \"\" && !Waived(v.Waivers, item) {",
       "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./cmd/engkicad"],
-      "expected": { "verdict": "RED", "assertion": "TestVerificationResults" }
+      "expected": { "verdict": "RED", "assertion": "TestReleasePackageAndItsChecks" }
     }
   ]
 }

@@ -6,7 +6,7 @@
       "find": "rustIdent(p.ID, true), rustString(p.Connector)",
       "replace": "rustIdent(p.Signal+\"_\"+p.Pin, true), rustString(p.Connector)",
       "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./cmd/engkicad"],
-      "expected": { "verdict": "RED", "assertion": "TestRustConstantsAreStableAcrossPinMoves" }
+      "expected": { "verdict": "RED", "assertion": "TestBoardFileIsHeldToTheSchematic" }
     },
     {
       "file": "internal/electronics/generate.go",

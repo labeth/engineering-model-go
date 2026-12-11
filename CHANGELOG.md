@@ -36,6 +36,18 @@ semantic versioning.
   records a model opts into, so they need no rollout. `AcceptanceRefs.Resolves` stays person-only: a `decisionRef` to an
   AI-decided decision resolves no risk acceptance.
 
+- **Generated hardware contract (ADR-EMG-328, REQ-EMG-336 to REQ-EMG-338).** `engkicad c`, `go`, `ts`, `py` and `sv`
+  write the constants of the hardware interfaces (speeds, ports, I2C addresses) to `electronics.generate.c`, `.go`,
+  `.ts`, `.py` and `.sv`, next to `engkicad rust`; `engkicad rules` also writes the `rules` path of each board, and
+  `--check` fails on drift. Each generated file carries `ENGMODEL-OWNER-UNIT` (`electronics.generate.ownerUnit`) and
+  `ENGMODEL-GENERATED: engkicad <subcommand>`, and each interface section `ENGMODEL-LINKS` with the HWIF ID and its data
+  objects. A generated file is the contract and never the implementation: `architecture.interface_one_sided` still fires
+  when only a generated file links an interface. Hardware interfaces gain `dataObjects`. Three new codes:
+  `electronics.generated_marker_foreign` (the marker on a hand-written file or of another subcommand),
+  `architecture.interface_data_unlinked` and `architecture.interface_data_undeclared` (tier row W W W E E). The code
+  scanner reads the markers of a Rust module, a grouped Go var block, an exported TypeScript const and a SystemVerilog
+  package; `.sv` files are scanned only for a model with the electronics document, so a model without it gets no new
+  finding. The generators validate the electronics document first and write nothing on an error.
 - **Electronics design package (ADR-EMG-323 to ADR-EMG-327, REQ-EMG-323 to REQ-EMG-335).** A board gains `pcb`,
   `project`, `rules`, `bom`, `revision`, `ambientC`, `variants` and `release`; parts gain `footprint`, `value`,
   `alternates`, `lifecycleDecision`, `thermal` and `regulator`; rails gain `board` and `supply`; ports gain `board`;
@@ -47,7 +59,9 @@ semantic versioning.
   connector pin maps, board-to-board mates and constraint reasons (a constraint without reasons now loads and is
   `electronics.constraint_unreasoned`), with 27 new `electronics.*` codes. Constraints are `kicad_rule` trace items.
   `engkicad check` applies the tier policy. `engkicad bom` writes the normalized BOM `engkicad-bom/1` (JSON and CSV);
-  `engkicad release` runs the kicad-cli exports of a board and writes `manifest.json` (`engkicad-release/1`).
+  `engkicad release` runs the kicad-cli exports of a board and writes `manifest.json` (`engkicad-release/1`); a rerun
+  removes only the files the previous manifest of the same board lists, and the model folder or a folder with a source
+  of the board is refused.
 - **Electronics document (ADR-EMG-310, REQ-EMG-310 to REQ-EMG-322).** `documents.electronics` is a new optional document
   that models a KiCad design: boards (`BRD-`), blocks that own sheets (`BLK-`), ports that put an interface signal on a
   connector pin (`PORT-`), rails with a load budget (`RAIL-`), net classes (`NC-`), layout constraints with their reasons
