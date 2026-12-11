@@ -3408,8 +3408,10 @@ records, and the trace links are edges.
 [[ADR-EMG-310]]
 == ADR-EMG-310: Electronics is an optional document of the engine core, checked against the KiCad schematic and its netlist
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-11
+Accepted by:: @labeth, on 2026-12-11, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "yes accept both", in answer to the supervising agent's question "Do you accept ADR-EMG-310 and DEC-HEALTH-ELECTRONICS-2026-12-11 for the engine's electronics support?". Recorded by the supervising agent.
 
 === Context
 
@@ -3419,7 +3421,7 @@ its loads, whether a part is rated for its supply or whether two parts share an 
 hardware items and hardware interfaces (HWIF-*), allocates requirements, traces code by markers and reports diagnostics by
 tier. KiCad 10 writes its schematic as s-expressions and exports an XML netlist with the connectivity, pin names and pin
 types (kicad-cli sch export netlist --format kicadxml), and accepts custom design rules in a .kicad_dru file. The owner
-asked for electronics in the engine. Recommended by the implementing agent; awaiting the owner.
+asked for electronics in the engine. Recommended by the implementing agent; accepted by the owner on 2026-12-11.
 
 === Decision
 
@@ -3510,8 +3512,10 @@ is excluded from the scan, not baselined.
 [[DEC-HEALTH-ELECTRONICS-2026-12-11]]
 == DEC-HEALTH-ELECTRONICS-2026-12-11: The requirements of the electronics document stay implemented, deferred by one POA&M item, until a person reviews them
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-11
+Accepted by:: @labeth, on 2026-12-11, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "yes accept both", in answer to the supervising agent's question "Do you accept ADR-EMG-310 and DEC-HEALTH-ELECTRONICS-2026-12-11 for the engine's electronics support?". Recorded by the supervising agent.
 
 === Context
 
@@ -3520,7 +3524,7 @@ are new. A requirement is never verified without a person's review; an AI review
 operational tier a requirement that is not verified is lifecycle.requirement_unverified, an error, so the model check
 fails unless a POA&M item defers it. The new item POAM-HUMAN-REVIEW-ELECTRONICS-2026-12-11 grows the deferred set against
 the base revision, which enghealth check reports as health.policy_weakened until health.policyDecision names an accepted
-decision that records it. Recommended by the implementing agent; awaiting the owner.
+decision that records it. Recommended by the implementing agent; accepted by the owner on 2026-12-11.
 
 === Decision
 
