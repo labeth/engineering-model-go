@@ -162,12 +162,17 @@ func scannedBoard(b model.Bundle, id string) (BoardScan, error) {
 	return BoardScan{}, fmt.Errorf("the model has no readable board %q", id)
 }
 
-// withBoardFile is the scan, or an error for a board without a board file.
+// withBoardFile is the scan, or an error for a board without a board file
+// or whose board file could not be read: the Gerbers take their copper
+// layers from it, and without it a package would lack the inner layers.
 // TRLC-LINKS: REQ-EMG-330
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
 func withBoardFile(s BoardScan) (BoardScan, error) {
 	if strings.TrimSpace(s.Board.PCB) == "" {
 		return BoardScan{}, fmt.Errorf("board %q names no board file (pcb)", s.Board.ID)
+	}
+	if s.PCB == nil {
+		return BoardScan{}, fmt.Errorf("the board file %s of board %q could not be read (engkicad check says why), so no package is made", s.Board.PCB, s.Board.ID)
 	}
 	return s, nil
 }

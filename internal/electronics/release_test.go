@@ -284,3 +284,16 @@ func onlyEntry(t *testing.T, dir string, names ...string) {
 		t.Errorf("%s holds %v, want %v", filepath.Base(dir), got, names)
 	}
 }
+
+// A board whose board file cannot be read gets no package: the Gerbers
+// would fall back to F.Cu and B.Cu and miss the inner copper.
+// Mutation: releasing with an unread board file runs kicad-cli.
+// TRLC-LINKS: REQ-EMG-330
+func TestReleaseNeedsAReadableBoardFile(t *testing.T) {
+	manifest := copyFixture(t, edit("hardware/node.kicad_pcb", "(kicad_pcb", "(kicad_pcb ("))
+	run := &fakeKicad{t: t, root: filepath.Dir(manifest)}
+	refuseRelease(t, releaseErr(run, ReleaseRequest{Bundle: load(t, manifest), Board: "BRD-NODE", Out: "out"}), "node.kicad_pcb", "could not be read")
+	if len(run.runs) != 0 {
+		t.Errorf("kicad-cli ran %d times for an unreadable board file", len(run.runs))
+	}
+}
