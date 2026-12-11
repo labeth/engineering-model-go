@@ -122,9 +122,10 @@ func WithDefaultCodeRoot(bundle model.Bundle, roots []string) []string {
 }
 
 // codeScanSkipper reports whether a path is outside the model's code scope: a directory of
-// another module, a path matching inferenceHints.exclude, or a file ignored by git.
+// another module, a path matching inferenceHints.exclude, a file ignored by git, or a
+// SystemVerilog file (.sv) of a model without the electronics document.
 // Exclusions apply only inside the module root, where the patterns are anchored.
-// TRLC-LINKS: REQ-EMG-057
+// TRLC-LINKS: REQ-EMG-057, REQ-EMG-338
 // ENGMODEL-LINKS: FU-CODEMAP-INFERENCE, DEP-LOCAL-WORKSPACE
 func codeScanSkipper(bundle model.Bundle) func(path string, isDir bool) bool {
 	moduleRoot := moduleCodeRoot(bundle)
@@ -135,7 +136,22 @@ func codeScanSkipper(bundle model.Bundle) func(path string, isDir bool) bool {
 		patterns:    bundle.Architecture.InferenceHints.Exclude,
 		visible:     gitVisibleFiles(moduleRoot),
 	}
-	return scope.skip
+	if bundle.Sources.Has("electronics") {
+		return scope.skip
+	}
+	return func(p string, isDir bool) bool {
+		return (!isDir && isSystemVerilog(p)) || scope.skip(p, isDir)
+	}
+}
+
+// isSystemVerilog reports whether the path is a SystemVerilog file (.sv). The
+// scanners read .sv only for a model with the electronics document, whose
+// engkicad sv contract is SystemVerilog, so the verdicts of a model without it
+// stay as before .sv was scanned.
+// TRLC-LINKS: REQ-EMG-338
+// ENGMODEL-LINKS: FU-CODEMAP-INFERENCE
+func isSystemVerilog(p string) bool {
+	return strings.EqualFold(filepath.Ext(p), ".sv")
 }
 
 // codeScope holds what decides whether a path is outside the model's code scope.
