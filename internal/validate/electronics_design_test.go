@@ -87,3 +87,43 @@ func TestBoardMatesCarryTheSameSignals(t *testing.T) {
 		t.Errorf("a swapped mate is not reported:\n%s", diagLines(swapped))
 	}
 }
+
+// A mate between two boards maps the pins of the connector of one to the
+// connector of the other: with the pin map each signal meets its own, a
+// swapped map is a mismatch on the first board's pin, and without a map the
+// pins 3 and 4 of J1 find no port on pins 3 and 4 of P1, whose ports are
+// unmated.
+// Mutation: reading end b from the connector of end a reports the mapped mate.
+// TRLC-LINKS: REQ-EMG-334
+func TestMatesBetweenTwoBoards(t *testing.T) {
+	if diags := electronicsFindings(t, twoBoards(`    pinMap: [{a: "3", b: "1"}, {a: "4", b: "2"}]`+"\n")...); len(diags) != 0 {
+		t.Errorf("a mate of two boards by its pin map is reported:\n%s", diagLines(diags))
+	}
+	swapped := electronicsFindings(t, twoBoards(`    pinMap: [{a: "3", b: "2"}, {a: "4", b: "1"}]`+"\n")...)
+	if !hasFinding(swapped, finding{"electronics.mate_pin_mismatch", "electronics.mates[0]", "pin 3 of J1 on BRD-NODE carries HWIF-HOST-I2C SDA (PORT-J1-SDA), but the mated pin 2 of P1 on BRD-BREAKOUT carries HWIF-HOST-I2C SCL"}) {
+		t.Errorf("a swapped mate of two boards is not reported:\n%s", diagLines(swapped))
+	}
+	unmapped := electronicsFindings(t, twoBoards("")...)
+	for _, want := range []string{"mated pin 3 of P1 on BRD-BREAKOUT has no port", "pin 1 of P1 on BRD-BREAKOUT carries HWIF-HOST-I2C SDA (PORT-P1-SDA), but no pin of J1"} {
+		if !hasFinding(unmapped, finding{"electronics.mate_pin_mismatch", "electronics.mates[0]", want}) {
+			t.Errorf("a mate without its pin map lacks %q:\n%s", want, diagLines(unmapped))
+		}
+	}
+}
+
+// twoBoards are the edits that add a breakout board whose connector P1
+// carries the host I2C signals on pins 1 and 2, put the ports of J1 on the
+// node board and mate J1 with P1 with the pin map.
+func twoBoards(pinMap string) []testutil.Edit {
+	lite := "    - {name: lite, dnp: [U3], description: Without the EEPROM}\n"
+	breakoutPorts := "  - {id: PORT-P1-SDA, board: BRD-BREAKOUT, interface: HWIF-HOST-I2C, connector: P1, pin: \"1\", signal: SDA, net: I2C_SDA, direction: bidirectional, voltage: 3.3}\n" +
+		"  - {id: PORT-P1-SCL, board: BRD-BREAKOUT, interface: HWIF-HOST-I2C, connector: P1, pin: \"2\", signal: SCL, net: I2C_SCL, direction: out, voltage: 3.3}\n"
+	mate := "  mates:\n  - id: MATE-BREAKOUT\n    interface: HWIF-HOST-I2C\n    a: {board: BRD-NODE, connector: J1}\n    b: {board: BRD-BREAKOUT, connector: P1}\n" + pinMap
+	return []testutil.Edit{
+		electronicsEdit(lite, lite+"  - id: BRD-BREAKOUT\n    name: Sensor breakout\n    schematic: hardware/breakout.kicad_sch\n"),
+		electronicsEdit("  - id: PORT-J1-SDA\n", "  - id: PORT-J1-SDA\n    board: BRD-NODE\n"),
+		electronicsEdit("  - id: PORT-J1-SCL\n", "  - id: PORT-J1-SCL\n    board: BRD-NODE\n"),
+		electronicsEdit("  rails:\n", breakoutPorts+"  rails:\n"),
+		electronicsEdit("  generate:\n", mate+"  generate:\n"),
+	}
+}
