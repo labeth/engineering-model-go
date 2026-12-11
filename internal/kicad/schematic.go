@@ -412,28 +412,7 @@ func ReadBounded(tree, abs string) ([]byte, error) {
 // TRLC-LINKS: REQ-EMG-311
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
 func Inside(tree, abs string) bool {
-	rel, err := filepath.Rel(tree, abs)
-	if err != nil || !filepath.IsLocal(rel) {
-		return false
-	}
-	return noSymlinkedDir(tree, filepath.Dir(rel))
-}
-
-// noSymlinkedDir reports whether no folder of rel below tree is a symlink.
-// TRLC-LINKS: REQ-EMG-311
-// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
-func noSymlinkedDir(tree, rel string) bool {
-	dir := tree
-	for _, part := range strings.Split(filepath.ToSlash(rel), "/") {
-		if part == "." || part == "" {
-			continue
-		}
-		dir = filepath.Join(dir, part)
-		if info, err := os.Lstat(dir); err != nil || info.Mode()&os.ModeSymlink != 0 {
-			return false
-		}
-	}
-	return true
+	return inside(tree, abs, false)
 }
 
 // InsideOrNew reports whether abs lies inside tree with no symlinked
@@ -442,6 +421,15 @@ func noSymlinkedDir(tree, rel string) bool {
 // TRLC-LINKS: REQ-EMG-311, REQ-EMG-330
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
 func InsideOrNew(tree, abs string) bool {
+	return inside(tree, abs, true)
+}
+
+// inside is the walker of Inside and InsideOrNew: abs is inside tree
+// lexically and no folder of it below tree is a symlink; with missingOK a
+// missing folder ends the walk as inside.
+// TRLC-LINKS: REQ-EMG-311, REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
+func inside(tree, abs string, missingOK bool) bool {
 	rel, err := filepath.Rel(tree, abs)
 	if err != nil || !filepath.IsLocal(rel) {
 		return false
@@ -449,13 +437,24 @@ func InsideOrNew(tree, abs string) bool {
 	dir := tree
 	for _, part := range strings.Split(filepath.ToSlash(filepath.Dir(rel)), "/") {
 		dir = filepath.Join(dir, part)
-		info, err := os.Lstat(dir)
-		if errors.Is(err, fs.ErrNotExist) {
-			return true
-		}
-		if err != nil || info.Mode()&os.ModeSymlink != 0 {
-			return false
+		if ok, done := plainFolder(dir, missingOK); !ok || done {
+			return ok
 		}
 	}
 	return true
+}
+
+// plainFolder judges one folder of the walk: ok when it is a folder that is
+// not a symlink, or missing with missingOK, which also ends the walk (done).
+// TRLC-LINKS: REQ-EMG-311, REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
+func plainFolder(dir string, missingOK bool) (ok, done bool) {
+	info, err := os.Lstat(dir)
+	if missingOK && errors.Is(err, fs.ErrNotExist) {
+		return true, true
+	}
+	if err != nil || info.Mode()&os.ModeSymlink != 0 {
+		return false, false
+	}
+	return true, false
 }

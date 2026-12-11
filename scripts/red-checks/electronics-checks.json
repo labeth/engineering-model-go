@@ -130,8 +130,8 @@
  },
  {
   "file": "internal/electronics/trace.go",
-  "find": "\t\tif v.Severity == \"error\" {",
-  "replace": "\t\tif v.Severity != \"\" {",
+  "find": "\t\tif item.Severity == \"error\" && !Waived(v.Waivers, item) {",
+  "replace": "\t\tif item.Severity != \"\" && !Waived(v.Waivers, item) {",
   "req": [
    "REQ-EMG-320"
   ]
