@@ -122,6 +122,8 @@ func facadePackages2() []implPackage {
 			"CodeItem", "EvidenceFileKey", "EvidenceLabel", "EvidenceLabelLookup",
 			"GroupedEvidenceLabels", "GroupedFileLabels", "InferCodeItems",
 			"InferRuntimeItems", "InferVerificationChecks", "IsGeneratedSource", "IsHardwareItem", "IsVerificationCodeItem",
+			// the generated contract files of the electronics document (ADR-EMG-328).
+			"GeneratedBy", "GeneratedContracts", "IsContractSource",
 			"ItemDisplayName", "ItemEvidenceElement", "ItemPath", "JoinLineNumbers",
 			"LanguageFromPath", "ModelRootDir", "NormalizeResultStatus",
 			"ParseLineNumberList", "RuntimeItem", "SanitizeNode", "SanitizeSourcePath",

@@ -400,7 +400,7 @@ assurance:
     responsibleRole: ACT-ARCHITECTURE-AUTHOR
     artifacts:
     - path: model/requirements.yml
-      description: 'Human review debt of the electronics design package (ADR-EMG-323 to ADR-EMG-327): 13 requirements implemented with linked tests, reviewed by AI agents only. Requirements: REQ-EMG-323 to REQ-EMG-335.'
+      description: 'Human review debt of the electronics design package (ADR-EMG-323 to ADR-EMG-328): 16 requirements implemented with linked tests, reviewed by AI agents only. Requirements: REQ-EMG-323 to REQ-EMG-338.'
     defers:
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-323
@@ -428,6 +428,12 @@ assurance:
       ref: REQ-EMG-334
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-335
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-336
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-337
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-338
   - id: POAM-HUMAN-REVIEW-STRATEGY-API-2026-12-09
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational

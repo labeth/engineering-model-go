@@ -551,13 +551,22 @@ type ReportWaiver struct {
 
 // ElectronicsOutputs names the files the engine generates from the
 // electronics document: the KiCad custom design rules (.kicad_dru) of the
-// constraints and the Rust constants of the interfaces. Each path is
-// relative to the folder of engmod.yml.
-// TRLC-LINKS: REQ-EMG-319, REQ-EMG-321
+// constraints and the constants of the hardware interfaces in Rust, C (a
+// header that C++ includes too), Go, TypeScript, Python and SystemVerilog.
+// OwnerUnit is the functional unit that owns the generated code; each
+// generated source names it in ENGMODEL-OWNER-UNIT (ADR-EMG-328). Each path
+// is relative to the folder of engmod.yml.
+// TRLC-LINKS: REQ-EMG-319, REQ-EMG-321, REQ-EMG-336, REQ-EMG-338
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type ElectronicsOutputs struct {
+	OwnerUnit     string `yaml:"ownerUnit,omitempty" json:"ownerUnit,omitempty"`
 	KicadRules    string `yaml:"kicadRules,omitempty" json:"kicadRules,omitempty"`
 	RustConstants string `yaml:"rustConstants,omitempty" json:"rustConstants,omitempty"`
+	C             string `yaml:"c,omitempty" json:"c,omitempty"`
+	Go            string `yaml:"go,omitempty" json:"go,omitempty"`
+	TS            string `yaml:"ts,omitempty" json:"ts,omitempty"`
+	Py            string `yaml:"py,omitempty" json:"py,omitempty"`
+	SV            string `yaml:"sv,omitempty" json:"sv,omitempty"`
 }
 
 // HardwareSignal is one signal of a hardware interface and the KiCad net

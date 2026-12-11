@@ -28,6 +28,10 @@ var optInCodes = map[string]string{
 	// electronics document; the quantity of a parametric requirement only on
 	// the kind value new in the release.
 	"architecture.interface_one_sided":        "documents.electronics",
+	"architecture.interface_data_unlinked":    "authoredArchitecture.hardwareInterfaces[].dataObjects",
+	"architecture.interface_data_undeclared":  "authoredArchitecture.hardwareInterfaces[].dataObjects",
+	"electronics.generated_marker_foreign":    "the ENGMODEL-GENERATED marker",
+	"model.invalid_hardware_data_object":      "authoredArchitecture.hardwareInterfaces[].dataObjects",
 	"requirement.quantity_missing":            "requirements[].kind: parametric",
 	"electronics.reference_unknown":           "documents.electronics",
 	"electronics.port_signal_mismatch":        "documents.electronics",

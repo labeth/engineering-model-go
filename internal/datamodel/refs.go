@@ -177,6 +177,7 @@ var systemRefs = []refSpec{
 	ref("architecture:architecture.hardwareInterfaces[].from", Checked, kHW),
 	ref("architecture:architecture.hardwareInterfaces[].to", Checked, kHW),
 	ref("architecture:architecture.hardwareInterfaces[].softwareInterfaceRef", Checked, kIF),
+	ref("architecture:architecture.hardwareInterfaces[].dataObjects", Checked, kDO),
 	ref(kSEMEL+".owner", Checked, kSEMEL, AnyElement),
 	ref(kSEMEL+".typeRef", Convention, kSEMEL, AnyElement),
 	ref("architecture:architecture.semantics.relationships[].source", Checked, kSEMEL, AnyElement),

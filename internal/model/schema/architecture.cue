@@ -108,6 +108,8 @@ package model
 	// electronics document place them on connector pins.
 	speedHz?: int & >0
 	signals?: [...#HardwareSignal]
+	// dataObjects are the data objects the interface carries (ADR-EMG-328).
+	dataObjects?: #StringList
 }
 
 // #HardwareSignal is one signal of a hardware interface (SDA, TX, CS) and

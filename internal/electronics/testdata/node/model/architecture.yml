@@ -22,6 +22,9 @@ architecture:
     name: Sensor driver
     protocol: I2C
     owner: FU-SENSING
+  dataObjects:
+  - id: DATA-TEMP-SAMPLE
+    name: Temperature sample
   hardwareItems:
   - id: HW-NODE-BOARD
     name: Sensor node board
@@ -37,6 +40,7 @@ architecture:
     to: HW-NODE-BOARD
     softwareInterfaceRef: IF-SENSOR-DRIVER
     speedHz: 400000
+    dataObjects: [DATA-TEMP-SAMPLE]
     signals:
     - {name: SDA, net: I2C_SDA}
     - {name: SCL, net: I2C_SCL}

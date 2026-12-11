@@ -3384,3 +3384,40 @@ requirements:
       - EVT-GENERATION-RUN-REQUESTED
       - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
     realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-336
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall mark each generated source with its owner unit, its generator and the links of each interface section, and report each interface whose only code is a generated file as one-sided.'
+    notes: 'ADR-EMG-328. Every generated constants file carries ENGMODEL-OWNER-UNIT from electronics.generate.ownerUnit and ENGMODEL-GENERATED: engkicad <subcommand>; each interface section carries ENGMODEL-LINKS with the HWIF ID and its data objects. A file with the marker is the contract of its interfaces and never their implementation: architecture.interface_one_sided still fires when only a generated file links an interface. A hand-written file with the marker, or one whose marker names another subcommand, is electronics.generated_marker_foreign; a generated file that differs is electronics.generated_stale.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the driver loses its interface marker and the generated Rust and C files keep theirs, then the interface is hardware-only, one-sided and lists both files as its contract; when a hand-written file carries the marker or the C header names engkicad rust, then each is generated_marker_foreign.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - FU-ALLOCATION-TRACE
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-337
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall check the data objects of each hardware interface and report each data object no code of a unit on the interface links and each code item that links an interface and a data object it does not carry.'
+    notes: 'ADR-EMG-328. A hardware interface lists dataObjects: [DATA-...]; an unknown ID is model.invalid_hardware_data_object. A unit on the interface owns hand-written code that links it; generated files and tests do not count. architecture.interface_data_unlinked and architecture.interface_data_undeclared have tier row WWWEE.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the driver loses its DATA-TEMP-SAMPLE marker, then the interface data object is unlinked; when the driver links a data object the interface does not carry, then it is undeclared; an unknown data object ID is invalid_hardware_data_object.'
+    appliesTo:
+      - FU-ALLOCATION-TRACE
+      - FU-VALIDATION-ENGINE
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-338
+    status: implemented
+    text: 'When generation run is requested, the engineering model go shall write the constants of the hardware interfaces in C, Go, TypeScript, Python and SystemVerilog and the rules of each board with a rules path, read the trace markers of each, and report each such file that differs from them.'
+    notes: 'ADR-EMG-328. engkicad c, go, ts, py and sv write electronics.generate.c (a C99 and C++ header with an include guard), .go (consts and a Pin struct), .ts (as const objects), .py (Final constants and a frozen dataclass) and .sv (a package of localparams per interface). engkicad rules also writes electronics.boards[i].rules. The code scanner reads the markers of a Rust module, a grouped Go var block, an exported TypeScript const and a SystemVerilog package.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the fixture is generated, then each file equals its golden file, the scanner reads the interface links in each, and gcc, g++, go vet, python3 and rustc accept it (tsc and verilator when on PATH); a board with its own rules path is stale at electronics.boards[i].rules until engkicad rules writes it.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - FU-CODEMAP-INFERENCE
+      - IF-CLI-ENGKICAD
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+    realizes: [CAP-EMG-ELECTRONICS]

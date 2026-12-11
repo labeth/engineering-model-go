@@ -215,7 +215,7 @@ One requirement. Besides id and text it may declare title, category, rationale, 
 | Deployment target | `architecture: architecture.deploymentTargets[]` | DEP-… | - |
 | Functional group | `architecture: architecture.functionalGroups[]` | FG-… | - |
 | Functional unit | `architecture: architecture.functionalUnits[]` | FU-… | `group` → Functional group (checked) |
-| Hardware interface | `architecture: architecture.hardwareInterfaces[]` | HWIF-… | `from` → Hardware item (checked)<br>`to` → Hardware item (checked)<br>`softwareInterfaceRef` → Interface (checked) |
+| Hardware interface | `architecture: architecture.hardwareInterfaces[]` | HWIF-… | `from` → Hardware item (checked)<br>`to` → Hardware item (checked)<br>`softwareInterfaceRef` → Interface (checked)<br>`dataObjects` → Data object (checked) |
 | Hardware item | `architecture: architecture.hardwareItems[]` | HW-… | `hosts` → Functional unit, Deployment target, any model element (checked) |
 | Interface | `architecture: architecture.interfaces[]` | IF-… | `owner` → Functional unit, Referenced element (checked) |
 | Referenced element | `architecture: architecture.referencedElements[]` | REF-… | - |
@@ -234,6 +234,7 @@ A HW/SW interface contract (ICD/IRS) between two hardware items over a bus (busT
 | Field | Meaning |
 |---|---|
 | `speedHz` | speedHz is the bus speed; signals are the signals of the interface and the KiCad net each is on (ADR-EMG-310). The ports of the electronics document place them on connector pins. |
+| `dataObjects` | dataObjects are the data objects the interface carries (ADR-EMG-328). |
 
 ### Hardware item
 

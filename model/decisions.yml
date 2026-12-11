@@ -3416,6 +3416,26 @@ decisions:
     ngspice output line name = value is within the limits.
   consequences:
   - 'The analyses recognize parts by reference prefix and pins by KiCad electrical type; a design that names them otherwise needs a waiver or a rename.'
+- id: ADR-EMG-328
+  title: Generated constants are the contract of a hardware interface, in every language, and carry its data objects
+  status: proposed
+  date: 2026-12-11
+  context: |-
+    The Rust constants of the hardware interfaces were one language; firmware, host tools, tests and RTL also use the
+    pins, speeds and addresses, in C, Go, TypeScript, Python and SystemVerilog. A generated file that links an interface
+    would make architecture.interface_one_sided pass without any driver, and nothing said which data an interface carries.
+    Recommended by the implementing agent.
+  decision: |-
+    engkicad c, go, ts, py and sv write the contract of electronics.generate next to rust, from one model of sections
+    (speed, ports, I2C addresses), each file marked ENGMODEL-OWNER-UNIT (electronics.generate.ownerUnit) and
+    ENGMODEL-GENERATED: engkicad <subcommand>, each section ENGMODEL-LINKS: HWIF-..., DATA-.... A marked file is the
+    contract, never the implementation: the trace keeps it out of the software side of an interface, and a marker on any
+    other file is electronics.generated_marker_foreign. A hardware interface lists dataObjects; a data object no
+    hand-written code of a unit on the interface links, and code that links an interface and a data object it does not
+    carry, are findings with tier row WWWEE. engkicad rules also writes the rules path of each board.
+  consequences:
+  - 'A device tree overlay is not generated yet; it is a follow-up.'
+  - 'Golden files and compile checks keep the six outputs stable; each compile check runs where its tool is installed, and CI installs a pinned tsc and verilator so all six run there.'
 - id: DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11
   title: The requirements of the electronics design package stay implemented, deferred by one POA&M item, until a person reviews them
   status: proposed

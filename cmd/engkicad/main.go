@@ -6,8 +6,9 @@ package main
 // check` reads the .kicad_sch hierarchy and the XML netlist of each board and
 // prints the electronics diagnostics, the same engdoc and engtrace report.
 // `engkicad rules` writes the .kicad_dru of the layout constraints and
-// `engkicad rust` the Rust constants of the hardware interfaces; with --check
-// they write nothing and fail when the file differs.
+// `engkicad rust`, `c`, `go`, `ts`, `py` and `sv` the constants of the
+// hardware interfaces in each language (generate_langs.go); with --check
+// they write nothing and fail when a file differs.
 
 import (
 	"encoding/json"
@@ -45,8 +46,7 @@ type command struct {
 
 var commands = map[string]command{
 	"check": {summary: "check the KiCad sources of the boards against the model", run: runCheck},
-	"rules": {summary: "write the .kicad_dru of the layout constraints (electronics.generate.kicadRules)", run: runGenerate("rules", "electronics.generate.kicadRules")},
-	"rust":  {summary: "write the Rust constants of the hardware interfaces (electronics.generate.rustConstants)", run: runGenerate("rust", "electronics.generate.rustConstants")},
+	"rules": {summary: "write the .kicad_dru of the layout constraints (electronics.generate.kicadRules and each board's rules)", run: runGenerate("rules")},
 }
 
 // TRLC-LINKS: REQ-EMG-311, REQ-EMG-319, REQ-EMG-321
@@ -90,6 +90,7 @@ XML netlist of each board:
   engkicad check --model engmod.yml
   engkicad rules --model engmod.yml          # writes electronics.generate.kicadRules
   engkicad rust --model engmod.yml --check   # fails when the Rust constants drift
+  engkicad c --model engmod.yml              # the C header; go, ts, py and sv alike
 `
 
 // usage prints the command list.
@@ -178,16 +179,16 @@ func printDiagnostics(s streams, diags []validate.Diagnostic, format string) {
 	}
 }
 
-// runGenerate is engkicad rules or rust: it writes the generated file the
-// field names, or with --check compares it.
-// TRLC-LINKS: REQ-EMG-319, REQ-EMG-321
+// runGenerate is engkicad rules, rust, c, go, ts, py or sv: it writes the
+// generated files of the subcommand, or with --check compares them.
+// TRLC-LINKS: REQ-EMG-319, REQ-EMG-321, REQ-EMG-338
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, IF-CLI-ENGKICAD
-func runGenerate(name, field string) func(args []string, s streams) int {
+func runGenerate(name string) func(args []string, s streams) int {
 	return func(args []string, s streams) int {
 		fs := flag.NewFlagSet(name, flag.ContinueOnError)
 		fs.SetOutput(s.err)
 		modelPath := fs.String("model", "", "path to engmod.yml manifest")
-		check := fs.Bool("check", false, "write nothing; exit 1 when the file differs from what the model generates")
+		check := fs.Bool("check", false, "write nothing; exit 1 when a file differs from what the model generates")
 		if fs.Parse(args) != nil {
 			return exitUsage
 		}
@@ -195,33 +196,47 @@ func runGenerate(name, field string) func(args []string, s streams) int {
 		if !ok {
 			return exitUsage
 		}
-		return generate(b, genRequest{field: field, check: *check}, s)
+		return generate(b, genRequest{command: name, check: *check}, s)
 	}
 }
 
-// genRequest is the generated file a command writes, by its field under
-// electronics.generate, and whether it only checks it.
+// genRequest is the engkicad subcommand whose generated files a run
+// writes, and whether it only checks them.
 type genRequest struct {
-	field string
-	check bool
+	command string
+	check   bool
 }
 
-// generate writes or checks the generated file of a field.
-// TRLC-LINKS: REQ-EMG-319, REQ-EMG-321
+// generate writes or checks the generated files of a subcommand; the
+// worst exit code of the files is the run's.
+// TRLC-LINKS: REQ-EMG-319, REQ-EMG-321, REQ-EMG-338
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
 func generate(b model.Bundle, req genRequest, s streams) int {
 	root := filepath.Dir(b.ManifestPath)
+	code, found := exitOK, false
 	for _, g := range electronics.GeneratedFiles(b) {
-		if g.Field != req.field {
+		if g.Command != req.command {
 			continue
 		}
-		if req.check {
-			return checkGenerated(g, root, s)
-		}
-		return writeGenerated(g, root, s)
+		found = true
+		code = max(code, req.run()(g, root, s))
 	}
-	fmt.Fprintf(s.err, "engkicad: the electronics document sets no %s\n", req.field)
-	return exitUsage
+	if !found {
+		fmt.Fprintf(s.err, "engkicad: the electronics document names no file engkicad %s writes: set %s\n", req.command, fieldOf(req.command))
+		return exitUsage
+	}
+	return code
+}
+
+// run is what the request does with each generated file: check it, or
+// write it.
+// TRLC-LINKS: REQ-EMG-319, REQ-EMG-321, REQ-EMG-338
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func (req genRequest) run() func(electronics.Generated, string, streams) int {
+	if req.check {
+		return checkGenerated
+	}
+	return writeGenerated
 }
 
 // checkGenerated reports whether a generated file is current.

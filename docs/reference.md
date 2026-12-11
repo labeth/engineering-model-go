@@ -119,7 +119,8 @@ rule has at every tier. Warnings do not fail `engdoc`; errors do.
 | `electronics.supply_voltage_out_of_range` | a symbol of the schematic | error, every tier | a supply pin of a symbol's part (`EM_PART`, `supplyPins` by pin name) on a rail whose band leaves `minV`..`maxV` | supply the pin from a rail within the part's rated voltage, or correct the rating |
 | `electronics.part_mismatch` | a symbol of the schematic | error, every tier | a symbol whose `MPN` is not the `mpn` of its `EM_PART` | make the symbol's MPN the part's mpn, or link the symbol to the right part |
 | `electronics.symbol_part_incomplete` | a symbol of the schematic | warning, every tier | a symbol with an `MPN` but no `Manufacturer` | add the Manufacturer property next to the MPN |
-| `electronics.generated_stale` | `electronics.generate.kicadRules`, `.rustConstants` | error, every tier | a generated file (the KiCad custom rules or the Rust constants) that differs from what the model generates | regenerate the file: engkicad rules or engkicad rust |
+| `electronics.generated_stale` | `electronics.generate.kicadRules`, `.rustConstants`, `.c`, `.go`, `.ts`, `.py`, `.sv`, `electronics.boards[i].rules` | error, every tier | a generated file (the KiCad custom rules, of the document or of a board, or the constants of the hardware interfaces in Rust, C, Go, TypeScript, Python or SystemVerilog) that differs from what the model generates | regenerate the file with the subcommand its ENGMODEL-GENERATED marker names: engkicad rules, rust, c, go, ts, py or sv |
+| `electronics.generated_marker_foreign` | a source file | error, every tier | a file with an `ENGMODEL-GENERATED:` marker in its first ten lines that is no generated file of the electronics document, or whose marker names another `engkicad` subcommand than the one that writes it. A generated file is the contract of its interfaces, never their implementation, so a hand-written file must not claim to be one. Reported by the trace | remove the ENGMODEL-GENERATED marker from a hand-written file (link it with ENGMODEL-LINKS instead), or regenerate the file with the engkicad subcommand that writes it |
 | `electronics.footprint_missing` | a symbol of the schematic | error, every tier | a fitted symbol on the board (not DNP, not a power symbol, not `on_board no`) with no `Footprint` property, or with no footprint of its reference on the board file (`boards[i].pcb`) | set the symbol's Footprint property, place its footprint on the board (Update PCB from Schematic), or mark the symbol DNP or not on board |
 | `electronics.footprint_extra` | a footprint of the board file | error, every tier | a footprint whose reference no symbol has and that is not board-only (`board_only`): a mounting hole or logo carries the attribute | delete the footprint from the board, add its symbol to the schematic, or mark it board-only (Footprint Properties > Not in schematic) |
 | `electronics.footprint_mismatch` | a symbol, a footprint | error, every tier | a symbol whose `Footprint` is not the `footprint` of its `EM_PART`, or a footprint on the board whose library ID is not its symbol's `Footprint` | make the symbol's Footprint the part's footprint and update the board from the schematic, or correct the part's footprint |
@@ -147,7 +148,9 @@ rule has at every tier. Warnings do not fail `engdoc`; errors do.
 | `electronics.power_tree_invalid` | `electronics.rails[i].supply` | error, every tier | a rail supply that draws from no rail of its board or from itself through a loop of supplies | make each supply draw from an existing rail of its board, with no loop |
 | `electronics.regulator_dropout` | `electronics.rails[i].supply` | W W E E E | an LDO whose lowest input (input band low) less the nominal output is below the part's `regulator.dropoutV`. Tier row WWEEE | raise the input rail, choose a regulator with a lower dropout, or lower the output |
 | `electronics.regulator_thermal` | `electronics.rails[i].supply` | W W E E E | a regulator whose junction temperature Ta + P·thetaJA exceeds the part's `thermal.maxTjC`: P = (Vin − Vout)·I + Vin·Iq for an LDO and Pout·(1/η − 1) for a switching supply, I the rail's demand with margin through the power tree, Ta the board's `ambientC` (default 25). Tier row WWEEE | lower the dissipation (a switching regulator, a lower input voltage or less load) or improve thetaJA (copper area, a larger package) |
-| `architecture.interface_one_sided` | `authoredArchitecture.hardwareInterfaces[i]` | W W W E E | in a model with `documents.electronics`, a hardware interface that only one side implements: a port or a symbol with `EM_IF` and no code with `ENGMODEL-LINKS` to it or to its `softwareInterfaceRef`, or such code and nothing on a board. Reported by the trace | implement the interface on both sides: link the driver code with // ENGMODEL-LINKS: HWIF-..., or put a port or a symbol with EM_IF on the board; an interface that one side does not need is removed or split |
+| `architecture.interface_one_sided` | `authoredArchitecture.hardwareInterfaces[i]` | W W W E E | in a model with `documents.electronics`, a hardware interface that only one side implements: a port or a symbol with `EM_IF` and no code with `ENGMODEL-LINKS` to it or to its `softwareInterfaceRef`, or such code and nothing on a board. A file the engine generates (`ENGMODEL-GENERATED`) is the interface's contract and does not count as code. Reported by the trace | implement the interface on both sides: link the driver code with // ENGMODEL-LINKS: HWIF-..., or put a port or a symbol with EM_IF on the board; an interface that one side does not need is removed or split |
+| `architecture.interface_data_unlinked` | `authoredArchitecture.hardwareInterfaces[i].dataObjects` | W W W E E | a data object a hardware interface carries that no hand-written code of a unit on the interface (a unit whose code links the interface) links with `ENGMODEL-LINKS`; generated files and tests do not count. Reported by the trace. Tier row WWWEE | mark the type or function that produces or consumes the data object with // ENGMODEL-LINKS: DATA-..., in a unit whose code links the interface; or remove the data object from the interface's dataObjects |
+| `architecture.interface_data_undeclared` | a code item | W W W E E | hand-written code that links a hardware interface and a data object of the model the interface does not carry in `dataObjects`. Reported by the trace. Tier row WWWEE | add the data object to the interface's dataObjects, or drop the DATA- link from the code that links the interface |
 
 Core codes (rank 0; a trailing `*` matches a code prefix): `model.duplicate_id`, `model.broken_reference`, `model.invalid_*`, `model.missing_*`, `code.dangling_*`, `composition.cycle`, `composition.lock_*`, `link.version_mismatch`, `link.broken`, `link.parent_unknown`, `link.parent_missing`, `link.child_unpublished`, `link.review_unrecorded`, `link.invalid_status`, `contract.realizer_unpublished`, `requirement.realizes_unknown`, `risk.acceptance_unrecorded`, `acceptance.actor_not_person`, `lifecycle.invalid_tier`, `lifecycle.invalid_bundle`, `lifecycle.tier_decision_mismatch`, `lifecycle.requirement_links_conflict`, `lifecycle.poam_defers_core`, `lifecycle.missing`, `lifecycle.bundles_missing`, `lifecycle.tier_decision_missing`, `model.requirement_links_missing`, `model.unsupported_schema_version`, `model.id_missing`, `lint.mode_missing`, `lint.mode_invalid`, `lint.mode_guided_at_tier`, `health.block_missing`, `aviation.ai_actor_as_credit`, `aviation.authority_state_unevidenced`, `composition.dependency_tier_unknown`.
 
@@ -186,6 +189,8 @@ safety bundle. The rules of the tier, the bundles and the POA&M deferred set are
 | Code | poc | prototype | mvp | product | operational |
 |---|---|---|---|---|---|
 | `architecture.dependency_without_interface` | W | W | W | E | E |
+| `architecture.interface_data_undeclared` | W | W | W | E | E |
+| `architecture.interface_data_unlinked` | W | W | W | E | E |
 | `architecture.interface_one_sided` | W | W | W | E | E |
 | `architecture.interface_without_data` | W | W | W | E | E |
 | `aviation.derived.incomplete_safety_feedback` | D | D | E | E | E |
@@ -292,6 +297,8 @@ safety bundle. The rules of the tier, the bundles and the POA&M deferred set are
 Notes:
 
 - `architecture.dependency_without_interface`: an architectural dependency (depends_on, calls, publishes, subscribes, reads, writes, streams, implements or interacts_with between functional units, actors, referenced elements, composed alias::ID elements or hardware items) that names no interface: neither end is an interface (a local one needs an owner), and two hardware items are joined by no hardware interface; self dependencies, containment and relationships to data objects or deployment targets are not asked (ADR-EMG-085)
+- `architecture.interface_data_undeclared`: hand-written code that links a hardware interface and a data object the interface does not carry (ADR-EMG-328)
+- `architecture.interface_data_unlinked`: a data object a hardware interface carries (dataObjects) that no hand-written code of a unit on the interface links with ENGMODEL-LINKS (ADR-EMG-328)
 - `architecture.interface_one_sided`: a hardware interface of a model with an electronics document that only one side implements: a port or a symbol with EM_IF and no code with ENGMODEL-LINKS to it, or the reverse (ADR-EMG-310)
 - `architecture.interface_without_data`: a local software interface that no flow step names in interfaceRef together with a data object in dataRefs, dataIn or dataOut (a composed alias::IF-* interface is checked in its own model; ADR-EMG-086)
 - `aviation.derived.incomplete_safety_feedback`: load-fatal without lifecycle
@@ -866,13 +873,19 @@ XML netlist of each board:
   engkicad check --model engmod.yml
   engkicad rules --model engmod.yml          # writes electronics.generate.kicadRules
   engkicad rust --model engmod.yml --check   # fails when the Rust constants drift
+  engkicad c --model engmod.yml              # the C header; go, ts, py and sv alike
 
 commands:
   bom      write the normalized BOM (engkicad-bom/1, JSON and CSV) of each variant of a board
+  c        write the C header (C99 and C++) of the hardware interfaces (electronics.generate.c)
   check    check the KiCad sources of the boards against the model
+  go       write the Go package of the hardware interfaces (electronics.generate.go)
+  py       write the Python module of the hardware interfaces (electronics.generate.py)
   release  run the kicad-cli exports of a board into its release folder and write manifest.json
-  rules    write the .kicad_dru of the layout constraints (electronics.generate.kicadRules)
+  rules    write the .kicad_dru of the layout constraints (electronics.generate.kicadRules and each board's rules)
   rust     write the Rust constants of the hardware interfaces (electronics.generate.rustConstants)
+  sv       write the SystemVerilog packages of the hardware interfaces (electronics.generate.sv)
+  ts       write the TypeScript module of the hardware interfaces (electronics.generate.ts)
 
 run engkicad <command> -h for the flags of a command
 ````
@@ -894,12 +907,42 @@ Usage of bom:
 engkicad: --board is required
 ````
 
+#### engkicad c
+
+````text
+Usage of c:
+  -check
+    	write nothing; exit 1 when a file differs from what the model generates
+  -model string
+    	path to engmod.yml manifest
+````
+
 #### engkicad check
 
 ````text
 Usage of check:
   -format string
     	output format: text or json (default "text")
+  -model string
+    	path to engmod.yml manifest
+````
+
+#### engkicad go
+
+````text
+Usage of go:
+  -check
+    	write nothing; exit 1 when a file differs from what the model generates
+  -model string
+    	path to engmod.yml manifest
+````
+
+#### engkicad py
+
+````text
+Usage of py:
+  -check
+    	write nothing; exit 1 when a file differs from what the model generates
   -model string
     	path to engmod.yml manifest
 ````
@@ -926,7 +969,7 @@ engkicad: --board is required
 ````text
 Usage of rules:
   -check
-    	write nothing; exit 1 when the file differs from what the model generates
+    	write nothing; exit 1 when a file differs from what the model generates
   -model string
     	path to engmod.yml manifest
 ````
@@ -936,7 +979,27 @@ Usage of rules:
 ````text
 Usage of rust:
   -check
-    	write nothing; exit 1 when the file differs from what the model generates
+    	write nothing; exit 1 when a file differs from what the model generates
+  -model string
+    	path to engmod.yml manifest
+````
+
+#### engkicad sv
+
+````text
+Usage of sv:
+  -check
+    	write nothing; exit 1 when a file differs from what the model generates
+  -model string
+    	path to engmod.yml manifest
+````
+
+#### engkicad ts
+
+````text
+Usage of ts:
+  -check
+    	write nothing; exit 1 when a file differs from what the model generates
   -model string
     	path to engmod.yml manifest
 ````

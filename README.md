@@ -143,7 +143,7 @@ flowchart LR
   class family_documents,family_vocabulary,family_strategy,family_requirements,family_architecture,family_behavior,family_evidence,family_assurance,family_compliance,family_governance,family_process,family_composition,family_views,family_aviation,family_electronics family
 ```
 
-Each box is a family of record kinds. See the full data model, all 186 kinds and 608 links between them: [docs/data-model-full.md](docs/data-model-full.md).
+Each box is a family of record kinds. See the full data model, all 186 kinds and 609 links between them: [docs/data-model-full.md](docs/data-model-full.md).
 <!-- END GENERATED: data-model overview -->
 
 ### Vocabulary
@@ -564,15 +564,17 @@ flowchart LR
   architecture_architecture_functionalUnits["<b>Functional unit</b><br/>functionalUnits[] · FU-…"]
   ANY_ELEMENT[["Any model element"]]
   architecture_architecture_interfaces["<b>Interface</b><br/>interfaces[] · IF-…"]
+  architecture_architecture_dataObjects["<b>Data object</b><br/>dataObjects[] · DO-…"]
   architecture_architecture_hardwareItems -->|"hosts"| architecture_architecture_functionalUnits
   architecture_architecture_hardwareItems -->|"hosts"| architecture_architecture_deploymentTargets
   architecture_architecture_hardwareItems -->|"hosts"| ANY_ELEMENT
   architecture_architecture_hardwareInterfaces -->|"from, to"| architecture_architecture_hardwareItems
   architecture_architecture_hardwareInterfaces -->|"softwareInterfaceRef"| architecture_architecture_interfaces
+  architecture_architecture_hardwareInterfaces -->|"dataObjects"| architecture_architecture_dataObjects
   classDef any fill:#ffffff,stroke:#888888,color:#444444
   class ANY_ELEMENT any
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class architecture_architecture_functionalUnits,architecture_architecture_interfaces other
+  class architecture_architecture_functionalUnits,architecture_architecture_interfaces,architecture_architecture_dataObjects other
 ```
 <!-- END GENERATED: data-model architecture/deployment -->
 

@@ -9,7 +9,7 @@
 # documents REQ-EMG-263 to REQ-EMG-274 (ADR-EMG-264), of the POA&M defers compared as sets of findings (REQ-EMG-223) and
 # of the requirement kinds REQ-EMG-275 to REQ-EMG-279 (ADR-EMG-275) and of their Quint checks
 # REQ-EMG-285 to REQ-EMG-291, of the data model diagrams generated from the CUE schema (REQ-EMG-292) and of the
-# electronics checks REQ-EMG-310 to REQ-EMG-335.
+# electronics checks REQ-EMG-310 to REQ-EMG-338.
 #
 # Every file here is a list of mutations of the engine's own source for red-check.mjs of engineering-flow: the
 # requirement the mutation is evidence for, the file, the text to find and the text to put in its place. A mutation is
@@ -113,4 +113,8 @@ check electronics-trace.json ./internal/trace -run 'TestInterfaceRow|TestOneSide
 # project net classes, parts and BOM per variant, the release manifest, the power tree and netlist analyses, the
 # simulation measure, board mates and the constraint rule items.
 check electronics-design.json ./internal/electronics ./internal/kicad ./internal/validate ./cmd/engkicad -run 'TestBoard|TestFootprint|TestDRC|TestProject|TestBOM|TestNormalized|TestNetlist|TestSimulation|TestConstraint|TestRelease|TestPower|TestPartLifecycle|TestElectronics|TestPartsAre|TestRun'
+# REQ-EMG-336 to REQ-EMG-338: the generated hardware contract (ADR-EMG-328): the ENGMODEL-GENERATED marker and the
+# contract that never implements an interface, the data objects of the hardware interfaces, and the C, Go, TypeScript,
+# Python and SystemVerilog generators with the scanner reading their markers and the rules of each board.
+check electronics-contract.json ./internal/trace ./internal/electronics ./internal/codemap ./internal/validate ./cmd/engkicad -run 'TestAGeneratedContract|TestADataObject|TestCodeNaming|TestAForeign|TestInterfaceRow|TestOneSidedInterface|TestNoInterfaceRows|TestGenerators|TestTheScannerReads|TestGeneratedFilesCompile|TestABoardRules|TestKicadRules|TestRust|TestLanguageGenerators|TestRulesWrites|TestGeneratorsWriteAndCheck|TestContractDeclarationsTakeMarkers|TestHardwareViewsAndEndpointValidation'
 exit $status

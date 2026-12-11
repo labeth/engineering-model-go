@@ -249,12 +249,21 @@ package model
 }
 
 // #ElectronicsOutputs names the files the engine generates: kicadRules the
-// .kicad_dru of the constraints, rustConstants the Rust constants of the
-// hardware interfaces (pins, I2C addresses, bus speeds). A file that differs
-// from what the engine writes is electronics.generated_stale.
+// .kicad_dru of the constraints; rustConstants, c, go, ts, py and sv the
+// constants of the hardware interfaces (pins, I2C addresses, bus speeds) in
+// Rust, a C header (C++ compatible), Go, TypeScript, Python and a
+// SystemVerilog package. ownerUnit is the functional unit each generated
+// source names in ENGMODEL-OWNER-UNIT. A file that differs from what the
+// engine writes is electronics.generated_stale (ADR-EMG-328).
 #ElectronicsOutputs: {
+	ownerUnit?:     #NonEmpty & =~"^FU-"
 	kicadRules?:    #NonEmpty & =~"\\.kicad_dru$"
 	rustConstants?: #NonEmpty & =~"\\.rs$"
+	c?:             #NonEmpty & =~"\\.h$"
+	go?:            #NonEmpty & =~"\\.go$"
+	ts?:            #NonEmpty & =~"\\.ts$"
+	py?:            #NonEmpty & =~"\\.py$"
+	sv?:            #NonEmpty & =~"\\.sv$"
 }
 
 #ElectronicsModel: {

@@ -144,5 +144,11 @@ electronics:
     evidence: test-results/bringup.json
     requirements: [REQ-NODE-002]
   generate:
+    ownerUnit: FU-SENSING
     kicadRules: hardware/node.kicad_dru
     rustConstants: firmware/src/board.rs
+    c: firmware/include/board.h
+    go: host/hwcontract/board.go
+    ts: host/board.ts
+    py: host/board.py
+    sv: rtl/board.sv
