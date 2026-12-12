@@ -177,7 +177,8 @@ func enforcedCodes(t *testing.T) map[string]bool {
 // opt-in code or a rank-0 code enforced from the start, and every enforced
 // code is still emitted. A rule enters the list
 // of enforced codes only when a release promotes it.
-// Mutation: dropping the lifecycle.poam_defers_undated row of engineRollouts fails this test.
+// Mutation: dropping the row of a rule in rollout from engineRollouts, or renaming the code a rule emits so
+// that it has no row, fails this test.
 // TRLC-LINKS: REQ-EMG-225
 func TestEveryNewRuleStartsInRollout(t *testing.T) {
 	emitted, enforced := emittedCodes(t), enforcedCodes(t)

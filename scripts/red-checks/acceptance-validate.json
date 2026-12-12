@@ -33,7 +33,7 @@
  },
  {
   "file": "internal/validate/acceptance.go",
-  "find": "return append(diags, decisionAcceptanceDiagnostics(refs, b.Architecture.Decisions)...)",
+  "find": "return append(diags, decisionAcceptanceDiagnostics(refs, readAIDecides(b, refs), b.Architecture.Decisions)...)",
   "replace": "return diags",
   "req": [
    "REQ-EMG-232"
@@ -41,8 +41,8 @@
  },
  {
   "file": "internal/validate/acceptance.go",
-  "find": "if reason := r.NotPerson(rec.Actor); reason != \"\" {",
-  "replace": "if reason := r.NotPerson(rec.Actor); false && reason != \"\" {",
+  "find": "\treason := r.NotPerson(rec.Actor)\n\tif reason == \"\" {",
+  "replace": "\treason := r.NotPerson(rec.Actor)\n\tif true || reason == \"\" {",
   "req": [
    "REQ-EMG-233"
   ]

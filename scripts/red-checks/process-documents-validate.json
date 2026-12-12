@@ -1,8 +1,8 @@
 [
  {
   "file": "internal/validate/required_switches.go",
-  "find": "\tif !processOnly(b) {",
-  "replace": "\tif true {",
+  "find": "\treturn !processOnly(b) && !strategyOnly(b)",
+  "replace": "\treturn !strategyOnly(b)",
   "req": [
    "REQ-EMG-263"
   ]

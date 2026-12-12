@@ -38,8 +38,8 @@
     },
     {
       "file": "internal/validate/requirement_kinds.go",
-      "find": "\tif d.Bound <= 0 {",
-      "replace": "\tif d.Bound < 0 {",
+      "find": "\tif d.Bound < 1 || d.Bound != math.Trunc(d.Bound) {",
+      "replace": "\tif d.Bound < 0 || d.Bound != math.Trunc(d.Bound) {",
       "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestRequirementKind|TestBundleReportsTheRequirementKindRules"],
       "expected": { "verdict": "RED", "assertion": "TestRequirementKindRulesReportEachBrokenField" }
     },
@@ -52,10 +52,10 @@
     },
     {
       "file": "internal/validate/rollout.go",
-      "find": "{Code: \"requirement.deadline_missing\", Maturity: MaturityWarn,",
-      "replace": "{Code: \"requirement.deadline_missing\", Maturity: MaturityEnforceNew,",
+      "find": "var engineRollouts = []RuleRollout{\n",
+      "replace": "var engineRollouts = []RuleRollout{\n\t{Code: \"requirement.deadline_missing\", Maturity: MaturityWarn, Since: \"v0.18\"},\n",
       "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestRequirementKind|TestBundleReportsTheRequirementKindRules"],
-      "expected": { "verdict": "RED", "assertion": "TestRequirementKindRulesAreWarningsUntilRaised" }
+      "expected": { "verdict": "RED", "assertion": "TestRequirementKindRulesAreEnforced" }
     },
     {
       "file": "internal/validate/tier_policy.go",

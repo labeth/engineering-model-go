@@ -1,19 +1,18 @@
-{
-  "requirement": "REQ-EMG-292",
-  "checks": [
-    {
-      "file": "internal/datamodel/refs.go",
-      "find": "ref(kTR+\".on\", Checked, kEVT)",
-      "replace": "ref(kTR+\".on\", Convention, kEVT)",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/datamodel/", "-run", "TestReferenceChecksMatchTheValidator"],
-      "expected": { "verdict": "RED", "assertion": "TestReferenceChecksMatchTheValidator" }
-    },
-    {
-      "file": "internal/datamodel/families.go",
-      "find": "\"behavior:behavior.machines[].states[]\":",
-      "replace": "\"behavior:behavior.machines[].statesX[]\":",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/datamodel/", "-run", "TestEveryShapeIsClassified"],
-      "expected": { "verdict": "RED", "assertion": "TestEveryShapeIsClassified" }
-    }
+[
+ {
+  "file": "internal/datamodel/refs.go",
+  "find": "ref(kTR+\".on\", Checked, kEVT)",
+  "replace": "ref(kTR+\".on\", Convention, kEVT)",
+  "req": [
+   "REQ-EMG-292"
   ]
-}
+ },
+ {
+  "file": "internal/datamodel/families.go",
+  "find": "\"behavior:behavior.machines[].states[]\":",
+  "replace": "\"behavior:behavior.machines[].statesX[]\":",
+  "req": [
+   "REQ-EMG-292"
+  ]
+ }
+]
