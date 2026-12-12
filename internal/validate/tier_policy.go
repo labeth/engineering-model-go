@@ -75,9 +75,8 @@ const (
 	rowStaleEntry = "WWWEE"
 	// rowRequirementKind is a warning up to mvp and an error at product and
 	// operational: the kind fields of a requirement (ADR-EMG-275) that do
-	// not resolve or that a kind needs. The rules are in rollout at warn
-	// first (engineRollouts), so they are warnings at every tier until a
-	// release promotes them.
+	// not resolve or that a kind needs. The rules were in rollout at warn in
+	// v0.16 and at enforce-new in v0.17, and are enforced since v0.18.
 	rowRequirementKind = "WWWEE"
 	// rowHint is a warning at every tier: a text heuristic that suggests a
 	// field, never an error (ADR-EMG-275).

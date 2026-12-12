@@ -14,6 +14,13 @@
       "replace": "",
       "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestAIDecides"],
       "expected": { "verdict": "RED", "assertion": "TestAIDecidesOffKeepsTheRecordsMadeWhileOn" }
+    },
+    {
+      "file": "internal/validate/ai_decides.go",
+      "find": "\treturn s.turnedOff && !date.IsZero()",
+      "replace": "\treturn !date.IsZero()",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestAIDecides"],
+      "expected": { "verdict": "RED", "assertion": "TestAIDecidesNeverOnCountsNoAIRecord" }
     }
   ]
 }

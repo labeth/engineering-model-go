@@ -14,6 +14,48 @@
       "replace": "\t\tif !riskRecordedAccepted(r) {",
       "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestAIDecides"],
       "expected": { "verdict": "RED", "assertion": "TestAIDecidesNeedsTheRiskAcceptedByAPerson" }
+    },
+    {
+      "file": "internal/validate/ai_decides.go",
+      "find": "\t\tif !riskRecordedAccepted(r) || !refs.Resolves(r) {",
+      "replace": "\t\tif !refs.Resolves(r) {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestAIDecides"],
+      "expected": { "verdict": "RED", "assertion": "TestAIDecidesNeedsTheRiskAcceptedByAPerson" }
+    },
+    {
+      "file": "internal/validate/decision_acceptance.go",
+      "find": "\t\tif !counts || p.Field != \"independence\" {",
+      "replace": "\t\tif true {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestAIDecides"],
+      "expected": { "verdict": "RED", "assertion": "TestAIDecidesLetsAnAIAgentAcceptADecision" }
+    },
+    {
+      "file": "internal/validate/decision_acceptance.go",
+      "find": "\tif counts {\n\t\treturn append(diags, ai.aiDecisionDiagnostics(path, d, verdict)...)\n\t}",
+      "replace": "\tif counts {\n\t\treturn append(append(diags, r.notPersonDiagnostics(path, d.AcceptedBy, why)...), ai.aiDecisionDiagnostics(path, d, verdict)...)\n\t}",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestAIDecides"],
+      "expected": { "verdict": "RED", "assertion": "TestAIDecidesLetsAnAIAgentAcceptADecision" }
+    },
+    {
+      "file": "internal/validate/ai_decides.go",
+      "find": "\treturn \"AI decides is off (\" + s.reason + \")\"\n}",
+      "replace": "\treturn \"\"\n}",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestAIDecides"],
+      "expected": { "verdict": "RED", "assertion": "TestAIDecidesNeedsTheRiskAcceptedByAPerson" }
+    },
+    {
+      "file": "internal/validate/ai_decides.go",
+      "find": "Message: who + \" under AI decides (\" + s.risk + \"): a person audits it\"}",
+      "replace": "Message: who}",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestAIDecides"],
+      "expected": { "verdict": "RED", "assertion": "TestAIDecidesLetsAnAIAgentAcceptADecision" }
+    },
+    {
+      "file": "internal/validate/ai_decides.go",
+      "find": "\t\treturn kind == model.ActorKindAgent\n",
+      "replace": "\t\treturn false\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestAIDecides"],
+      "expected": { "verdict": "RED", "assertion": "TestAIDecidesLetsAnAIAgentAcceptADecision" }
     }
   ]
 }

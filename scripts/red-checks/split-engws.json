@@ -1,8 +1,8 @@
 [
  {
   "file": "internal/gitmodel/gitmodel.go",
-  "find": "\tfiles, err := model.ResolveDocumentFiles(meta.Documents, model.ListMatcher(tree))",
-  "replace": "\t_ = tree\n\tfiles, err := model.ResolveDocumentFiles(meta.Documents, model.DirMatcher(repo))",
+  "find": "\tfiles, err := model.ResolveDocumentFiles(meta.Documents, meta.Module.Kind, model.ListMatcher(tree))",
+  "replace": "\t_ = tree\n\tfiles, err := model.ResolveDocumentFiles(meta.Documents, meta.Module.Kind, model.DirMatcher(repo))",
   "req": [
    "REQ-EMG-216"
   ]

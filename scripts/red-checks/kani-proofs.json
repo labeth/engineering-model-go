@@ -103,8 +103,8 @@
  },
  {
   "file": "internal/codescan/proof_rules.go",
-  "find": "addTrimmed(covered, invariantRequirements(r.scan)...)",
-  "replace": "addTrimmed(covered)",
+  "find": "\tcovered := r.proofLinked()\n",
+  "replace": "\tcovered := r.proofLinked()\n\tfor _, m := range r.scan.Bundle.Architecture.AuthoredArchitecture.Machines {\n\t\tfor _, inv := range m.Invariants {\n\t\t\taddTrimmed(covered, inv.Requirements...)\n\t\t}\n\t}\n",
   "req": "REQ-EMG-256"
  },
  {

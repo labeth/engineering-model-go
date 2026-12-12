@@ -155,14 +155,15 @@ func TestRequirementKindDeadlineBoundIsAWholeNumber(t *testing.T) {
 	}
 }
 
-// The kind rules are at enforce-new since v0.17: a finding has its tier
-// severity (a warning up to mvp, an error at product and operational, the hint
-// a warning at every tier), and a located defers entry of an open POA&M item
-// of the tier defers it to a warning.
-// Mutation: keeping a rule at warn (a warning at product), or not applying the
-// deferred set to a rule at enforce-new, fails this test.
+// The kind rules are enforced since v0.18 (at warn in v0.16, at enforce-new
+// in v0.17): a finding has its tier severity (a warning up to mvp, an error
+// at product and operational, the hint a warning at every tier) and no
+// maturity, and, as for every tier-keyed code, a located defers entry of an
+// open POA&M item of the tier defers it to a warning.
+// Mutation: keeping a rule at warn (a warning at product) or at enforce-new
+// (maturity enforce-new), or not deferring a tier-keyed code, fails this test.
 // TRLC-LINKS: REQ-EMG-276
-func TestRequirementKindRulesAreEnforcedForNewFindings(t *testing.T) {
+func TestRequirementKindRulesAreEnforced(t *testing.T) {
 	for _, tier := range []string{"mvp", "product", "operational"} {
 		b := kindTestBundle(tier, brokenKindRequirements()...)
 		assertKindTierSeverities(t, tier, ApplyTierPolicy(b, requirementKindDiagnostics(b)))
@@ -187,8 +188,8 @@ func deferredBy(diags []Diagnostic, item string) bool {
 	return d.Severity == SeverityWarning && d.Deferred && d.PoamRef == item
 }
 
-// assertKindTierSeverities checks that every diagnostic is at enforce-new
-// with the severity of its tier row.
+// assertKindTierSeverities checks that every diagnostic is enforced (no
+// maturity) with the severity of its tier row.
 func assertKindTierSeverities(t *testing.T, tier string, diags []Diagnostic) {
 	t.Helper()
 	for _, d := range diags {
@@ -196,8 +197,8 @@ func assertKindTierSeverities(t *testing.T, tier string, diags []Diagnostic) {
 		if tier != "mvp" && d.Code != "requirement.kind_mismatch_hint" {
 			want = SeverityError
 		}
-		if d.Severity != want || d.Maturity != string(MaturityEnforceNew) {
-			t.Errorf("%s at %s: %s, maturity %q; want %s at enforce-new", d.Code, tier, d.Severity, d.Maturity, want)
+		if d.Severity != want || d.Maturity != "" {
+			t.Errorf("%s at %s: %s, maturity %q; want %s, enforced", d.Code, tier, d.Severity, d.Maturity, want)
 		}
 	}
 }

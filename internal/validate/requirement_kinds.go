@@ -12,7 +12,8 @@ import (
 
 // The codes of the requirement kind rules (ADR-EMG-275). Each is a warning
 // that the tier policy raises to an error at product and operational
-// (rowRequirementKind) and that is in rollout at warn first (engineRollouts).
+// (rowRequirementKind); the rules were in rollout (warn in v0.16,
+// enforce-new in v0.17) and are enforced since v0.18.
 const (
 	codeKindUnknown              = "requirement.kind_unknown"
 	codeDeadlineMissing          = "requirement.deadline_missing"

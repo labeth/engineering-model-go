@@ -73,24 +73,24 @@
  },
  {
   "file": "internal/validate/rollout.go",
-  "find": "{Code: \"lifecycle.poam_defers_undated\", Maturity: MaturityWarn, Since: \"v0.13\",",
-  "replace": "{Code: \"lifecycle.poam_defers_undated\", Maturity: MaturityWarn, Since: \"v0.11\",",
+  "find": "var engineRollouts = []RuleRollout{\n",
+  "replace": "var engineRollouts = []RuleRollout{\n\t{Code: \"lifecycle.poam_defers_undated\", Maturity: MaturityWarn, Since: \"v0.11\"},\n",
   "req": [
    "REQ-EMG-225"
   ]
  },
  {
   "file": "internal/validate/rollout.go",
-  "find": "{Code: \"lifecycle.poam_defers_unreasoned\", Maturity: MaturityWarn, Since: \"v0.13\",",
-  "replace": "{Code: \"lifecycle.poam_defers_unreasoned_gone\", Maturity: MaturityWarn, Since: \"v0.13\",",
+  "find": "{Code: \"model.prefix_reserved\", Maturity: MaturityEnforceNew, Since: \"v0.18\",",
+  "replace": "{Code: \"model.prefix_reserved_gone\", Maturity: MaturityEnforceNew, Since: \"v0.18\",",
   "req": [
    "REQ-EMG-225"
   ]
  },
  {
-  "file": "internal/validate/rollout.go",
-  "find": "{Code: \"decision.acceptance_unrecorded\", Maturity: MaturityWarn, Since: \"v0.13\",",
-  "replace": "{Code: \"decision.acceptance_unrecorded_gone\", Maturity: MaturityWarn, Since: \"v0.13\",",
+  "file": "internal/validate/decision_acceptance.go",
+  "find": "Diagnostic{Code: \"decision.acceptance_unrecorded\",",
+  "replace": "Diagnostic{Code: \"decision.acceptance_unrecorded_gone\",",
   "req": [
    "REQ-EMG-225"
   ]

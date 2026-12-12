@@ -184,8 +184,8 @@ func TestVerbFirst(t *testing.T) {
 }
 
 // A record of a system document with a prefix the registry gives to a
-// strategy document, or reserves, is model.prefix_reserved; the rule is in
-// rollout at warn.
+// strategy document, or reserves, is model.prefix_reserved; the rule is at
+// enforce-new since v0.18 (a warning in v0.17).
 // Mutation: skipping the reserved entries in prefixFinding fails the POL- case.
 // TRLC-LINKS: REQ-EMG-296
 func TestPrefixReserved(t *testing.T) {
@@ -197,8 +197,8 @@ func TestPrefixReserved(t *testing.T) {
 	if prefixFindingCodes("strategy", "GOAL-A") {
 		t.Error("a goal in the strategy document is a finding")
 	}
-	if r, ok := rolloutIndex(nil)["model.prefix_reserved"]; !ok || r.Maturity != MaturityWarn {
-		t.Errorf("model.prefix_reserved rollout = %+v, want warn", r)
+	if r, ok := rolloutIndex(nil)["model.prefix_reserved"]; !ok || r.Maturity != MaturityEnforceNew {
+		t.Errorf("model.prefix_reserved rollout = %+v, want enforce-new", r)
 	}
 	if d, _ := prefixFinding("requirements", "POL-X"); !strings.Contains(d.Message, "reserved") {
 		t.Error("the message of a reserved prefix says it is reserved")
