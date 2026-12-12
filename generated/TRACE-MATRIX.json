@@ -41111,7 +41111,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--EFFECTIVETIER",
           "path": "internal/validate/tier_policy.go",
-          "line": 387
+          "line": 386
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-VALIDATE-GO--APPENDAMBIGUOUSCODEREFERENCES",
@@ -41549,92 +41549,92 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLY",
           "path": "internal/validate/tier_policy.go",
-          "line": 584
+          "line": 583
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYROW",
           "path": "internal/validate/tier_policy.go",
-          "line": 603
+          "line": 602
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 487
+          "line": 486
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 540
+          "line": 539
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICYAT",
           "path": "internal/validate/tier_policy.go",
-          "line": 496
+          "line": 495
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--CORECODES",
           "path": "internal/validate/tier_policy.go",
-          "line": 231
+          "line": 230
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--EFFECTIVETIER",
           "path": "internal/validate/tier_policy.go",
-          "line": 387
+          "line": 386
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--ISCORECODE",
           "path": "internal/validate/tier_policy.go",
-          "line": 272
+          "line": 271
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--LETTERSEVERITY",
           "path": "internal/validate/tier_policy.go",
-          "line": 294
+          "line": 293
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--LINE",
           "path": "internal/validate/tier_policy.go",
-          "line": 624
+          "line": 623
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--MATCHCODEPATTERN",
           "path": "internal/validate/tier_policy.go",
-          "line": 284
+          "line": 283
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--NEWTIERPOLICYRUN",
           "path": "internal/validate/tier_policy.go",
-          "line": 565
+          "line": 564
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--RAISED",
           "path": "internal/validate/tier_policy.go",
-          "line": 413
+          "line": 412
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--REQUIREDFROM",
           "path": "internal/validate/tier_policy.go",
-          "line": 316
+          "line": 315
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--ROWSEVERITIES",
           "path": "internal/validate/tier_policy.go",
-          "line": 306
+          "line": 305
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--TIERKEYED",
           "path": "internal/validate/tier_policy.go",
-          "line": 377
+          "line": 376
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--TIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 330
+          "line": 329
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--TIERPOLICYMARKDOWN",
           "path": "internal/validate/tier_policy.go",
-          "line": 350
+          "line": 349
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-VALIDATE-GO--AVIATIONSCHEMAVERSION",
@@ -42350,22 +42350,22 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLY",
           "path": "internal/validate/tier_policy.go",
-          "line": 584
+          "line": 583
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 487
+          "line": 486
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 540
+          "line": 539
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICYAT",
           "path": "internal/validate/tier_policy.go",
-          "line": 496
+          "line": 495
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-VALIDATE-GO--APPENDAMBIGUOUSCODEREFERENCES",
@@ -42475,32 +42475,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLY",
           "path": "internal/validate/tier_policy.go",
-          "line": 584
+          "line": 583
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYROW",
           "path": "internal/validate/tier_policy.go",
-          "line": 603
+          "line": 602
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 487
+          "line": 486
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 540
+          "line": 539
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICYAT",
           "path": "internal/validate/tier_policy.go",
-          "line": 496
+          "line": 495
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--EFFECTIVEREQUIREMENTLINKMODE",
           "path": "internal/validate/tier_policy.go",
-          "line": 403
+          "line": 402
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--EFFECTIVEREQUIREMENTLINKMODE",
@@ -43282,77 +43282,77 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--ACTIVEPOAMITEMS",
           "path": "internal/validate/tier_policy.go",
-          "line": 669
+          "line": 668
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLY",
           "path": "internal/validate/tier_policy.go",
-          "line": 584
+          "line": 583
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYDEFER",
           "path": "internal/validate/tier_policy.go",
-          "line": 640
+          "line": 639
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 487
+          "line": 486
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 540
+          "line": 539
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICYAT",
           "path": "internal/validate/tier_policy.go",
-          "line": 496
+          "line": 495
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--ASOF",
           "path": "internal/validate/tier_policy.go",
-          "line": 467
+          "line": 466
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--DEFERRABLE",
           "path": "internal/validate/tier_policy.go",
-          "line": 653
+          "line": 652
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--HONOURSDEFERS",
           "path": "internal/validate/tier_policy.go",
-          "line": 684
+          "line": 683
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--ISCORECODE",
           "path": "internal/validate/tier_policy.go",
-          "line": 272
+          "line": 271
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--ISNONDEFERRABLE",
           "path": "internal/validate/tier_policy.go",
-          "line": 260
+          "line": 259
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--NONDEFERRABLECODES",
           "path": "internal/validate/tier_policy.go",
-          "line": 253
+          "line": 252
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--POAMCOMPLETED",
           "path": "internal/validate/tier_policy.go",
-          "line": 693
+          "line": 692
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--POAMOVERDUE",
           "path": "internal/validate/tier_policy.go",
-          "line": 701
+          "line": 700
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--SETASOF",
           "path": "internal/validate/tier_policy.go",
-          "line": 453
+          "line": 452
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--APPLYTIERPOLICY",
@@ -43583,12 +43583,12 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--RENDERSDESPITE",
           "path": "internal/validate/tier_policy.go",
-          "line": 432
+          "line": 431
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--TIERKEYED",
           "path": "internal/validate/tier_policy.go",
-          "line": 377
+          "line": 376
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--RENDERSDESPITE",
@@ -58500,47 +58500,47 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--APPLYMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 174
+          "line": 158
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--APPLYTIERPOLICYWITH",
           "path": "internal/validate/rollout.go",
-          "line": 218
+          "line": 202
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--ROLLOUTINDEX",
           "path": "internal/validate/rollout.go",
-          "line": 119
+          "line": 103
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--RULEROLLOUTS",
           "path": "internal/validate/rollout.go",
-          "line": 110
+          "line": 94
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--WITHROLLOUTMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 141
+          "line": 125
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLY",
           "path": "internal/validate/tier_policy.go",
-          "line": 584
+          "line": 583
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 540
+          "line": 539
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICYAT",
           "path": "internal/validate/tier_policy.go",
-          "line": 496
+          "line": 495
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--NEWTIERPOLICYRUN",
           "path": "internal/validate/tier_policy.go",
-          "line": 565
+          "line": 564
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--APPLYTIERPOLICYWITH",
@@ -58654,42 +58654,42 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--APPLYMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 174
+          "line": 158
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--APPLYTIERPOLICYWITH",
           "path": "internal/validate/rollout.go",
-          "line": 218
+          "line": 202
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--ENFORCENEWHINT",
           "path": "internal/validate/rollout.go",
-          "line": 192
+          "line": 176
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--WITHENFORCENEWHINT",
           "path": "internal/validate/rollout.go",
-          "line": 203
+          "line": 187
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--WITHROLLOUTMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 141
+          "line": 125
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYDEFER",
           "path": "internal/validate/tier_policy.go",
-          "line": 640
+          "line": 639
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 540
+          "line": 539
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICYAT",
           "path": "internal/validate/tier_policy.go",
-          "line": 496
+          "line": 495
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--APPLYTIERPOLICYWITH",
@@ -58759,7 +58759,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 540
+          "line": 539
         }
       ],
       "verifications": [
@@ -59101,7 +59101,7 @@
     },
     {
       "id": "REQ-EMG-233",
-      "text": "When model check is requested, the engineering model go shall reject each acceptance record whose actor is not a person.",
+      "text": "When model check is requested, the engineering model go shall reject each acceptance record whose actor is not a person except as REQ-EMG-301 allows.",
       "units": [
         "EVT-MODEL-CHECK-REQUESTED",
         "FLOW-MODEL-CHECK",
@@ -59374,7 +59374,7 @@
     },
     {
       "id": "REQ-EMG-239",
-      "text": "When model check is requested, the engineering model go shall reject each acceptance record whose independence is not the independence of a person.",
+      "text": "When model check is requested, the engineering model go shall reject each acceptance record whose independence is not the independence of a person except as REQ-EMG-301 allows.",
       "units": [
         "EVT-MODEL-CHECK-REQUESTED",
         "FLOW-MODEL-CHECK",
@@ -59408,7 +59408,7 @@
     },
     {
       "id": "REQ-EMG-240",
-      "text": "When model check is requested, the engineering model go shall reject each acceptance record whose actor is an actor of kind agent or system.",
+      "text": "When model check is requested, the engineering model go shall reject each acceptance record whose actor is an actor of kind agent or system except as REQ-EMG-301 allows.",
       "units": [
         "EVT-MODEL-CHECK-REQUESTED",
         "FLOW-MODEL-CHECK",
@@ -59810,12 +59810,13 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYDEFER",
           "path": "internal/validate/tier_policy.go",
-          "line": 640
+          "line": 639
         }
       ],
       "verifications": [
         "VER-INF-TEST-DEFER_MATCH_TEST-82F67F",
-        "VER-INF-TEST-POAM_POLICY_TEST-C32AEA"
+        "VER-INF-TEST-POAM_POLICY_TEST-C32AEA",
+        "VER-INF-TEST-ROLLOUT_TEST-734E6D"
       ],
       "result": "not-run",
       "status": "implemented",
@@ -59898,12 +59899,12 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--DEFERSINBUNDLE",
           "path": "internal/validate/rollout.go",
-          "line": 162
+          "line": 146
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--WITHROLLOUTMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 141
+          "line": 125
         }
       ],
       "verifications": [
@@ -63325,52 +63326,52 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-REQUIREMENT-KINDS-GO--ADDENTRYIDS",
           "path": "internal/validate/requirement_kinds.go",
-          "line": 94
+          "line": 95
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-REQUIREMENT-KINDS-GO--CHECK",
           "path": "internal/validate/requirement_kinds.go",
-          "line": 103
+          "line": 104
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-REQUIREMENT-KINDS-GO--CHECKDEADLINE",
           "path": "internal/validate/requirement_kinds.go",
-          "line": 172
+          "line": 173
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-REQUIREMENT-KINDS-GO--CHECKHINT",
           "path": "internal/validate/requirement_kinds.go",
-          "line": 129
+          "line": 130
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-REQUIREMENT-KINDS-GO--CHECKREFERENCE",
           "path": "internal/validate/requirement_kinds.go",
-          "line": 160
+          "line": 161
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-REQUIREMENT-KINDS-GO--CLOCKPROBLEM",
           "path": "internal/validate/requirement_kinds.go",
-          "line": 217
+          "line": 218
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-REQUIREMENT-KINDS-GO--DEADLINEPROBLEMS",
           "path": "internal/validate/requirement_kinds.go",
-          "line": 193
+          "line": 194
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-REQUIREMENT-KINDS-GO--NEWKINDCHECKER",
           "path": "internal/validate/requirement_kinds.go",
-          "line": 76
+          "line": 77
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-REQUIREMENT-KINDS-GO--REQUIREMENTKINDDIAGNOSTICS",
           "path": "internal/validate/requirement_kinds.go",
-          "line": 63
+          "line": 64
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-REQUIREMENT-KINDS-GO--RESOLVESTERM",
           "path": "internal/validate/requirement_kinds.go",
-          "line": 210
+          "line": 211
         }
       ],
       "verifications": [
@@ -65986,72 +65987,77 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AIDECIDESLABELS",
           "path": "internal/validate/ai_decides.go",
-          "line": 94
+          "line": 104
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AIDECIDESRISKPROBLEM",
           "path": "internal/validate/ai_decides.go",
-          "line": 112
+          "line": 122
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AIDECISIONDIAGNOSTICS",
           "path": "internal/validate/ai_decides.go",
-          "line": 293
+          "line": 320
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AUDITDIAGNOSTIC",
           "path": "internal/validate/ai_decides.go",
-          "line": 308
+          "line": 335
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--DECISIONVERDICT",
           "path": "internal/validate/ai_decides.go",
-          "line": 258
+          "line": 282
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--FIRSTWORD",
           "path": "internal/validate/ai_decides.go",
-          "line": 131
+          "line": 141
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--HASAIAGENTNAME",
           "path": "internal/validate/ai_decides.go",
-          "line": 205
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--HASAIAGENTWORD",
           "path": "internal/validate/ai_decides.go",
-          "line": 212
+          "line": 236
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--ISAIACTOR",
           "path": "internal/validate/ai_decides.go",
-          "line": 174
+          "line": 198
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--ISAIMODELACTOR",
           "path": "internal/validate/ai_decides.go",
-          "line": 190
+          "line": 214
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--NAMEDTIERDECISION",
           "path": "internal/validate/ai_decides.go",
-          "line": 78
+          "line": 88
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--READAIDECIDES",
           "path": "internal/validate/ai_decides.go",
-          "line": 58
+          "line": 63
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--REFUSAL",
+          "path": "internal/validate/ai_decides.go",
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--VERDICTAT",
           "path": "internal/validate/ai_decides.go",
-          "line": 277
+          "line": 304
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--WORDS",
           "path": "internal/validate/ai_decides.go",
-          "line": 224
+          "line": 248
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-DECISION-ACCEPTANCE-GO--DECISIONFIELDDIAGNOSTICS",
@@ -66085,12 +66091,12 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AIEXCLUDED",
           "path": "internal/validate/ai_decides.go",
-          "line": 233
+          "line": 257
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--DECISIONVERDICT",
           "path": "internal/validate/ai_decides.go",
-          "line": 258
+          "line": 282
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-DECISION-ACCEPTANCE-GO--DECISIONFIELDDIAGNOSTICS",
@@ -66109,7 +66115,7 @@
     },
     {
       "id": "REQ-EMG-303",
-      "text": "When model check is requested, the engineering model go shall report each acceptance by an AI agent made while the AI decides option was on once the option is off.",
+      "text": "When model check is requested, the engineering model go shall report each acceptance by an AI agent dated on or before the acceptance of a tier decision with an explicit AI decides: no line.",
       "units": [
         "EVT-MODEL-CHECK-REQUESTED",
         "FLOW-MODEL-CHECK",
@@ -66119,37 +66125,42 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--ACCEPTANCEDATE",
           "path": "internal/validate/ai_decides.go",
-          "line": 141
+          "line": 151
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AIDECISIONDIAGNOSTICS",
           "path": "internal/validate/ai_decides.go",
-          "line": 293
+          "line": 320
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AUDITDIAGNOSTIC",
           "path": "internal/validate/ai_decides.go",
-          "line": 308
+          "line": 335
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--DECISIONVERDICT",
           "path": "internal/validate/ai_decides.go",
-          "line": 258
+          "line": 282
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--MADEWHILEON",
           "path": "internal/validate/ai_decides.go",
-          "line": 164
+          "line": 177
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--PARSEDATE",
           "path": "internal/validate/ai_decides.go",
-          "line": 151
+          "line": 161
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--REFUSAL",
+          "path": "internal/validate/ai_decides.go",
+          "line": 185
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--VERDICTAT",
           "path": "internal/validate/ai_decides.go",
-          "line": 277
+          "line": 304
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-DECISION-ACCEPTANCE-GO--DECISIONFIELDDIAGNOSTICS",
@@ -66178,12 +66189,12 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AIREQUIREMENTDIAGNOSTICS",
           "path": "internal/validate/ai_decides.go",
-          "line": 324
+          "line": 351
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AI-DECIDES-GO--AUDITDIAGNOSTIC",
           "path": "internal/validate/ai_decides.go",
-          "line": 308
+          "line": 335
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-LIFECYCLE-GO--LIFECYCLEREQUIREMENTDIAGNOSTICS",
