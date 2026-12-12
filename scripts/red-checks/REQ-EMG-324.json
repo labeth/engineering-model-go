@@ -1,0 +1,26 @@
+{
+  "requirement": "REQ-EMG-324",
+  "checks": [
+    {
+      "file": "internal/electronics/drc.go",
+      "find": "\t\tif !Waived(v.Waivers, item) {",
+      "replace": "\t\tif Waived(v.Waivers, item) {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/validate", "./cmd/engkicad", "-run", "TestBoard|TestFootprint|TestDRC|TestProject|TestBOM|TestNormalized|TestNetlist|TestSimulation|TestConstraint|TestRelease|TestPower|TestPartLifecycle|TestElectronics|TestPartsAre|TestRun"],
+      "expected": { "verdict": "RED", "assertion": "TestDRCReportItemsAreFindings" }
+    },
+    {
+      "file": "internal/electronics/drc.go",
+      "find": "\tcase \"error\":\n",
+      "replace": "\tcase \"fatal\":\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/validate", "./cmd/engkicad", "-run", "TestBoard|TestFootprint|TestDRC|TestProject|TestBOM|TestNormalized|TestNetlist|TestSimulation|TestConstraint|TestRelease|TestPower|TestPartLifecycle|TestElectronics|TestPartsAre|TestRun"],
+      "expected": { "verdict": "RED", "assertion": "TestDRCReportItemsAreFindings" }
+    },
+    {
+      "file": "internal/electronics/trace.go",
+      "find": "if item.Severity == \"error\" && !Waived(v.Waivers, item) {",
+      "replace": "if item.Severity == \"error\" {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/kicad", "./internal/validate", "./cmd/engkicad", "-run", "TestBoard|TestFootprint|TestDRC|TestProject|TestBOM|TestNormalized|TestNetlist|TestSimulation|TestConstraint|TestRelease|TestPower|TestPartLifecycle|TestElectronics|TestPartsAre|TestRun"],
+      "expected": { "verdict": "RED", "assertion": "TestDRCReportItemsAreFindings" }
+    }
+  ]
+}

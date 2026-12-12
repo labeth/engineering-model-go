@@ -9,8 +9,8 @@
  },
  {
   "file": "internal/reqlint/requirement_modeling.go",
-  "find": "\tcase model.RequirementKindRelational, model.RequirementKindInvariant:",
-  "replace": "\tcase model.RequirementKindInvariant:",
+  "find": "\tcase model.RequirementKindRelational, model.RequirementKindParametric, model.RequirementKindInvariant:",
+  "replace": "\tcase model.RequirementKindParametric, model.RequirementKindInvariant:",
   "req": [
    "REQ-EMG-277"
   ]

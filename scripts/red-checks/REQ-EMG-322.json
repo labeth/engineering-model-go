@@ -1,0 +1,19 @@
+{
+  "requirement": "REQ-EMG-322",
+  "checks": [
+    {
+      "file": "internal/trace/interfaces.go",
+      "find": "\tcase InterfaceHardware:\n",
+      "replace": "\tcase \"\":\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/trace", "-run", "TestInterfaceRow|TestOneSidedInterface|TestNoInterfaceRows"],
+      "expected": { "verdict": "RED", "assertion": "TestOneSidedInterfaceIsReportedByTier" }
+    },
+    {
+      "file": "internal/trace/interfaces.go",
+      "find": "\t\tcase codescan.IsHardwareItem(it):",
+      "replace": "\t\tcase false:",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/trace", "-run", "TestInterfaceRow|TestOneSidedInterface|TestNoInterfaceRows"],
+      "expected": { "verdict": "RED", "assertion": "TestInterfaceRowOfTheFixture" }
+    }
+  ]
+}

@@ -117,7 +117,7 @@ func (g *generation) checkKinds(reqs *requirementSet) {
 		case !model.KnownRequirementKind(kind):
 			g.errorCount++
 			g.result.Diagnostics = append(g.result.Diagnostics, errorDiagnostic(at("quint.invalid_requirement", r.path+".kind"),
-				"requirement %q has the unknown kind %q (reaction, invariant, bounded-response, liveness or relational)", r.ID, r.Kind))
+				"requirement %q has the unknown kind %q (reaction, invariant, bounded-response, liveness, relational or parametric)", r.ID, r.Kind))
 		case kind == kindRelational:
 			g.report(RequirementCheck{Requirement: r.ID, Kind: kind, Note: relationalNote(r.Requirement)})
 		case usesKindFields(r.Requirement) && !g.checked[r.ID]:

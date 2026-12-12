@@ -103,6 +103,23 @@ package model
 	direction?:            string
 	softwareInterfaceRef?: string
 	description?:          string
+	// speedHz is the bus speed; signals are the signals of the interface
+	// and the KiCad net each is on (ADR-EMG-310). The ports of the
+	// electronics document place them on connector pins.
+	speedHz?: int & >0
+	signals?: [...#HardwareSignal]
+	// dataObjects are the data objects the interface carries (ADR-EMG-328).
+	dataObjects?: #StringList
+}
+
+// #HardwareSignal is one signal of a hardware interface (SDA, TX, CS) and
+// the KiCad net name that carries it, as the netlist names it. openDrain
+// marks a signal that needs a pull-up resistor (electronics.pullup_missing;
+// the SDA and SCL signals of an I2C interface need one without it).
+#HardwareSignal: {
+	name:       string & !=""
+	net?:       string & !=""
+	openDrain?: bool
 }
 
 // #ArchitectureActor is an actor of the architecture; kind says whether it is a

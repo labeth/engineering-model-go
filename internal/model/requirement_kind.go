@@ -27,12 +27,16 @@ const (
 	// no single machine models it, so it is verified by the evidence of
 	// Requirement.Evidence.
 	RequirementKindRelational = "relational"
+	// RequirementKindParametric bounds a quantity (a voltage, a current, a
+	// temperature) with limits, Requirement.Quantity (ADR-EMG-310): no
+	// machine models it; analysis, simulation or test verifies it.
+	RequirementKindParametric = "parametric"
 )
 
 // RequirementKinds are the values of Requirement.Kind, the default first.
 var RequirementKinds = []string{
 	RequirementKindReaction, RequirementKindInvariant, RequirementKindBoundedResponse,
-	RequirementKindLiveness, RequirementKindRelational,
+	RequirementKindLiveness, RequirementKindRelational, RequirementKindParametric,
 }
 
 // Requirement evidence kinds (Requirement.Evidence): where the engine looks

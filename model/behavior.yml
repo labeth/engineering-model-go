@@ -790,6 +790,10 @@ behavior:
     name: Example Validation Requested
     description: The maintained reference workspaces must be loaded, composed, generated and checked (scripts/validate-all.sh).
     requirements: [REQ-EMG-050, REQ-EMG-056]
+  - id: EVT-ELECTRONICS-CHECK-REQUESTED
+    name: Electronics Check Requested
+    description: A caller asked engkicad to check the KiCad design of a model against its electronics document (engkicad check) or to write or check the generated rules and Rust constants (engkicad rules, engkicad rust).
+    requirements: [REQ-EMG-311, REQ-EMG-319, REQ-EMG-321]
   - id: EVT-HEALTH-SCAN-REQUESTED
     name: Health Scan Requested
     description: A caller asked enghealth to scan the source files of a model and report the findings and the score of each file (enghealth scan).
@@ -1776,6 +1780,45 @@ behavior:
       action: Classify the findings of each changed file against the base revision and report one diagnostic for each changed file below the floor that no baseline entry covers, at the level the tier gives the code.
       dataOut:
       - DO-HEALTH-REPORT
+  - id: FLOW-ELECTRONICS-CHECK
+    title: KiCad Design Checked Against the Electronics Document
+    kind: data
+    frequency: on-demand
+    sourceRef: ACT-IMPLEMENTATION-ENGINEER
+    destinationRef: FU-ELECTRONICS-CHECKS
+    protocol: cli
+    channel: local-shell
+    dataRefs:
+    - DO-ARCHITECTURE-MODEL
+    - DO-KICAD-DESIGN
+    - DO-MODEL-DIAGNOSTICS
+    description: engkicad check reads the KiCad schematic and the XML netlist of each board of the electronics document within bounds and reports one diagnostic per finding; engkicad rules and rust write or check the generated KiCad rules and Rust constants (ADR-EMG-310).
+    entry:
+    - read-kicad-design
+    exits:
+    - report-electronics-findings
+    steps:
+    - id: read-kicad-design
+      kind: system_action
+      ref: FU-ELECTRONICS-CHECKS
+      sourceRef: EVT-ELECTRONICS-CHECK-REQUESTED
+      interfaceRef: IF-CLI-ENGKICAD
+      action: Read the sheets, symbols and pins of each board and the nets of its netlist, inside the model folder and within the limits.
+      dataIn:
+      - DO-ARCHITECTURE-MODEL
+      dataOut:
+      - DO-KICAD-DESIGN
+      next:
+      - report-electronics-findings
+    - id: report-electronics-findings
+      kind: system_action
+      ref: FU-ELECTRONICS-CHECKS
+      interfaceRef: IF-CLI-ENGKICAD
+      action: Check the design against the electronics document and report one diagnostic per finding with its code, severity and remedy.
+      dataIn:
+      - DO-KICAD-DESIGN
+      dataOut:
+      - DO-MODEL-DIAGNOSTICS
   - id: FLOW-ENGINE-INTEGRATIONS
     title: Engine Units and External Tools Exchange Data
     kind: data
@@ -2139,6 +2182,9 @@ behavior:
   - type: contains
     from: FU-CODE-HEALTH
     to: IF-CLI-ENGHEALTH
+  - type: contains
+    from: FU-ELECTRONICS-CHECKS
+    to: IF-CLI-ENGKICAD
   - type: contains
     from: FU-NAF-EXPORTER
     to: IF-CLI-ENGNAF

@@ -65,7 +65,7 @@ func TestAuthoringContractListsTheKindFields(t *testing.T) {
 	if got := strings.Join(rules.FieldSets["requirementDeadline"], ","); got != "bound,unit,clock" {
 		t.Errorf("requirementDeadline field set = %s, want bound,unit,clock", got)
 	}
-	if got := strings.Join(rules.Enums["requirement.kind"], ","); got != "bounded-response,invariant,liveness,reaction,relational" {
+	if got := strings.Join(rules.Enums["requirement.kind"], ","); got != "bounded-response,invariant,liveness,parametric,reaction,relational" {
 		t.Errorf("enum requirement.kind = %s", got)
 	}
 	if got := strings.Join(rules.Enums["requirement.evidence"], ","); got != "analysis,test,translation-validation" {

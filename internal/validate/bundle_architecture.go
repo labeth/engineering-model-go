@@ -29,6 +29,16 @@ func (v *bundleValidator) checkHardwareInterface(path string, x model.HardwareIn
 	if x.SoftwareInterfaceRef != "" && !v.ids.interfaces[x.SoftwareInterfaceRef] {
 		v.fail("model.invalid_hardware_software_interface", path+".softwareInterfaceRef", fmt.Sprintf("hardware interface %q references unknown software interface %q", x.ID, x.SoftwareInterfaceRef))
 	}
+	v.checkHardwareDataObjects(path, x)
+}
+
+// checkHardwareDataObjects requires each data object a hardware interface
+// carries to exist (ADR-EMG-328).
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE, CTRL-TRACEABILITY-COVERAGE
+// TRLC-LINKS: REQ-EMG-337
+func (v *bundleValidator) checkHardwareDataObjects(path string, x model.HardwareInterface) {
+	v.refList(path, x.DataObjects, refSpec{ok: inSet(v.ids.dataObjects), code: "model.invalid_hardware_data_object",
+		format: "hardware interface %q carries unknown data object %q", field: "dataObjects", lead: []any{x.ID}})
 }
 
 // checkTrustBoundaries requires each parent and member of a trust boundary to exist.

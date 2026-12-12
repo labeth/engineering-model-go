@@ -19,8 +19,11 @@ const modulePath = "github.com/labeth/engineering-model-go"
 // A pattern ending in /* matches the packages one level below it. Imports
 // point down the layers only: textutil, model and kani import nothing
 // in-module; validate, cliflags and datamodel build on model; codemap and
-// view on model and validate; render/* on view; composition on model,
-// validate, textutil and reqlinks; codescan on composition, codemap and kani;
+// view on model and validate; kicad (the KiCad file readers) imports nothing
+// in-module and electronics (the KiCad checks) builds on kicad, model and
+// validate; render/* on view; composition on model,
+// validate, textutil and reqlinks; codescan on composition, codemap, kani
+// and electronics;
 // trace on codescan; health on validate, codescan and codemap and never on an
 // engine; health/engine/treesitter on health and codemap; health/scan on
 // health, the engine and codescan (the one package that builds the engine);
@@ -42,13 +45,15 @@ var layerRules = map[string][]string{
 	"internal/datamodel":           {"internal/model"},
 	"internal/testutil":            {"internal/model", "internal/validate"},
 	"internal/codemap":             {"internal/model", "internal/validate"},
+	"internal/kicad":               {},
+	"internal/electronics":         {"internal/kicad", "internal/model", "internal/validate"},
 	"internal/view":                {"internal/model", "internal/validate"},
 	"internal/render/*":            {"internal/view", "internal/render/diagramstyle"},
 	"internal/reqlinks":            {"internal/model", "internal/textutil"},
 	"internal/yamledit":            {},
 	"internal/gitmodel":            {"internal/model"},
 	"internal/composition":         {"internal/model", "internal/validate", "internal/textutil", "internal/reqlinks"},
-	"internal/codescan":            {"internal/composition", "internal/codemap", "internal/kani", "internal/model", "internal/validate", "internal/textutil"},
+	"internal/codescan":            {"internal/composition", "internal/codemap", "internal/kani", "internal/electronics", "internal/kicad", "internal/model", "internal/validate", "internal/textutil"},
 	"internal/trace":               {"internal/codescan", "internal/composition", "internal/reqlinks", "internal/codemap", "internal/model", "internal/validate", "internal/textutil"},
 	"internal/linkreview":          {"internal/composition", "internal/reqlinks", "internal/yamledit", "internal/model", "internal/validate"},
 	"internal/reqlint":             {"internal/model", "internal/validate", "internal/textutil"},

@@ -1,0 +1,33 @@
+{
+  "requirement": "REQ-EMG-323",
+  "checks": [
+    {
+      "file": "internal/electronics/layout.go",
+      "find": "c.report(CodeFootprintMismatch, s.Source, fmt.Sprintf(\"symbol %s has footprint",
+      "replace": "_ = fmt.Sprint(CodeFootprintMismatch, s.Source, fmt.Sprintf(\"symbol %s has footprint",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/validate", "./cmd/engkicad", "-run", "TestBoard|TestFootprint|TestDRC|TestProject|TestBOM|TestNormalized|TestNetlist|TestSimulation|TestConstraint|TestRelease|TestPower|TestPartLifecycle|TestElectronics|TestPartsAre|TestRun"],
+      "expected": { "verdict": "RED", "assertion": "TestBoardFileIsHeldToTheSchematic" }
+    },
+    {
+      "file": "internal/electronics/layout.go",
+      "find": "c.report(CodeFootprintMissing, s.Source, fmt.Sprintf(\"symbol %s (%s) has no footprint",
+      "replace": "_ = fmt.Sprint(CodeFootprintMissing, s.Source, fmt.Sprintf(\"symbol %s (%s) has no footprint",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/validate", "./cmd/engkicad", "-run", "TestBoard|TestFootprint|TestDRC|TestProject|TestBOM|TestNormalized|TestNetlist|TestSimulation|TestConstraint|TestRelease|TestPower|TestPartLifecycle|TestElectronics|TestPartsAre|TestRun"],
+      "expected": { "verdict": "RED", "assertion": "TestBoardFileIsHeldToTheSchematic" }
+    },
+    {
+      "file": "internal/electronics/layout.go",
+      "find": "c.report(CodePCBNetMismatch,",
+      "replace": "_ = fmt.Sprint(CodePCBNetMismatch,",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/validate", "./cmd/engkicad", "-run", "TestBoard|TestFootprint|TestDRC|TestProject|TestBOM|TestNormalized|TestNetlist|TestSimulation|TestConstraint|TestRelease|TestPower|TestPartLifecycle|TestElectronics|TestPartsAre|TestRun"],
+      "expected": { "verdict": "RED", "assertion": "TestBoardFileIsHeldToTheSchematic" }
+    },
+    {
+      "file": "internal/kicad/pcb.go",
+      "find": "strings.NewReplacer(\"{slash}\", \"/\",",
+      "replace": "strings.NewReplacer(\"{slash}\", \"{slash}\",",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/kicad", "-run", "TestRelease|TestBoardFile"],
+      "expected": { "verdict": "RED", "assertion": "TestBoardFileNetNamesAreUnescaped" }
+    }
+  ]
+}

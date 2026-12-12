@@ -1,0 +1,6 @@
+schemaVersion: 3
+catalog:
+  systems:
+  - id: SYS-NODE
+    name: sensor node
+    definition: A small board that measures temperature for a host over I2C.

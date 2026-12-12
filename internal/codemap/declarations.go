@@ -226,7 +226,8 @@ var friendlyKinds = map[string]string{
 	"type_declaration": "type", "var_declaration": "var", "variable_declarator": "var", "const_declaration": "const",
 	"class_declaration": "class", "class_definition": "class", "struct_item": "struct", "impl_item": "impl",
 	"enum_item": "enum", "union_item": "union", "trait_item": "trait", "static_item": "var", "const_item": "const",
-	"type_item": "type", "module_declaration": "module",
+	"type_item": "type", "module_declaration": "module", "mod_item": "module", "package_declaration": "package",
+	"lexical_declaration": "const",
 }
 
 // friendlyKind names a syntax node kind for a reader; a kind it does not know is a plain declaration.
@@ -274,8 +275,8 @@ func (r declarationReader) read(n *sitter.Node) (declaration, bool) {
 	var d declaration
 	var ok bool
 	switch {
-	case isJavaScript(r.ext):
-		d, ok = javascriptDeclaration(n, r.src)
+	case isScript(r.ext):
+		d, ok = r.script(n)
 	case isCFamily(r.ext):
 		d, ok = cFamilyDeclaration(n, r.src)
 	case r.ext == ".py":
@@ -287,6 +288,21 @@ func (r declarationReader) read(n *sitter.Node) (declaration, bool) {
 		d.EndLine = int(n.EndPosition().Row) + 1
 	}
 	return d, ok
+}
+
+// script reads a JavaScript or TypeScript declaration: an exported
+// module-level const, a JavaScript declaration or a named TypeScript one.
+// TRLC-LINKS: REQ-EMG-010, REQ-EMG-338
+func (r declarationReader) script(n *sitter.Node) (declaration, bool) {
+	switch {
+	case n.Kind() == "lexical_declaration":
+		return scriptConstant(n, r.src)
+	case isJavaScript(r.ext):
+		return javascriptDeclaration(n, r.src)
+	case n.IsNamed() && r.spec.DeclarationKind[n.Kind()]:
+		return r.named(n)
+	}
+	return declaration{}, false
 }
 
 // TRLC-LINKS: REQ-EMG-010

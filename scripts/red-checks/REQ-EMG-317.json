@@ -1,0 +1,19 @@
+{
+  "requirement": "REQ-EMG-317",
+  "checks": [
+    {
+      "file": "internal/electronics/nets.go",
+      "find": "\t\tif other, dup := first[part.I2C.Address]; dup {",
+      "replace": "\t\tif other, dup := first[part.I2C.Address]; dup && other == \"\" {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./cmd/engkicad"],
+      "expected": { "verdict": "RED", "assertion": "TestDuplicateI2CAddressIsReported" }
+    },
+    {
+      "file": "internal/validate/electronics.go",
+      "find": "\tkey := fmt.Sprintf(\"%s|%d\", strings.TrimSpace(p.I2C.Interface), p.I2C.Address)",
+      "replace": "\tkey := p.ID",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestElectronics|TestPortSignals|TestRailBudget|TestParametricRail|TestPartsAre|TestConstraintsFit"],
+      "expected": { "verdict": "RED", "assertion": "TestPartsAreCompleteAndUnique" }
+    }
+  ]
+}

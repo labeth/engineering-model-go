@@ -1,0 +1,5 @@
+// Renode platform of the sensor node fixture: the temperature sensor on the
+// host I2C bus, as the firmware emulator of SIM-NODE-RENODE loads it.
+i2c: I2C.STM32F7_I2C @ sysbus 0x40005400
+
+temp: Sensors.TMP108 @ i2c 0x48

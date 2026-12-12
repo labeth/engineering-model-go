@@ -1,0 +1,26 @@
+schemaVersion: 3
+decisions:
+- id: ADR-NODE-001
+  title: Keep the I2C bus short
+  status: accepted
+  date: 2026-12-11
+  context: The bus runs at 400 kHz without buffers.
+  decision: Route the I2C nets in at most 100 mm.
+  consequences:
+  - The sensor block sits next to the host connector.
+- id: DEC-TIER-PROTOTYPE
+  title: The sensor node fixture runs at the prototype tier with the foundation bundle
+  status: accepted
+  date: 2026-12-11
+  acceptedBy:
+    actor: "@example-owner"
+    date: "2026-12-11"
+    statement: Accepted by the owner of the fixture.
+    role: owner
+    independence: author
+  context: The fixture is a small complete model at one stated tier, so the trace and the generated documents run on it.
+  decision: |-
+    Tier: prototype
+    Bundles: foundation
+  consequences:
+  - The tier rules of prototype apply to the fixture.

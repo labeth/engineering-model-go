@@ -1,0 +1,29 @@
+schemaVersion: 3
+lintRun:
+  id: sensor-node-fixture-lint
+  mode: strict
+  commaAsAnd: true
+  catalogRef: ./catalog.yml
+requirements:
+- id: REQ-NODE-001
+  text: The sensor node shall measure the board temperature.
+  appliesTo: [BLK-SENSOR]
+  derived: true
+  derivedRationale: Top-level need of the fixture.
+- id: REQ-NODE-002
+  text: The sensor node shall keep the 3.3 V rail between 3.20 V and 3.40 V.
+  kind: parametric
+  quantity: {name: V(+3V3), min: 3.2, max: 3.4, unit: V}
+  appliesTo: [RAIL-3V3]
+  derived: true
+  derivedRationale: Top-level need of the fixture.
+- id: REQ-NODE-003
+  text: The sensor node shall protect the host data line against electrostatic discharge.
+  appliesTo: [BLK-CONN]
+  derived: true
+  derivedRationale: Top-level need of the fixture.
+- id: REQ-NODE-004
+  text: The sensor node shall carry the supply current on tracks of at least 0.4 mm.
+  appliesTo: [BRD-NODE]
+  derived: true
+  derivedRationale: Top-level need of the fixture.

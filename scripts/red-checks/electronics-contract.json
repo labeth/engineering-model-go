@@ -1,0 +1,82 @@
+[
+ {
+  "file": "internal/trace/interfaces.go",
+  "find": "\t\tcase set.contract[it.AbsPath]:",
+  "replace": "\t\tcase false:",
+  "req": [
+   "REQ-EMG-336"
+  ]
+ },
+ {
+  "file": "internal/trace/interfaces_data.go",
+  "find": "\tcase got != generator:",
+  "replace": "\tcase false:",
+  "req": [
+   "REQ-EMG-336"
+  ]
+ },
+ {
+  "file": "internal/electronics/gen_contract.go",
+  "find": "const GeneratedMarker = \"ENGMODEL-GENERATED:\"",
+  "replace": "const GeneratedMarker = \"ENGMODEL-GENERATOR:\"",
+  "req": [
+   "REQ-EMG-336"
+  ]
+ },
+ {
+  "file": "internal/trace/interfaces_data.go",
+  "find": "!codescan.IsHardwareItem(it) && !contract[it.AbsPath] &&",
+  "replace": "!codescan.IsHardwareItem(it) && (contract[it.AbsPath] || true) &&",
+  "req": [
+   "REQ-EMG-337"
+  ]
+ },
+ {
+  "file": "internal/trace/interfaces_data.go",
+  "find": "data[l] && !carried[l]",
+  "replace": "false && !carried[l]",
+  "req": [
+   "REQ-EMG-337"
+  ]
+ },
+ {
+  "file": "internal/validate/bundle_architecture.go",
+  "find": "refSpec{ok: inSet(v.ids.dataObjects), code: \"model.invalid_hardware_data_object\"",
+  "replace": "refSpec{ok: func(string) bool { return true }, code: \"model.invalid_hardware_data_object\"",
+  "req": [
+   "REQ-EMG-337"
+  ]
+ },
+ {
+  "file": "internal/codemap/scan.go",
+  "find": "\tfor _, child := range descendantsOfKind(n, kinds) {",
+  "replace": "\tfor _, child := range namedChildrenOfKind(n, kinds[0]) {",
+  "req": [
+   "REQ-EMG-338"
+  ]
+ },
+ {
+  "file": "internal/codemap/scan.go",
+  "find": "\t\".sv\":  true,\n",
+  "replace": "",
+  "req": [
+   "REQ-EMG-338"
+  ]
+ },
+ {
+  "file": "internal/electronics/generate.go",
+  "find": "\"py\": \"py\"",
+  "replace": "\"py\": \"ts\"",
+  "req": [
+   "REQ-EMG-338"
+  ]
+ },
+ {
+  "file": "internal/electronics/generate.go",
+  "find": "\tfor i, board := range e.Boards {",
+  "replace": "\tfor i, board := range e.Boards[:0] {",
+  "req": [
+   "REQ-EMG-338"
+  ]
+ }
+]

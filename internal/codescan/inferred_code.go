@@ -15,13 +15,17 @@ import (
 
 	"github.com/labeth/engineering-model-go/internal/codemap"
 	"github.com/labeth/engineering-model-go/internal/composition"
+	"github.com/labeth/engineering-model-go/internal/electronics"
 	"github.com/labeth/engineering-model-go/internal/model"
 	"github.com/labeth/engineering-model-go/internal/textutil"
 	"github.com/labeth/engineering-model-go/internal/validate"
 )
 
+// InferCodeItems scans the code roots of the bundle for its code items and,
+// with an electronics document, the KiCad sources of its boards
+// (electronicsCodeItems).
 // ENGMODEL-LINKS: FU-CODEMAP-INFERENCE, CTRL-TRACEABILITY-COVERAGE, DEP-LOCAL-WORKSPACE
-// TRLC-LINKS: REQ-EMG-010, REQ-EMG-057
+// TRLC-LINKS: REQ-EMG-010, REQ-EMG-057, REQ-EMG-320
 func InferCodeItems(bundle model.Bundle, codeRootOption string) ([]CodeItem, []validate.Diagnostic) {
 	baseDir := ModelRootDir(bundle)
 	roots := []string{}
@@ -33,6 +37,8 @@ func InferCodeItems(bundle model.Bundle, codeRootOption string) ([]CodeItem, []v
 		return nil, nil
 	}
 	inf := &codeInference{
+		baseDir:    baseDir,
+		markers:    markerSet{},
 		moduleRoot: moduleCodeRoot(bundle),
 		skip:       codeScanSkipper(bundle),
 		seen:       map[string]bool{},
@@ -42,6 +48,9 @@ func InferCodeItems(bundle model.Bundle, codeRootOption string) ([]CodeItem, []v
 	for _, root := range roots {
 		inf.scanRoot(root)
 	}
+	hardware, hardwareDiags := electronicsCodeItems(bundle, inf.markers.list())
+	inf.items = append(inf.items, hardware...)
+	inf.diags = append(inf.diags, hardwareDiags...)
 	if failed := relativizeCodeItems(inf.items, baseDir); failed != nil {
 		return nil, failed
 	}
@@ -51,6 +60,8 @@ func InferCodeItems(bundle model.Bundle, codeRootOption string) ([]CodeItem, []v
 
 // codeInference accumulates the code items and diagnostics of the scanned roots.
 type codeInference struct {
+	baseDir    string
+	markers    markerSet
 	moduleRoot string
 	skip       func(path string, isDir bool) bool
 	seen       map[string]bool
@@ -64,6 +75,7 @@ type rootScan struct {
 	base         string
 	owners       map[string]string
 	descriptions map[string]string
+	simulates    map[string][]simulatesLine
 	symbols      []codemap.Symbol
 }
 
@@ -75,13 +87,15 @@ func (c *codeInference) scanRoot(root string) {
 	if !filepath.IsAbs(abs) {
 		abs, _ = filepath.Abs(root)
 	}
-	rs := rootScan{base: sourceRootDir(abs), owners: map[string]string{}, descriptions: map[string]string{}}
+	rs := rootScan{base: sourceRootDir(abs), owners: map[string]string{}, descriptions: map[string]string{}, simulates: map[string][]simulatesLine{}}
 	for rel, m := range scanCodeMetadata(abs, c.skip) {
 		rs.owners[rel] = m.Owner
 		if x := strings.TrimSpace(m.Description); x != "" {
 			rs.descriptions[rel] = x
 		}
+		rs.simulates[rel] = m.Simulates
 	}
+	c.markers.add(c.baseDir, rs)
 	symbols, sDiags, err := codemap.ScanWithOptions(abs, codemap.ScanOptions{IDBase: c.moduleRoot, Skip: c.skip})
 	if err != nil {
 		c.diags = append(c.diags, validate.Diagnostic{
@@ -280,6 +294,8 @@ func parseCodeDependencies(root, rel, owner string) ([]CodeItem, []validate.Diag
 type codeFileMetadata struct {
 	Owner       string
 	Description string
+	// Simulates are the ENGMODEL-SIMULATES markers of the file (ADR-EMG-331).
+	Simulates []simulatesLine
 }
 
 // ENGMODEL-LINKS: FU-CODEMAP-INFERENCE, CTRL-TRACEABILITY-COVERAGE, DEP-LOCAL-WORKSPACE
@@ -445,7 +461,7 @@ func (m metadataScan) skipDir(path, name string) bool {
 
 // metadataExtensions are the source file extensions scanned for ownership markers.
 var metadataExtensions = map[string]bool{
-	".go": true, ".ts": true, ".tsx": true, ".rs": true, ".v": true,
+	".go": true, ".ts": true, ".tsx": true, ".rs": true, ".v": true, ".sv": true,
 	".js": true, ".mjs": true, ".cjs": true, ".py": true,
 	".c": true, ".h": true, ".cc": true, ".cpp": true, ".cxx": true, ".hh": true, ".hpp": true, ".hxx": true,
 }
@@ -519,6 +535,9 @@ func sourceFileMetadata(path, ext string, data []byte) codeFileMetadata {
 		}
 		if meta.Description == "" {
 			meta.Description, _ = extractCodeDescriptionMarker(line)
+		}
+		if v, ok := extractMarkerValue(line, electronics.SimulatesMarker); ok {
+			meta.Simulates = append(meta.Simulates, simulatesLine{line: index + 1, value: v})
 		}
 	}
 	return meta
@@ -627,7 +646,7 @@ func UniqueExistingSources(in []string) []string {
 // TRLC-LINKS: REQ-EMG-010, REQ-EMG-030, REQ-EMG-084
 func IsVerificationCodeItem(item CodeItem) bool {
 	path, line := SplitSourceLine(item.Source)
-	if isArtifactItem(item, path) {
+	if isArtifactItem(item, path) || IsHardwareItem(item) {
 		return false
 	}
 	if isVerificationTestPath(item.AbsPath) || isVerificationTestPath(path) {

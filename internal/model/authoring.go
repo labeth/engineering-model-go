@@ -153,7 +153,8 @@ var documentContracts = map[string]documentContract{
 	"behavior": {"behavior.cue", BehaviorDocument{}}, "assurance": {"assurance.cue", AssuranceDocument{}},
 	"compliance": {"compliance.cue", ComplianceDocument{}}, "views": {"views.cue", ViewsDocument{}},
 	"decisions": {"decisions.cue", DecisionsDocument{}}, "aviation": {"aviation.cue", AviationDocument{}},
-	"reqLinks": {"reqlinks.cue", ReqLinksDocument{}}, "process": {"process.cue", ProcessDocument{}},
+	"electronics": {"electronics.cue", ElectronicsDocument{}},
+	"reqLinks":    {"reqlinks.cue", ReqLinksDocument{}}, "process": {"process.cue", ProcessDocument{}},
 	"method": {"method.cue", MethodDocument{}},
 	"needs":  {"needs.cue", NeedsDocument{}}, "intelligence": {"intelligence.cue", IntelligenceDocument{}},
 	"strategy": {"strategy.cue", StrategyDocument{}}, "measures": {"measures.cue", MeasuresDocument{}},
@@ -238,7 +239,7 @@ func BuildAuthoringContract(bundle Bundle) AuthoringContract {
 		},
 		Machines:       machineGuide(),
 		Health:         healthGuide(),
-		AuthoringOrder: []string{"manifest", "catalog", "requirements", "architecture", "behavior", "assurance", "compliance", "aviation", "views", "decisions", "reqLinks", "process", "method"},
+		AuthoringOrder: []string{"manifest", "catalog", "requirements", "architecture", "behavior", "assurance", "compliance", "aviation", "electronics", "views", "decisions", "reqLinks", "process", "method"},
 		Invariants: []string{
 			"Define controlled vocabulary and stable IDs before referencing them.",
 			"Represent each semantic concept once; outputs are projections of the canonical graph.",

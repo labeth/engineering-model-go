@@ -1,0 +1,12 @@
+{
+  "requirement": "REQ-EMG-326",
+  "checks": [
+    {
+      "file": "internal/validate/electronics_design.go",
+      "find": "c.add(Diagnostic{Code: codePartEOL,",
+      "replace": "_ = (Diagnostic{Code: codePartEOL,",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/validate", "./cmd/engkicad", "-run", "TestBoard|TestFootprint|TestDRC|TestProject|TestBOM|TestNormalized|TestNetlist|TestSimulation|TestConstraint|TestRelease|TestPower|TestPartLifecycle|TestElectronics|TestPartsAre|TestRun"],
+      "expected": { "verdict": "RED", "assertion": "TestPartLifecycleVariantsAndReasons" }
+    }
+  ]
+}
