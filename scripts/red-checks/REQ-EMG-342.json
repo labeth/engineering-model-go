@@ -1,0 +1,40 @@
+{
+  "requirement": "REQ-EMG-342",
+  "checks": [
+    {
+      "file": "internal/validate/tier_policy.go",
+      "find": "\"electronics.simulator_external_unpinned\":     {base: rowTopTwoTiers",
+      "replace": "\"electronics.simulator_external_unpinned\":     {base: rowDebtToProduct",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestSimulatorCodesFollowTheirTierRows" }
+    },
+    {
+      "file": "internal/electronics/simulators.go",
+      "find": "var exactVersion = regexp.MustCompile(`^v?[0-9]+(\\.[0-9]+)*([-+][0-9A-Za-z][0-9A-Za-z.+-]*)?$`)",
+      "replace": "var exactVersion = regexp.MustCompile(`^v?[0-9]`)",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestAnUnpinnedExternalToolIsReported" }
+    },
+    {
+      "file": "internal/electronics/simulators.go",
+      "find": "d != \"\" && !wellFormedDigest.MatchString(d)",
+      "replace": "d != \"\" && false",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestAnUnpinnedExternalToolIsReported" }
+    },
+    {
+      "file": "internal/electronics/simulators.go",
+      "find": "if _, err := kicad.ReadBounded(c.x.root, abs); err != nil {",
+      "replace": "if _, err := kicad.ReadBounded(c.x.root, abs); err != nil && false {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestAMissingConfigurationFileIsReported" }
+    },
+    {
+      "file": "internal/electronics/simulators.go",
+      "find": "\tif sim.Tool == nil {\n\t\tc.report(",
+      "replace": "\tif sim.Tool == nil {\n\t\t_ = fmt.Sprint(",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestAnExternalSimulatorWithoutAToolIsUnpinned" }
+    }
+  ]
+}

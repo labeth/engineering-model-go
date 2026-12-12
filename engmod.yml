@@ -503,6 +503,11 @@ publications:
   - REQ-EMG-336
   - REQ-EMG-337
   - REQ-EMG-338
+  - REQ-EMG-339
+  - REQ-EMG-340
+  - REQ-EMG-341
+  - REQ-EMG-342
+  - REQ-EMG-343
   views:
   - VIEW-ARCHITECTURE-INTENT
   - VIEW-TRACEABILITY
@@ -537,7 +542,7 @@ lifecycle:
   tierDecision: DEC-TIER-OPERATIONAL
 requirementLinks: strict
 health:
-  policyDecision: DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11
+  policyDecision: DEC-HEALTH-BOARD-SIMULATORS-2026-12-11
   exclude:
   - generated/**
   - internal/model/sysml_metamodel_generated.go

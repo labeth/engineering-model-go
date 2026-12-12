@@ -49,17 +49,30 @@ const (
 	CodeConnectorPinUnmapped = "electronics.connector_pin_unmapped"
 )
 
+// The codes of the board simulator checks (ADR-EMG-329 to ADR-EMG-331).
+const (
+	CodeSimulatorMissing          = "electronics.simulator_missing"
+	CodeSimulatorPartUncovered    = "electronics.simulator_part_uncovered"
+	CodeSimulatorExternalUnpinned = "electronics.simulator_external_unpinned"
+	CodeSimulatorConfigMissing    = "electronics.simulator_config_missing"
+	CodeSimulatorMarkerUnknown    = "electronics.simulator_marker_unknown"
+	CodeSimulatorUnitMissing      = "electronics.simulator_unit_missing"
+)
+
 // warningCodes are the codes the checks report as warnings; the tier policy
 // may raise a tier-keyed one (validate.TierPolicy).
 var warningCodes = map[string]bool{
 	CodeNetlistMissing: true, CodeSymbolPartIncomplete: true, CodeDRCReportMissing: true,
 	CodeDRCWarning: true, CodeConnectorPinUnmapped: true,
+	CodeSimulatorMissing: true, CodeSimulatorPartUncovered: true, CodeSimulatorExternalUnpinned: true,
 }
 
 // severityOf is the severity of a code: the missing netlist and DRC
-// report, an incomplete symbol part, a DRC warning and an unmapped
-// connector pin are warnings, every other finding an error.
-// TRLC-LINKS: REQ-EMG-311, REQ-EMG-324
+// report, an incomplete symbol part, a DRC warning, an unmapped connector
+// pin, a board without a simulator, a part no simulator covers and an
+// unpinned simulator tool are warnings, every other finding an error; the
+// tier policy keys the simulator codes (ADR-EMG-330).
+// TRLC-LINKS: REQ-EMG-311, REQ-EMG-324, REQ-EMG-341, REQ-EMG-342
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
 func severityOf(code string) validate.Severity {
 	if warningCodes[code] {

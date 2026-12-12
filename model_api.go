@@ -107,6 +107,7 @@ type (
 	LayoutConstraint            = model.LayoutConstraint
 	BoardMate                   = model.BoardMate
 	BoardRelease                = model.BoardRelease
+	BoardSimulator              = model.BoardSimulator
 	BoardVariant                = model.BoardVariant
 	MateEnd                     = model.MateEnd
 	PartAlternate               = model.PartAlternate
@@ -117,6 +118,7 @@ type (
 	RailSupply                  = model.RailSupply
 	ReportWaiver                = model.ReportWaiver
 	SimulationMeasure           = model.SimulationMeasure
+	SimulatorTool               = model.SimulatorTool
 	LifecycleDataRecord         = model.LifecycleDataRecord
 	LintRun                     = model.LintRun
 	LintWaiver                  = model.LintWaiver

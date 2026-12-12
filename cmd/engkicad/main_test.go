@@ -73,6 +73,23 @@ func TestCheckReportsFindingsInJSON(t *testing.T) {
 	}
 }
 
+// check reads the ENGMODEL-SIMULATES markers of the code under the model
+// folder: a marker that names a part the board lacks fails the check, and
+// at product a board part no simulator covers is an error.
+// Mutation: leaving the simulator findings out of check lets both pass.
+// TRLC-LINKS: REQ-EMG-340, REQ-EMG-341
+func TestCheckReportsTheSimulatorFindings(t *testing.T) {
+	marker := testutil.Edit{File: "sim/host_model.py", Old: "BRD-NODE: U2, PART-EEPROM", New: "BRD-NODE: U2, U9"}
+	if code, stdout, _ := runCLI("check", "--model", testutil.ElectronicsFixture(t, marker)); code != exitFail || !strings.Contains(stdout, "electronics.simulator_marker_unknown") {
+		t.Errorf("unknown marker part: check = %d\n%s", code, stdout)
+	}
+	product := testutil.Edit{File: "engmod.yml", Old: "  tier: prototype\n", New: "  tier: product\n"}
+	code, stdout, _ := runCLI("check", "--model", testutil.ElectronicsFixture(t, marker, product))
+	if code != exitFail || !strings.Contains(stdout, "electronics.simulator_part_uncovered [error] part U3") {
+		t.Errorf("uncovered part at product: check = %d\n%s", code, stdout)
+	}
+}
+
 // rules and rust --check pass on the committed files, fail after a model
 // change, and without --check write the file so the next check passes.
 // Mutation: writing outside the model folder or not writing the file at

@@ -1,0 +1,96 @@
+{
+  "requirement": "REQ-EMG-340",
+  "checks": [
+    {
+      "file": "internal/codescan/inferred_code.go",
+      "find": "meta.Simulates = append(meta.Simulates, simulatesLine{line: index + 1, value: v})",
+      "replace": "meta.Simulates = []simulatesLine{{line: index + 1, value: v}}",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestSimulatorMarkersAreReadFromTheCode" }
+    },
+    {
+      "file": "internal/codescan/simulators.go",
+      "find": "board, parts, _ := strings.Cut(strings.TrimSpace(value), \":\")",
+      "replace": "board, parts, _ := strings.Cut(strings.TrimSpace(value), \",\")",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestParseSimulates" }
+    },
+    {
+      "file": "internal/codescan/simulators.go",
+      "find": "Unit: rs.owners[rel], Source: source}",
+      "replace": "Unit: \"\", Source: source}",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestSimulatorMarkersAreReadFromTheCode" }
+    },
+    {
+      "file": "internal/codescan/simulators.go",
+      "find": "\t\t\ts[source] = electronics.SimulatorMarker{",
+      "replace": "\t\t\ts[board] = electronics.SimulatorMarker{",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestSimulatorMarkersAreReadFromTheCode" }
+    },
+    {
+      "file": "internal/codescan/electronics.go",
+      "find": "electronics.CheckSimulators(bundle, result, markers)",
+      "replace": "electronics.CheckSimulators(bundle, result, nil)",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestCodeItemsCarryTheSimulators" }
+    },
+    {
+      "file": "cmd/engkicad/main.go",
+      "find": "append(diags, codescan.SimulatorDiagnostics(b, scan)...)",
+      "replace": "append(diags, codescan.SimulatorDiagnostics(b, scan)[:0]...)",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestCheckReportsTheSimulatorFindings" }
+    },
+    {
+      "file": "internal/electronics/simulators.go",
+      "find": "if c.x.kinds[m.Board] != \"board\" {",
+      "replace": "if false {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestAnUnknownMarkerIsReported" }
+    },
+    {
+      "file": "internal/electronics/simulators.go",
+      "find": "\tif len(sims) == 0 {\n",
+      "replace": "\tif false {\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestAnUnknownMarkerIsReported" }
+    },
+    {
+      "file": "internal/electronics/simulators.go",
+      "find": "c.report(CodeSimulatorMarkerUnknown, m.Source, c.unknownText(",
+      "replace": "_ = fmt.Sprint(CodeSimulatorMarkerUnknown, m.Source, c.unknownText(",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestAnUnknownMarkerIsReported" }
+    },
+    {
+      "file": "internal/electronics/simulators.go",
+      "find": "c.report(CodeSimulatorMarkerUnknown, fmt.Sprintf(\"%s.covers[%d]\"",
+      "replace": "_ = fmt.Sprint(CodeSimulatorMarkerUnknown, fmt.Sprintf(\"%s.covers[%d]\"",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestAnUnknownMarkerIsReported" }
+    },
+    {
+      "file": "internal/electronics/simulators.go",
+      "find": "if !sim.External() && c.markers[sim.ID] == 0 {",
+      "replace": "if false {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestAnInProjectSimulatorWithoutMarkersIsUnitMissing" }
+    },
+    {
+      "file": "internal/electronics/simulators.go",
+      "find": "\t\tif len(s.Schematic.Sheets) > 0 {\n",
+      "replace": "\t\tif false {\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestSimulatorsOfTheFixtureAreClean" }
+    },
+    {
+      "file": "internal/electronics/simulators.go",
+      "find": "(s.Reference == entry || s.Properties[PropPart] == entry)",
+      "replace": "(s.Reference == entry)",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestSimulatorsOfTheFixtureAreClean" }
+    }
+  ]
+}

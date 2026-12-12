@@ -32,10 +32,11 @@ func IsHardwareItem(it CodeItem) bool {
 }
 
 // electronicsCodeItems scans the KiCad sources of the bundle: the hardware
-// code items and the findings of the checks.
-// TRLC-LINKS: REQ-EMG-311, REQ-EMG-320
+// code items, the simulator items of the markers of the code and of the
+// external simulators, and the findings of the checks.
+// TRLC-LINKS: REQ-EMG-311, REQ-EMG-320, REQ-EMG-340, REQ-EMG-343
 // ENGMODEL-LINKS: FU-CODEMAP-INFERENCE, FU-ELECTRONICS-CHECKS
-func electronicsCodeItems(bundle model.Bundle) ([]CodeItem, []validate.Diagnostic) {
+func electronicsCodeItems(bundle model.Bundle, markers []electronics.SimulatorMarker) ([]CodeItem, []validate.Diagnostic) {
 	if !bundle.Sources.Has("electronics") {
 		return nil, nil
 	}
@@ -43,13 +44,26 @@ func electronicsCodeItems(bundle model.Bundle) ([]CodeItem, []validate.Diagnosti
 	baseDir := ModelRootDir(bundle)
 	var items []CodeItem
 	for _, t := range electronics.TraceItems(bundle, result) {
-		path, _ := SplitSourceLine(t.Source)
-		items = append(items, CodeItem{
-			Element: t.Element, Kind: t.Kind, Source: t.Source, AbsPath: filepath.Join(baseDir, filepath.FromSlash(path)),
-			EvidencePath: path, Implements: t.Implements, ModelLinks: t.ModelLinks,
-		})
+		items = append(items, traceCodeItem(baseDir, t))
 	}
-	return items, result.Diagnostics
+	simDiags, simulators := electronics.CheckSimulators(bundle, result, markers)
+	for _, t := range simulators {
+		item := traceCodeItem(baseDir, t.TraceItem)
+		item.Simulates = t.Covers
+		items = append(items, item)
+	}
+	return items, append(result.Diagnostics, simDiags...)
+}
+
+// traceCodeItem is the code item of a hardware or simulator trace item.
+// TRLC-LINKS: REQ-EMG-320, REQ-EMG-343
+// ENGMODEL-LINKS: FU-CODEMAP-INFERENCE
+func traceCodeItem(baseDir string, t electronics.TraceItem) CodeItem {
+	path, _ := SplitSourceLine(t.Source)
+	return CodeItem{
+		Element: t.Element, Kind: t.Kind, Source: t.Source, AbsPath: filepath.Join(baseDir, filepath.FromSlash(path)),
+		EvidencePath: path, Implements: t.Implements, ModelLinks: t.ModelLinks,
+	}
 }
 
 // electronicsChecks are the verification checks of the electronics

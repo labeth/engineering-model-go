@@ -97,7 +97,8 @@ var families = []Family{
 	{ID: "electronics", Title: "Electronics", Pictures: []Picture{
 		{ID: "boards", Title: "Boards, blocks, ports and rails", Incoming: true,
 			Also: []string{kHWIF + "->" + kHW}},
-		{ID: "layout", Title: "Parts, layout rules and verification", Holders: []string{docKey("electronics")}}}},
+		{ID: "layout", Title: "Parts, layout rules and verification", Holders: []string{docKey("electronics")}},
+		{ID: "simulators", Title: "Board simulators"}}},
 }
 
 // at is where a kind is drawn: its family and the picture of that family.
@@ -365,4 +366,6 @@ var systemKinds = map[string]kindSpec{
 	"electronics:electronics.mates[].a":                 detail,
 	"electronics:electronics.mates[].b":                 detail,
 	"electronics:electronics.mates[].pinMap[]":          detail,
+	"electronics:electronics.simulators[]":              node(at{"electronics", "simulators"}, "Board simulator", "SIM"),
+	"electronics:electronics.simulators[].tool":         detail,
 }

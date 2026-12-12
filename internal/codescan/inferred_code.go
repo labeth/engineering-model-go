@@ -15,6 +15,7 @@ import (
 
 	"github.com/labeth/engineering-model-go/internal/codemap"
 	"github.com/labeth/engineering-model-go/internal/composition"
+	"github.com/labeth/engineering-model-go/internal/electronics"
 	"github.com/labeth/engineering-model-go/internal/model"
 	"github.com/labeth/engineering-model-go/internal/textutil"
 	"github.com/labeth/engineering-model-go/internal/validate"
@@ -36,6 +37,8 @@ func InferCodeItems(bundle model.Bundle, codeRootOption string) ([]CodeItem, []v
 		return nil, nil
 	}
 	inf := &codeInference{
+		baseDir:    baseDir,
+		markers:    markerSet{},
 		moduleRoot: moduleCodeRoot(bundle),
 		skip:       codeScanSkipper(bundle),
 		seen:       map[string]bool{},
@@ -45,7 +48,7 @@ func InferCodeItems(bundle model.Bundle, codeRootOption string) ([]CodeItem, []v
 	for _, root := range roots {
 		inf.scanRoot(root)
 	}
-	hardware, hardwareDiags := electronicsCodeItems(bundle)
+	hardware, hardwareDiags := electronicsCodeItems(bundle, inf.markers.list())
 	inf.items = append(inf.items, hardware...)
 	inf.diags = append(inf.diags, hardwareDiags...)
 	if failed := relativizeCodeItems(inf.items, baseDir); failed != nil {
@@ -57,6 +60,8 @@ func InferCodeItems(bundle model.Bundle, codeRootOption string) ([]CodeItem, []v
 
 // codeInference accumulates the code items and diagnostics of the scanned roots.
 type codeInference struct {
+	baseDir    string
+	markers    markerSet
 	moduleRoot string
 	skip       func(path string, isDir bool) bool
 	seen       map[string]bool
@@ -70,6 +75,7 @@ type rootScan struct {
 	base         string
 	owners       map[string]string
 	descriptions map[string]string
+	simulates    map[string][]simulatesLine
 	symbols      []codemap.Symbol
 }
 
@@ -81,13 +87,15 @@ func (c *codeInference) scanRoot(root string) {
 	if !filepath.IsAbs(abs) {
 		abs, _ = filepath.Abs(root)
 	}
-	rs := rootScan{base: sourceRootDir(abs), owners: map[string]string{}, descriptions: map[string]string{}}
+	rs := rootScan{base: sourceRootDir(abs), owners: map[string]string{}, descriptions: map[string]string{}, simulates: map[string][]simulatesLine{}}
 	for rel, m := range scanCodeMetadata(abs, c.skip) {
 		rs.owners[rel] = m.Owner
 		if x := strings.TrimSpace(m.Description); x != "" {
 			rs.descriptions[rel] = x
 		}
+		rs.simulates[rel] = m.Simulates
 	}
+	c.markers.add(c.baseDir, rs)
 	symbols, sDiags, err := codemap.ScanWithOptions(abs, codemap.ScanOptions{IDBase: c.moduleRoot, Skip: c.skip})
 	if err != nil {
 		c.diags = append(c.diags, validate.Diagnostic{
@@ -286,6 +294,8 @@ func parseCodeDependencies(root, rel, owner string) ([]CodeItem, []validate.Diag
 type codeFileMetadata struct {
 	Owner       string
 	Description string
+	// Simulates are the ENGMODEL-SIMULATES markers of the file (ADR-EMG-331).
+	Simulates []simulatesLine
 }
 
 // ENGMODEL-LINKS: FU-CODEMAP-INFERENCE, CTRL-TRACEABILITY-COVERAGE, DEP-LOCAL-WORKSPACE
@@ -525,6 +535,9 @@ func sourceFileMetadata(path, ext string, data []byte) codeFileMetadata {
 		}
 		if meta.Description == "" {
 			meta.Description, _ = extractCodeDescriptionMarker(line)
+		}
+		if v, ok := extractMarkerValue(line, electronics.SimulatesMarker); ok {
+			meta.Simulates = append(meta.Simulates, simulatesLine{line: index + 1, value: v})
 		}
 	}
 	return meta

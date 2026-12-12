@@ -109,7 +109,7 @@ var documentListKinds = map[string]map[string]string{
 	"capacity":   {"teams": "team", "skills": "skill", "intervals": "planning_interval", "plans": "capacity_plan"},
 	"traceLinks": {"traceLinks": "trace_link"},
 	"electronics": {"boards": "board", "blocks": "block", "ports": "port", "rails": "rail", "netClasses": "net_class",
-		"constraints": "layout_constraint", "parts": "part", "verifications": "electronics_verification"},
+		"constraints": "layout_constraint", "parts": "part", "verifications": "electronics_verification", "simulators": "board_simulator"},
 }
 
 // fieldLists are the lists of IDs that are local to their record (the acceptance criteria AC-1 of a work

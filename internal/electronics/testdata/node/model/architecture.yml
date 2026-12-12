@@ -17,6 +17,10 @@ architecture:
     group: FG-NODE
     name: Host link
     prose: Connects the node to its host.
+  - id: FU-NODE-SIM
+    group: FG-NODE
+    name: Board simulation
+    prose: Simulates the sensor and the EEPROM of the board on the host.
   interfaces:
   - id: IF-SENSOR-DRIVER
     name: Sensor driver

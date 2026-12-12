@@ -41,6 +41,9 @@ type CodeItem struct {
 	EvidencePath string // model-relative path for portable publication evidence
 	Implements   []string
 	ModelLinks   []string
+	// Simulates are the references of the board parts a simulator item
+	// (kind simulator, ADR-EMG-331) covers.
+	Simulates []string
 }
 
 // TRLC-LINKS: REQ-EMG-010

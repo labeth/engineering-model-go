@@ -653,6 +653,7 @@ One projected view of the model. View IDs are free-form.
 | Part | `electronics: electronics.parts[]` | PART-… *required* | `i2c.interface` → Hardware interface (checked)<br>`lifecycleDecision` → Decision (checked) |
 | Port | `electronics: electronics.ports[]` | PORT-… *required* | `interface` → Hardware interface (checked)<br>`board` → Board (checked) |
 | Rail | `electronics: electronics.rails[]` | RAIL-… *required* | `source` → Block (checked)<br>`loads.block` → Block (checked)<br>`board` → Board (checked)<br>`supply.from` → Rail (checked)<br>`supply.part` → Part (checked) |
+| Board simulator | `electronics: electronics.simulators[]` | SIM-… *required* | `board` → Board (checked)<br>`unit` → Functional unit (checked) |
 | Electronics verification | `electronics: electronics.verifications[]` | VER-… *required* | `requirements` → Requirement (checked)<br>`board` → Board (checked) |
 
 ### Block
@@ -679,6 +680,10 @@ A class of nets by a KiCad wildcard pattern over net names (* and ?) and its vol
 
 A part that matters: its identity (mpn, manufacturer), life cycle, export class, rated supply voltage per pin name and I2C address. The four identity fields are asked by electronics.part_incomplete, so a part can be listed before they are known. The design package fields (ADR-EMG-323): footprint (the KiCad footprint library ID the symbols and the board use), value, alternates (second sources), lifecycleDecision (the accepted decision that keeps an eol or obsolete part, electronics.part_eol), thermal (thetaJA and maxTjC of the thermal estimate) and regulator (dropoutV and quiescentA of a regulator).
 
+| Field | Meaning |
+|---|---|
+| `firmwareVisible` | firmwareVisible says whether the firmware sees the part, so a simulator of its board must cover it (ADR-EMG-331); without it the checks decide from the board. |
+
 ### Port
 
 Places a signal of a hardware interface on a connector pin: the connector reference designator, the pin number, the signal (one of the interface's signals) and the net, which must be the signal's net and the net the netlist puts the pin on (electronics.port_net_mismatch).
@@ -686,6 +691,10 @@ Places a signal of a hardware interface on a connector pin: the connector refere
 ### Rail
 
 A power rail: its net, nominal voltage and tolerance, the current it delivers and its loads. The loads times 1 + marginPct/100 (default 20) must not exceed maxCurrentA (electronics.rail_overloaded); every power input pin must sit on a rail or ground net (electronics.power_pin_unrailed). supply names the regulator that makes the rail from the rail from; the power tree adds its input current to that rail (ADR-EMG-327), and the dropout and thermal checks read its part. board limits the rail to one board.
+
+### Board simulator
+
+A simulator of a board (ADR-EMG-329 to ADR-EMG-331). kind is its level: firmware_emulator runs the real firmware binary on an emulated MCU with simulated peripherals (Renode, QEMU), host_model runs the application on the host against simulated devices behind the HAL. source project is code of the functional unit unit: its source files carry the marker ENGMODEL-SIMULATES: <BRD-ID>: <part>, <part> naming the board and each part (reference designator or PART-*) they simulate. source external is a tool pinned to an exact version (and the digest of its release or image where it publishes one), with its platform or configuration file in the repository (config) and the parts it covers. A board without a simulator is electronics.simulator_missing and a part the firmware sees that no simulator covers simulator_part_uncovered (tier row DDWEE).
 
 ### Electronics verification
 

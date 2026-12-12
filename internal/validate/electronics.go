@@ -40,7 +40,7 @@ type electronicsChecker struct {
 
 // ElectronicsDiagnostics reports the findings of the electronics document
 // of b that the model alone decides.
-// TRLC-LINKS: REQ-EMG-310, REQ-EMG-314, REQ-EMG-315, REQ-EMG-316, REQ-EMG-317, REQ-EMG-318, REQ-EMG-319, REQ-EMG-326, REQ-EMG-328, REQ-EMG-331, REQ-EMG-334, REQ-EMG-335
+// TRLC-LINKS: REQ-EMG-310, REQ-EMG-314, REQ-EMG-315, REQ-EMG-316, REQ-EMG-317, REQ-EMG-318, REQ-EMG-319, REQ-EMG-326, REQ-EMG-328, REQ-EMG-331, REQ-EMG-334, REQ-EMG-335, REQ-EMG-339
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE, FU-ELECTRONICS-CHECKS
 func ElectronicsDiagnostics(b model.Bundle) []Diagnostic {
 	if !b.Sources.Has(electronicsDocumentKey) {
@@ -104,6 +104,7 @@ func addElectronicsKinds(e model.ElectronicsModel, add func(kind string, ids ...
 	add("part", idsOf(e.Parts, func(x model.Part) string { return x.ID })...)
 	add("electronics_verification", idsOf(e.Verifications, func(x model.ElectronicsVerification) string { return x.ID })...)
 	add("board_mate", idsOf(e.Mates, func(x model.BoardMate) string { return x.ID })...)
+	add("board_simulator", idsOf(e.Simulators, func(x model.BoardSimulator) string { return x.ID })...)
 }
 
 // electronicsRef is one reference field of an electronics record: its path,
@@ -179,7 +180,22 @@ func (c *electronicsChecker) references() []electronicsRef {
 	refs = append(refs, c.boardAndBlockRefs()...)
 	refs = append(refs, c.railAndPortRefs()...)
 	refs = append(refs, c.designRefs()...)
+	refs = append(refs, c.simulatorRefs()...)
 	return append(refs, c.partAndVerificationRefs()...)
+}
+
+// simulatorRefs are the references of the board simulators: the board and
+// the unit of an in-project simulator (ADR-EMG-331).
+// TRLC-LINKS: REQ-EMG-339
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func (c *electronicsChecker) simulatorRefs() []electronicsRef {
+	var refs []electronicsRef
+	for i, x := range c.e.Simulators {
+		at := indexedPath("electronics.simulators", i)
+		refs = append(refs, oneRef(at+".board", x.Board, "board"))
+		refs = append(refs, optionalRef(at+".unit", x.Unit, "functional_unit")...)
+	}
+	return refs
 }
 
 // boardAndBlockRefs are the references of the boards and blocks.
