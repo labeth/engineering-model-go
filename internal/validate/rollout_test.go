@@ -149,16 +149,30 @@ var coverCases = []coverCase{
 // names its location defers it, although the rule is an error at every tier.
 // Another location, an overdue item, a family pattern (of any rule) and an
 // entry without a location defer nothing, and an enforced untiered error is
-// never deferred.
+// never deferred. The same holds while lifecycle.poam_defers_pattern is
+// staged at warn, when an entry that names a rule still defers an ordinary
+// finding (TestPatternDefersAreStagedAtWarn): the deferred set of a rule at
+// enforce-new is its exact entries.
 // Mutation: dropping the enforce-new case of applyDefer fails the exact rows;
-// dropping the scoped check of deferMatcher.matches fails the pattern and no-location rows.
-// TRLC-LINKS: REQ-EMG-221, REQ-EMG-222
+// dropping the scoped check of deferMatcher.matches fails the pattern and no-location rows;
+// matching every entry for a finding of a rule at enforce-new in applyDefer fails the
+// pattern and no-location rows while the pattern rule is staged.
+// TRLC-LINKS: REQ-EMG-221, REQ-EMG-222, REQ-EMG-246
 func TestEnforceNewDefersOnlyExactEntries(t *testing.T) {
+	assertCoverCases(t, "pattern rule enforced")
+	stagedAtWarn(t, patternDefersCode)
+	assertCoverCases(t, "pattern rule at warn")
+}
+
+// assertCoverCases checks that the deferred set covers exactly the cover cases
+// marked covered.
+func assertCoverCases(t *testing.T, stage string) {
+	t.Helper()
 	for _, c := range coverCases {
 		d := one(t, rolled(t, rolloutBundle(model.TierPoC, c.due, c.defer_), errAt(c.code, c.path)))
 		deferred := d.Severity == SeverityWarning && d.Deferred && d.PoamRef == "POAM-A"
 		if deferred != c.covered {
-			t.Errorf("%s: %+v, want deferred = %v", c.name, d, c.covered)
+			t.Errorf("%s, %s: %+v, want deferred = %v", stage, c.name, d, c.covered)
 		}
 	}
 }
