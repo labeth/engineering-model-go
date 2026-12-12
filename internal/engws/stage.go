@@ -28,6 +28,7 @@ import (
 	"cuelang.org/go/mod/modregistry"
 	cuemodule "cuelang.org/go/mod/module"
 	"cuelang.org/go/mod/modzip"
+	"github.com/labeth/engineering-model-go/internal/composition"
 	gomodule "golang.org/x/mod/module"
 	gozip "golang.org/x/mod/zip"
 )
@@ -537,7 +538,9 @@ func StageEnv(result StageResult, host string, current map[string]string) []stri
 }
 
 // stageCUERoutes returns the CUE_REGISTRY value: a route to host for every
-// staged module, then the routes of current that name another prefix.
+// staged module, then the routes of current that name another prefix, and
+// none as the default registry when current names no default, so an
+// unstaged module is not fetched from CUE's public registry.
 // TRLC-LINKS: REQ-EMG-080
 // ENGMODEL-LINKS: FU-CLI-ORCHESTRATION, REF-CUE-OCI-MODULE-REGISTRY
 func stageCUERoutes(result StageResult, host string, current map[string]string) string {
@@ -553,7 +556,22 @@ func stageCUERoutes(result StageResult, host string, current map[string]string) 
 			routes = append(routes, part)
 		}
 	}
+	if !hasDefaultRoute(routes) {
+		routes = append(routes, composition.CUERegistryNone)
+	}
 	return strings.Join(routes, ",")
+}
+
+// hasDefaultRoute reports whether a CUE_REGISTRY route list names a default
+// registry: a part without a prefix.
+// TRLC-LINKS: REQ-EMG-080
+func hasDefaultRoute(routes []string) bool {
+	for _, part := range routes {
+		if !strings.Contains(part, "=") {
+			return true
+		}
+	}
+	return false
 }
 
 // stageKeepRoute reports whether a CUE_REGISTRY part is kept: not empty and

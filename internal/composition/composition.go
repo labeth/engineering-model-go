@@ -20,7 +20,6 @@ import (
 	"strings"
 	"sync/atomic"
 
-	"cuelang.org/go/mod/modconfig"
 	"cuelang.org/go/mod/modregistry"
 	"cuelang.org/go/mod/module"
 	"cuelang.org/go/mod/modzip"
@@ -797,7 +796,7 @@ func (r *compositionResolver) locateModule(dependency model.ManifestDependency, 
 	} else {
 		var err error
 		if moduleRoot, err = r.fetchModule(mv); err != nil {
-			return "", errAt("composition.module_fetch_failed", fmt.Sprintf("dependency %q module %s: %v", dependency.Alias, mv, err), parentManifest)
+			return "", errAt("composition.module_fetch_failed", fmt.Sprintf("dependency %q module %s: %v%s", dependency.Alias, mv, err, fetchHint()), parentManifest)
 		}
 	}
 	// Confine the dependency before reading any file it names.
@@ -991,7 +990,7 @@ func (r *compositionResolver) keepVerified(e moduleEntry, err error) (string, er
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, REF-CUE-OCI-MODULE-REGISTRY, DO-MODEL-MODULE-ARCHIVE, FLOW-ENGINE-INTEGRATIONS
 func (r *compositionResolver) remoteModule(mv module.Version) (*modregistry.Module, error) {
 	if r.moduleClient == nil {
-		resolver, err := modconfig.NewResolver(nil)
+		resolver, err := newModuleResolver()
 		if err != nil {
 			return nil, err
 		}

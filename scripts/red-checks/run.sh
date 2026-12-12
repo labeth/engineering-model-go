@@ -123,4 +123,6 @@ check electronics-contract.json ./internal/trace ./internal/electronics ./intern
 # ENGMODEL-SIMULATES markers and the unknown or missing ones, the boards without a simulator and the uncovered parts
 # the firmware sees by tier, the pinned tool and configuration of an external simulator, and the trace rows.
 check board-simulators.json ./internal/electronics ./internal/codescan ./internal/validate ./internal/trace ./cmd/engkicad -run 'TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings'
+# REQ-EMG-047 and REQ-EMG-080: no public CUE registry by default, an unset CUE_REGISTRY resolves as none.
+check cue-registry-default.json ./internal/composition ./internal/engws -run 'TestAnUnsetCUERegistry|TestStageEnv'
 exit $status

@@ -420,6 +420,28 @@ func TestStageEnvMergesExistingSettings(t *testing.T) {
 	}
 }
 
+// The printed CUE_REGISTRY names none as the default registry when the
+// current one names no default, so a module that is not staged is not
+// fetched from CUE's public registry; a default the user set is kept.
+// Mutation: dropping the none default, or adding it next to the user's
+// default, fails this test.
+// TRLC-LINKS: REQ-EMG-080, REQ-EMG-047
+func TestStageEnvNamesNoPublicDefaultRegistry(t *testing.T) {
+	result := StageResult{GoProxyDir: "/w/.engmod/staging/goproxy", Modules: []StagedModule{
+		{Name: "svc", ModulePath: "example.com/fam/svc@v0", Version: "v0.1.0"},
+	}}
+	for current, want := range map[string]string{
+		"":                                "CUE_REGISTRY=example.com/fam/svc=127.0.0.1:5000+insecure,none",
+		"example.com/other=r.example.com": "CUE_REGISTRY=example.com/fam/svc=127.0.0.1:5000+insecure,example.com/other=r.example.com,none",
+		"registry.example.com":            "CUE_REGISTRY=example.com/fam/svc=127.0.0.1:5000+insecure,registry.example.com",
+	} {
+		env := StageEnv(result, "127.0.0.1:5000", map[string]string{"CUE_REGISTRY": current})
+		if env[0] != want {
+			t.Errorf("current %q: got %q, want %q", current, env[0], want)
+		}
+	}
+}
+
 // The staging registry has no authentication, so it serves on a loopback
 // address only; another address is refused before anything listens.
 // Mutation: dropping the loopback check fails this test (the serve would

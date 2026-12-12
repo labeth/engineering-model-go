@@ -1,0 +1,33 @@
+{
+  "requirement": "REQ-EMG-047",
+  "checks": [
+    {
+      "file": "internal/composition/registry_env.go",
+      "find": "\treturn CUERegistryNone\n}",
+      "replace": "\treturn \"\"\n}",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/composition", "./internal/engws", "-run", "TestAnUnsetCUERegistry|TestStageEnv"],
+      "expected": { "verdict": "RED", "assertion": "TestAnUnsetCUERegistryResolvesToNoRegistry" }
+    },
+    {
+      "file": "internal/composition/registry_env.go",
+      "find": "\treturn modconfig.NewResolver(&modconfig.Config{CUERegistry: cueRegistry()})",
+      "replace": "\treturn modconfig.NewResolver(nil)",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/composition", "./internal/engws", "-run", "TestAnUnsetCUERegistry|TestStageEnv"],
+      "expected": { "verdict": "RED", "assertion": "TestAnUnsetCUERegistryResolvesToNoRegistry" }
+    },
+    {
+      "file": "internal/composition/registry_env.go",
+      "find": "\tif cueRegistrySet() {\n\t\treturn \"\"\n\t}\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/composition", "./internal/engws", "-run", "TestAnUnsetCUERegistry|TestStageEnv"],
+      "expected": { "verdict": "RED", "assertion": "TestAnUnsetCUERegistryFetchesNothingAndSaysSo" }
+    },
+    {
+      "file": "internal/composition/composition.go",
+      "find": "%v%s\", dependency.Alias, mv, err, fetchHint())",
+      "replace": "%v%s\", dependency.Alias, mv, err, \"\")",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/composition", "./internal/engws", "-run", "TestAnUnsetCUERegistry|TestStageEnv"],
+      "expected": { "verdict": "RED", "assertion": "TestAnUnsetCUERegistryFetchesNothingAndSaysSo" }
+    }
+  ]
+}

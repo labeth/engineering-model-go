@@ -6,6 +6,16 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Changed
+
+- **No public CUE registry by default (REQ-EMG-047).** CUE resolves modules from its public registry
+  (`registry.cue.works`) when `CUE_REGISTRY` is unset; the engine no longer does. An unset or blank `CUE_REGISTRY` is
+  `none`: a composition fetches no dependency from a registry, a dependency that is not cached or replaced by a
+  workspace checkout is `composition.module_fetch_failed`, and its message says that `CUE_REGISTRY` is not set and how to
+  set it. To fetch from a registry, set `CUE_REGISTRY` (for example to `registry.cue.works` or the project's registry).
+  `engws stage --serve` adds `none` as the default route when the current `CUE_REGISTRY` names no default, so a module
+  that is not staged is not fetched from the public registry.
+
 ## [0.19.0] — 2026-12-12: KiCad electronics designs and board simulators
 
 ### Added

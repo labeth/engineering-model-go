@@ -1,0 +1,50 @@
+[
+ {
+  "file": "internal/composition/registry_env.go",
+  "find": "\treturn CUERegistryNone\n}",
+  "replace": "\treturn \"\"\n}",
+  "req": [
+   "REQ-EMG-047"
+  ]
+ },
+ {
+  "file": "internal/composition/registry_env.go",
+  "find": "\treturn modconfig.NewResolver(&modconfig.Config{CUERegistry: cueRegistry()})",
+  "replace": "\treturn modconfig.NewResolver(nil)",
+  "req": [
+   "REQ-EMG-047"
+  ]
+ },
+ {
+  "file": "internal/composition/registry_env.go",
+  "find": "\tif cueRegistrySet() {\n\t\treturn \"\"\n\t}\n",
+  "replace": "",
+  "req": [
+   "REQ-EMG-047"
+  ]
+ },
+ {
+  "file": "internal/composition/composition.go",
+  "find": "%v%s\", dependency.Alias, mv, err, fetchHint())",
+  "replace": "%v%s\", dependency.Alias, mv, err, \"\")",
+  "req": [
+   "REQ-EMG-047"
+  ]
+ },
+ {
+  "file": "internal/engws/stage.go",
+  "find": "\tif !hasDefaultRoute(routes) {\n",
+  "replace": "\tif false && !hasDefaultRoute(routes) {\n",
+  "req": [
+   "REQ-EMG-080"
+  ]
+ },
+ {
+  "file": "internal/engws/stage.go",
+  "find": "\t\tif !strings.Contains(part, \"=\") {\n\t\t\treturn true\n",
+  "replace": "\t\tif !strings.Contains(part, \"=\") {\n\t\t\treturn false\n",
+  "req": [
+   "REQ-EMG-080"
+  ]
+ }
+]
