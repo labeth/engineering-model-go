@@ -3681,8 +3681,10 @@ carry, are findings with tier row WWWEE. engkicad rules also writes the rules pa
 [[ADR-EMG-329]]
 == ADR-EMG-329: A board has simulators at two levels, a firmware emulator and a host board model
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-11
+Accepted by:: @labeth, on 2026-12-12, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "you can contiune with approvals based on your recommendedation", in answer to the supervising agent's question, verbatim: "Do you accept ADR-EMG-329 to 331, including the three tier differences above?", with its recommendation, verbatim: "I'd keep all three: they make the checks stricter, never looser, and none of them weakens your choices." The three tier differences are the extra simulator_config_missing code, simulator_external_unpinned as a warning at poc and prototype, and simulator_marker_unknown as an error at every tier. Recorded by the supervising agent.
 
 === Context
 
@@ -3707,8 +3709,10 @@ results stay with the project's tests and verifications.
 [[ADR-EMG-330]]
 == ADR-EMG-330: A board without a simulator is a warning from tier mvp and an error from tier product
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-11
+Accepted by:: @labeth, on 2026-12-12, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "you can contiune with approvals based on your recommendedation", in answer to the supervising agent's question, verbatim: "Do you accept ADR-EMG-329 to 331, including the three tier differences above?", with its recommendation, verbatim: "I'd keep all three: they make the checks stricter, never looser, and none of them weakens your choices." The three tier differences are the extra simulator_config_missing code, simulator_external_unpinned as a warning at poc and prototype, and simulator_marker_unknown as an error at every tier. Recorded by the supervising agent.
 
 === Context
 
@@ -3735,8 +3739,10 @@ that keeps its own tier mapping maps these codes the same way.
 [[ADR-EMG-331]]
 == ADR-EMG-331: Board simulators are declared in the model and their coverage of the board parts is checked
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-11
+Accepted by:: @labeth, on 2026-12-12, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "you can contiune with approvals based on your recommendedation", in answer to the supervising agent's question, verbatim: "Do you accept ADR-EMG-329 to 331, including the three tier differences above?", with its recommendation, verbatim: "I'd keep all three: they make the checks stricter, never looser, and none of them weakens your choices." The three tier differences are the extra simulator_config_missing code, simulator_external_unpinned as a warning at poc and prototype, and simulator_marker_unknown as an error at every tier. Recorded by the supervising agent.
 
 === Context
 

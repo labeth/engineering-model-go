@@ -1019,15 +1019,15 @@ Architecture decision records are generated separately and linked here as a comp
 |2026-12-11
 |xref:DECISIONS.adoc#ADR-EMG-329[ADR-EMG-329]
 |A board has simulators at two levels, a firmware emulator and a host board model
-|proposed
+|accepted
 |2026-12-11
 |xref:DECISIONS.adoc#ADR-EMG-330[ADR-EMG-330]
 |A board without a simulator is a warning from tier mvp and an error from tier product
-|proposed
+|accepted
 |2026-12-11
 |xref:DECISIONS.adoc#ADR-EMG-331[ADR-EMG-331]
 |Board simulators are declared in the model and their coverage of the board parts is checked
-|proposed
+|accepted
 |2026-12-11
 |xref:DECISIONS.adoc#DEC-CODE-EXEMPT-MODEL-ONLY[DEC-CODE-EXEMPT-MODEL-ONLY]
 |Eight machine elements are model-only and have no code site, so they are exempt from element to code coverage

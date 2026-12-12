@@ -3560,7 +3560,13 @@ decisions:
   - 'Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified.'
 - id: ADR-EMG-329
   title: A board has simulators at two levels, a firmware emulator and a host board model
-  status: proposed
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-12"
+    statement: 'Accepted by the repository owner, verbatim: "you can contiune with approvals based on your recommendedation", in answer to the supervising agent''s question, verbatim: "Do you accept ADR-EMG-329 to 331, including the three tier differences above?", with its recommendation, verbatim: "I''d keep all three: they make the checks stricter, never looser, and none of them weakens your choices." The three tier differences are the extra simulator_config_missing code, simulator_external_unpinned as a warning at poc and prototype, and simulator_marker_unknown as an error at every tier. Recorded by the supervising agent.'
+    role: owner
+    independence: author
   date: 2026-12-11
   context: |-
     Firmware and application code of a board can only run where the board is, unless the board is simulated. Two levels
@@ -3578,7 +3584,13 @@ decisions:
   - 'The engine does not start a simulator; a test or verification of the project runs it.'
 - id: ADR-EMG-330
   title: A board without a simulator is a warning from tier mvp and an error from tier product
-  status: proposed
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-12"
+    statement: 'Accepted by the repository owner, verbatim: "you can contiune with approvals based on your recommendedation", in answer to the supervising agent''s question, verbatim: "Do you accept ADR-EMG-329 to 331, including the three tier differences above?", with its recommendation, verbatim: "I''d keep all three: they make the checks stricter, never looser, and none of them weakens your choices." The three tier differences are the extra simulator_config_missing code, simulator_external_unpinned as a warning at poc and prototype, and simulator_marker_unknown as an error at every tier. Recorded by the supervising agent.'
+    role: owner
+    independence: author
   date: 2026-12-11
   context: |-
     A simulator is not needed to explore a board at poc or prototype, but a product needs one to test firmware without
@@ -3598,7 +3610,13 @@ decisions:
   - 'engineering-flow maps the severity of these codes by tier in its own check, in a separate change.'
 - id: ADR-EMG-331
   title: Board simulators are declared in the model and their coverage of the board parts is checked
-  status: proposed
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-12"
+    statement: 'Accepted by the repository owner, verbatim: "you can contiune with approvals based on your recommendedation", in answer to the supervising agent''s question, verbatim: "Do you accept ADR-EMG-329 to 331, including the three tier differences above?", with its recommendation, verbatim: "I''d keep all three: they make the checks stricter, never looser, and none of them weakens your choices." The three tier differences are the extra simulator_config_missing code, simulator_external_unpinned as a warning at poc and prototype, and simulator_marker_unknown as an error at every tier. Recorded by the supervising agent.'
+    role: owner
+    independence: author
   date: 2026-12-11
   context: |-
     A declared simulator says nothing about which parts it simulates. The firmware depends on the parts it talks to: the
