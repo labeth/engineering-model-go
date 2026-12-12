@@ -3558,3 +3558,108 @@ decisions:
   consequences:
   - 'Until the owner accepts it, enghealth check against a base without the item reports health.policy_weakened.'
   - 'Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified.'
+- id: ADR-EMG-329
+  title: A board has simulators at two levels, a firmware emulator and a host board model
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-12"
+    statement: 'Accepted by the repository owner, verbatim: "you can contiune with approvals based on your recommendedation", in answer to the supervising agent''s question, verbatim: "Do you accept ADR-EMG-329 to 331, including the three tier differences above?", with its recommendation, verbatim: "I''d keep all three: they make the checks stricter, never looser, and none of them weakens your choices." The three tier differences are the extra simulator_config_missing code, simulator_external_unpinned as a warning at poc and prototype, and simulator_marker_unknown as an error at every tier. Recorded by the supervising agent.'
+    role: owner
+    independence: author
+  date: 2026-12-11
+  context: |-
+    Firmware and application code of a board can only run where the board is, unless the board is simulated. Two levels
+    are in use: a firmware emulator runs the real firmware binary on an emulated MCU with simulated peripherals (Renode,
+    QEMU), and a host board model runs the application on the host against simulated devices behind the HAL. Basis: the
+    owner's choice of 2026-12-11, "Both levels", among the options the supervising agent gave (sim kind). Recommended by
+    the implementing agent.
+  decision: |-
+    The electronics document gains simulators (SIM-*): one entry per simulator of a board, with its board and its kind,
+    firmware_emulator or host_model. A board may have either or both; a board counts as simulated with one of either kind.
+    An optional command says how to run it. The model records the simulators and what they cover; running them and their
+    results stay with the project's tests and verifications.
+  consequences:
+  - 'A board can declare an emulator and a host model at once; neither level is preferred by the checks.'
+  - 'The engine does not start a simulator; a test or verification of the project runs it.'
+- id: ADR-EMG-330
+  title: A board without a simulator is a warning from tier mvp and an error from tier product
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-12"
+    statement: 'Accepted by the repository owner, verbatim: "you can contiune with approvals based on your recommendedation", in answer to the supervising agent''s question, verbatim: "Do you accept ADR-EMG-329 to 331, including the three tier differences above?", with its recommendation, verbatim: "I''d keep all three: they make the checks stricter, never looser, and none of them weakens your choices." The three tier differences are the extra simulator_config_missing code, simulator_external_unpinned as a warning at poc and prototype, and simulator_marker_unknown as an error at every tier. Recorded by the supervising agent.'
+    role: owner
+    independence: author
+  date: 2026-12-11
+  context: |-
+    A simulator is not needed to explore a board at poc or prototype, but a product needs one to test firmware without
+    hardware. The engine keys the severity of a code by the project tier (validate.TierPolicy, ADR-EMG-031); its row
+    DDWEE is deferred at poc and prototype (reported as debt, never blocking), a warning at mvp and an error from product.
+    Basis: the owner's choice of 2026-12-11, "Error from product": the check warns when a board has no simulator from
+    tier mvp and is an error from tier product; poc and prototype are not asked. Recommended by the implementing agent.
+  decision: |-
+    electronics.simulator_missing (a board no simulator names) and electronics.simulator_part_uncovered (a part the
+    firmware sees that no simulator of its board covers) have tier row DDWEE, and so do the two codes of a declared
+    simulator that does not exist, electronics.simulator_unit_missing and electronics.simulator_config_missing. Without a
+    tier the first two are warnings and the last two errors. electronics.simulator_external_unpinned has row WWWEE and
+    electronics.simulator_marker_unknown, a broken link, is an error at every tier. The codes are stable; a project flow
+    that keeps its own tier mapping maps these codes the same way.
+  consequences:
+  - 'A prototype board without a simulator shows deferred findings only; the same board at product fails the check.'
+  - 'engineering-flow maps the severity of these codes by tier in its own check, in a separate change.'
+- id: ADR-EMG-331
+  title: Board simulators are declared in the model and their coverage of the board parts is checked
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-12"
+    statement: 'Accepted by the repository owner, verbatim: "you can contiune with approvals based on your recommendedation", in answer to the supervising agent''s question, verbatim: "Do you accept ADR-EMG-329 to 331, including the three tier differences above?", with its recommendation, verbatim: "I''d keep all three: they make the checks stricter, never looser, and none of them weakens your choices." The three tier differences are the extra simulator_config_missing code, simulator_external_unpinned as a warning at poc and prototype, and simulator_marker_unknown as an error at every tier. Recorded by the supervising agent.'
+    role: owner
+    independence: author
+  date: 2026-12-11
+  context: |-
+    A declared simulator says nothing about which parts it simulates. The firmware depends on the parts it talks to: the
+    MCU and the devices on its buses and pins. A simulator in the project is code, which the engine already traces by
+    markers; an external simulator is a tool whose version decides what it emulates. Basis: the owner's choice of
+    2026-12-11, "Declared + coverage": the model gets simulator entries per board; an in-project simulator is a model unit
+    whose code is tagged with trace markers naming the board and each part it simulates; an external simulator names the
+    tool, a pinned version (and a digest or checksum where available) and its platform or configuration file in the
+    repository; the check flags board parts no simulator covers, with coverage asked of the active parts with a
+    firmware-visible interface (MCU, I2C or SPI devices, GPIO-connected parts) and not of passives, connectors and power
+    parts. Recommended by the implementing agent.
+  decision: |-
+    A simulator has source project (a functional unit in unit) or external (tool with name, version and digest, config,
+    and covers); the CUE schema holds each to its fields. The code of an in-project simulator carries
+    ENGMODEL-SIMULATES: <BRD-ID>: <part>, <part> (a reference designator or a PART-* record) in files whose
+    ENGMODEL-OWNER-UNIT is the simulator's unit; internal/codescan reads the markers and internal/electronics checks them:
+    an unknown board or part, or a marker outside the board's in-project simulators, is simulator_marker_unknown, and a
+    simulator whose unit has no marker is simulator_unit_missing. An external tool needs an exact version and, when given,
+    a sha256 or sha512 digest (simulator_external_unpinned); its config must be a readable file inside the model folder
+    (simulator_config_missing). The firmware sees a fitted IC (reference U or IC) that is no rail regulator and whose
+    EM_IF names a hardware interface, whose part has an I2C address or that shares a signal net with another such IC;
+    a part's firmwareVisible overrides this. The trace gains a simulator code item per marker and external simulator and
+    a simulators row per simulator in the matrix.
+  consequences:
+  - 'An analog IC on a net with the MCU is asked until its part says firmwareVisible: false; an LED or button on a GPIO is not asked until its part says firmwareVisible: true.'
+  - 'A digest is optional because not every tool publishes one; a tool with a container image or release checksum should record it.'
+  - 'Markers in a test file count when the file names the simulator unit in ENGMODEL-OWNER-UNIT.'
+- id: DEC-HEALTH-BOARD-SIMULATORS-2026-12-11
+  title: The requirements of the board simulators stay implemented, deferred by one POA&M item, until a person reviews them
+  status: proposed
+  date: 2026-12-11
+  context: |-
+    REQ-EMG-339 to REQ-EMG-343 (the board simulators, ADR-EMG-329 to ADR-EMG-331) are new. A requirement is never verified
+    without a person's review; an AI review does not count as one. At the operational tier a requirement that is not
+    verified is lifecycle.requirement_unverified, an error, so the model check fails unless a POA&M item defers it. The new
+    item POAM-HUMAN-REVIEW-BOARD-SIMULATORS-2026-12-11 grows the deferred set against the base revision, which enghealth
+    check reports as health.policy_weakened until health.policyDecision names an accepted decision that records it.
+    Recommended by the implementing agent.
+  decision: |-
+    REQ-EMG-339 to REQ-EMG-343 stay implemented and POAM-HUMAN-REVIEW-BOARD-SIMULATORS-2026-12-11 (due 2027-01-31, with a
+    reason) defers their lifecycle.requirement_unverified until a person reviews the change and records verified. When the
+    owner accepts this decision, health.policyDecision of engmod.yml names it, which records the growth of the deferred
+    set for enghealth check.
+  consequences:
+  - 'Until the owner accepts it, enghealth check against a base without the item reports health.policy_weakened.'
+  - 'Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified.'

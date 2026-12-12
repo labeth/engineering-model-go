@@ -33,6 +33,7 @@ type ElectronicsModel struct {
 	Parts         []Part                    `yaml:"parts,omitempty" json:"parts,omitempty"`
 	Verifications []ElectronicsVerification `yaml:"verifications,omitempty" json:"verifications,omitempty"`
 	Mates         []BoardMate               `yaml:"mates,omitempty" json:"mates,omitempty"`
+	Simulators    []BoardSimulator          `yaml:"simulators,omitempty" json:"simulators,omitempty"`
 	Generate      ElectronicsOutputs        `yaml:"generate,omitempty" json:"generate,omitempty"`
 }
 
@@ -425,8 +426,10 @@ type LayoutConstraint struct {
 // and, for an I2C device, its address on an interface. The design package
 // fields (ADR-EMG-323) are its KiCad footprint and value, its second
 // sources, the accepted decision that keeps an end-of-life part, and the
-// thermal and regulator data of the power checks.
-// TRLC-LINKS: REQ-EMG-310, REQ-EMG-316, REQ-EMG-317, REQ-EMG-318, REQ-EMG-326
+// thermal and regulator data of the power checks. FirmwareVisible says
+// whether the firmware sees the part, so a simulator of its board must cover
+// it (ADR-EMG-331); without it the checks decide from the board.
+// TRLC-LINKS: REQ-EMG-310, REQ-EMG-316, REQ-EMG-317, REQ-EMG-318, REQ-EMG-326, REQ-EMG-341
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type Part struct {
 	ID                string          `yaml:"id" json:"id"`
@@ -442,6 +445,7 @@ type Part struct {
 	I2C               *I2CAddress     `yaml:"i2c,omitempty" json:"i2c,omitempty"`
 	Thermal           *PartThermal    `yaml:"thermal,omitempty" json:"thermal,omitempty"`
 	Regulator         *PartRegulator  `yaml:"regulator,omitempty" json:"regulator,omitempty"`
+	FirmwareVisible   *bool           `yaml:"firmwareVisible,omitempty" json:"firmwareVisible,omitempty"`
 	Description       string          `yaml:"description,omitempty" json:"description,omitempty"`
 }
 
@@ -547,6 +551,63 @@ type ReportWaiver struct {
 	Type   string `yaml:"type" json:"type"`
 	Match  string `yaml:"match,omitempty" json:"match,omitempty"`
 	Reason string `yaml:"reason" json:"reason"`
+}
+
+// The levels of a board simulator (ADR-EMG-329): a firmware emulator runs
+// the real firmware binary on an emulated MCU with simulated peripherals
+// (Renode, QEMU); a host board model runs the application on the host
+// against simulated devices behind the HAL.
+const (
+	SimulatorFirmwareEmulator = "firmware_emulator"
+	SimulatorHostModel        = "host_model"
+)
+
+// Where a board simulator comes from (ADR-EMG-331): code of a functional
+// unit of the project, or an external tool with a pinned version and a
+// platform or configuration file in the repository.
+const (
+	SimulatorSourceProject  = "project"
+	SimulatorSourceExternal = "external"
+)
+
+// BoardSimulator is a simulator of a board (SIM-*): its level (kind), its
+// source and, for a simulator in the project, the functional unit whose
+// code carries the ENGMODEL-SIMULATES markers of the board and its parts;
+// for an external simulator, the tool, its configuration file and the
+// parts it covers (covers: reference designators or PART-* IDs). Command
+// says how to run it.
+// TRLC-LINKS: REQ-EMG-339
+// ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
+type BoardSimulator struct {
+	ID          string         `yaml:"id" json:"id"`
+	Name        string         `yaml:"name,omitempty" json:"name,omitempty"`
+	Board       string         `yaml:"board" json:"board"`
+	Kind        string         `yaml:"kind" json:"kind"`
+	Source      string         `yaml:"source" json:"source"`
+	Unit        string         `yaml:"unit,omitempty" json:"unit,omitempty"`
+	Tool        *SimulatorTool `yaml:"tool,omitempty" json:"tool,omitempty"`
+	Config      string         `yaml:"config,omitempty" json:"config,omitempty"`
+	Covers      []string       `yaml:"covers,omitempty" json:"covers,omitempty"`
+	Command     string         `yaml:"command,omitempty" json:"command,omitempty"`
+	Description string         `yaml:"description,omitempty" json:"description,omitempty"`
+}
+
+// External reports whether the simulator is an external tool.
+// TRLC-LINKS: REQ-EMG-339
+// ENGMODEL-LINKS: FU-MODEL-LOADER
+func (s BoardSimulator) External() bool {
+	return strings.TrimSpace(s.Source) == SimulatorSourceExternal
+}
+
+// SimulatorTool is the external tool of a simulator: its name, the exact
+// version it is pinned to and, where the tool publishes one, the digest of
+// its release or image (sha256:<hex>).
+// TRLC-LINKS: REQ-EMG-342
+// ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
+type SimulatorTool struct {
+	Name    string `yaml:"name" json:"name"`
+	Version string `yaml:"version,omitempty" json:"version,omitempty"`
+	Digest  string `yaml:"digest,omitempty" json:"digest,omitempty"`
 }
 
 // ElectronicsOutputs names the files the engine generates from the

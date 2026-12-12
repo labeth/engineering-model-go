@@ -20,6 +20,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/labeth/engineering-model-go/internal/codescan"
 	"github.com/labeth/engineering-model-go/internal/electronics"
 	"github.com/labeth/engineering-model-go/internal/model"
 	"github.com/labeth/engineering-model-go/internal/validate"
@@ -82,9 +83,11 @@ const guide = `engkicad checks a KiCad design against the electronics document o
 (documents.electronics): every sheet and symbol in a block, the EM_BLOCK,
 EM_IF, EM_REQ and EM_PART properties resolving, the connector pins of the
 interface ports on their nets, the rail budgets, the power inputs on rails,
-the supply voltages within the part ratings, unique I2C addresses per bus and
-complete parts. It reads the .kicad_sch files directly and the nets from the
-XML netlist of each board:
+the supply voltages within the part ratings, unique I2C addresses per bus,
+complete parts and a simulator for each board that covers every part the
+firmware sees (the ENGMODEL-SIMULATES markers of the code under the model
+folder). It reads the .kicad_sch files directly and the nets from the XML
+netlist of each board:
 
   kicad-cli sch export netlist --format kicadxml -o hw/board.net.xml hw/board.kicad_sch
   engkicad check --model engmod.yml
@@ -135,7 +138,7 @@ func loadModel(path string, s streams) (model.Bundle, bool) {
 }
 
 // runCheck runs engkicad check.
-// TRLC-LINKS: REQ-EMG-311, REQ-EMG-312, REQ-EMG-313, REQ-EMG-314, REQ-EMG-315, REQ-EMG-316, REQ-EMG-317, REQ-EMG-318
+// TRLC-LINKS: REQ-EMG-311, REQ-EMG-312, REQ-EMG-313, REQ-EMG-314, REQ-EMG-315, REQ-EMG-316, REQ-EMG-317, REQ-EMG-318, REQ-EMG-340, REQ-EMG-341
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, IF-CLI-ENGKICAD, FLOW-ELECTRONICS-CHECK, DO-MODEL-DIAGNOSTICS
 func runCheck(args []string, s streams) int {
 	fs := flag.NewFlagSet("check", flag.ContinueOnError)
@@ -149,7 +152,9 @@ func runCheck(args []string, s streams) int {
 	if !ok {
 		return exitUsage
 	}
-	diags := validate.SortDiagnostics(validate.ApplyTierPolicy(b, append(validate.ElectronicsDiagnostics(b), electronics.Scan(b).Diagnostics...)))
+	scan := electronics.Scan(b)
+	diags := append(validate.ElectronicsDiagnostics(b), scan.Diagnostics...)
+	diags = validate.SortDiagnostics(validate.ApplyTierPolicy(b, append(diags, codescan.SimulatorDiagnostics(b, scan)...)))
 	printDiagnostics(s, diags, *format)
 	if validate.HasErrors(diags) {
 		return exitFail

@@ -143,6 +143,23 @@ electronics:
     kind: test
     evidence: test-results/bringup.json
     requirements: [REQ-NODE-002]
+  simulators:
+  - id: SIM-NODE-RENODE
+    name: Renode platform of the sensor node
+    board: BRD-NODE
+    kind: firmware_emulator
+    source: external
+    tool: {name: renode, version: 1.15.3, digest: "sha256:61fbcb318367a6b8648420f1139bd1f92d2a4038665a58f85c4af1bfa8236658"}
+    config: sim/node.repl
+    covers: [U2]
+    command: renode --console --disable-xwt -e "include @sim/node.resc"
+  - id: SIM-NODE-HOST
+    name: Host board model
+    board: BRD-NODE
+    kind: host_model
+    source: project
+    unit: FU-NODE-SIM
+    command: python3 sim/host_model.py
   generate:
     ownerUnit: FU-SENSING
     kicadRules: hardware/node.kicad_dru

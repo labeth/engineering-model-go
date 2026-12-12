@@ -1,0 +1,293 @@
+[
+ {
+  "file": "internal/validate/electronics.go",
+  "find": "refs = append(refs, c.simulatorRefs()...)",
+  "replace": "_ = c.simulatorRefs()",
+  "req": [
+   "REQ-EMG-339"
+  ]
+ },
+ {
+  "file": "internal/validate/bundle_ids.go",
+  "find": "{\"board_simulator\", \"electronics.simulators\", idsOf(e.Simulators, func(x model.BoardSimulator) string { return x.ID })}",
+  "replace": "{\"board_simulator\", \"electronics.simulators\", nil}",
+  "req": [
+   "REQ-EMG-339"
+  ]
+ },
+ {
+  "file": "internal/model/schema/electronics.cue",
+  "find": "\tif source == \"project\" {\n\t\tunit:    #NonEmpty\n",
+  "replace": "\tif source == \"project\" {\n\t\tunit?:   #NonEmpty\n",
+  "req": [
+   "REQ-EMG-339"
+  ]
+ },
+ {
+  "file": "internal/model/schema/electronics.cue",
+  "find": "\tkind:         \"firmware_emulator\" | \"host_model\"\n",
+  "replace": "\tkind:         #NonEmpty\n",
+  "req": [
+   "REQ-EMG-339"
+  ]
+ },
+ {
+  "file": "internal/model/schema/electronics.cue",
+  "find": "\t\tunit?:  error(\"an external simulator (source: external) has no unit: name its tool, config and covers\")\n",
+  "replace": "\t\tunit?:  #NonEmpty\n",
+  "req": [
+   "REQ-EMG-339"
+  ]
+ },
+ {
+  "file": "internal/codescan/inferred_code.go",
+  "find": "meta.Simulates = append(meta.Simulates, simulatesLine{line: index + 1, value: v})",
+  "replace": "meta.Simulates = []simulatesLine{{line: index + 1, value: v}}",
+  "req": [
+   "REQ-EMG-340"
+  ]
+ },
+ {
+  "file": "internal/codescan/simulators.go",
+  "find": "board, parts, _ := strings.Cut(strings.TrimSpace(value), \":\")",
+  "replace": "board, parts, _ := strings.Cut(strings.TrimSpace(value), \",\")",
+  "req": [
+   "REQ-EMG-340"
+  ]
+ },
+ {
+  "file": "internal/codescan/simulators.go",
+  "find": "Unit: rs.owners[rel], Source: source}",
+  "replace": "Unit: \"\", Source: source}",
+  "req": [
+   "REQ-EMG-340"
+  ]
+ },
+ {
+  "file": "internal/codescan/simulators.go",
+  "find": "\t\t\ts[source] = electronics.SimulatorMarker{",
+  "replace": "\t\t\ts[board] = electronics.SimulatorMarker{",
+  "req": [
+   "REQ-EMG-340"
+  ]
+ },
+ {
+  "file": "internal/codescan/electronics.go",
+  "find": "electronics.CheckSimulators(bundle, result, markers)",
+  "replace": "electronics.CheckSimulators(bundle, result, nil)",
+  "req": [
+   "REQ-EMG-340",
+   "REQ-EMG-343"
+  ]
+ },
+ {
+  "file": "cmd/engkicad/main.go",
+  "find": "append(diags, codescan.SimulatorDiagnostics(b, scan)...)",
+  "replace": "append(diags, codescan.SimulatorDiagnostics(b, scan)[:0]...)",
+  "req": [
+   "REQ-EMG-340",
+   "REQ-EMG-341"
+  ]
+ },
+ {
+  "file": "internal/electronics/simulators.go",
+  "find": "if c.x.kinds[m.Board] != \"board\" {",
+  "replace": "if false {",
+  "req": [
+   "REQ-EMG-340"
+  ]
+ },
+ {
+  "file": "internal/electronics/simulators.go",
+  "find": "\tif len(sims) == 0 {\n",
+  "replace": "\tif false {\n",
+  "req": [
+   "REQ-EMG-340"
+  ]
+ },
+ {
+  "file": "internal/electronics/simulators.go",
+  "find": "c.report(CodeSimulatorMarkerUnknown, m.Source, c.unknownText(",
+  "replace": "_ = fmt.Sprint(CodeSimulatorMarkerUnknown, m.Source, c.unknownText(",
+  "req": [
+   "REQ-EMG-340"
+  ]
+ },
+ {
+  "file": "internal/electronics/simulators.go",
+  "find": "c.report(CodeSimulatorMarkerUnknown, fmt.Sprintf(\"%s.covers[%d]\"",
+  "replace": "_ = fmt.Sprint(CodeSimulatorMarkerUnknown, fmt.Sprintf(\"%s.covers[%d]\"",
+  "req": [
+   "REQ-EMG-340"
+  ]
+ },
+ {
+  "file": "internal/electronics/simulators.go",
+  "find": "if !sim.External() && c.markers[sim.ID] == 0 {",
+  "replace": "if false {",
+  "req": [
+   "REQ-EMG-340"
+  ]
+ },
+ {
+  "file": "internal/electronics/simulators.go",
+  "find": "\t\tif len(s.Schematic.Sheets) > 0 {\n",
+  "replace": "\t\tif false {\n",
+  "req": [
+   "REQ-EMG-340"
+  ]
+ },
+ {
+  "file": "internal/electronics/simulators.go",
+  "find": "(s.Reference == entry || s.Properties[PropPart] == entry)",
+  "replace": "(s.Reference == entry)",
+  "req": [
+   "REQ-EMG-340",
+   "REQ-EMG-341"
+  ]
+ },
+ {
+  "file": "internal/electronics/simulators.go",
+  "find": "\t\tif !simulated[board.ID] {\n",
+  "replace": "\t\tif false {\n",
+  "req": [
+   "REQ-EMG-341"
+  ]
+ },
+ {
+  "file": "internal/electronics/simulators.go",
+  "find": "\t\tif !c.covered[scan.Board.ID][s.Reference] {\n",
+  "replace": "\t\tif false {\n",
+  "req": [
+   "REQ-EMG-341"
+  ]
+ },
+ {
+  "file": "internal/electronics/simulator_parts.go",
+  "find": "\t\treturn *part.FirmwareVisible\n",
+  "replace": "\t\treturn true\n",
+  "req": [
+   "REQ-EMG-341"
+  ]
+ },
+ {
+  "file": "internal/electronics/simulator_parts.go",
+  "find": "return v.hasInterface(s, known && part.I2C != nil) || v.sharesSignalNet(s)",
+  "replace": "return v.hasInterface(s, known && part.I2C != nil)",
+  "req": [
+   "REQ-EMG-341"
+  ]
+ },
+ {
+  "file": "internal/electronics/simulator_parts.go",
+  "find": "signalPinTypes[p.Type] && v.signalNet(p.Net) && v.otherIC(",
+  "replace": "signalPinTypes[p.Type] && v.otherIC(",
+  "req": [
+   "REQ-EMG-341"
+  ]
+ },
+ {
+  "file": "internal/electronics/simulator_parts.go",
+  "find": "return i2c || len(v.interfaces(s)) > 0",
+  "replace": "return len(v.interfaces(s)) > 0",
+  "req": [
+   "REQ-EMG-341"
+  ]
+ },
+ {
+  "file": "internal/validate/tier_policy.go",
+  "find": "\"electronics.simulator_missing\":               {base: rowDebtToProduct",
+  "replace": "\"electronics.simulator_missing\":               {base: rowTopTwoTiers",
+  "req": [
+   "REQ-EMG-341"
+  ]
+ },
+ {
+  "file": "internal/validate/tier_policy.go",
+  "find": "\"electronics.simulator_part_uncovered\":        {base: rowDebtToProduct",
+  "replace": "\"electronics.simulator_part_uncovered\":        {base: rowTopTwoTiers",
+  "req": [
+   "REQ-EMG-341"
+  ]
+ },
+ {
+  "file": "internal/validate/tier_policy.go",
+  "find": "\"electronics.simulator_external_unpinned\":     {base: rowTopTwoTiers",
+  "replace": "\"electronics.simulator_external_unpinned\":     {base: rowDebtToProduct",
+  "req": [
+   "REQ-EMG-342"
+  ]
+ },
+ {
+  "file": "internal/electronics/simulators.go",
+  "find": "var exactVersion = regexp.MustCompile(`^v?[0-9]+(\\.[0-9]+)*([-+][0-9A-Za-z][0-9A-Za-z.+-]*)?$`)",
+  "replace": "var exactVersion = regexp.MustCompile(`^v?[0-9]`)",
+  "req": [
+   "REQ-EMG-342"
+  ]
+ },
+ {
+  "file": "internal/electronics/simulators.go",
+  "find": "d != \"\" && !wellFormedDigest.MatchString(d)",
+  "replace": "d != \"\" && false",
+  "req": [
+   "REQ-EMG-342"
+  ]
+ },
+ {
+  "file": "internal/electronics/simulators.go",
+  "find": "if _, err := kicad.ReadBounded(c.x.root, abs); err != nil {",
+  "replace": "if _, err := kicad.ReadBounded(c.x.root, abs); err != nil && false {",
+  "req": [
+   "REQ-EMG-342"
+  ]
+ },
+ {
+  "file": "internal/electronics/simulators.go",
+  "find": "\tif sim.Tool == nil {\n\t\tc.report(",
+  "replace": "\tif sim.Tool == nil {\n\t\t_ = fmt.Sprint(",
+  "req": [
+   "REQ-EMG-342"
+  ]
+ },
+ {
+  "file": "internal/trace/simulators.go",
+  "find": "it.Kind != simulatorKind || it.Element != sim.ID",
+  "replace": "it.Kind != simulatorKind",
+  "req": [
+   "REQ-EMG-343"
+  ]
+ },
+ {
+  "file": "internal/trace/trace_matrix.go",
+  "find": "matrix.Simulators = simulatorRows(bundle, evidence.Code)",
+  "replace": "_ = simulatorRows(bundle, evidence.Code)",
+  "req": [
+   "REQ-EMG-343"
+  ]
+ },
+ {
+  "file": "internal/codescan/electronics.go",
+  "find": "item.Simulates = t.Covers",
+  "replace": "item.Simulates = nil",
+  "req": [
+   "REQ-EMG-343"
+  ]
+ },
+ {
+  "file": "internal/electronics/simulators.go",
+  "find": "links = append(links, c.partOf(board, ref))",
+  "replace": "_ = c.partOf(board, ref)",
+  "req": [
+   "REQ-EMG-343"
+  ]
+ },
+ {
+  "file": "internal/trace/simulators.go",
+  "find": "row.Parts = append(row.Parts, partLinks(it.ModelLinks)...)",
+  "replace": "_ = partLinks(it.ModelLinks)",
+  "req": [
+   "REQ-EMG-343"
+  ]
+ }
+]

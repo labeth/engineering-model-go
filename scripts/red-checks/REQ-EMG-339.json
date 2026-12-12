@@ -1,0 +1,40 @@
+{
+  "requirement": "REQ-EMG-339",
+  "checks": [
+    {
+      "file": "internal/validate/electronics.go",
+      "find": "refs = append(refs, c.simulatorRefs()...)",
+      "replace": "_ = c.simulatorRefs()",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestSimulatorReferencesResolve" }
+    },
+    {
+      "file": "internal/validate/bundle_ids.go",
+      "find": "{\"board_simulator\", \"electronics.simulators\", idsOf(e.Simulators, func(x model.BoardSimulator) string { return x.ID })}",
+      "replace": "{\"board_simulator\", \"electronics.simulators\", nil}",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestSimulatorReferencesResolve" }
+    },
+    {
+      "file": "internal/model/schema/electronics.cue",
+      "find": "\tif source == \"project\" {\n\t\tunit:    #NonEmpty\n",
+      "replace": "\tif source == \"project\" {\n\t\tunit?:   #NonEmpty\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestSimulatorSchemaHoldsKindAndSource" }
+    },
+    {
+      "file": "internal/model/schema/electronics.cue",
+      "find": "\tkind:         \"firmware_emulator\" | \"host_model\"\n",
+      "replace": "\tkind:         #NonEmpty\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestSimulatorSchemaHoldsKindAndSource" }
+    },
+    {
+      "file": "internal/model/schema/electronics.cue",
+      "find": "\t\tunit?:  error(\"an external simulator (source: external) has no unit: name its tool, config and covers\")\n",
+      "replace": "\t\tunit?:  #NonEmpty\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestSimulatorSchemaHoldsKindAndSource" }
+    }
+  ]
+}

@@ -716,6 +716,24 @@ package 'engineering-model-go' {
     attribute 'ADR-EMG-328';
 
     @EngineeringElement {
+        sourceId = "ADR-EMG-329";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-329';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-330";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-330';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-331";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-331';
+
+    @EngineeringElement {
         sourceId = "AV-COMPOSED-MODEL-CONTENT";
         conceptKind = "engineering_extension";
     }
@@ -2424,6 +2442,12 @@ package 'engineering-model-go' {
     attribute 'DEC-HEALTH-BASELINE';
 
     @EngineeringElement {
+        sourceId = "DEC-HEALTH-BOARD-SIMULATORS-2026-12-11";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'DEC-HEALTH-BOARD-SIMULATORS-2026-12-11';
+
+    @EngineeringElement {
         sourceId = "DEC-HEALTH-ELECTRONICS-2026-12-11";
         conceptKind = "engineering_extension";
     }
@@ -2854,34 +2878,22 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-03BAB443B37D14EB";
+        sourceId = "EVIDENCE-05308A1EFEE59724";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-03BAB443B37D14EB';
+    attribute 'EVIDENCE-05308A1EFEE59724';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-03FD7F00A36FCC6B";
+        sourceId = "EVIDENCE-05E7956BB86C271C";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-03FD7F00A36FCC6B';
+    attribute 'EVIDENCE-05E7956BB86C271C';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-06436A1CAF25CC96";
+        sourceId = "EVIDENCE-07AB7ECFAB6ABCE2";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-06436A1CAF25CC96';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-0D7E89AECC127F1D";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-0D7E89AECC127F1D';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-0FB1B26A655584E1";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-0FB1B26A655584E1';
+    attribute 'EVIDENCE-07AB7ECFAB6ABCE2';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-139EC30ED19D5D0E";
@@ -2890,16 +2902,40 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-139EC30ED19D5D0E';
 
     @EngineeringElement {
+        sourceId = "EVIDENCE-13A68FEB9AB3AE11";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-13A68FEB9AB3AE11';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-1A8850C7C0E33443";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-1A8850C7C0E33443';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-1B4720B201080E01";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-1B4720B201080E01';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-1D4AB33214113E51";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-1D4AB33214113E51';
+
+    @EngineeringElement {
         sourceId = "EVIDENCE-1F759AEA9CF11C3A";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-1F759AEA9CF11C3A';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-21F9B29293FC5936";
+        sourceId = "EVIDENCE-22239FCDACF028DD";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-21F9B29293FC5936';
+    attribute 'EVIDENCE-22239FCDACF028DD';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-286F658488FA7287";
@@ -2908,22 +2944,10 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-286F658488FA7287';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-41C0799016B59440";
+        sourceId = "EVIDENCE-341260C91B909373";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-41C0799016B59440';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-439CBEC158F72FD2";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-439CBEC158F72FD2';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-49E1633B2F2A91EC";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-49E1633B2F2A91EC';
+    attribute 'EVIDENCE-341260C91B909373';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-50D15D4C9AB1DB2D";
@@ -2944,28 +2968,16 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-58EEECF96B10E619';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-59BCC63C02D70B42";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-59BCC63C02D70B42';
-
-    @EngineeringElement {
         sourceId = "EVIDENCE-6928AC0C3411FE08";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-6928AC0C3411FE08';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-6B573C16F38CBF03";
+        sourceId = "EVIDENCE-6AADF1C76B18ACE6";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-6B573C16F38CBF03';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-6CAD034EC4DF7D0E";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-6CAD034EC4DF7D0E';
+    attribute 'EVIDENCE-6AADF1C76B18ACE6';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-73A27A3950E0B1C9";
@@ -2974,22 +2986,28 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-73A27A3950E0B1C9';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-808E4EB46A1E3039";
+        sourceId = "EVIDENCE-7C8FB0A0E9264B6E";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-808E4EB46A1E3039';
+    attribute 'EVIDENCE-7C8FB0A0E9264B6E';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-86BC9DCBEB0AA261";
+        sourceId = "EVIDENCE-80BB88E9D4F7E370";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-86BC9DCBEB0AA261';
+    attribute 'EVIDENCE-80BB88E9D4F7E370';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-89B885FF15A3052A";
+        sourceId = "EVIDENCE-84D6FAB018273095";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-89B885FF15A3052A';
+    attribute 'EVIDENCE-84D6FAB018273095';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-892AA68A8070EE3C";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-892AA68A8070EE3C';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-8FC1E2B2F00D4C98";
@@ -2998,52 +3016,52 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-8FC1E2B2F00D4C98';
 
     @EngineeringElement {
+        sourceId = "EVIDENCE-90CD3A7348EFD811";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-90CD3A7348EFD811';
+
+    @EngineeringElement {
         sourceId = "EVIDENCE-95186CA263D4A74D";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-95186CA263D4A74D';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-B1C3718AFEB34BC2";
+        sourceId = "EVIDENCE-994E54B15431D776";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-B1C3718AFEB34BC2';
+    attribute 'EVIDENCE-994E54B15431D776';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-B1E64EEFD3B2BB62";
+        sourceId = "EVIDENCE-A0B864BE2E73A527";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-B1E64EEFD3B2BB62';
+    attribute 'EVIDENCE-A0B864BE2E73A527';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-B6467AD854862427";
+        sourceId = "EVIDENCE-A7D42635C39B7C38";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-B6467AD854862427';
+    attribute 'EVIDENCE-A7D42635C39B7C38';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-B80A84173B2BF442";
+        sourceId = "EVIDENCE-AA0180920FB16DF5";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-B80A84173B2BF442';
+    attribute 'EVIDENCE-AA0180920FB16DF5';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-BAAEE503F784CAA6";
+        sourceId = "EVIDENCE-AB40CE0105705E0C";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-BAAEE503F784CAA6';
+    attribute 'EVIDENCE-AB40CE0105705E0C';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-C7E01CA042D2C59E";
+        sourceId = "EVIDENCE-C0E88B6C37AFA350";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-C7E01CA042D2C59E';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-C957A72FF6A11FF4";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-C957A72FF6A11FF4';
+    attribute 'EVIDENCE-C0E88B6C37AFA350';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-D1A0C0EF613B1206";
@@ -3058,22 +3076,34 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-D5906DEC190EAB1E';
 
     @EngineeringElement {
+        sourceId = "EVIDENCE-E152E024A0063E74";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-E152E024A0063E74';
+
+    @EngineeringElement {
         sourceId = "EVIDENCE-E4E9DF285AEBDD56";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-E4E9DF285AEBDD56';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-E731AEF77688F52B";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-E731AEF77688F52B';
-
-    @EngineeringElement {
         sourceId = "EVIDENCE-EF5710F27BBD8EC7";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-EF5710F27BBD8EC7';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-F7FA504FD46C49E6";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-F7FA504FD46C49E6';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-FD7996398C323295";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-FD7996398C323295';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-FEACEF702B8F0028";
@@ -4295,6 +4325,12 @@ package 'engineering-model-go' {
         conceptKind = "engineering_extension";
     }
     attribute 'POAM-HUMAN-REVIEW-AI-DECIDES-2026-12-11';
+
+    @EngineeringElement {
+        sourceId = "POAM-HUMAN-REVIEW-BOARD-SIMULATORS-2026-12-11";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'POAM-HUMAN-REVIEW-BOARD-SIMULATORS-2026-12-11';
 
     @EngineeringElement {
         sourceId = "POAM-HUMAN-REVIEW-ELECTRONICS-2026-12-11";
@@ -7324,6 +7360,51 @@ package 'engineering-model-go' {
     requirement def 'REQ-EMG-338' {
         attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall write the constants of the hardware interfaces in C, Go, TypeScript, Python and SystemVerilog and the rules of each board with a rules path, read the trace markers of each, and report each such file that differs from them.";
         attribute 'notes' : 'String' = "ADR-EMG-328. engkicad c, go, ts, py and sv write electronics.generate.c (a C99 and C++ header with an include guard), .go (consts and a Pin struct), .ts (as const objects), .py (Final constants and a frozen dataclass) and .sv (a package of localparams per interface). engkicad rules also writes electronics.boards[i].rules. The code scanner reads the markers of a Rust module, a grouped Go var block, an exported TypeScript const and a SystemVerilog package.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-339";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-339' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall load the simulators of each board with their level, source, unit, tool, configuration file and covered parts, reject a simulator whose kind, source or source fields do not hold, and report a simulator whose board or unit names no board or functional unit.";
+        attribute 'notes' : 'String' = "ADR-EMG-329, ADR-EMG-331. electronics.simulators[] (SIM-*): board, kind firmware_emulator or host_model, source project (unit required; no tool, no covers) or external (tool with name, version and digest, and config required; no unit), covers, command. The CUE schema rejects the rest; an unknown board or unit is electronics.reference_unknown. A part may say firmwareVisible.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-340";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-340' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall read the ENGMODEL-SIMULATES markers of the source files with the owner unit of each file, and report a marker that names an unknown board or part or that lies outside the in-project simulators of its board, and an in-project simulator whose unit carries no marker of its board.";
+        attribute 'notes' : 'String' = "ADR-EMG-331. // ENGMODEL-SIMULATES: <BRD-ID>: <part>, <part> on any comment line of a source file; a part is a reference designator of a symbol of the board or a PART-* record with a symbol on it. electronics.simulator_marker_unknown (an error at every tier; also an unknown covers entry of an external simulator) and electronics.simulator_unit_missing (tier row DDWEE). engkicad check reads the markers of the code under the model folder.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-341";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-341' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall report each board without a simulator and each board part the firmware sees that no simulator of the board covers, deferred at poc and prototype, a warning at mvp and an error from product.";
+        attribute 'notes' : 'String' = "ADR-EMG-330, ADR-EMG-331. electronics.simulator_missing and electronics.simulator_part_uncovered, tier row DDWEE (a warning without a tier). The firmware sees a fitted IC (U, IC) that is no rail regulator and whose EM_IF names a hardware interface, whose part has an I2C address or that shares a signal net with another such IC; firmwareVisible on the part overrides it. Passives, connectors and power parts need no simulator.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-342";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-342' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall report an external simulator whose tool has no exact version or a malformed digest, and a simulator whose configuration file is not a readable file inside the model folder.";
+        attribute 'notes' : 'String' = "ADR-EMG-331. electronics.simulator_external_unpinned (tier row WWWEE): tool.version must be an exact release (latest, ranges and wildcards are not), tool.digest when set sha256:<64 hex> or sha512:<128 hex>. electronics.simulator_config_missing (tier row DDWEE): config missing, outside the model folder, a symlink or larger than 8 MiB.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-343";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-343' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall show each board simulator in the trace matrix with the board parts it covers and the markers or configuration file that record them.";
+        attribute 'notes' : 'String' = "ADR-EMG-331. The code index has one item of kind simulator per marker and per external simulator (its config file), linking the simulator, the board and the PART records it covers. The trace matrix has simulators: one row per simulator with board, kind, source, unit, tool@version, config, covers, parts, code and status covering or none.";
     }
 
     @EngineeringElement {
