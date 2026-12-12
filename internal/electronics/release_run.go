@@ -7,8 +7,8 @@ package electronics
 // of every file of the package and of every source. The package is made in
 // a staging folder next to the release folder and swapped in only when it is
 // complete, so a failed run leaves the previous package as it was and can be
-// rerun. The swap removes only the files the previous engkicad-release/1
-// manifest of the same board lists, so a release never deletes a file it did
+// rerun. The swap removes only the files the previous manifest (format
+// engkicad-release/1 or /2) of the same board lists, so a release never deletes a file it did
 // not write. The model folder and a folder that holds a source of the board
 // are never a release folder.
 
@@ -73,6 +73,7 @@ type releaser struct {
 	out   string
 	stage string
 	scan  BoardScan
+	parts map[string]bool
 }
 
 // abs is the absolute path of a model-relative path.
@@ -273,8 +274,8 @@ func previousPackage(abs, out, board string) (*Manifest, error) {
 	if err != nil {
 		return nil, fmt.Errorf("%s: the previous package is unreadable, so nothing is removed: %w", out, err)
 	}
-	if m.Format != ManifestFormat || m.Board != board {
-		return nil, fmt.Errorf("%s holds a package of format %q for board %q, not %q for %q; release into an empty folder", out, m.Format, m.Board, ManifestFormat, board)
+	if !KnownManifestFormat(m.Format) || m.Board != board {
+		return nil, fmt.Errorf("%s holds a package of format %q for board %q, not %q or %q for %q; release into an empty folder", out, m.Format, m.Board, ManifestFormat, ManifestFormatV1, board)
 	}
 	return m, nil
 }
@@ -403,11 +404,27 @@ func (r *releaser) writeNormalBOM(variant string) error {
 	if err != nil {
 		return err
 	}
+	r.addParts(rows)
 	n := NormalizeBOM(r.scan.Board, BOMInput{Variant: variant, Rows: rows, Parts: r.req.Bundle.Electronics.Electronics.Parts})
 	if err := writeFile(r.root, path.Join(dir, "bom.json"), n.JSON()); err != nil {
 		return err
 	}
 	return writeFile(r.root, path.Join(dir, "bom.csv"), n.CSV())
+}
+
+// addParts records the parts the BOM rows name, whose model data the
+// normalized BOM takes, for the model records of the manifest.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func (r *releaser) addParts(rows []kicad.BOMRow) {
+	if r.parts == nil {
+		r.parts = map[string]bool{}
+	}
+	for _, row := range rows {
+		if id := strings.TrimSpace(row.Part); id != "" {
+			r.parts[id] = true
+		}
+	}
 }
 
 // contains reports whether a list holds a value.
@@ -439,7 +456,8 @@ func writeFile(root, rel string, data []byte) error {
 	return r.WriteFile(filepath.FromSlash(rel), data, 0o644)
 }
 
-// manifest hashes the files of the package and the sources.
+// manifest hashes the files of the package, the sources and the model
+// records.
 // TRLC-LINKS: REQ-EMG-330
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
 func (r *releaser) manifest() (*Manifest, error) {
@@ -454,6 +472,7 @@ func (r *releaser) manifest() (*Manifest, error) {
 		return nil, err
 	}
 	m.Files = files
+	m.Model = modelRecords(r.req.Bundle.Electronics.Electronics, b, r.parts)
 	m.Sources, err = hashSources(r.root, ReleaseSources(r.scan))
 	return m, err
 }

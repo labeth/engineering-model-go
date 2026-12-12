@@ -1437,8 +1437,11 @@ per tier is in [docs/reference.md](docs/reference.md).
    - the ERC and DRC reports.
 
    It writes the normalized BOMs and `manifest.json` (format
-   `engkicad-release/1`). The manifest holds the sha256 of every output
-   and source, the KiCad version and the commit. The package is made in a
+   `engkicad-release/2`). The manifest holds the sha256 of every output
+   and source, of each variant of the board and of each part its BOM
+   lines name, the KiCad version and the commit. A package of format
+   `engkicad-release/1`, without the part and variant hashes, is still
+   read. The package is made in a
    staging folder and swapped in when it is complete, so a failed run
    leaves the previous package and can be rerun. The swap removes only the
    files that the previous manifest of the same board lists. The command
@@ -1448,8 +1451,8 @@ per tier is in [docs/reference.md](docs/reference.md).
 3. Record `release: {status: released, dir: release/A}` on the board and
    add a `release` verification. From then on the checks hold the package
    to the manifest: a missing output or variant is `release_incomplete`,
-   a changed output or source is `release_stale`, and a failing ERC, DRC or
-   other verification is `release_unclean`.
+   a changed output, source, variant or part is `release_stale`, and a
+   failing ERC, DRC or other verification is `release_unclean`.
 
 #### Board simulators
 

@@ -57,7 +57,7 @@ func parseBoardFlags(name string, args []string, s streams) (boardFlags, bool) {
 
 // runBOM runs engkicad bom.
 // TRLC-LINKS: REQ-EMG-327
-// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, IF-CLI-ENGKICAD
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, IF-CLI-ENGKICAD, FLOW-ELECTRONICS-OUTPUTS
 func runBOM(args []string, s streams) int {
 	f, ok := parseBoardFlags("bom", args, s)
 	if !ok {
@@ -141,7 +141,7 @@ func orDir(dir, fallback string) string {
 
 // runRelease runs engkicad release.
 // TRLC-LINKS: REQ-EMG-330
-// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, IF-CLI-ENGKICAD
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, IF-CLI-ENGKICAD, FLOW-ELECTRONICS-OUTPUTS
 func runRelease(args []string, s streams) int {
 	f, ok := parseBoardFlags("release", args, s)
 	if !ok {

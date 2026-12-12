@@ -3136,6 +3136,12 @@ package 'engineering-model-go' {
     event occurrence 'EVT-ELECTRONICS-CHECK-REQUESTED' : EngineeringEvent;
 
     @EngineeringElement {
+        sourceId = "EVT-ELECTRONICS-OUTPUT-REQUESTED";
+        conceptKind = "event_definition";
+    }
+    event occurrence 'EVT-ELECTRONICS-OUTPUT-REQUESTED' : EngineeringEvent;
+
+    @EngineeringElement {
         sourceId = "EVT-EXAMPLE-VALIDATION-REQUESTED";
         conceptKind = "event_definition";
     }
@@ -3435,6 +3441,15 @@ package 'engineering-model-go' {
         inout item 'item_DO_ARCHITECTURE_MODEL' : 'DO-ARCHITECTURE-MODEL';
         inout item 'item_DO_KICAD_DESIGN' : 'DO-KICAD-DESIGN';
         inout item 'item_DO_MODEL_DIAGNOSTICS' : 'DO-MODEL-DIAGNOSTICS';
+    }
+
+    @EngineeringElement {
+        sourceId = "FLOW-ELECTRONICS-OUTPUTS";
+        conceptKind = "action_definition";
+    }
+    action def 'FLOW-ELECTRONICS-OUTPUTS' {
+        inout item 'item_DO_ARCHITECTURE_MODEL' : 'DO-ARCHITECTURE-MODEL';
+        inout item 'item_DO_KICAD_DESIGN' : 'DO-KICAD-DESIGN';
     }
 
     @EngineeringElement {
@@ -7259,7 +7274,7 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-327' {
-        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall read the kicad-cli BOM export of each variant of a board and report each fitted reference without an MPN or a manufacturer and each MPN with several values or footprints, and write the normalized BOM of each variant.";
+        attribute 'text' : 'String' = "When electronics output is requested, the engineering model go shall read the kicad-cli BOM export of each variant of a board and report each fitted reference without an MPN or a manufacturer and each MPN with several values or footprints, and write the normalized BOM of each variant.";
         attribute 'notes' : 'String' = "ADR-EMG-325. board.bom is a path with {variant}; kicad.ReadBOM takes the columns by header and expands reference ranges. electronics.bom_incomplete and bom_inconsistent (tier row WWWEE). engkicad bom writes engkicad-bom/1 JSON and CSV per variant, sorted and without time stamps.";
     }
 
@@ -7277,7 +7292,7 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-329' {
-        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall check the design package of each released board against its manifest and report a missing output, a file or source that differs from its hash, a revision that is not the board's and ERC or DRC that did not pass.";
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall check the design package of each released board against its manifest and report a missing output, a file, source, variant or part that differs from its hash, a revision that is not the board's and ERC or DRC that did not pass.";
         attribute 'notes' : 'String' = "ADR-EMG-324. A board has revision and release (status draft or released, dir, outputs). electronics.revision_mismatch (schematic, board file, manifest), release_incomplete, release_stale (source hashes stand for file times, which git does not keep), release_unclean. A verification of kind release passes when the package checks find no error.";
     }
 
@@ -7286,8 +7301,8 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-330' {
-        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall run the kicad-cli exports of a board into its release folder and write a manifest with the sha256 of every file and source, the KiCad version, the revision, the commit and the model elements.";
-        attribute 'notes' : 'String' = "ADR-EMG-324. engkicad release runs kicad-cli with no shell in the model folder (--kicad-cli names a wrapper): schematic PDF, Gerbers, drill, positions and BOM per variant, STEP, fab and assembly drawings, ERC and DRC reports, the normalized BOMs and manifest.json (engkicad-release/1). It empties only a folder that holds a previous package.";
+        attribute 'text' : 'String' = "When electronics output is requested, the engineering model go shall run the kicad-cli exports of a board into its release folder and write a manifest with the sha256 of every file and source, of each variant of the board and of each part its BOM lines name, the KiCad version, the revision, the commit and the model elements.";
+        attribute 'notes' : 'String' = "ADR-EMG-324. engkicad release runs kicad-cli with no shell in the model folder (--kicad-cli names a wrapper): schematic PDF, Gerbers, drill, positions and BOM per variant, STEP, fab and assembly drawings, ERC and DRC reports, the normalized BOMs and manifest.json (engkicad-release/2, which adds the sha256 of each variant and of each part the BOM lines name; a rerun still reads engkicad-release/1). The package is made in a staging folder next to the release folder and swapped in only when it is complete, so a failed run leaves the previous package; the swap removes only the files that the previous manifest of the same board lists. The model folder, a folder that holds a source of the board, a folder with files but no manifest, a manifest of another format or board and a file the manifest does not list are refused, and then nothing is removed.";
     }
 
     @EngineeringElement {
@@ -7358,7 +7373,7 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-338' {
-        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall write the constants of the hardware interfaces in C, Go, TypeScript, Python and SystemVerilog and the rules of each board with a rules path, read the trace markers of each, and report each such file that differs from them.";
+        attribute 'text' : 'String' = "When electronics output is requested, the engineering model go shall write the constants of the hardware interfaces in C, Go, TypeScript, Python and SystemVerilog and the rules of each board with a rules path, read the trace markers of each, and report each such file that differs from them.";
         attribute 'notes' : 'String' = "ADR-EMG-328. engkicad c, go, ts, py and sv write electronics.generate.c (a C99 and C++ header with an include guard), .go (consts and a Pin struct), .ts (as const objects), .py (Final constants and a frozen dataclass) and .sv (a package of localparams per interface). engkicad rules also writes electronics.boards[i].rules. The code scanner reads the markers of a Rust module, a grouped Go var block, an exported TypeScript const and a SystemVerilog package.";
     }
 
@@ -8817,6 +8832,15 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
+        sourceId = "read-electronics-sources";
+        conceptKind = "action_usage";
+    }
+    action 'read-electronics-sources' : EngineeringAction {
+        in item 'input_DO_ARCHITECTURE_MODEL' : 'DO-ARCHITECTURE-MODEL';
+        out item 'output_DO_KICAD_DESIGN' : 'DO-KICAD-DESIGN';
+    }
+
+    @EngineeringElement {
         sourceId = "read-kicad-design";
         conceptKind = "action_usage";
     }
@@ -9142,6 +9166,16 @@ package 'engineering-model-go' {
     }
     action 'validate-trlc-requirements' : EngineeringAction {
         inout item 'item_DO_TRLC_REQUIREMENTS' : 'DO-TRLC-REQUIREMENTS';
+    }
+
+    @EngineeringElement {
+        sourceId = "write-electronics-outputs";
+        conceptKind = "action_usage";
+    }
+    action 'write-electronics-outputs' : EngineeringAction {
+        in item 'input_DO_ARCHITECTURE_MODEL' : 'DO-ARCHITECTURE-MODEL';
+        in item 'input_DO_KICAD_DESIGN' : 'DO-KICAD-DESIGN';
+        out item 'output_DO_KICAD_DESIGN' : 'DO-KICAD-DESIGN';
     }
 
     @EngineeringElement {
@@ -10015,6 +10049,13 @@ package 'engineering-model-go' {
     dependency 'REL-4F88E063D8AB0F45' from 'FU-CLI-ORCHESTRATION' to 'IF-GO-TOOLCHAIN-CLI';
 
     @EngineeringRelationship {
+        sourceId = "REL-4F93B63161DC218D";
+        conceptKind = "dependency";
+        relationshipKind = "flow_ref";
+    }
+    dependency 'REL-4F93B63161DC218D' from 'read-electronics-sources' to 'FU-ELECTRONICS-CHECKS';
+
+    @EngineeringRelationship {
         sourceId = "REL-4FF77277CA72D599";
         conceptKind = "engineering_extension";
         relationshipKind = "bounded_by";
@@ -10612,6 +10653,17 @@ package 'engineering-model-go' {
     dependency 'REL-8BB29CF5893C4459' from 'read-contract-items' to 'FU-ALLOCATION-TRACE';
 
     @EngineeringRelationship {
+        sourceId = "REL-8C8513BC76126981";
+        conceptKind = "transfer";
+        relationshipKind = "flow_transfer";
+    }
+    part def 'REL-8C8513BC76126981-context' {
+        part 'ACT-IMPLEMENTATION-ENGINEER' : EngineeringPart { port pOut : EngineeringPort; }
+        part 'FU-ELECTRONICS-CHECKS' : EngineeringPart { port pIn : EngineeringPort; }
+        flow 'REL-8C8513BC76126981' from 'ACT-IMPLEMENTATION-ENGINEER'.pOut to 'FU-ELECTRONICS-CHECKS'.pIn;
+    }
+
+    @EngineeringRelationship {
         sourceId = "REL-8DBF533D769DA3FA";
         conceptKind = "verification";
         relationshipKind = "verifies";
@@ -10819,6 +10871,13 @@ package 'engineering-model-go' {
         part 'FU-CODEMAP-INFERENCE' : EngineeringPart { port pIn : EngineeringPort; }
         flow 'REL-A11FA4E75029CB7E' from 'ACT-IMPLEMENTATION-ENGINEER'.pOut to 'FU-CODEMAP-INFERENCE'.pIn;
     }
+
+    @EngineeringRelationship {
+        sourceId = "REL-A156C2B53E7268A6";
+        conceptKind = "succession";
+        relationshipKind = "flow_next";
+    }
+    succession 'REL-A156C2B53E7268A6' first 'read-electronics-sources' then 'write-electronics-outputs';
 
     @EngineeringRelationship {
         sourceId = "REL-A1D6C65D0413236F";
@@ -11491,6 +11550,13 @@ package 'engineering-model-go' {
         relationshipKind = "bounded_by";
     }
     dependency 'REL-FB6988A6DDD6C7A0' from 'FU-SYSML-EXPORTER' to 'TB-EXTERNAL-VALIDATION-TOOLS';
+
+    @EngineeringRelationship {
+        sourceId = "REL-FD48660AB2790FD5";
+        conceptKind = "dependency";
+        relationshipKind = "flow_ref";
+    }
+    dependency 'REL-FD48660AB2790FD5' from 'write-electronics-outputs' to 'FU-ELECTRONICS-CHECKS';
 
     @EngineeringRelationship {
         sourceId = "REL-FDD9CBB42412115B";

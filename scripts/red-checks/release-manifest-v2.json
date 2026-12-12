@@ -1,0 +1,74 @@
+[
+ {
+  "file": "internal/electronics/release_run.go",
+  "find": "\tm.Model = modelRecords(r.req.Bundle.Electronics.Electronics, b, r.parts)\n",
+  "replace": "",
+  "req": [
+   "REQ-EMG-330"
+  ]
+ },
+ {
+  "file": "internal/electronics/release.go",
+  "find": "const ManifestFormat = \"engkicad-release/2\"",
+  "replace": "const ManifestFormat = \"engkicad-release/1\"",
+  "req": [
+   "REQ-EMG-330"
+  ]
+ },
+ {
+  "file": "internal/electronics/release_run.go",
+  "find": "\tr.addParts(rows)\n",
+  "replace": "",
+  "req": [
+   "REQ-EMG-330"
+  ]
+ },
+ {
+  "file": "internal/electronics/release.go",
+  "find": "\tc.checkModelRecords(at, m)\n",
+  "replace": "",
+  "req": [
+   "REQ-EMG-329"
+  ]
+ },
+ {
+  "file": "internal/electronics/release_model.go",
+  "find": "\tcase sum != r.SHA256:\n",
+  "replace": "\tcase sum != r.SHA256 && sum == \"\":\n",
+  "req": [
+   "REQ-EMG-329"
+  ]
+ },
+ {
+  "file": "internal/electronics/release_model.go",
+  "find": "\tcase !ok:\n",
+  "replace": "\tcase false && !ok:\n",
+  "req": [
+   "REQ-EMG-329"
+  ]
+ },
+ {
+  "file": "internal/electronics/release_model.go",
+  "find": "\t\tif !recorded[RecordVariant+\"|\"+v.Name] {\n",
+  "replace": "\t\tif false {\n",
+  "req": [
+   "REQ-EMG-329"
+  ]
+ },
+ {
+  "file": "internal/electronics/release_model.go",
+  "find": "\treturn format == ManifestFormat || format == ManifestFormatV1\n",
+  "replace": "\treturn format == ManifestFormat\n",
+  "req": [
+   "REQ-EMG-329"
+  ]
+ },
+ {
+  "file": "internal/electronics/release_model.go",
+  "find": "\tif m.Format != ManifestFormat {\n\t\treturn\n\t}\n",
+  "replace": "",
+  "req": [
+   "REQ-EMG-329"
+  ]
+ }
+]

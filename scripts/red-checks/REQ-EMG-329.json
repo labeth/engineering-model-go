@@ -21,6 +21,48 @@
       "replace": "_ = fmt.Sprint(CodeReleaseUnclean,",
       "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/validate", "./cmd/engkicad", "-run", "TestBoard|TestFootprint|TestDRC|TestProject|TestBOM|TestNormalized|TestNetlist|TestSimulation|TestConstraint|TestRelease|TestPower|TestPartLifecycle|TestElectronics|TestPartsAre|TestRun"],
       "expected": { "verdict": "RED", "assertion": "TestReleaseCheckFindings" }
+    },
+    {
+      "file": "internal/electronics/release.go",
+      "find": "\tc.checkModelRecords(at, m)\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease"],
+      "expected": { "verdict": "RED", "assertion": "TestReleaseManifestHashesTheModelRecords" }
+    },
+    {
+      "file": "internal/electronics/release_model.go",
+      "find": "\tcase !ok:\n",
+      "replace": "\tcase false && !ok:\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease"],
+      "expected": { "verdict": "RED", "assertion": "TestReleaseRecordsOfARemovedPartAndANewVariant" }
+    },
+    {
+      "file": "internal/electronics/release_model.go",
+      "find": "\t\tif !recorded[RecordVariant+\"|\"+v.Name] {\n",
+      "replace": "\t\tif false {\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease"],
+      "expected": { "verdict": "RED", "assertion": "TestReleaseRecordsOfARemovedPartAndANewVariant" }
+    },
+    {
+      "file": "internal/electronics/release_model.go",
+      "find": "\treturn format == ManifestFormat || format == ManifestFormatV1\n",
+      "replace": "\treturn format == ManifestFormat\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease"],
+      "expected": { "verdict": "RED", "assertion": "TestReleaseManifestFormatOneIsStillRead" }
+    },
+    {
+      "file": "internal/electronics/release_model.go",
+      "find": "\tif m.Format != ManifestFormat {\n\t\treturn\n\t}\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease"],
+      "expected": { "verdict": "RED", "assertion": "TestReleaseManifestFormatOneIsStillRead" }
+    },
+    {
+      "file": "internal/electronics/release_model.go",
+      "find": "\tcase sum != r.SHA256:\n",
+      "replace": "\tcase sum != r.SHA256 && sum == \"\":\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease"],
+      "expected": { "verdict": "RED", "assertion": "TestReleaseManifestHashesTheModelRecords" }
     }
   ]
 }

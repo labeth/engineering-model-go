@@ -794,6 +794,10 @@ behavior:
     name: Electronics Check Requested
     description: A caller asked engkicad to check the KiCad design of a model against its electronics document (engkicad check) or to write or check the generated rules and Rust constants (engkicad rules, engkicad rust).
     requirements: [REQ-EMG-311, REQ-EMG-319, REQ-EMG-321]
+  - id: EVT-ELECTRONICS-OUTPUT-REQUESTED
+    name: Electronics Output Requested
+    description: A caller asked engkicad to write the normalized BOM of each variant of a board (engkicad bom), the design package of a board (engkicad release) or the generated hardware contract (engkicad c, go, ts, py and sv).
+    requirements: [REQ-EMG-327, REQ-EMG-330, REQ-EMG-338]
   - id: EVT-HEALTH-SCAN-REQUESTED
     name: Health Scan Requested
     description: A caller asked enghealth to scan the source files of a model and report the findings and the score of each file (enghealth scan).
@@ -1819,6 +1823,45 @@ behavior:
       - DO-KICAD-DESIGN
       dataOut:
       - DO-MODEL-DIAGNOSTICS
+  - id: FLOW-ELECTRONICS-OUTPUTS
+    title: Electronics Outputs Written From the Electronics Document
+    kind: data
+    frequency: on-demand
+    sourceRef: ACT-IMPLEMENTATION-ENGINEER
+    destinationRef: FU-ELECTRONICS-CHECKS
+    protocol: cli
+    channel: local-shell
+    dataRefs:
+    - DO-ARCHITECTURE-MODEL
+    - DO-KICAD-DESIGN
+    description: engkicad bom writes the normalized BOM of each variant, engkicad release runs kicad-cli into the release folder of a board and writes its manifest, and engkicad c, go, ts, py and sv write the generated hardware contract (ADR-EMG-324, ADR-EMG-325, ADR-EMG-328).
+    entry:
+    - read-electronics-sources
+    exits:
+    - write-electronics-outputs
+    steps:
+    - id: read-electronics-sources
+      kind: system_action
+      ref: FU-ELECTRONICS-CHECKS
+      sourceRef: EVT-ELECTRONICS-OUTPUT-REQUESTED
+      interfaceRef: IF-CLI-ENGKICAD
+      action: Read the electronics document and the KiCad sources and exports of the board, inside the model folder and within the limits.
+      dataIn:
+      - DO-ARCHITECTURE-MODEL
+      dataOut:
+      - DO-KICAD-DESIGN
+      next:
+      - write-electronics-outputs
+    - id: write-electronics-outputs
+      kind: system_action
+      ref: FU-ELECTRONICS-CHECKS
+      interfaceRef: IF-CLI-ENGKICAD
+      action: Write the normalized BOMs, the release package with its manifest or the generated hardware contract inside the model folder, or report each file that differs from them when asked to check.
+      dataIn:
+      - DO-ARCHITECTURE-MODEL
+      - DO-KICAD-DESIGN
+      dataOut:
+      - DO-KICAD-DESIGN
   - id: FLOW-ENGINE-INTEGRATIONS
     title: Engine Units and External Tools Exchange Data
     kind: data
