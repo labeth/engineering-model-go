@@ -79,13 +79,12 @@ type RuleRollout struct {
 // in or enforced from the start. The maturity of each rule in each release is
 // in CHANGELOG.md.
 var engineRollouts = []RuleRollout{
-	// The prefix registry of the strategy documents (ADR-EMG-293): a model
-	// that already uses a registry prefix in another document got a warning in
-	// v0.17, so it could rename. The code is neither core nor non-deferrable,
-	// so v0.18 promotes it to enforce-new: an error unless a located POA&M
-	// defers entry defers a finding that existed before.
-	{Code: "model.prefix_reserved", Maturity: MaturityEnforceNew, Since: "v0.18",
-		Note: "an ID whose prefix the strategy prefix registry gives to another document, or reserves (ADR-EMG-293); a warning in v0.17, enforce-new since v0.18: an error at every tier unless a located POA&M defers entry defers it"},
+	// No engine rule is below enforce in v0.19. model.prefix_reserved (the
+	// prefix registry of the strategy documents, ADR-EMG-293), a warning in
+	// v0.17 and at enforce-new in v0.18, is enforced since v0.19 and listed
+	// in testdata/enforced-codes.txt. The electronics rules (ADR-EMG-310 to
+	// ADR-EMG-331) fire only on a model with the electronics document, so
+	// they are opt-in codes and have no row.
 }
 
 // RuleRollouts returns the engine rollout table, sorted by code.

@@ -211,7 +211,7 @@ func TestAuthoringRulesListTheRollouts(t *testing.T) {
 	for _, r := range AuthoringRules().RuleRollouts {
 		codes = append(codes, r.Code+"="+string(r.Maturity))
 	}
-	if got := strings.Join(codes, ","); got != "model.prefix_reserved=enforce-new" {
+	if got := strings.Join(codes, ","); got != "" {
 		t.Fatalf("AuthoringRules().RuleRollouts = %s", got)
 	}
 }

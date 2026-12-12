@@ -6,6 +6,8 @@ semantic versioning.
 
 ## [Unreleased]
 
+## [0.19.0] — 2026-12-12: KiCad electronics designs and board simulators
+
 ### Added
 
 - **Board simulators (ADR-EMG-329 to ADR-EMG-331, REQ-EMG-339 to REQ-EMG-343).** The electronics document gains
@@ -69,6 +71,22 @@ semantic versioning.
   per hardware interface with its hardware, its software (code with `ENGMODEL-LINKS: HWIF-...`, Rust included) and a
   status, and `architecture.interface_one_sided` (tier row W W W E E) for an interface that only one side implements.
   Models without the document produce the same outputs as before.
+
+### Changed
+
+- **Breaking: `model.prefix_reserved` is enforced (ADR-EMG-293, ADR-EMG-095).** At `warn` in v0.17 and at `enforce-new`
+  in v0.18, it left the rollout table and is listed in `testdata/enforced-codes.txt`, as the v0.18 notes planned. It is
+  an error at every tier without a tier row, so a POA&M `defers` entry no longer defers a finding of it: an entry
+  `{code: model.prefix_reserved, path: …}` that deferred one in v0.18 now defers nothing. Fix a finding by renaming the
+  ID with a prefix of its own kind (the prefix registry, `stableIdentifiers.registry` of the authoring contract, lists
+  the prefixes the strategy documents own or reserve). Findings no longer carry `maturity: enforce-new`, and the
+  rollout table (`ruleRollouts` of the authoring contract) is empty.
+- **The electronics rules need no rollout (ADR-EMG-095).** The new codes of ADR-EMG-310 to ADR-EMG-331 (`electronics.*`,
+  `architecture.interface_one_sided`, `architecture.interface_data_unlinked`, `architecture.interface_data_undeclared`,
+  `model.invalid_hardware_data_object` and `requirement.quantity_missing`) fire only on a model with
+  `documents.electronics`, on the hardware interface fields or on `kind: parametric`, which no earlier release had, so
+  they ship at the tier rows their decisions set and not at `warn`. A model without the electronics document gets the
+  results of v0.18, and its SystemVerilog files are not scanned.
 
 ## [0.18.0] — 2026-12-11: the AI decides option
 
