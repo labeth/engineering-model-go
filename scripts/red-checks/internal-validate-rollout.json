@@ -80,9 +80,9 @@
   ]
  },
  {
-  "file": "internal/validate/rollout.go",
-  "find": "{Code: \"model.prefix_reserved\", Maturity: MaturityEnforceNew, Since: \"v0.18\",",
-  "replace": "{Code: \"model.prefix_reserved_gone\", Maturity: MaturityEnforceNew, Since: \"v0.18\",",
+  "file": "internal/validate/testdata/enforced-codes.txt",
+  "find": "\nmodel.prefix_reserved\n",
+  "replace": "\nmodel.prefix_reserved_gone\n",
   "req": [
    "REQ-EMG-225"
   ]

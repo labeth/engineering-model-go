@@ -249,7 +249,7 @@ var ruleDocs = []RuleDoc{
 	{Code: "coherence.means_end", Variant: "", Severity: strategyWarning,
 		At:   "`strategy.goals[i].drives[j].to`, `strategy.objectives[i].drives[j].to`",
 		Rule: "a goal or objective that drives a record that is not broader on the means-end ladder (vision and mission, then goal, then objective), a reversed pair, or whose statement or title repeats its parent's, a tautology"},
-	{Code: "model.prefix_reserved", Variant: "", Severity: "error, every tier; a warning in v0.17, `enforce-new` since v0.18: a located POA&M defers entry defers a finding that existed before",
+	{Code: "model.prefix_reserved", Variant: "", Severity: "error, every tier; a warning in v0.17, `enforce-new` in v0.18, enforced since v0.19: no POA&M defers entry defers it",
 		At:   "`<document>[ID]`",
 		Rule: "an ID of any document with a prefix that the prefix registry of the strategy documents gives to the records of another document (`GOAL-` outside `documents.strategy`), or reserves for a planned kind (`NSET-`, `MIS-`, `CRD-`, `CMP-`, `CMO-`, `TEC-`, `OPP-`, `THEME-`, `PRIN-`, `POL-`, `INT-`, `WS-`); `LNK-` belongs to both `traceLinks` and `reqLinks`"},
 }

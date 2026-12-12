@@ -407,6 +407,7 @@ model.missing_threat_out_of_scope_reason
 model.missing_threat_out_of_scope_title
 model.missing_threat_scenario_title
 model.patch
+model.prefix_reserved
 model.referenced_element_local_uri
 model.referenced_element_missing_version
 model.requirement_links_missing

@@ -7026,7 +7026,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-296' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each stable ID whose prefix the prefix registry gives to another document or reserves.";
-        attribute 'notes' : 'String' = "ADR-EMG-293. The prefix registry (model.StrategyPrefixes, the authoring contract stableIdentifiers.registry) gives each strategy record kind its prefix and the documents that may define it, and reserves NSET-, MIS-, CRD-, CMP-, CMO-, TEC-, OPP-, THEME-, PRIN-, POL-, INT- and WS- for planned records. The prefixes of other documents (PH-, ROLE-, ASM-) are not taken: strategy phases are CPH-, assessments ASMT-. model.prefix_reserved can fire on an existing model, so it entered the rollout table at warn (v0.17); v0.18 promotes it to enforce-new (it is neither core nor non-deferrable), so a finding is an error unless a located POA&M defers entry defers it.";
+        attribute 'notes' : 'String' = "ADR-EMG-293. The prefix registry (model.StrategyPrefixes, the authoring contract stableIdentifiers.registry) gives each strategy record kind its prefix and the documents that may define it, and reserves NSET-, MIS-, CRD-, CMP-, CMO-, TEC-, OPP-, THEME-, PRIN-, POL-, INT- and WS- for planned records. The prefixes of other documents (PH-, ROLE-, ASM-) are not taken: strategy phases are CPH-, assessments ASMT-. model.prefix_reserved can fire on an existing model, so it entered the rollout table at warn (v0.17); v0.18 promoted it to enforce-new (it is neither core nor non-deferrable), and v0.19 enforces it: a finding is an error at every tier, which no POA&M defers entry defers.";
     }
 
     @EngineeringElement {

@@ -47623,7 +47623,7 @@ flowchart TB
   CODE_REQ_EMG_220_AUTHORING_RULES_GO["authoring_rules.go: 388"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_220_AUTHORING_RULES_GO
   REQC_REQ_EMG_220 -->|code trace| CODE_REQ_EMG_220_AUTHORING_RULES_GO
-  CODE_REQ_EMG_220_ROLLOUT_GO["rollout.go: 94, 103, 125, 158, 202"]:::code_element
+  CODE_REQ_EMG_220_ROLLOUT_GO["rollout.go: 93, 102, 124, 157, 201"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_220_ROLLOUT_GO
   REQC_REQ_EMG_220 -->|code trace| CODE_REQ_EMG_220_ROLLOUT_GO
   CODE_REQ_EMG_220_TIER_POLICY_GO["tier_policy.go: 495, 539, 564, 583"]:::code_element
@@ -47691,7 +47691,7 @@ flowchart TB
   CODE_REQ_EMG_221_LOCATION_GO["location.go: 42, 52, 67, 76, 95, 118, 137, 147, 160, 169, 180, 193, 212"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_221_LOCATION_GO
   REQC_REQ_EMG_221 -->|code trace| CODE_REQ_EMG_221_LOCATION_GO
-  CODE_REQ_EMG_221_ROLLOUT_GO["rollout.go: 125, 158, 176, 187, 202"]:::code_element
+  CODE_REQ_EMG_221_ROLLOUT_GO["rollout.go: 124, 157, 175, 186, 201"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_221_ROLLOUT_GO
   REQC_REQ_EMG_221 -->|code trace| CODE_REQ_EMG_221_ROLLOUT_GO
   CODE_REQ_EMG_221_TIER_POLICY_GO["tier_policy.go: 495, 539, 639"]:::code_element
@@ -49142,7 +49142,7 @@ flowchart TB
   REQC_REQ_EMG_249 -->|applies_to| FU_FU_VALIDATION_ENGINE
   RTC_FU_VALIDATION_ENGINE_RUNTIME["Validation Engine runtime (inferred)"]:::runtime_element
   FU_FU_VALIDATION_ENGINE -->|runtime evidence| RTC_FU_VALIDATION_ENGINE_RUNTIME
-  CODE_REQ_EMG_249_ROLLOUT_GO["rollout.go: 125, 146"]:::code_element
+  CODE_REQ_EMG_249_ROLLOUT_GO["rollout.go: 124, 145"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_249_ROLLOUT_GO
   REQC_REQ_EMG_249 -->|code trace| CODE_REQ_EMG_249_ROLLOUT_GO
   VERC_VER_INF_TEST_ROLLOUT_TEST_734E6D["VER-INF-TEST-ROLLOUT_TEST-734E6D (not-run)"]:::verification
@@ -51713,7 +51713,7 @@ flowchart TB
   VERC_VER_INF_TEST_REFS_PROBE_TEST_8748B8 --->|implemented_by| VERCODE_REQ_EMG_292_VER_INF_TEST_REFS_PROBE_TEST_8748B8_REFS_PROBE_TEST_GO
   VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C["VER-INF-TEST-STRATEGY_TEST-B7D50C (not-run)"]:::verification
   VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C -->|verifies| REQC_REQ_EMG_292
-  VERCODE_REQ_EMG_292_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO["strategy_test.go: 37, 110, 140, 155, 173, 191, 220"]:::code_element
+  VERCODE_REQ_EMG_292_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO["strategy_test.go: 37, 110, 140, 155, 173, 192, 221"]:::code_element
   VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C --->|implemented_by| VERCODE_REQ_EMG_292_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -51850,11 +51850,11 @@ flowchart TB
   REQC_REQ_EMG_294 -->|code trace| CODE_REQ_EMG_294_VALIDATE_STRATEGY_GO
   VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C["VER-INF-TEST-STRATEGY_TEST-B7D50C (not-run)"]:::verification
   VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C -->|verifies| REQC_REQ_EMG_294
-  VERCODE_REQ_EMG_294_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO["strategy_test.go: 37, 56, 99, 110, 134, 140, 143, 155, 160, 173, 191, 220, 221, 250"]:::code_element
+  VERCODE_REQ_EMG_294_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO["strategy_test.go: 37, 56, 99, 110, 134, 140, 143, 155, 160, 173, 192, 221, 250"]:::code_element
   VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C --->|implemented_by| VERCODE_REQ_EMG_294_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO
   VERC_VER_INF_TEST_STRATEGY_TEST_F245E8["VER-INF-TEST-STRATEGY_TEST-F245E8 (not-run)"]:::verification
   VERC_VER_INF_TEST_STRATEGY_TEST_F245E8 -->|verifies| REQC_REQ_EMG_294
-  VERCODE_REQ_EMG_294_VER_INF_TEST_STRATEGY_TEST_F245E8_STRATEGY_TEST_GO["strategy_test.go: 37, 56, 99, 110, 134, 140, 143, 155, 160, 173, 191, 220, 221, 250"]:::code_element
+  VERCODE_REQ_EMG_294_VER_INF_TEST_STRATEGY_TEST_F245E8_STRATEGY_TEST_GO["strategy_test.go: 37, 56, 99, 110, 134, 140, 143, 155, 160, 173, 192, 221, 250"]:::code_element
   VERC_VER_INF_TEST_STRATEGY_TEST_F245E8 --->|implemented_by| VERCODE_REQ_EMG_294_VER_INF_TEST_STRATEGY_TEST_F245E8_STRATEGY_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -51925,7 +51925,7 @@ flowchart TB
   VERC_VER_INF_TEST_COMPOSITION_STRATEGY_TEST_62B43E --->|implemented_by| VERCODE_REQ_EMG_295_VER_INF_TEST_COMPOSITION_STRATEGY_TEST_62B43E_COMPOSITION_STRATEGY_TEST_GO
   VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C["VER-INF-TEST-STRATEGY_TEST-B7D50C (not-run)"]:::verification
   VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C -->|verifies| REQC_REQ_EMG_295
-  VERCODE_REQ_EMG_295_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO["strategy_test.go: 37, 110, 140, 155, 173, 191, 220"]:::code_element
+  VERCODE_REQ_EMG_295_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO["strategy_test.go: 37, 110, 140, 155, 173, 192, 221"]:::code_element
   VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C --->|implemented_by| VERCODE_REQ_EMG_295_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -51955,7 +51955,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report each stable ID whose prefix the prefix registry gives to another document or reserves.
 
 
-NOTE: ADR-EMG-293. The prefix registry (<<REF_IDX-ENGMODEL_TERM_MODEL,model>>.StrategyPrefixes, the <<REF_IDX-CATALOG_AUTHORING,authoring>> contract stableIdentifiers.registry) gives each strategy record kind its prefix and the documents that may define it, and reserves NSET-, MIS-, CRD-, CMP-, CMO-, TEC-, OPP-, THEME-, PRIN-, POL-, INT- and WS- for planned records. The prefixes of other documents (PH-, ROLE-, ASM-) are not taken: strategy phases are CPH-, assessments ASMT-. <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.prefix_reserved can fire on an existing <<REF_IDX-ENGMODEL_TERM_MODEL,model>>, so it entered the rollout table at warn (v0.17); v0.18 promotes it to enforce-new (it is neither core nor non-deferrable), so a finding is an error unless a located POA&M defers entry defers it.
+NOTE: ADR-EMG-293. The prefix registry (<<REF_IDX-ENGMODEL_TERM_MODEL,model>>.StrategyPrefixes, the <<REF_IDX-CATALOG_AUTHORING,authoring>> contract stableIdentifiers.registry) gives each strategy record kind its prefix and the documents that may define it, and reserves NSET-, MIS-, CRD-, CMP-, CMO-, TEC-, OPP-, THEME-, PRIN-, POL-, INT- and WS- for planned records. The prefixes of other documents (PH-, ROLE-, ASM-) are not taken: strategy phases are CPH-, assessments ASMT-. <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.prefix_reserved can fire on an existing <<REF_IDX-ENGMODEL_TERM_MODEL,model>>, so it entered the rollout table at warn (v0.17); v0.18 promoted it to enforce-new (it is neither core nor non-deferrable), and v0.19 enforces it: a finding is an error at every tier, which no POA&M defers entry defers.
 
 
 
@@ -51994,11 +51994,11 @@ flowchart TB
   REQC_REQ_EMG_296 -->|code trace| CODE_REQ_EMG_296_STRATEGY_RULES_GO
   VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C["VER-INF-TEST-STRATEGY_TEST-B7D50C (not-run)"]:::verification
   VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C -->|verifies| REQC_REQ_EMG_296
-  VERCODE_REQ_EMG_296_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO["strategy_test.go: 37, 56, 99, 110, 134, 140, 143, 155, 160, 173, 191, 220, 221, 250"]:::code_element
+  VERCODE_REQ_EMG_296_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO["strategy_test.go: 37, 56, 99, 110, 134, 140, 143, 155, 160, 173, 192, 221, 250"]:::code_element
   VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C --->|implemented_by| VERCODE_REQ_EMG_296_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO
   VERC_VER_INF_TEST_STRATEGY_TEST_F245E8["VER-INF-TEST-STRATEGY_TEST-F245E8 (not-run)"]:::verification
   VERC_VER_INF_TEST_STRATEGY_TEST_F245E8 -->|verifies| REQC_REQ_EMG_296
-  VERCODE_REQ_EMG_296_VER_INF_TEST_STRATEGY_TEST_F245E8_STRATEGY_TEST_GO["strategy_test.go: 37, 56, 99, 110, 134, 140, 143, 155, 160, 173, 191, 220, 221, 250"]:::code_element
+  VERCODE_REQ_EMG_296_VER_INF_TEST_STRATEGY_TEST_F245E8_STRATEGY_TEST_GO["strategy_test.go: 37, 56, 99, 110, 134, 140, 143, 155, 160, 173, 192, 221, 250"]:::code_element
   VERC_VER_INF_TEST_STRATEGY_TEST_F245E8 --->|implemented_by| VERCODE_REQ_EMG_296_VER_INF_TEST_STRATEGY_TEST_F245E8_STRATEGY_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -52057,7 +52057,7 @@ flowchart TB
   REQC_REQ_EMG_297 -->|code trace| CODE_REQ_EMG_297_VALIDATE_STRATEGY_GO
   VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C["VER-INF-TEST-STRATEGY_TEST-B7D50C (not-run)"]:::verification
   VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C -->|verifies| REQC_REQ_EMG_297
-  VERCODE_REQ_EMG_297_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO["strategy_test.go: 37, 110, 140, 155, 173, 191, 220"]:::code_element
+  VERCODE_REQ_EMG_297_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO["strategy_test.go: 37, 110, 140, 155, 173, 192, 221"]:::code_element
   VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C --->|implemented_by| VERCODE_REQ_EMG_297_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -52116,7 +52116,7 @@ flowchart TB
   REQC_REQ_EMG_298 -->|code trace| CODE_REQ_EMG_298_VALIDATE_STRATEGY_GO
   VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C["VER-INF-TEST-STRATEGY_TEST-B7D50C (not-run)"]:::verification
   VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C -->|verifies| REQC_REQ_EMG_298
-  VERCODE_REQ_EMG_298_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO["strategy_test.go: 37, 110, 140, 155, 173, 191, 220"]:::code_element
+  VERCODE_REQ_EMG_298_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO["strategy_test.go: 37, 110, 140, 155, 173, 192, 221"]:::code_element
   VERC_VER_INF_TEST_STRATEGY_TEST_B7D50C --->|implemented_by| VERCODE_REQ_EMG_298_VER_INF_TEST_STRATEGY_TEST_B7D50C_STRATEGY_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -61493,7 +61493,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |test
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_292,REQ-EMG-292>>, <<REF_IDX-REQ_REQ_EMG_294,REQ-EMG-294>>, <<REF_IDX-REQ_REQ_EMG_295,REQ-EMG-295>>, <<REF_IDX-REQ_REQ_EMG_296,REQ-EMG-296>>, <<REF_IDX-REQ_REQ_EMG_297,REQ-EMG-297>>, <<REF_IDX-REQ_REQ_EMG_298,REQ-EMG-298>>
-|Test Code Elements |strategy_test.go:37, 110, 140, 155, 173, 191, 220
+|Test Code Elements |strategy_test.go:37, 110, 140, 155, 173, 192, 221
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_GENERATION_RUN_REQUESTED,EVT-GENERATION-RUN-REQUESTED>>, <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MODEL_CHANGE_TO_VERIFIED_ARTIFACTS,FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-CATALOG_FU_ASCIIDOC_GENERATOR,FU-ASCIIDOC-GENERATOR>>, <<REF_IDX-CATALOG_FU_MODEL_LOADER,FU-MODEL-LOADER>>, <<REF_IDX-CATALOG_FU_SYSTEM_COMPOSITION,FU-SYSTEM-COMPOSITION>>, <<REF_IDX-CATALOG_FU_VALIDATION_ENGINE,FU-VALIDATION-ENGINE>>
 |Result Summary |not-run:6
 |Evidence |internal/validate/strategy_test.go
