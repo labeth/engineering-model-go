@@ -11887,77 +11887,77 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--ADOPT",
           "path": "internal/composition/composition.go",
-          "line": 667
+          "line": 666
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--FAIL",
           "path": "internal/composition/composition.go",
-          "line": 621
+          "line": 620
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITION",
           "path": "internal/composition/composition.go",
-          "line": 278
+          "line": 277
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITIONFROMFILE",
           "path": "internal/composition/composition.go",
-          "line": 244
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITIONFROMFILEWITH",
           "path": "internal/composition/composition.go",
-          "line": 257
+          "line": 256
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--HASCOMPOSITION",
           "path": "internal/composition/composition.go",
-          "line": 134
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOADBUNDLE",
           "path": "internal/composition/composition.go",
-          "line": 580
+          "line": 579
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCATE",
           "path": "internal/composition/composition.go",
-          "line": 647
+          "line": 646
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCKCHECKDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 374
+          "line": 373
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--NEWCOMPOSITIONRESOLVER",
           "path": "internal/composition/composition.go",
-          "line": 313
+          "line": 312
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVEROOT",
           "path": "internal/composition/composition.go",
-          "line": 336
+          "line": 335
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVESUBSYSTEM",
           "path": "internal/composition/composition.go",
-          "line": 629
+          "line": 628
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVESYSTEM",
           "path": "internal/composition/composition.go",
-          "line": 529
+          "line": 528
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SELECTEDPUBLICATIONDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 694
+          "line": 693
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SETTLELOCK",
           "path": "internal/composition/composition.go",
-          "line": 358
+          "line": 357
         },
         {
           "symbol": "CODE-INTERNAL-MCP-COMPOSITION-GO--COMPOSITIONRESOLVE",
@@ -12061,7 +12061,7 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--PATHWITHIN",
           "path": "internal/composition/composition.go",
-          "line": 1114
+          "line": 1113
         }
       ],
       "verifications": [
@@ -12086,37 +12086,37 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--ADOPT",
           "path": "internal/composition/composition.go",
-          "line": 667
+          "line": 666
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--FAIL",
           "path": "internal/composition/composition.go",
-          "line": 621
+          "line": 620
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOADBUNDLE",
           "path": "internal/composition/composition.go",
-          "line": 580
+          "line": 579
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCATE",
           "path": "internal/composition/composition.go",
-          "line": 647
+          "line": 646
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVESUBSYSTEM",
           "path": "internal/composition/composition.go",
-          "line": 629
+          "line": 628
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVESYSTEM",
           "path": "internal/composition/composition.go",
-          "line": 529
+          "line": 528
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SELECTEDPUBLICATIONDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 694
+          "line": 693
         }
       ],
       "status": "implemented",
@@ -12137,32 +12137,32 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--ERRDIAG",
           "path": "internal/composition/composition.go",
-          "line": 1721
+          "line": 1720
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--PROVIDERDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 1474
+          "line": 1473
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SATISFACTIONDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 1451
+          "line": 1450
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--UNSATISFIEDNEEDS",
           "path": "internal/composition/composition.go",
-          "line": 1516
+          "line": 1515
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--UNSATISFIEDREQUIREDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 1493
+          "line": 1492
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VALIDATECOMPOSITION",
           "path": "internal/composition/composition.go",
-          "line": 1437
+          "line": 1436
         }
       ],
       "status": "implemented",
@@ -12216,27 +12216,27 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--PROVIDERDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 1474
+          "line": 1473
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SATISFACTIONDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 1451
+          "line": 1450
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--UNSATISFIEDNEEDS",
           "path": "internal/composition/composition.go",
-          "line": 1516
+          "line": 1515
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--UNSATISFIEDREQUIREDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 1493
+          "line": 1492
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VALIDATECOMPOSITION",
           "path": "internal/composition/composition.go",
-          "line": 1437
+          "line": 1436
         }
       ],
       "status": "implemented",
@@ -12255,27 +12255,27 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--PROVIDERDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 1474
+          "line": 1473
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SATISFACTIONDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 1451
+          "line": 1450
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--UNSATISFIEDNEEDS",
           "path": "internal/composition/composition.go",
-          "line": 1516
+          "line": 1515
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--UNSATISFIEDREQUIREDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 1493
+          "line": 1492
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VALIDATECOMPOSITION",
           "path": "internal/composition/composition.go",
-          "line": 1437
+          "line": 1436
         }
       ],
       "status": "implemented",
@@ -12367,7 +12367,7 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--HARDWAREITEM",
           "path": "internal/composition/composition.go",
-          "line": 1709
+          "line": 1708
         }
       ],
       "verifications": [
@@ -14018,37 +14018,37 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--ADOPT",
           "path": "internal/composition/composition.go",
-          "line": 667
+          "line": 666
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--FAIL",
           "path": "internal/composition/composition.go",
-          "line": 621
+          "line": 620
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOADBUNDLE",
           "path": "internal/composition/composition.go",
-          "line": 580
+          "line": 579
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCATE",
           "path": "internal/composition/composition.go",
-          "line": 647
+          "line": 646
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVESUBSYSTEM",
           "path": "internal/composition/composition.go",
-          "line": 629
+          "line": 628
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVESYSTEM",
           "path": "internal/composition/composition.go",
-          "line": 529
+          "line": 528
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SELECTEDPUBLICATIONDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 694
+          "line": 693
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-GEMARA-GEMARA-EVALUATION-GO--GENERATEEVALUATIONLOG",
@@ -15925,37 +15925,37 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--ADOPT",
           "path": "internal/composition/composition.go",
-          "line": 667
+          "line": 666
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--FAIL",
           "path": "internal/composition/composition.go",
-          "line": 621
+          "line": 620
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOADBUNDLE",
           "path": "internal/composition/composition.go",
-          "line": 580
+          "line": 579
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCATE",
           "path": "internal/composition/composition.go",
-          "line": 647
+          "line": 646
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVESUBSYSTEM",
           "path": "internal/composition/composition.go",
-          "line": 629
+          "line": 628
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVESYSTEM",
           "path": "internal/composition/composition.go",
-          "line": 529
+          "line": 528
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SELECTEDPUBLICATIONDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 694
+          "line": 693
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-GEMARA-GEMARA-EVALUATION-GO--GENERATEEVALUATIONLOG",
@@ -22230,212 +22230,232 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--ADOPT",
           "path": "internal/composition/composition.go",
-          "line": 667
+          "line": 666
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--COMPOSITIONLOCKDOCUMENT",
           "path": "internal/composition/composition.go",
-          "line": 82
+          "line": 81
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--COPYANDCLOSE",
           "path": "internal/composition/composition.go",
-          "line": 1093
+          "line": 1092
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DEPENDENCYPROBLEMS",
           "path": "internal/composition/composition.go",
-          "line": 1178
+          "line": 1177
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DIGESTMODULEDIRECTORY",
           "path": "internal/composition/composition.go",
-          "line": 1343
+          "line": 1342
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DOWNLOADMODULEZIP",
           "path": "internal/composition/composition.go",
-          "line": 1072
+          "line": 1071
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DUPLICATEPUBLICATIONS",
           "path": "internal/composition/composition.go",
-          "line": 1163
+          "line": 1162
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--ERRAT",
           "path": "internal/composition/composition.go",
-          "line": 781
+          "line": 780
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--FAIL",
           "path": "internal/composition/composition.go",
-          "line": 621
+          "line": 620
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--FETCHLOCKED",
           "path": "internal/composition/composition.go",
-          "line": 923
+          "line": 922
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--FETCHMODULE",
           "path": "internal/composition/composition.go",
-          "line": 892
+          "line": 891
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITION",
           "path": "internal/composition/composition.go",
-          "line": 278
+          "line": 277
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITIONFROMFILE",
           "path": "internal/composition/composition.go",
-          "line": 244
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITIONFROMFILEWITH",
           "path": "internal/composition/composition.go",
-          "line": 257
+          "line": 256
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--IMPORTEDENTITYPROVENANCE",
           "path": "internal/composition/composition.go",
-          "line": 61
+          "line": 60
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--INSTALLMODULE",
           "path": "internal/composition/composition.go",
-          "line": 1016
+          "line": 1015
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--KEEPVERIFIED",
           "path": "internal/composition/composition.go",
-          "line": 981
+          "line": 980
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOADBUNDLE",
           "path": "internal/composition/composition.go",
-          "line": 580
+          "line": 579
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCATE",
           "path": "internal/composition/composition.go",
-          "line": 647
+          "line": 646
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCATEMODULE",
           "path": "internal/composition/composition.go",
-          "line": 790
+          "line": 789
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCKCACHEENTRY",
           "path": "internal/composition/composition.go",
-          "line": 941
+          "line": 940
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCKCHECKDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 374
+          "line": 373
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--MODULECACHEDIRNAME",
           "path": "internal/composition/composition.go",
-          "line": 1106
+          "line": 1105
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--MODULEFILEPATHS",
           "path": "internal/composition/composition.go",
-          "line": 1367
+          "line": 1366
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--MOVEASIDESTALE",
           "path": "internal/composition/composition.go",
-          "line": 1048
+          "line": 1047
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--MOVEINTOPLACE",
           "path": "internal/composition/composition.go",
-          "line": 1060
+          "line": 1059
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--NEWCOMPOSITIONRESOLVER",
           "path": "internal/composition/composition.go",
-          "line": 313
+          "line": 312
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--PUBLICATIONPROVENANCE",
           "path": "internal/composition/composition.go",
-          "line": 1328
+          "line": 1327
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RECORDEDDIGESTMATCHES",
           "path": "internal/composition/composition.go",
-          "line": 1007
+          "line": 1006
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--REFETCHES",
           "path": "internal/composition/composition.go",
-          "line": 915
+          "line": 914
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--REFRESH",
           "path": "internal/composition/composition.go",
-          "line": 957
+          "line": 956
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--REMOTEMODULE",
           "path": "internal/composition/composition.go",
-          "line": 992
+          "line": 991
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVEDEPENDENCY",
           "path": "internal/composition/composition.go",
-          "line": 766
+          "line": 765
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVEROOT",
           "path": "internal/composition/composition.go",
-          "line": 336
+          "line": 335
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVESUBSYSTEM",
           "path": "internal/composition/composition.go",
-          "line": 629
+          "line": 628
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVESYSTEM",
           "path": "internal/composition/composition.go",
-          "line": 529
+          "line": 528
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SANITIZEDIRNAME",
           "path": "internal/composition/composition.go",
-          "line": 1128
+          "line": 1127
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SELECTEDPUBLICATIONDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 694
+          "line": 693
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SETTLELOCK",
           "path": "internal/composition/composition.go",
-          "line": 358
+          "line": 357
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VALIDATEDEPENDENCIES",
           "path": "internal/composition/composition.go",
-          "line": 1145
+          "line": 1144
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VERIFYMODULE",
           "path": "internal/composition/composition.go",
-          "line": 856
+          "line": 855
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--WRITECOMPOSITIONLOCK",
           "path": "internal/composition/composition.go",
-          "line": 487
+          "line": 486
+        },
+        {
+          "symbol": "CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-GO--CUEREGISTRY",
+          "path": "internal/composition/registry_env.go",
+          "line": 25
+        },
+        {
+          "symbol": "CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-GO--CUEREGISTRYSET",
+          "path": "internal/composition/registry_env.go",
+          "line": 35
+        },
+        {
+          "symbol": "CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-GO--FETCHHINT",
+          "path": "internal/composition/registry_env.go",
+          "line": 50
+        },
+        {
+          "symbol": "CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-GO--NEWMODULERESOLVER",
+          "path": "internal/composition/registry_env.go",
+          "line": 43
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-SYSML-SYSML-EXPORT-GO--ADDEXTERNALENDPOINTS",
@@ -22552,7 +22572,9 @@
         "VER-INF-TEST-COMPOSITION_OCI_TEST-CBF9E2",
         "VER-INF-TEST-COMPOSITION_TEST-96C07F",
         "VER-INF-TEST-COMPOSITION_ZIP_SAFETY_TEST-5473B0",
+        "VER-INF-TEST-REGISTRY_ENV_TEST-DA51DF",
         "VER-INF-TEST-SERVER_TEST-79BF84",
+        "VER-INF-TEST-STAGE_TEST-4E9FDB",
         "VER-INF-TEST-SYSML_EXPORT_TEST-819D9B"
       ],
       "result": "not-run",
@@ -22594,112 +22616,112 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--ADOPT",
           "path": "internal/composition/composition.go",
-          "line": 667
+          "line": 666
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--COMPOSITIONLOCKDOCUMENT",
           "path": "internal/composition/composition.go",
-          "line": 82
+          "line": 81
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DIGESTMODULEDIRECTORY",
           "path": "internal/composition/composition.go",
-          "line": 1343
+          "line": 1342
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--ERRAT",
           "path": "internal/composition/composition.go",
-          "line": 781
+          "line": 780
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--FAIL",
           "path": "internal/composition/composition.go",
-          "line": 621
+          "line": 620
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITION",
           "path": "internal/composition/composition.go",
-          "line": 278
+          "line": 277
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITIONFROMFILE",
           "path": "internal/composition/composition.go",
-          "line": 244
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITIONFROMFILEWITH",
           "path": "internal/composition/composition.go",
-          "line": 257
+          "line": 256
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOADBUNDLE",
           "path": "internal/composition/composition.go",
-          "line": 580
+          "line": 579
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCATE",
           "path": "internal/composition/composition.go",
-          "line": 647
+          "line": 646
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCATEMODULE",
           "path": "internal/composition/composition.go",
-          "line": 790
+          "line": 789
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCKCHECKDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 374
+          "line": 373
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--MODULEFILEPATHS",
           "path": "internal/composition/composition.go",
-          "line": 1367
+          "line": 1366
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--NEWCOMPOSITIONRESOLVER",
           "path": "internal/composition/composition.go",
-          "line": 313
+          "line": 312
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVEDEPENDENCY",
           "path": "internal/composition/composition.go",
-          "line": 766
+          "line": 765
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVEROOT",
           "path": "internal/composition/composition.go",
-          "line": 336
+          "line": 335
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVESUBSYSTEM",
           "path": "internal/composition/composition.go",
-          "line": 629
+          "line": 628
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVESYSTEM",
           "path": "internal/composition/composition.go",
-          "line": 529
+          "line": 528
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SELECTEDPUBLICATIONDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 694
+          "line": 693
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SETTLELOCK",
           "path": "internal/composition/composition.go",
-          "line": 358
+          "line": 357
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VERIFYMODULE",
           "path": "internal/composition/composition.go",
-          "line": 856
+          "line": 855
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--WRITECOMPOSITIONLOCK",
           "path": "internal/composition/composition.go",
-          "line": 487
+          "line": 486
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-PROCESS-GO--LOCK",
@@ -22932,237 +22954,237 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--ADOPT",
           "path": "internal/composition/composition.go",
-          "line": 667
+          "line": 666
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--CHECK",
           "path": "internal/composition/composition.go",
-          "line": 1593
+          "line": 1592
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--CHECKREFERENCEFIELD",
           "path": "internal/composition/composition.go",
-          "line": 1652
+          "line": 1651
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--COLLECTOWNEDIDS",
           "path": "internal/composition/composition.go",
-          "line": 1289
+          "line": 1288
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--COLLECTSTRUCTIDS",
           "path": "internal/composition/composition.go",
-          "line": 1309
+          "line": 1308
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--COMPOSITIONLOCKDOCUMENT",
           "path": "internal/composition/composition.go",
-          "line": 82
+          "line": 81
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--CONTAINS",
           "path": "internal/composition/composition.go",
-          "line": 1390
+          "line": 1389
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DEPENDENCYPROBLEMS",
           "path": "internal/composition/composition.go",
-          "line": 1178
+          "line": 1177
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DIGESTMODULEDIRECTORY",
           "path": "internal/composition/composition.go",
-          "line": 1343
+          "line": 1342
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DOMAINOWNEDIDS",
           "path": "internal/composition/composition.go",
-          "line": 1258
+          "line": 1257
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DUPLICATEPUBLICATIONS",
           "path": "internal/composition/composition.go",
-          "line": 1163
+          "line": 1162
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--ERRAT",
           "path": "internal/composition/composition.go",
-          "line": 781
+          "line": 780
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--EXPOSE",
           "path": "internal/composition/composition.go",
-          "line": 1244
+          "line": 1243
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--FAIL",
           "path": "internal/composition/composition.go",
-          "line": 621
+          "line": 620
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITION",
           "path": "internal/composition/composition.go",
-          "line": 278
+          "line": 277
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITIONFROMFILE",
           "path": "internal/composition/composition.go",
-          "line": 244
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITIONFROMFILEWITH",
           "path": "internal/composition/composition.go",
-          "line": 257
+          "line": 256
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--HASCOMPOSITIONERRORS",
           "path": "internal/composition/composition.go",
-          "line": 1420
+          "line": 1419
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--IMPORTEDENTITYPROVENANCE",
           "path": "internal/composition/composition.go",
-          "line": 61
+          "line": 60
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--ISREFERENCEFIELD",
           "path": "internal/composition/composition.go",
-          "line": 1698
+          "line": 1697
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOADBUNDLE",
           "path": "internal/composition/composition.go",
-          "line": 580
+          "line": 579
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCATE",
           "path": "internal/composition/composition.go",
-          "line": 647
+          "line": 646
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCATEMODULE",
           "path": "internal/composition/composition.go",
-          "line": 790
+          "line": 789
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCKCHECKDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 374
+          "line": 373
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--MESSAGE",
           "path": "internal/composition/composition.go",
-          "line": 826
+          "line": 825
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--MODULECACHEDIRNAME",
           "path": "internal/composition/composition.go",
-          "line": 1106
+          "line": 1105
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--MODULEFILEPATHS",
           "path": "internal/composition/composition.go",
-          "line": 1367
+          "line": 1366
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--NEWCOMPOSITIONRESOLVER",
           "path": "internal/composition/composition.go",
-          "line": 313
+          "line": 312
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--PATHWITHIN",
           "path": "internal/composition/composition.go",
-          "line": 1114
+          "line": 1113
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--PUBLICATIONBYID",
           "path": "internal/composition/composition.go",
-          "line": 1197
+          "line": 1196
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--PUBLICATIONPROVENANCE",
           "path": "internal/composition/composition.go",
-          "line": 1328
+          "line": 1327
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--PUBLISHEDBYALIAS",
           "path": "internal/composition/composition.go",
-          "line": 1528
+          "line": 1527
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--REFERENCEROOTS",
           "path": "internal/composition/composition.go",
-          "line": 1560
+          "line": 1559
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVEDEPENDENCY",
           "path": "internal/composition/composition.go",
-          "line": 766
+          "line": 765
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVEDPATH",
           "path": "internal/composition/composition.go",
-          "line": 836
+          "line": 835
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVEROOT",
           "path": "internal/composition/composition.go",
-          "line": 336
+          "line": 335
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVESUBSYSTEM",
           "path": "internal/composition/composition.go",
-          "line": 629
+          "line": 628
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVESYSTEM",
           "path": "internal/composition/composition.go",
-          "line": 529
+          "line": 528
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SELECTEDPUBLICATIONDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 694
+          "line": 693
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SETTLELOCK",
           "path": "internal/composition/composition.go",
-          "line": 358
+          "line": 357
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VALIDATEDEPENDENCIES",
           "path": "internal/composition/composition.go",
-          "line": 1145
+          "line": 1144
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VALIDATEPUBLICATION",
           "path": "internal/composition/composition.go",
-          "line": 1207
+          "line": 1206
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VALIDATEQUALIFIEDREFERENCES",
           "path": "internal/composition/composition.go",
-          "line": 1540
+          "line": 1539
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VERIFYMODULE",
           "path": "internal/composition/composition.go",
-          "line": 856
+          "line": 855
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--WALK",
           "path": "internal/composition/composition.go",
-          "line": 1611
+          "line": 1610
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--WALKSTRUCT",
           "path": "internal/composition/composition.go",
-          "line": 1632
+          "line": 1631
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--WRITECOMPOSITIONLOCK",
           "path": "internal/composition/composition.go",
-          "line": 487
+          "line": 486
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-AUTHORING-GO--AUTHORINGDOCUMENTS",
@@ -24389,182 +24411,182 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--ADOPT",
           "path": "internal/composition/composition.go",
-          "line": 667
+          "line": 666
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--CHECK",
           "path": "internal/composition/composition.go",
-          "line": 1593
+          "line": 1592
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--CHECKREFERENCEFIELD",
           "path": "internal/composition/composition.go",
-          "line": 1652
+          "line": 1651
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--COLLECTOWNEDIDS",
           "path": "internal/composition/composition.go",
-          "line": 1289
+          "line": 1288
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--COLLECTSTRUCTIDS",
           "path": "internal/composition/composition.go",
-          "line": 1309
+          "line": 1308
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--COMPOSITIONLOCKDOCUMENT",
           "path": "internal/composition/composition.go",
-          "line": 82
+          "line": 81
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--CONTAINS",
           "path": "internal/composition/composition.go",
-          "line": 1390
+          "line": 1389
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DEPENDENCYPROBLEMS",
           "path": "internal/composition/composition.go",
-          "line": 1178
+          "line": 1177
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DOMAINOWNEDIDS",
           "path": "internal/composition/composition.go",
-          "line": 1258
+          "line": 1257
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DUPLICATEPUBLICATIONS",
           "path": "internal/composition/composition.go",
-          "line": 1163
+          "line": 1162
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--EXPOSE",
           "path": "internal/composition/composition.go",
-          "line": 1244
+          "line": 1243
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--FAIL",
           "path": "internal/composition/composition.go",
-          "line": 621
+          "line": 620
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITION",
           "path": "internal/composition/composition.go",
-          "line": 278
+          "line": 277
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITIONFROMFILE",
           "path": "internal/composition/composition.go",
-          "line": 244
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITIONFROMFILEWITH",
           "path": "internal/composition/composition.go",
-          "line": 257
+          "line": 256
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--IMPORTEDENTITYPROVENANCE",
           "path": "internal/composition/composition.go",
-          "line": 61
+          "line": 60
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--ISREFERENCEFIELD",
           "path": "internal/composition/composition.go",
-          "line": 1698
+          "line": 1697
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOADBUNDLE",
           "path": "internal/composition/composition.go",
-          "line": 580
+          "line": 579
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCATE",
           "path": "internal/composition/composition.go",
-          "line": 647
+          "line": 646
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCKCHECKDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 374
+          "line": 373
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--NEWCOMPOSITIONRESOLVER",
           "path": "internal/composition/composition.go",
-          "line": 313
+          "line": 312
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--PUBLICATIONBYID",
           "path": "internal/composition/composition.go",
-          "line": 1197
+          "line": 1196
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--PUBLICATIONPROVENANCE",
           "path": "internal/composition/composition.go",
-          "line": 1328
+          "line": 1327
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--PUBLISHEDBYALIAS",
           "path": "internal/composition/composition.go",
-          "line": 1528
+          "line": 1527
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--REFERENCEROOTS",
           "path": "internal/composition/composition.go",
-          "line": 1560
+          "line": 1559
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVEROOT",
           "path": "internal/composition/composition.go",
-          "line": 336
+          "line": 335
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVESUBSYSTEM",
           "path": "internal/composition/composition.go",
-          "line": 629
+          "line": 628
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVESYSTEM",
           "path": "internal/composition/composition.go",
-          "line": 529
+          "line": 528
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SELECTEDPUBLICATIONDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 694
+          "line": 693
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SETTLELOCK",
           "path": "internal/composition/composition.go",
-          "line": 358
+          "line": 357
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VALIDATEDEPENDENCIES",
           "path": "internal/composition/composition.go",
-          "line": 1145
+          "line": 1144
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VALIDATEPUBLICATION",
           "path": "internal/composition/composition.go",
-          "line": 1207
+          "line": 1206
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VALIDATEQUALIFIEDREFERENCES",
           "path": "internal/composition/composition.go",
-          "line": 1540
+          "line": 1539
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--WALK",
           "path": "internal/composition/composition.go",
-          "line": 1611
+          "line": 1610
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--WALKSTRUCT",
           "path": "internal/composition/composition.go",
-          "line": 1632
+          "line": 1631
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--WRITECOMPOSITIONLOCK",
           "path": "internal/composition/composition.go",
-          "line": 487
+          "line": 486
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-PROJECTION-GO--ADD",
@@ -26678,42 +26700,42 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITION",
           "path": "internal/composition/composition.go",
-          "line": 278
+          "line": 277
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITIONFROMFILE",
           "path": "internal/composition/composition.go",
-          "line": 244
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITIONFROMFILEWITH",
           "path": "internal/composition/composition.go",
-          "line": 257
+          "line": 256
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCKCHECKDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 374
+          "line": 373
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--NEWCOMPOSITIONRESOLVER",
           "path": "internal/composition/composition.go",
-          "line": 313
+          "line": 312
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLUTIONOPTIONS",
           "path": "internal/composition/composition.go",
-          "line": 157
+          "line": 156
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVEROOT",
           "path": "internal/composition/composition.go",
-          "line": 336
+          "line": 335
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SETTLELOCK",
           "path": "internal/composition/composition.go",
-          "line": 358
+          "line": 357
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-PROJECTION-GO--RESOLVECOMPOSITIONPROJECTIONWITH",
@@ -27025,152 +27047,152 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--CACHEMODE",
           "path": "internal/composition/composition.go",
-          "line": 191
+          "line": 190
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--CHECKCOMPOSITIONLOCK",
           "path": "internal/composition/composition.go",
-          "line": 390
+          "line": 389
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--COPYANDCLOSE",
           "path": "internal/composition/composition.go",
-          "line": 1093
+          "line": 1092
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DIGESTMODULEDIRECTORY",
           "path": "internal/composition/composition.go",
-          "line": 1343
+          "line": 1342
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DOWNLOADMODULEZIP",
           "path": "internal/composition/composition.go",
-          "line": 1072
+          "line": 1071
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--EXTRALOCKDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 461
+          "line": 460
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--FETCHLOCKED",
           "path": "internal/composition/composition.go",
-          "line": 923
+          "line": 922
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--FETCHMODULE",
           "path": "internal/composition/composition.go",
-          "line": 892
+          "line": 891
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITION",
           "path": "internal/composition/composition.go",
-          "line": 278
+          "line": 277
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITIONFROMFILE",
           "path": "internal/composition/composition.go",
-          "line": 244
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITIONFROMFILEWITH",
           "path": "internal/composition/composition.go",
-          "line": 257
+          "line": 256
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--INSTALLMODULE",
           "path": "internal/composition/composition.go",
-          "line": 1016
+          "line": 1015
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--KEEPVERIFIED",
           "path": "internal/composition/composition.go",
-          "line": 981
+          "line": 980
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCKCACHEENTRY",
           "path": "internal/composition/composition.go",
-          "line": 941
+          "line": 940
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCKCHECKDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 374
+          "line": 373
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCKMISMATCH",
           "path": "internal/composition/composition.go",
-          "line": 430
+          "line": 429
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCKMODE",
           "path": "internal/composition/composition.go",
-          "line": 217
+          "line": 216
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--MODULEAT",
           "path": "internal/composition/composition.go",
-          "line": 477
+          "line": 476
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--MODULEFILEPATHS",
           "path": "internal/composition/composition.go",
-          "line": 1367
+          "line": 1366
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--MOVEASIDESTALE",
           "path": "internal/composition/composition.go",
-          "line": 1048
+          "line": 1047
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--MOVEINTOPLACE",
           "path": "internal/composition/composition.go",
-          "line": 1060
+          "line": 1059
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--NEWCOMPOSITIONRESOLVER",
           "path": "internal/composition/composition.go",
-          "line": 313
+          "line": 312
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--READCOMMITTEDLOCK",
           "path": "internal/composition/composition.go",
-          "line": 414
+          "line": 413
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RECORDEDDIGESTMATCHES",
           "path": "internal/composition/composition.go",
-          "line": 1007
+          "line": 1006
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--REFETCHES",
           "path": "internal/composition/composition.go",
-          "line": 915
+          "line": 914
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--REFRESH",
           "path": "internal/composition/composition.go",
-          "line": 957
+          "line": 956
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--REMOTEMODULE",
           "path": "internal/composition/composition.go",
-          "line": 992
+          "line": 991
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLUTIONOPTIONS",
           "path": "internal/composition/composition.go",
-          "line": 157
+          "line": 156
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVEROOT",
           "path": "internal/composition/composition.go",
-          "line": 336
+          "line": 335
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SETTLELOCK",
           "path": "internal/composition/composition.go",
-          "line": 358
+          "line": 357
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-PROJECTION-GO--RESOLVECOMPOSITIONPROJECTIONWITH",
@@ -27435,47 +27457,47 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--CHECK",
           "path": "internal/composition/composition.go",
-          "line": 1593
+          "line": 1592
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--CHECKREFERENCEFIELD",
           "path": "internal/composition/composition.go",
-          "line": 1652
+          "line": 1651
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITIONFORBUNDLE",
           "path": "internal/composition/composition.go",
-          "line": 270
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--ISREFERENCEFIELD",
           "path": "internal/composition/composition.go",
-          "line": 1698
+          "line": 1697
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--QUALIFIEDREFERENCEDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 1676
+          "line": 1675
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--REFERENCEROOTS",
           "path": "internal/composition/composition.go",
-          "line": 1560
+          "line": 1559
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VALIDATEQUALIFIEDREFERENCES",
           "path": "internal/composition/composition.go",
-          "line": 1540
+          "line": 1539
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--WALK",
           "path": "internal/composition/composition.go",
-          "line": 1611
+          "line": 1610
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--WALKSTRUCT",
           "path": "internal/composition/composition.go",
-          "line": 1632
+          "line": 1631
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-PROJECTION-GO--ADD",
@@ -28529,82 +28551,82 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--COMPOSEFORGENERATION",
           "path": "internal/composition/composition.go",
-          "line": 1731
+          "line": 1730
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DISPLAYDIR",
           "path": "internal/composition/composition.go",
-          "line": 114
+          "line": 113
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITION",
           "path": "internal/composition/composition.go",
-          "line": 278
+          "line": 277
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITIONFORBUNDLE",
           "path": "internal/composition/composition.go",
-          "line": 270
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITIONFROMFILEWITH",
           "path": "internal/composition/composition.go",
-          "line": 257
+          "line": 256
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCKCHECKDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 374
+          "line": 373
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--NAMECACHEPATHS",
           "path": "internal/composition/composition.go",
-          "line": 728
+          "line": 727
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--NEWCOMPOSITIONRESOLVER",
           "path": "internal/composition/composition.go",
-          "line": 313
+          "line": 312
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--PROVIDERDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 1474
+          "line": 1473
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLUTIONCOUNT",
           "path": "internal/composition/composition.go",
-          "line": 236
+          "line": 235
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVEROOT",
           "path": "internal/composition/composition.go",
-          "line": 336
+          "line": 335
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SATISFACTIONDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 1451
+          "line": 1450
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SETTLELOCK",
           "path": "internal/composition/composition.go",
-          "line": 358
+          "line": 357
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--UNSATISFIEDNEEDS",
           "path": "internal/composition/composition.go",
-          "line": 1516
+          "line": 1515
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--UNSATISFIEDREQUIREDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 1493
+          "line": 1492
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--VALIDATECOMPOSITION",
           "path": "internal/composition/composition.go",
-          "line": 1437
+          "line": 1436
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-VALIDATION-GO--COMPOSEFORVALIDATION",
@@ -28728,37 +28750,37 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--ADOPT",
           "path": "internal/composition/composition.go",
-          "line": 667
+          "line": 666
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--FAIL",
           "path": "internal/composition/composition.go",
-          "line": 621
+          "line": 620
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOADBUNDLE",
           "path": "internal/composition/composition.go",
-          "line": 580
+          "line": 579
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCATE",
           "path": "internal/composition/composition.go",
-          "line": 647
+          "line": 646
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVESUBSYSTEM",
           "path": "internal/composition/composition.go",
-          "line": 629
+          "line": 628
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVESYSTEM",
           "path": "internal/composition/composition.go",
-          "line": 529
+          "line": 528
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SELECTEDPUBLICATIONDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 694
+          "line": 693
         },
         {
           "symbol": "CODE-INTERNAL-MCP-COMPOSITION-GO--ADDOPTIONALTRACEFIELDS",
@@ -29625,17 +29647,17 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--CACHEMODE",
           "path": "internal/composition/composition.go",
-          "line": 191
+          "line": 190
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DISPLAYDIR",
           "path": "internal/composition/composition.go",
-          "line": 114
+          "line": 113
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITIONFORBUNDLE",
           "path": "internal/composition/composition.go",
-          "line": 270
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-MCP-AUTHORING-COMPLETE-GO--ADD",
@@ -31277,217 +31299,222 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--BLOB",
           "path": "internal/engws/stage.go",
-          "line": 721
+          "line": 739
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--CHECKGOMODULE",
           "path": "internal/engws/stage.go",
-          "line": 361
+          "line": 362
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--CHECKTREE",
           "path": "internal/engws/stage.go",
-          "line": 279
+          "line": 280
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--DEPENDENCIES",
           "path": "internal/engws/stage.go",
-          "line": 199
+          "line": 200
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--DEPENDENCYORDER",
           "path": "internal/engws/stage.go",
-          "line": 163
+          "line": 164
+        },
+        {
+          "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--HASDEFAULTROUTE",
+          "path": "internal/engws/stage.go",
+          "line": 568
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--LOADLAYOUT",
           "path": "internal/engws/stage.go",
-          "line": 670
+          "line": 688
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--LSTAT",
           "path": "internal/engws/stage.go",
-          "line": 804
+          "line": 822
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--LSTAT",
           "path": "internal/engws/stage.go",
-          "line": 820
+          "line": 838
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--MANIFEST",
           "path": "internal/engws/stage.go",
-          "line": 690
+          "line": 708
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--OPEN",
           "path": "internal/engws/stage.go",
-          "line": 809
+          "line": 827
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--OPEN",
           "path": "internal/engws/stage.go",
-          "line": 825
+          "line": 843
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--PATH",
           "path": "internal/engws/stage.go",
-          "line": 801
+          "line": 819
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--PATH",
           "path": "internal/engws/stage.go",
-          "line": 817
+          "line": 835
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--PREPARESTAGE",
           "path": "internal/engws/stage.go",
-          "line": 260
+          "line": 261
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--PUSHBLOB",
           "path": "internal/engws/stage.go",
-          "line": 710
+          "line": 728
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--PUT",
           "path": "internal/engws/stage.go",
-          "line": 424
+          "line": 425
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--READHISTORY",
           "path": "internal/engws/stage.go",
-          "line": 333
+          "line": 334
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--READMODULE",
           "path": "internal/engws/stage.go",
-          "line": 305
+          "line": 306
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--REGISTRY",
           "path": "internal/engws/stage.go",
-          "line": 738
+          "line": 756
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--RESOLVETOREGISTRY",
           "path": "internal/engws/stage.go",
-          "line": 793
+          "line": 811
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--SERVESTAGING",
           "path": "internal/engws/stage.go",
-          "line": 599
+          "line": 617
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--STAGE",
           "path": "internal/engws/stage.go",
-          "line": 93
+          "line": 94
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--STAGEAWAITSERVER",
           "path": "internal/engws/stage.go",
-          "line": 639
+          "line": 657
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--STAGECHECKLOOPBACK",
           "path": "internal/engws/stage.go",
-          "line": 624
+          "line": 642
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--STAGECUEROUTES",
           "path": "internal/engws/stage.go",
-          "line": 543
+          "line": 546
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--STAGECUEZIP",
           "path": "internal/engws/stage.go",
-          "line": 409
+          "line": 410
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--STAGEENV",
           "path": "internal/engws/stage.go",
-          "line": 527
+          "line": 528
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--STAGEGOMODULE",
           "path": "internal/engws/stage.go",
-          "line": 436
+          "line": 437
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--STAGEGOSKEWS",
           "path": "internal/engws/stage.go",
-          "line": 247
+          "line": 248
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--STAGEGOZIP",
           "path": "internal/engws/stage.go",
-          "line": 466
+          "line": 467
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--STAGEKEEPROUTE",
           "path": "internal/engws/stage.go",
-          "line": 562
+          "line": 580
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--STAGELISTWALK",
           "path": "internal/engws/stage.go",
-          "line": 501
+          "line": 502
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--STAGEMODELSKEWS",
           "path": "internal/engws/stage.go",
-          "line": 234
+          "line": 235
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--STAGENOSUMDB",
           "path": "internal/engws/stage.go",
-          "line": 571
+          "line": 589
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--STAGEPREPAREALL",
           "path": "internal/engws/stage.go",
-          "line": 124
+          "line": 125
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--STAGESKEWS",
           "path": "internal/engws/stage.go",
-          "line": 214
+          "line": 215
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--STAGEWRITEALL",
           "path": "internal/engws/stage.go",
-          "line": 140
+          "line": 141
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--STAGEWRITEFILES",
           "path": "internal/engws/stage.go",
-          "line": 480
+          "line": 481
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--VISIT",
           "path": "internal/engws/stage.go",
-          "line": 178
+          "line": 179
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--WRITE",
           "path": "internal/engws/stage.go",
-          "line": 382
+          "line": 383
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--WRITEBLOB",
           "path": "internal/engws/stage.go",
-          "line": 759
+          "line": 777
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--WRITEGOPROXYLISTS",
           "path": "internal/engws/stage.go",
-          "line": 491
+          "line": 492
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--WRITEINDEX",
           "path": "internal/engws/stage.go",
-          "line": 777
+          "line": 795
         }
       ],
       "verifications": [
@@ -36131,37 +36158,37 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--GENERATECOMPOSITION",
           "path": "internal/composition/composition.go",
-          "line": 278
+          "line": 277
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LINKDEPENDENCIES",
           "path": "internal/composition/composition.go",
-          "line": 1404
+          "line": 1403
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCKCHECKDIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 374
+          "line": 373
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--NEWCOMPOSITIONRESOLVER",
           "path": "internal/composition/composition.go",
-          "line": 313
+          "line": 312
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--REPLACED",
           "path": "internal/composition/composition.go",
-          "line": 754
+          "line": 753
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVEROOT",
           "path": "internal/composition/composition.go",
-          "line": 336
+          "line": 335
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--SETTLELOCK",
           "path": "internal/composition/composition.go",
-          "line": 358
+          "line": 357
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-REQLINKS-GO--LINKDIAGNOSTICS",
@@ -44924,12 +44951,12 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--DIGESTMODULEDIRECTORY",
           "path": "internal/composition/composition.go",
-          "line": 1343
+          "line": 1342
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--MODULEFILEPATHS",
           "path": "internal/composition/composition.go",
-          "line": 1367
+          "line": 1366
         },
         {
           "symbol": "CODE-INTERNAL-MCP-COMPOSITION-GO--TIERGAP",
@@ -55551,7 +55578,7 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOCKSCHEMADIAGNOSTICS",
           "path": "internal/composition/composition.go",
-          "line": 447
+          "line": 446
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-REMEDIES-GO--REQUIREDREMEDY",
@@ -59602,7 +59629,7 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOADBUNDLE",
           "path": "internal/composition/composition.go",
-          "line": 580
+          "line": 579
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-LOAD-GO--LOADBUNDLE",
@@ -59870,12 +59897,12 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--LOADBUNDLE",
           "path": "internal/composition/composition.go",
-          "line": 580
+          "line": 579
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--RESOLVESUBSYSTEM",
           "path": "internal/composition/composition.go",
-          "line": 629
+          "line": 628
         }
       ],
       "verifications": [
@@ -59928,7 +59955,7 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--READMODULE",
           "path": "internal/engws/stage.go",
-          "line": 305
+          "line": 306
         }
       ],
       "verifications": [
@@ -62019,7 +62046,7 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-GO--HASCOMPOSITION",
           "path": "internal/composition/composition.go",
-          "line": 134
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-COMPOSITION-PROCESS-GO--ADOPTIMPORT",

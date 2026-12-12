@@ -4929,7 +4929,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-047' {
         attribute 'text' : 'String' = "Where system composition is enabled, when generation run is requested, the engineering model go shall resolve each exact CUE module version from the OCI registry configured by CUE_REGISTRY.";
-        attribute 'notes' : 'String' = "Dependencies are declared only in engmod.yml with an alias, major-qualified module path, exact semantic version, and selected publications. The resolved module contains engmod.yml, its domain documents, and cue.mod/module.cue.";
+        attribute 'notes' : 'String' = "Dependencies are declared only in engmod.yml with an alias, major-qualified module path, exact semantic version, and selected publications. The resolved module contains engmod.yml, its domain documents, and cue.mod/module.cue. An unset or empty CUE_REGISTRY resolves as none: the engine never falls back to CUE's public default registry (registry.cue.works), a fetch then fails with composition.module_fetch_failed and says how to set one, and a person opts in by setting CUE_REGISTRY. engws stage adds none as the default route when the current CUE_REGISTRY names no default.";
     }
 
     @EngineeringElement {
