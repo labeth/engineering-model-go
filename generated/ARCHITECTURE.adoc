@@ -1043,7 +1043,7 @@ Architecture decision records are generated separately and linked here as a comp
 |2026-11-12
 |xref:DECISIONS.adoc#DEC-HEALTH-BOARD-SIMULATORS-2026-12-11[DEC-HEALTH-BOARD-SIMULATORS-2026-12-11]
 |The requirements of the board simulators stay implemented, deferred by one POA&M item, until a person reviews them
-|proposed
+|accepted
 |2026-12-11
 |xref:DECISIONS.adoc#DEC-HEALTH-ELECTRONICS-2026-12-11[DEC-HEALTH-ELECTRONICS-2026-12-11]
 |The requirements of the electronics document stay implemented, deferred by one POA&M item, until a person reviews them

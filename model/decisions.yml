@@ -3646,7 +3646,13 @@ decisions:
   - 'Markers in a test file count when the file names the simulator unit in ENGMODEL-OWNER-UNIT.'
 - id: DEC-HEALTH-BOARD-SIMULATORS-2026-12-11
   title: The requirements of the board simulators stay implemented, deferred by one POA&M item, until a person reviews them
-  status: proposed
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-12"
+    statement: 'Accepted by the repository owner, verbatim: "lets accept all according to your recommendations" (2026-12-12), in answer to the supervising agent''s question, verbatim: "Do you accept DEC-HEALTH-BOARD-SIMULATORS-2026-12-11? It defers the ''not yet verified'' findings on the five new simulator requirements until 2027-01-31, while they wait for a person''s review.", with its recommendation, verbatim: "That''s the same pattern as the other health deferrals, and I recommend accepting it." Recorded by the supervising agent.'
+    role: owner
+    independence: author
   date: 2026-12-11
   context: |-
     REQ-EMG-339 to REQ-EMG-343 (the board simulators, ADR-EMG-329 to ADR-EMG-331) are new. A requirement is never verified
