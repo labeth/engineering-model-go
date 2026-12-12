@@ -59800,7 +59800,8 @@
       ],
       "verifications": [
         "VER-INF-TEST-DEFER_MATCH_TEST-82F67F",
-        "VER-INF-TEST-POAM_POLICY_TEST-C32AEA"
+        "VER-INF-TEST-POAM_POLICY_TEST-C32AEA",
+        "VER-INF-TEST-ROLLOUT_TEST-734E6D"
       ],
       "result": "not-run",
       "status": "implemented",

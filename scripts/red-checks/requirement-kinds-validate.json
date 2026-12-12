@@ -41,8 +41,8 @@
  },
  {
   "file": "internal/validate/requirement_kinds.go",
-  "find": "\tif d.Bound <= 0 {",
-  "replace": "\tif d.Bound < 0 {",
+  "find": "\tif d.Bound < 1 || d.Bound != math.Trunc(d.Bound) {",
+  "replace": "\tif d.Bound < 0 || d.Bound != math.Trunc(d.Bound) {",
   "req": [
    "REQ-EMG-276"
   ]
@@ -57,8 +57,8 @@
  },
  {
   "file": "internal/validate/rollout.go",
-  "find": "{Code: \"requirement.deadline_missing\", Maturity: MaturityWarn,",
-  "replace": "{Code: \"requirement.deadline_missing\", Maturity: MaturityEnforceNew,",
+  "find": "var engineRollouts = []RuleRollout{\n",
+  "replace": "var engineRollouts = []RuleRollout{\n\t{Code: \"requirement.deadline_missing\", Maturity: MaturityWarn, Since: \"v0.18\"},\n",
   "req": [
    "REQ-EMG-276"
   ]

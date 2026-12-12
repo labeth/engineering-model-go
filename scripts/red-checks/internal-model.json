@@ -57,7 +57,7 @@
  },
  {
   "file": "internal/model/entities.go",
-  "find": "case isEntityList(m[k]):",
+  "find": "case isEntityList(m[k]) && !fieldLists[k]:",
   "replace": "case false:",
   "req": [
    "REQ-EMG-189"
@@ -73,8 +73,8 @@
  },
  {
   "file": "internal/model/entities.go",
-  "find": "\"decisions\", \"reqLinks\", \"aviation\", \"catalog\"}",
-  "replace": "\"decisions\", \"reqLinks\", \"aviation\"}",
+  "find": "\"traceLinks\", \"catalog\"}",
+  "replace": "\"traceLinks\"}",
   "req": [
    "REQ-EMG-189"
   ]
