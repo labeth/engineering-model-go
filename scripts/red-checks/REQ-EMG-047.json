@@ -30,13 +30,6 @@
       "expected": { "verdict": "RED", "assertion": "TestAnUnsetCUERegistryResolvesToNoRegistry" }
     },
     {
-      "file": "internal/composition/registry_env.go",
-      "find": "\tif cueRegistrySet() || !(",
-      "replace": "\tif !(",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/composition", "-run", "TestAFetchWithoutCUERegistrySaysHowToSetOne|TestTheFetchHintIsOnlyForAMissingRegistry"],
-      "expected": { "verdict": "RED", "assertion": "TestAFetchWithoutCUERegistrySaysHowToSetOne" }
-    },
-    {
       "file": "internal/composition/composition.go",
       "find": "%v%s\", dependency.Alias, mv, err, fetchHint(err))",
       "replace": "%v%s\", dependency.Alias, mv, err, \"\")",
@@ -45,8 +38,15 @@
     },
     {
       "file": "internal/composition/registry_env.go",
-      "find": "cueRegistrySet() || !(errors.Is(err, modregistry.ErrNotFound) || errors.Is(err, modregistry.ErrRegistryNotFound))",
-      "replace": "cueRegistrySet() || !(errors.Is(err, modregistry.ErrNotFound) || errors.Is(err, modregistry.ErrRegistryNotFound) || true)",
+      "find": "\tif cueRegistrySet() || !errors.Is(",
+      "replace": "\tif !errors.Is(",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/composition", "-run", "TestAFetchWithoutCUERegistrySaysHowToSetOne|TestTheFetchHintIsOnlyForAMissingRegistry"],
+      "expected": { "verdict": "RED", "assertion": "TestAFetchWithoutCUERegistrySaysHowToSetOne" }
+    },
+    {
+      "file": "internal/composition/registry_env.go",
+      "find": "cueRegistrySet() || !errors.Is(err, modregistry.ErrNotFound)",
+      "replace": "cueRegistrySet() || !errors.Is(err, modregistry.ErrNotFound) && false",
       "command": ["go", "test", "-count=1", "-p", "1", "./internal/composition", "-run", "TestAFetchWithoutCUERegistrySaysHowToSetOne|TestTheFetchHintIsOnlyForAMissingRegistry"],
       "expected": { "verdict": "RED", "assertion": "TestTheFetchHintIsOnlyForAMissingRegistry" }
     }

@@ -1,16 +1,16 @@
 [
  {
   "file": "internal/composition/registry_env.go",
-  "find": "\tif cueRegistrySet() || !(",
-  "replace": "\tif !(",
+  "find": "\tif cueRegistrySet() || !errors.Is(",
+  "replace": "\tif !errors.Is(",
   "req": [
    "REQ-EMG-047"
   ]
  },
  {
   "file": "internal/composition/registry_env.go",
-  "find": "cueRegistrySet() || !(errors.Is(err, modregistry.ErrNotFound) || errors.Is(err, modregistry.ErrRegistryNotFound))",
-  "replace": "cueRegistrySet() || !(errors.Is(err, modregistry.ErrNotFound) || errors.Is(err, modregistry.ErrRegistryNotFound) || true)",
+  "find": "cueRegistrySet() || !errors.Is(err, modregistry.ErrNotFound)",
+  "replace": "cueRegistrySet() || !errors.Is(err, modregistry.ErrNotFound) && false",
   "req": [
    "REQ-EMG-047"
   ]

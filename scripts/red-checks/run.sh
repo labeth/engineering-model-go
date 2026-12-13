@@ -10,7 +10,7 @@
 # of the requirement kinds REQ-EMG-275 to REQ-EMG-279 (ADR-EMG-275) and of their Quint checks
 # REQ-EMG-285 to REQ-EMG-291, of the data model diagrams generated from the CUE schema (REQ-EMG-292), of the AI decides
 # option REQ-EMG-301 to REQ-EMG-304 (ADR-EMG-301), of the electronics checks REQ-EMG-310 to REQ-EMG-338 and of the
-# CUE registry default of REQ-EMG-047 and REQ-EMG-080.
+# CUE registry default of REQ-EMG-047, REQ-EMG-068 and REQ-EMG-080.
 #
 # Every file here is a list of mutations of the engine's own source for red-check.mjs of engineering-flow: the
 # requirement the mutation is evidence for, the file, the text to find and the text to put in its place. A mutation is
@@ -129,5 +129,5 @@ check board-simulators.json ./internal/electronics ./internal/codescan ./interna
 # back never reaches it.
 check cue-registry-default.json ./internal/composition -run 'TestAnUnsetCUERegistryResolvesToNoRegistry|TestWithNoPublicDefault'
 check cue-registry-hint.json ./internal/composition -run 'TestAFetchWithoutCUERegistrySaysHowToSetOne|TestTheFetchHintIsOnlyForAMissingRegistry'
-check cue-registry-stage.json ./internal/engws -run 'TestStageEnv'
+check cue-registry-stage.json ./internal/engws -run 'TestStageEnv|TestPublicationCheckUsesNoPublicDefault'
 exit $status

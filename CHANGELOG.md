@@ -11,10 +11,11 @@ semantic versioning.
 - **No public CUE registry by default (REQ-EMG-047, REQ-EMG-064, REQ-EMG-068, REQ-EMG-080).** CUE resolves modules from
   its public registry (`registry.cue.works`) when `CUE_REGISTRY` is unset, and for every module that a `CUE_REGISTRY` of
   prefix routes only does not name; the engine no longer does. An unset or blank `CUE_REGISTRY` is `none`, and a
-  `CUE_REGISTRY` of prefix routes only gets `none` as its default registry (a `file:` or `inline:` configuration is used
-  as written). With no registry, a dependency that is not replaced by a workspace checkout and that the module cache does
-  not reuse (not cached, `ENGMOD_MODULE_CACHE=refresh`, or lock regeneration with `ENGMOD_WORK=off`) is
-  `composition.module_fetch_failed`, and its message says that `CUE_REGISTRY` is not set and how to set it; lock check
+  `CUE_REGISTRY` of prefix routes only gets `none` as its default registry. A `file:` or `inline:` configuration is used
+  as written; CUE still gives one without a `defaultRegistry` its public registry, so name it there (`none` for no
+  registry). With no registry for a module, a dependency that is not replaced by a workspace checkout and that the module
+  cache does not reuse (not cached, `ENGMOD_MODULE_CACHE=refresh`, or lock regeneration with `ENGMOD_WORK=off`) is
+  `composition.module_fetch_failed`; with `CUE_REGISTRY` unset or blank its message says so and how to set it; lock check
   mode reuses a cached module without comparing its digest with a registry. To fetch from a registry, set `CUE_REGISTRY`
   (for example to `registry.cue.works` or the project's registry). The `engws` publication check resolves with the same
   default, and `engws stage --serve` ends the printed `CUE_REGISTRY` in `none` when the current one names no default, so

@@ -1,0 +1,12 @@
+{
+  "requirement": "REQ-EMG-068",
+  "checks": [
+    {
+      "file": "internal/engws/registry.go",
+      "find": "\tresolver, err := composition.NewModuleResolver()\n",
+      "replace": "\tresolver, err := modconfig.NewResolver(nil)\n\t_ = composition.NewModuleResolver\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/engws", "-run", "TestStageEnv|TestPublicationCheckUsesNoPublicDefault"],
+      "expected": { "verdict": "RED", "assertion": "TestPublicationCheckUsesNoPublicDefault" }
+    }
+  ]
+}

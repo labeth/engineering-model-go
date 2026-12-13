@@ -22445,27 +22445,27 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-GO--CUEREGISTRYSET",
           "path": "internal/composition/registry_env.go",
-          "line": 70
+          "line": 72
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-GO--FETCHHINT",
           "path": "internal/composition/registry_env.go",
-          "line": 88
+          "line": 90
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-GO--HASDEFAULTROUTE",
           "path": "internal/composition/registry_env.go",
-          "line": 58
+          "line": 60
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-GO--NEWMODULERESOLVER",
           "path": "internal/composition/registry_env.go",
-          "line": 78
+          "line": 80
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-GO--WITHNOPUBLICDEFAULT",
           "path": "internal/composition/registry_env.go",
-          "line": 39
+          "line": 41
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-REGISTRY-GO--NEWCUEREGISTRY",
@@ -22589,6 +22589,7 @@
         "VER-INF-TEST-COMPOSITION_ZIP_SAFETY_TEST-5473B0",
         "VER-INF-TEST-REGISTRY_ENV_TEST-DA51DF",
         "VER-INF-TEST-SERVER_TEST-79BF84",
+        "VER-INF-TEST-STAGE_TEST-4E9FDB",
         "VER-INF-TEST-SYSML_EXPORT_TEST-819D9B"
       ],
       "result": "not-run",
@@ -28895,7 +28896,7 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-GO--NEWMODULERESOLVER",
           "path": "internal/composition/registry_env.go",
-          "line": 78
+          "line": 80
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-BUMP-GO--BUMP",
@@ -29639,6 +29640,7 @@
         "VER-INF-TEST-CHECK_TEST-72E628",
         "VER-INF-TEST-HELP_TEST-30B7ED",
         "VER-INF-TEST-PLAN_TEST-2CD695",
+        "VER-INF-TEST-STAGE_TEST-4E9FDB",
         "VER-INF-TEST-SYNC_TEST-864483",
         "VER-INF-TEST-WRITEFILE_TEST-7BF459",
         "VER-INF-TEST-YAMLEDIT_TEST-8FA671"
@@ -31293,12 +31295,12 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-GO--HASDEFAULTROUTE",
           "path": "internal/composition/registry_env.go",
-          "line": 58
+          "line": 60
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-GO--WITHNOPUBLICDEFAULT",
           "path": "internal/composition/registry_env.go",
-          "line": 39
+          "line": 41
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTSTAGEDMODULES",

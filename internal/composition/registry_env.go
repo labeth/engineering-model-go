@@ -33,7 +33,9 @@ func CUERegistry() string {
 // default registry when it names no default: none for a blank v, v when one
 // of its routes has no module prefix, and v followed by none when it has
 // prefix routes only. A file: or inline: configuration is returned as it is:
-// its defaultRegistry is its own.
+// CUE gives one without a defaultRegistry its public registry as the
+// default, so such a configuration names its defaultRegistry itself (none
+// for no registry).
 // TRLC-LINKS: REQ-EMG-047, REQ-EMG-080
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, REF-CUE-OCI-MODULE-REGISTRY
 func WithNoPublicDefault(v string) string {
@@ -82,11 +84,11 @@ func NewModuleResolver() (*modconfig.Resolver, error) {
 // fetchHint is the advice a fetch that found no registry for the module adds
 // when CUE_REGISTRY is not set; another failure (a cache folder, lock or
 // unpack error) gets none. modregistry reports a module that resolves to no
-// registry as ErrNotFound.
+// registry as ErrNotFound (it maps ErrRegistryNotFound to it).
 // TRLC-LINKS: REQ-EMG-047
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION
 func fetchHint(err error) string {
-	if cueRegistrySet() || !(errors.Is(err, modregistry.ErrNotFound) || errors.Is(err, modregistry.ErrRegistryNotFound)) {
+	if cueRegistrySet() || !errors.Is(err, modregistry.ErrNotFound) {
 		return ""
 	}
 	return "; CUE_REGISTRY is not set, so the engine uses no registry: " +
