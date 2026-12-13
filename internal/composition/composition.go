@@ -796,7 +796,7 @@ func (r *compositionResolver) locateModule(dependency model.ManifestDependency, 
 	} else {
 		var err error
 		if moduleRoot, err = r.fetchModule(mv); err != nil {
-			return "", errAt("composition.module_fetch_failed", fmt.Sprintf("dependency %q module %s: %v%s", dependency.Alias, mv, err, fetchHint()), parentManifest)
+			return "", errAt("composition.module_fetch_failed", fmt.Sprintf("dependency %q module %s: %v%s", dependency.Alias, mv, err, fetchHint(err)), parentManifest)
 		}
 	}
 	// Confine the dependency before reading any file it names.
@@ -990,7 +990,7 @@ func (r *compositionResolver) keepVerified(e moduleEntry, err error) (string, er
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, REF-CUE-OCI-MODULE-REGISTRY, DO-MODEL-MODULE-ARCHIVE, FLOW-ENGINE-INTEGRATIONS
 func (r *compositionResolver) remoteModule(mv module.Version) (*modregistry.Module, error) {
 	if r.moduleClient == nil {
-		resolver, err := newModuleResolver()
+		resolver, err := NewModuleResolver()
 		if err != nil {
 			return nil, err
 		}

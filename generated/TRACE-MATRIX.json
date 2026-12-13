@@ -22440,22 +22440,37 @@
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-GO--CUEREGISTRY",
           "path": "internal/composition/registry_env.go",
-          "line": 25
+          "line": 28
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-GO--CUEREGISTRYSET",
           "path": "internal/composition/registry_env.go",
-          "line": 35
+          "line": 70
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-GO--FETCHHINT",
           "path": "internal/composition/registry_env.go",
-          "line": 50
+          "line": 88
+        },
+        {
+          "symbol": "CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-GO--HASDEFAULTROUTE",
+          "path": "internal/composition/registry_env.go",
+          "line": 58
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-GO--NEWMODULERESOLVER",
           "path": "internal/composition/registry_env.go",
-          "line": 43
+          "line": 78
+        },
+        {
+          "symbol": "CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-GO--WITHNOPUBLICDEFAULT",
+          "path": "internal/composition/registry_env.go",
+          "line": 39
+        },
+        {
+          "symbol": "CODE-INTERNAL-ENGWS-REGISTRY-GO--NEWCUEREGISTRY",
+          "path": "internal/engws/registry.go",
+          "line": 57
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-SYSML-SYSML-EXPORT-GO--ADDEXTERNALENDPOINTS",
@@ -22574,7 +22589,6 @@
         "VER-INF-TEST-COMPOSITION_ZIP_SAFETY_TEST-5473B0",
         "VER-INF-TEST-REGISTRY_ENV_TEST-DA51DF",
         "VER-INF-TEST-SERVER_TEST-79BF84",
-        "VER-INF-TEST-STAGE_TEST-4E9FDB",
         "VER-INF-TEST-SYSML_EXPORT_TEST-819D9B"
       ],
       "result": "not-run",
@@ -28879,6 +28893,11 @@
           "line": 17
         },
         {
+          "symbol": "CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-GO--NEWMODULERESOLVER",
+          "path": "internal/composition/registry_env.go",
+          "line": 78
+        },
+        {
           "symbol": "CODE-INTERNAL-ENGWS-BUMP-GO--BUMP",
           "path": "internal/engws/bump.go",
           "line": 97
@@ -29431,17 +29450,17 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-REGISTRY-GO--MODULEVERSIONS",
           "path": "internal/engws/registry.go",
-          "line": 99
+          "line": 101
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-REGISTRY-GO--NEWCUEREGISTRY",
           "path": "internal/engws/registry.go",
-          "line": 55
+          "line": 57
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-REGISTRY-GO--PUBLISHED",
           "path": "internal/engws/registry.go",
-          "line": 74
+          "line": 76
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-SCAN-GO--ANYCONTAINS",
@@ -31272,6 +31291,16 @@
           "line": 17
         },
         {
+          "symbol": "CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-GO--HASDEFAULTROUTE",
+          "path": "internal/composition/registry_env.go",
+          "line": 58
+        },
+        {
+          "symbol": "CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-GO--WITHNOPUBLICDEFAULT",
+          "path": "internal/composition/registry_env.go",
+          "line": 39
+        },
+        {
           "symbol": "CODE-INTERNAL-ENGWS-CLI-GO--PRINTSTAGEDMODULES",
           "path": "internal/engws/cli.go",
           "line": 969
@@ -31299,7 +31328,7 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--BLOB",
           "path": "internal/engws/stage.go",
-          "line": 739
+          "line": 728
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--CHECKGOMODULE",
@@ -31322,49 +31351,44 @@
           "line": 164
         },
         {
-          "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--HASDEFAULTROUTE",
-          "path": "internal/engws/stage.go",
-          "line": 568
-        },
-        {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--LOADLAYOUT",
           "path": "internal/engws/stage.go",
-          "line": 688
+          "line": 677
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--LSTAT",
           "path": "internal/engws/stage.go",
-          "line": 822
+          "line": 811
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--LSTAT",
-          "path": "internal/engws/stage.go",
-          "line": 838
-        },
-        {
-          "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--MANIFEST",
-          "path": "internal/engws/stage.go",
-          "line": 708
-        },
-        {
-          "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--OPEN",
           "path": "internal/engws/stage.go",
           "line": 827
         },
         {
+          "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--MANIFEST",
+          "path": "internal/engws/stage.go",
+          "line": 697
+        },
+        {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--OPEN",
           "path": "internal/engws/stage.go",
-          "line": 843
+          "line": 816
+        },
+        {
+          "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--OPEN",
+          "path": "internal/engws/stage.go",
+          "line": 832
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--PATH",
           "path": "internal/engws/stage.go",
-          "line": 819
+          "line": 808
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--PATH",
           "path": "internal/engws/stage.go",
-          "line": 835
+          "line": 824
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--PREPARESTAGE",
@@ -31374,7 +31398,7 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--PUSHBLOB",
           "path": "internal/engws/stage.go",
-          "line": 728
+          "line": 717
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--PUT",
@@ -31394,17 +31418,17 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--REGISTRY",
           "path": "internal/engws/stage.go",
-          "line": 756
+          "line": 745
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--RESOLVETOREGISTRY",
           "path": "internal/engws/stage.go",
-          "line": 811
+          "line": 800
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--SERVESTAGING",
           "path": "internal/engws/stage.go",
-          "line": 617
+          "line": 606
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--STAGE",
@@ -31414,17 +31438,17 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--STAGEAWAITSERVER",
           "path": "internal/engws/stage.go",
-          "line": 657
+          "line": 646
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--STAGECHECKLOOPBACK",
           "path": "internal/engws/stage.go",
-          "line": 642
+          "line": 631
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--STAGECUEROUTES",
           "path": "internal/engws/stage.go",
-          "line": 546
+          "line": 547
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--STAGECUEZIP",
@@ -31434,7 +31458,7 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--STAGEENV",
           "path": "internal/engws/stage.go",
-          "line": 528
+          "line": 529
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--STAGEGOMODULE",
@@ -31454,7 +31478,7 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--STAGEKEEPROUTE",
           "path": "internal/engws/stage.go",
-          "line": 580
+          "line": 569
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--STAGELISTWALK",
@@ -31469,7 +31493,7 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--STAGENOSUMDB",
           "path": "internal/engws/stage.go",
-          "line": 589
+          "line": 578
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--STAGEPREPAREALL",
@@ -31504,7 +31528,7 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--WRITEBLOB",
           "path": "internal/engws/stage.go",
-          "line": 777
+          "line": 766
         },
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--WRITEGOPROXYLISTS",
@@ -31514,7 +31538,7 @@
         {
           "symbol": "CODE-INTERNAL-ENGWS-STAGE-GO--WRITEINDEX",
           "path": "internal/engws/stage.go",
-          "line": 795
+          "line": 784
         }
       ],
       "verifications": [

@@ -425,7 +425,7 @@ func TestStageEnvMergesExistingSettings(t *testing.T) {
 // fetched from CUE's public registry; a default the user set is kept.
 // Mutation: dropping the none default, or adding it next to the user's
 // default, fails this test.
-// TRLC-LINKS: REQ-EMG-080, REQ-EMG-047
+// TRLC-LINKS: REQ-EMG-080
 func TestStageEnvNamesNoPublicDefaultRegistry(t *testing.T) {
 	result := StageResult{GoProxyDir: "/w/.engmod/staging/goproxy", Modules: []StagedModule{
 		{Name: "svc", ModulePath: "example.com/fam/svc@v0", Version: "v0.1.0"},
@@ -434,6 +434,8 @@ func TestStageEnvNamesNoPublicDefaultRegistry(t *testing.T) {
 		"":                                "CUE_REGISTRY=example.com/fam/svc=127.0.0.1:5000+insecure,none",
 		"example.com/other=r.example.com": "CUE_REGISTRY=example.com/fam/svc=127.0.0.1:5000+insecure,example.com/other=r.example.com,none",
 		"registry.example.com":            "CUE_REGISTRY=example.com/fam/svc=127.0.0.1:5000+insecure,registry.example.com",
+		"none":                            "CUE_REGISTRY=example.com/fam/svc=127.0.0.1:5000+insecure,none",
+		"example.com/fam/svc=r.example":   "CUE_REGISTRY=example.com/fam/svc=127.0.0.1:5000+insecure,none",
 	} {
 		env := StageEnv(result, "127.0.0.1:5000", map[string]string{"CUE_REGISTRY": current})
 		if env[0] != want {

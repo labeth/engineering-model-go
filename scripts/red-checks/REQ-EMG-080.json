@@ -3,17 +3,10 @@
   "checks": [
     {
       "file": "internal/engws/stage.go",
-      "find": "\tif !hasDefaultRoute(routes) {\n",
-      "replace": "\tif false && !hasDefaultRoute(routes) {\n",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/composition", "./internal/engws", "-run", "TestAnUnsetCUERegistry|TestStageEnv"],
+      "find": "\tif !composition.HasDefaultRoute(routes) {\n",
+      "replace": "\tif false && !composition.HasDefaultRoute(routes) {\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/engws", "-run", "TestStageEnv"],
       "expected": { "verdict": "RED", "assertion": "TestStageEnvNamesNoPublicDefaultRegistry" }
-    },
-    {
-      "file": "internal/engws/stage.go",
-      "find": "\t\tif !strings.Contains(part, \"=\") {\n\t\t\treturn true\n",
-      "replace": "\t\tif !strings.Contains(part, \"=\") {\n\t\t\treturn false\n",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/composition", "./internal/engws", "-run", "TestAnUnsetCUERegistry|TestStageEnv"],
-      "expected": { "verdict": "RED", "assertion": "TestStageEnvMergesExistingSettings" }
     }
   ]
 }

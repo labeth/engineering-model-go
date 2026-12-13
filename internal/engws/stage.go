@@ -518,8 +518,9 @@ func stageListWalk(path string, d os.DirEntry, err error) error {
 
 // StageEnv returns the environment to run the gate against the staging
 // area: CUE_REGISTRY routes every staged module to host (merged with the
-// current CUE_REGISTRY, replacing routes for the same prefix; omitted when
-// host is empty), GOPROXY is the file proxy with no fallback, GONOPROXY=none
+// current CUE_REGISTRY, replacing routes for the same prefix, and ending in
+// none when the current one names no default registry; omitted when host is
+// empty), GOPROXY is the file proxy with no fallback, GONOPROXY=none
 // makes private patterns use it, GONOSUMDB names the staged Go modules plus
 // the current GONOSUMDB or GOPRIVATE, and ENGMOD_WORK=off with GOWORK=off
 // make every dependency resolve from staging instead of the checkouts.
@@ -556,22 +557,10 @@ func stageCUERoutes(result StageResult, host string, current map[string]string) 
 			routes = append(routes, part)
 		}
 	}
-	if !hasDefaultRoute(routes) {
+	if !composition.HasDefaultRoute(routes) {
 		routes = append(routes, composition.CUERegistryNone)
 	}
 	return strings.Join(routes, ",")
-}
-
-// hasDefaultRoute reports whether a CUE_REGISTRY route list names a default
-// registry: a part without a prefix.
-// TRLC-LINKS: REQ-EMG-080
-func hasDefaultRoute(routes []string) bool {
-	for _, part := range routes {
-		if !strings.Contains(part, "=") {
-			return true
-		}
-	}
-	return false
 }
 
 // stageKeepRoute reports whether a CUE_REGISTRY part is kept: not empty and

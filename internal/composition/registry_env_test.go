@@ -2,10 +2,14 @@
 package composition
 
 import (
+	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"cuelang.org/go/mod/modregistry"
 
 	"github.com/labeth/engineering-model-go/internal/testutil"
 )
@@ -23,7 +27,7 @@ func unsetCUERegistry(t *testing.T) {
 // gives the fixture module, and whether it gives one.
 func resolvedHost(t *testing.T) (string, bool) {
 	t.Helper()
-	resolver, err := newModuleResolver()
+	resolver, err := NewModuleResolver()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -39,29 +43,60 @@ func resolvedHost(t *testing.T) (string, bool) {
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, REF-CUE-OCI-MODULE-REGISTRY
 func TestAnUnsetCUERegistryResolvesToNoRegistry(t *testing.T) {
 	unsetCUERegistry(t)
-	if got := cueRegistry(); got != "none" {
-		t.Errorf("unset: cueRegistry() = %q, want none", got)
+	if got := CUERegistry(); got != "none" {
+		t.Errorf("unset: CUERegistry() = %q, want none", got)
 	}
 	if host, ok := resolvedHost(t); ok {
 		t.Errorf("unset: the module resolves to %s, want no registry", host)
 	}
-	t.Setenv("CUE_REGISTRY", "  ")
-	if host, ok := resolvedHost(t); ok {
-		t.Errorf("blank: the module resolves to %s, want no registry", host)
-	}
-	t.Setenv("CUE_REGISTRY", "127.0.0.1:5000+insecure")
-	if host, ok := resolvedHost(t); !ok || host != "127.0.0.1:5000" {
-		t.Errorf("a set CUE_REGISTRY is not used: %q %v", host, ok)
+	for _, c := range []struct{ value, wantHost string }{
+		{"  ", ""},
+		{"example.com/other=127.0.0.1:5000+insecure", ""},
+		{"simple:", ""},
+		{"127.0.0.1:5000+insecure", "127.0.0.1:5000"},
+	} {
+		t.Setenv("CUE_REGISTRY", c.value)
+		if host, _ := resolvedHost(t); host != c.wantHost {
+			t.Errorf("CUE_REGISTRY=%q: the module resolves to %q, want %q", c.value, host, c.wantHost)
+		}
 	}
 }
 
-// A composition with a registry dependency and no CUE_REGISTRY fetches
-// nothing: the dependency is composition.module_fetch_failed, and the
-// message says that no registry is set and how to name one.
+// A CUE_REGISTRY value gets none as its default registry exactly when it
+// names no default; a file: or inline: configuration is kept as it is.
+// Mutation: appending none after a default, or not after prefix routes
+// only, fails this test.
+// TRLC-LINKS: REQ-EMG-047
+// ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, REF-CUE-OCI-MODULE-REGISTRY
+func TestWithNoPublicDefault(t *testing.T) {
+	for v, want := range map[string]string{
+		"":                                "none",
+		"  ":                              "none",
+		"none":                            "none",
+		"simple:":                         "none",
+		"registry.example.com":            "registry.example.com",
+		" registry.example.com ":          "registry.example.com",
+		"a.example=r.example.com":         "a.example=r.example.com,none",
+		"a.example=r.example.com,none":    "a.example=r.example.com,none",
+		"a.example=r.example.com,reg.com": "a.example=r.example.com,reg.com",
+		"simple:a.example=r.example.com":  "simple:a.example=r.example.com,none",
+		"file:/etc/cue/registry.cue":      "file:/etc/cue/registry.cue",
+		"inline:{}":                       "inline:{}",
+	} {
+		if got := WithNoPublicDefault(v); got != want {
+			t.Errorf("WithNoPublicDefault(%q) = %q, want %q", v, got, want)
+		}
+	}
+}
+
+// A composition with a registry dependency and no CUE_REGISTRY reports the
+// dependency as composition.module_fetch_failed, and the message says that
+// no registry is set and how to name one. That no registry is contacted is
+// TestAnUnsetCUERegistryResolvesToNoRegistry.
 // Mutation: dropping the hint, or adding it when CUE_REGISTRY is set, fails this test.
 // TRLC-LINKS: REQ-EMG-047
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, REF-CUE-OCI-MODULE-REGISTRY
-func TestAnUnsetCUERegistryFetchesNothingAndSaysSo(t *testing.T) {
+func TestAFetchWithoutCUERegistrySaysHowToSetOne(t *testing.T) {
 	unsetCUERegistry(t)
 	workspace := filepath.Join(t.TempDir(), "workspace")
 	testutil.WriteParentWithOCIModule(t, workspace, testutil.OCIParent{Path: "models.atlas.example/shared-edge@v0", Version: "v0.1.0"})
@@ -75,10 +110,27 @@ func TestAnUnsetCUERegistryFetchesNothingAndSaysSo(t *testing.T) {
 	if !strings.Contains(d.Message, "CUE_REGISTRY is not set, so the engine uses no registry") || !strings.Contains(d.Message, "registry.cue.works") {
 		t.Errorf("the failure does not say how to set a registry: %s", d.Message)
 	}
-	t.Setenv("CUE_REGISTRY", "models.atlas.example=127.0.0.1:1+insecure")
+	// A set CUE_REGISTRY whose routes do not name the module: the fetch
+	// finds no registry (none is its default) and contacts nothing.
+	t.Setenv("CUE_REGISTRY", "other.example=127.0.0.1:1+insecure")
 	res, err = GenerateCompositionFromFile(filepath.Join(workspace, "engmod.yml"))
 	requireEqual(t, err, nil)
 	if d := firstDiag(res.Diagnostics, "composition.module_fetch_failed"); d == nil || strings.Contains(d.Message, "CUE_REGISTRY is not set") {
 		t.Errorf("a set CUE_REGISTRY gets the unset hint: %v", d)
+	}
+}
+
+// The hint is added only to a failure that found no registry for the module,
+// and only while CUE_REGISTRY is not set.
+// Mutation: adding the hint to every failure fails this test.
+// TRLC-LINKS: REQ-EMG-047
+// ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION
+func TestTheFetchHintIsOnlyForAMissingRegistry(t *testing.T) {
+	unsetCUERegistry(t)
+	if fetchHint(fmt.Errorf("fetch: %w", modregistry.ErrNotFound)) == "" {
+		t.Error("no hint for a module that resolves to no registry")
+	}
+	if got := fetchHint(errors.New("mkdir .engmod/modules: permission denied")); got != "" {
+		t.Errorf("a local failure gets the hint: %q", got)
 	}
 }

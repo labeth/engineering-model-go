@@ -2,31 +2,66 @@
 package composition
 
 // The CUE registry the engine fetches modules from. CUE itself falls back to
-// its public registry (registry.cue.works) when CUE_REGISTRY is unset; the
-// engine does not. An unset or empty CUE_REGISTRY resolves as none, so a
-// composition fetches nothing from a registry the project did not name, and a
-// person opts in by setting CUE_REGISTRY (for example to registry.cue.works).
+// its public registry (registry.cue.works) for every module that CUE_REGISTRY
+// routes nowhere: when it is unset, and when it names prefix routes only. The
+// engine does not: it resolves with none as the default registry in both
+// cases, so a composition fetches nothing from a registry the project did not
+// name, and a person opts in by naming one (for example registry.cue.works).
 
 import (
+	"errors"
 	"os"
 	"strings"
 
 	"cuelang.org/go/mod/modconfig"
+	"cuelang.org/go/mod/modregistry"
 )
 
 // CUERegistryNone is the CUE_REGISTRY value that routes every module to no
 // registry.
 const CUERegistryNone = "none"
 
-// cueRegistry is the CUE_REGISTRY value the engine resolves modules with:
-// the environment's, or none when it is unset or empty.
+// CUERegistry is the CUE_REGISTRY value the engine resolves modules with: the
+// environment's, with none as the default registry when it names no default.
 // TRLC-LINKS: REQ-EMG-047
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, REF-CUE-OCI-MODULE-REGISTRY
-func cueRegistry() string {
-	if v := strings.TrimSpace(os.Getenv("CUE_REGISTRY")); v != "" {
+func CUERegistry() string {
+	return WithNoPublicDefault(os.Getenv("CUE_REGISTRY"))
+}
+
+// WithNoPublicDefault returns the CUE_REGISTRY value v with none as its
+// default registry when it names no default: none for a blank v, v when one
+// of its routes has no module prefix, and v followed by none when it has
+// prefix routes only. A file: or inline: configuration is returned as it is:
+// its defaultRegistry is its own.
+// TRLC-LINKS: REQ-EMG-047, REQ-EMG-080
+// ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, REF-CUE-OCI-MODULE-REGISTRY
+func WithNoPublicDefault(v string) string {
+	v = strings.TrimSpace(v)
+	if strings.HasPrefix(v, "file:") || strings.HasPrefix(v, "inline:") {
 		return v
 	}
-	return CUERegistryNone
+	routes, _ := strings.CutPrefix(v, "simple:")
+	if strings.TrimSpace(routes) == "" {
+		return CUERegistryNone
+	}
+	if HasDefaultRoute(strings.Split(routes, ",")) {
+		return v
+	}
+	return v + "," + CUERegistryNone
+}
+
+// HasDefaultRoute reports whether a CUE_REGISTRY route list names a default
+// registry: a part without a module prefix.
+// TRLC-LINKS: REQ-EMG-047, REQ-EMG-080
+// ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, REF-CUE-OCI-MODULE-REGISTRY
+func HasDefaultRoute(routes []string) bool {
+	for _, part := range routes {
+		if part = strings.TrimSpace(part); part != "" && !strings.Contains(part, "=") {
+			return true
+		}
+	}
+	return false
 }
 
 // cueRegistrySet reports whether the environment names a CUE registry.
@@ -36,20 +71,25 @@ func cueRegistrySet() bool {
 	return strings.TrimSpace(os.Getenv("CUE_REGISTRY")) != ""
 }
 
-// newModuleResolver is the CUE module resolver of cueRegistry, with CUE's
+// NewModuleResolver is the CUE module resolver of CUERegistry, with CUE's
 // own logins and credential helpers.
-// TRLC-LINKS: REQ-EMG-047
+// TRLC-LINKS: REQ-EMG-047, REQ-EMG-068
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, REF-CUE-OCI-MODULE-REGISTRY
-func newModuleResolver() (*modconfig.Resolver, error) {
-	return modconfig.NewResolver(&modconfig.Config{CUERegistry: cueRegistry()})
+func NewModuleResolver() (*modconfig.Resolver, error) {
+	return modconfig.NewResolver(&modconfig.Config{CUERegistry: CUERegistry()})
 }
 
-// fetchHint is the advice a failed fetch adds when no registry is set.
+// fetchHint is the advice a fetch that found no registry for the module adds
+// when CUE_REGISTRY is not set; another failure (a cache folder, lock or
+// unpack error) gets none. modregistry reports a module that resolves to no
+// registry as ErrNotFound.
 // TRLC-LINKS: REQ-EMG-047
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION
-func fetchHint() string {
-	if cueRegistrySet() {
+func fetchHint(err error) string {
+	if cueRegistrySet() || !(errors.Is(err, modregistry.ErrNotFound) || errors.Is(err, modregistry.ErrRegistryNotFound)) {
 		return ""
 	}
-	return "; CUE_REGISTRY is not set, so the engine uses no registry: set CUE_REGISTRY to the registry that publishes the module (CUE's public one is registry.cue.works) or replace the module with a workspace checkout"
+	return "; CUE_REGISTRY is not set, so the engine uses no registry: " +
+		"set CUE_REGISTRY to the registry that publishes the module (CUE's public one is registry.cue.works) " +
+		"or replace the module with a workspace checkout"
 }
