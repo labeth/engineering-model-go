@@ -28,6 +28,7 @@ import (
 	"cuelang.org/go/mod/modregistry"
 	cuemodule "cuelang.org/go/mod/module"
 	"cuelang.org/go/mod/modzip"
+	"github.com/labeth/engineering-model-go/internal/composition"
 	gomodule "golang.org/x/mod/module"
 	gozip "golang.org/x/mod/zip"
 )
@@ -517,8 +518,9 @@ func stageListWalk(path string, d os.DirEntry, err error) error {
 
 // StageEnv returns the environment to run the gate against the staging
 // area: CUE_REGISTRY routes every staged module to host (merged with the
-// current CUE_REGISTRY, replacing routes for the same prefix; omitted when
-// host is empty), GOPROXY is the file proxy with no fallback, GONOPROXY=none
+// current CUE_REGISTRY, replacing routes for the same prefix, and ending in
+// none when the current one names no default registry; omitted when host is
+// empty), GOPROXY is the file proxy with no fallback, GONOPROXY=none
 // makes private patterns use it, GONOSUMDB names the staged Go modules plus
 // the current GONOSUMDB or GOPRIVATE, and ENGMOD_WORK=off with GOWORK=off
 // make every dependency resolve from staging instead of the checkouts.
@@ -537,7 +539,9 @@ func StageEnv(result StageResult, host string, current map[string]string) []stri
 }
 
 // stageCUERoutes returns the CUE_REGISTRY value: a route to host for every
-// staged module, then the routes of current that name another prefix.
+// staged module, then the routes of current that name another prefix, and
+// none as the default registry when current names no default, so an
+// unstaged module is not fetched from CUE's public registry.
 // TRLC-LINKS: REQ-EMG-080
 // ENGMODEL-LINKS: FU-CLI-ORCHESTRATION, REF-CUE-OCI-MODULE-REGISTRY
 func stageCUERoutes(result StageResult, host string, current map[string]string) string {
@@ -552,6 +556,9 @@ func stageCUERoutes(result StageResult, host string, current map[string]string) 
 		if part = strings.TrimSpace(part); stageKeepRoute(part, staged) {
 			routes = append(routes, part)
 		}
+	}
+	if !composition.HasDefaultRoute(routes) {
+		routes = append(routes, composition.CUERegistryNone)
 	}
 	return strings.Join(routes, ",")
 }

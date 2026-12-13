@@ -1,0 +1,34 @@
+[
+ {
+  "file": "internal/composition/registry_env.go",
+  "find": "\t\treturn CUERegistryNone\n\t}\n\tif HasDefaultRoute",
+  "replace": "\t\treturn \"\"\n\t}\n\tif HasDefaultRoute",
+  "req": [
+   "REQ-EMG-047"
+  ]
+ },
+ {
+  "file": "internal/composition/registry_env.go",
+  "find": "\treturn v + \",\" + CUERegistryNone\n",
+  "replace": "\treturn v\n",
+  "req": [
+   "REQ-EMG-047"
+  ]
+ },
+ {
+  "file": "internal/composition/registry_env.go",
+  "find": "\treturn modconfig.NewResolver(&modconfig.Config{CUERegistry: CUERegistry()})",
+  "replace": "\treturn modconfig.NewResolver(nil)",
+  "req": [
+   "REQ-EMG-047"
+  ]
+ },
+ {
+  "file": "internal/composition/registry_env.go",
+  "find": "part != \"\" && !strings.Contains(part, \"=\") {\n\t\t\treturn true\n",
+  "replace": "part != \"\" && !strings.Contains(part, \"=\") {\n\t\t\treturn false\n",
+  "req": [
+   "REQ-EMG-047"
+  ]
+ }
+]

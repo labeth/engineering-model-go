@@ -95,6 +95,9 @@ func facadePackages1() []implPackage {
 			// the composed validation of internal/asciidoc, internal/generate and
 			// internal/export/exportgate.
 			"ComposeForValidation", "ValidationBundle", "ExcludeUnpublishedReferenceEchoes", "ValidateComposed",
+			// the registry default of composition, engws stage and the engws
+			// publication check (no public CUE registry by default).
+			"CUERegistryNone", "CUERegistry", "WithNoPublicDefault", "HasDefaultRoute", "NewModuleResolver",
 		}, rootName: map[string]string{"LinkDiagnostics": "RequirementLinkDiagnostics", "TierDiagnostics": "CompositionTierDiagnostics"}},
 		{dir: filepath.Join("internal", "reqlinks"), rootName: map[string]string{
 			"Kind": "ContractItemKind", "KindCapability": "ContractItemCapability", "KindAssumption": "ContractItemAssumption",

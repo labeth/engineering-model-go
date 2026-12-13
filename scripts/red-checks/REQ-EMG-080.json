@@ -1,0 +1,12 @@
+{
+  "requirement": "REQ-EMG-080",
+  "checks": [
+    {
+      "file": "internal/engws/stage.go",
+      "find": "\tif !composition.HasDefaultRoute(routes) {\n",
+      "replace": "\tif false && !composition.HasDefaultRoute(routes) {\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/engws", "-run", "TestStageEnv|TestPublicationCheckUsesNoPublicDefault"],
+      "expected": { "verdict": "RED", "assertion": "TestStageEnvNamesNoPublicDefaultRegistry" }
+    }
+  ]
+}
