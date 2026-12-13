@@ -80,6 +80,18 @@ func hasModelRecords(format string) bool {
 // TRLC-LINKS: REQ-EMG-330
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
 func modelRecords(e model.ElectronicsModel, board model.Board, parts map[string]bool) ([]ManifestRecord, error) {
+	out, err := variantRecords(board)
+	if err != nil {
+		return nil, err
+	}
+	named, err := partRecords(e, parts)
+	return append(out, named...), err
+}
+
+// variantRecords are the records of the variants of the board, in order.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func variantRecords(board model.Board) ([]ManifestRecord, error) {
 	var out []ManifestRecord
 	for _, v := range board.AllVariants() {
 		sum, err := recordHash(v)
@@ -88,23 +100,40 @@ func modelRecords(e model.ElectronicsModel, board model.Board, parts map[string]
 		}
 		out = append(out, ManifestRecord{Kind: RecordVariant, ID: v.Name, SHA256: sum})
 	}
+	return out, nil
+}
+
+// partRecords are the records of the named parts, sorted by ID.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func partRecords(e model.ElectronicsModel, parts map[string]bool) ([]ManifestRecord, error) {
 	var ids []string
 	for id := range parts {
 		ids = append(ids, id)
 	}
 	sort.Strings(ids)
 	byID := partsByID(e)
+	var out []ManifestRecord
 	for _, id := range ids {
-		sum := ""
-		if p, ok := byID[id]; ok {
-			var err error
-			if sum, err = recordHash(p); err != nil {
-				return nil, fmt.Errorf("part %s: %w", id, err)
-			}
+		sum, err := partHash(byID, id)
+		if err != nil {
+			return nil, fmt.Errorf("part %s: %w", id, err)
 		}
 		out = append(out, ManifestRecord{Kind: RecordPart, ID: id, SHA256: sum})
 	}
 	return out, nil
+}
+
+// partHash is the record hash of a named part, or "" when the model lacks
+// it.
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func partHash(byID map[string]model.Part, id string) (string, error) {
+	p, ok := byID[id]
+	if !ok {
+		return "", nil
+	}
+	return recordHash(p)
 }
 
 // partsByID indexes the parts of the electronics document.
@@ -182,22 +211,34 @@ func changedRecords(e model.ElectronicsModel, board model.Board, records []Manif
 	return append(changed, unrecordedVariants(board, recorded)...)
 }
 
-// recordChange says how a record differs from the model now, or "".
+// recordChange says how a record differs from the model now, or "". A part
+// recorded with an empty hash was not in the model at the release: it is a
+// change once the model has it.
 // TRLC-LINKS: REQ-EMG-329
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
 func recordChange(now map[string]string, r ManifestRecord) string {
 	sum, ok := now[r.Kind+"|"+r.ID]
+	if r.SHA256 == "" && r.Kind == RecordPart {
+		return absentPartChange(ok, r.ID)
+	}
 	switch {
-	case !ok && r.Kind == RecordPart && r.SHA256 == "":
-		return ""
-	case ok && r.SHA256 == "":
-		return fmt.Sprintf("%s %s (added to the model)", r.Kind, r.ID)
 	case !ok:
 		return fmt.Sprintf("%s %s (not in the model)", r.Kind, r.ID)
 	case sum != r.SHA256:
 		return r.Kind + " " + r.ID
 	}
 	return ""
+}
+
+// absentPartChange is the change of a part the release did not find in the
+// model: none while the model still lacks it.
+// TRLC-LINKS: REQ-EMG-329
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func absentPartChange(inModel bool, id string) string {
+	if !inModel {
+		return ""
+	}
+	return fmt.Sprintf("%s %s (added to the model)", RecordPart, id)
 }
 
 // unrecordedVariants are the variants of the board the manifest lacks.

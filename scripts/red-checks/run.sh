@@ -124,5 +124,5 @@ check electronics-contract.json ./internal/trace ./internal/electronics ./intern
 # the firmware sees by tier, the pinned tool and configuration of an external simulator, and the trace rows.
 check board-simulators.json ./internal/electronics ./internal/codescan ./internal/validate ./internal/trace ./cmd/engkicad -run 'TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings'
 # REQ-EMG-329 and REQ-EMG-330: the model records of the release manifest, format engkicad-release/2 (ADR-EMG-324, R5).
-check release-manifest-v2.json ./internal/electronics -run 'TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts'
+check release-manifest-v2.json ./internal/electronics -run 'TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts|TestAnUnhashableRecordStopsTheRelease'
 exit $status

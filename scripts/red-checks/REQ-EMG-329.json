@@ -26,63 +26,63 @@
       "file": "internal/electronics/release.go",
       "find": "\tc.checkModelRecords(at, m)\n",
       "replace": "",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts|TestAnUnhashableRecordStopsTheRelease"],
       "expected": { "verdict": "RED", "assertion": "TestReleaseManifestHashesTheModelRecords" }
     },
     {
       "file": "internal/electronics/release_model.go",
       "find": "\tcase sum != r.SHA256:\n",
       "replace": "\tcase sum != r.SHA256 && sum == \"\":\n",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts|TestAnUnhashableRecordStopsTheRelease"],
       "expected": { "verdict": "RED", "assertion": "TestReleaseManifestHashesTheModelRecords" }
     },
     {
       "file": "internal/electronics/release_model.go",
       "find": "\tcase !ok:\n",
       "replace": "\tcase false && !ok:\n",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts|TestAnUnhashableRecordStopsTheRelease"],
       "expected": { "verdict": "RED", "assertion": "TestReleaseRecordsOfARemovedPartAndANewVariant" }
     },
     {
       "file": "internal/electronics/release_model.go",
       "find": "\t\tif !recorded[RecordVariant+\"|\"+v.Name] {\n",
       "replace": "\t\tif false {\n",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts|TestAnUnhashableRecordStopsTheRelease"],
       "expected": { "verdict": "RED", "assertion": "TestReleaseRecordsOfARemovedPartAndANewVariant" }
     },
     {
       "file": "internal/electronics/release_model.go",
       "find": "\treturn format == ManifestFormat || format == ManifestFormatV1\n",
       "replace": "\treturn format == ManifestFormat\n",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts|TestAnUnhashableRecordStopsTheRelease"],
       "expected": { "verdict": "RED", "assertion": "TestReleaseManifestFormatOneIsStillRead" }
     },
     {
       "file": "internal/electronics/release_model.go",
       "find": "func hasModelRecords(format string) bool {\n\treturn format != ManifestFormatV1\n}",
       "replace": "func hasModelRecords(format string) bool {\n\treturn true\n}",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts|TestAnUnhashableRecordStopsTheRelease"],
       "expected": { "verdict": "RED", "assertion": "TestReleaseManifestFormatOneIsStillRead" }
     },
     {
       "file": "internal/electronics/release_model.go",
       "find": "\tdata, err := json.Marshal(v)\n",
       "replace": "\tdata, err := json.MarshalIndent(v, \"\", \" \")\n",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts|TestAnUnhashableRecordStopsTheRelease"],
       "expected": { "verdict": "RED", "assertion": "TestRecordHashesArePinned" }
     },
     {
       "file": "internal/electronics/release_model.go",
-      "find": "\tcase ok && r.SHA256 == \"\":\n\t\treturn fmt.Sprintf(\"%s %s (added to the model)\", r.Kind, r.ID)\n",
-      "replace": "",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts"],
+      "find": "\tif !inModel {\n\t\treturn \"\"\n\t}\n",
+      "replace": "\tif !inModel || true {\n\t\treturn \"\"\n\t}\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts|TestAnUnhashableRecordStopsTheRelease"],
       "expected": { "verdict": "RED", "assertion": "TestModelRecordsNameTheBOMParts" }
     },
     {
       "file": "internal/electronics/release_model.go",
       "find": "\t\tif len(m.Model) > 0 {\n",
       "replace": "\t\tif false && len(m.Model) > 0 {\n",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts|TestAnUnhashableRecordStopsTheRelease"],
       "expected": { "verdict": "RED", "assertion": "TestReleaseManifestFormatOneIsStillRead" }
     }
   ]

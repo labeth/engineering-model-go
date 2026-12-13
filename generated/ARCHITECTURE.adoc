@@ -219,7 +219,7 @@ a[href^="#SEC_VIEW_"] {
 |[[REF_CATALOG_FU_ELECTRONICS_CHECKS]]<<REF_IDX-CATALOG_FU_ELECTRONICS_CHECKS,electronics checks>> (FU-ELECTRONICS-CHECKS)
 |Checks a KiCad schematic and its netlist against the electronics document of the model and generates the KiCad custom rules and the Rust constants of its hardware interfaces. Aliases:KiCad checks, engkicad
 |[[REF_CATALOG_EVT_ELECTRONICS_OUTPUT_REQUESTED]]<<REF_IDX-CATALOG_EVT_ELECTRONICS_OUTPUT_REQUESTED,electronics output is requested>> (EVT-ELECTRONICS-OUTPUT-REQUESTED)
-|Event indicating a caller asked engkicad to write the normalized BOMs of a board, its release package or the generated hardware contract. Aliases:engkicad output requested
+|Event indicating a caller asked engkicad to write the normalized BOMs of a board, its release package, the generated hardware contract or the rules of its boards, or to check those generated files. Aliases:engkicad output requested
 |[[REF_CATALOG_SYS_ENGINEERING_MODEL_GO]]<<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> (SYS-ENGINEERING-MODEL-GO)
 |Go-based architecture modeling system that generates docs, analysis views, and compliance artifacts. Aliases:engineering model toolchain, engmodel
 |[[REF_CATALOG_DATA_ENTITY_INDEX]]<<REF_IDX-CATALOG_DATA_ENTITY_INDEX,entity index>> (DATA-ENTITY-INDEX)
@@ -54581,7 +54581,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 [[REF_REQ_REQ_EMG_329]]
 ==== REQ-EMG-329
 
-When <<REF_IDX-CATALOG_EVT_GENERATION_RUN_REQUESTED,generation run is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall check the design package of each released board against its manifest and report a missing output, a file, source, variant or part that differs from its hash, a revision that is not the board's and ERC or DRC that did not pass.
+When <<REF_IDX-CATALOG_EVT_GENERATION_RUN_REQUESTED,generation run is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall check the design package of each released board against its manifest and report a missing output, a file, source, variant or part that differs from its hash or is not listed, a revision that is not the board's and ERC or DRC that did not pass.
 
 
 NOTE: ADR-EMG-324. A board has revision and release (status draft or released, dir, outputs). electronics.revision_mismatch (schematic, board file, manifest), release_incomplete, release_stale (source hashes stand for file times, which git does not keep), release_unclean. A verification of kind release passes when the package checks find no error.
@@ -54617,7 +54617,7 @@ flowchart TB
   CODE_REQ_EMG_329_RELEASE_GO["release.go: 75, 103, 123, 137, 163, 180, 202, 215, 229, 252, 269, 281, 295, 308, 320, 331, 346, 360, 383"]:::code_element
   RTC_FU_ELECTRONICS_CHECKS_RUNTIME --->|implemented_by| CODE_REQ_EMG_329_RELEASE_GO
   REQC_REQ_EMG_329 -->|code trace| CODE_REQ_EMG_329_RELEASE_GO
-  CODE_REQ_EMG_329_RELEASE_MODEL_GO["release_model.go: 47, 54, 98, 115, 128, 144, 158"]:::code_element
+  CODE_REQ_EMG_329_RELEASE_MODEL_GO["release_model.go: 51, 60, 73, 113, 126, 141, 156, 172, 188, 206"]:::code_element
   RTC_FU_ELECTRONICS_CHECKS_RUNTIME --->|implemented_by| CODE_REQ_EMG_329_RELEASE_MODEL_GO
   REQC_REQ_EMG_329 -->|code trace| CODE_REQ_EMG_329_RELEASE_MODEL_GO
   CODE_REQ_EMG_329_TRACE_GO["trace.go: 276"]:::code_element
@@ -54627,7 +54627,7 @@ flowchart TB
   REQC_REQ_EMG_329 -->|applies_to| FU_FU_VALIDATION_ENGINE
   VERC_VER_INF_TEST_RELEASE_MODEL_TEST_888674["VER-INF-TEST-RELEASE_MODEL_TEST-888674 (not-run)"]:::verification
   VERC_VER_INF_TEST_RELEASE_MODEL_TEST_888674 -->|verifies| REQC_REQ_EMG_329
-  VERCODE_REQ_EMG_329_VER_INF_TEST_RELEASE_MODEL_TEST_888674_RELEASE_MODEL_TEST_GO["release_model_test.go: 45, 71, 91"]:::code_element
+  VERCODE_REQ_EMG_329_VER_INF_TEST_RELEASE_MODEL_TEST_888674_RELEASE_MODEL_TEST_GO["release_model_test.go: 48, 74, 96, 129, 154"]:::code_element
   VERC_VER_INF_TEST_RELEASE_MODEL_TEST_888674 --->|implemented_by| VERCODE_REQ_EMG_329_VER_INF_TEST_RELEASE_MODEL_TEST_888674_RELEASE_MODEL_TEST_GO
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4["VER-INF-TEST-RELEASE_TEST-39A6A4 (not-run)"]:::verification
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4 -->|verifies| REQC_REQ_EMG_329
@@ -54661,7 +54661,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_ELECTRONICS_OUTPUT_REQUESTED,electronics output is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall run the kicad-cli exports of a board into its release folder and write a manifest with the sha256 of every file and source, of each variant of the board and of each part its BOM lines name, the KiCad version, the revision, the commit and the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> elements.
 
 
-NOTE: ADR-EMG-324. <<REF_IDX-CATALOG_ENGKICAD,engkicad>> release runs kicad-cli with no shell in the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> folder (--kicad-cli names a wrapper): schematic PDF, Gerbers, drill, positions and BOM per variant, STEP, fab and assembly drawings, ERC and DRC reports, the normalized BOMs and manifest.json (engkicad-release/2, which adds the sha256 of each variant and of each part the BOM lines name; a rerun still reads engkicad-release/1). The package is made in a staging folder next to the release folder and swapped in only when it is complete, so a failed run leaves the previous package; the swap removes only the files that the previous manifest of the same board lists. The <<REF_IDX-ENGMODEL_TERM_MODEL,model>> folder, a folder that holds a source of the board, a folder with files but no manifest, a manifest of another format or board and a file the manifest does not list are refused, and then nothing is removed.
+NOTE: ADR-EMG-324. <<REF_IDX-CATALOG_ENGKICAD,engkicad>> release runs kicad-cli with no shell in the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> folder (--kicad-cli names a wrapper): schematic PDF, Gerbers, drill, positions and BOM per variant, STEP, fab and assembly drawings, ERC and DRC reports, the normalized BOMs and manifest.json (engkicad-release/2, which adds the sha256 of each variant and of each part the BOM lines name, with an empty hash for a named part the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> lacks, so adding it later is a change; a rerun still reads engkicad-release/1). The package is made in a staging folder next to the release folder and swapped in only when it is complete, so a run that fails before the swap leaves the previous package; the swap removes only the files that the previous manifest of the same board lists. The <<REF_IDX-ENGMODEL_TERM_MODEL,model>> folder, a folder that holds a source of the board, a folder with files but no manifest, a manifest of another format or board and a file the manifest does not list are refused, and then nothing is removed.
 
 
 
@@ -54688,13 +54688,13 @@ flowchart TB
   CODE_REQ_EMG_330_RELEASE_GO["release.go: 75, 360"]:::code_element
   RTC_FU_ELECTRONICS_CHECKS_RUNTIME --->|implemented_by| CODE_REQ_EMG_330_RELEASE_GO
   REQC_REQ_EMG_330 -->|code trace| CODE_REQ_EMG_330_RELEASE_GO
-  CODE_REQ_EMG_330_RELEASE_MODEL_GO["release_model.go: 47, 54, 64, 86"]:::code_element
+  CODE_REQ_EMG_330_RELEASE_MODEL_GO["release_model.go: 51, 60, 82, 113"]:::code_element
   RTC_FU_ELECTRONICS_CHECKS_RUNTIME --->|implemented_by| CODE_REQ_EMG_330_RELEASE_MODEL_GO
   REQC_REQ_EMG_330 -->|code trace| CODE_REQ_EMG_330_RELEASE_MODEL_GO
   CODE_REQ_EMG_330_RELEASE_PLAN_GO["release_plan.go: 54, 68, 85, 90, 95, 102, 109, 123, 140, 156, 171, 182"]:::code_element
   RTC_FU_ELECTRONICS_CHECKS_RUNTIME --->|implemented_by| CODE_REQ_EMG_330_RELEASE_PLAN_GO
   REQC_REQ_EMG_330 -->|code trace| CODE_REQ_EMG_330_RELEASE_PLAN_GO
-  CODE_REQ_EMG_330_RELEASE_RUN_GO["release_run.go: 50, 82, 90, 107, 124, 143, 157, 171, 184, 197, 216, 228, 244, 266, 286, 299, 328, 345, 353, 369, 386, 401, 419, 433, 446, 463, 483, 499, 525, 538, 552, 566, 574"]:::code_element
+  CODE_REQ_EMG_330_RELEASE_RUN_GO["release_run.go: 50, 82, 90, 107, 124, 143, 157, 171, 184, 197, 216, 228, 244, 266, 286, 299, 328, 345, 353, 369, 386, 401, 419, 433, 446, 463, 485, 501, 527, 540, 554, 568, 576"]:::code_element
   RTC_FU_ELECTRONICS_CHECKS_RUNTIME --->|implemented_by| CODE_REQ_EMG_330_RELEASE_RUN_GO
   REQC_REQ_EMG_330 -->|code trace| CODE_REQ_EMG_330_RELEASE_RUN_GO
   CODE_REQ_EMG_330_SCHEMATIC_GO["schematic.go: 423, 432, 451"]:::code_element
@@ -54704,7 +54704,7 @@ flowchart TB
   REQC_REQ_EMG_330 -->|applies_to| FU_IF_CLI_ENGKICAD
   VERC_VER_INF_TEST_RELEASE_MODEL_TEST_888674["VER-INF-TEST-RELEASE_MODEL_TEST-888674 (not-run)"]:::verification
   VERC_VER_INF_TEST_RELEASE_MODEL_TEST_888674 -->|verifies| REQC_REQ_EMG_330
-  VERCODE_REQ_EMG_330_VER_INF_TEST_RELEASE_MODEL_TEST_888674_RELEASE_MODEL_TEST_GO["release_model_test.go: 45, 71, 91"]:::code_element
+  VERCODE_REQ_EMG_330_VER_INF_TEST_RELEASE_MODEL_TEST_888674_RELEASE_MODEL_TEST_GO["release_model_test.go: 48, 74, 96, 129, 154"]:::code_element
   VERC_VER_INF_TEST_RELEASE_MODEL_TEST_888674 --->|implemented_by| VERCODE_REQ_EMG_330_VER_INF_TEST_RELEASE_MODEL_TEST_888674_RELEASE_MODEL_TEST_GO
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4["VER-INF-TEST-RELEASE_TEST-39A6A4 (not-run)"]:::verification
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4 -->|verifies| REQC_REQ_EMG_330
@@ -61145,7 +61145,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |test
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_329,REQ-EMG-329>>, <<REF_IDX-REQ_REQ_EMG_330,REQ-EMG-330>>
-|Test Code Elements |release_model_test.go:45, 71, 91
+|Test Code Elements |release_model_test.go:48, 74, 96, 129, 154
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_ELECTRONICS_OUTPUT_REQUESTED,EVT-ELECTRONICS-OUTPUT-REQUESTED>>, <<REF_IDX-CATALOG_EVT_GENERATION_RUN_REQUESTED,EVT-GENERATION-RUN-REQUESTED>>, <<REF_IDX-FLOW_FLOW_ELECTRONICS_OUTPUTS,FLOW-ELECTRONICS-OUTPUTS>>, <<REF_IDX-FLOW_FLOW_MODEL_CHANGE_TO_VERIFIED_ARTIFACTS,FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS>>, <<REF_IDX-CATALOG_FU_ELECTRONICS_CHECKS,FU-ELECTRONICS-CHECKS>>, <<REF_IDX-CATALOG_FU_VALIDATION_ENGINE,FU-VALIDATION-ENGINE>>, <<REF_IDX-IF_IF_CLI_ENGKICAD,IF-CLI-ENGKICAD>>
 |Result Summary |not-run:2
 |Evidence |internal/electronics/release_model_test.go
@@ -63004,7 +63004,7 @@ Realized by:
 * `REQ-EMG-326`: When generation run is requested, the engineering model go shall report each part with an end-of-life life cycle and no accepted decision that keeps it, and each part of a model with a board file without a footprint or value.
 * `REQ-EMG-327`: When electronics output is requested, the engineering model go shall read the kicad-cli BOM export of each variant of a board and report each fitted reference without an MPN or a manufacturer and each MPN with several values or footprints, and write the normalized BOM of each variant.
 * `REQ-EMG-328`: When generation run is requested, the engineering model go shall check the assembly variants of each board against the schematic and their BOM exports and report a variant whose DNP and substituted references are not the export's.
-* `REQ-EMG-329`: When generation run is requested, the engineering model go shall check the design package of each released board against its manifest and report a missing output, a file, source, variant or part that differs from its hash, a revision that is not the board's and ERC or DRC that did not pass.
+* `REQ-EMG-329`: When generation run is requested, the engineering model go shall check the design package of each released board against its manifest and report a missing output, a file, source, variant or part that differs from its hash or is not listed, a revision that is not the board's and ERC or DRC that did not pass.
 * `REQ-EMG-330`: When electronics output is requested, the engineering model go shall run the kicad-cli exports of a board into its release folder and write a manifest with the sha256 of every file and source, of each variant of the board and of each part its BOM lines name, the KiCad version, the revision, the commit and the model elements.
 * `REQ-EMG-331`: When generation run is requested, the engineering model go shall report a rail supply that draws from no rail or loops, an LDO whose input is below its output plus its dropout and a regulator whose junction temperature exceeds its maximum.
 * `REQ-EMG-332`: When generation run is requested, the engineering model go shall report each open-drain net without a pull-up, each IC supply pin without a decoupling capacitor on its sheet and each used connector pin without a port.
@@ -70117,7 +70117,7 @@ When generation run is requested, the engineering model go shall check the assem
 [discrete]
 ==== REQ-EMG-329
 
-When generation run is requested, the engineering model go shall check the design package of each released board against its manifest and report a missing output, a file, source, variant or part that differs from its hash, a revision that is not the board's and ERC or DRC that did not pass.
+When generation run is requested, the engineering model go shall check the design package of each released board against its manifest and report a missing output, a file, source, variant or part that differs from its hash or is not listed, a revision that is not the board's and ERC or DRC that did not pass.
 
 [cols="1,4",options="header"]
 |===
@@ -71211,7 +71211,7 @@ Checks a KiCad schematic and its netlist against the electronics document of the
 [discrete]
 ==== engkicad output requested
 
-Event indicating a caller asked engkicad to write the normalized BOMs of a board, its release package or the generated hardware contract.
+Event indicating a caller asked engkicad to write the normalized BOMs of a board, its release package, the generated hardware contract or the rules of its boards, or to check those generated files.
 
 [cols="1,4",options="header"]
 |===
@@ -73577,7 +73577,7 @@ Event indicating a caller asked engkicad to check the KiCad design of a model or
 [discrete]
 ==== EVT-ELECTRONICS-OUTPUT-REQUESTED
 
-Event indicating a caller asked engkicad to write the normalized BOMs of a board, its release package or the generated hardware contract.
+Event indicating a caller asked engkicad to write the normalized BOMs of a board, its release package, the generated hardware contract or the rules of its boards, or to check those generated files.
 
 [cols="1,4",options="header"]
 |===

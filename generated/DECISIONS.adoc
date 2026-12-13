@@ -3557,7 +3557,7 @@ revision, KiCad version, commit, the model elements of the board, the variants, 
 board file, project file, rules) and of each file with its kind and variant, and the sha256 of each variant of the board
 and of each part its BOM lines name. The manifest format changes only by a new version: a new field is a new version,
 and readers keep the old one, so the checks and a rerun read engkicad-release/1 (without the part and variant hashes)
-and engkicad-release/2. It removes only the files that a previous manifest of the board lists. A board with
+and engkicad-release/2. It empties only a folder that already holds a manifest. A board with
 release.status released is held to its package: release_incomplete (no manifest, another format or board, a missing
 output kind or variant), release_stale (a file or source that differs from its hash, a source not listed),
 revision_mismatch (a manifest, schematic or board file of another revision) and release_stale also for a part or variant

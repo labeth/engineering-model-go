@@ -144,12 +144,11 @@ func TestRecordHashesArePinned(t *testing.T) {
 	}
 }
 
-// The records name only the parts the BOM lines name, a named part the
-// model lacks gets an empty hash, and a record without a JSON form stops
-// the release. A part the BOM does not name is not checked, and a named
-// part added to the model later is a change.
-// Mutation: recording every part of the model, dropping the missing part,
-// or hashing a NaN as nothing fails this test.
+// The records name only the parts the BOM lines name, and a named part the
+// model lacks gets an empty hash. A part the BOM does not name is not
+// checked, and a named part added to the model later is a change.
+// Mutation: recording every part of the model, or dropping the missing
+// part, fails this test.
 // TRLC-LINKS: REQ-EMG-329, REQ-EMG-330
 func TestModelRecordsNameTheBOMParts(t *testing.T) {
 	board := model.Board{ID: "BRD-X"}
@@ -158,12 +157,8 @@ func TestModelRecordsNameTheBOMParts(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	var got []string
-	for _, r := range records {
-		got = append(got, r.Kind+" "+r.ID+" "+strconv.Itoa(len(r.SHA256)))
-	}
-	if want := "variant default 64, part PART-A 64, part PART-LATER 0"; strings.Join(got, ", ") != want {
-		t.Errorf("the records are %q, want %q", strings.Join(got, ", "), want)
+	if got, want := recordShapes(records), "variant default 64, part PART-A 64, part PART-LATER 0"; got != want {
+		t.Errorf("the records are %q, want %q", got, want)
 	}
 	if changed := changedRecords(e, board, records); len(changed) != 0 {
 		t.Errorf("an unchanged model has changed records: %v", changed)
@@ -172,11 +167,33 @@ func TestModelRecordsNameTheBOMParts(t *testing.T) {
 	if changed := strings.Join(changedRecords(e, board, records), ", "); changed != "part PART-LATER (added to the model)" {
 		t.Errorf("the changed records are %q, want only the added named part", changed)
 	}
+}
+
+// A record without a JSON form (a NaN) stops the release, and a part that
+// becomes one after the release is a change.
+// Mutation: hashing a NaN as nothing fails this test.
+// TRLC-LINKS: REQ-EMG-329, REQ-EMG-330
+func TestAnUnhashableRecordStopsTheRelease(t *testing.T) {
+	board := model.Board{ID: "BRD-X"}
+	e := model.ElectronicsModel{Parts: []model.Part{{ID: "PART-A"}}}
+	records, err := modelRecords(e, board, map[string]bool{"PART-A": true})
+	if err != nil {
+		t.Fatal(err)
+	}
 	e.Parts[0].Thermal = &model.PartThermal{ThetaJA: math.NaN()}
 	if _, err := modelRecords(e, board, map[string]bool{"PART-A": true}); err == nil {
 		t.Error("a part with a NaN is hashed")
 	}
-	if changed := strings.Join(changedRecords(e, board, records), ", "); !strings.Contains(changed, "part PART-A") {
+	if changed := strings.Join(changedRecords(e, board, records), ", "); changed != "part PART-A" {
 		t.Errorf("a part that cannot be hashed is not changed: %q", changed)
 	}
+}
+
+// recordShapes are the kind, ID and hash length of each record.
+func recordShapes(records []ManifestRecord) string {
+	var out []string
+	for _, r := range records {
+		out = append(out, r.Kind+" "+r.ID+" "+strconv.Itoa(len(r.SHA256)))
+	}
+	return strings.Join(out, ", ")
 }

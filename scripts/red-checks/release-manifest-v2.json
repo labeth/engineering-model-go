@@ -106,8 +106,8 @@
  },
  {
   "file": "internal/electronics/release_model.go",
-  "find": "\tcase ok && r.SHA256 == \"\":\n\t\treturn fmt.Sprintf(\"%s %s (added to the model)\", r.Kind, r.ID)\n",
-  "replace": "",
+  "find": "\tif !inModel {\n\t\treturn \"\"\n\t}\n",
+  "replace": "\tif !inModel || true {\n\t\treturn \"\"\n\t}\n",
   "req": [
    "REQ-EMG-329"
   ]
