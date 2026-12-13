@@ -1452,7 +1452,7 @@ per tier is in [docs/reference.md](docs/reference.md).
    add a `release` verification. From then on the checks hold the package
    to the manifest: a missing output or variant is `release_incomplete`,
    a changed output, source, variant or part is `release_stale`, and a
-   failing ERC, DRC or other verification is `release_unclean`.
+   missing or failing ERC or DRC is `release_unclean`.
 
 #### Board simulators
 

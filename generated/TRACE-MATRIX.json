@@ -68854,7 +68854,7 @@
     },
     {
       "id": "REQ-EMG-329",
-      "text": "When generation run is requested, the engineering model go shall check the design package of each released board against its manifest and report a missing output, a file, source, variant or part that differs from its hash or is not listed, a revision that is not the board's and ERC or DRC that did not pass.",
+      "text": "When generation run is requested, the engineering model go shall check the design package of each released board against its manifest and report a missing output, a file, source, variant or part that differs from its hash, a source or variant that is not listed, a revision that is not the board's and ERC or DRC that did not pass.",
       "units": [
         "EVT-GENERATION-RUN-REQUESTED",
         "FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS",

@@ -165,7 +165,7 @@ var electronicsRuleDocs = []RuleDoc{
 	{Code: "electronics.revision_mismatch", Severity: electronicsError, At: "the title block, the release manifest",
 		Rule: "a schematic root sheet or board file whose title block `rev` is not the board's `revision`, or a release manifest of another revision"},
 	{Code: "electronics.release_incomplete", Severity: electronicsError, At: "`electronics.boards[i].release`",
-		Rule: "a released board (`release.status: released`) without a readable `manifest.json` of format engkicad-release/1 or engkicad-release/2 of the board, or whose manifest lacks a required output (the BOM and positions per variant)"},
+		Rule: "a released board (`release.status: released`) without a readable `manifest.json` of format engkicad-release/1 or engkicad-release/2 of the board, or whose manifest lacks a required output (the BOM and positions per variant), or a manifest of format engkicad-release/1 that carries model records"},
 	{Code: "electronics.release_stale", Severity: electronicsError, At: "`electronics.boards[i].release`",
 		Rule: "a released board whose package file is missing or differs from its sha256 in the manifest, or whose source (sheet files, board file, project file, rules) differs from its hash or is not listed: the outputs are older than the sources; for a manifest of format engkicad-release/2 also a variant or part whose record differs from its hash or is gone from the model, a part the BOM lines name that the model lacked and now has, and a variant of the board that is not listed"},
 	{Code: "electronics.release_unclean", Severity: electronicsError, At: "`electronics.boards[i].release`",

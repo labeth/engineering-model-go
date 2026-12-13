@@ -54622,10 +54622,10 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 [[REF_REQ_REQ_EMG_329]]
 ==== REQ-EMG-329
 
-When <<REF_IDX-CATALOG_EVT_GENERATION_RUN_REQUESTED,generation run is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall check the design package of each released board against its manifest and report a missing output, a file, source, variant or part that differs from its hash or is not listed, a revision that is not the board's and ERC or DRC that did not pass.
+When <<REF_IDX-CATALOG_EVT_GENERATION_RUN_REQUESTED,generation run is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall check the design package of each released board against its manifest and report a missing output, a file, source, variant or part that differs from its hash, a source or variant that is not listed, a revision that is not the board's and ERC or DRC that did not pass.
 
 
-NOTE: ADR-EMG-324. A board has revision and release (status draft or released, dir, outputs). electronics.revision_mismatch (schematic, board file, manifest), release_incomplete, release_stale (source hashes stand for file times, which git does not keep), release_unclean. A verification of kind release passes when the package checks find no error.
+NOTE: ADR-EMG-324. A board has revision and release (status draft or released, dir, outputs). electronics.revision_mismatch (schematic, board file, manifest), release_incomplete, release_stale (source hashes stand for file times, which git does not keep), release_unclean. A verification of kind release passes when the package checks find no error. A manifest of format engkicad-release/2 also records the hash of each variant and of each part its BOM lines name (<<REF_IDX-REQ_REQ_EMG_330,REQ-EMG-330>>); a format engkicad-release/1 manifest has no such records and is still read.
 
 
 
@@ -63085,7 +63085,7 @@ Realized by:
 * `REQ-EMG-326`: When generation run is requested, the engineering model go shall report each part with an end-of-life life cycle and no accepted decision that keeps it, and each part of a model with a board file without a footprint or value.
 * `REQ-EMG-327`: When electronics output is requested, the engineering model go shall read the kicad-cli BOM export of each variant of a board and report each fitted reference without an MPN or a manufacturer and each MPN with several values or footprints, and write the normalized BOM of each variant.
 * `REQ-EMG-328`: When generation run is requested, the engineering model go shall check the assembly variants of each board against the schematic and their BOM exports and report a variant whose DNP and substituted references are not the export's.
-* `REQ-EMG-329`: When generation run is requested, the engineering model go shall check the design package of each released board against its manifest and report a missing output, a file, source, variant or part that differs from its hash or is not listed, a revision that is not the board's and ERC or DRC that did not pass.
+* `REQ-EMG-329`: When generation run is requested, the engineering model go shall check the design package of each released board against its manifest and report a missing output, a file, source, variant or part that differs from its hash, a source or variant that is not listed, a revision that is not the board's and ERC or DRC that did not pass.
 * `REQ-EMG-330`: When electronics output is requested, the engineering model go shall run the kicad-cli exports of a board into its release folder and write a manifest with the sha256 of every file and source, of each variant of the board and of each part its BOM lines name, the KiCad version, the revision, the commit and the model elements.
 * `REQ-EMG-331`: When generation run is requested, the engineering model go shall report a rail supply that draws from no rail or loops, an LDO whose input is below its output plus its dropout and a regulator whose junction temperature exceeds its maximum.
 * `REQ-EMG-332`: When generation run is requested, the engineering model go shall report each open-drain net without a pull-up, each IC supply pin without a decoupling capacitor on its sheet and each used connector pin without a port.
@@ -70198,7 +70198,7 @@ When generation run is requested, the engineering model go shall check the assem
 [discrete]
 ==== REQ-EMG-329
 
-When generation run is requested, the engineering model go shall check the design package of each released board against its manifest and report a missing output, a file, source, variant or part that differs from its hash or is not listed, a revision that is not the board's and ERC or DRC that did not pass.
+When generation run is requested, the engineering model go shall check the design package of each released board against its manifest and report a missing output, a file, source, variant or part that differs from its hash, a source or variant that is not listed, a revision that is not the board's and ERC or DRC that did not pass.
 
 [cols="1,4",options="header"]
 |===
@@ -70218,7 +70218,7 @@ When electronics output is requested, the engineering model go shall run the kic
 |Key |Value
 |Kind |Requirement
 |Name |REQ-EMG-330
-|Mentioned In |<<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_VERIFY_VER_INF_TEST_RELEASE_MODEL_TEST_888674,Release Model Test>>, <<REF_VERIFY_VER_INF_TEST_RELEASE_TEST_39A6A4,Release Test>>
+|Mentioned In |<<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_REQ_REQ_EMG_329,REQ-EMG-329>>, <<REF_VERIFY_VER_INF_TEST_RELEASE_MODEL_TEST_888674,Release Model Test>>, <<REF_VERIFY_VER_INF_TEST_RELEASE_TEST_39A6A4,Release Test>>
 |===
 [[REF_IDX-REQ_REQ_EMG_331]]
 [discrete]
