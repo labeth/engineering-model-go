@@ -1,7 +1,7 @@
 [
  {
   "file": "internal/electronics/release_run.go",
-  "find": "\tm.Model = modelRecords(r.req.Bundle.Electronics.Electronics, b, r.parts)\n",
+  "find": "\tif m.Model, err = modelRecords(r.req.Bundle.Electronics.Electronics, b, r.parts); err != nil {\n\t\treturn nil, err\n\t}\n",
   "replace": "",
   "req": [
    "REQ-EMG-330"
@@ -65,8 +65,57 @@
  },
  {
   "file": "internal/electronics/release_model.go",
-  "find": "\tif m.Format != ManifestFormat {\n\t\treturn\n\t}\n",
+  "find": "func hasModelRecords(format string) bool {\n\treturn format != ManifestFormatV1\n}",
+  "replace": "func hasModelRecords(format string) bool {\n\treturn true\n}",
+  "req": [
+   "REQ-EMG-329"
+  ]
+ },
+ {
+  "file": "internal/electronics/release_model.go",
+  "find": "\tdata, err := json.Marshal(v)\n",
+  "replace": "\tdata, err := json.MarshalIndent(v, \"\", \" \")\n",
+  "req": [
+   "REQ-EMG-329",
+   "REQ-EMG-330"
+  ]
+ },
+ {
+  "file": "internal/electronics/release_model.go",
+  "find": "\tif err != nil {\n\t\treturn \"\", err\n\t}\n\tsum := sha256.Sum256(data)",
+  "replace": "\t_ = err\n\tsum := sha256.Sum256(data)",
+  "req": [
+   "REQ-EMG-330"
+  ]
+ },
+ {
+  "file": "internal/electronics/release_model.go",
+  "find": "\tfor id := range parts {\n\t\tids = append(ids, id)\n\t}\n",
+  "replace": "\tfor _, p := range e.Parts {\n\t\tids = append(ids, p.ID)\n\t}\n",
+  "req": [
+   "REQ-EMG-330"
+  ]
+ },
+ {
+  "file": "internal/electronics/release_model.go",
+  "find": "\t\tout = append(out, ManifestRecord{Kind: RecordPart, ID: id, SHA256: sum})\n",
+  "replace": "\t\tif sum != \"\" {\n\t\t\tout = append(out, ManifestRecord{Kind: RecordPart, ID: id, SHA256: sum})\n\t\t}\n",
+  "req": [
+   "REQ-EMG-330"
+  ]
+ },
+ {
+  "file": "internal/electronics/release_model.go",
+  "find": "\tcase ok && r.SHA256 == \"\":\n\t\treturn fmt.Sprintf(\"%s %s (added to the model)\", r.Kind, r.ID)\n",
   "replace": "",
+  "req": [
+   "REQ-EMG-329"
+  ]
+ },
+ {
+  "file": "internal/electronics/release_model.go",
+  "find": "\t\tif len(m.Model) > 0 {\n",
+  "replace": "\t\tif false && len(m.Model) > 0 {\n",
   "req": [
    "REQ-EMG-329"
   ]

@@ -13,8 +13,12 @@ semantic versioning.
   sources. A part or variant edited after the release is `electronics.release_stale`, which names `part PART-…` or
   `variant …`, a record the model no longer has or a variant the manifest lacks. A package of format
   `engkicad-release/1` is still read: it has no model records, so the checks hold it as in v0.19, and a rerun of
-  `engkicad release` replaces it with a format 2 package. A new field of the manifest is a new format version, and
-  readers keep the old one.
+  `engkicad release` replaces it with a format 2 package. A part a BOM line names that the model lacks is recorded with
+  an empty hash, so adding it to the model later is a change, and a manifest of format 1 that carries model records is
+  `release_incomplete`. A new field of the manifest is a new format version, and readers keep the old one; the hash is
+  taken over the JSON form of the part or variant record, so a change of that form is a new format version too. Readers
+  upgrade first: an engine before this release reads a format 2 package as `release_incomplete` and refuses to rerun
+  over it, so a project moves every engine pin of its checks before it writes a format 2 package.
 - **The electronics outputs have their own trigger (R12).** REQ-EMG-327, REQ-EMG-330 and REQ-EMG-338 are triggered by
   the new event `EVT-ELECTRONICS-OUTPUT-REQUESTED` (`engkicad bom`, `release` and the contract generators), with the flow
   `FLOW-ELECTRONICS-OUTPUTS` on `IF-CLI-ENGKICAD`, instead of the generation run. The notes of REQ-EMG-330 say how a

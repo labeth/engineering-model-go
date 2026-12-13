@@ -9,7 +9,11 @@ package electronics
 // after the release is release_stale, as a changed source is. A manifest
 // of format engkicad-release/1 has no model records and is read as
 // before: a new field is a new format version, and readers keep the old
-// one.
+// one. The hashed form is part of the format: a change of the JSON form of a
+// part or variant (a field or json tag of model.Part or model.BoardVariant)
+// changes every hash, so it needs a new format version, and
+// TestRecordHashesArePinned fails on it. A part a BOM line names that the
+// model lacks is recorded with an empty hash, so adding it later is a change.
 
 import (
 	"crypto/sha256"
@@ -48,23 +52,41 @@ func KnownManifestFormat(format string) bool {
 	return format == ManifestFormat || format == ManifestFormatV1
 }
 
-// recordHash is the hex sha256 of the JSON form of a model record.
+// recordHash is the hex sha256 of the JSON form of a model record. A record
+// without a JSON form (a NaN or infinite number) is an error, never the hash
+// of nothing.
 // TRLC-LINKS: REQ-EMG-329, REQ-EMG-330
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
-func recordHash(v any) string {
-	data, _ := json.Marshal(v)
+func recordHash(v any) (string, error) {
+	data, err := json.Marshal(v)
+	if err != nil {
+		return "", err
+	}
 	sum := sha256.Sum256(data)
-	return hex.EncodeToString(sum[:])
+	return hex.EncodeToString(sum[:]), nil
+}
+
+// hasModelRecords reports whether a manifest format carries model records:
+// every format after engkicad-release/1.
+// TRLC-LINKS: REQ-EMG-329
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func hasModelRecords(format string) bool {
+	return format != ManifestFormatV1
 }
 
 // modelRecords are the records of a package: each variant of the board, in
-// its order, then each named part of the model, sorted by ID.
+// its order, then each named part, sorted by ID, with an empty hash for a
+// part the model lacks. A record that cannot be hashed stops the release.
 // TRLC-LINKS: REQ-EMG-330
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
-func modelRecords(e model.ElectronicsModel, board model.Board, parts map[string]bool) []ManifestRecord {
+func modelRecords(e model.ElectronicsModel, board model.Board, parts map[string]bool) ([]ManifestRecord, error) {
 	var out []ManifestRecord
 	for _, v := range board.AllVariants() {
-		out = append(out, ManifestRecord{Kind: RecordVariant, ID: v.Name, SHA256: recordHash(v)})
+		sum, err := recordHash(v)
+		if err != nil {
+			return nil, fmt.Errorf("variant %s of board %s: %w", v.Name, board.ID, err)
+		}
+		out = append(out, ManifestRecord{Kind: RecordVariant, ID: v.Name, SHA256: sum})
 	}
 	var ids []string
 	for id := range parts {
@@ -73,15 +95,20 @@ func modelRecords(e model.ElectronicsModel, board model.Board, parts map[string]
 	sort.Strings(ids)
 	byID := partsByID(e)
 	for _, id := range ids {
+		sum := ""
 		if p, ok := byID[id]; ok {
-			out = append(out, ManifestRecord{Kind: RecordPart, ID: id, SHA256: recordHash(p)})
+			var err error
+			if sum, err = recordHash(p); err != nil {
+				return nil, fmt.Errorf("part %s: %w", id, err)
+			}
 		}
+		out = append(out, ManifestRecord{Kind: RecordPart, ID: id, SHA256: sum})
 	}
-	return out
+	return out, nil
 }
 
 // partsByID indexes the parts of the electronics document.
-// TRLC-LINKS: REQ-EMG-330
+// TRLC-LINKS: REQ-EMG-329, REQ-EMG-330
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
 func partsByID(e model.ElectronicsModel) map[string]model.Part {
 	out := map[string]model.Part{}
@@ -92,28 +119,45 @@ func partsByID(e model.ElectronicsModel) map[string]model.Part {
 }
 
 // currentRecords are the hashes of the board's variants and of the parts of
-// the model as they are now, by kind and ID.
+// the model as they are now, by kind and ID. A record that cannot be hashed
+// gets a value no recorded hash equals, so it is reported as changed.
 // TRLC-LINKS: REQ-EMG-329
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
 func currentRecords(e model.ElectronicsModel, board model.Board) map[string]string {
 	out := map[string]string{}
 	for _, v := range board.AllVariants() {
-		out[RecordVariant+"|"+v.Name] = recordHash(v)
+		out[RecordVariant+"|"+v.Name] = hashOrUnhashable(v)
 	}
 	for id, p := range partsByID(e) {
-		out[RecordPart+"|"+id] = recordHash(p)
+		out[RecordPart+"|"+id] = hashOrUnhashable(p)
 	}
 	return out
+}
+
+// hashOrUnhashable is the record hash, or a marker that is no hex hash when
+// the record has no JSON form.
+// TRLC-LINKS: REQ-EMG-329
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func hashOrUnhashable(v any) string {
+	sum, err := recordHash(v)
+	if err != nil {
+		return "unhashable"
+	}
+	return sum
 }
 
 // checkModelRecords reports the model records of a format 2 manifest that
 // changed since the release: a part or variant whose hash differs or that
 // the model no longer has, and a variant of the board the manifest lacks.
-// A format 1 manifest has no records to check.
+// A format 1 manifest has no records to check; one that carries records
+// anyway (a format 2 manifest relabelled) is release_incomplete.
 // TRLC-LINKS: REQ-EMG-329
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
 func (c *checker) checkModelRecords(at string, m *Manifest) {
-	if m.Format != ManifestFormat {
+	if !hasModelRecords(m.Format) {
+		if len(m.Model) > 0 {
+			c.report(CodeReleaseIncomplete, at, fmt.Sprintf("the manifest of board %q has format %q but carries model records, which only a later format has", c.scan.Board.ID, m.Format))
+		}
 		return
 	}
 	if changed := changedRecords(c.x.b.Electronics.Electronics, c.scan.Board, m.Model); len(changed) > 0 {
@@ -144,6 +188,10 @@ func changedRecords(e model.ElectronicsModel, board model.Board, records []Manif
 func recordChange(now map[string]string, r ManifestRecord) string {
 	sum, ok := now[r.Kind+"|"+r.ID]
 	switch {
+	case !ok && r.Kind == RecordPart && r.SHA256 == "":
+		return ""
+	case ok && r.SHA256 == "":
+		return fmt.Sprintf("%s %s (added to the model)", r.Kind, r.ID)
 	case !ok:
 		return fmt.Sprintf("%s %s (not in the model)", r.Kind, r.ID)
 	case sum != r.SHA256:

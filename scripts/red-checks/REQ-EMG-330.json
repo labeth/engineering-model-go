@@ -17,24 +17,52 @@
     },
     {
       "file": "internal/electronics/release_run.go",
-      "find": "\tm.Model = modelRecords(r.req.Bundle.Electronics.Electronics, b, r.parts)\n",
+      "find": "\tif m.Model, err = modelRecords(r.req.Bundle.Electronics.Electronics, b, r.parts); err != nil {\n\t\treturn nil, err\n\t}\n",
       "replace": "",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts"],
       "expected": { "verdict": "RED", "assertion": "TestReleaseManifestHashesTheModelRecords" }
     },
     {
       "file": "internal/electronics/release.go",
       "find": "const ManifestFormat = \"engkicad-release/2\"",
       "replace": "const ManifestFormat = \"engkicad-release/1\"",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts"],
       "expected": { "verdict": "RED", "assertion": "TestReleaseManifestHashesTheModelRecords" }
     },
     {
       "file": "internal/electronics/release_run.go",
       "find": "\tr.addParts(rows)\n",
       "replace": "",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts"],
       "expected": { "verdict": "RED", "assertion": "TestReleaseManifestHashesTheModelRecords" }
+    },
+    {
+      "file": "internal/electronics/release_model.go",
+      "find": "\tdata, err := json.Marshal(v)\n",
+      "replace": "\tdata, err := json.MarshalIndent(v, \"\", \" \")\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts"],
+      "expected": { "verdict": "RED", "assertion": "TestRecordHashesArePinned" }
+    },
+    {
+      "file": "internal/electronics/release_model.go",
+      "find": "\tif err != nil {\n\t\treturn \"\", err\n\t}\n\tsum := sha256.Sum256(data)",
+      "replace": "\t_ = err\n\tsum := sha256.Sum256(data)",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts"],
+      "expected": { "verdict": "RED", "assertion": "TestModelRecordsNameTheBOMParts" }
+    },
+    {
+      "file": "internal/electronics/release_model.go",
+      "find": "\tfor id := range parts {\n\t\tids = append(ids, id)\n\t}\n",
+      "replace": "\tfor _, p := range e.Parts {\n\t\tids = append(ids, p.ID)\n\t}\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts"],
+      "expected": { "verdict": "RED", "assertion": "TestModelRecordsNameTheBOMParts" }
+    },
+    {
+      "file": "internal/electronics/release_model.go",
+      "find": "\t\tout = append(out, ManifestRecord{Kind: RecordPart, ID: id, SHA256: sum})\n",
+      "replace": "\t\tif sum != \"\" {\n\t\t\tout = append(out, ManifestRecord{Kind: RecordPart, ID: id, SHA256: sum})\n\t\t}\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts"],
+      "expected": { "verdict": "RED", "assertion": "TestModelRecordsNameTheBOMParts" }
     }
   ]
 }

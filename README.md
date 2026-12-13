@@ -1442,8 +1442,8 @@ per tier is in [docs/reference.md](docs/reference.md).
    lines name, the KiCad version and the commit. A package of format
    `engkicad-release/1`, without the part and variant hashes, is still
    read. The package is made in a
-   staging folder and swapped in when it is complete, so a failed run
-   leaves the previous package and can be rerun. The swap removes only the
+   staging folder and swapped in when it is complete, so a run that fails
+   before the swap leaves the previous package and can be rerun. The swap removes only the
    files that the previous manifest of the same board lists. The command
    refuses the model folder, a folder that holds a source of the board, a
    folder that holds files but no manifest and a file the manifest does not

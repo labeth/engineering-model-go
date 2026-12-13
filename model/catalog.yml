@@ -378,7 +378,7 @@ catalog:
     - engkicad requested
   - id: EVT-ELECTRONICS-OUTPUT-REQUESTED
     name: electronics output is requested
-    definition: Event indicating a caller asked engkicad to write the normalized BOMs of a board, its release package or the generated hardware contract.
+    definition: Event indicating a caller asked engkicad to write the normalized BOMs of a board, its release package, the generated hardware contract or the rules of its boards, or to check those generated files.
     aliases:
     - engkicad output requested
   - id: EVT-HEALTH-SCAN-REQUESTED

@@ -167,7 +167,7 @@ var electronicsRuleDocs = []RuleDoc{
 	{Code: "electronics.release_incomplete", Severity: electronicsError, At: "`electronics.boards[i].release`",
 		Rule: "a released board (`release.status: released`) without a readable `manifest.json` of format engkicad-release/1 or engkicad-release/2 of the board, or whose manifest lacks a required output (the BOM and positions per variant)"},
 	{Code: "electronics.release_stale", Severity: electronicsError, At: "`electronics.boards[i].release`",
-		Rule: "a released board whose package file is missing or differs from its sha256 in the manifest, or whose source (sheet files, board file, project file, rules) differs from its hash or is not listed: the outputs are older than the sources; for a manifest of format engkicad-release/2 also a variant of the board or a part its BOM lines name that differs from its hash, is gone from the model or is not listed"},
+		Rule: "a released board whose package file is missing or differs from its sha256 in the manifest, or whose source (sheet files, board file, project file, rules) differs from its hash or is not listed: the outputs are older than the sources; for a manifest of format engkicad-release/2 also a variant or part whose record differs from its hash or is gone from the model, a part the BOM lines name that the model lacked and now has, and a variant of the board that is not listed"},
 	{Code: "electronics.release_unclean", Severity: electronicsError, At: "`electronics.boards[i].release`",
 		Rule: "a released board whose ERC or DRC verification is missing or not pass, waived violations excepted"},
 	{Code: "electronics.pullup_missing", At: "a hardware interface, the netlist",

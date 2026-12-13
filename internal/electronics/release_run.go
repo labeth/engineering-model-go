@@ -6,8 +6,8 @@ package electronics
 // normalized BOM of each variant and writes manifest.json with the sha256
 // of every file of the package and of every source. The package is made in
 // a staging folder next to the release folder and swapped in only when it is
-// complete, so a failed run leaves the previous package as it was and can be
-// rerun. The swap removes only the files the previous manifest (format
+// complete, so a run that fails before the swap leaves the previous package
+// as it was and can be rerun. The swap removes only the files the previous manifest (format
 // engkicad-release/1 or /2) of the same board lists, so a release never deletes a file it did
 // not write. The model folder and a folder that holds a source of the board
 // are never a release folder.
@@ -472,7 +472,9 @@ func (r *releaser) manifest() (*Manifest, error) {
 		return nil, err
 	}
 	m.Files = files
-	m.Model = modelRecords(r.req.Bundle.Electronics.Electronics, b, r.parts)
+	if m.Model, err = modelRecords(r.req.Bundle.Electronics.Electronics, b, r.parts); err != nil {
+		return nil, err
+	}
 	m.Sources, err = hashSources(r.root, ReleaseSources(r.scan))
 	return m, err
 }

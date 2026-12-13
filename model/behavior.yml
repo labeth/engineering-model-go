@@ -796,7 +796,7 @@ behavior:
     requirements: [REQ-EMG-311, REQ-EMG-319, REQ-EMG-321]
   - id: EVT-ELECTRONICS-OUTPUT-REQUESTED
     name: Electronics Output Requested
-    description: A caller asked engkicad to write the normalized BOM of each variant of a board (engkicad bom), the design package of a board (engkicad release) or the generated hardware contract (engkicad c, go, ts, py and sv).
+    description: A caller asked engkicad to write the normalized BOM of each variant of a board (engkicad bom), the design package of a board (engkicad release) or the generated hardware contract (engkicad c, go, ts, py and sv) and the rules of each board with a rules path (engkicad rules), or to check those generated files (--check).
     requirements: [REQ-EMG-327, REQ-EMG-330, REQ-EMG-338]
   - id: EVT-HEALTH-SCAN-REQUESTED
     name: Health Scan Requested

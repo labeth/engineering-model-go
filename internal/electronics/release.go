@@ -109,8 +109,8 @@ func ReadManifest(tree, dir string) (*Manifest, error) {
 	if err := json.Unmarshal(data, &m); err != nil {
 		return nil, fmt.Errorf("%s: %w", ManifestName, err)
 	}
-	if len(m.Files)+len(m.Sources) > MaxManifestFiles {
-		return nil, fmt.Errorf("%s lists more than %d files", ManifestName, MaxManifestFiles)
+	if len(m.Files)+len(m.Sources)+len(m.Model) > MaxManifestFiles {
+		return nil, fmt.Errorf("%s lists more than %d files and records", ManifestName, MaxManifestFiles)
 	}
 	return &m, nil
 }
