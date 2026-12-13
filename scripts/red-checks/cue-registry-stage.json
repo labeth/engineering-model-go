@@ -1,0 +1,18 @@
+[
+ {
+  "file": "internal/engws/stage.go",
+  "find": "\tif !composition.HasDefaultRoute(routes) {\n",
+  "replace": "\tif false && !composition.HasDefaultRoute(routes) {\n",
+  "req": [
+   "REQ-EMG-080"
+  ]
+ },
+ {
+  "file": "internal/engws/registry.go",
+  "find": "\tresolver, err := composition.NewModuleResolver()\n",
+  "replace": "\tresolver, err := modconfig.NewResolver(nil)\n\t_ = composition.NewModuleResolver\n",
+  "req": [
+   "REQ-EMG-068"
+  ]
+ }
+]
