@@ -124,9 +124,9 @@ check electronics-contract.json ./internal/trace ./internal/electronics ./intern
 # ENGMODEL-SIMULATES markers and the unknown or missing ones, the boards without a simulator and the uncovered parts
 # the firmware sees by tier, the pinned tool and configuration of an external simulator, and the trace rows.
 check board-simulators.json ./internal/electronics ./internal/codescan ./internal/validate ./internal/trace ./cmd/engkicad -run 'TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings'
-# REQ-EMG-047 and REQ-EMG-080: no public CUE registry by default, an unset CUE_REGISTRY resolves as none. The
-# resolver mutations run only the tests that resolve without fetching, so a mutation that brings the public registry
-# back never reaches it.
+# REQ-EMG-047, REQ-EMG-068 and REQ-EMG-080: no public CUE registry by default, an unset CUE_REGISTRY resolves as none.
+# The resolver mutations run only tests that resolve without fetching or with a cancelled context, so a mutation that
+# brings the public registry back never reaches it.
 check cue-registry-default.json ./internal/composition -run 'TestAnUnsetCUERegistryResolvesToNoRegistry|TestWithNoPublicDefault'
 check cue-registry-hint.json ./internal/composition -run 'TestAFetchWithoutCUERegistrySaysHowToSetOne|TestTheFetchHintIsOnlyForAMissingRegistry'
 check cue-registry-stage.json ./internal/engws -run 'TestStageEnv|TestPublicationCheckUsesNoPublicDefault'
