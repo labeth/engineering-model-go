@@ -2,6 +2,7 @@
 package electronics
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -281,6 +282,64 @@ func TestTheSwapOpensTheReleaseFolderThroughTheModelFolder(t *testing.T) {
 		t.Errorf("a release folder below a symlink out of the model folder: %v, want an escape error", err)
 	}
 	mustExist(t, filepath.Join(elsewhere, "A", "keep.txt"), filepath.Join(elsewhere, "A", ManifestName))
+}
+
+// manyFiles is a runner that also writes n extra files into the folder of
+// its first run with a folder output.
+type manyFiles struct {
+	*fakeKicad
+	n    int
+	done *bool
+}
+
+// Run writes the output of one run and, on the first folder output, n more
+// files.
+func (m manyFiles) Run(args []string) error {
+	if out := argAfter(args, "-o", ""); strings.HasSuffix(out, "/") && !*m.done {
+		*m.done = true
+		for i := range m.n {
+			testutil.WriteFile(m.t, filepath.Join(m.root, filepath.FromSlash(out), fmt.Sprintf("extra-%d.gbr", i)), "x\n")
+		}
+	}
+	return m.fakeKicad.Run(args)
+}
+
+// The release writes no manifest that its own checks would refuse to read:
+// a package of more files than MaxManifestFiles is refused instead of
+// listed in part, and the previous package stays; the size rule counts
+// files, sources and records together.
+// Mutation: stopping the walk at MaxManifestFiles (listing the package in
+// part), or not checking the size of the manifest the release writes,
+// fails this test.
+// TRLC-LINKS: REQ-EMG-330
+func TestTheReleaseRefusesAManifestTooLargeToRead(t *testing.T) {
+	manifest, run := released(t)
+	pkg := filepath.Join(filepath.Dir(manifest), "release", "A")
+	before, err := os.ReadFile(filepath.Join(pkg, ManifestName))
+	if err != nil {
+		t.Fatal(err)
+	}
+	prev := releasedManifest(t, manifest)
+	// The package files alone are one more than a manifest may list, and then
+	// exactly as many, with the sources and records on top.
+	for extra, want := range map[int]string{
+		MaxManifestFiles - len(prev.Files) + 1: "the package has more than 4096 files",
+		MaxManifestFiles - len(prev.Files):     "lists more than 4096 files and records",
+	} {
+		refuseRelease(t, releaseErr(manyFiles{run, extra, new(bool)}, ReleaseRequest{Bundle: load(t, manifest), Board: "BRD-NODE"}), want)
+		if after, _ := os.ReadFile(filepath.Join(pkg, ManifestName)); string(after) != string(before) {
+			t.Fatalf("%d extra files: a refused release replaced the previous manifest", extra)
+		}
+	}
+	files := make([]ManifestFile, MaxManifestFiles-2)
+	m := Manifest{Files: files, Sources: make([]ManifestFile, 1), Model: make([]ManifestRecord, 1)}
+	if err := checkManifestSize(&m); err != nil {
+		t.Errorf("a manifest of exactly %d entries: %v", MaxManifestFiles, err)
+	}
+	m.Model = append(m.Model, ManifestRecord{})
+	if err := checkManifestSize(&m); err == nil {
+		t.Errorf("a manifest of %d entries is accepted", MaxManifestFiles+1)
+	}
 }
 
 // releaseErr is the error of a release.

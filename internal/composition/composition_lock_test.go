@@ -239,6 +239,46 @@ func TestModuleCacheDoesNotMaskMovedTag(t *testing.T) {
 	requireEqual(t, write(ResolutionOptions{Workspace: model.WorkspaceOff}), first) // lock regeneration with the workspace off re-fetches
 }
 
+// With CUE_REGISTRY unset (no registry, REQ-EMG-047) a warm module cache is
+// reused in lock check mode without the digest comparison and in the
+// default write mode, while ENGMOD_MODULE_CACHE=refresh and lock
+// regeneration with the workspace off, which must re-fetch, fail with
+// composition.module_fetch_failed and its CUE_REGISTRY hint.
+// Mutation: falling back to CUE's public registry, or reusing the cache in
+// refresh mode or lock regeneration, fails this test.
+// TRLC-LINKS: REQ-EMG-064
+// ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, REF-CUE-OCI-MODULE-REGISTRY
+func TestModuleCacheWithoutARegistry(t *testing.T) {
+	t.Setenv(model.WorkspaceEnv, "")
+	t.Setenv(LockEnv, "")
+	t.Setenv(ModuleCacheEnv, "")
+	root := t.TempDir()
+	startLockRegistry(t, root, "first")
+	workspace := filepath.Join(root, "workspace")
+	testutil.WriteParentWithOCIModule(t, workspace, testutil.OCIParent{Path: "models.atlas.example/shared-edge@v0", Version: "v0.1.0"})
+	testutil.WorkspaceBoundary(t, workspace)
+	manifest := filepath.Join(workspace, "engmod.yml")
+	mustResolve(t, manifest, ResolutionOptions{Lock: LockModeWrite}) // warms the cache and writes the lock
+	first := lockDigest(t, filepath.Join(workspace, CompositionLockFileName))
+
+	unsetCUERegistry(t)
+	check := mustResolve(t, manifest, ResolutionOptions{Lock: LockModeCheck})
+	assertNoCompositionErrors(t, check.Diagnostics)
+	requireEqual(t, len(lockCodes(check.Diagnostics)), 0) // the cache is reused, the lock still matches
+	assertNoCompositionErrors(t, mustResolve(t, manifest, ResolutionOptions{Lock: LockModeWrite}).Diagnostics)
+	requireEqual(t, lockDigest(t, filepath.Join(workspace, CompositionLockFileName)), first)
+
+	for name, options := range map[string]ResolutionOptions{
+		"refresh":         {Lock: LockModeWrite, ModuleCache: ModuleCacheRefresh},
+		"lock regenerate": {Lock: LockModeWrite, Workspace: model.WorkspaceOff},
+	} {
+		failed := firstDiag(mustResolve(t, manifest, options).Diagnostics, "composition.module_fetch_failed")
+		if failed == nil || !strings.Contains(failed.Message, "CUE_REGISTRY is not set") {
+			t.Errorf("%s without a registry: %+v, want module_fetch_failed with the CUE_REGISTRY hint", name, failed)
+		}
+	}
+}
+
 // lockDigest is the first content digest recorded in a lock file.
 func lockDigest(t *testing.T, lockPath string) string {
 	t.Helper()

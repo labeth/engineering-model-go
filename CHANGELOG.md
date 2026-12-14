@@ -6,6 +6,22 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Fixed
+
+- **`engws stage --serve` refuses a `file:` or `inline:` `CUE_REGISTRY` (REQ-EMG-080).** It merges route lists, and a
+  registry configuration cannot be merged with routes, so the printed `CUE_REGISTRY` was not one CUE can parse. It is
+  now refused before anything is staged; `engws stage` without `--serve` prints no `CUE_REGISTRY` and still runs.
+- **`engkicad release` writes no manifest its own checks refuse (REQ-EMG-330).** The release checks read at most 4096
+  files, sources and model records together. The writer stopped listing package files at 4096 without an error and did
+  not count the sources and records. A larger package or manifest is now refused before the swap, and the previous
+  package stays.
+
+### Tests
+
+- REQ-EMG-064: with `CUE_REGISTRY` unset, a warm module cache is reused in lock check mode and in the default write
+  mode, and `ENGMOD_MODULE_CACHE=refresh` and lock regeneration fail with `composition.module_fetch_failed` and its
+  `CUE_REGISTRY` hint.
+
 ## [0.20.0] — 2026-12-14: enterprise architecture kinds, release manifest v2 and no public CUE registry by default
 
 ### Added

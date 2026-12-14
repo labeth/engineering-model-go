@@ -37192,7 +37192,7 @@ flowchart TB
   CODE_REQ_EMG_047_FIXTURES_GO["fixtures.go: 87, 226, 273, 298, 310, 322"]:::code_element
   RTC_FU_SYSTEM_COMPOSITION_RUNTIME --->|implemented_by| CODE_REQ_EMG_047_FIXTURES_GO
   REQC_REQ_EMG_047 -->|code trace| CODE_REQ_EMG_047_FIXTURES_GO
-  CODE_REQ_EMG_047_REGISTRY_ENV_GO["registry_env.go: 28, 41, 60, 72, 80, 90"]:::code_element
+  CODE_REQ_EMG_047_REGISTRY_ENV_GO["registry_env.go: 28, 41, 60, 69, 81, 89, 99"]:::code_element
   RTC_FU_SYSTEM_COMPOSITION_RUNTIME --->|implemented_by| CODE_REQ_EMG_047_REGISTRY_ENV_GO
   REQC_REQ_EMG_047 -->|code trace| CODE_REQ_EMG_047_REGISTRY_ENV_GO
   VERC_VER_INF_TEST_COMPOSITION_OCI_TEST_CBF9E2["VER-INF-TEST-COMPOSITION_OCI_TEST-CBF9E2 (not-run)"]:::verification
@@ -38609,7 +38609,7 @@ flowchart TB
   VERC_VER_INF_TEST_CLIFLAGS_TEST_DE9738 --->|implemented_by| VERCODE_REQ_EMG_064_VER_INF_TEST_CLIFLAGS_TEST_DE9738_CLIFLAGS_TEST_GO
   VERC_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437["VER-INF-TEST-COMPOSITION_LOCK_TEST-BBD437 (not-run)"]:::verification
   VERC_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437 -->|verifies| REQC_REQ_EMG_064
-  VERCODE_REQ_EMG_064_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437_COMPOSITION_LOCK_TEST_GO["composition_lock_test.go: 54, 131, 169, 204, 254, 284, 306, 341"]:::code_element
+  VERCODE_REQ_EMG_064_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437_COMPOSITION_LOCK_TEST_GO["composition_lock_test.go: 54, 131, 169, 204, 251, 294, 324, 346, 381"]:::code_element
   VERC_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437 --->|implemented_by| VERCODE_REQ_EMG_064_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437_COMPOSITION_LOCK_TEST_GO
   VERC_VER_INF_TEST_COMPOSITION_OFFLINE_TEST_661068["VER-INF-TEST-COMPOSITION_OFFLINE_TEST-661068 (not-run)"]:::verification
   VERC_VER_INF_TEST_COMPOSITION_OFFLINE_TEST_661068 -->|verifies| REQC_REQ_EMG_064
@@ -38832,7 +38832,7 @@ flowchart TB
   VERC_VER_INF_TEST_COMPOSITION_GENERATION_TEST_F36487 --->|implemented_by| VERCODE_REQ_EMG_066_VER_INF_TEST_COMPOSITION_GENERATION_TEST_F36487_COMPOSITION_GENERATION_TEST_GO
   VERC_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437["VER-INF-TEST-COMPOSITION_LOCK_TEST-BBD437 (not-run)"]:::verification
   VERC_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437 -->|verifies| REQC_REQ_EMG_066
-  VERCODE_REQ_EMG_066_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437_COMPOSITION_LOCK_TEST_GO["composition_lock_test.go: 54, 131, 169, 204, 254, 284, 306, 341"]:::code_element
+  VERCODE_REQ_EMG_066_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437_COMPOSITION_LOCK_TEST_GO["composition_lock_test.go: 54, 131, 169, 204, 251, 294, 324, 346, 381"]:::code_element
   VERC_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437 --->|implemented_by| VERCODE_REQ_EMG_066_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437_COMPOSITION_LOCK_TEST_GO
   VERC_VER_INF_TEST_GATE_TEST_FE8D6A["VER-INF-TEST-GATE_TEST-FE8D6A (not-run)"]:::verification
   VERC_VER_INF_TEST_GATE_TEST_FE8D6A -->|verifies| REQC_REQ_EMG_066
@@ -38966,7 +38966,7 @@ flowchart TB
   CODE_REQ_EMG_068_ENGWS_CHECK_GO["engws/check.go: 35, 55, 75, 88, 108, 131, 166, 194, 225, 236, 252, 260, 276, 299, 314, 327, 344, 365, 379, 406, 419, 426, 440, 459, 472, 489, 516, 530, 547, 557, 569, 592, 610, 622"]:::code_element
   RTC_FU_CLI_ORCHESTRATION_RUNTIME --->|implemented_by| CODE_REQ_EMG_068_ENGWS_CHECK_GO
   REQC_REQ_EMG_068 -->|code trace| CODE_REQ_EMG_068_ENGWS_CHECK_GO
-  CODE_REQ_EMG_068_ENGWS_CLI_GO["engws/cli.go: 258, 280, 289, 319, 394, 414, 438, 453, 463, 473, 489, 506, 514, 522, 531, 549, 566, 577, 584, 601, 615, 641, 673, 683, 689, 714, 727, 752, 762, 775, 804, 820, 832, 852, 866"]:::code_element
+  CODE_REQ_EMG_068_ENGWS_CLI_GO["engws/cli.go: 260, 282, 291, 321, 396, 416, 440, 455, 465, 475, 491, 508, 516, 524, 533, 551, 568, 579, 586, 603, 617, 643, 675, 685, 691, 716, 729, 754, 764, 777, 806, 822, 834, 854, 868"]:::code_element
   RTC_FU_CLI_ORCHESTRATION_RUNTIME --->|implemented_by| CODE_REQ_EMG_068_ENGWS_CLI_GO
   REQC_REQ_EMG_068 -->|code trace| CODE_REQ_EMG_068_ENGWS_CLI_GO
   CODE_REQ_EMG_068_ENGWS_MAIN_GO["engws/main.go: 17"]:::code_element
@@ -38988,7 +38988,7 @@ flowchart TB
   REQC_REQ_EMG_068 -->|applies_to| FU_FU_SYSTEM_COMPOSITION
   RTC_FU_SYSTEM_COMPOSITION_RUNTIME["System Composition runtime (inferred)"]:::runtime_element
   FU_FU_SYSTEM_COMPOSITION -->|runtime evidence| RTC_FU_SYSTEM_COMPOSITION_RUNTIME
-  CODE_REQ_EMG_068_REGISTRY_ENV_GO["registry_env.go: 80"]:::code_element
+  CODE_REQ_EMG_068_REGISTRY_ENV_GO["registry_env.go: 89"]:::code_element
   RTC_FU_SYSTEM_COMPOSITION_RUNTIME --->|implemented_by| CODE_REQ_EMG_068_REGISTRY_ENV_GO
   REQC_REQ_EMG_068 -->|code trace| CODE_REQ_EMG_068_REGISTRY_ENV_GO
   VERC_VER_INF_TEST_ASCIIDOC_TEST_FBEE21["VER-INF-TEST-ASCIIDOC_TEST-FBEE21 (not-run)"]:::verification
@@ -39423,7 +39423,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_WORKSPACE_STAGING_REQUESTED,workspace staging is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall <<REF_IDX-FLOW-STEP_FLOW_WORKSPACE_SYNC__STAGE_WORKSPACE,publish every workspace checkout into the local staging area in dependency order.>>
 
 
-NOTE: engws stage [--version-from manifest|tag] [--serve] [--addr] writes only under <root>/.engmod/staging, never inside a checkout. registry/<module path>/ holds each CUE module as an OCI image layout with the content cue mod publish would push (source kind git: the committed files from git ls-files with VCS metadata; kind self: the directory). goproxy/ is a GOPROXY file tree (<module>/@v/<version>.info, .mod, .zip and list) for each checkout with go.mod at its top, zipped from committed files. The version is module.version from engmod.yml; with --version-from tag HEAD must be at tag v<module.version>. A checkout cue mod publish would refuse (dirty tree, no source field, module path mismatch) is reported, and then nothing is staged. A consumer pinning a family module at another version than the staged one is warned about. CUE has no file registry, so --serve loads the layouts into an in-memory read-only <<REF_IDX-CATALOG_OCI_REGISTRY,OCI registry>> on a loopback address only and serves it in the foreground until interrupted. stage prints the gate environment: CUE_REGISTRY routes for the staged modules merged with the current CUE_REGISTRY, ending in none when the current CUE_REGISTRY names no default registry so an unstaged module is never fetched from CUE's public registry (with --serve), GOPROXY=file://<staging>/goproxy,off, GONOPROXY=none, GONOSUMDB with the staged Go modules plus the current GONOSUMDB or GOPRIVATE, GOWORK=off and ENGMOD_WORK=off; no -mod flag.
+NOTE: engws stage [--version-from manifest|tag] [--serve] [--addr] writes only under <root>/.engmod/staging, never inside a checkout. registry/<module path>/ holds each CUE module as an OCI image layout with the content cue mod publish would push (source kind git: the committed files from git ls-files with VCS metadata; kind self: the directory). goproxy/ is a GOPROXY file tree (<module>/@v/<version>.info, .mod, .zip and list) for each checkout with go.mod at its top, zipped from committed files. The version is module.version from engmod.yml; with --version-from tag HEAD must be at tag v<module.version>. A checkout cue mod publish would refuse (dirty tree, no source field, module path mismatch) is reported, and then nothing is staged. A consumer pinning a family module at another version than the staged one is warned about. CUE has no file registry, so --serve loads the layouts into an in-memory read-only <<REF_IDX-CATALOG_OCI_REGISTRY,OCI registry>> on a loopback address only and serves it in the foreground until interrupted. stage prints the gate environment: CUE_REGISTRY routes for the staged modules merged with the current CUE_REGISTRY, ending in none when the current CUE_REGISTRY names no default registry so an unstaged module is never fetched from CUE's public registry (with --serve), GOPROXY=file://<staging>/goproxy,off, GONOPROXY=none, GONOSUMDB with the staged Go modules plus the current GONOSUMDB or GOPRIVATE, GOWORK=off and ENGMOD_WORK=off; no -mod flag. A file: or inline: CUE_REGISTRY configuration cannot be merged with routes, so --serve refuses it before staging; a plain stage prints no CUE_REGISTRY and runs.
 
 
 
@@ -39444,7 +39444,7 @@ flowchart TB
   REQC_REQ_EMG_080 -->|applies_to| FU_FU_CLI_ORCHESTRATION
   RTC_FU_CLI_ORCHESTRATION_RUNTIME["CLI Orchestration runtime (inferred)"]:::runtime_element
   FU_FU_CLI_ORCHESTRATION -->|runtime evidence| RTC_FU_CLI_ORCHESTRATION_RUNTIME
-  CODE_REQ_EMG_080_ENGWS_CLI_GO["engws/cli.go: 914, 948, 958, 969, 985"]:::code_element
+  CODE_REQ_EMG_080_ENGWS_CLI_GO["engws/cli.go: 916, 955, 965, 975, 986, 1002"]:::code_element
   RTC_FU_CLI_ORCHESTRATION_RUNTIME --->|implemented_by| CODE_REQ_EMG_080_ENGWS_CLI_GO
   REQC_REQ_EMG_080 -->|code trace| CODE_REQ_EMG_080_ENGWS_CLI_GO
   CODE_REQ_EMG_080_ENGWS_MAIN_GO["engws/main.go: 17"]:::code_element
@@ -39457,12 +39457,12 @@ flowchart TB
   REQC_REQ_EMG_080 -->|applies_to| FU_FU_SYSTEM_COMPOSITION
   RTC_FU_SYSTEM_COMPOSITION_RUNTIME["System Composition runtime (inferred)"]:::runtime_element
   FU_FU_SYSTEM_COMPOSITION -->|runtime evidence| RTC_FU_SYSTEM_COMPOSITION_RUNTIME
-  CODE_REQ_EMG_080_REGISTRY_ENV_GO["registry_env.go: 41, 60"]:::code_element
+  CODE_REQ_EMG_080_REGISTRY_ENV_GO["registry_env.go: 41, 60, 69"]:::code_element
   RTC_FU_SYSTEM_COMPOSITION_RUNTIME --->|implemented_by| CODE_REQ_EMG_080_REGISTRY_ENV_GO
   REQC_REQ_EMG_080 -->|code trace| CODE_REQ_EMG_080_REGISTRY_ENV_GO
   VERC_VER_INF_TEST_STAGE_TEST_4E9FDB["VER-INF-TEST-STAGE_TEST-4E9FDB (not-run)"]:::verification
   VERC_VER_INF_TEST_STAGE_TEST_4E9FDB -->|verifies| REQC_REQ_EMG_080
-  VERCODE_REQ_EMG_080_VER_INF_TEST_STAGE_TEST_4E9FDB_STAGE_TEST_GO["stage_test.go: 307, 372, 395, 429, 452"]:::code_element
+  VERCODE_REQ_EMG_080_VER_INF_TEST_STAGE_TEST_4E9FDB_STAGE_TEST_GO["stage_test.go: 307, 372, 395, 429, 454, 480"]:::code_element
   VERC_VER_INF_TEST_STAGE_TEST_4E9FDB --->|implemented_by| VERCODE_REQ_EMG_080_VER_INF_TEST_STAGE_TEST_4E9FDB_STAGE_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -39948,7 +39948,7 @@ flowchart TB
   REQC_REQ_EMG_086 -->|applies_to| FU_FU_CLI_ORCHESTRATION
   RTC_FU_CLI_ORCHESTRATION_RUNTIME["CLI Orchestration runtime (inferred)"]:::runtime_element
   FU_FU_CLI_ORCHESTRATION -->|runtime evidence| RTC_FU_CLI_ORCHESTRATION_RUNTIME
-  CODE_REQ_EMG_086_ENGWS_CLI_GO["engws/cli.go: 683, 689, 714"]:::code_element
+  CODE_REQ_EMG_086_ENGWS_CLI_GO["engws/cli.go: 685, 691, 716"]:::code_element
   RTC_FU_CLI_ORCHESTRATION_RUNTIME --->|implemented_by| CODE_REQ_EMG_086_ENGWS_CLI_GO
   REQC_REQ_EMG_086 -->|code trace| CODE_REQ_EMG_086_ENGWS_CLI_GO
   CODE_REQ_EMG_086_SYNC_GO["sync.go: 45, 64, 83, 99, 116, 131, 202, 220, 233, 244, 256"]:::code_element
@@ -40973,7 +40973,7 @@ flowchart TB
   CODE_REQ_EMG_100_BUMP_GO["bump.go: 62, 73, 80, 97, 118, 126, 153, 175, 188, 201, 225, 241, 265, 289, 305, 328, 343, 360, 374, 390, 405, 431, 450, 462, 481, 499"]:::code_element
   RTC_FU_CLI_ORCHESTRATION_RUNTIME --->|implemented_by| CODE_REQ_EMG_100_BUMP_GO
   REQC_REQ_EMG_100 -->|code trace| CODE_REQ_EMG_100_BUMP_GO
-  CODE_REQ_EMG_100_ENGWS_CLI_GO["engws/cli.go: 584, 832, 852, 866, 884, 900"]:::code_element
+  CODE_REQ_EMG_100_ENGWS_CLI_GO["engws/cli.go: 586, 834, 854, 868, 886, 902"]:::code_element
   RTC_FU_CLI_ORCHESTRATION_RUNTIME --->|implemented_by| CODE_REQ_EMG_100_ENGWS_CLI_GO
   REQC_REQ_EMG_100 -->|code trace| CODE_REQ_EMG_100_ENGWS_CLI_GO
   CODE_REQ_EMG_100_REPIN_GO["repin.go: 17, 33, 49"]:::code_element
@@ -42743,7 +42743,7 @@ flowchart TB
   CODE_REQ_EMG_126_BUMP_GO["bump.go: 97, 118, 126, 153, 175, 188, 201, 225, 241, 265, 289, 305, 328, 343, 374, 390, 405"]:::code_element
   RTC_FU_CLI_ORCHESTRATION_RUNTIME --->|implemented_by| CODE_REQ_EMG_126_BUMP_GO
   REQC_REQ_EMG_126 -->|code trace| CODE_REQ_EMG_126_BUMP_GO
-  CODE_REQ_EMG_126_ENGWS_CLI_GO["engws/cli.go: 832"]:::code_element
+  CODE_REQ_EMG_126_ENGWS_CLI_GO["engws/cli.go: 834"]:::code_element
   RTC_FU_CLI_ORCHESTRATION_RUNTIME --->|implemented_by| CODE_REQ_EMG_126_ENGWS_CLI_GO
   REQC_REQ_EMG_126 -->|code trace| CODE_REQ_EMG_126_ENGWS_CLI_GO
   FU_FU_SYSTEM_COMPOSITION["System Composition"]:::functional_unit
@@ -43381,7 +43381,7 @@ flowchart TB
   VERC_VER_INF_INTEGRATION_TIER_GAP_TEST_761F1C --->|implemented_by| VERCODE_REQ_EMG_134_VER_INF_INTEGRATION_TIER_GAP_TEST_761F1C_TIER_GAP_TEST_GO
   VERC_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437["VER-INF-TEST-COMPOSITION_LOCK_TEST-BBD437 (not-run)"]:::verification
   VERC_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437 -->|verifies| REQC_REQ_EMG_134
-  VERCODE_REQ_EMG_134_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437_COMPOSITION_LOCK_TEST_GO["composition_lock_test.go: 54, 131, 169, 204, 254, 284, 306, 341"]:::code_element
+  VERCODE_REQ_EMG_134_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437_COMPOSITION_LOCK_TEST_GO["composition_lock_test.go: 54, 131, 169, 204, 251, 294, 324, 346, 381"]:::code_element
   VERC_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437 --->|implemented_by| VERCODE_REQ_EMG_134_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437_COMPOSITION_LOCK_TEST_GO
   VERC_VER_INF_TEST_TIER_GAP_TEST_6789F6["VER-INF-TEST-TIER_GAP_TEST-6789F6 (not-run)"]:::verification
   VERC_VER_INF_TEST_TIER_GAP_TEST_6789F6 -->|verifies| REQC_REQ_EMG_134
@@ -47086,7 +47086,7 @@ flowchart TB
   REQC_REQ_EMG_179 -->|code trace| CODE_REQ_EMG_179_COMPOSITION_COMPOSITION_GO
   VERC_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437["VER-INF-TEST-COMPOSITION_LOCK_TEST-BBD437 (not-run)"]:::verification
   VERC_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437 -->|verifies| REQC_REQ_EMG_179
-  VERCODE_REQ_EMG_179_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437_COMPOSITION_LOCK_TEST_GO["composition_lock_test.go: 54, 131, 169, 204, 254, 284, 306, 341"]:::code_element
+  VERCODE_REQ_EMG_179_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437_COMPOSITION_LOCK_TEST_GO["composition_lock_test.go: 54, 131, 169, 204, 251, 294, 324, 346, 381"]:::code_element
   VERC_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437 --->|implemented_by| VERCODE_REQ_EMG_179_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437_COMPOSITION_LOCK_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -51233,7 +51233,7 @@ flowchart TB
   REQC_REQ_EMG_251 -->|applies_to| FU_FU_CLI_ORCHESTRATION
   RTC_FU_CLI_ORCHESTRATION_RUNTIME["CLI Orchestration runtime (inferred)"]:::runtime_element
   FU_FU_CLI_ORCHESTRATION -->|runtime evidence| RTC_FU_CLI_ORCHESTRATION_RUNTIME
-  CODE_REQ_EMG_251_ENGWS_CLI_GO["engws/cli.go: 641, 658"]:::code_element
+  CODE_REQ_EMG_251_ENGWS_CLI_GO["engws/cli.go: 643, 660"]:::code_element
   RTC_FU_CLI_ORCHESTRATION_RUNTIME --->|implemented_by| CODE_REQ_EMG_251_ENGWS_CLI_GO
   REQC_REQ_EMG_251 -->|code trace| CODE_REQ_EMG_251_ENGWS_CLI_GO
   CODE_REQ_EMG_251_PLAN_GO["plan.go: 255"]:::code_element
@@ -55281,7 +55281,7 @@ flowchart TB
   CODE_REQ_EMG_320_KICAD_REPORT_GO["kicad/report.go: 51, 66"]:::code_element
   RTC_FU_ELECTRONICS_CHECKS_RUNTIME --->|implemented_by| CODE_REQ_EMG_320_KICAD_REPORT_GO
   REQC_REQ_EMG_320 -->|code trace| CODE_REQ_EMG_320_KICAD_REPORT_GO
-  CODE_REQ_EMG_320_RELEASE_GO["release.go: 131"]:::code_element
+  CODE_REQ_EMG_320_RELEASE_GO["release.go: 143"]:::code_element
   RTC_FU_ELECTRONICS_CHECKS_RUNTIME --->|implemented_by| CODE_REQ_EMG_320_RELEASE_GO
   REQC_REQ_EMG_320 -->|code trace| CODE_REQ_EMG_320_RELEASE_GO
   CODE_REQ_EMG_320_TRACE_GO["trace.go: 35, 50, 58, 72, 98, 120, 142, 155, 182, 195, 207, 225, 246, 266"]:::code_element
@@ -55578,7 +55578,7 @@ flowchart TB
   CODE_REQ_EMG_324_KICAD_REPORT_GO["kicad/report.go: 51, 66, 87"]:::code_element
   RTC_FU_ELECTRONICS_CHECKS_RUNTIME --->|implemented_by| CODE_REQ_EMG_324_KICAD_REPORT_GO
   REQC_REQ_EMG_324 -->|code trace| CODE_REQ_EMG_324_KICAD_REPORT_GO
-  CODE_REQ_EMG_324_RELEASE_GO["release.go: 131"]:::code_element
+  CODE_REQ_EMG_324_RELEASE_GO["release.go: 143"]:::code_element
   RTC_FU_ELECTRONICS_CHECKS_RUNTIME --->|implemented_by| CODE_REQ_EMG_324_RELEASE_GO
   REQC_REQ_EMG_324 -->|code trace| CODE_REQ_EMG_324_RELEASE_GO
   CODE_REQ_EMG_324_TRACE_GO["trace.go: 246"]:::code_element
@@ -55852,7 +55852,7 @@ flowchart TB
   CODE_REQ_EMG_328_NETLIST_GO["netlist.go: 149"]:::code_element
   RTC_FU_ELECTRONICS_CHECKS_RUNTIME --->|implemented_by| CODE_REQ_EMG_328_NETLIST_GO
   REQC_REQ_EMG_328 -->|code trace| CODE_REQ_EMG_328_NETLIST_GO
-  CODE_REQ_EMG_328_RELEASE_GO["release.go: 210, 223, 237, 260"]:::code_element
+  CODE_REQ_EMG_328_RELEASE_GO["release.go: 222, 235, 249, 272"]:::code_element
   RTC_FU_ELECTRONICS_CHECKS_RUNTIME --->|implemented_by| CODE_REQ_EMG_328_RELEASE_GO
   REQC_REQ_EMG_328 -->|code trace| CODE_REQ_EMG_328_RELEASE_GO
   FU_FU_VALIDATION_ENGINE["Validation Engine"]:::functional_unit
@@ -55875,7 +55875,7 @@ flowchart TB
   VERC_VER_INF_TEST_ELECTRONICS_DESIGN_TEST_885733 --->|implemented_by| VERCODE_REQ_EMG_328_VER_INF_TEST_ELECTRONICS_DESIGN_TEST_885733_ELECTRONICS_DESIGN_TEST_GO
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4["VER-INF-TEST-RELEASE_TEST-39A6A4 (not-run)"]:::verification
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4 -->|verifies| REQC_REQ_EMG_328
-  VERCODE_REQ_EMG_328_VER_INF_TEST_RELEASE_TEST_39A6A4_RELEASE_TEST_GO["release_test.go: 80, 135, 162, 182, 215, 239, 267, 335, 359, 409"]:::code_element
+  VERCODE_REQ_EMG_328_VER_INF_TEST_RELEASE_TEST_39A6A4_RELEASE_TEST_GO["release_test.go: 81, 136, 163, 183, 216, 240, 268, 315, 394, 418, 468"]:::code_element
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4 --->|implemented_by| VERCODE_REQ_EMG_328_VER_INF_TEST_RELEASE_TEST_39A6A4_RELEASE_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -55935,7 +55935,7 @@ flowchart TB
   CODE_REQ_EMG_329_LAYOUT_GO["layout.go: 24, 55, 231"]:::code_element
   RTC_FU_ELECTRONICS_CHECKS_RUNTIME --->|implemented_by| CODE_REQ_EMG_329_LAYOUT_GO
   REQC_REQ_EMG_329 -->|code trace| CODE_REQ_EMG_329_LAYOUT_GO
-  CODE_REQ_EMG_329_RELEASE_GO["release.go: 75, 103, 115, 131, 145, 171, 188, 210, 223, 237, 260, 277, 289, 303, 316, 328, 339, 354, 368, 391"]:::code_element
+  CODE_REQ_EMG_329_RELEASE_GO["release.go: 75, 103, 115, 131, 143, 157, 183, 200, 222, 235, 249, 272, 289, 301, 315, 328, 340, 351, 366, 380, 403"]:::code_element
   RTC_FU_ELECTRONICS_CHECKS_RUNTIME --->|implemented_by| CODE_REQ_EMG_329_RELEASE_GO
   REQC_REQ_EMG_329 -->|code trace| CODE_REQ_EMG_329_RELEASE_GO
   CODE_REQ_EMG_329_RELEASE_MODEL_GO["release_model.go: 51, 60, 73, 142, 155, 170, 185, 201, 219, 237, 247"]:::code_element
@@ -55952,7 +55952,7 @@ flowchart TB
   VERC_VER_INF_TEST_RELEASE_MODEL_TEST_888674 --->|implemented_by| VERCODE_REQ_EMG_329_VER_INF_TEST_RELEASE_MODEL_TEST_888674_RELEASE_MODEL_TEST_GO
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4["VER-INF-TEST-RELEASE_TEST-39A6A4 (not-run)"]:::verification
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4 -->|verifies| REQC_REQ_EMG_329
-  VERCODE_REQ_EMG_329_VER_INF_TEST_RELEASE_TEST_39A6A4_RELEASE_TEST_GO["release_test.go: 80, 135, 162, 182, 215, 239, 267, 335, 359, 409"]:::code_element
+  VERCODE_REQ_EMG_329_VER_INF_TEST_RELEASE_TEST_39A6A4_RELEASE_TEST_GO["release_test.go: 81, 136, 163, 183, 216, 240, 268, 315, 394, 418, 468"]:::code_element
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4 --->|implemented_by| VERCODE_REQ_EMG_329_VER_INF_TEST_RELEASE_TEST_39A6A4_RELEASE_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -55982,7 +55982,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_ELECTRONICS_OUTPUT_REQUESTED,electronics output is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall run the kicad-cli exports of a board into its release folder and write a manifest with the sha256 of every file and source, of each variant of the board and of each part its BOM lines name, the KiCad version, the revision, the commit and the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> elements.
 
 
-NOTE: ADR-EMG-324. <<REF_IDX-CATALOG_ENGKICAD,engkicad>> release runs kicad-cli with no shell in the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> folder (--kicad-cli names a wrapper): schematic PDF, Gerbers, drill, positions and BOM per variant, STEP, fab and assembly drawings, ERC and DRC reports, the normalized BOMs and manifest.json (engkicad-release/2, which adds the sha256 of each variant and of each part the BOM lines name, with an empty hash for a named part the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> lacks, so adding it later is a change; a rerun still reads engkicad-release/1). The package is made in a staging folder next to the release folder and swapped in only when it is complete, so a run that fails before the swap leaves the previous package; the swap removes only the files that the previous manifest of the same board lists, the manifest and the folders they leave empty. The <<REF_IDX-ENGMODEL_TERM_MODEL,model>> folder, a folder that holds a source of the board, a folder with files but no manifest, a manifest of another format or board, a file the manifest does not list and a listed path that leaves the release folder (absolute, or whose .. climbs out of it) are refused, and then nothing is removed; the swap opens the release folder through an os.Root of the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> folder and removes through it, so a symlink inside the release folder, also one put in after the check, cannot lead a removal out of the release folder, and none at it or above it out of the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> folder; a failed swap returns no manifest and removes the staging folder through the same root.
+NOTE: ADR-EMG-324. <<REF_IDX-CATALOG_ENGKICAD,engkicad>> release runs kicad-cli with no shell in the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> folder (--kicad-cli names a wrapper): schematic PDF, Gerbers, drill, positions and BOM per variant, STEP, fab and assembly drawings, ERC and DRC reports, the normalized BOMs and manifest.json (engkicad-release/2, which adds the sha256 of each variant and of each part the BOM lines name, with an empty hash for a named part the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> lacks, so adding it later is a change; a rerun still reads engkicad-release/1). The package is made in a staging folder next to the release folder and swapped in only when it is complete, so a run that fails before the swap leaves the previous package; the swap removes only the files that the previous manifest of the same board lists, the manifest and the folders they leave empty. The <<REF_IDX-ENGMODEL_TERM_MODEL,model>> folder, a folder that holds a source of the board, a folder with files but no manifest, a manifest of another format or board, a file the manifest does not list and a listed path that leaves the release folder (absolute, or whose .. climbs out of it) are refused, and then nothing is removed; the swap opens the release folder through an os.Root of the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> folder and removes through it, so a symlink inside the release folder, also one put in after the check, cannot lead a removal out of the release folder, and none at it or above it out of the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> folder; a failed swap returns no manifest and removes the staging folder through the same root. A manifest lists at most 4096 files, sources and <<REF_IDX-ENGMODEL_TERM_MODEL,model>> records together, the most the release checks read: a package of more files, or a manifest of more entries, is refused before the swap, and the previous package stays.
 
 
 
@@ -56006,7 +56006,7 @@ flowchart TB
   CODE_REQ_EMG_330_DESIGN_GO["design.go: 26, 39, 145, 173, 188, 198"]:::code_element
   RTC_FU_ELECTRONICS_CHECKS_RUNTIME --->|implemented_by| CODE_REQ_EMG_330_DESIGN_GO
   REQC_REQ_EMG_330 -->|code trace| CODE_REQ_EMG_330_DESIGN_GO
-  CODE_REQ_EMG_330_RELEASE_GO["release.go: 75, 115, 368"]:::code_element
+  CODE_REQ_EMG_330_RELEASE_GO["release.go: 75, 115, 131, 380"]:::code_element
   RTC_FU_ELECTRONICS_CHECKS_RUNTIME --->|implemented_by| CODE_REQ_EMG_330_RELEASE_GO
   REQC_REQ_EMG_330 -->|code trace| CODE_REQ_EMG_330_RELEASE_GO
   CODE_REQ_EMG_330_RELEASE_MODEL_GO["release_model.go: 51, 60, 82, 94, 109, 131, 142"]:::code_element
@@ -56015,7 +56015,7 @@ flowchart TB
   CODE_REQ_EMG_330_RELEASE_PLAN_GO["release_plan.go: 54, 68, 85, 90, 95, 102, 109, 123, 140, 156, 171, 182"]:::code_element
   RTC_FU_ELECTRONICS_CHECKS_RUNTIME --->|implemented_by| CODE_REQ_EMG_330_RELEASE_PLAN_GO
   REQC_REQ_EMG_330 -->|code trace| CODE_REQ_EMG_330_RELEASE_PLAN_GO
-  CODE_REQ_EMG_330_RELEASE_RUN_GO["release_run.go: 51, 76, 100, 108, 125, 142, 164, 183, 203, 217, 230, 243, 262, 276, 292, 312, 326, 347, 358, 367, 389, 415, 433, 450, 466, 483, 498, 516, 530, 543, 560, 582, 598, 624, 637, 651, 665, 673"]:::code_element
+  CODE_REQ_EMG_330_RELEASE_RUN_GO["release_run.go: 51, 76, 100, 108, 125, 142, 164, 183, 203, 217, 230, 243, 262, 276, 292, 312, 326, 347, 358, 367, 389, 415, 433, 450, 466, 483, 498, 516, 530, 543, 560, 584, 601, 630, 643, 657, 671, 679"]:::code_element
   RTC_FU_ELECTRONICS_CHECKS_RUNTIME --->|implemented_by| CODE_REQ_EMG_330_RELEASE_RUN_GO
   REQC_REQ_EMG_330 -->|code trace| CODE_REQ_EMG_330_RELEASE_RUN_GO
   CODE_REQ_EMG_330_SCHEMATIC_GO["schematic.go: 423, 432, 451"]:::code_element
@@ -56029,7 +56029,7 @@ flowchart TB
   VERC_VER_INF_TEST_RELEASE_MODEL_TEST_888674 --->|implemented_by| VERCODE_REQ_EMG_330_VER_INF_TEST_RELEASE_MODEL_TEST_888674_RELEASE_MODEL_TEST_GO
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4["VER-INF-TEST-RELEASE_TEST-39A6A4 (not-run)"]:::verification
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4 -->|verifies| REQC_REQ_EMG_330
-  VERCODE_REQ_EMG_330_VER_INF_TEST_RELEASE_TEST_39A6A4_RELEASE_TEST_GO["release_test.go: 80, 135, 162, 182, 215, 239, 267, 335, 359, 409"]:::code_element
+  VERCODE_REQ_EMG_330_VER_INF_TEST_RELEASE_TEST_39A6A4_RELEASE_TEST_GO["release_test.go: 81, 136, 163, 183, 216, 240, 268, 315, 394, 418, 468"]:::code_element
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4 --->|implemented_by| VERCODE_REQ_EMG_330_VER_INF_TEST_RELEASE_TEST_39A6A4_RELEASE_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -59660,7 +59660,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |test
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_064,REQ-EMG-064>>, <<REF_IDX-REQ_REQ_EMG_066,REQ-EMG-066>>, <<REF_IDX-REQ_REQ_EMG_134,REQ-EMG-134>>, <<REF_IDX-REQ_REQ_EMG_179,REQ-EMG-179>>
-|Test Code Elements |composition_lock_test.go:54, 131, 169, 204, 254, 284, 306, 341
+|Test Code Elements |composition_lock_test.go:54, 131, 169, 204, 251, 294, 324, 346, 381
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_GENERATION_RUN_REQUESTED,EVT-GENERATION-RUN-REQUESTED>>, <<REF_IDX-CATALOG_EVT_MCP_TOOL_CALL_RECEIVED,EVT-MCP-TOOL-CALL-RECEIVED>>, <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MCP_TOOL_CALL,FLOW-MCP-TOOL-CALL>>, <<REF_IDX-FLOW_FLOW_MODEL_CHANGE_TO_VERIFIED_ARTIFACTS,FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-CATALOG_FU_ALLOCATION_TRACE,FU-ALLOCATION-TRACE>>, <<REF_IDX-CATALOG_FU_ASCIIDOC_GENERATOR,FU-ASCIIDOC-GENERATOR>>, <<REF_IDX-CATALOG_FU_MCP_SERVER,FU-MCP-SERVER>>, <<REF_IDX-CATALOG_FU_SYSTEM_COMPOSITION,FU-SYSTEM-COMPOSITION>>
 |Result Summary |not-run:4
 |Evidence |internal/<<REF_IDX-CATALOG_COMPOSITION,composition>>/composition_lock_test.go
@@ -63660,7 +63660,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |test
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_328,REQ-EMG-328>>, <<REF_IDX-REQ_REQ_EMG_329,REQ-EMG-329>>, <<REF_IDX-REQ_REQ_EMG_330,REQ-EMG-330>>
-|Test Code Elements |release_test.go:80, 135, 162, 182, 215, 239, 267, 335, 359, 409
+|Test Code Elements |release_test.go:81, 136, 163, 183, 216, 240, 268, 315, 394, 418, 468
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_ELECTRONICS_OUTPUT_REQUESTED,EVT-ELECTRONICS-OUTPUT-REQUESTED>>, <<REF_IDX-CATALOG_EVT_GENERATION_RUN_REQUESTED,EVT-GENERATION-RUN-REQUESTED>>, <<REF_IDX-FLOW_FLOW_ELECTRONICS_OUTPUTS,FLOW-ELECTRONICS-OUTPUTS>>, <<REF_IDX-FLOW_FLOW_MODEL_CHANGE_TO_VERIFIED_ARTIFACTS,FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS>>, <<REF_IDX-CATALOG_FU_ELECTRONICS_CHECKS,FU-ELECTRONICS-CHECKS>>, <<REF_IDX-CATALOG_FU_VALIDATION_ENGINE,FU-VALIDATION-ENGINE>>, <<REF_IDX-IF_IF_CLI_ENGKICAD,IF-CLI-ENGKICAD>>
 |Result Summary |not-run:3
 |Evidence |internal/electronics/release_test.go
@@ -64580,7 +64580,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |test
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_080,REQ-EMG-080>>
-|Test Code Elements |stage_test.go:307, 372, 395, 429, 452
+|Test Code Elements |stage_test.go:307, 372, 395, 429, 454, 480
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_WORKSPACE_STAGING_REQUESTED,EVT-WORKSPACE-STAGING-REQUESTED>>, <<REF_IDX-FLOW_FLOW_WORKSPACE_SYNC,FLOW-WORKSPACE-SYNC>>, <<REF_IDX-CATALOG_FU_CLI_ORCHESTRATION,FU-CLI-ORCHESTRATION>>, <<REF_IDX-CATALOG_FU_SYSTEM_COMPOSITION,FU-SYSTEM-COMPOSITION>>
 |Result Summary |not-run:1
 |Evidence |internal/engws/stage_test.go

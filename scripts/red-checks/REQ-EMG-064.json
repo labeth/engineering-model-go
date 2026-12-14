@@ -1,0 +1,19 @@
+{
+  "requirement": "REQ-EMG-064",
+  "checks": [
+    {
+      "file": "internal/composition/composition.go",
+      "find": "\tif e.cached && r.cacheMode == moduleCacheVerify {\n\t\treturn e.dest, nil\n\t}\n\treturn \"\", err\n",
+      "replace": "\tif e.cached {\n\t\treturn e.dest, nil\n\t}\n\treturn \"\", err\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/composition", "-run", "TestModuleCacheWithoutARegistry"],
+      "expected": { "verdict": "RED", "assertion": "TestModuleCacheWithoutARegistry" }
+    },
+    {
+      "file": "internal/composition/composition.go",
+      "find": "\tif e.cached && r.cacheMode == moduleCacheVerify {\n\t\treturn e.dest, nil\n\t}\n\treturn \"\", err\n",
+      "replace": "\tif false && e.cached {\n\t\treturn e.dest, nil\n\t}\n\treturn \"\", err\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/composition", "-run", "TestModuleCacheWithoutARegistry"],
+      "expected": { "verdict": "RED", "assertion": "TestModuleCacheWithoutARegistry" }
+    }
+  ]
+}

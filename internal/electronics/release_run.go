@@ -554,7 +554,7 @@ func writeFile(root, rel string, data []byte) error {
 }
 
 // manifest hashes the files of the package, the sources and the model
-// records.
+// records, and refuses a manifest larger than the release checks read.
 // TRLC-LINKS: REQ-EMG-330
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
 func (r *releaser) manifest() (*Manifest, error) {
@@ -572,8 +572,10 @@ func (r *releaser) manifest() (*Manifest, error) {
 	if m.Model, err = modelRecords(r.req.Bundle.Electronics.Electronics, b, r.parts); err != nil {
 		return nil, err
 	}
-	m.Sources, err = hashSources(r.root, ReleaseSources(r.scan))
-	return m, err
+	if m.Sources, err = hashSources(r.root, ReleaseSources(r.scan)); err != nil {
+		return nil, err
+	}
+	return m, checkManifestSize(m)
 }
 
 // hashSources hashes the model-relative sources.
@@ -592,15 +594,19 @@ func hashSources(root string, sources []string) ([]ManifestFile, error) {
 }
 
 // packageFiles are the files of the release folder, hashed, with the kind
-// and variant their folder names.
+// and variant their folder names; a folder of more than MaxManifestFiles
+// files is refused instead of listed in part.
 // TRLC-LINKS: REQ-EMG-330
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
 func packageFiles(root, out string) ([]ManifestFile, error) {
 	base := filepath.Join(root, filepath.FromSlash(out))
 	var files []ManifestFile
 	err := filepath.WalkDir(base, func(p string, d fs.DirEntry, err error) error {
-		if err != nil || d.IsDir() || len(files) >= MaxManifestFiles {
+		if err != nil || d.IsDir() {
 			return err
+		}
+		if len(files) >= MaxManifestFiles {
+			return fmt.Errorf("the package has more than %d files, more than %s may list", MaxManifestFiles, ManifestName)
 		}
 		sum, err := HashFile(root, p)
 		rel, _ := filepath.Rel(base, p)
