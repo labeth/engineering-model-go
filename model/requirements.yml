@@ -3322,15 +3322,15 @@ requirements:
     realizes: [CAP-EMG-ELECTRONICS]
   - id: REQ-EMG-327
     status: implemented
-    text: 'When generation run is requested, the engineering model go shall read the kicad-cli BOM export of each variant of a board and report each fitted reference without an MPN or a manufacturer and each MPN with several values or footprints, and write the normalized BOM of each variant.'
+    text: 'When electronics output is requested, the engineering model go shall read the kicad-cli BOM export of each variant of a board and report each fitted reference without an MPN or a manufacturer and each MPN with several values or footprints, and write the normalized BOM of each variant.'
     notes: 'ADR-EMG-325. board.bom is a path with {variant}; kicad.ReadBOM takes the columns by header and expands reference ranges. electronics.bom_incomplete and bom_inconsistent (tier row WWWEE). engkicad bom writes engkicad-bom/1 JSON and CSV per variant, sorted and without time stamps.'
     verificationMethods: [test]
     verificationCriteria: 'When a fitted row has no MPN, then bom_incomplete is reported; when the normalized BOM is written twice, then the bytes are equal and DNP lines are listed as not fitted.'
     appliesTo:
       - FU-ELECTRONICS-CHECKS
       - IF-CLI-ENGKICAD
-      - EVT-GENERATION-RUN-REQUESTED
-      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+      - EVT-ELECTRONICS-OUTPUT-REQUESTED
+      - FLOW-ELECTRONICS-OUTPUTS
     realizes: [CAP-EMG-ELECTRONICS]
   - id: REQ-EMG-328
     status: implemented
@@ -3346,10 +3346,10 @@ requirements:
     realizes: [CAP-EMG-ELECTRONICS]
   - id: REQ-EMG-329
     status: implemented
-    text: 'When generation run is requested, the engineering model go shall check the design package of each released board against its manifest and report a missing output, a file or source that differs from its hash, a revision that is not the board''s and ERC or DRC that did not pass.'
-    notes: 'ADR-EMG-324. A board has revision and release (status draft or released, dir, outputs). electronics.revision_mismatch (schematic, board file, manifest), release_incomplete, release_stale (source hashes stand for file times, which git does not keep), release_unclean. A verification of kind release passes when the package checks find no error.'
+    text: 'When generation run is requested, the engineering model go shall check the design package of each released board against its manifest and report a missing output, a file, source, variant or part that differs from its hash, a source or variant that is not listed, a revision that is not the board''s and ERC or DRC that did not pass.'
+    notes: 'ADR-EMG-324. A board has revision and release (status draft or released, dir, outputs). electronics.revision_mismatch (schematic, board file, manifest), release_incomplete, release_stale (source hashes stand for file times, which git does not keep), release_unclean. A verification of kind release passes when the package checks find no error. A manifest of format engkicad-release/2 also records the hash of each variant and of each part its BOM lines name (REQ-EMG-330); a format engkicad-release/1 manifest has no such records and is still read.'
     verificationMethods: [test]
-    verificationCriteria: 'When a released package is intact, then nothing is reported; when a Gerber or a source changes after the release, then release_stale is reported.'
+    verificationCriteria: 'When a released package is intact, then nothing is reported; when an output file, a source, a part its BOM names or a variant changes after the release, then release_stale is reported; a manifest of format engkicad-release/1, which has no part or variant hashes, is still read, and one that carries model records is release_incomplete.'
     appliesTo:
       - FU-ELECTRONICS-CHECKS
       - FU-VALIDATION-ENGINE
@@ -3358,15 +3358,15 @@ requirements:
     realizes: [CAP-EMG-ELECTRONICS]
   - id: REQ-EMG-330
     status: implemented
-    text: 'When generation run is requested, the engineering model go shall run the kicad-cli exports of a board into its release folder and write a manifest with the sha256 of every file and source, the KiCad version, the revision, the commit and the model elements.'
-    notes: 'ADR-EMG-324. engkicad release runs kicad-cli with no shell in the model folder (--kicad-cli names a wrapper): schematic PDF, Gerbers, drill, positions and BOM per variant, STEP, fab and assembly drawings, ERC and DRC reports, the normalized BOMs and manifest.json (engkicad-release/1). It empties only a folder that holds a previous package.'
+    text: 'When electronics output is requested, the engineering model go shall run the kicad-cli exports of a board into its release folder and write a manifest with the sha256 of every file and source, of each variant of the board and of each part its BOM lines name, the KiCad version, the revision, the commit and the model elements.'
+    notes: 'ADR-EMG-324. engkicad release runs kicad-cli with no shell in the model folder (--kicad-cli names a wrapper): schematic PDF, Gerbers, drill, positions and BOM per variant, STEP, fab and assembly drawings, ERC and DRC reports, the normalized BOMs and manifest.json (engkicad-release/2, which adds the sha256 of each variant and of each part the BOM lines name, with an empty hash for a named part the model lacks, so adding it later is a change; a rerun still reads engkicad-release/1). The package is made in a staging folder next to the release folder and swapped in only when it is complete, so a run that fails before the swap leaves the previous package; the swap removes only the files that the previous manifest of the same board lists. The model folder, a folder that holds a source of the board, a folder with files but no manifest, a manifest of another format or board and a file the manifest does not list are refused, and then nothing is removed.'
     verificationMethods: [test]
-    verificationCriteria: 'When the release runs with a fake runner, then each step has its arguments, the manifest lists every file with its hash and the release checks pass.'
+    verificationCriteria: 'When the release runs with a fake runner, then each step has its arguments, the manifest has format engkicad-release/2 and lists every file and source with its hash and one record for each variant of the board and for each part its BOM lines name, and the release checks pass; a rerun over an engkicad-release/1 package replaces it with a format 2 package.'
     appliesTo:
       - FU-ELECTRONICS-CHECKS
       - IF-CLI-ENGKICAD
-      - EVT-GENERATION-RUN-REQUESTED
-      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+      - EVT-ELECTRONICS-OUTPUT-REQUESTED
+      - FLOW-ELECTRONICS-OUTPUTS
     realizes: [CAP-EMG-ELECTRONICS]
   - id: REQ-EMG-331
     status: implemented
@@ -3454,7 +3454,7 @@ requirements:
     realizes: [CAP-EMG-ELECTRONICS]
   - id: REQ-EMG-338
     status: implemented
-    text: 'When generation run is requested, the engineering model go shall write the constants of the hardware interfaces in C, Go, TypeScript, Python and SystemVerilog and the rules of each board with a rules path, read the trace markers of each, and report each such file that differs from them.'
+    text: 'When electronics output is requested, the engineering model go shall write the constants of the hardware interfaces in C, Go, TypeScript, Python and SystemVerilog and the rules of each board with a rules path, read the trace markers of each, and report each such file that differs from them.'
     notes: 'ADR-EMG-328. engkicad c, go, ts, py and sv write electronics.generate.c (a C99 and C++ header with an include guard), .go (consts and a Pin struct), .ts (as const objects), .py (Final constants and a frozen dataclass) and .sv (a package of localparams per interface). engkicad rules also writes electronics.boards[i].rules. The code scanner reads the markers of a Rust module, a grouped Go var block, an exported TypeScript const and a SystemVerilog package.'
     verificationMethods: [test]
     verificationCriteria: 'When the fixture is generated, then each file equals its golden file, the scanner reads the interface links in each, and gcc, g++, go vet, python3 and rustc accept it (tsc and verilator when on PATH); a board with its own rules path is stale at electronics.boards[i].rules until engkicad rules writes it.'
@@ -3462,8 +3462,8 @@ requirements:
       - FU-ELECTRONICS-CHECKS
       - FU-CODEMAP-INFERENCE
       - IF-CLI-ENGKICAD
-      - EVT-GENERATION-RUN-REQUESTED
-      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+      - EVT-ELECTRONICS-OUTPUT-REQUESTED
+      - FLOW-ELECTRONICS-OUTPUTS
     realizes: [CAP-EMG-ELECTRONICS]
   - id: REQ-EMG-339
     status: implemented

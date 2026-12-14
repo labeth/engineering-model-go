@@ -376,6 +376,11 @@ catalog:
     definition: Event indicating a caller asked engkicad to check the KiCad design of a model or to write or check its generated files.
     aliases:
     - engkicad requested
+  - id: EVT-ELECTRONICS-OUTPUT-REQUESTED
+    name: electronics output is requested
+    definition: Event indicating a caller asked engkicad to write the normalized BOMs of a board, its release package, the generated hardware contract or the rules of its boards, or to check those generated files.
+    aliases:
+    - engkicad output requested
   - id: EVT-HEALTH-SCAN-REQUESTED
     name: health scan is requested
     definition: Event indicating a caller asked enghealth to scan the source files of a model and report the findings and the score of each file.

@@ -67713,7 +67713,7 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--REPORTSTATUSES",
           "path": "internal/electronics/release.go",
-          "line": 119
+          "line": 123
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-TRACE-GO--ALLOCATE",
@@ -68303,7 +68303,7 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--REPORTSTATUSES",
           "path": "internal/electronics/release.go",
-          "line": 119
+          "line": 123
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--CHECKDESIGNPACKAGE",
@@ -68502,10 +68502,10 @@
     },
     {
       "id": "REQ-EMG-327",
-      "text": "When generation run is requested, the engineering model go shall read the kicad-cli BOM export of each variant of a board and report each fitted reference without an MPN or a manufacturer and each MPN with several values or footprints, and write the normalized BOM of each variant.",
+      "text": "When electronics output is requested, the engineering model go shall read the kicad-cli BOM export of each variant of a board and report each fitted reference without an MPN or a manufacturer and each MPN with several values or footprints, and write the normalized BOM of each variant.",
       "units": [
-        "EVT-GENERATION-RUN-REQUESTED",
-        "FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS",
+        "EVT-ELECTRONICS-OUTPUT-REQUESTED",
+        "FLOW-ELECTRONICS-OUTPUTS",
         "FU-ELECTRONICS-CHECKS",
         "IF-CLI-ENGKICAD"
       ],
@@ -68613,12 +68613,12 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--WRITENORMALBOM",
           "path": "internal/electronics/release_run.go",
-          "line": 400
+          "line": 401
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--WRITENORMALBOMS",
           "path": "internal/electronics/release_run.go",
-          "line": 385
+          "line": 386
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--CHECKDESIGNPACKAGE",
@@ -68753,22 +68753,22 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--CHECKPLACEMENT",
           "path": "internal/electronics/release.go",
-          "line": 224
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--CHECKPLACEMENTS",
           "path": "internal/electronics/release.go",
-          "line": 197
+          "line": 202
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--POSITIONFILES",
           "path": "internal/electronics/release.go",
-          "line": 210
+          "line": 215
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--POSITIONREFERENCES",
           "path": "internal/electronics/release.go",
-          "line": 247
+          "line": 252
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--CHECKDESIGNPACKAGE",
@@ -68854,7 +68854,7 @@
     },
     {
       "id": "REQ-EMG-329",
-      "text": "When generation run is requested, the engineering model go shall check the design package of each released board against its manifest and report a missing output, a file or source that differs from its hash, a revision that is not the board's and ERC or DRC that did not pass.",
+      "text": "When generation run is requested, the engineering model go shall check the design package of each released board against its manifest and report a missing output, a file, source, variant or part that differs from its hash, a source or variant that is not listed, a revision that is not the board's and ERC or DRC that did not pass.",
       "units": [
         "EVT-GENERATION-RUN-REQUESTED",
         "FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS",
@@ -68885,97 +68885,152 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--CHANGEDSOURCES",
           "path": "internal/electronics/release.go",
-          "line": 326
+          "line": 331
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--CHECKCLEAN",
           "path": "internal/electronics/release.go",
-          "line": 378
+          "line": 383
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--CHECKMANIFESTHEAD",
           "path": "internal/electronics/release.go",
-          "line": 158
+          "line": 163
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--CHECKOUTPUTS",
           "path": "internal/electronics/release.go",
-          "line": 175
+          "line": 180
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--CHECKPLACEMENT",
           "path": "internal/electronics/release.go",
-          "line": 224
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--CHECKPLACEMENTS",
           "path": "internal/electronics/release.go",
-          "line": 197
+          "line": 202
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--CHECKRELEASE",
           "path": "internal/electronics/release.go",
-          "line": 133
+          "line": 137
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--CHECKSOURCES",
           "path": "internal/electronics/release.go",
-          "line": 315
+          "line": 320
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--HASHFILE",
           "path": "internal/electronics/release.go",
-          "line": 71
+          "line": 75
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--HASHOF",
           "path": "internal/electronics/release.go",
-          "line": 303
+          "line": 308
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--MISSINGOFKIND",
           "path": "internal/electronics/release.go",
-          "line": 276
+          "line": 281
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--MISSINGOUTPUTS",
           "path": "internal/electronics/release.go",
-          "line": 264
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--MISSINGVARIANTS",
           "path": "internal/electronics/release.go",
-          "line": 290
+          "line": 295
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--POSITIONFILES",
           "path": "internal/electronics/release.go",
-          "line": 210
+          "line": 215
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--POSITIONREFERENCES",
           "path": "internal/electronics/release.go",
-          "line": 247
+          "line": 252
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--READMANIFEST",
           "path": "internal/electronics/release.go",
-          "line": 99
+          "line": 103
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--RELEASESOURCES",
           "path": "internal/electronics/release.go",
-          "line": 355
+          "line": 360
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--REPORTSTATUSES",
           "path": "internal/electronics/release.go",
-          "line": 119
+          "line": 123
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--UNLISTEDSOURCES",
           "path": "internal/electronics/release.go",
-          "line": 341
+          "line": 346
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-MODEL-GO--ABSENTPARTCHANGE",
+          "path": "internal/electronics/release_model.go",
+          "line": 237
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-MODEL-GO--CHANGEDRECORDS",
+          "path": "internal/electronics/release_model.go",
+          "line": 201
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-MODEL-GO--CHECKMODELRECORDS",
+          "path": "internal/electronics/release_model.go",
+          "line": 185
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-MODEL-GO--CURRENTRECORDS",
+          "path": "internal/electronics/release_model.go",
+          "line": 155
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-MODEL-GO--HASHORUNHASHABLE",
+          "path": "internal/electronics/release_model.go",
+          "line": 170
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-MODEL-GO--HASMODELRECORDS",
+          "path": "internal/electronics/release_model.go",
+          "line": 73
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-MODEL-GO--KNOWNMANIFESTFORMAT",
+          "path": "internal/electronics/release_model.go",
+          "line": 51
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-MODEL-GO--PARTSBYID",
+          "path": "internal/electronics/release_model.go",
+          "line": 142
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-MODEL-GO--RECORDCHANGE",
+          "path": "internal/electronics/release_model.go",
+          "line": 219
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-MODEL-GO--RECORDHASH",
+          "path": "internal/electronics/release_model.go",
+          "line": 60
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-MODEL-GO--UNRECORDEDVARIANTS",
+          "path": "internal/electronics/release_model.go",
+          "line": 247
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--CHECKDESIGNPACKAGE",
@@ -69014,6 +69069,7 @@
         }
       ],
       "verifications": [
+        "VER-INF-TEST-RELEASE_MODEL_TEST-888674",
         "VER-INF-TEST-RELEASE_TEST-39A6A4"
       ],
       "result": "not-run",
@@ -69024,10 +69080,10 @@
     },
     {
       "id": "REQ-EMG-330",
-      "text": "When generation run is requested, the engineering model go shall run the kicad-cli exports of a board into its release folder and write a manifest with the sha256 of every file and source, the KiCad version, the revision, the commit and the model elements.",
+      "text": "When electronics output is requested, the engineering model go shall run the kicad-cli exports of a board into its release folder and write a manifest with the sha256 of every file and source, of each variant of the board and of each part its BOM lines name, the KiCad version, the revision, the commit and the model elements.",
       "units": [
-        "EVT-GENERATION-RUN-REQUESTED",
-        "FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS",
+        "EVT-ELECTRONICS-OUTPUT-REQUESTED",
+        "FLOW-ELECTRONICS-OUTPUTS",
         "FU-ELECTRONICS-CHECKS",
         "IF-CLI-ENGKICAD"
       ],
@@ -69065,12 +69121,47 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--HASHFILE",
           "path": "internal/electronics/release.go",
-          "line": 71
+          "line": 75
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-GO--RELEASESOURCES",
           "path": "internal/electronics/release.go",
-          "line": 355
+          "line": 360
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-MODEL-GO--KNOWNMANIFESTFORMAT",
+          "path": "internal/electronics/release_model.go",
+          "line": 51
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-MODEL-GO--MODELRECORDS",
+          "path": "internal/electronics/release_model.go",
+          "line": 82
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-MODEL-GO--PARTHASH",
+          "path": "internal/electronics/release_model.go",
+          "line": 131
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-MODEL-GO--PARTRECORDS",
+          "path": "internal/electronics/release_model.go",
+          "line": 109
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-MODEL-GO--PARTSBYID",
+          "path": "internal/electronics/release_model.go",
+          "line": 142
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-MODEL-GO--RECORDHASH",
+          "path": "internal/electronics/release_model.go",
+          "line": 60
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-MODEL-GO--VARIANTRECORDS",
+          "path": "internal/electronics/release_model.go",
+          "line": 94
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-PLAN-GO--ADD",
@@ -69135,82 +69226,87 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--ABS",
           "path": "internal/electronics/release_run.go",
-          "line": 81
+          "line": 82
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--ADDPARTS",
+          "path": "internal/electronics/release_run.go",
+          "line": 419
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--BOARDVERIFICATIONS",
           "path": "internal/electronics/release_run.go",
-          "line": 533
+          "line": 554
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--BUILD",
           "path": "internal/electronics/release_run.go",
-          "line": 123
+          "line": 124
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--CLEARPACKAGE",
           "path": "internal/electronics/release_run.go",
-          "line": 243
+          "line": 244
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--CONTAINS",
           "path": "internal/electronics/release_run.go",
-          "line": 416
+          "line": 433
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--EMPTYFOLDER",
           "path": "internal/electronics/release_run.go",
-          "line": 285
+          "line": 286
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--FILEEXISTS",
           "path": "internal/electronics/release_run.go",
-          "line": 344
+          "line": 345
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--HASHSOURCES",
           "path": "internal/electronics/release_run.go",
-          "line": 464
+          "line": 485
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--LISTEDFILES",
           "path": "internal/electronics/release_run.go",
-          "line": 298
+          "line": 299
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--MANIFEST",
           "path": "internal/electronics/release_run.go",
-          "line": 445
+          "line": 463
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--MANIFESTFILE",
           "path": "internal/electronics/release_run.go",
-          "line": 506
+          "line": 527
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--MANIFESTJSON",
           "path": "internal/electronics/release_run.go",
-          "line": 555
+          "line": 576
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--OUTARG",
           "path": "internal/electronics/release_run.go",
-          "line": 368
+          "line": 369
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--PACKAGEFILES",
           "path": "internal/electronics/release_run.go",
-          "line": 480
+          "line": 501
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--PREPARE",
           "path": "internal/electronics/release_run.go",
-          "line": 89
+          "line": 90
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--PREVIOUSPACKAGE",
           "path": "internal/electronics/release_run.go",
-          "line": 265
+          "line": 266
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--RELEASE",
@@ -69220,77 +69316,77 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--RELEASEDIR",
           "path": "internal/electronics/release_run.go",
-          "line": 196
+          "line": 197
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--RELEASEELEMENTS",
           "path": "internal/electronics/release_run.go",
-          "line": 519
+          "line": 540
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--RELEASEFOLDER",
           "path": "internal/electronics/release_run.go",
-          "line": 183
+          "line": 184
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--REMOVABLEPACKAGE",
           "path": "internal/electronics/release_run.go",
-          "line": 215
+          "line": 216
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--REMOVEEMPTYDIRS",
           "path": "internal/electronics/release_run.go",
-          "line": 327
+          "line": 328
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--RUNPLAN",
           "path": "internal/electronics/release_run.go",
-          "line": 352
+          "line": 353
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--SCANNEDBOARD",
           "path": "internal/electronics/release_run.go",
-          "line": 156
+          "line": 157
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--SOURCEIN",
           "path": "internal/electronics/release_run.go",
-          "line": 227
+          "line": 228
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--STAGINGDIR",
           "path": "internal/electronics/release_run.go",
-          "line": 106
+          "line": 107
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--SWAP",
           "path": "internal/electronics/release_run.go",
-          "line": 142
+          "line": 143
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--VERIFIES",
           "path": "internal/electronics/release_run.go",
-          "line": 547
+          "line": 568
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--WITHBOARDFILE",
           "path": "internal/electronics/release_run.go",
-          "line": 170
+          "line": 171
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--WRITEFILE",
           "path": "internal/electronics/release_run.go",
-          "line": 429
+          "line": 446
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--WRITENORMALBOM",
           "path": "internal/electronics/release_run.go",
-          "line": 400
+          "line": 401
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--WRITENORMALBOMS",
           "path": "internal/electronics/release_run.go",
-          "line": 385
+          "line": 386
         },
         {
           "symbol": "CODE-INTERNAL-KICAD-SCHEMATIC-GO--INSIDE",
@@ -69309,6 +69405,7 @@
         }
       ],
       "verifications": [
+        "VER-INF-TEST-RELEASE_MODEL_TEST-888674",
         "VER-INF-TEST-RELEASE_TEST-39A6A4"
       ],
       "result": "not-run",
@@ -70123,10 +70220,10 @@
     },
     {
       "id": "REQ-EMG-338",
-      "text": "When generation run is requested, the engineering model go shall write the constants of the hardware interfaces in C, Go, TypeScript, Python and SystemVerilog and the rules of each board with a rules path, read the trace markers of each, and report each such file that differs from them.",
+      "text": "When electronics output is requested, the engineering model go shall write the constants of the hardware interfaces in C, Go, TypeScript, Python and SystemVerilog and the rules of each board with a rules path, read the trace markers of each, and report each such file that differs from them.",
       "units": [
-        "EVT-GENERATION-RUN-REQUESTED",
-        "FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS",
+        "EVT-ELECTRONICS-OUTPUT-REQUESTED",
+        "FLOW-ELECTRONICS-OUTPUTS",
         "FU-CODEMAP-INFERENCE",
         "FU-ELECTRONICS-CHECKS",
         "IF-CLI-ENGKICAD"

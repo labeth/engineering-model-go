@@ -8,6 +8,21 @@ semantic versioning.
 
 ### Changed
 
+- **The release manifest is `engkicad-release/2` (ADR-EMG-324 as amended, R5).** `engkicad release` writes `manifest.json`
+  with `model`: the sha256 of each variant of the board and of each part its BOM lines name, besides the files and
+  sources. A part or variant edited after the release is `electronics.release_stale`, which names `part PART-…` or
+  `variant …`, a record the model no longer has or a variant the manifest lacks. A package of format
+  `engkicad-release/1` is still read: it has no model records, so the checks hold it as in v0.19, and a rerun of
+  `engkicad release` replaces it with a format 2 package. A part a BOM line names that the model lacks is recorded with
+  an empty hash, so adding it to the model later is a change, and a manifest of format 1 that carries model records is
+  `release_incomplete`. A new field of the manifest is a new format version, and readers keep the old one; the hash is
+  taken over the JSON form of the part or variant record, so a change of that form is a new format version too. Readers
+  upgrade first: an engine before this release reads a format 2 package as `release_incomplete` and refuses to rerun
+  over it, so a project moves every engine pin of its checks before it writes a format 2 package.
+- **The electronics outputs have their own trigger (R12).** REQ-EMG-327, REQ-EMG-330 and REQ-EMG-338 are triggered by
+  the new event `EVT-ELECTRONICS-OUTPUT-REQUESTED` (`engkicad bom`, `release` and the contract generators), with the flow
+  `FLOW-ELECTRONICS-OUTPUTS` on `IF-CLI-ENGKICAD`, instead of the generation run. The notes of REQ-EMG-330 say how a
+  rerun replaces a package.
 - **No public CUE registry by default (REQ-EMG-047, REQ-EMG-064, REQ-EMG-068, REQ-EMG-080).** CUE resolves modules from
   its public registry (`registry.cue.works`) when `CUE_REGISTRY` is unset, and for every module that a `CUE_REGISTRY` of
   prefix routes only does not name; the engine no longer does. An unset or blank `CUE_REGISTRY` is `none`, and a

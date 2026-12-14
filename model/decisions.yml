@@ -3429,17 +3429,22 @@ decisions:
   decision: |-
     engkicad release --model --board [--out] [--kicad-cli] [--commit] runs the kicad-cli exports of the board with no shell
     in the model folder (a wrapper may start kicad-cli in a container), each into its own folder of the release folder,
-    adds the normalized BOM of each variant and writes manifest.json (engkicad-release/1): board, revision, KiCad version,
-    commit, the model elements of the board, the variants, the sha256 of each source (sheet files, board file, project file,
-    rules) and of each file with its kind and variant. It empties only a folder that already holds a manifest. A board with
+    adds the normalized BOM of each variant and writes manifest.json (engkicad-release/2, amended on 2026-12-12): board,
+    revision, KiCad version, commit, the model elements of the board, the variants, the sha256 of each source (sheet files,
+    board file, project file, rules) and of each file with its kind and variant, and the sha256 of each variant of the board
+    and of each part its BOM lines name. The manifest format changes only by a new version: a new field is a new version,
+    and readers keep the old one, so the checks and a rerun read engkicad-release/1 (without the part and variant hashes)
+    and engkicad-release/2. It empties only a folder that already holds a manifest. A board with
     release.status released is held to its package: release_incomplete (no manifest, another format or board, a missing
     output kind or variant), release_stale (a file or source that differs from its hash, a source not listed),
-    revision_mismatch (a manifest, schematic or board file of another revision) and release_unclean (ERC or DRC not pass,
+    revision_mismatch (a manifest, schematic or board file of another revision) and release_stale also for a part or variant
+    that differs from its hash in a format 2 manifest, and release_unclean (ERC or DRC not pass,
     waived items excepted). A verification of kind release passes when the package checks find no error, and the trace
     counts it.
   consequences:
   - 'engkicad gains the release command; it is the only engine command that runs KiCad, and only when asked.'
   - 'A released package is committed with its manifest; any change of a source needs a new release, normally with a new revision.'
+  - 'Amended on 2026-12-12 and accepted by the repository owner, verbatim: "lets accept all according to your recommendations" (2026-12-12), in answer to the supervising agent''s question that begins, verbatim: "Hashing the model''s parts and variants into the manifest changes the `engkicad-release/1` format...", with its recommendation, verbatim: "A. New version `engkicad-release/2` with the hashes; readers accept /1 and /2", and the line on how the format may change, verbatim: "a new field is a new version, and readers keep the old one". Basis: review finding R5, the packaged BOM takes the life cycle, export class and alternates of a part from the model, which the format 1 manifest does not hash, so an edited part was not stale. Recorded by the supervising agent.'
 - id: ADR-EMG-325
   title: The normalized BOM engkicad-bom/1 is the stable hand-off format of a board variant
   status: accepted

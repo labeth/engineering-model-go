@@ -187,7 +187,7 @@ func printDiagnostics(s streams, diags []validate.Diagnostic, format string) {
 // runGenerate is engkicad rules, rust, c, go, ts, py or sv: it writes the
 // generated files of the subcommand, or with --check compares them.
 // TRLC-LINKS: REQ-EMG-319, REQ-EMG-321, REQ-EMG-338
-// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, IF-CLI-ENGKICAD
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, IF-CLI-ENGKICAD, FLOW-ELECTRONICS-OUTPUTS
 func runGenerate(name string) func(args []string, s streams) int {
 	return func(args []string, s streams) int {
 		fs := flag.NewFlagSet(name, flag.ContinueOnError)

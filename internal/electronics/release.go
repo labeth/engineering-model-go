@@ -27,8 +27,10 @@ import (
 	"github.com/labeth/engineering-model-go/internal/model"
 )
 
-// ManifestFormat is the format of the manifest this engine writes.
-const ManifestFormat = "engkicad-release/1"
+// ManifestFormat is the format of the manifest this engine writes: format 2
+// adds the model records (release_model.go). A new field is a new format
+// version, and the readers keep the old one (ManifestFormatV1).
+const ManifestFormat = "engkicad-release/2"
 
 // ManifestName is the file name of the manifest in the release folder.
 const ManifestName = "manifest.json"
@@ -52,6 +54,8 @@ type Manifest struct {
 	Variants     []string       `json:"variants"`
 	Sources      []ManifestFile `json:"sources"`
 	Files        []ManifestFile `json:"files"`
+	// Model holds the hashes of the variants and parts (format 2).
+	Model []ManifestRecord `json:"model,omitempty"`
 }
 
 // ManifestFile is one file of a manifest: its path (model relative for a
@@ -105,8 +109,8 @@ func ReadManifest(tree, dir string) (*Manifest, error) {
 	if err := json.Unmarshal(data, &m); err != nil {
 		return nil, fmt.Errorf("%s: %w", ManifestName, err)
 	}
-	if len(m.Files)+len(m.Sources) > MaxManifestFiles {
-		return nil, fmt.Errorf("%s lists more than %d files", ManifestName, MaxManifestFiles)
+	if len(m.Files)+len(m.Sources)+len(m.Model) > MaxManifestFiles {
+		return nil, fmt.Errorf("%s lists more than %d files and records", ManifestName, MaxManifestFiles)
 	}
 	return &m, nil
 }
@@ -148,6 +152,7 @@ func (c *checker) checkRelease(reports map[string]string) {
 	c.checkOutputs(at, m)
 	c.checkPlacements(at, m)
 	c.checkSources(at, m)
+	c.checkModelRecords(at, m)
 	c.checkClean(at, reports)
 }
 
@@ -158,8 +163,8 @@ func (c *checker) checkRelease(reports map[string]string) {
 func (c *checker) checkManifestHead(at string, m *Manifest) {
 	board := c.scan.Board
 	switch {
-	case m.Format != ManifestFormat:
-		c.report(CodeReleaseIncomplete, at, fmt.Sprintf("the manifest of board %q has format %q, not %q", board.ID, m.Format, ManifestFormat))
+	case !KnownManifestFormat(m.Format):
+		c.report(CodeReleaseIncomplete, at, fmt.Sprintf("the manifest of board %q has format %q, not %q or %q", board.ID, m.Format, ManifestFormat, ManifestFormatV1))
 	case m.Board != board.ID:
 		c.report(CodeReleaseIncomplete, at, fmt.Sprintf("the manifest in %s is of board %q, not %q", board.Release.Dir, m.Board, board.ID))
 	case strings.TrimSpace(m.Revision) != strings.TrimSpace(board.Revision):
