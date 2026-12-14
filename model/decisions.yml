@@ -1399,7 +1399,7 @@ decisions:
     deferred because the repository has no lint configuration. (57) install-quint-toolchain.sh records the verified archive
     hash in the Apalache distribution and re-unpacks one without the marker; curl accepts https only.
   consequences:
-  - 'Point (12) amended on 2026-12-14 in pull request #62 (one-state machines are emitted with a string state, because Apalache 0.62.4 cannot type-check a sum type with one constructor once an action assigns it). This decision stays proposed. The repository owner, 2026-12-14, verbatim: "yes review engine #62 and put windows alias in S6-1", answering the supervising agent''s question, verbatim: "May I review engine #62 and record its ADR-EMG-045 amendment with your answer, bringing you its final head before I merge it into v0.20.0?". Recorded by the supervising agent.'
+  - 'Point (12) amended on 2026-12-14 in pull request #62 (one-state machines are emitted with a string state, because Apalache 0.62.4 failed quint verify on a sum type with one constructor). The repository owner, 2026-12-14, verbatim: "yes review engine #62 [unrelated instruction omitted]", which allows the review and this record; it does not accept the amendment, and the decision''s status says whether it is accepted. Recorded by the supervising agent.'
   - Each choice can be changed by a later ADR without changing the authored YAML form, except (1) and (2).
   - Choice (4) means a String variable cannot start empty; use a one-character sentinel or an Integer or Boolean encoding.
   - The owner should review this ADR before the release is tagged.
