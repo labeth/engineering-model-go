@@ -78,7 +78,8 @@ semantic versioning.
   before.
 - **`capability.fit_missing` asks only trace links.** An application's `supports` may state a fit but need not.
 - **Consumers upgrade first (ADR-EMG-294).** An engine before v0.20.0 rejects the new enterprise, governance and
-  extension documents and the new decision, standard, data object, link, record and step-group fields, and requires a
+  extension documents, the new decision, standard, data object, link, record, infoClass and step-group fields and the
+  decision status `draft`, and requires a
   flow version and owner, a standard edition and an initiative owner. A project raises every engine pin to v0.20.0
   before a dependency publishes a release that uses them or leaves those fields out, and a producer states the minimum
   engine version in its release notes.
@@ -121,7 +122,7 @@ semantic versioning.
   invariants and witnesses read as before. Modules of machines with two or more states are byte-identical. A committed
   one-state module is drift until `engquint generate` rewrites it.
 - **A rerun of `engkicad release` removes only paths inside the release folder (REQ-EMG-330).** A previous manifest
-  that lists an absolute path or a path with `..` is refused and nothing is removed, as before. The swap now opens the
+  that lists an absolute path or a path whose `..` climbs out of the folder is refused and nothing is removed, as before. The swap now opens the
   release folder through an `os.Root` of the model folder and lists, removes, and renames through it, so a symlink put in
   inside the release folder after the check cannot lead a removal out of it, and none at it or above it out of the
   model folder; the manifest is removed last, and a failed swap returns no manifest and removes its staging folder

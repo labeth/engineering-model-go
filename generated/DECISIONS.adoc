@@ -3448,7 +3448,7 @@ evidences). graph.search matches an extRef. PRIN- and POL- leave the reserved pr
 - Additive for authors: the documents and fields are optional, the authoring contract stays engineering-model.authoring.v12 and no existing ID changes; Go consumers see new Bundle fields and types.
 - An ID that uses PRIN- or POL- outside the governance document is model.prefix_reserved, an error at every tier (enforced since v0.19).
 - Deferred: resolving an extRef in model.entity, a check that an extRef is stale against the dependency version, a 64-character ID limit, views and ArchiMate or NAF exports of the enterprise records, and a record.* family for the shared strategy.* reference codes.
-- A consumer raises its engine pin to v0.20.0 or later before a dependency publishes a release that uses any document or field new in v0.20 (documents.enterprise, documents.governance or documents.extensions, extRef, xrefs, decision authority, supersedes or supersededBy, decision status draft, the standard, data object and link fields of ADR-EMG-294 and ADR-EMG-299, the fields of ADR-EMG-302 to ADR-EMG-306, or step groups), or that leaves out a field an older engine requires (a flow version or owner, a standard edition or an initiative owner). The engine rejects unknown fields, and the producer states the minimum engine version in its release notes.
+- A consumer raises its engine pin to v0.20.0 or later before a dependency publishes a release that uses any document or field new in v0.20 (documents.enterprise, documents.governance or documents.extensions, extRef, xrefs, decision authority, supersedes or supersededBy, decision status draft, infoClass of decisions, standards, flows, phases, roles, tools and artifact types, the standard, data object and link fields of ADR-EMG-294 and ADR-EMG-299, the fields of ADR-EMG-302 to ADR-EMG-306, or step groups), or that leaves out a field an older engine requires (a flow version or owner, a standard edition or an initiative owner). The engine rejects unknown fields, and the producer states the minimum engine version in its release notes.
 - Amended on 2026-12-14: the PRIN-/POL- consequence reads model.prefix_reserved, an error at every tier (enforced since v0.19), as the code does; the consequence on raising the engine pin is new. The repository owner, 2026-12-14, verbatim: "accept all your recommendations i want to make sure that we do all the PRs and all the things in one message to platform so they can start a runner on all of it.", answering the supervising agent's question "Do you accept my recommendations on 1–9?", whose item 2 was the engine records PR before the tag, with the ten fixes where records disagree with the code. Recorded by the supervising agent.
 
 [[ADR-EMG-295]]
@@ -4231,6 +4231,7 @@ enghealth check.
 
 - Until the owner accepts it, engmod.yml keeps health.policyDecision at DEC-HEALTH-STRATEGY-API-2026-12-09 and enghealth check against the base reports health.policy_weakened for the larger deferred set; once accepted, health.policyDecision names this decision, which records it.
 - Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; the item then matches nothing and is lifecycle.poam_defers_unused, so it is removed with the review.
+- Noted on 2026-12-14: health.policyDecision has named later health decisions since; since 2026-12-14 it names DEC-HEALTH-EA-BOARD-SIMULATORS-2026-12-14, so the present tense above describes the time of this decision. The repository owner, 2026-12-14, verbatim: "accept all your recommendations i want to make sure that we do all the PRs and all the things in one message to platform so they can start a runner on all of it.", answering the supervising agent's question "Do you accept my recommendations on 1–9?", whose item 2 was the engine records PR before the tag, with the ten fixes where records disagree with the code. Recorded by the supervising agent.
 
 [[DEC-HEALTH-BASELINE]]
 == DEC-HEALTH-BASELINE: The existing code health debt of engineering-model-go is recorded in model/health-baseline.json
@@ -4310,13 +4311,14 @@ implementing agent; accepted by the owner on 2026-12-09.
 === Decision
 
 REQ-EMG-344 to REQ-EMG-354 stay implemented and POAM-HUMAN-REVIEW-EA-2026-12-09 (due 2027-01-31, with a reason) defers
-their lifecycle.requirement_unverified until a person reviews the change and records verified. health.policyDecision of engmod.yml named it until 2026-12-14 (now DEC-HEALTH-EA-BOARD-SIMULATORS-2026-12-14), which recorded the growth of the deferred set for enghealth
-check.
+their lifecycle.requirement_unverified until a person reviews the change and records verified. health.policyDecision of
+engmod.yml named it, which recorded the growth of the deferred set for enghealth check, until DEC-HEALTH-EA-FIELDS-2026-12-10
+took its place on pull request #52; since 2026-12-14 it names DEC-HEALTH-EA-BOARD-SIMULATORS-2026-12-14.
 
 === Consequences
 
 - Renumbered on 2026-12-14 (recorded by the supervising agent): The repository owner, 2026-12-14, verbatim: "accept all your recommendations", answering the supervising agent's list "write out all things with your recommendations" (written by the agent), whose decision 8 was, verbatim: "Renumber ADR-EMG-301 to ADR-EMG-306 and REQ-EMG-301–316 to REQ-EMG-344–359, because those IDs are taken on master. Update the IDs in your two EA health decisions and the POA&M items, keeping your words verbatim with a note. Add one new health decision covering both sets of deferrals."; and the owner's answer, verbatim: "yes write the engine records yourself", to the question, verbatim: "May I write those engine records myself, including the three-deferral health decision and the v0.20 version amendment?". The quoted acceptance above names no renumbered ID; the context and decision text use the new numbers REQ-EMG-344 to REQ-EMG-354.
-- health.policyDecision names it, so enghealth check against the base records the growth of the deferred set.
+- health.policyDecision named it until DEC-HEALTH-EA-FIELDS-2026-12-10 took its place, so enghealth check against the base recorded the growth of the deferred set.
 - Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.
 - Merged into DEC-HEALTH-EA-BOARD-SIMULATORS-2026-12-14 on 2026-12-14, which health.policyDecision names. The repository owner, 2026-12-14, verbatim: "accept all your recommendations i want to make sure that we do all the PRs and all the things in one message to platform so they can start a runner on all of it.", answering the supervising agent's question "Do you accept my recommendations on 1–9?", whose item 2 was the engine records PR before the tag, with the ten fixes where records disagree with the code. Recorded by the supervising agent.
 
@@ -4363,7 +4365,7 @@ references, process step groups and the extension document, ADR-EMG-300 and ADR-
 verified without a person's review; an AI review does not count as one. At the operational tier a requirement that is
 not verified is lifecycle.requirement_unverified, an error, so the model check fails unless a POA&M item defers it. The
 new item POAM-HUMAN-REVIEW-EA-FIELDS-2026-12-10 grows the deferred set; DEC-HEALTH-EA-2026-12-09, which
-health.policyDecision names, records REQ-EMG-344 to REQ-EMG-354 only. Recommended by the implementing agent; accepted by the owner
+health.policyDecision named then, records REQ-EMG-344 to REQ-EMG-354 only. Recommended by the implementing agent; accepted by the owner
 on 2026-12-10.
 
 === Decision
@@ -4376,7 +4378,7 @@ enghealth check.
 === Consequences
 
 - Renumbered on 2026-12-14 (recorded by the supervising agent): The repository owner, 2026-12-14, verbatim: "accept all your recommendations", answering the supervising agent's list "write out all things with your recommendations" (written by the agent), whose decision 8 was, verbatim: "Renumber ADR-EMG-301 to ADR-EMG-306 and REQ-EMG-301–316 to REQ-EMG-344–359, because those IDs are taken on master. Update the IDs in your two EA health decisions and the POA&M items, keeping your words verbatim with a note. Add one new health decision covering both sets of deferrals."; and the owner's answer, verbatim: "yes write the engine records yourself", to the question, verbatim: "May I write those engine records myself, including the three-deferral health decision and the v0.20 version amendment?". The quoted acceptance above keeps the IDs as the owner wrote them; ADR-EMG-301 of that text is ADR-EMG-306 here, and REQ-EMG-301 to REQ-EMG-316 are REQ-EMG-344 to REQ-EMG-359.
-- health.policyDecision names this decision, so enghealth check against the base records the growth of the deferred set by these five requirements.
+- health.policyDecision named this decision until 2026-12-14 (now DEC-HEALTH-EA-BOARD-SIMULATORS-2026-12-14), so enghealth check against the base recorded the growth of the deferred set by these five requirements.
 - Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.
 - Merged into DEC-HEALTH-EA-BOARD-SIMULATORS-2026-12-14 on 2026-12-14, which health.policyDecision names. The repository owner, 2026-12-14, verbatim: "accept all your recommendations i want to make sure that we do all the PRs and all the things in one message to platform so they can start a runner on all of it.", answering the supervising agent's question "Do you accept my recommendations on 1–9?", whose item 2 was the engine records PR before the tag, with the ten fixes where records disagree with the code. Recorded by the supervising agent.
 
@@ -4614,6 +4616,7 @@ for enghealth check.
 
 - engmod.yml names this decision in health.policyDecision, so enghealth check against a base without the item records the larger deferred set instead of failing with health.policy_weakened.
 - Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.
+- Noted on 2026-12-14: health.policyDecision has named later health decisions since; since 2026-12-14 it names DEC-HEALTH-EA-BOARD-SIMULATORS-2026-12-14, so the present tense above describes the time of this decision. The repository owner, 2026-12-14, verbatim: "accept all your recommendations i want to make sure that we do all the PRs and all the things in one message to platform so they can start a runner on all of it.", answering the supervising agent's question "Do you accept my recommendations on 1–9?", whose item 2 was the engine records PR before the tag, with the ten fixes where records disagree with the code. Recorded by the supervising agent.
 
 [[DEC-HEALTH-STRATEGY-API-2026-12-09]]
 == DEC-HEALTH-STRATEGY-API-2026-12-09: The requirement of the strategy API stays implemented, deferred by one POA&M item, until a person reviews it
@@ -4642,6 +4645,7 @@ decision, so health.policyDecision of engmod.yml names it, which records the gro
 
 - engmod.yml names this decision in health.policyDecision, so enghealth check against a base without the item records the larger deferred set instead of failing with health.policy_weakened.
 - The requirement leaves the item when a person has reviewed it and engws status-suggest records verified; the item then matches nothing and is lifecycle.poam_defers_unused, so it is removed with the review.
+- Noted on 2026-12-14: health.policyDecision has named later health decisions since; since 2026-12-14 it names DEC-HEALTH-EA-BOARD-SIMULATORS-2026-12-14, so the present tense above describes the time of this decision. The repository owner, 2026-12-14, verbatim: "accept all your recommendations i want to make sure that we do all the PRs and all the things in one message to platform so they can start a runner on all of it.", answering the supervising agent's question "Do you accept my recommendations on 1–9?", whose item 2 was the engine records PR before the tag, with the ten fixes where records disagree with the code. Recorded by the supervising agent.
 
 [[DEC-REQUIREMENT-REVIEW-2026-12-03]]
 == DEC-REQUIREMENT-REVIEW-2026-12-03: The owner reviewed and approved the clean batches of the requirement review pack of 2026-12-03
