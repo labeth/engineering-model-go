@@ -363,7 +363,7 @@ assurance:
     responsibleRole: ACT-ARCHITECTURE-AUTHOR
     artifacts:
     - path: model/assurance.yml
-      description: 'Renumbered on 2026-12-14 (recorded by the supervising agent): the requirements this item defers had the IDs REQ-EMG-301 to REQ-EMG-316 before; they are REQ-EMG-344 to REQ-EMG-359 because REQ-EMG-301 to REQ-EMG-316 were taken on master. The repository owner, 2026-12-14, verbatim: "accept all your recommendations" (decision 8 of the supervising agent''s list "write out all things with your recommendations"), and "yes write the engine records yourself".'
+      description: 'Renumbered on 2026-12-14 (recorded by the supervising agent): the enterprise architecture requirements are REQ-EMG-344 to REQ-EMG-359 (renumbered from REQ-EMG-301 to REQ-EMG-316 on 2026-12-14), because REQ-EMG-301 to REQ-EMG-316 were taken on master; item 8 of the ten record fixes of 2026-12-14 worded this note. The repository owner, 2026-12-14, verbatim: "accept all your recommendations" (decision 8 of the supervising agent''s list "write out all things with your recommendations"), and "yes write the engine records yourself".'
     - path: model/requirements.yml
       description: 'Human review debt of the enterprise architecture kinds (ADR-EMG-294 to ADR-EMG-299): 11 requirements implemented with linked tests, reviewed by AI agents only. Requirements: REQ-EMG-344 to REQ-EMG-354.'
     defers:
@@ -398,7 +398,7 @@ assurance:
     responsibleRole: ACT-ARCHITECTURE-AUTHOR
     artifacts:
     - path: model/assurance.yml
-      description: 'Renumbered on 2026-12-14 (recorded by the supervising agent): the requirements this item defers had the IDs REQ-EMG-301 to REQ-EMG-316 before; they are REQ-EMG-344 to REQ-EMG-359 because REQ-EMG-301 to REQ-EMG-316 were taken on master. The repository owner, 2026-12-14, verbatim: "accept all your recommendations" (decision 8 of the supervising agent''s list "write out all things with your recommendations"), and "yes write the engine records yourself".'
+      description: 'Renumbered on 2026-12-14 (recorded by the supervising agent): the enterprise architecture requirements are REQ-EMG-344 to REQ-EMG-359 (renumbered from REQ-EMG-301 to REQ-EMG-316 on 2026-12-14), because REQ-EMG-301 to REQ-EMG-316 were taken on master; item 8 of the ten record fixes of 2026-12-14 worded this note. The repository owner, 2026-12-14, verbatim: "accept all your recommendations" (decision 8 of the supervising agent''s list "write out all things with your recommendations"), and "yes write the engine records yourself".'
     - path: model/requirements.yml
       description: 'Human review debt of the enterprise record fields, step groups and extension document (ADR-EMG-300 and ADR-EMG-302 to ADR-EMG-306): 5 requirements implemented with linked tests, reviewed by AI agents only. Requirements: REQ-EMG-355 to REQ-EMG-359.'
     defers:

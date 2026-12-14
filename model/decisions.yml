@@ -3197,6 +3197,7 @@ decisions:
   - 'Breaking for Go consumers and authors: the authoring contract is engineering-model.authoring.v12, the Bundle has the strategy documents, DocumentKinds lists them, and the aviation example renames OBJ-CUSTOMER-001 and GAP-COVERAGE-001, whose prefixes the registry now gives to the strategy documents.'
   - 'A strategy tool reads the engine types (model.NeedsDocument and the others) and the engine diagnostics instead of its own records and checks.'
   - 'A policies document, the unification of requirement links with trace links and an infoClass per record of the existing documents are not part of this decision.'
+  - 'Amended by ADR-EMG-294: PRIN- and POL- belong to the governance document. Noted on 2026-12-14. The repository owner, 2026-12-14, verbatim: "accept all your recommendations i want to make sure that we do all the PRs and all the things in one message to platform so they can start a runner on all of it.", answering the supervising agent''s question "Do you accept my recommendations on 1–9?", whose item 2 was the engine records PR before the tag, with the ten fixes where records disagree with the code. Recorded by the supervising agent.'
 - id: DEC-HEALTH-STRATEGY-2026-12-08
   title: The requirements of the strategy documents stay implemented, deferred by one POA&M item, until a person reviews them
   status: accepted
@@ -3281,8 +3282,10 @@ decisions:
     evidences). graph.search matches an extRef. PRIN- and POL- leave the reserved prefixes for the governance document.
   consequences:
   - 'Additive for authors: the documents and fields are optional, the authoring contract stays engineering-model.authoring.v12 and no existing ID changes; Go consumers see new Bundle fields and types.'
-  - 'An ID that uses PRIN- or POL- outside the governance document is model.prefix_reserved (warn), as before.'
+  - 'An ID that uses PRIN- or POL- outside the governance document is model.prefix_reserved, an error at every tier (enforced since v0.19).'
   - 'Deferred: resolving an extRef in model.entity, a check that an extRef is stale against the dependency version, a 64-character ID limit, views and ArchiMate or NAF exports of the enterprise records, and a record.* family for the shared strategy.* reference codes.'
+  - 'A consumer raises its engine pin to v0.20.0 or later before a dependency publishes a release that uses documents.enterprise, documents.governance or documents.extensions, extRef, xrefs, decision status draft, or leaves out a flow version or standard edition. The engine rejects unknown fields, and the producer states the minimum engine version in its release notes.'
+  - 'Amended on 2026-12-14: the PRIN-/POL- consequence reads model.prefix_reserved, an error at every tier (enforced since v0.19), as the code does; the consequence on raising the engine pin is new. The repository owner, 2026-12-14, verbatim: "accept all your recommendations i want to make sure that we do all the PRs and all the things in one message to platform so they can start a runner on all of it.", answering the supervising agent''s question "Do you accept my recommendations on 1–9?", whose item 2 was the engine records PR before the tag, with the ten fixes where records disagree with the code. Recorded by the supervising agent.'
 - id: ADR-EMG-295
   title: An enterprise or governance record names one accountable owner by ID, a business capability below level 2 inherits it, and the rule is strict by tier
   status: accepted
@@ -3377,11 +3380,12 @@ decisions:
     replaces) and supersededBy (the decision that replaces it), all optional and checked as references.
     decision.superseded_by_missing: a decision with status superseded names no supersededBy. decision.supersede_unlinked: the
     supersededBy names no local decision, or that decision does not list it in supersedes; a successor of a dependency is
-    judged in its own model. Tier row WWWEE (error from operational); both enter the rollout at warn in v0.20, with
+    judged in its own model. Tier row WWWEE (error from product); both enter the rollout at warn in v0.20, with
     enforce-new planned for v0.21. The decisions of this repository record the chain of ADR-EMG-030.
   consequences:
   - 'Amended on 2026-12-14 (recorded by the supervising agent): the rollout versions read v0.20 and v0.21, because v0.18 and v0.19 shipped without these rules. The owner, 2026-12-14, verbatim: "yes write the engine records yourself", to the question, verbatim: "May I write those engine records myself, including the three-deferral health decision and the v0.20 version amendment?", after the supervising agent''s message, verbatim: "The matching amendment would read "in rollout at warn in v0.20 with enforce-new planned for v0.21". I recommend it, so the records match the code."'
-  - 'Superseded decisions without a successor are warnings now and become errors at operational after the rollout; a model fixes them by naming the successor or defers the rule.'
+  - 'Superseded decisions without a successor are warnings now and become errors at product and operational after the rollout; a model fixes them by naming the successor or defers the rule.'
+  - 'Amended on 2026-12-14: tier row WWWEE is an error from product (at product and operational); the rules become errors at product and operational after the rollout. The repository owner, 2026-12-14, verbatim: "accept all your recommendations i want to make sure that we do all the PRs and all the things in one message to platform so they can start a runner on all of it.", answering the supervising agent''s question "Do you accept my recommendations on 1–9?", whose item 2 was the engine records PR before the tag, with the ten fixes where records disagree with the code. Recorded by the supervising agent.'
 - id: ADR-EMG-299
   title: Strategy, process and decision records link to the enterprise records, and the accountability fields an import lacks follow the tier
   status: accepted
@@ -3447,6 +3451,7 @@ decisions:
   - 'Renumbered on 2026-12-14 (recorded by the supervising agent): The repository owner, 2026-12-14, verbatim: "accept all your recommendations", answering the supervising agent''s list "write out all things with your recommendations" (written by the agent), whose decision 8 was, verbatim: "Renumber ADR-EMG-301 to ADR-EMG-306 and REQ-EMG-301–316 to REQ-EMG-344–359, because those IDs are taken on master. Update the IDs in your two EA health decisions and the POA&M items, keeping your words verbatim with a note. Add one new health decision covering both sets of deferrals."; and the owner''s answer, verbatim: "yes write the engine records yourself", to the question, verbatim: "May I write those engine records myself, including the three-deferral health decision and the v0.20 version amendment?". The quoted acceptance above keeps the IDs as the owner wrote them; ADR-EMG-301 of that text is ADR-EMG-306 here, and REQ-EMG-301 to REQ-EMG-316 are REQ-EMG-344 to REQ-EMG-359.'
   - 'health.policyDecision names it, so enghealth check against the base records the growth of the deferred set.'
   - 'Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.'
+  - 'Merged into DEC-HEALTH-EA-BOARD-SIMULATORS-2026-12-14 on 2026-12-14, which health.policyDecision names. The repository owner, 2026-12-14, verbatim: "accept all your recommendations i want to make sure that we do all the PRs and all the things in one message to platform so they can start a runner on all of it.", answering the supervising agent''s question "Do you accept my recommendations on 1–9?", whose item 2 was the engine records PR before the tag, with the ten fixes where records disagree with the code. Recorded by the supervising agent.'
 - id: ADR-EMG-300
   title: A module keeps the display data of its own tools in a generic extension document, passed through unchanged
   status: accepted
@@ -3479,6 +3484,7 @@ decisions:
   - 'A tool keeps its display data beside the records it is about, in the module that owns them, and a renamed or removed record shows up as extension.target_unknown instead of silently orphaning the data.'
   - 'The schema of the model records stays free of presentation; a field that turns out to be model data moves from an extension into the schema by its own decision.'
   - 'Deferred, not part of this decision: publications of extensions (no publication facet exposes them, so a module above cannot read another module''s extensions), extension data of a dependency''s records, and a schema per namespace.'
+  - 'ADR-EMG-301 of this quote is ADR-EMG-306 after the renumbering of 2026-12-14. The repository owner, 2026-12-14, verbatim: "accept all your recommendations i want to make sure that we do all the PRs and all the things in one message to platform so they can start a runner on all of it.", answering the supervising agent''s question "Do you accept my recommendations on 1–9?", whose item 2 was the engine records PR before the tag, with the ten fixes where records disagree with the code. Recorded by the supervising agent.'
 - id: ADR-EMG-306
   title: A value stream carries the organisation's classification, value proposition and stakeholders, and a stage its source identity and the stages it refines
   status: accepted
@@ -3534,6 +3540,7 @@ decisions:
   consequences:
   - 'The data domain pages are generated from the model, and a capability renamed or removed shows up as strategy.reference_unknown on the domains whose data it creates or uses.'
   - 'An information class, marking or place stays text: a model that needs to check them against a ladder or a registry needs its own decision.'
+  - 'ADR-EMG-301 of this quote is ADR-EMG-306 after the renumbering of 2026-12-14. The repository owner, 2026-12-14, verbatim: "accept all your recommendations i want to make sure that we do all the PRs and all the things in one message to platform so they can start a runner on all of it.", answering the supervising agent''s question "Do you accept my recommendations on 1–9?", whose item 2 was the engine records PR before the tag, with the ten fixes where records disagree with the code. Recorded by the supervising agent.'
 - id: ADR-EMG-303
   title: An obligation carries the organisation's subject area, reasons, sources, key dates, basis, confirmation and what it asks of the platform
   status: accepted
@@ -3558,6 +3565,7 @@ decisions:
   consequences:
   - 'The obligation pages, with their sources, dates and asks, are generated from the model.'
   - 'An ask names its platform part as text; linking it to an application (APP-) or a system is a later decision.'
+  - 'ADR-EMG-301 of this quote is ADR-EMG-306 after the renumbering of 2026-12-14. The repository owner, 2026-12-14, verbatim: "accept all your recommendations i want to make sure that we do all the PRs and all the things in one message to platform so they can start a runner on all of it.", answering the supervising agent''s question "Do you accept my recommendations on 1–9?", whose item 2 was the engine records PR before the tag, with the ten fixes where records disagree with the code. Recorded by the supervising agent.'
 - id: ADR-EMG-304
   title: An application carries an estimate of its user base and a review note on its application type
   status: accepted
@@ -3577,6 +3585,7 @@ decisions:
     (a review note on its applicationType). Neither is checked.
   consequences:
   - 'The application pages are generated from the model; the user base stays text, so a band and an exact count are both written as the source has them.'
+  - 'ADR-EMG-301 of this quote is ADR-EMG-306 after the renumbering of 2026-12-14. The repository owner, 2026-12-14, verbatim: "accept all your recommendations i want to make sure that we do all the PRs and all the things in one message to platform so they can start a runner on all of it.", answering the supervising agent''s question "Do you accept my recommendations on 1–9?", whose item 2 was the engine records PR before the tag, with the ten fixes where records disagree with the code. Recorded by the supervising agent.'
 - id: ADR-EMG-305
   title: A process flow groups its steps in step groups that its steps name
   status: accepted
@@ -3602,6 +3611,7 @@ decisions:
   - 'Amended on 2026-12-14 (recorded by the supervising agent): the rollout versions read v0.20 and v0.21, because v0.18 and v0.19 shipped without these rules. The owner, 2026-12-14, verbatim: "yes write the engine records yourself", to the question, verbatim: "May I write those engine records myself, including the three-deferral health decision and the v0.20 version amendment?", after the supervising agent''s message, verbatim: "The matching amendment would read "in rollout at warn in v0.20 with enforce-new planned for v0.21". I recommend it, so the records match the code."'
   - 'A flow drawing with its groups is generated from the model, and a renamed group shows up as process.step_group_unknown on the steps that still name the old one.'
   - 'A group is local to its flow; no other module references a step group.'
+  - 'ADR-EMG-301 of this quote is ADR-EMG-306 after the renumbering of 2026-12-14. The repository owner, 2026-12-14, verbatim: "accept all your recommendations i want to make sure that we do all the PRs and all the things in one message to platform so they can start a runner on all of it.", answering the supervising agent''s question "Do you accept my recommendations on 1–9?", whose item 2 was the engine records PR before the tag, with the ten fixes where records disagree with the code. Recorded by the supervising agent.'
 - id: DEC-HEALTH-EA-FIELDS-2026-12-10
   title: The requirements of the enterprise record fields, step groups and extension document stay implemented, deferred by one POA&M item, until a person reviews them
   status: accepted
@@ -3629,6 +3639,7 @@ decisions:
   - 'Renumbered on 2026-12-14 (recorded by the supervising agent): The repository owner, 2026-12-14, verbatim: "accept all your recommendations", answering the supervising agent''s list "write out all things with your recommendations" (written by the agent), whose decision 8 was, verbatim: "Renumber ADR-EMG-301 to ADR-EMG-306 and REQ-EMG-301–316 to REQ-EMG-344–359, because those IDs are taken on master. Update the IDs in your two EA health decisions and the POA&M items, keeping your words verbatim with a note. Add one new health decision covering both sets of deferrals."; and the owner''s answer, verbatim: "yes write the engine records yourself", to the question, verbatim: "May I write those engine records myself, including the three-deferral health decision and the v0.20 version amendment?". The quoted acceptance above keeps the IDs as the owner wrote them; ADR-EMG-301 of that text is ADR-EMG-306 here, and REQ-EMG-301 to REQ-EMG-316 are REQ-EMG-344 to REQ-EMG-359.'
   - 'health.policyDecision names this decision, so enghealth check against the base records the growth of the deferred set by these five requirements.'
   - 'Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.'
+  - 'Merged into DEC-HEALTH-EA-BOARD-SIMULATORS-2026-12-14 on 2026-12-14, which health.policyDecision names. The repository owner, 2026-12-14, verbatim: "accept all your recommendations i want to make sure that we do all the PRs and all the things in one message to platform so they can start a runner on all of it.", answering the supervising agent''s question "Do you accept my recommendations on 1–9?", whose item 2 was the engine records PR before the tag, with the ten fixes where records disagree with the code. Recorded by the supervising agent.'
 - id: DEC-HEALTH-EA-BOARD-SIMULATORS-2026-12-14
   title: The merged health policy defers the enterprise architecture and board simulator requirements by their three accepted POA&M items until a person reviews them
   status: accepted
@@ -3645,14 +3656,14 @@ decisions:
     DEC-HEALTH-BOARD-SIMULATORS-2026-12-11 on master. The field takes one decision, and against master as the base the merged branch
     grows the deferred set by the two enterprise architecture items. Written by the supervising agent.
   decision: |-
-    health.policyDecision names this decision. It records the deferred set of three accepted POA&M items, each due 2027-01-31:
-    POAM-HUMAN-REVIEW-EA-2026-12-09 (REQ-EMG-344 to REQ-EMG-354, DEC-HEALTH-EA-2026-12-09),
-    POAM-HUMAN-REVIEW-EA-FIELDS-2026-12-10 (REQ-EMG-355 to REQ-EMG-359, DEC-HEALTH-EA-FIELDS-2026-12-10) and
-    POAM-HUMAN-REVIEW-BOARD-SIMULATORS-2026-12-11 (REQ-EMG-339 to REQ-EMG-343, DEC-HEALTH-BOARD-SIMULATORS-2026-12-11). It defers
-    nothing that those three decisions did not defer.
+    health.policyDecision names this decision. Against master as the base, the merge adds POAM-HUMAN-REVIEW-EA-2026-12-09
+    (REQ-EMG-344 to REQ-EMG-354, DEC-HEALTH-EA-2026-12-09) and POAM-HUMAN-REVIEW-EA-FIELDS-2026-12-10 (REQ-EMG-355 to
+    REQ-EMG-359, DEC-HEALTH-EA-FIELDS-2026-12-10), each due 2027-01-31. POAM-HUMAN-REVIEW-BOARD-SIMULATORS-2026-12-11 and the
+    other items are already on master. Nothing is deferred that an accepted decision didn't defer.
   consequences:
   - 'The three earlier decisions stay accepted as they are; this one only joins what they record into the one value health.policyDecision takes.'
   - 'Each requirement leaves its item when a person has reviewed it and engws status-suggest records verified.'
+  - 'Reworded on 2026-12-14: the decision named three items as its deferred set, but against master the merge adds only the two enterprise architecture items. The repository owner, 2026-12-14, verbatim: "accept all your recommendations i want to make sure that we do all the PRs and all the things in one message to platform so they can start a runner on all of it.", answering the supervising agent''s question "Do you accept my recommendations on 1–9?", whose item 2 was the engine records PR before the tag, with the ten fixes where records disagree with the code. Recorded by the supervising agent.'
 - id: ADR-EMG-301
   title: An AI agent may accept decisions and approve requirements while the tier decision turns AI decides on with a risk a person accepted
   status: accepted
@@ -3846,7 +3857,7 @@ decisions:
     board file, project file, rules) and of each file with its kind and variant, and the sha256 of each variant of the board
     and of each part its BOM lines name. The manifest format changes only by a new version: a new field is a new version,
     and readers keep the old one, so the checks and a rerun read engkicad-release/1 (without the part and variant hashes)
-    and engkicad-release/2. It empties only a folder that already holds a manifest: a rerun removes only the files the previous manifest lists. A board with
+    and engkicad-release/2. It empties only a folder that already holds a manifest: a rerun removes only the files the previous manifest lists, then the emptied folders and the manifest itself. A board with
     release.status released is held to its package: release_incomplete (no manifest, another format or board, a missing
     output kind or variant), release_stale (a file or source that differs from its hash, a source not listed, and in a format 2 manifest a part
     or variant that differs from its hash),
@@ -3858,6 +3869,7 @@ decisions:
   - 'engkicad gains the release command; it is the only engine command that runs KiCad, and only when asked.'
   - 'A released package is committed with its manifest; any change of a source needs a new release, normally with a new revision.'
   - 'Amended on 2026-12-12 and accepted by the repository owner, verbatim: "lets accept all according to your recommendations" (2026-12-12), in answer to the supervising agent''s question that begins, verbatim: "Hashing the model''s parts and variants into the manifest changes the `engkicad-release/1` format...", with its recommendation, verbatim: "A. New version `engkicad-release/2` with the hashes; readers accept /1 and /2", and the line on how the format may change, verbatim: "a new field is a new version, and readers keep the old one". Basis: review finding R5, the packaged BOM takes the life cycle, export class and alternates of a part from the model, which the format 1 manifest does not hash, so an edited part was not stale. Recorded by the supervising agent.'
+  - 'Amended on 2026-12-14 (owner): a rerun removes only paths inside the release folder; a listed path outside it (absolute or with ..) is refused, and the removal goes through an os.Root of the release folder opened through the model folder. The decision text now also names the emptied folders and the manifest, which a rerun removes last (REQ-EMG-330 names them). The repository owner, 2026-12-14, verbatim: "accept all your recommendations i want to make sure that we do all the PRs and all the things in one message to platform so they can start a runner on all of it.", answering the supervising agent''s question "Do you accept my recommendations on 1–9?", whose item 2 was the engine records PR before the tag, with the ten fixes where records disagree with the code. Recorded by the supervising agent.'
 - id: ADR-EMG-325
   title: The normalized BOM engkicad-bom/1 is the stable hand-off format of a board variant
   status: accepted
