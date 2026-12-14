@@ -134,7 +134,7 @@ check board-simulators.json ./internal/electronics ./internal/codescan ./interna
 check release-manifest-v2.json ./internal/electronics -run 'TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts|TestAnUnhashableRecordStopsTheRelease'
 # REQ-EMG-330: a rerun removes only paths inside the release folder, through an os.Root of it (ADR-EMG-324). The
 # symlink tests need a host with symlinks (they skip elsewhere).
-check release-paths.json ./internal/electronics -run 'TestAPlantedManifestWithAPathOutsideIsRefused|TestTheRemovalStaysInsideTheReleaseFolder|TestTheSwapOpensTheReleaseFolderThroughTheModelFolder|TestRelease|TestAFailedRelease'
+check release-paths.json ./internal/electronics -run 'TestAPlantedManifestWithAPathOutsideIsRefused|TestTheRemovalStaysInsideTheReleaseFolder|TestTheSwapOpensTheReleaseFolderThroughTheModelFolder|TestRelease|TestAFailedRelease|TestAFailedSwapLeavesNoStagingFolder'
 # REQ-EMG-047, REQ-EMG-068 and REQ-EMG-080: no public CUE registry by default, an unset CUE_REGISTRY resolves as none.
 # The resolver mutations run only tests that resolve without fetching or with a cancelled context, so a mutation that
 # brings the public registry back never reaches it.

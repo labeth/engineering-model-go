@@ -30,5 +30,13 @@
   "req": [
    "REQ-EMG-330"
   ]
+ },
+ {
+  "file": "internal/electronics/release_run.go",
+  "find": "\t\t_ = removeStage(r.root, r.stage)\n",
+  "replace": "",
+  "req": [
+   "REQ-EMG-330"
+  ]
  }
 ]

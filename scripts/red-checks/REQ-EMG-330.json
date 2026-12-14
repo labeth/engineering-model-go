@@ -68,29 +68,36 @@
       "file": "internal/electronics/release_run.go",
       "find": "\t\tif !filepath.IsLocal(filepath.FromSlash(rel)) {\n\t\t\treturn nil, fmt.Errorf(\"%s: the manifest lists %q outside the folder, so nothing is removed\", out, f.Path)\n\t\t}\n",
       "replace": "",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestAPlantedManifestWithAPathOutsideIsRefused|TestTheRemovalStaysInsideTheReleaseFolder|TestTheSwapOpensTheReleaseFolderThroughTheModelFolder|TestRelease|TestAFailedRelease"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestAPlantedManifestWithAPathOutsideIsRefused|TestTheRemovalStaysInsideTheReleaseFolder|TestTheSwapOpensTheReleaseFolderThroughTheModelFolder|TestRelease|TestAFailedRelease|TestAFailedSwapLeavesNoStagingFolder"],
       "expected": { "verdict": "RED", "assertion": "TestAPlantedManifestWithAPathOutsideIsRefused" }
     },
     {
       "file": "internal/electronics/release_run.go",
       "find": "\t\tif err := pkg.Remove(rel); err != nil && !errors.Is(err, fs.ErrNotExist) {",
       "replace": "\t\tif err := os.Remove(filepath.Join(pkg.Name(), rel)); err != nil && !errors.Is(err, fs.ErrNotExist) {",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestAPlantedManifestWithAPathOutsideIsRefused|TestTheRemovalStaysInsideTheReleaseFolder|TestTheSwapOpensTheReleaseFolderThroughTheModelFolder|TestRelease|TestAFailedRelease"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestAPlantedManifestWithAPathOutsideIsRefused|TestTheRemovalStaysInsideTheReleaseFolder|TestTheSwapOpensTheReleaseFolderThroughTheModelFolder|TestRelease|TestAFailedRelease|TestAFailedSwapLeavesNoStagingFolder"],
       "expected": { "verdict": "RED", "assertion": "TestTheRemovalStaysInsideTheReleaseFolder" }
     },
     {
       "file": "internal/electronics/release_run.go",
       "find": "\tfor _, rel := range manifestLast(files) {",
       "replace": "\tfor _, rel := range files {",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestAPlantedManifestWithAPathOutsideIsRefused|TestTheRemovalStaysInsideTheReleaseFolder|TestTheSwapOpensTheReleaseFolderThroughTheModelFolder|TestRelease|TestAFailedRelease"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestAPlantedManifestWithAPathOutsideIsRefused|TestTheRemovalStaysInsideTheReleaseFolder|TestTheSwapOpensTheReleaseFolderThroughTheModelFolder|TestRelease|TestAFailedRelease|TestAFailedSwapLeavesNoStagingFolder"],
       "expected": { "verdict": "RED", "assertion": "TestTheRemovalStaysInsideTheReleaseFolder" }
     },
     {
       "file": "internal/electronics/release_run.go",
       "find": "\tpkg, err := model.OpenRoot(filepath.FromSlash(out))",
       "replace": "\tpkg, err := os.OpenRoot(filepath.Join(root, filepath.FromSlash(out)))",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestAPlantedManifestWithAPathOutsideIsRefused|TestTheRemovalStaysInsideTheReleaseFolder|TestTheSwapOpensTheReleaseFolderThroughTheModelFolder|TestRelease|TestAFailedRelease"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestAPlantedManifestWithAPathOutsideIsRefused|TestTheRemovalStaysInsideTheReleaseFolder|TestTheSwapOpensTheReleaseFolderThroughTheModelFolder|TestRelease|TestAFailedRelease|TestAFailedSwapLeavesNoStagingFolder"],
       "expected": { "verdict": "RED", "assertion": "TestTheSwapOpensTheReleaseFolderThroughTheModelFolder" }
+    },
+    {
+      "file": "internal/electronics/release_run.go",
+      "find": "\t\t_ = removeStage(r.root, r.stage)\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestAPlantedManifestWithAPathOutsideIsRefused|TestTheRemovalStaysInsideTheReleaseFolder|TestTheSwapOpensTheReleaseFolderThroughTheModelFolder|TestRelease|TestAFailedRelease|TestAFailedSwapLeavesNoStagingFolder"],
+      "expected": { "verdict": "RED", "assertion": "TestAFailedReleaseCanBeRerun" }
     }
   ]
 }

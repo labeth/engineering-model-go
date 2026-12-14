@@ -111,8 +111,9 @@ semantic versioning.
 - **A rerun of `engkicad release` removes only paths inside the release folder (REQ-EMG-330).** A previous manifest
   that lists an absolute path or a path with `..` is refused and nothing is removed, as before. The swap now opens the
   release folder through an `os.Root` of the model folder and lists, removes, and renames through it, so a symlink put in
-  inside or above the release folder after the check cannot lead it to a file outside; the manifest is removed last,
-  and a failed swap leaves no staging folder. In v0.19.0 the files were removed by absolute path.
+  inside the release folder after the check cannot lead a removal out of it, and none at it or above it out of the
+  model folder; the manifest is removed last, and a failed swap returns no manifest and removes its staging folder
+  through the same root. In v0.19.0 the files were removed by absolute path.
 
 ## [0.19.0] — 2026-12-12: KiCad electronics designs and board simulators
 

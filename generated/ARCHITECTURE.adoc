@@ -55773,7 +55773,7 @@ flowchart TB
   CODE_REQ_EMG_327_NORMALIZED_GO["normalized.go: 64, 90, 98, 108, 124, 135, 150"]:::code_element
   RTC_FU_ELECTRONICS_CHECKS_RUNTIME --->|implemented_by| CODE_REQ_EMG_327_NORMALIZED_GO
   REQC_REQ_EMG_327 -->|code trace| CODE_REQ_EMG_327_NORMALIZED_GO
-  CODE_REQ_EMG_327_RELEASE_RUN_GO["release_run.go: 466, 481"]:::code_element
+  CODE_REQ_EMG_327_RELEASE_RUN_GO["release_run.go: 483, 498"]:::code_element
   RTC_FU_ELECTRONICS_CHECKS_RUNTIME --->|implemented_by| CODE_REQ_EMG_327_RELEASE_RUN_GO
   REQC_REQ_EMG_327 -->|code trace| CODE_REQ_EMG_327_RELEASE_RUN_GO
   FU_IF_CLI_ENGKICAD["engkicad CLI"]:::functional_unit
@@ -55866,7 +55866,7 @@ flowchart TB
   VERC_VER_INF_TEST_ELECTRONICS_DESIGN_TEST_885733 --->|implemented_by| VERCODE_REQ_EMG_328_VER_INF_TEST_ELECTRONICS_DESIGN_TEST_885733_ELECTRONICS_DESIGN_TEST_GO
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4["VER-INF-TEST-RELEASE_TEST-39A6A4 (not-run)"]:::verification
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4 -->|verifies| REQC_REQ_EMG_328
-  VERCODE_REQ_EMG_328_VER_INF_TEST_RELEASE_TEST_39A6A4_RELEASE_TEST_GO["release_test.go: 80, 135, 162, 182, 215, 239, 267, 335, 370"]:::code_element
+  VERCODE_REQ_EMG_328_VER_INF_TEST_RELEASE_TEST_39A6A4_RELEASE_TEST_GO["release_test.go: 80, 135, 162, 182, 215, 239, 267, 335, 359, 409"]:::code_element
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4 --->|implemented_by| VERCODE_REQ_EMG_328_VER_INF_TEST_RELEASE_TEST_39A6A4_RELEASE_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -55943,7 +55943,7 @@ flowchart TB
   VERC_VER_INF_TEST_RELEASE_MODEL_TEST_888674 --->|implemented_by| VERCODE_REQ_EMG_329_VER_INF_TEST_RELEASE_MODEL_TEST_888674_RELEASE_MODEL_TEST_GO
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4["VER-INF-TEST-RELEASE_TEST-39A6A4 (not-run)"]:::verification
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4 -->|verifies| REQC_REQ_EMG_329
-  VERCODE_REQ_EMG_329_VER_INF_TEST_RELEASE_TEST_39A6A4_RELEASE_TEST_GO["release_test.go: 80, 135, 162, 182, 215, 239, 267, 335, 370"]:::code_element
+  VERCODE_REQ_EMG_329_VER_INF_TEST_RELEASE_TEST_39A6A4_RELEASE_TEST_GO["release_test.go: 80, 135, 162, 182, 215, 239, 267, 335, 359, 409"]:::code_element
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4 --->|implemented_by| VERCODE_REQ_EMG_329_VER_INF_TEST_RELEASE_TEST_39A6A4_RELEASE_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -55973,7 +55973,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_ELECTRONICS_OUTPUT_REQUESTED,electronics output is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall run the kicad-cli exports of a board into its release folder and write a manifest with the sha256 of every file and source, of each variant of the board and of each part its BOM lines name, the KiCad version, the revision, the commit and the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> elements.
 
 
-NOTE: ADR-EMG-324. <<REF_IDX-CATALOG_ENGKICAD,engkicad>> release runs kicad-cli with no shell in the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> folder (--kicad-cli names a wrapper): schematic PDF, Gerbers, drill, positions and BOM per variant, STEP, fab and assembly drawings, ERC and DRC reports, the normalized BOMs and manifest.json (engkicad-release/2, which adds the sha256 of each variant and of each part the BOM lines name, with an empty hash for a named part the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> lacks, so adding it later is a change; a rerun still reads engkicad-release/1). The package is made in a staging folder next to the release folder and swapped in only when it is complete, so a run that fails before the swap leaves the previous package; the swap removes only the files that the previous manifest of the same board lists, the manifest and the folders they leave empty. The <<REF_IDX-ENGMODEL_TERM_MODEL,model>> folder, a folder that holds a source of the board, a folder with files but no manifest, a manifest of another format or board, a file the manifest does not list and a listed path outside the release folder (absolute or with ..) are refused, and then nothing is removed; the swap opens the release folder through an os.Root of the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> folder and removes through it, so a symlink inside the release folder or above it, also one put in after the check, cannot lead a removal out of the release folder or the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> folder.
+NOTE: ADR-EMG-324. <<REF_IDX-CATALOG_ENGKICAD,engkicad>> release runs kicad-cli with no shell in the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> folder (--kicad-cli names a wrapper): schematic PDF, Gerbers, drill, positions and BOM per variant, STEP, fab and assembly drawings, ERC and DRC reports, the normalized BOMs and manifest.json (engkicad-release/2, which adds the sha256 of each variant and of each part the BOM lines name, with an empty hash for a named part the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> lacks, so adding it later is a change; a rerun still reads engkicad-release/1). The package is made in a staging folder next to the release folder and swapped in only when it is complete, so a run that fails before the swap leaves the previous package; the swap removes only the files that the previous manifest of the same board lists, the manifest and the folders they leave empty. The <<REF_IDX-ENGMODEL_TERM_MODEL,model>> folder, a folder that holds a source of the board, a folder with files but no manifest, a manifest of another format or board, a file the manifest does not list and a listed path outside the release folder (absolute or with ..) are refused, and then nothing is removed; the swap opens the release folder through an os.Root of the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> folder and removes through it, so a symlink inside the release folder, also one put in after the check, cannot lead a removal out of the release folder, and none at it or above it out of the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> folder; a failed swap returns no manifest and removes the staging folder through the same root.
 
 
 
@@ -56006,7 +56006,7 @@ flowchart TB
   CODE_REQ_EMG_330_RELEASE_PLAN_GO["release_plan.go: 54, 68, 85, 90, 95, 102, 109, 123, 140, 156, 171, 182"]:::code_element
   RTC_FU_ELECTRONICS_CHECKS_RUNTIME --->|implemented_by| CODE_REQ_EMG_330_RELEASE_PLAN_GO
   REQC_REQ_EMG_330 -->|code trace| CODE_REQ_EMG_330_RELEASE_PLAN_GO
-  CODE_REQ_EMG_330_RELEASE_RUN_GO["release_run.go: 51, 86, 94, 111, 128, 147, 166, 186, 200, 213, 226, 245, 259, 275, 295, 309, 330, 341, 350, 372, 398, 416, 433, 449, 466, 481, 499, 513, 526, 543, 565, 581, 607, 620, 634, 648, 656"]:::code_element
+  CODE_REQ_EMG_330_RELEASE_RUN_GO["release_run.go: 51, 76, 100, 108, 125, 142, 164, 183, 203, 217, 230, 243, 262, 276, 292, 312, 326, 347, 358, 367, 389, 415, 433, 450, 466, 483, 498, 516, 530, 543, 560, 582, 598, 624, 637, 651, 665, 673"]:::code_element
   RTC_FU_ELECTRONICS_CHECKS_RUNTIME --->|implemented_by| CODE_REQ_EMG_330_RELEASE_RUN_GO
   REQC_REQ_EMG_330 -->|code trace| CODE_REQ_EMG_330_RELEASE_RUN_GO
   CODE_REQ_EMG_330_SCHEMATIC_GO["schematic.go: 423, 432, 451"]:::code_element
@@ -56020,7 +56020,7 @@ flowchart TB
   VERC_VER_INF_TEST_RELEASE_MODEL_TEST_888674 --->|implemented_by| VERCODE_REQ_EMG_330_VER_INF_TEST_RELEASE_MODEL_TEST_888674_RELEASE_MODEL_TEST_GO
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4["VER-INF-TEST-RELEASE_TEST-39A6A4 (not-run)"]:::verification
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4 -->|verifies| REQC_REQ_EMG_330
-  VERCODE_REQ_EMG_330_VER_INF_TEST_RELEASE_TEST_39A6A4_RELEASE_TEST_GO["release_test.go: 80, 135, 162, 182, 215, 239, 267, 335, 370"]:::code_element
+  VERCODE_REQ_EMG_330_VER_INF_TEST_RELEASE_TEST_39A6A4_RELEASE_TEST_GO["release_test.go: 80, 135, 162, 182, 215, 239, 267, 335, 359, 409"]:::code_element
   VERC_VER_INF_TEST_RELEASE_TEST_39A6A4 --->|implemented_by| VERCODE_REQ_EMG_330_VER_INF_TEST_RELEASE_TEST_39A6A4_RELEASE_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -63651,7 +63651,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |test
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_328,REQ-EMG-328>>, <<REF_IDX-REQ_REQ_EMG_329,REQ-EMG-329>>, <<REF_IDX-REQ_REQ_EMG_330,REQ-EMG-330>>
-|Test Code Elements |release_test.go:80, 135, 162, 182, 215, 239, 267, 335, 370
+|Test Code Elements |release_test.go:80, 135, 162, 182, 215, 239, 267, 335, 359, 409
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_ELECTRONICS_OUTPUT_REQUESTED,EVT-ELECTRONICS-OUTPUT-REQUESTED>>, <<REF_IDX-CATALOG_EVT_GENERATION_RUN_REQUESTED,EVT-GENERATION-RUN-REQUESTED>>, <<REF_IDX-FLOW_FLOW_ELECTRONICS_OUTPUTS,FLOW-ELECTRONICS-OUTPUTS>>, <<REF_IDX-FLOW_FLOW_MODEL_CHANGE_TO_VERIFIED_ARTIFACTS,FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS>>, <<REF_IDX-CATALOG_FU_ELECTRONICS_CHECKS,FU-ELECTRONICS-CHECKS>>, <<REF_IDX-CATALOG_FU_VALIDATION_ENGINE,FU-VALIDATION-ENGINE>>, <<REF_IDX-IF_IF_CLI_ENGKICAD,IF-CLI-ENGKICAD>>
 |Result Summary |not-run:3
 |Evidence |internal/electronics/release_test.go

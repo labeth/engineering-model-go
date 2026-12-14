@@ -62,10 +62,24 @@ func Release(req ReleaseRequest, run Runner) (*Manifest, error) {
 		err = r.swap()
 	}
 	if err != nil {
-		_ = os.RemoveAll(r.abs(r.stage))
+		_ = removeStage(r.root, r.stage)
 		return nil, err
 	}
 	return m, nil
+}
+
+// removeStage removes the staging folder through an os.Root of the model
+// folder, so a symlink put in above it cannot lead the removal outside the
+// model folder (REQ-EMG-330).
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
+func removeStage(root, stage string) error {
+	model, err := os.OpenRoot(root)
+	if err != nil {
+		return err
+	}
+	defer model.Close()
+	return model.RemoveAll(filepath.FromSlash(stage))
 }
 
 // releaser is the state of one release: the request, the model folder,
@@ -141,7 +155,10 @@ func (r *releaser) build(run Runner, version string) (*Manifest, error) {
 }
 
 // swap replaces the previous package with the staged one: it removes the
-// files of the previous package and moves the staging folder in its place.
+// files of the previous package through the root of the release folder,
+// then removes the emptied folder and moves the staging folder in its place
+// through the root of the model folder, which resolves the release folder
+// again but never outside the model folder.
 // TRLC-LINKS: REQ-EMG-330
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
 func (r *releaser) swap() error {

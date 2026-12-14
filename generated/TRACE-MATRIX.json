@@ -68613,12 +68613,12 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--WRITENORMALBOM",
           "path": "internal/electronics/release_run.go",
-          "line": 481
+          "line": 498
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--WRITENORMALBOMS",
           "path": "internal/electronics/release_run.go",
-          "line": 466
+          "line": 483
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--CHECKDESIGNPACKAGE",
@@ -69236,102 +69236,102 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--ABS",
           "path": "internal/electronics/release_run.go",
-          "line": 86
+          "line": 100
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--ADDPARTS",
           "path": "internal/electronics/release_run.go",
-          "line": 499
+          "line": 516
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--BOARDVERIFICATIONS",
           "path": "internal/electronics/release_run.go",
-          "line": 634
+          "line": 651
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--BUILD",
           "path": "internal/electronics/release_run.go",
-          "line": 128
+          "line": 142
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--CLEARPACKAGE",
           "path": "internal/electronics/release_run.go",
-          "line": 275
+          "line": 292
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--CONTAINS",
           "path": "internal/electronics/release_run.go",
-          "line": 513
+          "line": 530
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--EMPTYFOLDER",
           "path": "internal/electronics/release_run.go",
-          "line": 330
+          "line": 347
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--HASHSOURCES",
           "path": "internal/electronics/release_run.go",
-          "line": 565
+          "line": 582
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--INPACKAGE",
           "path": "internal/electronics/release_run.go",
-          "line": 166
+          "line": 183
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--LISTEDFILES",
           "path": "internal/electronics/release_run.go",
-          "line": 372
+          "line": 389
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--MANIFEST",
           "path": "internal/electronics/release_run.go",
-          "line": 543
+          "line": 560
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--MANIFESTFILE",
           "path": "internal/electronics/release_run.go",
-          "line": 607
+          "line": 624
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--MANIFESTJSON",
           "path": "internal/electronics/release_run.go",
-          "line": 656
+          "line": 673
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--MANIFESTLAST",
           "path": "internal/electronics/release_run.go",
-          "line": 398
+          "line": 415
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--OUTARG",
           "path": "internal/electronics/release_run.go",
-          "line": 449
+          "line": 466
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--PACKAGEFILES",
           "path": "internal/electronics/release_run.go",
-          "line": 581
+          "line": 598
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--PREPARE",
           "path": "internal/electronics/release_run.go",
-          "line": 94
+          "line": 108
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--PREVIOUSPACKAGE",
           "path": "internal/electronics/release_run.go",
-          "line": 309
+          "line": 326
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--READMANIFESTIN",
           "path": "internal/electronics/release_run.go",
-          "line": 350
+          "line": 367
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--REGULARIN",
           "path": "internal/electronics/release_run.go",
-          "line": 341
+          "line": 358
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--RELEASE",
@@ -69341,82 +69341,87 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--RELEASEDIR",
           "path": "internal/electronics/release_run.go",
-          "line": 226
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--RELEASEELEMENTS",
           "path": "internal/electronics/release_run.go",
-          "line": 620
+          "line": 637
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--RELEASEFOLDER",
           "path": "internal/electronics/release_run.go",
-          "line": 213
+          "line": 230
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--REMOVABLEPACKAGE",
           "path": "internal/electronics/release_run.go",
-          "line": 245
+          "line": 262
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--REMOVEEMPTYDIRS",
           "path": "internal/electronics/release_run.go",
-          "line": 416
+          "line": 433
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--REMOVEINSIDE",
           "path": "internal/electronics/release_run.go",
-          "line": 295
+          "line": 312
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--REMOVESTAGE",
+          "path": "internal/electronics/release_run.go",
+          "line": 76
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--RUNPLAN",
           "path": "internal/electronics/release_run.go",
-          "line": 433
+          "line": 450
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--SCANNEDBOARD",
           "path": "internal/electronics/release_run.go",
-          "line": 186
+          "line": 203
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--SOURCEIN",
           "path": "internal/electronics/release_run.go",
-          "line": 259
+          "line": 276
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--STAGINGDIR",
           "path": "internal/electronics/release_run.go",
-          "line": 111
+          "line": 125
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--SWAP",
           "path": "internal/electronics/release_run.go",
-          "line": 147
+          "line": 164
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--VERIFIES",
           "path": "internal/electronics/release_run.go",
-          "line": 648
+          "line": 665
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--WITHBOARDFILE",
           "path": "internal/electronics/release_run.go",
-          "line": 200
+          "line": 217
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--WRITEFILE",
           "path": "internal/electronics/release_run.go",
-          "line": 526
+          "line": 543
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--WRITENORMALBOM",
           "path": "internal/electronics/release_run.go",
-          "line": 481
+          "line": 498
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-RELEASE-RUN-GO--WRITENORMALBOMS",
           "path": "internal/electronics/release_run.go",
-          "line": 466
+          "line": 483
         },
         {
           "symbol": "CODE-INTERNAL-KICAD-SCHEMATIC-GO--INSIDE",

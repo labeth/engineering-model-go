@@ -350,6 +350,45 @@ func TestAFailedReleaseCanBeRerun(t *testing.T) {
 	onlyEntry(t, filepath.Join(root, "first"))
 }
 
+// A swap that fails, here because the release folder gained a file its
+// manifest does not list while the package was made, returns no manifest
+// and leaves no staging folder; the file and the previous package stay.
+// Mutation: not removing the staging folder after a failed swap leaves it
+// next to the release folder.
+// TRLC-LINKS: REQ-EMG-330
+func TestAFailedSwapLeavesNoStagingFolder(t *testing.T) {
+	manifest, _ := released(t)
+	root := filepath.Dir(manifest)
+	stray := filepath.Join(root, "release", "A", "stray.txt")
+	planting := &plantingKicad{fakeKicad: fakeKicad{t: t, root: root}, path: stray}
+	m, err := Release(ReleaseRequest{Bundle: load(t, manifest), Board: "BRD-NODE"}, planting)
+	refuseRelease(t, err, "release/A")
+	if m != nil {
+		t.Error("a failed swap returns a manifest")
+	}
+	onlyEntry(t, filepath.Join(root, "release"), "A")
+	mustExist(t, stray, filepath.Join(root, "release", "A", ManifestName))
+}
+
+// plantingKicad is a kicad-cli that writes a file the previous manifest
+// does not list into the release folder on its first run.
+type plantingKicad struct {
+	fakeKicad
+	path    string
+	planted bool
+}
+
+// Run plants the file once and runs the export.
+func (f *plantingKicad) Run(args []string) error {
+	if !f.planted {
+		f.planted = true
+		if err := os.WriteFile(f.path, []byte("stray"), 0o644); err != nil {
+			return err
+		}
+	}
+	return f.fakeKicad.Run(args)
+}
+
 // onlyEntry fails the test unless the folder holds exactly the names.
 func onlyEntry(t *testing.T, dir string, names ...string) {
 	t.Helper()
