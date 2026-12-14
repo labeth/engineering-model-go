@@ -206,12 +206,13 @@ func TestReleaseRemovesOnlyItsOwnPackage(t *testing.T) {
 }
 
 // A planted manifest that lists a path outside the release folder, an
-// absolute path or one with .., removes nothing: the rerun is refused and
-// the file outside and the package stay.
+// absolute path or one with .., is refused before anything is removed, so
+// the file outside and the package stay. The files a rerun removes come
+// from the folder itself, so the refusal is a second safeguard.
 // Mutation: dropping the filepath.IsLocal check of listedFiles lets the
 // rerun replace the package.
 // TRLC-LINKS: REQ-EMG-330
-func TestAPlantedManifestRemovesNothingOutsideTheFolder(t *testing.T) {
+func TestAPlantedManifestWithAPathOutsideIsRefused(t *testing.T) {
 	manifest, run := released(t)
 	root := filepath.Dir(manifest)
 	pkg := filepath.Join(root, "release", "A")
@@ -228,25 +229,58 @@ func TestAPlantedManifestRemovesNothingOutsideTheFolder(t *testing.T) {
 
 // The removal of a previous package stays inside the release folder, also
 // when a folder of the package was swapped for a symlink to another folder
-// after its files were listed.
-// Mutation: removing by os.Remove(filepath.Join(abs, rel)) deletes the file
-// the symlink leads to.
+// after its files were listed (a race the release itself cannot stage, so
+// the test calls the removal directly; it needs a host with symlinks). The
+// removal stops with the escape and leaves the manifest, which goes last.
+// Mutation: removing by os.Remove(filepath.Join(pkg.Name(), rel)) deletes the file
+// the symlink leads to; removing the files in their listed order removes
+// the manifest first.
 // TRLC-LINKS: REQ-EMG-330
 func TestTheRemovalStaysInsideTheReleaseFolder(t *testing.T) {
 	dir := t.TempDir()
 	pkg := filepath.Join(dir, "release", "A")
 	outside := filepath.Join(dir, "elsewhere", "BRD-NODE.step")
 	testutil.WriteFile(t, outside, "mine")
-	if err := os.MkdirAll(pkg, 0o755); err != nil {
-		t.Fatal(err)
-	}
+	testutil.WriteFile(t, filepath.Join(pkg, ManifestName), "{}")
 	if err := os.Symlink(filepath.Dir(outside), filepath.Join(pkg, "step")); err != nil {
 		t.Skip("no symlinks here:", err)
 	}
-	if err := removeInside(pkg, []string{filepath.Join("step", "BRD-NODE.step")}); err == nil {
-		t.Error("a removal through a symlink out of the release folder succeeds")
+	root, err := os.OpenRoot(pkg)
+	if err != nil {
+		t.Fatal(err)
 	}
-	mustExist(t, outside)
+	defer root.Close()
+	err = removeInside(root, []string{ManifestName, filepath.Join("step", "BRD-NODE.step")})
+	if err == nil || !strings.Contains(err.Error(), "escapes") {
+		t.Errorf("a removal through a symlink out of the release folder: %v, want an escape error", err)
+	}
+	mustExist(t, outside, filepath.Join(pkg, ManifestName))
+}
+
+// The release folder is opened through the model folder, so a folder above
+// it swapped for a symlink out of the model folder after the check leads
+// nowhere: the swap's view of the folder is refused and the package the
+// symlink points at stays.
+// Mutation: opening the release folder by its path (os.OpenRoot of
+// root/out) empties the folder outside the model.
+// TRLC-LINKS: REQ-EMG-330
+func TestTheSwapOpensTheReleaseFolderThroughTheModelFolder(t *testing.T) {
+	dir := t.TempDir()
+	model := filepath.Join(dir, "model")
+	elsewhere := filepath.Join(dir, "elsewhere")
+	testutil.WriteFile(t, filepath.Join(elsewhere, "A", ManifestName), `{"format": "engkicad-release/2", "board": "BRD-NODE", "files": [{"path": "keep.txt"}]}`)
+	testutil.WriteFile(t, filepath.Join(elsewhere, "A", "keep.txt"), "mine")
+	if err := os.MkdirAll(model, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(elsewhere, filepath.Join(model, "release")); err != nil {
+		t.Skip("no symlinks here:", err)
+	}
+	err := inPackage(model, "release/A", func(_, pkg *os.Root) error { return clearPackage(pkg, "release/A", "BRD-NODE") })
+	if err == nil || !strings.Contains(err.Error(), "escapes") {
+		t.Errorf("a release folder below a symlink out of the model folder: %v, want an escape error", err)
+	}
+	mustExist(t, filepath.Join(elsewhere, "A", "keep.txt"), filepath.Join(elsewhere, "A", ManifestName))
 }
 
 // releaseErr is the error of a release.

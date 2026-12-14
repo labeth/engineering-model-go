@@ -9,8 +9,24 @@
  },
  {
   "file": "internal/electronics/release_run.go",
-  "find": "\t\tif err := root.Remove(rel); err != nil && !errors.Is(err, fs.ErrNotExist) {",
-  "replace": "\t\tif err := os.Remove(filepath.Join(abs, rel)); err != nil && !errors.Is(err, fs.ErrNotExist) {",
+  "find": "\t\tif err := pkg.Remove(rel); err != nil && !errors.Is(err, fs.ErrNotExist) {",
+  "replace": "\t\tif err := os.Remove(filepath.Join(pkg.Name(), rel)); err != nil && !errors.Is(err, fs.ErrNotExist) {",
+  "req": [
+   "REQ-EMG-330"
+  ]
+ },
+ {
+  "file": "internal/electronics/release_run.go",
+  "find": "\tfor _, rel := range manifestLast(files) {",
+  "replace": "\tfor _, rel := range files {",
+  "req": [
+   "REQ-EMG-330"
+  ]
+ },
+ {
+  "file": "internal/electronics/release_run.go",
+  "find": "\tpkg, err := model.OpenRoot(filepath.FromSlash(out))",
+  "replace": "\tpkg, err := os.OpenRoot(filepath.Join(root, filepath.FromSlash(out)))",
   "req": [
    "REQ-EMG-330"
   ]

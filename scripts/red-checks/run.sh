@@ -126,8 +126,9 @@ check electronics-contract.json ./internal/trace ./internal/electronics ./intern
 check board-simulators.json ./internal/electronics ./internal/codescan ./internal/validate ./internal/trace ./cmd/engkicad -run 'TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings'
 # REQ-EMG-329 and REQ-EMG-330: the model records of the release manifest, format engkicad-release/2 (ADR-EMG-324, R5).
 check release-manifest-v2.json ./internal/electronics -run 'TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts|TestAnUnhashableRecordStopsTheRelease'
-# REQ-EMG-330: a rerun removes only paths inside the release folder, through an os.Root of it (ADR-EMG-324).
-check release-paths.json ./internal/electronics -run 'TestAPlantedManifestRemovesNothingOutsideTheFolder|TestTheRemovalStaysInsideTheReleaseFolder|TestRelease|TestAFailedRelease'
+# REQ-EMG-330: a rerun removes only paths inside the release folder, through an os.Root of it (ADR-EMG-324). The
+# symlink tests need a host with symlinks (they skip elsewhere).
+check release-paths.json ./internal/electronics -run 'TestAPlantedManifestWithAPathOutsideIsRefused|TestTheRemovalStaysInsideTheReleaseFolder|TestTheSwapOpensTheReleaseFolderThroughTheModelFolder|TestRelease|TestAFailedRelease'
 # REQ-EMG-047, REQ-EMG-068 and REQ-EMG-080: no public CUE registry by default, an unset CUE_REGISTRY resolves as none.
 # The resolver mutations run only tests that resolve without fetching or with a cancelled context, so a mutation that
 # brings the public registry back never reaches it.
