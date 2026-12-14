@@ -609,7 +609,10 @@ func packageFiles(root, out string) ([]ManifestFile, error) {
 			return fmt.Errorf("the package has more than %d files, more than %s may list", MaxManifestFiles, ManifestName)
 		}
 		sum, err := HashFile(root, p)
-		rel, _ := filepath.Rel(base, p)
+		if err != nil {
+			return err
+		}
+		rel, err := filepath.Rel(base, p)
 		files = append(files, manifestFile(filepath.ToSlash(rel), sum))
 		return err
 	})

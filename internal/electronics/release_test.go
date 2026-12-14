@@ -322,23 +322,27 @@ func TestTheReleaseRefusesAManifestTooLargeToRead(t *testing.T) {
 	prev := releasedManifest(t, manifest)
 	// The package files alone are one more than a manifest may list, and then
 	// exactly as many, with the sources and records on top.
-	for extra, want := range map[int]string{
-		MaxManifestFiles - len(prev.Files) + 1: "the package has more than 4096 files",
-		MaxManifestFiles - len(prev.Files):     "lists more than 4096 files and records",
+	for _, c := range []struct {
+		files int
+		want  string
+	}{
+		{4097, "the package has more than 4096 files"},
+		{4096, "lists more than 4096 files and records"},
 	} {
-		refuseRelease(t, releaseErr(manyFiles{run, extra, new(bool)}, ReleaseRequest{Bundle: load(t, manifest), Board: "BRD-NODE"}), want)
+		extra := c.files - len(prev.Files)
+		refuseRelease(t, releaseErr(manyFiles{run, extra, new(bool)}, ReleaseRequest{Bundle: load(t, manifest), Board: "BRD-NODE"}), c.want)
 		if after, _ := os.ReadFile(filepath.Join(pkg, ManifestName)); string(after) != string(before) {
-			t.Fatalf("%d extra files: a refused release replaced the previous manifest", extra)
+			t.Fatalf("a package of %d files: a refused release replaced the previous manifest", c.files)
 		}
+		onlyEntry(t, filepath.Join(filepath.Dir(manifest), "release"), "A") // no staging folder is left
 	}
-	files := make([]ManifestFile, MaxManifestFiles-2)
-	m := Manifest{Files: files, Sources: make([]ManifestFile, 1), Model: make([]ManifestRecord, 1)}
+	m := Manifest{Files: make([]ManifestFile, 4094), Sources: make([]ManifestFile, 1), Model: make([]ManifestRecord, 1)}
 	if err := checkManifestSize(&m); err != nil {
-		t.Errorf("a manifest of exactly %d entries: %v", MaxManifestFiles, err)
+		t.Errorf("a manifest of exactly 4096 entries: %v", err)
 	}
 	m.Model = append(m.Model, ManifestRecord{})
 	if err := checkManifestSize(&m); err == nil {
-		t.Errorf("a manifest of %d entries is accepted", MaxManifestFiles+1)
+		t.Error("a manifest of 4097 entries is accepted")
 	}
 }
 

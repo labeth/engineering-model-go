@@ -244,8 +244,10 @@ func TestModuleCacheDoesNotMaskMovedTag(t *testing.T) {
 // default write mode, while ENGMOD_MODULE_CACHE=refresh and lock
 // regeneration with the workspace off, which must re-fetch, fail with
 // composition.module_fetch_failed and its CUE_REGISTRY hint.
-// Mutation: falling back to CUE's public registry, or reusing the cache in
-// refresh mode or lock regeneration, fails this test.
+// That an unset CUE_REGISTRY names no registry at all is
+// TestAnUnsetCUERegistryResolvesToNoRegistry, which contacts none.
+// Mutation: reusing the cache in refresh mode or lock regeneration, or not
+// reusing it in check mode, fails this test.
 // TRLC-LINKS: REQ-EMG-064
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, REF-CUE-OCI-MODULE-REGISTRY
 func TestModuleCacheWithoutARegistry(t *testing.T) {

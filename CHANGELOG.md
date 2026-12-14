@@ -14,7 +14,8 @@ semantic versioning.
 - **`engkicad release` writes no manifest its own checks refuse (REQ-EMG-330).** The release checks read at most 4096
   files, sources and model records together. The writer stopped listing package files at 4096 without an error and did
   not count the sources and records. A larger package or manifest is now refused before the swap, and the previous
-  package stays.
+  package stays. A package that an earlier engine wrote past the limit has files its manifest does not list, so a rerun
+  refuses it: remove that release folder by hand before the rerun.
 
 ### Tests
 
