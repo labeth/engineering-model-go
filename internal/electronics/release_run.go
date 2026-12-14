@@ -250,12 +250,27 @@ func clearPackage(abs, out, board string) error {
 	if err != nil {
 		return err
 	}
-	for _, p := range listed {
-		if err := os.Remove(p); err != nil && !errors.Is(err, fs.ErrNotExist) {
+	return removeInside(abs, listed)
+}
+
+// removeInside removes the files, paths relative to the release folder,
+// and the folders they leave empty through an os.Root of the folder: a path
+// that leaves the folder, also through a symlink put in after the files
+// were listed, is an error and removes nothing outside it (ADR-EMG-324).
+// TRLC-LINKS: REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
+func removeInside(abs string, files []string) error {
+	root, err := os.OpenRoot(abs)
+	if err != nil {
+		return err
+	}
+	defer root.Close()
+	for _, rel := range files {
+		if err := root.Remove(rel); err != nil && !errors.Is(err, fs.ErrNotExist) {
 			return err
 		}
 	}
-	return removeEmptyDirs(abs)
+	return removeEmptyDirs(root)
 }
 
 // previousPackage is the manifest of the package of the board in the
@@ -292,8 +307,9 @@ func emptyFolder(abs string) (bool, error) {
 }
 
 // listedFiles are the files of the folder the manifest lists, with the
-// manifest; a file it does not list, a symlink or a listed path that leaves
-// the folder is an error.
+// manifest, as paths relative to the folder; a file it does not list, a
+// symlink or a listed path that leaves the folder (an absolute path or one
+// with ..) is an error.
 // TRLC-LINKS: REQ-EMG-330
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
 func listedFiles(abs, out string, m *Manifest) ([]string, error) {
@@ -314,27 +330,27 @@ func listedFiles(abs, out string, m *Manifest) ([]string, error) {
 		if !listed[filepath.ToSlash(rel)] || !d.Type().IsRegular() {
 			return fmt.Errorf("%s holds %s, which the manifest does not list; nothing is removed", out, filepath.ToSlash(rel))
 		}
-		files = append(files, p)
+		files = append(files, rel)
 		return nil
 	})
 	return files, err
 }
 
-// removeEmptyDirs removes the folders below abs that hold no file, deepest
-// first, and abs itself when it is empty; os.Remove leaves a folder that
-// still holds something.
+// removeEmptyDirs removes the folders of the root that hold no file,
+// deepest first; Remove leaves a folder that still holds something, and
+// the root folder itself is left to the swap.
 // TRLC-LINKS: REQ-EMG-330
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, TB-REPO-WORKSPACE
-func removeEmptyDirs(abs string) error {
+func removeEmptyDirs(root *os.Root) error {
 	var dirs []string
-	err := filepath.WalkDir(abs, func(p string, d fs.DirEntry, err error) error {
-		if err == nil && d.IsDir() {
+	err := fs.WalkDir(root.FS(), ".", func(p string, d fs.DirEntry, err error) error {
+		if err == nil && d.IsDir() && p != "." {
 			dirs = append(dirs, p)
 		}
 		return err
 	})
 	for i := len(dirs) - 1; i >= 0; i-- {
-		_ = os.Remove(dirs[i])
+		_ = root.Remove(dirs[i])
 	}
 	return err
 }

@@ -205,6 +205,50 @@ func TestReleaseRemovesOnlyItsOwnPackage(t *testing.T) {
 	mustExist(t, filepath.Join(pkg, "manifest.json"))
 }
 
+// A planted manifest that lists a path outside the release folder, an
+// absolute path or one with .., removes nothing: the rerun is refused and
+// the file outside and the package stay.
+// Mutation: dropping the filepath.IsLocal check of listedFiles lets the
+// rerun replace the package.
+// TRLC-LINKS: REQ-EMG-330
+func TestAPlantedManifestRemovesNothingOutsideTheFolder(t *testing.T) {
+	manifest, run := released(t)
+	root := filepath.Dir(manifest)
+	pkg := filepath.Join(root, "release", "A")
+	outside := filepath.Join(root, "keep.txt")
+	testutil.WriteFile(t, outside, "mine")
+	for _, listed := range []string{outside, "../../keep.txt"} {
+		m := releasedManifest(t, manifest)
+		m.Files = append(m.Files, ManifestFile{Path: listed, SHA256: strings.Repeat("0", 64)})
+		testutil.WriteFile(t, filepath.Join(pkg, ManifestName), string(manifestJSON(&m)))
+		refuseRelease(t, releaseErr(run, ReleaseRequest{Bundle: load(t, manifest), Board: "BRD-NODE"}), "outside the folder")
+		mustExist(t, outside, filepath.Join(pkg, ManifestName), filepath.Join(pkg, "step", "BRD-NODE.step"))
+	}
+}
+
+// The removal of a previous package stays inside the release folder, also
+// when a folder of the package was swapped for a symlink to another folder
+// after its files were listed.
+// Mutation: removing by os.Remove(filepath.Join(abs, rel)) deletes the file
+// the symlink leads to.
+// TRLC-LINKS: REQ-EMG-330
+func TestTheRemovalStaysInsideTheReleaseFolder(t *testing.T) {
+	dir := t.TempDir()
+	pkg := filepath.Join(dir, "release", "A")
+	outside := filepath.Join(dir, "elsewhere", "BRD-NODE.step")
+	testutil.WriteFile(t, outside, "mine")
+	if err := os.MkdirAll(pkg, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(filepath.Dir(outside), filepath.Join(pkg, "step")); err != nil {
+		t.Skip("no symlinks here:", err)
+	}
+	if err := removeInside(pkg, []string{filepath.Join("step", "BRD-NODE.step")}); err == nil {
+		t.Error("a removal through a symlink out of the release folder succeeds")
+	}
+	mustExist(t, outside)
+}
+
 // releaseErr is the error of a release.
 func releaseErr(run Runner, req ReleaseRequest) error {
 	_, err := Release(req, run)

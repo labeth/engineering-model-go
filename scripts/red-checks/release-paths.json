@@ -1,0 +1,18 @@
+[
+ {
+  "file": "internal/electronics/release_run.go",
+  "find": "\t\tif !filepath.IsLocal(filepath.FromSlash(rel)) {\n\t\t\treturn nil, fmt.Errorf(\"%s: the manifest lists %q outside the folder, so nothing is removed\", out, f.Path)\n\t\t}\n",
+  "replace": "",
+  "req": [
+   "REQ-EMG-330"
+  ]
+ },
+ {
+  "file": "internal/electronics/release_run.go",
+  "find": "\t\tif err := root.Remove(rel); err != nil && !errors.Is(err, fs.ErrNotExist) {",
+  "replace": "\t\tif err := os.Remove(filepath.Join(abs, rel)); err != nil && !errors.Is(err, fs.ErrNotExist) {",
+  "req": [
+   "REQ-EMG-330"
+  ]
+ }
+]

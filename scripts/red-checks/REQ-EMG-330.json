@@ -63,6 +63,20 @@
       "replace": "\t\tif sum != \"\" {\n\t\t\tout = append(out, ManifestRecord{Kind: RecordPart, ID: id, SHA256: sum})\n\t\t}\n",
       "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts|TestAnUnhashableRecordStopsTheRelease"],
       "expected": { "verdict": "RED", "assertion": "TestModelRecordsNameTheBOMParts" }
+    },
+    {
+      "file": "internal/electronics/release_run.go",
+      "find": "\t\tif !filepath.IsLocal(filepath.FromSlash(rel)) {\n\t\t\treturn nil, fmt.Errorf(\"%s: the manifest lists %q outside the folder, so nothing is removed\", out, f.Path)\n\t\t}\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestAPlantedManifestRemovesNothingOutsideTheFolder|TestTheRemovalStaysInsideTheReleaseFolder|TestRelease|TestAFailedRelease"],
+      "expected": { "verdict": "RED", "assertion": "TestAPlantedManifestRemovesNothingOutsideTheFolder" }
+    },
+    {
+      "file": "internal/electronics/release_run.go",
+      "find": "\t\tif err := root.Remove(rel); err != nil && !errors.Is(err, fs.ErrNotExist) {",
+      "replace": "\t\tif err := os.Remove(filepath.Join(abs, rel)); err != nil && !errors.Is(err, fs.ErrNotExist) {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestAPlantedManifestRemovesNothingOutsideTheFolder|TestTheRemovalStaysInsideTheReleaseFolder|TestRelease|TestAFailedRelease"],
+      "expected": { "verdict": "RED", "assertion": "TestTheRemovalStaysInsideTheReleaseFolder" }
     }
   ]
 }

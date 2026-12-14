@@ -37,6 +37,13 @@ semantic versioning.
   a module that is not staged is not fetched from the public registry. A project whose engine pin is older keeps CUE's
   fallback until it moves the pin.
 
+### Fixed
+
+- **A rerun of `engkicad release` removes only paths inside the release folder (ADR-EMG-324).** A previous manifest
+  that lists an absolute path or a path with `..` is refused and nothing is removed, as before; the removal of the
+  previous package now goes through an `os.Root` of the release folder, so a folder of the package swapped for a
+  symlink after the check cannot lead it to a file outside. In v0.19.0 the files were removed by absolute path.
+
 ## [0.19.0] — 2026-12-12: KiCad electronics designs and board simulators
 
 ### Added
