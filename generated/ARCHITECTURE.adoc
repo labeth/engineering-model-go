@@ -4046,7 +4046,7 @@ A crafted workspace, sibling manifest or interrupted migration makes review-link
 
 ==== Module requests reach a registry nobody named (TS-REGISTRY-MODULE-DISCLOSURE)
 
-A <<REF_IDX-CATALOG_COMPOSITION,composition>>, a lock check or an engws publication check with CUE_REGISTRY unset, or with routes for some module prefixes only, asks CUE's public registry for the private module paths and versions of the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> and reads back whatever that registry serves for them.
+A <<REF_IDX-CATALOG_COMPOSITION,composition>>, a lock check or an engws publication check with CUE_REGISTRY unset, or with routes for some module prefixes only, asks CUE's public registry for the private module paths and versions of the <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.
 
 [cols="1,3",options="header"]
 |===
@@ -4055,7 +4055,7 @@ A <<REF_IDX-CATALOG_COMPOSITION,composition>>, a lock check or an engws publicat
 |Owner |<<REF_IDX-CATALOG_ACT_ARCHITECTURE_AUTHOR,Architecture Author>>
 |Attack Vector |<<REF_IDX-ATTACK_AV_REGISTRY_MODULE_REQUEST,Registry Module Request>>
 |Scope |<<REF_IDX-CATALOG_FU_CLI_ORCHESTRATION,CLI Orchestration>>, <<REF_IDX-CATALOG_FU_SYSTEM_COMPOSITION,System Composition>>
-|Flows |<<REF_IDX-FLOW_FLOW_ENGINE_INTEGRATIONS,Engine Units and External Tools Exchange Data>>
+|Flows |<<REF_IDX-FLOW_FLOW_DEPENDENCY_BUMP,Dependency Bump with Requirement Link Evaluation>>, <<REF_IDX-FLOW_FLOW_ENGINE_INTEGRATIONS,Engine Units and External Tools Exchange Data>>, <<REF_IDX-FLOW_FLOW_GO_COMPOSE_AND_LINK,Go Consumer Composes a Model and Reads its Requirement Links>>
 |Likelihood |medium
 |Impact |medium
 |Severity |medium
@@ -4081,7 +4081,7 @@ A <<REF_IDX-CATALOG_COMPOSITION,composition>>, a lock check or an engws publicat
 |Owner |<<REF_IDX-CATALOG_ACT_ARCHITECTURE_AUTHOR,Architecture Author>>
 |Last Tested |unknown
 |Risks |none
-|Findings |An unset, blank or prefix-only CUE_REGISTRY resolves a module to no registry instead of CUE's public one; a registry the user named is used as given; the routes stage --serve prints end in none unless the user named a default.
+|Findings |An unset, blank or prefix-only CUE_REGISTRY resolves a module to no registry instead of CUE's public one, and a fetch then fails with <<REF_IDX-CATALOG_COMPOSITION,composition>>.module_fetch_failed and the CUE_REGISTRY hint; the engws publication check with a prefix-only CUE_REGISTRY reports the version as unknown without contacting a registry; a registry the user named is used as given; the routes stage --serve prints end in none unless the user named a default. A file or inline registry configuration is used as written, so one without a defaultRegistry still gets CUE's public default. The <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirements>> these tests verify (<<REF_IDX-REQ_REQ_EMG_047,REQ-EMG-047>>, <<REF_IDX-REQ_REQ_EMG_068,REQ-EMG-068>>, <<REF_IDX-REQ_REQ_EMG_080,REQ-EMG-080>>) are still deferred in POAM-TIER-OPERATIONAL-14 until a RED check is recorded for this tree.
 |===
 
 
@@ -4303,7 +4303,7 @@ Untrusted MCP input attempts to escape repo root for sensitive file reads.
 
 |TM-MCP-PATH-BOUNDARY |TS-MCP-PATH-TRAVERSAL |<<REF_IDX-CTRL_CTRL_MCP_PATH_BOUNDARY,MCP Path Boundary Enforcement>> |implemented |high |<<REF_IDX-CATALOG_ACT_ARCHITECTURE_AUTHOR,Architecture Author>> |VER-MCP-PATH-BOUNDARY |
 
-|TM-NO-PUBLIC-REGISTRY-DEFAULT |TS-REGISTRY-MODULE-DISCLOSURE |<<REF_IDX-CTRL_CTRL_NO_PUBLIC_REGISTRY_DEFAULT,No Public Registry by Default>> |implemented |high |<<REF_IDX-CATALOG_ACT_ARCHITECTURE_AUTHOR,Architecture Author>> |VER-NO-PUBLIC-REGISTRY-DEFAULT |
+|TM-NO-PUBLIC-REGISTRY-DEFAULT |TS-REGISTRY-MODULE-DISCLOSURE |<<REF_IDX-CTRL_CTRL_NO_PUBLIC_REGISTRY_DEFAULT,No Public Registry by Default>> |implemented |medium |<<REF_IDX-CATALOG_ACT_ARCHITECTURE_AUTHOR,Architecture Author>> |VER-NO-PUBLIC-REGISTRY-DEFAULT |
 
 |TM-REPO-LOCAL-WRITES |TS-LINK-WRITE-OUTSIDE-REPO |<<REF_IDX-CTRL_CTRL_REPO_LOCAL_WRITES,Repository-Local Model Writes>> |implemented |high |<<REF_IDX-CATALOG_ACT_ARCHITECTURE_AUTHOR,Architecture Author>> |VER-REPO-LOCAL-WRITES |
 
@@ -4355,7 +4355,7 @@ Untrusted MCP input attempts to escape repo root for sensitive file reads.
 
 |<<REF_IDX-FLOW_FLOW_DEPENDENCY_BUMP,FLOW-DEPENDENCY-BUMP>> |n/a |n/a |n/a |false |none |none |<<REF_IDX-DO_DO_ARCHITECTURE_MODEL,Architecture Model>>
 
-|<<REF_IDX-FLOW_FLOW_ENGINE_INTEGRATIONS,FLOW-ENGINE-INTEGRATIONS>> |n/a |n/a |n/a |false |none |none |<<REF_IDX-DO_DO_ARCHITECTURE_DOCUMENT,Architecture Document>>, <<REF_IDX-DO_DO_CODE_DECLARATIONS,Code Declarations>>, <<REF_IDX-DO_DO_LOBSTER_ACTIVITY,LOBSTER Activity>>, <<REF_IDX-DO_DO_MODEL_BUNDLE,Model Bundle>>, <<REF_IDX-DO_DO_MODEL_DIAGNOSTICS,Model Diagnostics>>, <<REF_IDX-DO_DO_MODEL_MODULE_ARCHIVE,Model Module Archive>>, <<REF_IDX-DO_DO_NAF_V4_ARCHITECTURE,NAF v4.1 Architecture Document>>, <<REF_IDX-DO_DO_OPEN_OTM_JSON,Open OTM JSON>>, <<REF_IDX-DO_DO_STRUCTURIZR_DSL,Structurizr DSL>>, <<REF_IDX-DO_DO_SYSML_V2_MODEL,SysML v2 Model>>, <<REF_IDX-DO_DO_TRLC_REQUIREMENTS,TRLC Requirements>>, <<REF_IDX-DO_DO_THREAT_DRAGON_JSON,Threat Dragon JSON>>, <<REF_IDX-DO_DO_VIEW_PROJECTION,View Projection>>
+|<<REF_IDX-FLOW_FLOW_ENGINE_INTEGRATIONS,FLOW-ENGINE-INTEGRATIONS>> |n/a |n/a |n/a |false |none |none |<<REF_IDX-DO_DO_ARCHITECTURE_DOCUMENT,Architecture Document>>, <<REF_IDX-DO_DO_CODE_DECLARATIONS,Code Declarations>>, <<REF_IDX-DO_DO_COMPOSITION_RESULT,Composition Result>>, <<REF_IDX-DO_DO_LOBSTER_ACTIVITY,LOBSTER Activity>>, <<REF_IDX-DO_DO_MODEL_BUNDLE,Model Bundle>>, <<REF_IDX-DO_DO_MODEL_DIAGNOSTICS,Model Diagnostics>>, <<REF_IDX-DO_DO_MODEL_MODULE_ARCHIVE,Model Module Archive>>, <<REF_IDX-DO_DO_NAF_V4_ARCHITECTURE,NAF v4.1 Architecture Document>>, <<REF_IDX-DO_DO_OPEN_OTM_JSON,Open OTM JSON>>, <<REF_IDX-DO_DO_STRUCTURIZR_DSL,Structurizr DSL>>, <<REF_IDX-DO_DO_SYSML_V2_MODEL,SysML v2 Model>>, <<REF_IDX-DO_DO_TRLC_REQUIREMENTS,TRLC Requirements>>, <<REF_IDX-DO_DO_THREAT_DRAGON_JSON,Threat Dragon JSON>>, <<REF_IDX-DO_DO_VIEW_PROJECTION,View Projection>>
 
 |<<REF_IDX-FLOW_FLOW_EXAMPLE_VALIDATION,FLOW-EXAMPLE-VALIDATION>> |n/a |n/a |n/a |false |none |none |<<REF_IDX-DO_DO_ARCHITECTURE_MODEL,Architecture Model>>
 
@@ -65974,7 +65974,7 @@ A model edit (by a person or an AI agent) that records a risk or threat as accep
 [discrete]
 ==== AV-REGISTRY-MODULE-REQUEST
 
-A module request of composition or engws that goes to a CUE registry the user did not name (CUE's public registry when CUE_REGISTRY is unset or routes only some module prefixes), disclosing the private module paths and versions of the model to that registry and accepting the module it returns.
+A module request of composition or engws that goes to a CUE registry the user did not name (CUE's public registry when CUE_REGISTRY is unset or routes only some module prefixes), disclosing the private module paths and versions of the model to that registry.
 
 [cols="1,4",options="header"]
 |===
@@ -66117,7 +66117,7 @@ category=input-validation; description=Enforce repo-root path constraints and re
 [discrete]
 ==== CTRL-NO-PUBLIC-REGISTRY-DEFAULT
 
-category=confidentiality; description=Resolve CUE modules with none as the default registry when CUE_REGISTRY is unset, blank or names prefix routes only, in composition, the engws publication check and the routes engws stage --serve prints, so a module request goes only to a registry the user named; a file or inline registry configuration names its own default, and stage --serve refuses one.
+category=confidentiality; description=Resolve CUE modules with none as the default registry when CUE_REGISTRY is unset, blank or names prefix routes only, in composition, the engws publication check and the routes engws stage --serve prints, so a module request goes only to a registry the user named. A file or inline registry configuration is used as written and names its own default registry.
 
 [cols="1,4",options="header"]
 |===
@@ -66267,7 +66267,7 @@ termRef=DATA-COMPOSITION-RESULT; schemaRef=internal/composition/composition.go; 
 |Key |Value
 |Kind |Data Object
 |Name |Composition Result
-|Mentioned In |n/a
+|Mentioned In |<<SEC_VIEW_VIEW-SECURITY,Security View>>
 |===
 [[REF_IDX-DO_DO_CONTRACT_ITEMS]]
 [discrete]
@@ -66826,7 +66826,7 @@ entry=resolve-composition; exits=evaluate-links, project-process, read-link-user
 |Key |Value
 |Kind |Flow
 |Name |Go Consumer Composes a Model and Reads its Requirement Links
-|Mentioned In |<<REF_REQ_REQ_EMG_195,REQ-EMG-195>>, <<REF_VERIFY_VER_INF_TEST_API_COMPOSITION_TEST_7B9B29,Api Composition Test>>, <<REF_VERIFY_VER_INF_TEST_API_REQLINKS_TEST_6F0E73,Api Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_FACADE_TEST_E17700,Facade Test>>
+|Mentioned In |<<SEC_VIEW_VIEW-SECURITY,Security View>>, <<REF_REQ_REQ_EMG_195,REQ-EMG-195>>, <<REF_VERIFY_VER_INF_TEST_API_COMPOSITION_TEST_7B9B29,Api Composition Test>>, <<REF_VERIFY_VER_INF_TEST_API_REQLINKS_TEST_6F0E73,Api Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_FACADE_TEST_E17700,Facade Test>>
 |===
 [[REF_IDX-FLOW_FLOW_GO_LOOK_UP_CODE]]
 [discrete]
@@ -67391,13 +67391,13 @@ kind=integration_call; ref=FU-CODEMAP-INFERENCE; action=The health scan and the 
 [discrete]
 ==== FLOW-ENGINE-INTEGRATIONS::use-composition-package
 
-kind=integration_call; ref=FU-SYSTEM-COMPOSITION; action=engws resolves CUE modules through the module resolver of the internal/composition package, which names no public registry by default, and merges the routes of engws stage --serve with its route rules.; dataIn=; dataOut=; async=false
+kind=integration_call; ref=FU-SYSTEM-COMPOSITION; action=engws composes the dependencies of a checkout (bump, review-links) through GenerateCompositionFromFileWith of the internal/composition package and gets the composition result; it resolves module locations through NewModuleResolver, which names no public registry by default, and merges the routes of engws stage --serve with HasDefaultRoute.; dataIn=; dataOut=; async=false
 
 [cols="1,4",options="header"]
 |===
 |Key |Value
 |Kind |Flow Step
-|Name |engws resolves CUE modules through the module resolver of the internal/composition package, which names no public registry by default, and merges the routes of engws stage --serve with its route rules.
+|Name |engws composes the dependencies of a checkout (bump, review-links) through GenerateCompositionFromFileWith of the internal/composition package and gets the composition result; it resolves module locations through NewModuleResolver, which names no public registry by default, and merges the routes of engws stage --serve with HasDefaultRoute.
 |Mentioned In |n/a
 |===
 [[REF_IDX-FLOW-STEP_FLOW_ENGINE_INTEGRATIONS__USE_MODEL_PACKAGE]]
@@ -69374,7 +69374,7 @@ Where system composition is enabled, when generation run is requested, the engin
 |Key |Value
 |Kind |Requirement
 |Name |REQ-EMG-047
-|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_REQ_REQ_EMG_027,REQ-EMG-027>>, <<REF_REQ_REQ_EMG_064,REQ-EMG-064>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_OCI_TEST_CBF9E2,Composition Oci Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_TEST_96C07F,Composition Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_ZIP_SAFETY_TEST_5473B0,Composition Zip Safety Test>>, <<REF_VERIFY_VER_INF_TEST_REGISTRY_ENV_TEST_DA51DF,Registry Env Test>>, <<REF_VERIFY_VER_INF_TEST_REGISTRY_TEST_4BB619,Registry Test>>, <<REF_VERIFY_VER_INF_TEST_SERVER_TEST_79BF84,Server Test>>, <<REF_VERIFY_VER_INF_TEST_SYSML_EXPORT_TEST_819D9B,Sysml Export Test>>
+|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-SECURITY,Security View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_REQ_REQ_EMG_027,REQ-EMG-027>>, <<REF_REQ_REQ_EMG_064,REQ-EMG-064>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_OCI_TEST_CBF9E2,Composition Oci Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_TEST_96C07F,Composition Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_ZIP_SAFETY_TEST_5473B0,Composition Zip Safety Test>>, <<REF_VERIFY_VER_INF_TEST_REGISTRY_ENV_TEST_DA51DF,Registry Env Test>>, <<REF_VERIFY_VER_INF_TEST_REGISTRY_TEST_4BB619,Registry Test>>, <<REF_VERIFY_VER_INF_TEST_SERVER_TEST_79BF84,Server Test>>, <<REF_VERIFY_VER_INF_TEST_SYSML_EXPORT_TEST_819D9B,Sysml Export Test>>
 |===
 [[REF_IDX-REQ_REQ_EMG_048]]
 [discrete]
@@ -69647,7 +69647,7 @@ When workspace sync is requested, the engineering model go shall write a local w
 |Key |Value
 |Kind |Requirement
 |Name |REQ-EMG-068
-|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_REQ_REQ_EMG_047,REQ-EMG-047>>, <<REF_REQ_REQ_EMG_251,REQ-EMG-251>>, <<REF_VERIFY_VER_INF_TEST_ASCIIDOC_TEST_FBEE21,Asciidoc Test>>, <<REF_VERIFY_VER_INF_TEST_BUMP_TEST_638DBA,Bump Test>>, <<REF_VERIFY_VER_INF_TEST_CHECK_TEST_72E628,Check Test>>, <<REF_VERIFY_VER_INF_TEST_HELP_TEST_30B7ED,Help Test>>, <<REF_VERIFY_VER_INF_TEST_PLAN_TEST_2CD695,Plan Test>>, <<REF_VERIFY_VER_INF_TEST_REGISTRY_TEST_4BB619,Registry Test>>, <<REF_VERIFY_VER_INF_TEST_SYNC_TEST_864483,Sync Test>>, <<REF_VERIFY_VER_INF_TEST_WRITEFILE_TEST_7BF459,Writefile Test>>, <<REF_VERIFY_VER_INF_TEST_YAMLEDIT_TEST_8FA671,Yamledit Test>>
+|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-SECURITY,Security View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_REQ_REQ_EMG_047,REQ-EMG-047>>, <<REF_REQ_REQ_EMG_251,REQ-EMG-251>>, <<REF_VERIFY_VER_INF_TEST_ASCIIDOC_TEST_FBEE21,Asciidoc Test>>, <<REF_VERIFY_VER_INF_TEST_BUMP_TEST_638DBA,Bump Test>>, <<REF_VERIFY_VER_INF_TEST_CHECK_TEST_72E628,Check Test>>, <<REF_VERIFY_VER_INF_TEST_HELP_TEST_30B7ED,Help Test>>, <<REF_VERIFY_VER_INF_TEST_PLAN_TEST_2CD695,Plan Test>>, <<REF_VERIFY_VER_INF_TEST_REGISTRY_TEST_4BB619,Registry Test>>, <<REF_VERIFY_VER_INF_TEST_SYNC_TEST_864483,Sync Test>>, <<REF_VERIFY_VER_INF_TEST_WRITEFILE_TEST_7BF459,Writefile Test>>, <<REF_VERIFY_VER_INF_TEST_YAMLEDIT_TEST_8FA671,Yamledit Test>>
 |===
 [[REF_IDX-REQ_REQ_EMG_069]]
 [discrete]
@@ -69725,7 +69725,7 @@ When workspace staging is requested, the engineering model go shall publish ever
 |Key |Value
 |Kind |Requirement
 |Name |REQ-EMG-080
-|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_REQ_REQ_EMG_250,REQ-EMG-250>>, <<REF_VERIFY_VER_INF_TEST_STAGE_TEST_4E9FDB,Stage Test>>
+|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-SECURITY,Security View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_REQ_REQ_EMG_250,REQ-EMG-250>>, <<REF_VERIFY_VER_INF_TEST_STAGE_TEST_4E9FDB,Stage Test>>
 |===
 [[REF_IDX-REQ_REQ_EMG_081]]
 [discrete]

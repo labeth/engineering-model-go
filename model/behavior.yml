@@ -1873,6 +1873,7 @@ behavior:
     dataRefs:
     - DO-ARCHITECTURE-DOCUMENT
     - DO-CODE-DECLARATIONS
+    - DO-COMPOSITION-RESULT
     - DO-LOBSTER-ACTIVITY
     - DO-MODEL-BUNDLE
     - DO-MODEL-DIAGNOSTICS
@@ -1973,7 +1974,7 @@ behavior:
       sourceRef: FU-CLI-ORCHESTRATION
       destinationRef: FU-SYSTEM-COMPOSITION
       interfaceRef: IF-GO-PKG-COMPOSITION
-      action: 'engws resolves CUE modules through the module resolver of the internal/composition package, which names no public registry by default, and merges the routes of engws stage --serve with its route rules.'
+      action: 'engws composes the dependencies of a checkout (bump, review-links) through GenerateCompositionFromFileWith of the internal/composition package and gets the composition result; it resolves module locations through NewModuleResolver, which names no public registry by default, and merges the routes of engws stage --serve with HasDefaultRoute.'
       dataRefs:
       - DO-COMPOSITION-RESULT
     - id: run-go-toolchain

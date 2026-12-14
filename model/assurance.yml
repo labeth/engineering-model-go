@@ -30,7 +30,7 @@ assurance:
     name: Registry Module Request
     description: A module request of composition or engws that goes to a CUE registry the user did not name (CUE's
       public registry when CUE_REGISTRY is unset or routes only some module prefixes), disclosing the private module
-      paths and versions of the model to that registry and accepting the module it returns.
+      paths and versions of the model to that registry.
   controls:
   - id: CTRL-MCP-PATH-BOUNDARY
     name: MCP Path Boundary Enforcement
@@ -75,8 +75,8 @@ assurance:
     category: confidentiality
     description: Resolve CUE modules with none as the default registry when CUE_REGISTRY is unset, blank or names prefix
       routes only, in composition, the engws publication check and the routes engws stage --serve prints, so a module
-      request goes only to a registry the user named; a file or inline registry configuration names its own default,
-      and stage --serve refuses one.
+      request goes only to a registry the user named. A file or inline registry configuration is used as written and
+      names its own default registry.
   - id: CTRL-CHILD-USER-NONDISCLOSURE
     name: Child User Non-Disclosure
     category: confidentiality
@@ -1395,8 +1395,7 @@ assurance:
   - id: TS-REGISTRY-MODULE-DISCLOSURE
     title: Module requests reach a registry nobody named
     summary: A composition, a lock check or an engws publication check with CUE_REGISTRY unset, or with routes for some
-      module prefixes only, asks CUE's public registry for the private module paths and versions of the model and
-      reads back whatever that registry serves for them.
+      module prefixes only, asks CUE's public registry for the private module paths and versions of the model.
     category: confidentiality
     stride: information_disclosure
     attackVectorRef: AV-REGISTRY-MODULE-REQUEST
@@ -1405,6 +1404,8 @@ assurance:
     - FU-CLI-ORCHESTRATION
     flowRefs:
     - FLOW-ENGINE-INTEGRATIONS
+    - FLOW-DEPENDENCY-BUMP
+    - FLOW-GO-COMPOSE-AND-LINK
     likelihood: medium
     impact: medium
     severity: medium
@@ -1541,7 +1542,7 @@ assurance:
     threatScenarioRef: TS-REGISTRY-MODULE-DISCLOSURE
     controlRef: CTRL-NO-PUBLIC-REGISTRY-DEFAULT
     status: implemented
-    effectiveness: high
+    effectiveness: medium
     owner: ACT-ARCHITECTURE-AUTHOR
     verificationRefs:
     - VER-NO-PUBLIC-REGISTRY-DEFAULT
@@ -1653,11 +1654,17 @@ assurance:
     verificationRefs:
     - CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-TEST-GO--TESTANUNSETCUEREGISTRYRESOLVESTONOREGISTRY
     - CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-TEST-GO--TESTWITHNOPUBLICDEFAULT
+    - CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-TEST-GO--TESTAFETCHWITHOUTCUEREGISTRYSAYSHOWTOSETONE
+    - CODE-INTERNAL-ENGWS-REGISTRY-TEST-GO--TESTPUBLICATIONCHECKUSESNOPUBLICDEFAULT
     - CODE-INTERNAL-ENGWS-STAGE-TEST-GO--TESTSTAGEENVNAMESNOPUBLICDEFAULTREGISTRY
     findings:
-    - An unset, blank or prefix-only CUE_REGISTRY resolves a module to no registry instead of CUE's public one; a
-      registry the user named is used as given; the routes stage --serve prints end in none unless the user named a
-      default.
+    - An unset, blank or prefix-only CUE_REGISTRY resolves a module to no registry instead of CUE's public one, and a
+      fetch then fails with composition.module_fetch_failed and the CUE_REGISTRY hint; the engws publication check with
+      a prefix-only CUE_REGISTRY reports the version as unknown without contacting a registry; a registry the user named
+      is used as given; the routes stage --serve prints end in none unless the user named a default. A file or inline
+      registry configuration is used as written, so one without a defaultRegistry still gets CUE's public default. The
+      requirements these tests verify (REQ-EMG-047, REQ-EMG-068, REQ-EMG-080) are still deferred in
+      POAM-TIER-OPERATIONAL-14 until a RED check is recorded for this tree.
   - id: VER-CHILD-USER-NONDISCLOSURE
     controlRef: CTRL-CHILD-USER-NONDISCLOSURE
     threatScenarioRefs:

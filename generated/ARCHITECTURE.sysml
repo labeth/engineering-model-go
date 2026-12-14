@@ -3585,6 +3585,7 @@ package 'engineering-model-go' {
     action def 'FLOW-ENGINE-INTEGRATIONS' {
         inout item 'item_DO_ARCHITECTURE_DOCUMENT' : 'DO-ARCHITECTURE-DOCUMENT';
         inout item 'item_DO_CODE_DECLARATIONS' : 'DO-CODE-DECLARATIONS';
+        inout item 'item_DO_COMPOSITION_RESULT' : 'DO-COMPOSITION-RESULT';
         inout item 'item_DO_LOBSTER_ACTIVITY' : 'DO-LOBSTER-ACTIVITY';
         inout item 'item_DO_MODEL_BUNDLE' : 'DO-MODEL-BUNDLE';
         inout item 'item_DO_MODEL_DIAGNOSTICS' : 'DO-MODEL-DIAGNOSTICS';
