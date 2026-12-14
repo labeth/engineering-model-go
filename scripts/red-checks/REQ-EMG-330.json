@@ -98,6 +98,20 @@
       "replace": "",
       "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestAPlantedManifestWithAPathOutsideIsRefused|TestTheRemovalStaysInsideTheReleaseFolder|TestTheSwapOpensTheReleaseFolderThroughTheModelFolder|TestRelease|TestAFailedRelease|TestAFailedSwapLeavesNoStagingFolder"],
       "expected": { "verdict": "RED", "assertion": "TestAFailedReleaseCanBeRerun" }
+    },
+    {
+      "file": "internal/electronics/release_run.go",
+      "find": "\t\tif len(files) >= MaxManifestFiles {\n\t\t\treturn fmt.Errorf(",
+      "replace": "\t\tif len(files) >= MaxManifestFiles {\n\t\t\treturn filepath.SkipAll\n\t\t\treturn fmt.Errorf(",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestTheReleaseRefusesAManifestTooLargeToRead"],
+      "expected": { "verdict": "RED", "assertion": "TestTheReleaseRefusesAManifestTooLargeToRead" }
+    },
+    {
+      "file": "internal/electronics/release_run.go",
+      "find": "\treturn m, checkManifestSize(m)\n",
+      "replace": "\treturn m, nil\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "TestTheReleaseRefusesAManifestTooLargeToRead"],
+      "expected": { "verdict": "RED", "assertion": "TestTheReleaseRefusesAManifestTooLargeToRead" }
     }
   ]
 }

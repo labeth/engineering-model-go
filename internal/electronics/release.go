@@ -117,10 +117,22 @@ func parseManifest(data []byte) (*Manifest, error) {
 	if err := json.Unmarshal(data, &m); err != nil {
 		return nil, fmt.Errorf("%s: %w", ManifestName, err)
 	}
-	if len(m.Files)+len(m.Sources)+len(m.Model) > MaxManifestFiles {
-		return nil, fmt.Errorf("%s lists more than %d files and records", ManifestName, MaxManifestFiles)
+	if err := checkManifestSize(&m); err != nil {
+		return nil, err
 	}
 	return &m, nil
+}
+
+// checkManifestSize refuses a manifest of more than MaxManifestFiles files,
+// sources and records together: the reader refuses to read one, so the
+// writer refuses to write one.
+// TRLC-LINKS: REQ-EMG-329, REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func checkManifestSize(m *Manifest) error {
+	if len(m.Files)+len(m.Sources)+len(m.Model) > MaxManifestFiles {
+		return fmt.Errorf("%s lists more than %d files and records", ManifestName, MaxManifestFiles)
+	}
+	return nil
 }
 
 // reportStatuses are the results of the ERC and DRC verifications by ID:

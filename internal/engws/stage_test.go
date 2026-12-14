@@ -444,6 +444,34 @@ func TestStageEnvNamesNoPublicDefaultRegistry(t *testing.T) {
 	}
 }
 
+// stage --serve merges route lists, so a file: or inline: CUE_REGISTRY
+// configuration is refused before anything is staged or served; a plain
+// stage, which prints no CUE_REGISTRY, still runs.
+// Mutation: dropping the refusal lets --serve stage and block until the
+// deadline, and the printed CUE_REGISTRY is the staging routes followed by
+// the configuration, which CUE cannot parse.
+// TRLC-LINKS: REQ-EMG-080
+func TestStageServeRefusesARegistryConfiguration(t *testing.T) {
+	root := t.TempDir()
+	stageCheckout(t, stageSpec{Root: root, Name: "if-a"})
+	for _, config := range []string{"file:/etc/cue/registry.cue", " inline:defaultRegistry: registry: \"none\""} {
+		t.Setenv("CUE_REGISTRY", config)
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		var out, errOut bytes.Buffer
+		code := Main(ctx, []string{"--root", root, "stage", "--serve"}, CLI{Stdout: &out, Stderr: &errOut, Registry: fakeRegistry{unknown: true}})
+		cancel()
+		if code != 1 || !strings.Contains(errOut.String()+out.String(), "file: or inline: configuration") || strings.Contains(out.String(), "engws: serving") {
+			t.Fatalf("CUE_REGISTRY=%q: %d\n%s\n%s", config, code, out.String(), errOut.String())
+		}
+		if _, err := os.Stat(filepath.Join(root, filepath.FromSlash(StagingDir))); !os.IsNotExist(err) {
+			t.Fatalf("CUE_REGISTRY=%q: staged before the refusal: %v", config, err)
+		}
+	}
+	if code, out, errOut := runMain(t, fakeRegistry{unknown: true}, "--root", root, "stage"); code != 0 {
+		t.Fatalf("plain stage with a registry configuration: %d\n%s\n%s", code, out, errOut)
+	}
+}
+
 // The staging registry has no authentication, so it serves on a loopback
 // address only; another address is refused before anything listens.
 // Mutation: dropping the loopback check fails this test (the serve would

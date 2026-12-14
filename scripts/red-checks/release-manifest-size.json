@@ -1,0 +1,18 @@
+[
+ {
+  "file": "internal/electronics/release_run.go",
+  "find": "\t\tif len(files) >= MaxManifestFiles {\n\t\t\treturn fmt.Errorf(",
+  "replace": "\t\tif len(files) >= MaxManifestFiles {\n\t\t\treturn filepath.SkipAll\n\t\t\treturn fmt.Errorf(",
+  "req": [
+   "REQ-EMG-330"
+  ]
+ },
+ {
+  "file": "internal/electronics/release_run.go",
+  "find": "\treturn m, checkManifestSize(m)\n",
+  "replace": "\treturn m, nil\n",
+  "req": [
+   "REQ-EMG-330"
+  ]
+ }
+]

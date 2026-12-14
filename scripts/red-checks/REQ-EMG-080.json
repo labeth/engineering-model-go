@@ -7,6 +7,13 @@
       "replace": "\tif false && !composition.HasDefaultRoute(routes) {\n",
       "command": ["go", "test", "-count=1", "-p", "1", "./internal/engws", "-run", "TestStageEnv|TestPublicationCheckUsesNoPublicDefault"],
       "expected": { "verdict": "RED", "assertion": "TestStageEnvNamesNoPublicDefaultRegistry" }
+    },
+    {
+      "file": "internal/engws/cli.go",
+      "find": "\tif serve && composition.IsRegistryConfig(current[\"CUE_REGISTRY\"]) {\n",
+      "replace": "\tif false && composition.IsRegistryConfig(current[\"CUE_REGISTRY\"]) {\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/engws", "-run", "TestStageServeRefusesARegistryConfiguration"],
+      "expected": { "verdict": "RED", "assertion": "TestStageServeRefusesARegistryConfiguration" }
     }
   ]
 }

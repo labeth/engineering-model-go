@@ -10,7 +10,8 @@
 # of the requirement kinds REQ-EMG-275 to REQ-EMG-279 (ADR-EMG-275) and of their Quint checks
 # REQ-EMG-285 to REQ-EMG-291, of the data model diagrams generated from the CUE schema (REQ-EMG-292), of the AI decides
 # option REQ-EMG-301 to REQ-EMG-304 (ADR-EMG-301), of the electronics checks REQ-EMG-310 to REQ-EMG-338, of the
-# CUE registry default of REQ-EMG-047, REQ-EMG-068 and REQ-EMG-080 and of the enterprise record fields, step groups and
+# CUE registry default of REQ-EMG-047, REQ-EMG-064, REQ-EMG-068 and REQ-EMG-080, of the release manifest size of
+# REQ-EMG-330 and of the enterprise record fields, step groups and
 # extension document REQ-EMG-355 to REQ-EMG-359 (ADR-EMG-300 and ADR-EMG-302 to ADR-EMG-306).
 #
 # Every file here is a list of mutations of the engine's own source for red-check.mjs of engineering-flow: the
@@ -141,4 +142,10 @@ check release-paths.json ./internal/electronics -run 'TestAPlantedManifestWithAP
 check cue-registry-default.json ./internal/composition -run 'TestAnUnsetCUERegistryResolvesToNoRegistry|TestWithNoPublicDefault'
 check cue-registry-hint.json ./internal/composition -run 'TestAFetchWithoutCUERegistrySaysHowToSetOne|TestTheFetchHintIsOnlyForAMissingRegistry'
 check cue-registry-stage.json ./internal/engws -run 'TestStageEnv|TestPublicationCheckUsesNoPublicDefault'
+# REQ-EMG-080: stage --serve refuses a file: or inline: CUE_REGISTRY configuration.
+check stage-registry-config.json ./internal/engws -run 'TestStageServeRefusesARegistryConfiguration'
+# REQ-EMG-064: the module cache with no registry (reused in check and write mode, refresh and regeneration fail).
+check module-cache-no-registry.json ./internal/composition -run 'TestModuleCacheWithoutARegistry'
+# REQ-EMG-330: the release writes no manifest larger than the release checks read.
+check release-manifest-size.json ./internal/electronics -run 'TestTheReleaseRefusesAManifestTooLargeToRead'
 exit $status

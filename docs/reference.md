@@ -2054,10 +2054,11 @@ zip} and list, for each checkout with go.mod, zipped from committed files.
 The version is module.version from engmod.yml (tag v<version>). CUE has no
 file:// registry, so --serve loads the layouts into an in-memory read-only
 registry on 127.0.0.1 and prints CUE_REGISTRY routes for the staged modules
-only (merged with the current CUE_REGISTRY). To prove the release order and
-run the pre-push gate before pushing anything, keep engws stage --serve
-running and, in another shell, export the printed lines and run the gate in
-each checkout, dependencies first:
+only (merged with the current CUE_REGISTRY, which must be routes: --serve
+refuses a file: or inline: configuration before staging). To prove the
+release order and run the pre-push gate before pushing anything, keep engws
+stage --serve running and, in another shell, export the printed lines and
+run the gate in each checkout, dependencies first:
   export CUE_REGISTRY=example.com/fam/if=127.0.0.1:PORT+insecure,...
   export GOPROXY=file://<root>/.engmod/staging/goproxy,off GONOPROXY=none
   export GONOSUMDB=<staged Go modules> GOWORK=off ENGMOD_WORK=off
