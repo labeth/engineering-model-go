@@ -105,6 +105,14 @@ func ReadManifest(tree, dir string) (*Manifest, error) {
 	if err != nil {
 		return nil, err
 	}
+	return parseManifest(data)
+}
+
+// parseManifest decodes a manifest of at most MaxManifestFiles files,
+// sources and records.
+// TRLC-LINKS: REQ-EMG-329, REQ-EMG-330
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func parseManifest(data []byte) (*Manifest, error) {
 	var m Manifest
 	if err := json.Unmarshal(data, &m); err != nil {
 		return nil, fmt.Errorf("%s: %w", ManifestName, err)
