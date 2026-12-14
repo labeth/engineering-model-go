@@ -1337,6 +1337,7 @@ N_IF_GO_MODEL_LOADING[/"Go API model loading"/]:::interface
 N_IF_GO_MODEL_VALIDATION[/"Go API model validation"/]:::interface
 N_IF_GO_PKG_ASCIIDOC[/"Go package AsciiDoc generation"/]:::interface
 N_IF_GO_PKG_CODEMAP[/"Go package code declarations"/]:::interface
+N_IF_GO_PKG_COMPOSITION[/"Go package system composition"/]:::interface
 N_IF_GO_PKG_MODEL[/"Go package model loading"/]:::interface
 N_IF_GO_PKG_VALIDATE[/"Go package validation"/]:::interface
 N_IF_GO_PKG_VIEW[/"Go package view projection"/]:::interface
@@ -1390,6 +1391,7 @@ N_FU_ASCIIDOC_GENERATOR -->|contains| N_IF_CLI_ENGDOC
 N_FU_CLI_ORCHESTRATION --> N_DEP_CI_PIPELINE
 N_FU_CLI_ORCHESTRATION -->|contains| N_IF_CLI_ENGWS
 N_FU_CLI_ORCHESTRATION --> N_IF_GO_PKG_ASCIIDOC
+N_FU_CLI_ORCHESTRATION --> N_IF_GO_PKG_COMPOSITION
 N_FU_CLI_ORCHESTRATION --> N_IF_GO_PKG_MODEL
 N_FU_CLI_ORCHESTRATION --> N_IF_GO_PKG_VALIDATE
 N_FU_CLI_ORCHESTRATION --> N_IF_GO_TOOLCHAIN_CLI
@@ -1921,6 +1923,7 @@ flowchart LR
   FU_FU_CLI_ORCHESTRATION -->|depends_on| FU_FU_MODEL_LOADER
   FU_FU_CLI_ORCHESTRATION -->|depends_on| FU_FU_VALIDATION_ENGINE
   FU_FU_CLI_ORCHESTRATION -->|depends_on| FU_FU_ASCIIDOC_GENERATOR
+  FU_FU_CLI_ORCHESTRATION -->|depends_on| FU_FU_SYSTEM_COMPOSITION
   FU_FU_MODEL_CHANGE -->|depends_on| FU_FU_MODEL_LOADER
   FU_FU_MODEL_CHANGE -->|depends_on| FU_FU_VALIDATION_ENGINE
   FU_FU_CLI_ORCHESTRATION -->|depends_on| REF_REF_GO_TOOLCHAIN
@@ -1985,7 +1988,7 @@ functional responsibility for <<REF_IDX-CATALOG_FU_CLI_ORCHESTRATION,cli orchest
 [discrete]
 ====== Key Collaborators
 
-<<REF_IDX-IF_IF_GO_PKG_ASCIIDOC,Go package AsciiDoc generation>>, <<REF_IDX-IF_IF_GO_PKG_MODEL,Go package model loading>>, <<REF_IDX-IF_IF_GO_PKG_VALIDATE,Go package validation>>, <<REF_IDX-IF_IF_GO_TOOLCHAIN_CLI,Go toolchain command line>>
+<<REF_IDX-IF_IF_GO_PKG_ASCIIDOC,Go package AsciiDoc generation>>, <<REF_IDX-IF_IF_GO_PKG_MODEL,Go package model loading>>, <<REF_IDX-IF_IF_GO_PKG_COMPOSITION,Go package system composition>>, <<REF_IDX-IF_IF_GO_PKG_VALIDATE,Go package validation>>, <<REF_IDX-IF_IF_GO_TOOLCHAIN_CLI,Go toolchain command line>>
 
 [discrete]
 ====== Linked Requirements
@@ -3384,6 +3387,7 @@ N_FU_THREAT_EXPORTER["Threat Exporter"]:::functional_unit
 N_FU_TRLC_EXPORTER["TRLC Exporter"]:::functional_unit
 N_IF_GO_PKG_ASCIIDOC[/"Go package AsciiDoc generation"/]:::interface
 N_IF_GO_PKG_CODEMAP[/"Go package code declarations"/]:::interface
+N_IF_GO_PKG_COMPOSITION[/"Go package system composition"/]:::interface
 N_IF_GO_PKG_MODEL[/"Go package model loading"/]:::interface
 N_IF_GO_PKG_VALIDATE[/"Go package validation"/]:::interface
 N_IF_GO_TOOLCHAIN_CLI[/"Go toolchain command line"/]:::interface
@@ -3405,6 +3409,7 @@ N_AV_SCHEMA_SUPPLY_CHAIN_TAMPER --> N_REF_THREAT_DRAGON_SCHEMAS
 N_AV_TRACEABILITY_GAP_DRIFT --> N_CTRL_TRACEABILITY_COVERAGE
 N_AV_TRACEABILITY_GAP_DRIFT --> N_FU_CODEMAP_INFERENCE
 N_FU_CLI_ORCHESTRATION --> N_IF_GO_PKG_ASCIIDOC
+N_FU_CLI_ORCHESTRATION --> N_IF_GO_PKG_COMPOSITION
 N_FU_CLI_ORCHESTRATION --> N_IF_GO_PKG_MODEL
 N_FU_CLI_ORCHESTRATION --> N_IF_GO_PKG_VALIDATE
 N_FU_CLI_ORCHESTRATION --> N_IF_GO_TOOLCHAIN_CLI
@@ -3519,6 +3524,7 @@ flowchart LR
     CTX_IF_GO_COMPOSITION[/"Go API composition"/]:::interface
     CTX_IF_GO_ENTITY_INDEX_DIFF[/"Go API entity index and model diff"/]:::interface
     CTX_IF_GO_MODEL_LOADING[/"Go API model loading"/]:::interface
+    CTX_IF_GO_PKG_COMPOSITION[/"Go package system composition"/]:::interface
     CTX_IF_GO_PKG_MODEL[/"Go package model loading"/]:::interface
   end
   style CTXGROUP_FG_MODEL_AUTHORING fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px;
@@ -3541,6 +3547,7 @@ flowchart LR
   CTX_FU_CLI_ORCHESTRATION -->|depends_on| CTX_IF_GO_PKG_MODEL
   CTX_FU_CLI_ORCHESTRATION -->|depends_on| CTX_IF_GO_PKG_VALIDATE
   CTX_FU_CLI_ORCHESTRATION -->|depends_on| CTX_IF_GO_PKG_ASCIIDOC
+  CTX_FU_CLI_ORCHESTRATION -->|depends_on| CTX_IF_GO_PKG_COMPOSITION
   CTX_FU_MODEL_CHANGE -->|depends_on| CTX_IF_GO_PKG_MODEL
   CTX_FU_MODEL_CHANGE -->|depends_on| CTX_IF_GO_PKG_VALIDATE
   CTX_FU_CLI_ORCHESTRATION -->|depends_on| CTX_IF_GO_TOOLCHAIN_CLI
@@ -4037,6 +4044,48 @@ A crafted workspace, sibling manifest or interrupted migration makes review-link
 
 
 
+==== Module requests reach a registry nobody named (TS-REGISTRY-MODULE-DISCLOSURE)
+
+A <<REF_IDX-CATALOG_COMPOSITION,composition>>, a lock check or an engws publication check with CUE_REGISTRY unset, or with routes for some module prefixes only, asks CUE's public registry for the private module paths and versions of the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> and reads back whatever that registry serves for them.
+
+[cols="1,3",options="header"]
+|===
+|Field |Value
+|Status |mitigating
+|Owner |<<REF_IDX-CATALOG_ACT_ARCHITECTURE_AUTHOR,Architecture Author>>
+|Attack Vector |<<REF_IDX-ATTACK_AV_REGISTRY_MODULE_REQUEST,Registry Module Request>>
+|Scope |<<REF_IDX-CATALOG_FU_CLI_ORCHESTRATION,CLI Orchestration>>, <<REF_IDX-CATALOG_FU_SYSTEM_COMPOSITION,System Composition>>
+|Flows |<<REF_IDX-FLOW_FLOW_ENGINE_INTEGRATIONS,Engine Units and External Tools Exchange Data>>
+|Likelihood |medium
+|Impact |medium
+|Severity |medium
+|Risk |none
+|Controls |<<REF_IDX-CTRL_CTRL_NO_PUBLIC_REGISTRY_DEFAULT,No Public Registry by Default>>
+|Mitigations |none
+|Verifications |VER-NO-PUBLIC-REGISTRY-DEFAULT
+|Operational Notes |Track closure through mitigation and verification linkage.
+|===
+
+
+===== Control Verification Status
+
+
+====== VER-NO-PUBLIC-REGISTRY-DEFAULT
+
+[cols="1,3",options="header"]
+|===
+|Field |Value
+|Control |<<REF_IDX-CTRL_CTRL_NO_PUBLIC_REGISTRY_DEFAULT,No Public Registry by Default>>
+|Method |test
+|Status |pass
+|Owner |<<REF_IDX-CATALOG_ACT_ARCHITECTURE_AUTHOR,Architecture Author>>
+|Last Tested |unknown
+|Risks |none
+|Findings |An unset, blank or prefix-only CUE_REGISTRY resolves a module to no registry instead of CUE's public one; a registry the user named is used as given; the routes stage --serve prints end in none unless the user named a default.
+|===
+
+
+
 ==== <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,Requirement>> traceability drifts from implementation (TS-TRACEABILITY-DRIFT)
 
 Code and tests change without corresponding <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> trace updates.
@@ -4253,6 +4302,8 @@ Untrusted MCP input attempts to escape repo root for sensitive file reads.
 |TM-LINK-REVIEW-RECORD |TS-FALSE-LINK-ACCEPTANCE |<<REF_IDX-CTRL_CTRL_LINK_REVIEW_RECORD,Requirement Link Review Record>> |implemented |medium |<<REF_IDX-CATALOG_ACT_COMPLIANCE_ENGINEER,Compliance Engineer>> |VER-LINK-REVIEW-RECORD |
 
 |TM-MCP-PATH-BOUNDARY |TS-MCP-PATH-TRAVERSAL |<<REF_IDX-CTRL_CTRL_MCP_PATH_BOUNDARY,MCP Path Boundary Enforcement>> |implemented |high |<<REF_IDX-CATALOG_ACT_ARCHITECTURE_AUTHOR,Architecture Author>> |VER-MCP-PATH-BOUNDARY |
+
+|TM-NO-PUBLIC-REGISTRY-DEFAULT |TS-REGISTRY-MODULE-DISCLOSURE |<<REF_IDX-CTRL_CTRL_NO_PUBLIC_REGISTRY_DEFAULT,No Public Registry by Default>> |implemented |high |<<REF_IDX-CATALOG_ACT_ARCHITECTURE_AUTHOR,Architecture Author>> |VER-NO-PUBLIC-REGISTRY-DEFAULT |
 
 |TM-REPO-LOCAL-WRITES |TS-LINK-WRITE-OUTSIDE-REPO |<<REF_IDX-CTRL_CTRL_REPO_LOCAL_WRITES,Repository-Local Model Writes>> |implemented |high |<<REF_IDX-CATALOG_ACT_ARCHITECTURE_AUTHOR,Architecture Author>> |VER-REPO-LOCAL-WRITES |
 
@@ -4686,6 +4737,7 @@ N_FU_TRLC_EXPORTER["TRLC Exporter"]:::functional_unit
 N_FU_VALIDATION_ENGINE["Validation Engine"]:::functional_unit
 N_IF_GO_PKG_ASCIIDOC[/"Go package AsciiDoc generation"/]:::interface
 N_IF_GO_PKG_CODEMAP[/"Go package code declarations"/]:::interface
+N_IF_GO_PKG_COMPOSITION[/"Go package system composition"/]:::interface
 N_IF_GO_PKG_MODEL[/"Go package model loading"/]:::interface
 N_IF_GO_PKG_VALIDATE[/"Go package validation"/]:::interface
 N_IF_GO_TOOLCHAIN_CLI[/"Go toolchain command line"/]:::interface
@@ -4693,6 +4745,7 @@ N_IF_LOBSTER_CLI[/"LOBSTER command line"/]:::interface
 N_IF_TRLC_CLI[/"TRLC command line"/]:::interface
 N_FU_CLI_ORCHESTRATION --> N_DEP_CI_PIPELINE
 N_FU_CLI_ORCHESTRATION --> N_IF_GO_PKG_ASCIIDOC
+N_FU_CLI_ORCHESTRATION --> N_IF_GO_PKG_COMPOSITION
 N_FU_CLI_ORCHESTRATION --> N_IF_GO_PKG_MODEL
 N_FU_CLI_ORCHESTRATION --> N_IF_GO_PKG_VALIDATE
 N_FU_CLI_ORCHESTRATION --> N_IF_GO_TOOLCHAIN_CLI
@@ -65281,7 +65334,7 @@ This chapter renders the model as OpenSSF Gemara (https://gemara.openssf.org) do
 |Gemara Layer |Artifact |Entries
 |L1
 |Vector Catalog
-|7
+|8
 |L1
 |Principle Catalog
 |5
@@ -65293,25 +65346,25 @@ This chapter renders the model as OpenSSF Gemara (https://gemara.openssf.org) do
 |24
 |L2
 |Control Catalog
-|13
+|14
 |L2
 |Threat Catalog
-|10
+|11
 |L3
 |Risk Catalog
 |3
 |L3
 |Policy
-|13
+|14
 |-
 |Control→Threat Mapping
-|11
+|12
 |-
 |Lexicon
 |162
 |L7
 |Audit Log
-|16
+|17
 |===
 
 === Controls (L2)
@@ -65350,6 +65403,10 @@ This chapter renders the model as OpenSSF Gemara (https://gemara.openssf.org) do
 |CTRL-ACCEPTANCE-RECORD-CHECK
 |Require a complete, resolving acceptedBy record (existing actor, calendar date, accepted decision) for every accepted risk and threat scenar…
 |assurance
+|1
+|CTRL-NO-PUBLIC-REGISTRY-DEFAULT
+|Resolve CUE modules with none as the default registry when CUE_REGISTRY is unset, blank or names prefix routes only, in composition, the eng…
+|confidentiality
 |1
 |CTRL-CHILD-USER-NONDISCLOSURE
 |Render, export and MCP output of a child model names none of its users by default; the Used By section is an explicit render-time opt-in (en…
@@ -65395,6 +65452,9 @@ This chapter renders the model as OpenSSF Gemara (https://gemara.openssf.org) do
 |stride-repudiation
 |TS-CHILD-USER-DISCLOSURE
 |A child's outputs disclose its users
+|stride-information-disclosure
+|TS-REGISTRY-MODULE-DISCLOSURE
+|Module requests reach a registry nobody named
 |stride-information-disclosure
 |TS-HIDDEN-CHILD-CHANGE
 |A child change escapes the link review
@@ -65910,6 +65970,19 @@ A model edit (by a person or an AI agent) that records a risk or threat as accep
 |Name |False Acceptance Claim
 |Mentioned In |<<SEC_VIEW_VIEW-SECURITY,Security View>>
 |===
+[[REF_IDX-ATTACK_AV_REGISTRY_MODULE_REQUEST]]
+[discrete]
+==== AV-REGISTRY-MODULE-REQUEST
+
+A module request of composition or engws that goes to a CUE registry the user did not name (CUE's public registry when CUE_REGISTRY is unset or routes only some module prefixes), disclosing the private module paths and versions of the model to that registry and accepting the module it returns.
+
+[cols="1,4",options="header"]
+|===
+|Key |Value
+|Kind |Attack Vector
+|Name |Registry Module Request
+|Mentioned In |<<SEC_VIEW_VIEW-SECURITY,Security View>>
+|===
 [[REF_IDX-ATTACK_AV_UNTRUSTED_CHECKOUT_CONTENT]]
 [discrete]
 ==== AV-UNTRUSTED-CHECKOUT-CONTENT
@@ -66038,6 +66111,19 @@ category=input-validation; description=Enforce repo-root path constraints and re
 |Key |Value
 |Kind |Control
 |Name |MCP Path Boundary Enforcement
+|Mentioned In |<<SEC_VIEW_VIEW-SECURITY,Security View>>
+|===
+[[REF_IDX-CTRL_CTRL_NO_PUBLIC_REGISTRY_DEFAULT]]
+[discrete]
+==== CTRL-NO-PUBLIC-REGISTRY-DEFAULT
+
+category=confidentiality; description=Resolve CUE modules with none as the default registry when CUE_REGISTRY is unset, blank or names prefix routes only, in composition, the engws publication check and the routes engws stage --serve prints, so a module request goes only to a registry the user named; a file or inline registry configuration names its own default, and stage --serve refuses one.
+
+[cols="1,4",options="header"]
+|===
+|Key |Value
+|Kind |Control
+|Name |No Public Registry by Default
 |Mentioned In |<<SEC_VIEW_VIEW-SECURITY,Security View>>
 |===
 [[REF_IDX-CTRL_CTRL_REPO_LOCAL_WRITES]]
@@ -66694,7 +66780,7 @@ entry=read-electronics-sources; exits=write-electronics-outputs; steps=2
 [discrete]
 ==== FLOW-ENGINE-INTEGRATIONS
 
-entry=use-model-package, use-validate-package, use-asciidoc-package, use-view-package, use-codemap-package, run-go-toolchain, validate-threat-dragon-json, validate-open-otm-json, validate-structurizr-dsl, run-sysml-toolchain, fetch-model-module, follow-naf-specification, validate-trlc-requirements, read-lobster-activity; exits=use-model-package, use-validate-package, use-asciidoc-package, use-view-package, use-codemap-package, run-go-toolchain, validate-threat-dragon-json, validate-open-otm-json, validate-structurizr-dsl, run-sysml-toolchain, fetch-model-module, follow-naf-specification, validate-trlc-requirements, read-lobster-activity; steps=14
+entry=use-model-package, use-validate-package, use-asciidoc-package, use-view-package, use-codemap-package, use-composition-package, run-go-toolchain, validate-threat-dragon-json, validate-open-otm-json, validate-structurizr-dsl, run-sysml-toolchain, fetch-model-module, follow-naf-specification, validate-trlc-requirements, read-lobster-activity; exits=use-model-package, use-validate-package, use-asciidoc-package, use-view-package, use-codemap-package, use-composition-package, run-go-toolchain, validate-threat-dragon-json, validate-open-otm-json, validate-structurizr-dsl, run-sysml-toolchain, fetch-model-module, follow-naf-specification, validate-trlc-requirements, read-lobster-activity; steps=15
 
 [cols="1,4",options="header"]
 |===
@@ -67299,6 +67385,19 @@ kind=integration_call; ref=FU-CODEMAP-INFERENCE; action=The health scan and the 
 |Key |Value
 |Kind |Flow Step
 |Name |The health scan and the exporters that read the code scope list the declarations of the code through the internal/codemap package.
+|Mentioned In |n/a
+|===
+[[REF_IDX-FLOW-STEP_FLOW_ENGINE_INTEGRATIONS__USE_COMPOSITION_PACKAGE]]
+[discrete]
+==== FLOW-ENGINE-INTEGRATIONS::use-composition-package
+
+kind=integration_call; ref=FU-SYSTEM-COMPOSITION; action=engws resolves CUE modules through the module resolver of the internal/composition package, which names no public registry by default, and merges the routes of engws stage --serve with its route rules.; dataIn=; dataOut=; async=false
+
+[cols="1,4",options="header"]
+|===
+|Key |Value
+|Kind |Flow Step
+|Name |engws resolves CUE modules through the module resolver of the internal/composition package, which names no public registry by default, and merges the routes of engws stage --serve with its route rules.
 |Mentioned In |n/a
 |===
 [[REF_IDX-FLOW-STEP_FLOW_ENGINE_INTEGRATIONS__USE_MODEL_PACKAGE]]
@@ -68404,6 +68503,19 @@ protocol=go-package; endpoint=internal/codemap; schemaRef=internal/codemap/decla
 |Key |Value
 |Kind |Interface
 |Name |Go package code declarations
+|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>
+|===
+[[REF_IDX-IF_IF_GO_PKG_COMPOSITION]]
+[discrete]
+==== IF-GO-PKG-COMPOSITION
+
+protocol=go-package; endpoint=internal/composition; schemaRef=internal/composition/composition.go; owner=FU-SYSTEM-COMPOSITION
+
+[cols="1,4",options="header"]
+|===
+|Key |Value
+|Kind |Interface
+|Name |Go package system composition
 |Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>
 |===
 [[REF_IDX-IF_IF_GO_PKG_MODEL]]
@@ -73645,7 +73757,7 @@ Resolves downward subsystem references from local paths, workspace replacements,
 |Key |Value
 |Kind |Catalog Alias
 |Name |composition
-|Mentioned In |<<REF_REQ_REQ_EMG_016,REQ-EMG-016>>, <<REF_REQ_REQ_EMG_020,REQ-EMG-020>>, <<REF_REQ_REQ_EMG_022,REQ-EMG-022>>, <<REF_REQ_REQ_EMG_023,REQ-EMG-023>>, <<REF_REQ_REQ_EMG_025,REQ-EMG-025>>, <<REF_REQ_REQ_EMG_027,REQ-EMG-027>>, <<REF_REQ_REQ_EMG_047,REQ-EMG-047>>, <<REF_REQ_REQ_EMG_049,REQ-EMG-049>>, <<REF_REQ_REQ_EMG_064,REQ-EMG-064>>, <<REF_REQ_REQ_EMG_065,REQ-EMG-065>>, <<REF_REQ_REQ_EMG_066,REQ-EMG-066>>, <<REF_REQ_REQ_EMG_069,REQ-EMG-069>>, <<REF_REQ_REQ_EMG_094,REQ-EMG-094>>, <<REF_REQ_REQ_EMG_097,REQ-EMG-097>>, <<REF_REQ_REQ_EMG_098,REQ-EMG-098>>, <<REF_REQ_REQ_EMG_099,REQ-EMG-099>>, <<REF_REQ_REQ_EMG_107,REQ-EMG-107>>, <<REF_REQ_REQ_EMG_108,REQ-EMG-108>>, <<REF_REQ_REQ_EMG_120,REQ-EMG-120>>, <<REF_REQ_REQ_EMG_125,REQ-EMG-125>>, <<REF_REQ_REQ_EMG_126,REQ-EMG-126>>, <<REF_REQ_REQ_EMG_134,REQ-EMG-134>>, <<REF_REQ_REQ_EMG_179,REQ-EMG-179>>, <<REF_REQ_REQ_EMG_183,REQ-EMG-183>>, <<REF_REQ_REQ_EMG_187,REQ-EMG-187>>, <<REF_REQ_REQ_EMG_202,REQ-EMG-202>>, <<REF_REQ_REQ_EMG_218,REQ-EMG-218>>, <<REF_REQ_REQ_EMG_223,REQ-EMG-223>>, <<REF_REQ_REQ_EMG_243,REQ-EMG-243>>, <<REF_REQ_REQ_EMG_245,REQ-EMG-245>>, <<REF_REQ_REQ_EMG_248,REQ-EMG-248>>, <<REF_REQ_REQ_EMG_273,REQ-EMG-273>>, <<REF_REQ_REQ_EMG_292,REQ-EMG-292>>, <<REF_REQ_REQ_EMG_349,REQ-EMG-349>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_CONFINEMENT_TEST_A17396,Composition Confinement Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_ENTERPRISE_TEST_2F688D,Composition Enterprise Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_GENERATION_TEST_F36487,Composition Generation Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437,Composition Lock Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_OCI_TEST_CBF9E2,Composition Oci Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_PROCESS_TEST_2A9A23,Composition Process Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_PROJECTION_TEST_980A62,Composition Projection Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_PUBLISHED_TEST_B0E98A,Composition Published Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_REQLINKS_TEST_749C5F,Composition Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_STRATEGY_TEST_62B43E,Composition Strategy Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_TEST_96C07F,Composition Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_ZIP_SAFETY_TEST_5473B0,Composition Zip Safety Test>>, <<REF_VERIFY_VER_INF_TEST_REGISTRY_ENV_TEST_DA51DF,Registry Env Test>>
+|Mentioned In |<<SEC_VIEW_VIEW-SECURITY,Security View>>, <<REF_REQ_REQ_EMG_016,REQ-EMG-016>>, <<REF_REQ_REQ_EMG_020,REQ-EMG-020>>, <<REF_REQ_REQ_EMG_022,REQ-EMG-022>>, <<REF_REQ_REQ_EMG_023,REQ-EMG-023>>, <<REF_REQ_REQ_EMG_025,REQ-EMG-025>>, <<REF_REQ_REQ_EMG_027,REQ-EMG-027>>, <<REF_REQ_REQ_EMG_047,REQ-EMG-047>>, <<REF_REQ_REQ_EMG_049,REQ-EMG-049>>, <<REF_REQ_REQ_EMG_064,REQ-EMG-064>>, <<REF_REQ_REQ_EMG_065,REQ-EMG-065>>, <<REF_REQ_REQ_EMG_066,REQ-EMG-066>>, <<REF_REQ_REQ_EMG_069,REQ-EMG-069>>, <<REF_REQ_REQ_EMG_094,REQ-EMG-094>>, <<REF_REQ_REQ_EMG_097,REQ-EMG-097>>, <<REF_REQ_REQ_EMG_098,REQ-EMG-098>>, <<REF_REQ_REQ_EMG_099,REQ-EMG-099>>, <<REF_REQ_REQ_EMG_107,REQ-EMG-107>>, <<REF_REQ_REQ_EMG_108,REQ-EMG-108>>, <<REF_REQ_REQ_EMG_120,REQ-EMG-120>>, <<REF_REQ_REQ_EMG_125,REQ-EMG-125>>, <<REF_REQ_REQ_EMG_126,REQ-EMG-126>>, <<REF_REQ_REQ_EMG_134,REQ-EMG-134>>, <<REF_REQ_REQ_EMG_179,REQ-EMG-179>>, <<REF_REQ_REQ_EMG_183,REQ-EMG-183>>, <<REF_REQ_REQ_EMG_187,REQ-EMG-187>>, <<REF_REQ_REQ_EMG_202,REQ-EMG-202>>, <<REF_REQ_REQ_EMG_218,REQ-EMG-218>>, <<REF_REQ_REQ_EMG_223,REQ-EMG-223>>, <<REF_REQ_REQ_EMG_243,REQ-EMG-243>>, <<REF_REQ_REQ_EMG_245,REQ-EMG-245>>, <<REF_REQ_REQ_EMG_248,REQ-EMG-248>>, <<REF_REQ_REQ_EMG_273,REQ-EMG-273>>, <<REF_REQ_REQ_EMG_292,REQ-EMG-292>>, <<REF_REQ_REQ_EMG_349,REQ-EMG-349>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_CONFINEMENT_TEST_A17396,Composition Confinement Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_ENTERPRISE_TEST_2F688D,Composition Enterprise Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_GENERATION_TEST_F36487,Composition Generation Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_LOCK_TEST_BBD437,Composition Lock Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_OCI_TEST_CBF9E2,Composition Oci Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_PROCESS_TEST_2A9A23,Composition Process Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_PROJECTION_TEST_980A62,Composition Projection Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_PUBLISHED_TEST_B0E98A,Composition Published Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_REQLINKS_TEST_749C5F,Composition Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_STRATEGY_TEST_62B43E,Composition Strategy Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_TEST_96C07F,Composition Test>>, <<REF_VERIFY_VER_INF_TEST_COMPOSITION_ZIP_SAFETY_TEST_5473B0,Composition Zip Safety Test>>, <<REF_VERIFY_VER_INF_TEST_REGISTRY_ENV_TEST_DA51DF,Registry Env Test>>
 |===
 [[REF_IDX-CATALOG_CUE_REGISTRY]]
 [discrete]

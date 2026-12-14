@@ -26,6 +26,11 @@ assurance:
     description: Content of another model in the composition (a dependency's published contract, a sibling checkout's
       requirement links, a workspace file, git refs) that the tools read, compare, render or act on across the boundary
       between a child model and the systems that use it.
+  - id: AV-REGISTRY-MODULE-REQUEST
+    name: Registry Module Request
+    description: A module request of composition or engws that goes to a CUE registry the user did not name (CUE's
+      public registry when CUE_REGISTRY is unset or routes only some module prefixes), disclosing the private module
+      paths and versions of the model to that registry and accepting the module it returns.
   controls:
   - id: CTRL-MCP-PATH-BOUNDARY
     name: MCP Path Boundary Enforcement
@@ -65,6 +70,13 @@ assurance:
     description: Require a complete, resolving acceptedBy record (existing actor, calendar date, accepted decision) for every
       accepted risk and threat scenario, warn when the actor is not the risk owner, and list only such risks as accepted in
       the Gemara policy. Human review of the diff that adds the record remains the control that the owner gave it.
+  - id: CTRL-NO-PUBLIC-REGISTRY-DEFAULT
+    name: No Public Registry by Default
+    category: confidentiality
+    description: Resolve CUE modules with none as the default registry when CUE_REGISTRY is unset, blank or names prefix
+      routes only, in composition, the engws publication check and the routes engws stage --serve prints, so a module
+      request goes only to a registry the user named; a file or inline registry configuration names its own default,
+      and stage --serve refuses one.
   - id: CTRL-CHILD-USER-NONDISCLOSURE
     name: Child User Non-Disclosure
     category: confidentiality
@@ -1380,6 +1392,28 @@ assurance:
     - CTRL-CHILD-USER-NONDISCLOSURE
     verificationRefs:
     - VER-CHILD-USER-NONDISCLOSURE
+  - id: TS-REGISTRY-MODULE-DISCLOSURE
+    title: Module requests reach a registry nobody named
+    summary: A composition, a lock check or an engws publication check with CUE_REGISTRY unset, or with routes for some
+      module prefixes only, asks CUE's public registry for the private module paths and versions of the model and
+      reads back whatever that registry serves for them.
+    category: confidentiality
+    stride: information_disclosure
+    attackVectorRef: AV-REGISTRY-MODULE-REQUEST
+    appliesTo:
+    - FU-SYSTEM-COMPOSITION
+    - FU-CLI-ORCHESTRATION
+    flowRefs:
+    - FLOW-ENGINE-INTEGRATIONS
+    likelihood: medium
+    impact: medium
+    severity: medium
+    status: mitigating
+    owner: ACT-ARCHITECTURE-AUTHOR
+    relatedControls:
+    - CTRL-NO-PUBLIC-REGISTRY-DEFAULT
+    verificationRefs:
+    - VER-NO-PUBLIC-REGISTRY-DEFAULT
   - id: TS-HIDDEN-CHILD-CHANGE
     title: A child change escapes the link review
     summary: A child release changes what a linked capability or a realizing requirement obliges in a field the bump
@@ -1503,6 +1537,14 @@ assurance:
     owner: ACT-ARCHITECTURE-AUTHOR
     verificationRefs:
     - VER-CHILD-USER-NONDISCLOSURE
+  - id: TM-NO-PUBLIC-REGISTRY-DEFAULT
+    threatScenarioRef: TS-REGISTRY-MODULE-DISCLOSURE
+    controlRef: CTRL-NO-PUBLIC-REGISTRY-DEFAULT
+    status: implemented
+    effectiveness: high
+    owner: ACT-ARCHITECTURE-AUTHOR
+    verificationRefs:
+    - VER-NO-PUBLIC-REGISTRY-DEFAULT
   - id: TM-FINGERPRINT-COVERAGE
     threatScenarioRef: TS-HIDDEN-CHILD-CHANGE
     controlRef: CTRL-FINGERPRINT-COVERAGE
@@ -1601,6 +1643,21 @@ assurance:
     findings:
     - Partial because REQ-EMG-085 is not verified, since no RED check is recorded for this tree. Missing, unresolvable and non-owner acceptance records are reported, and the Gemara policy and its consistency check
       accept only resolving records. The tests cannot show that the owner gave the acceptance; review of the diff does.
+  - id: VER-NO-PUBLIC-REGISTRY-DEFAULT
+    controlRef: CTRL-NO-PUBLIC-REGISTRY-DEFAULT
+    threatScenarioRefs:
+    - TS-REGISTRY-MODULE-DISCLOSURE
+    method: test
+    status: pass
+    owner: ACT-ARCHITECTURE-AUTHOR
+    verificationRefs:
+    - CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-TEST-GO--TESTANUNSETCUEREGISTRYRESOLVESTONOREGISTRY
+    - CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-TEST-GO--TESTWITHNOPUBLICDEFAULT
+    - CODE-INTERNAL-ENGWS-STAGE-TEST-GO--TESTSTAGEENVNAMESNOPUBLICDEFAULTREGISTRY
+    findings:
+    - An unset, blank or prefix-only CUE_REGISTRY resolves a module to no registry instead of CUE's public one; a
+      registry the user named is used as given; the routes stage --serve prints end in none unless the user named a
+      default.
   - id: VER-CHILD-USER-NONDISCLOSURE
     controlRef: CTRL-CHILD-USER-NONDISCLOSURE
     threatScenarioRefs:

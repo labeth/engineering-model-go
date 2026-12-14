@@ -395,6 +395,12 @@ architecture:
     endpoint: internal/codemap
     schemaRef: internal/codemap/declarations.go
     owner: FU-CODEMAP-INFERENCE
+  - id: IF-GO-PKG-COMPOSITION
+    name: Go package system composition
+    protocol: go-package
+    endpoint: internal/composition
+    schemaRef: internal/composition/composition.go
+    owner: FU-SYSTEM-COMPOSITION
   - id: IF-GO-TOOLCHAIN-CLI
     name: Go toolchain command line
     protocol: cli

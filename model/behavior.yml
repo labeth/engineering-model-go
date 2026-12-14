@@ -1891,6 +1891,7 @@ behavior:
     - use-asciidoc-package
     - use-view-package
     - use-codemap-package
+    - use-composition-package
     - run-go-toolchain
     - validate-threat-dragon-json
     - validate-open-otm-json
@@ -1906,6 +1907,7 @@ behavior:
     - use-asciidoc-package
     - use-view-package
     - use-codemap-package
+    - use-composition-package
     - run-go-toolchain
     - validate-threat-dragon-json
     - validate-open-otm-json
@@ -1965,6 +1967,15 @@ behavior:
       dataRefs:
       - DO-MODEL-BUNDLE
       - DO-CODE-DECLARATIONS
+    - id: use-composition-package
+      kind: integration_call
+      ref: FU-SYSTEM-COMPOSITION
+      sourceRef: FU-CLI-ORCHESTRATION
+      destinationRef: FU-SYSTEM-COMPOSITION
+      interfaceRef: IF-GO-PKG-COMPOSITION
+      action: 'engws resolves CUE modules through the module resolver of the internal/composition package, which names no public registry by default, and merges the routes of engws stage --serve with its route rules.'
+      dataRefs:
+      - DO-COMPOSITION-RESULT
     - id: run-go-toolchain
       kind: integration_call
       ref: REF-GO-TOOLCHAIN
@@ -2013,7 +2024,7 @@ behavior:
     - id: fetch-model-module
       kind: integration_call
       ref: REF-CUE-OCI-MODULE-REGISTRY
-      sourceRef: FU-CLI-ORCHESTRATION
+      sourceRef: FU-SYSTEM-COMPOSITION
       destinationRef: REF-CUE-OCI-MODULE-REGISTRY
       interfaceRef: IF-CUE-OCI-REGISTRY-API
       action: 'Composition fetches the model module of a dependency at its exact version from the CUE OCI registry into the module cache.'
@@ -2139,6 +2150,10 @@ behavior:
   - type: depends_on
     from: FU-CLI-ORCHESTRATION
     to: IF-GO-PKG-ASCIIDOC
+  - type: depends_on
+    from: FU-CLI-ORCHESTRATION
+    to: IF-GO-PKG-COMPOSITION
+    description: engws resolves CUE modules with the module resolver of the engine (no public registry by default) and merges the staging routes with its route rules.
   - type: depends_on
     from: FU-MODEL-CHANGE
     to: IF-GO-PKG-MODEL
