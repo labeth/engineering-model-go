@@ -1,0 +1,36 @@
+schemaVersion: 3
+decisions:
+- id: DEC-TIER-PROTOTYPE
+  title: The delivery module runs at the prototype tier with the foundation bundle
+  status: accepted
+  date: 2026-12-09
+  acceptedBy:
+    actor: "@acme-team-owner"
+    date: "2026-12-09"
+    statement: Accepted by the owner of the example team.
+    role: owner
+    independence: author
+  context: The example team states one tier so that the required lifecycle switches are met.
+  decision: |-
+    Tier: prototype
+    Bundles: foundation
+    The delivery module declares lifecycle tier prototype.
+  consequences:
+  - The tier rules of prototype key the severity of the findings of the module.
+- id: DEC-ACME-WEEKLY-RELEASE
+  title: The team releases once a week
+  status: accepted
+  date: 2026-12-09
+  acceptedBy:
+    actor: "@acme-team-owner"
+    date: "2026-12-09"
+    statement: Accepted by the team lead of the example team.
+    role: owner
+    independence: author
+  context: Changes waited for a release window that nobody had fixed.
+  decision: The team releases every week; a change reviewed by Thursday is in the next release.
+  consequences:
+  - A change waits at most one week for its release.
+  authority:
+    level: roles::DRL-ACME-TEAM
+    decider: roles::ROLE-ACME-TEAM-LEAD

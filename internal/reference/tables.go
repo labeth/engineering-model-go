@@ -50,17 +50,20 @@ func severityOf(d validate.RuleDoc, rows map[string]string) string {
 	return "warning"
 }
 
+// remedyFuncs are the remedies of the rule families, asked in order; the
+// consistency remedy answers last.
+var remedyFuncs = []func(string) string{
+	validate.RequiredRemedy, validate.StrategyRemedy, validate.SupersedeRemedy, validate.EnterpriseRemedy,
+	validate.AccountabilityRemedy, validate.ExtensionRemedy, validate.ElectronicsRemedy,
+}
+
 // remedyOf returns the remedy the engine attaches to a code, if any.
 // TRLC-LINKS: REQ-EMG-292
 func remedyOf(code string) string {
-	if r := validate.RequiredRemedy(code); r != "" {
-		return r
-	}
-	if r := validate.StrategyRemedy(code); r != "" {
-		return r
-	}
-	if r := validate.ElectronicsRemedy(code); r != "" {
-		return r
+	for _, remedy := range remedyFuncs {
+		if r := remedy(code); r != "" {
+			return r
+		}
 	}
 	return validate.ConsistencyRemedy(code)
 }
@@ -69,7 +72,7 @@ func remedyOf(code string) string {
 // TRLC-LINKS: REQ-EMG-292
 func writeDiagnostics(b *strings.Builder) {
 	b.WriteString("## Diagnostics\n\n")
-	b.WriteString("The model link, acceptance, code coverage, requirement kind, strategy and electronics rules (`validate.RuleDocs`). Severity is\n")
+	b.WriteString("The model link, acceptance, code coverage, requirement kind, strategy, enterprise and electronics rules (`validate.RuleDocs`). Severity is\n")
 	b.WriteString("the tier row (poc, prototype, mvp, product, operational; D deferred, W warning, E error), `core error`\n")
 	b.WriteString("for a rank-0 code that is an error at every tier and that no POA&M item defers, or the severity the\n")
 	b.WriteString("rule has at every tier. Warnings do not fail `engdoc`; errors do.\n\n")

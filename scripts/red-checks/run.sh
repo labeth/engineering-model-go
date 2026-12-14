@@ -9,8 +9,9 @@
 # documents REQ-EMG-263 to REQ-EMG-274 (ADR-EMG-264), of the POA&M defers compared as sets of findings (REQ-EMG-223) and
 # of the requirement kinds REQ-EMG-275 to REQ-EMG-279 (ADR-EMG-275) and of their Quint checks
 # REQ-EMG-285 to REQ-EMG-291, of the data model diagrams generated from the CUE schema (REQ-EMG-292), of the AI decides
-# option REQ-EMG-301 to REQ-EMG-304 (ADR-EMG-301), of the electronics checks REQ-EMG-310 to REQ-EMG-338 and of the
-# CUE registry default of REQ-EMG-047, REQ-EMG-068 and REQ-EMG-080.
+# option REQ-EMG-301 to REQ-EMG-304 (ADR-EMG-301), of the electronics checks REQ-EMG-310 to REQ-EMG-338, of the
+# CUE registry default of REQ-EMG-047, REQ-EMG-068 and REQ-EMG-080 and of the enterprise record fields, step groups and
+# extension document REQ-EMG-355 to REQ-EMG-359 (ADR-EMG-300 and ADR-EMG-302 to ADR-EMG-306).
 #
 # Every file here is a list of mutations of the engine's own source for red-check.mjs of engineering-flow: the
 # requirement the mutation is evidence for, the file, the text to find and the text to put in its place. A mutation is
@@ -103,6 +104,11 @@ check requirement-kinds-mcp.json ./internal/mcp -run 'TestRequirementsGetReturns
 # REQ-EMG-292: the data model diagrams of the README generated from the CUE schema; a checked reference marked a
 # convention and a schema shape the kind table does not classify fail the internal/datamodel tests.
 check datamodel.json ./internal/datamodel -run 'TestReferenceChecksMatchTheValidator|TestEveryShapeIsClassified'
+# REQ-EMG-355 to REQ-EMG-359: the enterprise record fields and their references, process step groups and the
+# extension document (ADR-EMG-300 and ADR-EMG-302 to ADR-EMG-306).
+check ea-fields-model.json ./internal/model -run 'TestEnterpriseRecordFields|TestEnterpriseFieldReferences|TestLoadExtensionDocument|TestExtensionValuesPassThrough'
+check ea-fields-validate.json ./internal/validate -run 'TestProcessStepGroups|TestExtensionTargetUnknown|TestExtensionNamespaceDuplicate|TestExtensionRulesWarnInRollout'
+check ea-fields-process.json ./internal/process -run 'TestDiffFlowStepGroupsAreMinor'
 # REQ-EMG-301 to REQ-EMG-304: the AI decides option of the acceptance checks (ADR-EMG-301).
 check ai-decides.json ./internal/validate -run 'TestAIDecides'
 # REQ-EMG-310 to REQ-EMG-322: the electronics document, the KiCad readers and checks, the trace rows and the generators
@@ -126,6 +132,9 @@ check electronics-contract.json ./internal/trace ./internal/electronics ./intern
 check board-simulators.json ./internal/electronics ./internal/codescan ./internal/validate ./internal/trace ./cmd/engkicad -run 'TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings'
 # REQ-EMG-329 and REQ-EMG-330: the model records of the release manifest, format engkicad-release/2 (ADR-EMG-324, R5).
 check release-manifest-v2.json ./internal/electronics -run 'TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts|TestAnUnhashableRecordStopsTheRelease'
+# REQ-EMG-330: a rerun removes only paths inside the release folder, through an os.Root of it (ADR-EMG-324). The
+# symlink tests need a host with symlinks (they skip elsewhere).
+check release-paths.json ./internal/electronics -run 'TestAPlantedManifestWithAPathOutsideIsRefused|TestTheRemovalStaysInsideTheReleaseFolder|TestTheSwapOpensTheReleaseFolderThroughTheModelFolder|TestRelease|TestAFailedRelease|TestAFailedSwapLeavesNoStagingFolder'
 # REQ-EMG-047, REQ-EMG-068 and REQ-EMG-080: no public CUE registry by default, an unset CUE_REGISTRY resolves as none.
 # The resolver mutations run only tests that resolve without fetching or with a cancelled context, so a mutation that
 # brings the public registry back never reaches it.

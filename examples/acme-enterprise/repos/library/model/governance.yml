@@ -1,0 +1,55 @@
+schemaVersion: 3
+obligations:
+- id: OBL-ACME-QUALITY-CERTIFICATION
+  infoClass: {level: internal}
+  title: Quality management certification
+  statement: Acme holds a quality management certification and keeps it by meeting the engineering standard in every product it delivers.
+  class: certification
+  owner: roles::ROLE-ACME-QUALITY-MANAGER
+  catalog: STD-ACME-ENGINEERING
+  bindings:
+  - {capability: BCAP-ACME-SOFTWARE-DELIVERY, stage: VS-ACME-DELIVER-CHANGE/RELEASE, requirement: Every release is reviewed and traceable., status: accepted}
+  dataEffects:
+  - {dataDomain: DD-ACME-PRODUCT-DATA, effect: records, requirement: The release records are kept for the life of the product.}
+  inheritedBy:
+  - {valueStream: VS-ACME-DELIVER-CHANGE}
+  area: quality
+  why: The certification covers every product Acme delivers, so every release is bound.
+  sources:
+  - {label: Certificate of the quality management system, url: https://acme.example/quality/certificate}
+  - {label: Audit report 2026}
+  dates:
+  - {date: 2027-03, text: Next surveillance audit.}
+  basis: Held certificate.
+  confirmation: Confirmed by the quality manager.
+  asks:
+  - {of: build service, asks: Keep the review record of every change in a release., gives: The review record is attached to each build.}
+  status: approved
+principles:
+- id: PRIN-ACME-TRACEABLE-CHANGE
+  infoClass: {level: internal}
+  title: Every change is traceable
+  statement: Every change to a product can be traced from the request to the release that delivered it.
+  owner: roles::ROLE-ACME-CTO
+  status: approved
+policies:
+- id: POL-ACME-CHANGE
+  infoClass: {level: internal}
+  title: Change policy
+  statement: How a change to a product is reviewed and released.
+  owner: roles::ROLE-ACME-HEAD-OF-ENGINEERING
+  principles: [PRIN-ACME-TRACEABLE-CHANGE]
+  clauses:
+  - {id: "1", text: A person other than its author reviews every change before it is released.}
+  - {id: "2", text: Every release names the changes it contains.}
+  status: approved
+guardrails:
+- id: GR-ACME-REVIEWED-CHANGE
+  infoClass: {level: internal}
+  title: Reviewed change
+  statement: No change reaches a release without an independent review.
+  owner: roles::ROLE-ACME-QUALITY-MANAGER
+  implements: [POL-ACME-CHANGE/1]
+  standards: [STD-ACME-ENGINEERING]
+  evidence: The review record of each change in the release.
+  status: approved

@@ -354,6 +354,64 @@ assurance:
       ref: REQ-EMG-290
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-291
+  - id: POAM-HUMAN-REVIEW-EA-2026-12-09
+    riskRef: RISK-TRACEABILITY-DRIFT
+    milestone: tier:operational
+    dueDate: '2027-01-31'
+    reason: 'The requirements of the enterprise architecture kinds are implemented and tested, but only AI agents reviewed them; a requirement is never verified without a person''s review (an AI review does not count as one), so they stay implemented until the owner or another person reviews the change and records verified (engws status-suggest).'
+    status: planned
+    responsibleRole: ACT-ARCHITECTURE-AUTHOR
+    artifacts:
+    - path: model/assurance.yml
+      description: 'Renumbered on 2026-12-14 (recorded by the supervising agent): the requirements this item defers had the IDs REQ-EMG-301 to REQ-EMG-316 before; they are REQ-EMG-344 to REQ-EMG-359 because REQ-EMG-301 to REQ-EMG-316 were taken on master. The repository owner, 2026-12-14, verbatim: "accept all your recommendations" (decision 8 of the supervising agent''s list "write out all things with your recommendations"), and "yes write the engine records yourself".'
+    - path: model/requirements.yml
+      description: 'Human review debt of the enterprise architecture kinds (ADR-EMG-294 to ADR-EMG-299): 11 requirements implemented with linked tests, reviewed by AI agents only. Requirements: REQ-EMG-344 to REQ-EMG-354.'
+    defers:
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-344
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-345
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-346
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-347
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-348
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-349
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-350
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-351
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-352
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-353
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-354
+  - id: POAM-HUMAN-REVIEW-EA-FIELDS-2026-12-10
+    riskRef: RISK-TRACEABILITY-DRIFT
+    milestone: tier:operational
+    dueDate: '2027-01-31'
+    reason: 'The enterprise record fields, process step groups and the extension document are implemented and tested, but only AI agents reviewed them; a requirement is never verified without a person''s review (an AI review does not count as one), so they stay implemented until the owner or another person reviews the change and records verified (engws status-suggest).'
+    status: planned
+    responsibleRole: ACT-ARCHITECTURE-AUTHOR
+    artifacts:
+    - path: model/assurance.yml
+      description: 'Renumbered on 2026-12-14 (recorded by the supervising agent): the requirements this item defers had the IDs REQ-EMG-301 to REQ-EMG-316 before; they are REQ-EMG-344 to REQ-EMG-359 because REQ-EMG-301 to REQ-EMG-316 were taken on master. The repository owner, 2026-12-14, verbatim: "accept all your recommendations" (decision 8 of the supervising agent''s list "write out all things with your recommendations"), and "yes write the engine records yourself".'
+    - path: model/requirements.yml
+      description: 'Human review debt of the enterprise record fields, step groups and extension document (ADR-EMG-300 and ADR-EMG-302 to ADR-EMG-306): 5 requirements implemented with linked tests, reviewed by AI agents only. Requirements: REQ-EMG-355 to REQ-EMG-359.'
+    defers:
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-355
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-356
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-357
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-358
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-359
   - id: POAM-HUMAN-REVIEW-AI-DECIDES-2026-12-11
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational

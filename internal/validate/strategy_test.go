@@ -190,7 +190,7 @@ func TestVerbFirst(t *testing.T) {
 // Mutation: skipping the reserved entries in prefixFinding fails the POL- case.
 // TRLC-LINKS: REQ-EMG-296
 func TestPrefixReserved(t *testing.T) {
-	for id, want := range map[string]bool{"OBJ-CUSTOMER-001": true, "POL-ACCESS": true, "REQ-A-001": false, "LNK-001": false} {
+	for id, want := range map[string]bool{"OBJ-CUSTOMER-001": true, "POL-ACCESS": true, "TEC-RADAR": true, "REQ-A-001": false, "LNK-001": false} {
 		if got := prefixFindingCodes("reqLinks", id); got != want {
 			t.Errorf("%s in reqLinks: finding %v, want %v", id, got, want)
 		}
@@ -201,7 +201,7 @@ func TestPrefixReserved(t *testing.T) {
 	if r, ok := rolloutIndex(nil)["model.prefix_reserved"]; ok {
 		t.Errorf("model.prefix_reserved rollout = %+v, want enforced (no row)", r)
 	}
-	if d, _ := prefixFinding("requirements", "POL-X"); !strings.Contains(d.Message, "reserved") {
+	if d, _ := prefixFinding("requirements", "TEC-X"); !strings.Contains(d.Message, "reserved") {
 		t.Error("the message of a reserved prefix says it is reserved")
 	}
 }
@@ -220,8 +220,8 @@ func prefixFindingCodes(document, id string) bool {
 // TRLC-LINKS: REQ-EMG-295
 func TestStrategyImportDiagnostics(t *testing.T) {
 	b := strategyBundle(t)
-	known := map[string]bool{"CAP-ATLAS-PORTFOLIO": true, "CAP-AEGIS-MISSION": true, "CAP-ORION-MISSION": true}
-	visible := map[string]bool{"CAP-ATLAS-PORTFOLIO": true, "CAP-AEGIS-MISSION": true}
+	known := map[string]bool{"CAP-ATLAS-PORTFOLIO": true, "CAP-AEGIS-MISSION": true, "CAP-ORION-MISSION": true, "ACT-PORT-EXECUTIVE": true}
+	visible := map[string]bool{"CAP-ATLAS-PORTFOLIO": true, "CAP-AEGIS-MISSION": true, "ACT-PORT-EXECUTIVE": true}
 	imp := StrategyImport{Known: func(id string) bool { return known[id] }, Visible: func(id string) bool { return visible[id] }}
 	imports := map[string]StrategyImport{"portfolio": imp, "aegis": imp, "orion": imp}
 	codes := map[string]int{}

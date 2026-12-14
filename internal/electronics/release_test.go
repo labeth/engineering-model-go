@@ -205,6 +205,84 @@ func TestReleaseRemovesOnlyItsOwnPackage(t *testing.T) {
 	mustExist(t, filepath.Join(pkg, "manifest.json"))
 }
 
+// A planted manifest that lists a path outside the release folder, an
+// absolute path or one with .., is refused before anything is removed, so
+// the file outside and the package stay. The files a rerun removes come
+// from the folder itself, so the refusal is a second safeguard.
+// Mutation: dropping the filepath.IsLocal check of listedFiles lets the
+// rerun replace the package.
+// TRLC-LINKS: REQ-EMG-330
+func TestAPlantedManifestWithAPathOutsideIsRefused(t *testing.T) {
+	manifest, run := released(t)
+	root := filepath.Dir(manifest)
+	pkg := filepath.Join(root, "release", "A")
+	outside := filepath.Join(root, "keep.txt")
+	testutil.WriteFile(t, outside, "mine")
+	for _, listed := range []string{outside, "../../keep.txt"} {
+		m := releasedManifest(t, manifest)
+		m.Files = append(m.Files, ManifestFile{Path: listed, SHA256: strings.Repeat("0", 64)})
+		testutil.WriteFile(t, filepath.Join(pkg, ManifestName), string(manifestJSON(&m)))
+		refuseRelease(t, releaseErr(run, ReleaseRequest{Bundle: load(t, manifest), Board: "BRD-NODE"}), "outside the folder")
+		mustExist(t, outside, filepath.Join(pkg, ManifestName), filepath.Join(pkg, "step", "BRD-NODE.step"))
+	}
+}
+
+// The removal of a previous package stays inside the release folder, also
+// when a folder of the package was swapped for a symlink to another folder
+// after its files were listed (a race the release itself cannot stage, so
+// the test calls the removal directly; it needs a host with symlinks). The
+// removal stops with the escape and leaves the manifest, which goes last.
+// Mutation: removing by os.Remove(filepath.Join(pkg.Name(), rel)) deletes the file
+// the symlink leads to; removing the files in their listed order removes
+// the manifest first.
+// TRLC-LINKS: REQ-EMG-330
+func TestTheRemovalStaysInsideTheReleaseFolder(t *testing.T) {
+	dir := t.TempDir()
+	pkg := filepath.Join(dir, "release", "A")
+	outside := filepath.Join(dir, "elsewhere", "BRD-NODE.step")
+	testutil.WriteFile(t, outside, "mine")
+	testutil.WriteFile(t, filepath.Join(pkg, ManifestName), "{}")
+	if err := os.Symlink(filepath.Dir(outside), filepath.Join(pkg, "step")); err != nil {
+		t.Skip("no symlinks here:", err)
+	}
+	root, err := os.OpenRoot(pkg)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer root.Close()
+	err = removeInside(root, []string{ManifestName, filepath.Join("step", "BRD-NODE.step")})
+	if err == nil || !strings.Contains(err.Error(), "escapes") {
+		t.Errorf("a removal through a symlink out of the release folder: %v, want an escape error", err)
+	}
+	mustExist(t, outside, filepath.Join(pkg, ManifestName))
+}
+
+// The release folder is opened through the model folder, so a folder above
+// it swapped for a symlink out of the model folder after the check leads
+// nowhere: the swap's view of the folder is refused and the package the
+// symlink points at stays.
+// Mutation: opening the release folder by its path (os.OpenRoot of
+// root/out) empties the folder outside the model.
+// TRLC-LINKS: REQ-EMG-330
+func TestTheSwapOpensTheReleaseFolderThroughTheModelFolder(t *testing.T) {
+	dir := t.TempDir()
+	model := filepath.Join(dir, "model")
+	elsewhere := filepath.Join(dir, "elsewhere")
+	testutil.WriteFile(t, filepath.Join(elsewhere, "A", ManifestName), `{"format": "engkicad-release/2", "board": "BRD-NODE", "files": [{"path": "keep.txt"}]}`)
+	testutil.WriteFile(t, filepath.Join(elsewhere, "A", "keep.txt"), "mine")
+	if err := os.MkdirAll(model, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(elsewhere, filepath.Join(model, "release")); err != nil {
+		t.Skip("no symlinks here:", err)
+	}
+	err := inPackage(model, "release/A", func(_, pkg *os.Root) error { return clearPackage(pkg, "release/A", "BRD-NODE") })
+	if err == nil || !strings.Contains(err.Error(), "escapes") {
+		t.Errorf("a release folder below a symlink out of the model folder: %v, want an escape error", err)
+	}
+	mustExist(t, filepath.Join(elsewhere, "A", "keep.txt"), filepath.Join(elsewhere, "A", ManifestName))
+}
+
 // releaseErr is the error of a release.
 func releaseErr(run Runner, req ReleaseRequest) error {
 	_, err := Release(req, run)
@@ -270,6 +348,45 @@ func TestAFailedReleaseCanBeRerun(t *testing.T) {
 	onlyEntry(t, filepath.Join(root, "release"), "A")
 	refuseRelease(t, releaseErr(failing, ReleaseRequest{Bundle: b, Board: "BRD-NODE", Out: "first/A"}), "step")
 	onlyEntry(t, filepath.Join(root, "first"))
+}
+
+// A swap that fails, here because the release folder gained a file its
+// manifest does not list while the package was made, returns no manifest
+// and leaves no staging folder; the file and the previous package stay.
+// Mutation: not removing the staging folder after a failed swap leaves it
+// next to the release folder.
+// TRLC-LINKS: REQ-EMG-330
+func TestAFailedSwapLeavesNoStagingFolder(t *testing.T) {
+	manifest, _ := released(t)
+	root := filepath.Dir(manifest)
+	stray := filepath.Join(root, "release", "A", "stray.txt")
+	planting := &plantingKicad{fakeKicad: fakeKicad{t: t, root: root}, path: stray}
+	m, err := Release(ReleaseRequest{Bundle: load(t, manifest), Board: "BRD-NODE"}, planting)
+	refuseRelease(t, err, "release/A")
+	if m != nil {
+		t.Error("a failed swap returns a manifest")
+	}
+	onlyEntry(t, filepath.Join(root, "release"), "A")
+	mustExist(t, stray, filepath.Join(root, "release", "A", ManifestName))
+}
+
+// plantingKicad is a kicad-cli that writes a file the previous manifest
+// does not list into the release folder on its first run.
+type plantingKicad struct {
+	fakeKicad
+	path    string
+	planted bool
+}
+
+// Run plants the file once and runs the export.
+func (f *plantingKicad) Run(args []string) error {
+	if !f.planted {
+		f.planted = true
+		if err := os.WriteFile(f.path, []byte("stray"), 0o644); err != nil {
+			return err
+		}
+	}
+	return f.fakeKicad.Run(args)
 }
 
 // onlyEntry fails the test unless the folder holds exactly the names.
