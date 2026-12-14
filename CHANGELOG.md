@@ -6,6 +6,8 @@ semantic versioning.
 
 ## [Unreleased]
 
+## [0.20.0] — 2026-12-14: enterprise architecture kinds, release manifest v2 and no public CUE registry by default
+
 ### Added
 
 - **Enterprise architecture documents (ADR-EMG-294, accepted; REQ-EMG-344 to REQ-EMG-346).** Two optional record
