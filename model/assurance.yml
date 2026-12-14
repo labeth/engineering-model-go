@@ -1658,8 +1658,8 @@ assurance:
     - CODE-INTERNAL-ENGWS-REGISTRY-TEST-GO--TESTPUBLICATIONCHECKUSESNOPUBLICDEFAULT
     - CODE-INTERNAL-ENGWS-STAGE-TEST-GO--TESTSTAGEENVNAMESNOPUBLICDEFAULTREGISTRY
     findings:
-    - An unset, blank or prefix-only CUE_REGISTRY resolves a module to no registry instead of CUE's public one, and a
-      fetch then fails with composition.module_fetch_failed and the CUE_REGISTRY hint; the engws publication check with
+    - An unset, blank or prefix-only CUE_REGISTRY resolves a module to no registry instead of CUE's public one; a fetch
+      then fails with composition.module_fetch_failed, with the CUE_REGISTRY hint when CUE_REGISTRY is unset; the engws publication check with
       a prefix-only CUE_REGISTRY reports the version as unknown without contacting a registry; a registry the user named
       is used as given; the routes stage --serve prints end in none unless the user named a default. A file or inline
       registry configuration is used as written, so one without a defaultRegistry still gets CUE's public default. The

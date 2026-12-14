@@ -1974,7 +1974,7 @@ behavior:
       sourceRef: FU-CLI-ORCHESTRATION
       destinationRef: FU-SYSTEM-COMPOSITION
       interfaceRef: IF-GO-PKG-COMPOSITION
-      action: 'engws composes the dependencies of a checkout (bump, review-links) through GenerateCompositionFromFileWith of the internal/composition package and gets the composition result; it resolves module locations through NewModuleResolver, which names no public registry by default, and merges the routes of engws stage --serve with HasDefaultRoute.'
+      action: 'engws resolves module locations through NewModuleResolver of the internal/composition package, which names no public registry by default, merges the routes of engws stage --serve with HasDefaultRoute and CUERegistryNone, and passes ResolutionOptions with LockModeCheck to the compositions of bump and review-links, whose composition result it reads; those compositions run through the root facade and internal/linkreview.'
       dataRefs:
       - DO-COMPOSITION-RESULT
     - id: run-go-toolchain

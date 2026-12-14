@@ -4081,7 +4081,7 @@ A <<REF_IDX-CATALOG_COMPOSITION,composition>>, a lock check or an engws publicat
 |Owner |<<REF_IDX-CATALOG_ACT_ARCHITECTURE_AUTHOR,Architecture Author>>
 |Last Tested |unknown
 |Risks |none
-|Findings |An unset, blank or prefix-only CUE_REGISTRY resolves a module to no registry instead of CUE's public one, and a fetch then fails with <<REF_IDX-CATALOG_COMPOSITION,composition>>.module_fetch_failed and the CUE_REGISTRY hint; the engws publication check with a prefix-only CUE_REGISTRY reports the version as unknown without contacting a registry; a registry the user named is used as given; the routes stage --serve prints end in none unless the user named a default. A file or inline registry configuration is used as written, so one without a defaultRegistry still gets CUE's public default. The <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirements>> these tests verify (<<REF_IDX-REQ_REQ_EMG_047,REQ-EMG-047>>, <<REF_IDX-REQ_REQ_EMG_068,REQ-EMG-068>>, <<REF_IDX-REQ_REQ_EMG_080,REQ-EMG-080>>) are still deferred in POAM-TIER-OPERATIONAL-14 until a RED check is recorded for this tree.
+|Findings |An unset, blank or prefix-only CUE_REGISTRY resolves a module to no registry instead of CUE's public one; a fetch then fails with <<REF_IDX-CATALOG_COMPOSITION,composition>>.module_fetch_failed, with the CUE_REGISTRY hint when CUE_REGISTRY is unset; the engws publication check with a prefix-only CUE_REGISTRY reports the version as unknown without contacting a registry; a registry the user named is used as given; the routes stage --serve prints end in none unless the user named a default. A file or inline registry configuration is used as written, so one without a defaultRegistry still gets CUE's public default. The <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirements>> these tests verify (<<REF_IDX-REQ_REQ_EMG_047,REQ-EMG-047>>, <<REF_IDX-REQ_REQ_EMG_068,REQ-EMG-068>>, <<REF_IDX-REQ_REQ_EMG_080,REQ-EMG-080>>) are still deferred in POAM-TIER-OPERATIONAL-14 until a RED check is recorded for this tree.
 |===
 
 
@@ -67391,13 +67391,13 @@ kind=integration_call; ref=FU-CODEMAP-INFERENCE; action=The health scan and the 
 [discrete]
 ==== FLOW-ENGINE-INTEGRATIONS::use-composition-package
 
-kind=integration_call; ref=FU-SYSTEM-COMPOSITION; action=engws composes the dependencies of a checkout (bump, review-links) through GenerateCompositionFromFileWith of the internal/composition package and gets the composition result; it resolves module locations through NewModuleResolver, which names no public registry by default, and merges the routes of engws stage --serve with HasDefaultRoute.; dataIn=; dataOut=; async=false
+kind=integration_call; ref=FU-SYSTEM-COMPOSITION; action=engws resolves module locations through NewModuleResolver of the internal/composition package, which names no public registry by default, merges the routes of engws stage --serve with HasDefaultRoute and CUERegistryNone, and passes ResolutionOptions with LockModeCheck to the compositions of bump and review-links, whose composition result it reads; those compositions run through the root facade and internal/linkreview.; dataIn=; dataOut=; async=false
 
 [cols="1,4",options="header"]
 |===
 |Key |Value
 |Kind |Flow Step
-|Name |engws composes the dependencies of a checkout (bump, review-links) through GenerateCompositionFromFileWith of the internal/composition package and gets the composition result; it resolves module locations through NewModuleResolver, which names no public registry by default, and merges the routes of engws stage --serve with HasDefaultRoute.
+|Name |engws resolves module locations through NewModuleResolver of the internal/composition package, which names no public registry by default, merges the routes of engws stage --serve with HasDefaultRoute and CUERegistryNone, and passes ResolutionOptions with LockModeCheck to the compositions of bump and review-links, whose composition result it reads; those compositions run through the root facade and internal/linkreview.
 |Mentioned In |n/a
 |===
 [[REF_IDX-FLOW-STEP_FLOW_ENGINE_INTEGRATIONS__USE_MODEL_PACKAGE]]

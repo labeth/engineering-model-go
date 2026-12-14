@@ -252,7 +252,7 @@ func GenerateCompositionFromFile(manifestPath string) (CompositionResult, error)
 // committed one (composition.lock_missing, lock_invalid, lock_mismatch);
 // otherwise engmod.lock.yml is written.
 // TRLC-LINKS: REQ-EMG-016, REQ-EMG-047, REQ-EMG-048, REQ-EMG-049, REQ-EMG-051, REQ-EMG-063, REQ-EMG-064, REQ-EMG-066
-// ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, FU-MODEL-LOADER, FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS, IF-GO-PKG-COMPOSITION
+// ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, FU-MODEL-LOADER, FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
 func GenerateCompositionFromFileWith(manifestPath string, options ResolutionOptions) (CompositionResult, error) {
 	return generateComposition(manifestPath, nil, options)
 }
