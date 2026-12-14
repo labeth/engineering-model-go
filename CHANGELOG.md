@@ -71,11 +71,18 @@ semantic versioning.
 - **The prefix registry gives `PRIN-` and `POL-` to the governance document**; they are no longer reserved. The
   decisions of this repository record the supersede chain of ADR-EMG-030.
 - **The schema no longer requires `edition` of a standard, `version` and `owner` of a flow or `owner` of an initiative**
-  (ADR-EMG-299); the accountability rules above report them, warnings below mvp and errors from mvp. `decision.status`
+  (ADR-EMG-299); the accountability rules above report them, warnings in v0.20 and, once promoted, warnings below mvp
+  and errors from mvp (tier row WWEEE). `decision.status`
   takes `draft`: a draft is not asked for a date, context, text or consequences as a core error but by
   `decision.draft_incomplete`. `process.decider_missing` gains tier row WWEEE: a warning below mvp, an error from mvp as
   before.
 - **`capability.fit_missing` asks only trace links.** An application's `supports` may state a fit but need not.
+- **Consumers upgrade first (ADR-EMG-294).** An engine before v0.20.0 rejects the new enterprise, governance and
+  extension documents, the new decision, standard, data object, link, record, infoClass and step-group fields and the
+  decision status `draft`, and requires a
+  flow version and owner, a standard edition and an initiative owner. A project raises every engine pin to v0.20.0
+  before a dependency publishes a release that uses them or leaves those fields out, and a producer states the minimum
+  engine version in its release notes.
 - **An owner ID of a strategy record is now resolved**; the atlas strategy example names `portfolio::ACT-PORT-EXECUTIVE`.
 - **The release manifest is `engkicad-release/2` (ADR-EMG-324 as amended, R5).** `engkicad release` writes `manifest.json`
   with `model`: the sha256 of each variant of the board and of each part its BOM lines name, besides the files and
@@ -115,7 +122,7 @@ semantic versioning.
   invariants and witnesses read as before. Modules of machines with two or more states are byte-identical. A committed
   one-state module is drift until `engquint generate` rewrites it.
 - **A rerun of `engkicad release` removes only paths inside the release folder (REQ-EMG-330).** A previous manifest
-  that lists an absolute path or a path with `..` is refused and nothing is removed, as before. The swap now opens the
+  that lists an absolute path or a path whose `..` climbs out of the folder is refused and nothing is removed, as before. The swap now opens the
   release folder through an `os.Root` of the model folder and lists, removes, and renames through it, so a symlink put in
   inside the release folder after the check cannot lead a removal out of it, and none at it or above it out of the
   model folder; the manifest is removed last, and a failed swap returns no manifest and removes its staging folder
