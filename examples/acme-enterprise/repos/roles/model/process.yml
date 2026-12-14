@@ -1,0 +1,7 @@
+schemaVersion: 3
+process:
+  roles:
+  - {id: ROLE-ACME-CTO, title: Chief technology officer, kind: person}
+  - {id: ROLE-ACME-HEAD-OF-ENGINEERING, title: Head of engineering, kind: person}
+  - {id: ROLE-ACME-QUALITY-MANAGER, title: Quality manager, kind: person}
+  - {id: ROLE-ACME-TEAM-LEAD, title: Team lead, kind: person}

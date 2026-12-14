@@ -12,7 +12,11 @@
 // strategy.link_version_mismatch; an accepted link records reviewedBy (an
 // actor or stakeholder of this model) and reviewedOn, else
 // strategy.link_review_unrecorded; a claimed link is the warning
-// strategy.link_claimed_only. The entity index and the MCP graph show every
+// strategy.link_claimed_only. A link of any type to a business capability
+// (BCAP-, alias::BCAP-) says how well it fits, else capability.fit_missing
+// (ADR-EMG-296): a system capability, a process flow or an application
+// supports a business capability; a functional unit implements an
+// application, a flow implements a guardrail. The entity index and the MCP graph show every
 // link as a trace_link edge, with its type as via.
 package model
 

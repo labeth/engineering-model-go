@@ -200,6 +200,7 @@ type (
 	StandardClause              = model.StandardClause
 	StandardMapping             = model.StandardMapping
 	StepBranch                  = model.StepBranch
+	StepGroup                   = model.StepGroup
 	StepCriterion               = model.StepCriterion
 	StepEvents                  = model.StepEvents
 	StepPerformer               = model.StepPerformer

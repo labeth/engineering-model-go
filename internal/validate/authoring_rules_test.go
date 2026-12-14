@@ -235,7 +235,7 @@ func TestPublicationSectionsAreManifestPublicationFields(t *testing.T) {
 		t.Fatalf("publication fields = %v, want id first", fields)
 	}
 	got := AuthoringRules().PublicationSections
-	if strings.Join(got, ",") != strings.Join(fields[1:], ",") || strings.Join(got, ",") != "architecture,behavior,assurance,compliance,requirements,views,process,method,strategy" {
+	if strings.Join(got, ",") != strings.Join(fields[1:], ",") || strings.Join(got, ",") != "architecture,behavior,assurance,compliance,requirements,views,process,method,strategy,enterprise,governance" {
 		t.Fatalf("publicationSections = %v, want the ManifestPublication fields after id %v", got, fields[1:])
 	}
 }

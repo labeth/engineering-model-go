@@ -93,9 +93,9 @@ var listKinds = map[string]string{
 // documentOrder is the order documents are read in. The catalog is last, so a catalog entry for an ID
 // that another document defines joins that entity instead of defining a second one.
 var documentOrder = []string{"requirements", "architecture", "behavior", "assurance", "compliance", "views", "decisions", "reqLinks", "aviation",
-	"electronics", "needs", "intelligence", "strategy", "measures", "roadmap", "capacity", "traceLinks", "catalog"}
+	"electronics", "needs", "intelligence", "strategy", "measures", "roadmap", "capacity", "traceLinks", "enterprise", "governance", "catalog"}
 
-// documentListKinds are the kinds of the lists of a strategy document whose key another document uses for
+// documentListKinds are the kinds of the lists of a record or electronics document whose key another document uses for
 // another kind (needs stakeholders are not NAF stakeholders) or that a plain singular would misname.
 var documentListKinds = map[string]map[string]string{
 	"needs":        {"stakeholders": "stakeholder", "needs": "need", "gaps": "gap"},
@@ -108,13 +108,18 @@ var documentListKinds = map[string]map[string]string{
 		"workPackages": "work_package", "handoffs": "handoff"},
 	"capacity":   {"teams": "team", "skills": "skill", "intervals": "planning_interval", "plans": "capacity_plan"},
 	"traceLinks": {"traceLinks": "trace_link"},
+	"enterprise": {"capabilityMaps": "capability_map", "businessCapabilities": "business_capability",
+		"valueStreams": "value_stream", "dataDomains": "data_domain", "orgUnits": "org_unit", "applications": "application"},
+	"governance": {"obligations": "obligation", "principles": "principle", "policies": "policy",
+		"guardrails": "guardrail", "decisionLevels": "decision_level"},
 	"electronics": {"boards": "board", "blocks": "block", "ports": "port", "rails": "rail", "netClasses": "net_class",
 		"constraints": "layout_constraint", "parts": "part", "verifications": "electronics_verification", "simulators": "board_simulator"},
 }
 
 // fieldLists are the lists of IDs that are local to their record (the acceptance criteria AC-1 of a work
-// package): they stay fields of the record and are no entities.
-var fieldLists = map[string]bool{"acceptance": true}
+// package, the stages of a value stream, the clauses of a policy): they stay fields of the record and are no
+// entities.
+var fieldLists = map[string]bool{"acceptance": true, "stages": true, "clauses": true}
 
 // EdgeTraceLink is a typed trace link of the traceLinks document: Via is the link type (delivers,
 // providedBy, ...) and Description the link ID.
@@ -163,14 +168,14 @@ func BuildEntityIndex(b Bundle) (EntityIndex, error) {
 	return idx, nil
 }
 
-// addOptionalDocuments adds the strategy documents and the electronics
-// document the bundle has.
-// TRLC-LINKS: REQ-EMG-299, REQ-EMG-310
+// addOptionalDocuments adds the optional documents the bundle has: the record
+// documents (the strategy, enterprise and governance documents) and the
+// electronics document.
+// TRLC-LINKS: REQ-EMG-299, REQ-EMG-310, REQ-EMG-350
 func addOptionalDocuments(docs map[string]any, b Bundle) {
-	for name, doc := range map[string]any{
-		"needs": b.Needs, "intelligence": b.Intelligence, "strategy": b.Strategy, "measures": b.Measures,
-		"roadmap": b.Roadmap, "capacity": b.Capacity, "traceLinks": b.TraceLinks, "electronics": b.Electronics,
-	} {
+	optional := RecordDocuments(b)
+	optional["electronics"] = b.Electronics
+	for name, doc := range optional {
 		if b.Sources.Has(name) {
 			docs[name] = doc
 		}
