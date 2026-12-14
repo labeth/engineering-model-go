@@ -1,0 +1,40 @@
+{
+  "requirement": "REQ-EMG-311",
+  "checks": [
+    {
+      "file": "internal/kicad/sexpr.go",
+      "find": "\tif len(p.stack) >= MaxExprDepth {",
+      "replace": "\tif len(p.stack) >= MaxExprDepth*1000 {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/kicad"],
+      "expected": { "verdict": "RED", "assertion": "TestParseRejectsBadInput" }
+    },
+    {
+      "file": "internal/kicad/schematic.go",
+      "find": "\tif err != nil || !filepath.IsLocal(rel) {",
+      "replace": "\tif err != nil {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/kicad"],
+      "expected": { "verdict": "RED", "assertion": "TestReadBoundedRefusesUnsafeFiles" }
+    },
+    {
+      "file": "internal/kicad/netlist.go",
+      "find": "Name: strings.TrimSpace(orElse(pin.Name, node.Function))",
+      "replace": "Name: strings.TrimSpace(orElse(node.Function, pin.Name))",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/kicad"],
+      "expected": { "verdict": "RED", "assertion": "TestParseNetlistOfTheFixture" }
+    },
+    {
+      "file": "internal/electronics/nets.go",
+      "find": "\tif len(only)+len(missing) > 0 {",
+      "replace": "\tif len(missing) > 0 {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./cmd/engkicad"],
+      "expected": { "verdict": "RED", "assertion": "TestNetlistIsFreshAndPresent" }
+    },
+    {
+      "file": "internal/kicad/schematic.go",
+      "find": "err != nil || info.Mode()&os.ModeSymlink != 0 {",
+      "replace": "err != nil || info == nil {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/kicad"],
+      "expected": { "verdict": "RED", "assertion": "TestReadBoundedRefusesUnsafeFiles" }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "filename": "node.kicad_pro",
+    "version": 3
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "track_width": 0.2,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25
+      },
+      {
+        "name": "NC-I2C",
+        "track_width": 0.2,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25
+      },
+      {
+        "name": "NC-POWER",
+        "track_width": 0.4,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25
+      }
+    ],
+    "netclass_patterns": [
+      {
+        "netclass": "NC-I2C",
+        "pattern": "I2C_*"
+      },
+      {
+        "netclass": "NC-POWER",
+        "pattern": "+*"
+      }
+    ]
+  },
+  "text_variables": {}
+}

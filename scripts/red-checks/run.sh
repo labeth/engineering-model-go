@@ -8,8 +8,10 @@
 # stale exception rows at product (REQ-EMG-161, REQ-EMG-176 and REQ-EMG-188, ADR-EMG-263) and of the process and method
 # documents REQ-EMG-263 to REQ-EMG-274 (ADR-EMG-264), of the POA&M defers compared as sets of findings (REQ-EMG-223) and
 # of the requirement kinds REQ-EMG-275 to REQ-EMG-279 (ADR-EMG-275) and of their Quint checks
-# REQ-EMG-285 to REQ-EMG-291, of the data model diagrams generated from the CUE schema (REQ-EMG-292) and of the
-# enterprise record fields, step groups and extension document REQ-EMG-355 to REQ-EMG-359 (ADR-EMG-300 and ADR-EMG-302 to ADR-EMG-306).
+# REQ-EMG-285 to REQ-EMG-291, of the data model diagrams generated from the CUE schema (REQ-EMG-292), of the AI decides
+# option REQ-EMG-301 to REQ-EMG-304 (ADR-EMG-301), of the electronics checks REQ-EMG-310 to REQ-EMG-338, of the
+# CUE registry default of REQ-EMG-047, REQ-EMG-068 and REQ-EMG-080 and of the enterprise record fields, step groups and
+# extension document REQ-EMG-355 to REQ-EMG-359 (ADR-EMG-300 and ADR-EMG-302 to ADR-EMG-306).
 #
 # Every file here is a list of mutations of the engine's own source for red-check.mjs of engineering-flow: the
 # requirement the mutation is evidence for, the file, the text to find and the text to put in its place. A mutation is
@@ -107,4 +109,33 @@ check datamodel.json ./internal/datamodel -run 'TestReferenceChecksMatchTheValid
 check ea-fields-model.json ./internal/model -run 'TestEnterpriseRecordFields|TestEnterpriseFieldReferences|TestLoadExtensionDocument|TestExtensionValuesPassThrough'
 check ea-fields-validate.json ./internal/validate -run 'TestProcessStepGroups|TestExtensionTargetUnknown|TestExtensionNamespaceDuplicate|TestExtensionRulesWarnInRollout'
 check ea-fields-process.json ./internal/process -run 'TestDiffFlowStepGroupsAreMinor'
+# REQ-EMG-301 to REQ-EMG-304: the AI decides option of the acceptance checks (ADR-EMG-301).
+check ai-decides.json ./internal/validate -run 'TestAIDecides'
+# REQ-EMG-310 to REQ-EMG-322: the electronics document, the KiCad readers and checks, the trace rows and the generators
+# (ADR-EMG-310): swapped pins, an unknown EM_IF, a missing EM_BLOCK, an overloaded rail, a duplicate I2C address and an
+# overvoltage among them.
+check electronics-checks.json ./internal/electronics ./cmd/engkicad
+check electronics-kicad.json ./internal/kicad
+check electronics-validate.json ./internal/validate -run 'TestElectronics|TestPortSignals|TestRailBudget|TestParametricRail|TestPartsAre|TestConstraintsFit'
+check electronics-trace.json ./internal/trace -run 'TestInterfaceRow|TestOneSidedInterface|TestNoInterfaceRows'
+# REQ-EMG-323 to REQ-EMG-335: the design package (ADR-EMG-323 to ADR-EMG-327): the board file, the DRC report, the
+# project net classes, parts and BOM per variant, the release manifest, the power tree and netlist analyses, the
+# simulation measure, board mates and the constraint rule items.
+check electronics-design.json ./internal/electronics ./internal/kicad ./internal/validate ./cmd/engkicad -run 'TestBoard|TestFootprint|TestDRC|TestProject|TestBOM|TestNormalized|TestNetlist|TestSimulation|TestConstraint|TestRelease|TestPower|TestPartLifecycle|TestElectronics|TestPartsAre|TestRun'
+# REQ-EMG-336 to REQ-EMG-338: the generated hardware contract (ADR-EMG-328): the ENGMODEL-GENERATED marker and the
+# contract that never implements an interface, the data objects of the hardware interfaces, and the C, Go, TypeScript,
+# Python and SystemVerilog generators with the scanner reading their markers and the rules of each board.
+check electronics-contract.json ./internal/trace ./internal/electronics ./internal/codemap ./internal/validate ./cmd/engkicad -run 'TestAGeneratedContract|TestADataObject|TestCodeNaming|TestAForeign|TestInterfaceRow|TestOneSidedInterface|TestNoInterfaceRows|TestGenerators|TestTheScannerReads|TestGeneratedFilesCompile|TestABoardRules|TestKicadRules|TestRust|TestLanguageGenerators|TestRulesWrites|TestGeneratorsWriteAndCheck|TestContractDeclarationsTakeMarkers|TestHardwareViewsAndEndpointValidation'
+# REQ-EMG-339 to REQ-EMG-343: the board simulators (ADR-EMG-329 to ADR-EMG-331): the schema and references, the
+# ENGMODEL-SIMULATES markers and the unknown or missing ones, the boards without a simulator and the uncovered parts
+# the firmware sees by tier, the pinned tool and configuration of an external simulator, and the trace rows.
+check board-simulators.json ./internal/electronics ./internal/codescan ./internal/validate ./internal/trace ./cmd/engkicad -run 'TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings'
+# REQ-EMG-329 and REQ-EMG-330: the model records of the release manifest, format engkicad-release/2 (ADR-EMG-324, R5).
+check release-manifest-v2.json ./internal/electronics -run 'TestRelease|TestRecordHashesArePinned|TestModelRecordsNameTheBOMParts|TestAnUnhashableRecordStopsTheRelease'
+# REQ-EMG-047, REQ-EMG-068 and REQ-EMG-080: no public CUE registry by default, an unset CUE_REGISTRY resolves as none.
+# The resolver mutations run only tests that resolve without fetching or with a cancelled context, so a mutation that
+# brings the public registry back never reaches it.
+check cue-registry-default.json ./internal/composition -run 'TestAnUnsetCUERegistryResolvesToNoRegistry|TestWithNoPublicDefault'
+check cue-registry-hint.json ./internal/composition -run 'TestAFetchWithoutCUERegistrySaysHowToSetOne|TestTheFetchHintIsOnlyForAMissingRegistry'
+check cue-registry-stage.json ./internal/engws -run 'TestStageEnv|TestPublicationCheckUsesNoPublicDefault'
 exit $status

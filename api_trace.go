@@ -34,6 +34,35 @@ type TraceDelegatedStatus = trace.DelegatedStatus
 // ENGMODEL-LINKS: FU-CODEMAP-INFERENCE
 type TraceCodeRef = trace.CodeRef
 
+// TraceInterfaceRow is one hardware interface of the matrix with the KiCad
+// sheets and symbols and the code that realize it, and its status.
+// TRLC-LINKS: REQ-EMG-319
+// ENGMODEL-LINKS: FU-ALLOCATION-TRACE, FU-ELECTRONICS-CHECKS
+type TraceInterfaceRow = trace.InterfaceRow
+
+// TraceSimulatorRow is one board simulator of the matrix with the board
+// parts it covers and the markers or configuration file that record it.
+// TRLC-LINKS: REQ-EMG-343
+// ENGMODEL-LINKS: FU-ALLOCATION-TRACE, FU-ELECTRONICS-CHECKS
+type TraceSimulatorRow = trace.SimulatorRow
+
+// The status values of a TraceSimulatorRow: it covers board parts, or none.
+// TRLC-LINKS: REQ-EMG-343
+const (
+	TraceSimulatorCovering = trace.SimulatorCovering
+	TraceSimulatorNone     = trace.SimulatorNone
+)
+
+// The status values of a TraceInterfaceRow: realized by both hardware and
+// software, by one of them, or by neither.
+// TRLC-LINKS: REQ-EMG-319
+const (
+	TraceInterfaceBoth     = trace.InterfaceBoth
+	TraceInterfaceHardware = trace.InterfaceHardware
+	TraceInterfaceSoftware = trace.InterfaceSoftware
+	TraceInterfaceNone     = trace.InterfaceNone
+)
+
 // TraceProofRef is a Kani proof harness that links a requirement, with the
 // result of its recorded run (pass, failed, vacuous, stale or unrecorded).
 // TRLC-LINKS: REQ-EMG-253

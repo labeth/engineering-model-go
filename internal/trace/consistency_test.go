@@ -229,6 +229,29 @@ func TestMachineVerificationDiagnostics(t *testing.T) {
 	}
 }
 
+// A SystemVerilog file (.sv) without markers is code only for a model with
+// the electronics document: a model without it gets no code.owner_unresolved
+// for it, as before .sv was scanned, while a Verilog file (.v) is reported in
+// both and a model with the document reports the .sv file too.
+// Mutation: scanning .sv whatever the documents reports core.sv without them.
+// TRLC-LINKS: REQ-EMG-338
+// ENGMODEL-LINKS: FU-ALLOCATION-TRACE
+func TestSystemVerilogIsCodeOnlyWithElectronics(t *testing.T) {
+	root := t.TempDir()
+	testutil.WriteFile(t, filepath.Join(root, "core.sv"), "module core;\nendmodule\n")
+	testutil.WriteFile(t, filepath.Join(root, "glue.v"), "module glue;\nendmodule\n")
+	bundle := model.Bundle{ManifestPath: filepath.Join(root, "engmod.yml"), Manifest: model.ManifestDocument{SchemaVersion: model.CurrentSchemaVersion}}
+	items, _ := codescan.InferCodeItems(bundle, root)
+	if got, want := pathsOf(ownerDiagnostics(bundle, items), "code.owner_unresolved"), []string{"glue.v"}; !reflect.DeepEqual(got, want) {
+		t.Errorf("without electronics: code.owner_unresolved at %v, want %v", got, want)
+	}
+	bundle.Sources = model.DocumentSources{"electronics": {Files: []string{filepath.Join(root, "model", "electronics.yml")}}}
+	items, _ = codescan.InferCodeItems(bundle, root)
+	if got, want := pathsOf(ownerDiagnostics(bundle, items), "code.owner_unresolved"), []string{"core.sv", "glue.v"}; !reflect.DeepEqual(got, want) {
+		t.Errorf("with electronics: code.owner_unresolved at %v, want %v", got, want)
+	}
+}
+
 // ValidateIntegrity carries the three checks: a missing owner, a requirement
 // named in ENGMODEL-LINKS and a machine without invariant.
 // Mutation: removing any of the three calls from integrityTail drops its code.

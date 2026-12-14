@@ -109,6 +109,7 @@ var supportedExt = map[string]bool{
 	".tsx": true,
 	".rs":  true,
 	".v":   true,
+	".sv":  true,
 	".py":  true,
 	".c":   true,
 	".h":   true,
@@ -506,7 +507,7 @@ func (s *fileScan) finish(path string) {
 	}
 	lineList := joinLineNumbers(missingLines)
 	label := "functions"
-	if strings.EqualFold(filepath.Ext(path), ".v") {
+	if isVerilog(strings.ToLower(filepath.Ext(path))) {
 		label = "modules"
 	}
 	s.diags = append(s.diags, validate.Diagnostic{
@@ -549,7 +550,7 @@ func symbolForDeclaration(d declaration, site symbolSite, pending pendingTrace) 
 // TRLC-LINKS: REQ-EMG-010
 func extractDeclarations(path string, src []byte) ([]declaration, map[int]bool, []validate.Diagnostic, error) {
 	ext := strings.ToLower(filepath.Ext(path))
-	if ext == ".v" {
+	if isVerilog(ext) {
 		return extractVerilogDeclarations(path, src)
 	}
 	spec, ok := treeSitterSpec(ext)
@@ -640,7 +641,7 @@ var specBuilders = map[string]func() languageSpec{
 	".rs": func() languageSpec {
 		return declarationSpec(tsrust.Language(),
 			[]string{"function_item", "struct_item", "enum_item", "union_item", "trait_item", "impl_item",
-				"static_item", "const_item", "type_item"},
+				"static_item", "const_item", "type_item", "mod_item"},
 			[]string{"function_item"})
 	},
 }
@@ -722,16 +723,12 @@ func declarationName(n *sitter.Node, src []byte) string {
 	return firstIdentifier(n, src)
 }
 
-// specName is the name of the first child of one of the spec kinds that has
-// one.
+// specName is the name of the first spec of one of the kinds that has one,
+// also inside the var_spec_list of a grouped var block.
 // ENGMODEL-LINKS: FU-CODEMAP-INFERENCE, CTRL-TRACEABILITY-COVERAGE, DEP-LOCAL-WORKSPACE
-// TRLC-LINKS: REQ-EMG-010
+// TRLC-LINKS: REQ-EMG-010, REQ-EMG-338
 func specName(n *sitter.Node, src []byte, kinds []string) (string, bool) {
-	for i := uint(0); i < n.NamedChildCount(); i++ {
-		child := n.NamedChild(i)
-		if child == nil || !slices.Contains(kinds, child.Kind()) {
-			continue
-		}
+	for _, child := range descendantsOfKind(n, kinds) {
 		if name := child.ChildByFieldName("name"); name != nil {
 			return strings.TrimSpace(name.Utf8Text(src)), true
 		}

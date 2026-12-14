@@ -45,6 +45,10 @@ func TestPublishedDependencyWithOnePathDocumentsComposes(t *testing.T) {
 	t.Setenv(model.WorkspaceEnv, "")
 	t.Setenv(LockEnv, "")
 	root := t.TempDir()
+	// An empty workspace file of its own keeps the module cache in root: a
+	// workspace file above the temporary directory would give the test a
+	// shared cache, whose entry may not be the released form.
+	testutil.WriteFile(t, filepath.Join(root, model.WorkspaceFileName), "schemaVersion: 3\n")
 	registryRoot := filepath.Join(root, "registry")
 	moduleDir := filepath.Join(registryRoot, "models.atlas.example_shared-edge_v0.1.0")
 	testutil.WriteOCIModuleFixture(t, moduleDir, testutil.OCIModule{Path: "models.atlas.example/shared-edge@v0", ModelID: "SHARED-EDGE", CapabilityID: "CAP-SHARED-EDGE", RequirementID: "REQ-SHARED-001"})

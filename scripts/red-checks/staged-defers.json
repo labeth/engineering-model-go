@@ -24,9 +24,9 @@
   ]
  },
  {
-  "file": "internal/validate/rollout.go",
-  "find": "{Code: \"lifecycle.poam_defers_pattern\", Maturity: MaturityWarn, Since: \"v0.13\",",
-  "replace": "{Code: \"lifecycle.poam_defers_pattern\", Maturity: MaturityEnforce, Since: \"v0.13\",",
+  "file": "internal/validate/defer_match.go",
+  "find": "staged := maturity == MaturityWarn || maturity == MaturityOff",
+  "replace": "staged := maturity == MaturityOff",
   "req": [
    "REQ-EMG-246"
   ]
@@ -58,8 +58,8 @@
  },
  {
   "file": "internal/validate/rollout.go",
-  "find": "\t\tif rule.Maturity == MaturityOff {\n\t\t\tcontinue\n\t\t}\n\t\trun.applyMaturity(&d, rule)",
-  "replace": "\t\trun.applyMaturity(&d, rule)",
+  "find": "\t\tif rule.Maturity == MaturityOff {\n\t\t\tcontinue\n\t\t}\n\t\tif run.defersInBundle(d, rule) {",
+  "replace": "\t\tif run.defersInBundle(d, rule) {",
   "req": [
    "REQ-EMG-249"
   ]

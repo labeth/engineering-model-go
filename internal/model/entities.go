@@ -93,9 +93,9 @@ var listKinds = map[string]string{
 // documentOrder is the order documents are read in. The catalog is last, so a catalog entry for an ID
 // that another document defines joins that entity instead of defining a second one.
 var documentOrder = []string{"requirements", "architecture", "behavior", "assurance", "compliance", "views", "decisions", "reqLinks", "aviation",
-	"needs", "intelligence", "strategy", "measures", "roadmap", "capacity", "traceLinks", "enterprise", "governance", "catalog"}
+	"electronics", "needs", "intelligence", "strategy", "measures", "roadmap", "capacity", "traceLinks", "enterprise", "governance", "catalog"}
 
-// documentListKinds are the kinds of the lists of a strategy document whose key another document uses for
+// documentListKinds are the kinds of the lists of a record or electronics document whose key another document uses for
 // another kind (needs stakeholders are not NAF stakeholders) or that a plain singular would misname.
 var documentListKinds = map[string]map[string]string{
 	"needs":        {"stakeholders": "stakeholder", "needs": "need", "gaps": "gap"},
@@ -112,6 +112,8 @@ var documentListKinds = map[string]map[string]string{
 		"valueStreams": "value_stream", "dataDomains": "data_domain", "orgUnits": "org_unit", "applications": "application"},
 	"governance": {"obligations": "obligation", "principles": "principle", "policies": "policy",
 		"guardrails": "guardrail", "decisionLevels": "decision_level"},
+	"electronics": {"boards": "board", "blocks": "block", "ports": "port", "rails": "rail", "netClasses": "net_class",
+		"constraints": "layout_constraint", "parts": "part", "verifications": "electronics_verification", "simulators": "board_simulator"},
 }
 
 // fieldLists are the lists of IDs that are local to their record (the acceptance criteria AC-1 of a work
@@ -135,7 +137,7 @@ func BuildEntityIndex(b Bundle) (EntityIndex, error) {
 		"requirements": b.Requirements, "architecture": b.Architecture, "behavior": b.Behavior, "assurance": b.Assurance,
 		"compliance": b.Compliance, "views": b.Views, "decisions": b.Decisions, "reqLinks": b.ReqLinks, "catalog": b.Catalog,
 	}
-	addStrategyDocuments(docs, b)
+	addOptionalDocuments(docs, b)
 	if b.Aviation != nil {
 		docs["aviation"] = *b.Aviation
 	}
@@ -166,11 +168,14 @@ func BuildEntityIndex(b Bundle) (EntityIndex, error) {
 	return idx, nil
 }
 
-// addStrategyDocuments adds the record documents the bundle has: the
-// strategy documents and the enterprise and governance documents.
-// TRLC-LINKS: REQ-EMG-299, REQ-EMG-350
-func addStrategyDocuments(docs map[string]any, b Bundle) {
-	for name, doc := range RecordDocuments(b) {
+// addOptionalDocuments adds the optional documents the bundle has: the record
+// documents (the strategy, enterprise and governance documents) and the
+// electronics document.
+// TRLC-LINKS: REQ-EMG-299, REQ-EMG-310, REQ-EMG-350
+func addOptionalDocuments(docs map[string]any, b Bundle) {
+	optional := RecordDocuments(b)
+	optional["electronics"] = b.Electronics
+	for name, doc := range optional {
 		if b.Sources.Has(name) {
 			docs[name] = doc
 		}

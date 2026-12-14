@@ -21,7 +21,7 @@ type RuleDoc struct {
 // TRLC-LINKS: REQ-EMG-125, REQ-EMG-292, REQ-EMG-294
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE, DO-MODEL-AUTHORING-CONTRACT
 func RuleDocs() []RuleDoc {
-	return append([]RuleDoc(nil), ruleDocs...)
+	return append(append([]RuleDoc(nil), ruleDocs...), electronicsRuleDocs...)
 }
 
 // ruleDocs is the one table of rule descriptions. Warnings do not fail
@@ -161,7 +161,13 @@ var ruleDocs = []RuleDoc{
 		Rule: "an ACT-* actor is no actor, the date is not a YYYY-MM-DD calendar date, the decisionRef is no decision or a decision whose status is not `accepted`, the independence is not `author` or `other-person` (`same-model` and `other-model` are review values, never a person's acceptance), or the revision is no full 40 or 64 hexadecimal git SHA"},
 	{Code: "acceptance.actor_not_person", Variant: "", Severity: "error, every tier",
 		At:   "`…acceptedBy.actor` of a decision, risk or threat scenario",
-		Rule: "the actor is an AI model id (`claude-*`, `gpt-*`, `opus`, `qwen*`, `o3`, `devin-ai`, …), a provider/model form (`anthropic/claude-opus`), a bot account (`*[bot]`) or an `@login` with a bot or agent word (`@ci-bot`), an engineering-flow agent (also as `@login`), an AI agent actor (`ACT-AI-*`, `ACT-CI-PIPELINE`) or an `ACT-*` actor of `kind: agent` or `kind: system`: name the person who accepted"},
+		Rule: "the actor is an AI model id (`claude-*`, `gpt-*`, `opus`, `qwen*`, `o3`, `devin-ai`, …), a provider/model form (`anthropic/claude-opus`), a bot account (`*[bot]`) or an `@login` with a bot or agent word (`@ci-bot`), an engineering-flow agent (also as `@login`), an AI agent actor (`ACT-AI-*`, `ACT-CI-PIPELINE`) or an `ACT-*` actor of `kind: agent` or `kind: system`: name the person who accepted. Under the AI decides option (`AI decides: yes` in the tier decision with an `AI decides risk:` accepted by a person, ADR-EMG-301) the acceptance of a decision by an AI agent with `role: ai-decides` counts and is `acceptance.ai_decided` instead; a risk, a threat scenario, a `DEC-TIER-*` or `DEC-INFO-CLASS` decision and a decision that sets the option stay this error, and so does an AI agent's acceptance without `role: ai-decides`, any AI agent's acceptance in a model that never turned the option on (no `AI decides` line, another value, or `AI decides: yes` whose risk is not accepted by a person), and one dated after the tier decision's acceptance once an explicit `AI decides: no` turned it off (the message says why)"},
+	{Code: "acceptance.ai_decided", Variant: "", Severity: "warning",
+		At:   "`decisions[i].acceptedBy.actor`, `requirements[i].notes`",
+		Rule: "an AI agent accepted the decision (`acceptedBy` with the agent as actor, `role: ai-decides`, `independence: same-model` or `other-model`) or approved the requirement (a notes line `AI approved: <agent> <YYYY-MM-DD>`) under the AI decides option of the tier decision (ADR-EMG-301): the list a person audits. An AI-decided acceptance with a person's independence (`author`, `other-person`) is `model.invalid_acceptance`"},
+	{Code: "acceptance.ai_decided_while_off", Variant: "", Severity: "warning",
+		At:   "`decisions[i].acceptedBy.actor`, `requirements[i].notes`",
+		Rule: "the tier decision turned the AI decides option off with an explicit `AI decides: no` line, and an AI agent accepted the decision or approved the requirement on or before the acceptance date of that tier decision, so while it was on: the record stays valid; a person reviews it and records their own acceptance or approval. One dated after it, or undated, does not count, and in a model that never turned the option on (no `AI decides` line, another value, or `AI decides: yes` whose risk is not accepted by a person) no record counts, whatever its date: `acceptance.actor_not_person` for a decision, `lifecycle.requirement_unapproved` for a requirement"},
 	{Code: "decision.acceptance_unrecorded", Variant: "", Severity: "",
 		At:   "`decisions[i].acceptedBy`",
 		Rule: "an accepted `DEC-TIER-*` or `DEC-INFO-CLASS` decision without a complete `acceptedBy` (a warning in v0.13 and v0.14, an error at `enforce-new` in v0.15 unless a located POA&M defers entry deferred it, enforced from v0.16: an error at every tier that no defers entry defers)"},
@@ -188,10 +194,13 @@ var ruleDocs = []RuleDoc{
 		Rule: "the Gemara evaluation log marks the control Needs Review: no control verification names it (the message names another control's verification when that is its only evidence), or its verifications need review (for example `partial`) and none failed"},
 	{Code: "requirement.kind_unknown", Variant: "", Severity: "",
 		At:   "`requirements[i].kind`",
-		Rule: "a requirement `kind` that is not `reaction`, `invariant`, `bounded-response`, `liveness` or `relational` (ADR-EMG-275; the fields are documented in [data-model.md](data-model.md)). The seven `requirement.*` kind rows have the tier row W W W E E and are in rollout at `warn` in v0.16: warnings at every tier until v0.17 promotes them or `lifecycle.raise` names them"},
+		Rule: "a requirement `kind` that is not `reaction`, `invariant`, `bounded-response`, `liveness`, `relational` or `parametric` (ADR-EMG-275, ADR-EMG-310; the fields are documented in [data-model.md](data-model.md)). The six `requirement.*` kind resolution rows have the tier row W W W E E (`requirement.kind_mismatch_hint` W W W W W); they were in rollout at `warn` in v0.16 and at `enforce-new` in v0.17 and are enforced since v0.18: errors at product and operational, which a located POA&M defers entry defers as for every tier-keyed code"},
 	{Code: "requirement.deadline_missing", Variant: "", Severity: "",
 		At:   "`requirements[i]`",
 		Rule: "a `kind: bounded-response` requirement without `deadline {bound, unit, clock}`"},
+	{Code: "requirement.quantity_missing", Variant: "", Severity: "",
+		At:   "`requirements[i]`",
+		Rule: "a `kind: parametric` requirement without `quantity {name, min, max, unit}`, or with neither `min` nor `max` (ADR-EMG-310)"},
 	{Code: "requirement.deadline_invalid", Variant: "", Severity: "",
 		At:   "`requirements[i].deadline.bound`, `.unit`, `.clock`",
 		Rule: "a `deadline` whose `bound` is not a positive number, whose `unit` is not a catalog term, or whose `clock` is not an `Integer` variable of a local machine (`MACHINE-ID.variable`, or the bare name when one machine declares it)"},
@@ -240,7 +249,7 @@ var ruleDocs = []RuleDoc{
 	{Code: "coherence.means_end", Variant: "", Severity: strategyWarning,
 		At:   "`strategy.goals[i].drives[j].to`, `strategy.objectives[i].drives[j].to`",
 		Rule: "a goal or objective that drives a record that is not broader on the means-end ladder (vision and mission, then goal, then objective), a reversed pair, or whose statement or title repeats its parent's, a tautology"},
-	{Code: "model.prefix_reserved", Variant: "", Severity: "error, every tier; a warning while in rollout (v0.17)",
+	{Code: "model.prefix_reserved", Variant: "", Severity: "error, every tier; a warning in v0.17, `enforce-new` in v0.18, enforced since v0.19: no POA&M defers entry defers it",
 		At:   "`<document>[ID]`",
 		Rule: "an ID of any document with a prefix that the prefix registry of the record documents gives to the records of another document (`GOAL-` outside `documents.strategy`, `BCAP-` outside `documents.enterprise`, `POL-` outside `documents.governance`), or reserves for a planned kind (`NSET-`, `MIS-`, `CRD-`, `CMP-`, `CMO-`, `TEC-`, `OPP-`, `THEME-`, `INT-`, `WS-`); `LNK-` belongs to both `traceLinks` and `reqLinks`"},
 	{Code: "ownership.owner_missing", Variant: "", Severity: "",

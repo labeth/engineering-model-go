@@ -1,0 +1,81 @@
+{
+  "requirement": "REQ-EMG-338",
+  "checks": [
+    {
+      "file": "internal/codemap/scan.go",
+      "find": "\tfor _, child := range descendantsOfKind(n, kinds) {",
+      "replace": "\tfor _, child := range namedChildrenOfKind(n, kinds[0]) {",
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-p",
+        "1",
+        "./internal/codemap",
+        "-run",
+        "TestContractDeclarationsTakeMarkers"
+      ],
+      "expected": {
+        "verdict": "RED",
+        "assertion": "TestContractDeclarationsTakeMarkers"
+      }
+    },
+    {
+      "file": "internal/codemap/scan.go",
+      "find": "\t\".sv\":  true,\n",
+      "replace": "",
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-p",
+        "1",
+        "./internal/electronics",
+        "-run",
+        "TestGenerators|TestTheScannerReads|TestGeneratedFilesCompile|TestABoardRules|TestKicadRules|TestRust"
+      ],
+      "expected": {
+        "verdict": "RED",
+        "assertion": "TestTheScannerReadsTheMarkersOfEveryLanguage"
+      }
+    },
+    {
+      "file": "internal/electronics/generate.go",
+      "find": "\"py\": \"py\"",
+      "replace": "\"py\": \"ts\"",
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-p",
+        "1",
+        "./cmd/engkicad",
+        "-run",
+        "TestLanguageGenerators|TestRulesWrites|TestGeneratorsWriteAndCheck"
+      ],
+      "expected": {
+        "verdict": "RED",
+        "assertion": "TestLanguageGeneratorsWriteAndCheck"
+      }
+    },
+    {
+      "file": "internal/electronics/generate.go",
+      "find": "\tfor i, board := range e.Boards {",
+      "replace": "\tfor i, board := range e.Boards[:0] {",
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-p",
+        "1",
+        "./internal/electronics",
+        "-run",
+        "TestGenerators|TestTheScannerReads|TestGeneratedFilesCompile|TestABoardRules|TestKicadRules|TestRust"
+      ],
+      "expected": {
+        "verdict": "RED",
+        "assertion": "TestABoardRulesPathIsGenerated"
+      }
+    }
+  ]
+}

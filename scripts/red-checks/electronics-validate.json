@@ -1,0 +1,42 @@
+[
+ {
+  "file": "internal/validate/electronics.go",
+  "find": "\tneed := sum * (1 + r.Margin()/100)",
+  "replace": "\tneed := sum",
+  "req": [
+   "REQ-EMG-315"
+  ]
+ },
+ {
+  "file": "internal/validate/electronics.go",
+  "find": "\t\tif low, high := r.Band(); outside(low, high, q) {",
+  "replace": "\t\tif low, high := r.Band(); outside(low, low, q) {",
+  "req": [
+   "REQ-EMG-316"
+  ]
+ },
+ {
+  "file": "internal/validate/electronics.go",
+  "find": "\tkey := fmt.Sprintf(\"%s|%d\", strings.TrimSpace(p.I2C.Interface), p.I2C.Address)",
+  "replace": "\tkey := p.ID",
+  "req": [
+   "REQ-EMG-317"
+  ]
+ },
+ {
+  "file": "internal/validate/electronics.go",
+  "find": "\t\tif strings.ContainsAny(nc.Pattern, \"'\\\"\\\\\\n\") {",
+  "replace": "\t\tif strings.ContainsAny(nc.Pattern, \"\\n\") {",
+  "req": [
+   "REQ-EMG-319"
+  ]
+ },
+ {
+  "file": "internal/validate/electronics.go",
+  "find": "\tif unit == \"ps\" && !timedKinds[x.Kind] {",
+  "replace": "\tif unit == \"um\" && !timedKinds[x.Kind] {",
+  "req": [
+   "REQ-EMG-319"
+  ]
+ }
+]

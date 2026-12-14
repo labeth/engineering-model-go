@@ -740,6 +740,72 @@ package 'engineering-model-go' {
     attribute 'ADR-EMG-305';
 
     @EngineeringElement {
+        sourceId = "ADR-EMG-306";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-306';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-310";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-310';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-323";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-323';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-324";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-324';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-325";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-325';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-326";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-326';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-327";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-327';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-328";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-328';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-329";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-329';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-330";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-330';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-331";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-331';
+
+    @EngineeringElement {
         sourceId = "AV-COMPOSED-MODEL-CONTENT";
         conceptKind = "engineering_extension";
     }
@@ -810,6 +876,14 @@ package 'engineering-model-go' {
         conceptKind = "port_usage";
     }
     port 'CAP-EMG-COMPLIANCE-EXPORT' : 'EngineeringPort' {
+        out port 'provided_EngineeringPort' : 'EngineeringPort';
+    }
+
+    @EngineeringElement {
+        sourceId = "CAP-EMG-ELECTRONICS";
+        conceptKind = "port_usage";
+    }
+    port 'CAP-EMG-ELECTRONICS' : 'EngineeringPort' {
         out port 'provided_EngineeringPort' : 'EngineeringPort';
     }
 
@@ -1214,6 +1288,14 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
+        sourceId = "CONCERN-3729090B431FBA25";
+        conceptKind = "concern_usage";
+    }
+    concern 'CONCERN-3729090B431FBA25' : EngineeringConcern {
+        attribute 'narrative' : 'String' = "Reads the electronics document, the .kicad_sch files, the XML netlist, the .kicad_pcb, the .kicad_pro, the DRC report and the BOM exports, reports through engkicad check, the model validation and the trace, writes the .kicad_dru and the generated constants, the normalized BOM (engkicad bom) and the design package with its manifest (engkicad release).";
+    }
+
+    @EngineeringElement {
         sourceId = "CONCERN-389BEC41BA15BDB7";
         conceptKind = "concern_usage";
     }
@@ -1323,6 +1405,14 @@ package 'engineering-model-go' {
     }
     concern 'CONCERN-4F1C2EBFEDA501E3' : EngineeringConcern {
         attribute 'narrative' : 'String' = "Composes the process and method documents of a module and its dependencies into one process projection with canonical references, the coverage of each standard and the Gemara mapping documents of the standards mappings.";
+    }
+
+    @EngineeringElement {
+        sourceId = "CONCERN-4F39967A4B790744";
+        conceptKind = "concern_usage";
+    }
+    concern 'CONCERN-4F39967A4B790744' : EngineeringConcern {
+        attribute 'narrative' : 'String' = "Parses KiCad files as data inside the model folder only, refuses symlinks, bounds the file size, the sheet count and depth, the nesting and the node count, and writes generated files only inside the model folder.";
     }
 
     @EngineeringElement {
@@ -1710,6 +1800,14 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
+        sourceId = "CONCERN-B7AF1FD76E616688";
+        conceptKind = "concern_usage";
+    }
+    concern 'CONCERN-B7AF1FD76E616688' : EngineeringConcern {
+        attribute 'narrative' : 'String' = "Turns sheets and symbols with EM_BLOCK, EM_IF, EM_REQ and EM_PART into trace items, so a requirement allocated to a block is implemented by the board and each hardware interface has one row with its hardware and its software.";
+    }
+
+    @EngineeringElement {
         sourceId = "CONCERN-BA23612F92FBE512";
         conceptKind = "concern_usage";
     }
@@ -1739,6 +1837,14 @@ package 'engineering-model-go' {
     }
     concern 'CONCERN-BB3C73A52FE8E9B6' : EngineeringConcern {
         attribute 'narrative' : 'String' = "Projects architecture and deployment metadata into Structurizr DSL.";
+    }
+
+    @EngineeringElement {
+        sourceId = "CONCERN-BD5938ED1C1C7CD3";
+        conceptKind = "concern_usage";
+    }
+    concern 'CONCERN-BD5938ED1C1C7CD3' : EngineeringConcern {
+        attribute 'narrative' : 'String' = "Gives a KiCad design the checks code has (ownership, links, trace, interfaces and types) by reading the schematic and its netlist against the electronics document and reporting each finding as a diagnostic with a code.";
     }
 
     @EngineeringElement {
@@ -1923,6 +2029,14 @@ package 'engineering-model-go' {
     }
     concern 'CONCERN-F5995E41D1C4E3B0' : EngineeringConcern {
         attribute 'narrative' : 'String' = "Converts requirement and test link evidence into LOBSTER activity traces.";
+    }
+
+    @EngineeringElement {
+        sourceId = "CONCERN-F658BD7AF5B1F68A";
+        conceptKind = "concern_usage";
+    }
+    concern 'CONCERN-F658BD7AF5B1F68A' : EngineeringConcern {
+        attribute 'narrative' : 'String' = "Runs locally and in CI as a Go library and the engkicad CLI. The checks never run KiCad, which a project runs to export the netlist, the ERC and DRC reports and the BOMs; only engkicad release runs kicad-cli (or a wrapper that starts it in a container), with no shell, in the model folder.";
     }
 
     @EngineeringElement {
@@ -2214,6 +2328,12 @@ package 'engineering-model-go' {
     attribute 'DATA-KANI-RUN-RECORD';
 
     @EngineeringElement {
+        sourceId = "DATA-KICAD-DESIGN";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'DATA-KICAD-DESIGN';
+
+    @EngineeringElement {
         sourceId = "DATA-LINK-USE";
         conceptKind = "engineering_extension";
     }
@@ -2382,10 +2502,22 @@ package 'engineering-model-go' {
     attribute 'DEC-CODE-EXEMPT-MODEL-ONLY';
 
     @EngineeringElement {
+        sourceId = "DEC-HEALTH-AI-DECIDES-2026-12-11";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'DEC-HEALTH-AI-DECIDES-2026-12-11';
+
+    @EngineeringElement {
         sourceId = "DEC-HEALTH-BASELINE";
         conceptKind = "engineering_extension";
     }
     attribute 'DEC-HEALTH-BASELINE';
+
+    @EngineeringElement {
+        sourceId = "DEC-HEALTH-BOARD-SIMULATORS-2026-12-11";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'DEC-HEALTH-BOARD-SIMULATORS-2026-12-11';
 
     @EngineeringElement {
         sourceId = "DEC-HEALTH-EA-2026-12-09";
@@ -2394,10 +2526,28 @@ package 'engineering-model-go' {
     attribute 'DEC-HEALTH-EA-2026-12-09';
 
     @EngineeringElement {
+        sourceId = "DEC-HEALTH-EA-BOARD-SIMULATORS-2026-12-14";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'DEC-HEALTH-EA-BOARD-SIMULATORS-2026-12-14';
+
+    @EngineeringElement {
         sourceId = "DEC-HEALTH-EA-FIELDS-2026-12-10";
         conceptKind = "engineering_extension";
     }
     attribute 'DEC-HEALTH-EA-FIELDS-2026-12-10';
+
+    @EngineeringElement {
+        sourceId = "DEC-HEALTH-ELECTRONICS-2026-12-11";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'DEC-HEALTH-ELECTRONICS-2026-12-11';
+
+    @EngineeringElement {
+        sourceId = "DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11';
 
     @EngineeringElement {
         sourceId = "DEC-HEALTH-HUMAN-REVIEW-2026-11-27";
@@ -2581,6 +2731,15 @@ package 'engineering-model-go' {
     item def 'DO-KANI-RUN-RECORD' {
         attribute 'schemaRef' : 'String' = "internal/kani/results.go";
         attribute 'classification' : 'String' = "exchange-artifact";
+    }
+
+    @EngineeringElement {
+        sourceId = "DO-KICAD-DESIGN";
+        conceptKind = "item_definition";
+    }
+    item def 'DO-KICAD-DESIGN' {
+        attribute 'schemaRef' : 'String' = "internal/kicad/schematic.go";
+        attribute 'classification' : 'String' = "design-source";
     }
 
     @EngineeringElement {
@@ -2809,10 +2968,46 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
+        sourceId = "EVIDENCE-0469A949AB69E63C";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-0469A949AB69E63C';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-05878CBCA734926F";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-05878CBCA734926F';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-0652B8DCFBD92CF2";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-0652B8DCFBD92CF2';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-0BC2F5B70279E082";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-0BC2F5B70279E082';
+
+    @EngineeringElement {
         sourceId = "EVIDENCE-139EC30ED19D5D0E";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-139EC30ED19D5D0E';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-17D343CA44AF427E";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-17D343CA44AF427E';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-1A1BCB39162F29C9";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-1A1BCB39162F29C9';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-1F759AEA9CF11C3A";
@@ -2821,28 +3016,34 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-1F759AEA9CF11C3A';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-34FC0BE7ECC321B3";
+        sourceId = "EVIDENCE-284E0CF1ECA34386";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-34FC0BE7ECC321B3';
+    attribute 'EVIDENCE-284E0CF1ECA34386';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-447C9F25879C65D0";
+        sourceId = "EVIDENCE-35E14AFEA404A519";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-447C9F25879C65D0';
+    attribute 'EVIDENCE-35E14AFEA404A519';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-4824728E966855C5";
+        sourceId = "EVIDENCE-45D5DF09A3ACDE2D";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-4824728E966855C5';
+    attribute 'EVIDENCE-45D5DF09A3ACDE2D';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-4E47A96BB767E27B";
+        sourceId = "EVIDENCE-4BC0CA65096A43BE";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-4E47A96BB767E27B';
+    attribute 'EVIDENCE-4BC0CA65096A43BE';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-5028319CEC325229";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-5028319CEC325229';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-50D15D4C9AB1DB2D";
@@ -2851,10 +3052,10 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-50D15D4C9AB1DB2D';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-55BB6E7A21558DCD";
+        sourceId = "EVIDENCE-50E56F7EBD5584DE";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-55BB6E7A21558DCD';
+    attribute 'EVIDENCE-50E56F7EBD5584DE';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-5737A7EFE782046F";
@@ -2863,16 +3064,10 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-5737A7EFE782046F';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-5CE0D00E985D3202";
+        sourceId = "EVIDENCE-5B24EBE43267766E";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-5CE0D00E985D3202';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-64FF98A61F044E06";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-64FF98A61F044E06';
+    attribute 'EVIDENCE-5B24EBE43267766E';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-6928AC0C3411FE08";
@@ -2881,10 +3076,10 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-6928AC0C3411FE08';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-694B1385D3E7FE23";
+        sourceId = "EVIDENCE-736EEE7AA476C443";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-694B1385D3E7FE23';
+    attribute 'EVIDENCE-736EEE7AA476C443';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-73A27A3950E0B1C9";
@@ -2893,46 +3088,22 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-73A27A3950E0B1C9';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-78FF9CD6F34CCD9E";
+        sourceId = "EVIDENCE-7B351E7D82C2AA22";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-78FF9CD6F34CCD9E';
+    attribute 'EVIDENCE-7B351E7D82C2AA22';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-7B482D7C275A9D79";
+        sourceId = "EVIDENCE-8BB3EFF8BF7142B1";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-7B482D7C275A9D79';
+    attribute 'EVIDENCE-8BB3EFF8BF7142B1';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-7D8025853376C24E";
+        sourceId = "EVIDENCE-93C6F2470CC36773";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-7D8025853376C24E';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-89B612B67AD665D4";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-89B612B67AD665D4';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-8F2603B2C6F701E1";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-8F2603B2C6F701E1';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-903B634FC6449D23";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-903B634FC6449D23';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-909C1CA5E7B03DA1";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-909C1CA5E7B03DA1';
+    attribute 'EVIDENCE-93C6F2470CC36773';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-95186CA263D4A74D";
@@ -2941,40 +3112,58 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-95186CA263D4A74D';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-99D519988850C07D";
+        sourceId = "EVIDENCE-9B6F765F2FB4F606";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-99D519988850C07D';
+    attribute 'EVIDENCE-9B6F765F2FB4F606';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-9EC14FFA5DB2AF34";
+        sourceId = "EVIDENCE-A43EF1B72619C0BF";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-9EC14FFA5DB2AF34';
+    attribute 'EVIDENCE-A43EF1B72619C0BF';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-A23D74934E6C7938";
+        sourceId = "EVIDENCE-A449BC1B0D71E6FD";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-A23D74934E6C7938';
+    attribute 'EVIDENCE-A449BC1B0D71E6FD';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-AF21EFDC1F4CAC1B";
+        sourceId = "EVIDENCE-A71E341DFDC33E04";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-AF21EFDC1F4CAC1B';
+    attribute 'EVIDENCE-A71E341DFDC33E04';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-B22C26CB33B3B7A6";
+        sourceId = "EVIDENCE-A9B052D80DFF6265";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-B22C26CB33B3B7A6';
+    attribute 'EVIDENCE-A9B052D80DFF6265';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-BDA05E4A41CE5987";
+        sourceId = "EVIDENCE-ABCDDD98BBE954D5";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-BDA05E4A41CE5987';
+    attribute 'EVIDENCE-ABCDDD98BBE954D5';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-B3183E47A7F54192";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-B3183E47A7F54192';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-B50AB40C4F66DB92";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-B50AB40C4F66DB92';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-C1C21937EDFCD81C";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-C1C21937EDFCD81C';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-D1A0C0EF613B1206";
@@ -2983,10 +3172,10 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-D1A0C0EF613B1206';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-D27B6C7B5CE4451D";
+        sourceId = "EVIDENCE-D463F454D822F456";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-D27B6C7B5CE4451D';
+    attribute 'EVIDENCE-D463F454D822F456';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-D5906DEC190EAB1E";
@@ -2995,10 +3184,22 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-D5906DEC190EAB1E';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-E16383C73E8E6C0D";
+        sourceId = "EVIDENCE-D5AB912475B478A8";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-E16383C73E8E6C0D';
+    attribute 'EVIDENCE-D5AB912475B478A8';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-DE0CDCA7DB28C413";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-DE0CDCA7DB28C413';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-E136A9162723805F";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-E136A9162723805F';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-E4E9DF285AEBDD56";
@@ -3013,22 +3214,16 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-EF5710F27BBD8EC7';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-F4BC770AC67C0663";
+        sourceId = "EVIDENCE-EFA7EB9AE82352DF";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-F4BC770AC67C0663';
+    attribute 'EVIDENCE-EFA7EB9AE82352DF';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-FEACEF702B8F0028";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-FEACEF702B8F0028';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-FEB0ECD70499E583";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-FEB0ECD70499E583';
 
     @EngineeringElement {
         sourceId = "EVT-ARTIFACT-GENERATED";
@@ -3047,6 +3242,18 @@ package 'engineering-model-go' {
         conceptKind = "event_definition";
     }
     event occurrence 'EVT-DEPENDENCY-BUMP-REQUESTED' : EngineeringEvent;
+
+    @EngineeringElement {
+        sourceId = "EVT-ELECTRONICS-CHECK-REQUESTED";
+        conceptKind = "event_definition";
+    }
+    event occurrence 'EVT-ELECTRONICS-CHECK-REQUESTED' : EngineeringEvent;
+
+    @EngineeringElement {
+        sourceId = "EVT-ELECTRONICS-OUTPUT-REQUESTED";
+        conceptKind = "event_definition";
+    }
+    event occurrence 'EVT-ELECTRONICS-OUTPUT-REQUESTED' : EngineeringEvent;
 
     @EngineeringElement {
         sourceId = "EVT-EXAMPLE-VALIDATION-REQUESTED";
@@ -3341,6 +3548,25 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
+        sourceId = "FLOW-ELECTRONICS-CHECK";
+        conceptKind = "action_definition";
+    }
+    action def 'FLOW-ELECTRONICS-CHECK' {
+        inout item 'item_DO_ARCHITECTURE_MODEL' : 'DO-ARCHITECTURE-MODEL';
+        inout item 'item_DO_KICAD_DESIGN' : 'DO-KICAD-DESIGN';
+        inout item 'item_DO_MODEL_DIAGNOSTICS' : 'DO-MODEL-DIAGNOSTICS';
+    }
+
+    @EngineeringElement {
+        sourceId = "FLOW-ELECTRONICS-OUTPUTS";
+        conceptKind = "action_definition";
+    }
+    action def 'FLOW-ELECTRONICS-OUTPUTS' {
+        inout item 'item_DO_ARCHITECTURE_MODEL' : 'DO-ARCHITECTURE-MODEL';
+        inout item 'item_DO_KICAD_DESIGN' : 'DO-KICAD-DESIGN';
+    }
+
+    @EngineeringElement {
         sourceId = "FLOW-ENGINE-INTEGRATIONS";
         conceptKind = "action_definition";
     }
@@ -3531,6 +3757,12 @@ package 'engineering-model-go' {
     part 'FU-CODEMAP-INFERENCE' : EngineeringPart;
 
     @EngineeringElement {
+        sourceId = "FU-ELECTRONICS-CHECKS";
+        conceptKind = "part_usage";
+    }
+    part 'FU-ELECTRONICS-CHECKS' : EngineeringPart;
+
+    @EngineeringElement {
         sourceId = "FU-GEMARA-EXPORTER";
         conceptKind = "part_usage";
     }
@@ -3708,6 +3940,18 @@ package 'engineering-model-go' {
         attribute 'protocol' : 'String' = "cli";
         attribute 'endpoint' : 'String' = "cmd/engkani";
         attribute 'schemaRef' : 'String' = "internal/kani/results.go";
+    }
+
+    @EngineeringElement {
+        sourceId = "IF-CLI-ENGKICAD";
+        conceptKind = "interface_definition";
+    }
+    interface def 'IF-CLI-ENGKICAD' {
+        end port 'source' : EngineeringPort;
+        end port 'target' : EngineeringPort;
+        attribute 'protocol' : 'String' = "cli";
+        attribute 'endpoint' : 'String' = "cmd/engkicad";
+        attribute 'schemaRef' : 'String' = "internal/model/schema/electronics.cue";
     }
 
     @EngineeringElement {
@@ -4206,6 +4450,18 @@ package 'engineering-model-go' {
     attribute 'POAM-HUMAN-REVIEW-2026-12-08';
 
     @EngineeringElement {
+        sourceId = "POAM-HUMAN-REVIEW-AI-DECIDES-2026-12-11";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'POAM-HUMAN-REVIEW-AI-DECIDES-2026-12-11';
+
+    @EngineeringElement {
+        sourceId = "POAM-HUMAN-REVIEW-BOARD-SIMULATORS-2026-12-11";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'POAM-HUMAN-REVIEW-BOARD-SIMULATORS-2026-12-11';
+
+    @EngineeringElement {
         sourceId = "POAM-HUMAN-REVIEW-EA-2026-12-09";
         conceptKind = "engineering_extension";
     }
@@ -4216,6 +4472,18 @@ package 'engineering-model-go' {
         conceptKind = "engineering_extension";
     }
     attribute 'POAM-HUMAN-REVIEW-EA-FIELDS-2026-12-10';
+
+    @EngineeringElement {
+        sourceId = "POAM-HUMAN-REVIEW-ELECTRONICS-2026-12-11";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'POAM-HUMAN-REVIEW-ELECTRONICS-2026-12-11';
+
+    @EngineeringElement {
+        sourceId = "POAM-HUMAN-REVIEW-ELECTRONICS-DESIGN-2026-12-11";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'POAM-HUMAN-REVIEW-ELECTRONICS-DESIGN-2026-12-11';
 
     @EngineeringElement {
         sourceId = "POAM-HUMAN-REVIEW-STRATEGY-2026-12-08";
@@ -4802,7 +5070,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-047' {
         attribute 'text' : 'String' = "Where system composition is enabled, when generation run is requested, the engineering model go shall resolve each exact CUE module version from the OCI registry configured by CUE_REGISTRY.";
-        attribute 'notes' : 'String' = "Dependencies are declared only in engmod.yml with an alias, major-qualified module path, exact semantic version, and selected publications. The resolved module contains engmod.yml, its domain documents, and cue.mod/module.cue.";
+        attribute 'notes' : 'String' = "Dependencies are declared only in engmod.yml with an alias, major-qualified module path, exact semantic version, and selected publications. The resolved module contains engmod.yml, its domain documents, and cue.mod/module.cue. An unset or blank CUE_REGISTRY resolves as none, and a CUE_REGISTRY of prefix routes only gets none as its default registry, so the engine does not fall back to CUE's public default registry (registry.cue.works) for a module no route names; a file: or inline: CUE_REGISTRY configuration is used as written, and CUE gives one without a defaultRegistry its public registry as the default, so it names its defaultRegistry itself (none for no registry). With no registry for a module, a dependency that must be fetched (not replaced by a workspace checkout and not reused from the module cache) fails with composition.module_fetch_failed; with CUE_REGISTRY unset or blank its message says that CUE_REGISTRY is not set and how to set it, and a person opts in by setting CUE_REGISTRY. The engws publication check resolves with the same default (REQ-EMG-068).";
     }
 
     @EngineeringElement {
@@ -4955,7 +5223,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-064' {
         attribute 'text' : 'String' = "Where system composition is enabled, when generation run is requested, the engineering model go shall write or check the composition lock according to the lock mode.";
-        attribute 'notes' : 'String' = "While workspace replacements are active the committed engmod.lock.yml is never modified and the resolved lock goes to engmod.lock.local.yml. With ENGMOD_LOCK=check (or --lock=check) the resolved lock is compared with engmod.lock.yml and composition.lock_missing, composition.lock_invalid or composition.lock_mismatch (missing, extra or version-changed dependency, changed content digest after a moved tag) is reported and nothing is written. Exception: while workspace replacements are active the committed lock is not compared (it pins published content, the replacements are local) and the warning composition.lock_check_skipped says that it is checked only with ENGMOD_WORK=off. Otherwise engmod.lock.yml is written as before. A cached registry module is reused offline, except that ENGMOD_MODULE_CACHE=refresh and lock regeneration (write mode with the workspace off) re-fetch every dependency, ENGMOD_MODULE_CACHE=reuse (ResolutionOptions.ModuleCache) reuses the cache offline in every lock mode, and otherwise lock check mode compares each cached module's recorded manifest digest with the registry (one lookup per dependency, cache reused when offline) and re-fetches a moved tag, so a warm cache never masks it. Diagnostics located in a fetched dependency name it as module@version:path instead of the cache directory.";
+        attribute 'notes' : 'String' = "While workspace replacements are active the committed engmod.lock.yml is never modified and the resolved lock goes to engmod.lock.local.yml. With ENGMOD_LOCK=check (or --lock=check) the resolved lock is compared with engmod.lock.yml and composition.lock_missing, composition.lock_invalid or composition.lock_mismatch (missing, extra or version-changed dependency, changed content digest after a moved tag) is reported and nothing is written. Exception: while workspace replacements are active the committed lock is not compared (it pins published content, the replacements are local) and the warning composition.lock_check_skipped says that it is checked only with ENGMOD_WORK=off. Otherwise engmod.lock.yml is written as before. A cached registry module is reused offline, except that ENGMOD_MODULE_CACHE=refresh and lock regeneration (write mode with the workspace off) re-fetch every dependency, ENGMOD_MODULE_CACHE=reuse (ResolutionOptions.ModuleCache) reuses the cache offline in every lock mode, and otherwise lock check mode compares each cached module's recorded manifest digest with the registry (one lookup per dependency, cache reused when offline) and re-fetches a moved tag, so a warm cache never masks it while CUE_REGISTRY names a registry. With CUE_REGISTRY unset or blank (none, REQ-EMG-047), lock check mode reuses the cache without the digest comparison, and refresh mode and lock regeneration fail with composition.module_fetch_failed. Diagnostics located in a fetched dependency name it as module@version:path instead of the cache directory.";
     }
 
     @EngineeringElement {
@@ -5045,7 +5313,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-080' {
         attribute 'text' : 'String' = "When workspace staging is requested, the engineering model go shall publish every workspace checkout into the local staging area in dependency order.";
-        attribute 'notes' : 'String' = "engws stage [--version-from manifest|tag] [--serve] [--addr] writes only under <root>/.engmod/staging, never inside a checkout. registry/<module path>/ holds each CUE module as an OCI image layout with the content cue mod publish would push (source kind git: the committed files from git ls-files with VCS metadata; kind self: the directory). goproxy/ is a GOPROXY file tree (<module>/@v/<version>.info, .mod, .zip and list) for each checkout with go.mod at its top, zipped from committed files. The version is module.version from engmod.yml; with --version-from tag HEAD must be at tag v<module.version>. A checkout cue mod publish would refuse (dirty tree, no source field, module path mismatch) is reported, and then nothing is staged. A consumer pinning a family module at another version than the staged one is warned about. CUE has no file registry, so --serve loads the layouts into an in-memory read-only OCI registry on a loopback address only and serves it in the foreground until interrupted. stage prints the gate environment: CUE_REGISTRY routes for the staged modules merged with the current CUE_REGISTRY (with --serve), GOPROXY=file://<staging>/goproxy,off, GONOPROXY=none, GONOSUMDB with the staged Go modules plus the current GONOSUMDB or GOPRIVATE, GOWORK=off and ENGMOD_WORK=off; no -mod flag.";
+        attribute 'notes' : 'String' = "engws stage [--version-from manifest|tag] [--serve] [--addr] writes only under <root>/.engmod/staging, never inside a checkout. registry/<module path>/ holds each CUE module as an OCI image layout with the content cue mod publish would push (source kind git: the committed files from git ls-files with VCS metadata; kind self: the directory). goproxy/ is a GOPROXY file tree (<module>/@v/<version>.info, .mod, .zip and list) for each checkout with go.mod at its top, zipped from committed files. The version is module.version from engmod.yml; with --version-from tag HEAD must be at tag v<module.version>. A checkout cue mod publish would refuse (dirty tree, no source field, module path mismatch) is reported, and then nothing is staged. A consumer pinning a family module at another version than the staged one is warned about. CUE has no file registry, so --serve loads the layouts into an in-memory read-only OCI registry on a loopback address only and serves it in the foreground until interrupted. stage prints the gate environment: CUE_REGISTRY routes for the staged modules merged with the current CUE_REGISTRY, ending in none when the current CUE_REGISTRY names no default registry so an unstaged module is never fetched from CUE's public registry (with --serve), GOPROXY=file://<staging>/goproxy,off, GONOPROXY=none, GONOSUMDB with the staged Go modules plus the current GONOSUMDB or GOPRIVATE, GOWORK=off and ENGMOD_WORK=off; no -mod flag.";
     }
 
     @EngineeringElement {
@@ -6350,7 +6618,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-230' {
         attribute 'text' : 'String' = "The engineering model go shall accept an acceptance record with actor, date, statement, decision reference, role, revision and independence on every decision, risk and threat scenario.";
-        attribute 'notes' : 'String' = "ADR-EMG-230. One record type, model.AcceptanceRecord (CUE #AcceptanceRecord in common.cue), is the acceptedBy of a decision (new), a risk and a threat scenario. actor is the person who accepted: an ACT-* actor of the model, an @login or a name, never an AI model or agent (REQ-EMG-233). role is the RAPID or life-cycle role the acceptance was given in (free text, for example decide or owner) and revision the full git commit or tree SHA it applies to; both are optional, revision is required by REQ-EMG-234. independence is required (REQ-EMG-231, REQ-EMG-238) and is author or other-person (REQ-EMG-239). The authoring contract lists decision acceptedBy as an object of acceptanceRecord, risk acceptsFindings as list<string>, the role, revision and independence fields and the enum acceptanceRecord.independence. MCP model.entity (REQ-EMG-235) and the AsciiDoc documents (REQ-EMG-236) show the record. The owner approved approval records tied to a revision (owner decision, 2026-11-27).";
+        attribute 'notes' : 'String' = "ADR-EMG-230. One record type, model.AcceptanceRecord (CUE #AcceptanceRecord in common.cue), is the acceptedBy of a decision (new), a risk and a threat scenario. actor is the person who accepted: an ACT-* actor of the model, an @login or a name, never an AI model or agent (REQ-EMG-233), except the acceptance of a decision by an AI agent that the AI decides option allows (REQ-EMG-301, REQ-EMG-303). role is the RAPID or life-cycle role the acceptance was given in (free text, for example decide or owner) and revision the full git commit or tree SHA it applies to; both are optional, revision is required by REQ-EMG-234. independence is required (REQ-EMG-231, REQ-EMG-238) and is author or other-person (REQ-EMG-239), or same-model or other-model in the acceptance of a decision by an AI agent under the AI decides option (REQ-EMG-301). The authoring contract lists decision acceptedBy as an object of acceptanceRecord, risk acceptsFindings as list<string>, the role, revision and independence fields and the enum acceptanceRecord.independence. MCP model.entity (REQ-EMG-235) and the AsciiDoc documents (REQ-EMG-236) show the record. The owner approved approval records tied to a revision (owner decision, 2026-11-27).";
     }
 
     @EngineeringElement {
@@ -6359,7 +6627,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-231' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each acceptance record without a valid independence or with a revision that is no full git object name.";
-        attribute 'notes' : 'String' = "ADR-EMG-230, ADR-EMG-238. independence says how far the accepting person is from the author of what they accept: author (the accepting person wrote it) or other-person (a person other than its author accepts it). same-model and other-model, the review values of an approval line, describe a check by an AI model and are no acceptance (REQ-EMG-239). It is required: a record without it is incomplete, so an accepted risk or threat scenario is acceptance.independence_missing (REQ-EMG-238, in rollout) and an accepted DEC-TIER-* or DEC-INFO-CLASS decision decision.acceptance_unrecorded (REQ-EMG-232). Another value, and a revision that is not 40 or 64 lowercase hexadecimal digits (an abbreviated SHA can become ambiguous and a policy compares it exactly), is model.invalid_acceptance (error) at the field; AcceptanceRefs.Resolves is false for such a record, so the Gemara policy does not list the risk as accepted.";
+        attribute 'notes' : 'String' = "ADR-EMG-230, ADR-EMG-238. independence says how far the accepting person is from the author of what they accept: author (the accepting person wrote it) or other-person (a person other than its author accepts it). same-model and other-model, the review values of an approval line, describe a check by an AI model and are no acceptance (REQ-EMG-239), except in the acceptance of a decision by an AI agent under the AI decides option (REQ-EMG-301). It is required: a record without it is incomplete, so an accepted risk or threat scenario is acceptance.independence_missing (REQ-EMG-238, in rollout) and an accepted DEC-TIER-* or DEC-INFO-CLASS decision decision.acceptance_unrecorded (REQ-EMG-232). Another value, and a revision that is not 40 or 64 lowercase hexadecimal digits (an abbreviated SHA can become ambiguous and a policy compares it exactly), is model.invalid_acceptance (error) at the field; AcceptanceRefs.Resolves is false for such a record, so the Gemara policy does not list the risk as accepted.";
     }
 
     @EngineeringElement {
@@ -6376,8 +6644,8 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-233' {
-        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall reject each acceptance record whose actor is not a person.";
-        attribute 'notes' : 'String' = "ADR-EMG-230. acceptance.actor_not_person (error, rank-0 core code, never deferred) at acceptedBy.actor of a decision, a risk or a threat scenario when the actor is an AI model id (a word claude, opus, sonnet, haiku, gpt or gpt*, chatgpt, codex, copilot, gemini, llama, mistral, deepseek or grok, case-insensitive), a provider/model form (anthropic/claude-opus, openai/o3; an @org/team handle is not one), a bot account (*[bot]), a registered engineering-flow agent name or an ACT-* actor ID with the word AI, LLM, AGENT or BOT. An ACT-* actor of the model, an @login and a name pass (Ai Tanaka and Claudette Ng are people). An agent never accepts on the owner's behalf: a model id goes in a review, never in an acceptance. An actor in a form other than ACT-* is not looked up in the actors of the model.";
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall reject each acceptance record whose actor is not a person except as REQ-EMG-301 allows.";
+        attribute 'notes' : 'String' = "ADR-EMG-230. acceptance.actor_not_person (error, rank-0 core code, never deferred) at acceptedBy.actor of a decision, a risk or a threat scenario when the actor is an AI model id (a word claude, opus, sonnet, haiku, gpt or gpt*, chatgpt, codex, copilot, gemini, llama, mistral, deepseek or grok, case-insensitive), a provider/model form (anthropic/claude-opus, openai/o3; an @org/team handle is not one), a bot account (*[bot]), a registered engineering-flow agent name or an ACT-* actor ID with the word AI, LLM, AGENT or BOT. An ACT-* actor of the model, an @login and a name pass (Ai Tanaka and Claudette Ng are people). An agent never accepts on the owner's behalf: a model id goes in a review, never in an acceptance. An actor in a form other than ACT-* is not looked up in the actors of the model. The one exception is the AI decides option (ADR-EMG-301): the acceptance of a decision, never of a risk or a threat scenario, by an AI agent with role ai-decides counts while the option is on (REQ-EMG-301) and, with an explicit AI decides: no line in the tier decision, when dated on or before its acceptance (REQ-EMG-303); a project whose tier decision never had the line gets the error for every such acceptance. Narrowed on 2026-12-11 to name the exception; the narrowed text awaits the owner's approval.";
     }
 
     @EngineeringElement {
@@ -6430,8 +6698,8 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-239' {
-        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall reject each acceptance record whose independence is not the independence of a person.";
-        attribute 'notes' : 'String' = "ADR-EMG-238. An acceptance is a person's, so acceptedBy.independence is author (the accepting person wrote what they accept) or other-person (a person other than its author accepts it). same-model and other-model are values of a review line: they describe a check by an AI model and are model.invalid_acceptance at acceptedBy.independence, with a message that says so, at every tier (rank 0, model.invalid_*). The field is new in v0.13, so no released model writes it and the check needs no rollout. model.Independences and the authoring contract enum acceptanceRecord.independence are author and other-person.";
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall reject each acceptance record whose independence is not the independence of a person except as REQ-EMG-301 allows.";
+        attribute 'notes' : 'String' = "ADR-EMG-238. An acceptance is a person's, so acceptedBy.independence is author (the accepting person wrote what they accept) or other-person (a person other than its author accepts it). same-model and other-model are values of a review line: they describe a check by an AI model and are model.invalid_acceptance at acceptedBy.independence, with a message that says so, at every tier (rank 0, model.invalid_*). The field is new in v0.13, so no released model writes it and the check needs no rollout. model.Independences and the authoring contract enum acceptanceRecord.independence are author and other-person. The exception is the AI decides option (ADR-EMG-301): the acceptance of a decision by an AI agent that REQ-EMG-301 or REQ-EMG-303 counts takes same-model or other-model, and author or other-person there is model.invalid_acceptance (REQ-EMG-302). Narrowed on 2026-12-11 to name the exception; the narrowed text awaits the owner's approval.";
     }
 
     @EngineeringElement {
@@ -6439,8 +6707,8 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-240' {
-        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall reject each acceptance record whose actor is an actor of kind agent or system.";
-        attribute 'notes' : 'String' = "ADR-EMG-238, extends REQ-EMG-233. An architecture actor takes an optional kind: person (a person or a role people hold), agent (an AI model, agent or bot) or system (a pipeline, service or other automation). acceptance.actor_not_person is reported for an ACT-* actor of kind agent or system and for an ACT-* actor whose name names an agent or automation (AI Agent, CI Pipeline); a kind of person cannot clear an ID or a name that names an agent. ActorNotPerson also strips @ before the lookup of the engineering-flow agent names (@ef-implementer), names an @login or ACT-* ID with the word bot, agent, ai, llm, assistant, automation or pipeline (@ci-bot, @deploy-agent), the model and assistant names qwen, cursor, windsurf, aider and openhands, and the o-series ids o1 to o9; devin, kimi and assistant, which are also people's names or common words, name a model only in a compound written without spaces (devin-ai, kimi-k2), never as a name (Devin Miller) or a plain login (@devin). Homoglyphs are not normalised (no Unicode normalisation dependency); an impersonating spelling stays the reviewer's finding.";
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall reject each acceptance record whose actor is an actor of kind agent or system except as REQ-EMG-301 allows.";
+        attribute 'notes' : 'String' = "ADR-EMG-238, extends REQ-EMG-233. An architecture actor takes an optional kind: person (a person or a role people hold), agent (an AI model, agent or bot) or system (a pipeline, service or other automation). acceptance.actor_not_person is reported for an ACT-* actor of kind agent or system and for an ACT-* actor whose name names an agent or automation (AI Agent, CI Pipeline); a kind of person cannot clear an ID or a name that names an agent. ActorNotPerson also strips @ before the lookup of the engineering-flow agent names (@ef-implementer), names an @login or ACT-* ID with the word bot, agent, ai, llm, assistant, automation or pipeline (@ci-bot, @deploy-agent), the model and assistant names qwen, cursor, windsurf, aider and openhands, and the o-series ids o1 to o9; devin, kimi and assistant, which are also people's names or common words, name a model only in a compound written without spaces (devin-ai, kimi-k2), never as a name (Devin Miller) or a plain login (@devin). Homoglyphs are not normalised (no Unicode normalisation dependency); an impersonating spelling stays the reviewer's finding. The exception is the AI decides option (ADR-EMG-301): the acceptance of a decision by an actor of kind agent counts as REQ-EMG-301 and REQ-EMG-303 allow; an actor of kind system and a bot account never count. Narrowed on 2026-12-11 to name the exception; the narrowed text awaits the owner's approval.";
     }
 
     @EngineeringElement {
@@ -6764,7 +7032,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-276' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each requirement whose kind fields break a requirement kind rule.";
-        attribute 'notes' : 'String' = "ADR-EMG-275. requirement.kind_unknown (a kind none of the five), requirement.deadline_missing (bounded-response without deadline), requirement.deadline_invalid (a bound that is not positive, a unit that is not a catalog term, a clock that is not an Integer variable of a local machine), requirement.order_unresolved (until or after names no catalog or behavior event), requirement.foreach_unresolved (forEach names no catalog term), requirement.relational_evidence_missing (relational without evidence) and requirement.kind_mismatch_hint (no kind, and the text says always, never, shall not, eventually or within; an explicit kind, reaction included, answers it; retired and rejected requirements are not asked). Each is a warning of validate.Bundle with the tier row WWWEE (the hint WWWWW); the rules were in rollout at warn in v0.16 and are at enforce-new since v0.17, so a finding is an error at product and operational unless a located POA&M defers entry defers it. Imported alias::REQ-* requirements and alias::ID references are not asked.";
+        attribute 'notes' : 'String' = "ADR-EMG-275. requirement.kind_unknown (a kind none of the five), requirement.deadline_missing (bounded-response without deadline), requirement.deadline_invalid (a bound that is not positive, a unit that is not a catalog term, a clock that is not an Integer variable of a local machine), requirement.order_unresolved (until or after names no catalog or behavior event), requirement.foreach_unresolved (forEach names no catalog term), requirement.relational_evidence_missing (relational without evidence) and requirement.kind_mismatch_hint (no kind, and the text says always, never, shall not, eventually or within; an explicit kind, reaction included, answers it; retired and rejected requirements are not asked). Each is a warning of validate.Bundle with the tier row WWWEE (the hint WWWWW); the rules were in rollout at warn in v0.16 and at enforce-new in v0.17 and are enforced since v0.18, so a finding is an error at product and operational unless a located POA&M defers entry defers it, as for every tier-keyed code. Imported alias::REQ-* requirements and alias::ID references are not asked.";
     }
 
     @EngineeringElement {
@@ -6899,7 +7167,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-296' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each stable ID whose prefix the prefix registry gives to another document or reserves.";
-        attribute 'notes' : 'String' = "ADR-EMG-293. The prefix registry (model.StrategyPrefixes, the authoring contract stableIdentifiers.registry) gives each strategy record kind its prefix and the documents that may define it, and reserves NSET-, MIS-, CRD-, CMP-, CMO-, TEC-, OPP-, THEME-, PRIN-, POL-, INT- and WS- for planned records. The prefixes of other documents (PH-, ROLE-, ASM-) are not taken: strategy phases are CPH-, assessments ASMT-. model.prefix_reserved can fire on an existing model, so it enters the rollout table at warn (v0.17).";
+        attribute 'notes' : 'String' = "ADR-EMG-293. The prefix registry (model.StrategyPrefixes, the authoring contract stableIdentifiers.registry) gives each strategy record kind its prefix and the documents that may define it, and reserves NSET-, MIS-, CRD-, CMP-, CMO-, TEC-, OPP-, THEME-, INT- and WS- for planned records (PRIN- and POL- went to the governance document, ADR-EMG-294). The prefixes of other documents (PH-, ROLE-, ASM-) are not taken: strategy phases are CPH-, assessments ASMT-. model.prefix_reserved can fire on an existing model, so it entered the rollout table at warn (v0.17); v0.18 promoted it to enforce-new (it is neither core nor non-deferrable), and v0.19 enforces it: a finding is an error at every tier, which no POA&M defers entry defers.";
     }
 
     @EngineeringElement {
@@ -6943,8 +7211,8 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-301' {
-        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall load each record of the enterprise or governance documents with its kind, prefix and source identity.";
-        attribute 'notes' : 'String' = "ADR-EMG-294. documents.enterprise holds capabilityMaps (BCM-), businessCapabilities (BCAP-, a level 1 to 6, a map, a parent and an operating model), valueStreams (VS-, with stages STAGE that are parts VS-X/STAGE), dataDomains (DD-), orgUnits (ORG-) and applications (APP-, with the business capabilities they support and a fit); documents.governance holds obligations (OBL-), principles (PRIN-), policies (POL-, with clauses that are parts POL-X/1), guardrails (GR-) and decisionLevels (DRL-). Every record has #RecordCore, which gains extRef (the identity of the record in its source system, system:kind:ref) and xrefs (opaque references to other environments). #Standard gains origin, owner, status and standardisation; #Decision gains authority (level and decider); #DataObject gains domain. PRIN- and POL- leave the reserved prefixes of the registry for the governance document.";
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall accept the acceptance of a decision by an AI agent and report it for audit while the accepted tier decision turns the AI decides option on with a risk accepted by a person.";
+        attribute 'notes' : 'String' = "ADR-EMG-301. The accepted tier decision that lifecycle.tierDecision names turns the option on with the lines AI decides: yes and AI decides risk: RISK-<ID>, when that risk of the model is recorded accepted (status accepted or response accept) and AcceptanceRefs.Resolves holds (a complete acceptedBy of a person, its owner when it has one). An AI agent (AcceptanceRefs.IsAIActor: an AI model id, a provider/model id, an engineering-flow agent, an ACT-* actor of kind agent or whose ID or name has the word ai, llm, agent or assistant; not a bot account or an actor of kind system) may then accept a decision with acceptedBy role ai-decides and independence same-model or other-model: no acceptance.actor_not_person, no model.invalid_acceptance at the review independence, and acceptance.ai_decided (warning) at its acceptedBy.actor naming the decision, the agent, the date and the risk, the list a person audits. AcceptanceRefs.Resolves stays person-only, so a decisionRef to such a decision resolves no risk acceptance. Without the risk so accepted the option is off and the message of acceptance.actor_not_person says why. The rule fires only on a record with role ai-decides, which no released model writes, so it needs no rollout (optInCodes).";
     }
 
     @EngineeringElement {
@@ -6952,8 +7220,8 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-302' {
-        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each reference of an enterprise, governance or decision record that names no record of the prefix its field takes.";
-        attribute 'notes' : 'String' = "ADR-EMG-294. The enterprise and governance records join the strategy index (NewStrategyIndex) and its strategy.* reference checks, with the fields that name a record from the other documents: the authority of a decision, the owner of a standard and the domain of a data object. An owner names a ROLE-, ORG-, TEAM-, ACT- or STK- record; a part reference names VS-X/STAGE or POL-X/1. A system model without record documents is checked when one of these fields is set. The shared codes stay strategy.reference_unknown, strategy.duplicate_id and strategy.dependency_undeclared.";
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall reject the acceptance by an AI agent of each risk, threat scenario, tier decision, information class decision and decision that sets the AI decides option, also while the option is on.";
+        attribute 'notes' : 'String' = "ADR-EMG-301. aiExcluded: a DEC-TIER-*, DEC-INFO-CLASS or DEC-INFO-CLASS-* decision (whatever its status) and a decision whose text has an AI decides: or AI decides risk: line; risks and threat scenarios keep the person rules unchanged. Each is acceptance.actor_not_person (error, rank 0) whose message says the record always needs a person, even with AI decides on. An AI acceptance of another decision without role ai-decides is acceptance.actor_not_person too (the role tells a record made under the option from one that was not), and one with a person's independence (author, other-person) is model.invalid_acceptance. A bot account and an actor of kind system are no AI agent: the person rules apply to them.";
     }
 
     @EngineeringElement {
@@ -6961,8 +7229,8 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-303' {
-        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall accept a module of kind library that holds reference data without requirement switches.";
-        attribute 'notes' : 'String' = "ADR-EMG-294. module.kind library requires only the catalog and decisions documents, has no requirement switches and no system documents, and imports every dependency it declares, like the kinds process and strategy.";
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each acceptance by an AI agent dated on or before the acceptance of a tier decision with an explicit AI decides: no line.";
+        attribute 'notes' : 'String' = "ADR-EMG-301. The grace applies only with an explicit AI decides: no line in the accepted tier decision that lifecycle.tierDecision names: an AI-decided acceptance (role ai-decides) dated on or before the acceptedBy.date of that tier decision stays valid and is acceptance.ai_decided_while_off (warning), so a person reviews it and records their own acceptance; one dated after that date, or without a calendar date, is acceptance.actor_not_person (the message says AI decides is off). A project whose tier decision never had the line gets the error: every acceptance by an AI agent is acceptance.actor_not_person, whatever its date (REQ-EMG-233). The engine cannot read when the option was on from the model; the acceptance date of the tier decision is the bound the person sets when turning it off, and git history is the evidence of the dates.";
     }
 
     @EngineeringElement {
@@ -6970,53 +7238,8 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-304' {
-        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each enterprise or governance record that needs an owner without one of its own or of a parent.";
-        attribute 'notes' : 'String' = "ADR-EMG-295. ownership.owner_missing: a business capability of level 1 or 2, a value stream, an application, an obligation, a principle, a policy, a guardrail or a standard of origin organisation has no owner; a business capability below level 2 inherits the owner of its parent and is missing only when no parent up the chain has one (a parent of a dependency is judged in its own model). ownership.owner_unresolved: an owner written as text instead of an ID. Tier row WWEEE; in rollout at warn since v0.18.";
-    }
-
-    @EngineeringElement {
-        sourceId = "REQ-EMG-305";
-        conceptKind = "requirement_definition";
-    }
-    requirement def 'REQ-EMG-305' {
-        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each trace link to a business capability that states no fit.";
-        attribute 'notes' : 'String' = "ADR-EMG-296. capability.fit_missing: a trace link whose to is a BCAP- record, local or alias::BCAP-, has no fit (direct or partial). A link to any other kind needs none; an objective target needs a fit by the schema; a capability an application supports may say a fit but needs none, because an application portfolio maps thousands of applications without one. Tier row WWEEE; in rollout at warn since v0.18.";
-    }
-
-    @EngineeringElement {
-        sourceId = "REQ-EMG-306";
-        conceptKind = "requirement_definition";
-    }
-    requirement def 'REQ-EMG-306' {
-        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall resolve each reference to an enterprise or governance record of a dependency against the publications of the dependency.";
-        attribute 'notes' : 'String' = "ADR-EMG-294. Publications gain the enterprise and governance facets; a part of a record (alias::VS-X/STAGE) is visible when its record is published. The composition resolves alias::ID of a dependency without a subsystem for the kinds process, strategy and library, so a module links to the records of a library it depends on and the library never names it.";
-    }
-
-    @EngineeringElement {
-        sourceId = "REQ-EMG-307";
-        conceptKind = "requirement_definition";
-    }
-    requirement def 'REQ-EMG-307' {
-        attribute 'text' : 'String' = "When mcp tool call is received, the engineering model go shall return each enterprise or governance record as an entity of its kind for its ID or its source reference.";
-        attribute 'notes' : 'String' = "ADR-EMG-294. BuildEntityIndex reads the enterprise and governance documents with their own kinds, keeps stages and clauses as fields and adds the references as edges. graph.search matches the extRef of a record (system:kind:ref) and returns it on the node. model.entity does not resolve an extRef, since its entityId takes an ID (deferred).";
-    }
-
-    @EngineeringElement {
-        sourceId = "REQ-EMG-308";
-        conceptKind = "requirement_definition";
-    }
-    requirement def 'REQ-EMG-308' {
-        attribute 'text' : 'String' = "When go api call is received, the engineering model go shall provide the enterprise architecture record types with their checks through the Go API.";
-        attribute 'notes' : 'String' = "ADR-EMG-294. enterprise_api.go aliases the types of the enterprise and governance documents, ExtRef, XRef and DecisionAuthority at the root, with ModuleKindLibrary, HasRecordDocuments, OwnerPrefixes, EnterpriseDiagnostics and EnterpriseRemedy.";
-    }
-
-    @EngineeringElement {
-        sourceId = "REQ-EMG-309";
-        conceptKind = "requirement_definition";
-    }
-    requirement def 'REQ-EMG-309' {
-        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall warn about each superseded decision that names no successor or whose successor does not name it back.";
-        attribute 'notes' : 'String' = "ADR-EMG-298. #Decision gains supersedes (a list of decisions) and supersededBy (one decision). decision.superseded_by_missing: a decision with status superseded has no supersededBy. decision.supersede_unlinked: the supersededBy names no local decision, or that decision does not list it in supersedes; a successor of a dependency (alias::) is judged in its own model. Tier row WWWEE; in rollout at warn since v0.18. The decisions of this repository record the chain of ADR-EMG-030.";
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each requirement that an AI agent approved under the AI decides option.";
+        attribute 'notes' : 'String' = "ADR-EMG-301. A requirement has no approval record, only its status; the smallest sound record of an AI approval is a notes line AI approved: <agent> <YYYY-MM-DD>, which an agent writes when it sets status approved under the option. With lifecycle the line is acceptance.ai_decided (warning) at requirements[i].notes while the option is on, acceptance.ai_decided_while_off (warning) once an explicit AI decides: no line turned it off (REQ-EMG-303) for an approval dated on or before the acceptance of the tier decision, and otherwise the approval does not count: a requirement with a status past proposed is lifecycle.requirement_unapproved (tier keyed, an error from product) at its status. A requirement without the line is not listed.";
     }
 
     @EngineeringElement {
@@ -7024,8 +7247,8 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-310' {
-        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall resolve the links of strategy, process and decision records to the enterprise and governance records.";
-        attribute 'notes' : 'String' = "ADR-EMG-299. A strategy serves one record or a list (RefList); an option is about any records; a goal depends on capabilities (CAP-, BCAP-) and is realized by policies (POL-); a goal, objective or diagnosis may be motivated by an obligation (OBL-); an objective says its measure in words when no MEAS- exists; a process flow realizes value stages (VS-X/STAGE); a step uses capabilities, follows guardrails (GR-) and cites whole standards (STD-); a value stage takes one entry, exit and value statement or a list of them (RefList); decisions and process records carry an infoClass. An owner written as an ID is a checked reference on every record (#OwnerRef).";
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each field of the electronics document that names no record of the kind the field takes.";
+        attribute 'notes' : 'String' = "ADR-EMG-310. documents.electronics is an optional document (internal/model/schema/electronics.cue, #ElectronicsDocument) with boards (BRD-), blocks (BLK-), ports (PORT-), rails (RAIL-), net classes (NC-), layout constraints (CON-), parts (PART-) and verifications (VER-, shared with the control verifications), plus generate. The hardware interface gains speedHz and signals, the requirement gains kind parametric and quantity. Its IDs join model.duplicate_id and become appliesTo targets. electronics.reference_unknown is an error at every tier; the electronics rules are opt-in and need no rollout.";
     }
 
     @EngineeringElement {
@@ -7033,8 +7256,8 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-311' {
-        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each missing accountability field at the severity of the tier of the model.";
-        attribute 'notes' : 'String' = "ADR-EMG-299. The schema no longer requires a standard edition, a flow version or owner or an initiative owner; their absence is process.standard_edition_missing, process.flow_version_missing, process.flow_owner_missing and strategy.initiative_owner_missing. A decision with status draft is decision.draft, and its missing date, context, text or consequences decision.draft_incomplete, instead of the core errors model.invalid_decision_status and model.missing_decision_*. process.decider_missing gains a tier row. All have tier row WWEEE (a warning at poc and prototype, an error from mvp); the new codes are in rollout at warn since v0.18. A decision of another status without its text is still a core error.";
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each KiCad schematic or netlist file of a board that it cannot read within the file, sheet and nesting limits.";
+        attribute 'notes' : 'String' = "ADR-EMG-310. internal/kicad reads the .kicad_sch s-expressions (iteratively, at most 256 nested lists and 4 Mi nodes) and the kicadxml netlist (encoding/xml), each file a regular file inside the model folder, not a symlink and not behind a symlinked folder, at most 8 MiB, at most 512 sheet files and 32 levels, with sheet cycles refused. Connectivity comes from the netlist only: without one the net checks do not run (electronics.netlist_missing, a warning), and a netlist whose references are not the schematic's is electronics.netlist_stale.";
     }
 
     @EngineeringElement {
@@ -7042,8 +7265,8 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-312' {
-        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall load the classification, identity and handling fields of each value stream, value stage, data domain, application and obligation.";
-        attribute 'notes' : 'String' = "ADR-EMG-301 to ADR-EMG-304. A value stream gains category, group, valueProposition and stakeholders; a value stage extRef, refines and stakeholders; a data domain classes, home, scopes (class, present, description), markings, includes, excludes, concepts, why, createdBy, usedBy, placement (places and groups, a verdict each), platform, openQuestions and schemeMappings (scheme, to, whole, partial); an application userBase and applicationTypeReview; an obligation area, why, sources (#SourceLink label, url), dates (#KeyDate date, text), basis, confirmation and asks (of, asks, gives). Every field is the organisation's own words; the engine checks only the references among them (REQ-EMG-313). The Go types encode with the YAML names of the schema.";
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each schematic sheet below the root and each symbol of a board that is in no block of the model.";
+        attribute 'notes' : 'String' = "ADR-EMG-310. A sheet below the root carries EM_BLOCK or inherits it from a parent sheet below the root; a block that names a sheet without its marker is electronics.block_marker_missing, a sheet in no block electronics.sheet_orphan. The root sheet is in the block whose sheet is /. A symbol is in its own EM_BLOCK or its sheet's block, else electronics.symbol_orphan (power symbols are left out). A sheet EM_BLOCK of a block of another sheet, or a block sheet the schematic lacks, is electronics.block_sheet_mismatch.";
     }
 
     @EngineeringElement {
@@ -7051,8 +7274,8 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-313' {
-        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each stage a value stage refines and each capability that creates or uses the data of a data domain that names no record of the prefix its field takes.";
-        attribute 'notes' : 'String' = "ADR-EMG-301, ADR-EMG-302. refines takes value stages (VS-X/STAGE, local or alias::); createdBy and usedBy take capabilities of either kind (CAP-, BCAP-, local or alias::). They are references of the strategy index, judged by the strategy reference rules: strategy.reference_unknown, strategy.dependency_undeclared and, in the composed pass, strategy.reference_unpublished. A stage is a record of the index with the extRef of its source.";
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each EM_BLOCK, EM_IF, EM_REQ and EM_PART value of a schematic that names no record of its kind.";
+        attribute 'notes' : 'String' = "ADR-EMG-310. EM_BLOCK takes a BLK-*, EM_IF one or more HWIF-*, EM_REQ one or more REQ-*, EM_PART one PART-*, comma-separated; a value of another kind says which kind it is. The code is electronics.link_unknown, an error at every tier.";
     }
 
     @EngineeringElement {
@@ -7060,8 +7283,8 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-314' {
-        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each process step whose group names no step group of its flow.";
-        attribute 'notes' : 'String' = "ADR-EMG-305. A flow gains stepGroups (id local to the flow, title, when) and a step group. process.step_group_unknown at process.flows[i].steps[j].group; a step group ID given twice in a flow is process.duplicate_id. A step group added, removed or changed, and a step that moves to another group, are MINOR changes of the flow version. process.step_group_unknown is in rollout at warn since v0.18.";
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each port whose connector pin is not on its net and each hardware interface signal net that no part with its EM_IF reaches.";
+        attribute 'notes' : 'String' = "ADR-EMG-310. A port signal must be a signal of its interface with that net (electronics.port_signal_mismatch, model), a signal of an interface with ports for others but none for it is electronics.signal_without_port (a warning); in the netlist the connector pin of a port must be on the port net (electronics.port_net_mismatch: swapped pins); each symbol with EM_IF has a pin on at least one signal net and each signal net has a pin of at least one such symbol, so a pull-up may carry EM_IF (electronics.interface_net_unconnected).";
     }
 
     @EngineeringElement {
@@ -7069,8 +7292,8 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-315' {
-        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall load the extension document and pass the values of each extension through unchanged.";
-        attribute 'notes' : 'String' = "ADR-EMG-300. documents.extensions is optional for every module kind and may be split over files. #ExtensionDocument {schemaVersion, extensions: [#Extension]}; #Extension {namespace (lower-case words joined by dots), description, module (a mapping about the module), records (keyed by entity ID, any value)}. Bundle.Extensions (model.ExtensionDocument) holds them; every mapping is a map[string]any, so the values encode as YAML and JSON with sorted keys. The engine never interprets the values and never reads IDs or references out of them: an id inside them is no ID of the model.";
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each rail whose loads with the margin exceed its maximum current and each power input pin on a net that is no rail and no ground net.";
+        attribute 'notes' : 'String' = "ADR-EMG-310. sum(loads[].currentA) x (1 + marginPct/100) > maxCurrentA is electronics.rail_overloaded (marginPct defaults to 20); a power_in pin of the netlist on a net that is no rail net and not in groundNets (default GND) is electronics.power_pin_unrailed.";
     }
 
     @EngineeringElement {
@@ -7078,8 +7301,395 @@ package 'engineering-model-go' {
         conceptKind = "requirement_definition";
     }
     requirement def 'REQ-EMG-316' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each rail whose voltage band leaves a parametric requirement that applies to it or the rated range of a supply pin on it.";
+        attribute 'notes' : 'String' = "ADR-EMG-310. A rail band is nominalV +/- tolerancePct. A kind: parametric requirement with quantity.unit V and the rail in appliesTo is electronics.rail_out_of_requirement when the band leaves min..max; a part supply pin (by lib pin name) on the rail is electronics.supply_voltage_out_of_range when the band leaves minV..maxV. A parametric requirement without a bounded quantity is requirement.quantity_missing (the requirement kind tier row).";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-317";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-317' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each pair of parts with one I2C address on one I2C bus.";
+        attribute 'notes' : 'String' = "ADR-EMG-310. In the model two parts with one i2c.address on one interface are electronics.i2c_address_duplicate; in the netlist the bus of an I2C interface is the net of its SDA signal and two symbols whose parts have one address on it are the same code.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-318";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-318' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each part without its identity fields and each symbol whose part number differs from its part.";
+        attribute 'notes' : 'String' = "ADR-EMG-310. A part needs mpn, manufacturer, lifecycle and exportClass (electronics.part_incomplete); a symbol with EM_PART and an MPN other than the part mpn is electronics.part_mismatch; a symbol with an MPN but no Manufacturer is electronics.symbol_part_incomplete (a warning).";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-319";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-319' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall write the KiCad custom rules of the layout constraints and report a committed rules file that differs from them.";
+        attribute 'notes' : 'String' = "ADR-EMG-310. engkicad rules writes electronics.generate.kicadRules: (version 1), a generated header and one rule per constraint with the condition A.NetName == pattern of its net class and the constraint with its bound (default max for length, skew and via_count, else min). Units are mm, mil and in, ps for length and skew only, because KiCad 10 rejects a whole file with another unit; a unit that does not fit or a pattern with a quote is electronics.constraint_invalid. engkicad rules --check and the model check report a stale file as electronics.generated_stale.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-320";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-320' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall show each block that realizes a requirement as a hardware trace item and each electronics verification with its result.";
+        attribute 'notes' : 'String' = "ADR-EMG-310. The code inference adds a kicad_sheet item per block with parts, linked to the requirements in block.requirements and in appliesTo of the block, and a kicad_symbol item per symbol with EM_IF, EM_REQ or a port; the trace matrix lists them as code refs with their kind. A VER- verification is a check of the trace: erc and drc pass when their kicad-cli JSON report has no error, netlist when the board has no error finding, others from their result file; a missing report is not-run.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-321";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-321' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall write the Rust constants of the hardware interfaces and report a committed constants file that differs from them.";
+        attribute 'notes' : 'String' = "ADR-EMG-310. engkicad rust writes electronics.generate.rustConstants: a Pin struct with documented fields (connector, pin, signal, net) and a module per hardware interface with SPEED_HZ, one Pin const per port named by the port ID (PORT_J1_SDA, so a moved pin changes the value, not the name) and one <PART-ID>_ADDR const per I2C part. engkicad rust --check and the model check report a stale file as electronics.generated_stale.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-322";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-322' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall show one trace row for each hardware interface with its hardware and its software and report each interface that only one side implements.";
+        attribute 'notes' : 'String' = "ADR-EMG-310. In a model with documents.electronics the trace matrix gains interfaces: per HWIF its ports, the kicad_symbol items whose EM_IF names it or that carry its port, the code with ENGMODEL-LINKS to it or to its softwareInterfaceRef (Rust included), and a status both, hardware-only, software-only or none. architecture.interface_one_sided reports hardware-only and software-only with the tier row WWWEE.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-323";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-323' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall read the board file of each board with a pcb and report each fitted symbol without its footprint, each footprint without a symbol that is not board-only, each footprint that is not the symbol's or the part's, each pad not on its netlist net and a copper layer count or outline that is not the board's.";
+        attribute 'notes' : 'String' = "ADR-EMG-323. internal/kicad reads the .kicad_pcb with the bounded parser (footprints with reference, library ID, side, position, attributes and pad nets; the copper layers; the Edge.Cuts outline; the title block). Codes electronics.footprint_missing, footprint_extra, footprint_mismatch, pcb_net_mismatch, pcb_stackup_mismatch.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-324";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-324' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall read the kicad-cli DRC JSON report of each board with a board file and report each unrouted connection, violation and schematic parity item that no waiver of the drc verification accepts, at the severity of the tier.";
+        attribute 'notes' : 'String' = "ADR-EMG-323. The drc verification evidence is read with kicad.ReadReport; violations map to electronics.drc_violation, unconnected_items to drc_unrouted, schematic_parity to drc_parity (tier row WWWEE), KiCad warnings to drc_warning; a waiver matches the type and an optional substring and needs a reason. A board file without a DRC report is drc_report_missing. The drc verification status is pass only without an unwaived error.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-325";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-325' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall read the project file of each board with a board file and report each net class of an NC record that it lacks or assigns other nets, each project class no NC record names, each class default below a constraint and generated rules that KiCad does not read.";
+        attribute 'notes' : 'String' = "ADR-EMG-323. kicad.ReadProject reads net_settings.classes and netclass_patterns; the class name is the NC ID. electronics.netclass_drift; a board.rules that is not <project>.kicad_dru is electronics.generated_stale; board.rules is also generated.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-326";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-326' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall report each part with an end-of-life life cycle and no accepted decision that keeps it, and each part of a model with a board file without a footprint or value.";
+        attribute 'notes' : 'String' = "ADR-EMG-323. A part gains footprint, value, lifecycle active/nrnd/eol/obsolete/unknown, lifecycleDecision, alternates (mpn, manufacturer), thermal and regulator data. electronics.part_eol (tier row WWWEE); electronics.part_incomplete gains footprint and value when a board has a pcb.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-327";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-327' {
+        attribute 'text' : 'String' = "When electronics output is requested, the engineering model go shall read the kicad-cli BOM export of each variant of a board and report each fitted reference without an MPN or a manufacturer and each MPN with several values or footprints, and write the normalized BOM of each variant.";
+        attribute 'notes' : 'String' = "ADR-EMG-325. board.bom is a path with {variant}; kicad.ReadBOM takes the columns by header and expands reference ranges. electronics.bom_incomplete and bom_inconsistent (tier row WWWEE). engkicad bom writes engkicad-bom/1 JSON and CSV per variant, sorted and without time stamps.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-328";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-328' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall check the assembly variants of each board against the schematic and their BOM exports and report a variant whose DNP and substituted references are not the export's.";
+        attribute 'notes' : 'String' = "ADR-EMG-323. A board has variants (name, default, dnp, substitutions); one is the default. electronics.variant_mismatch: no or several defaults, a repeated name, a reference the schematic lacks, a DNP reference fitted or missing in the export, a DNP in the export the model fits, a substitution without the part's MPN and footprint.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-329";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-329' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall check the design package of each released board against its manifest and report a missing output, a file, source, variant or part that differs from its hash, a source or variant that is not listed, a revision that is not the board's and ERC or DRC that did not pass.";
+        attribute 'notes' : 'String' = "ADR-EMG-324. A board has revision and release (status draft or released, dir, outputs). electronics.revision_mismatch (schematic, board file, manifest), release_incomplete, release_stale (source hashes stand for file times, which git does not keep), release_unclean. A verification of kind release passes when the package checks find no error. A manifest of format engkicad-release/2 also records the hash of each variant and of each part its BOM lines name (REQ-EMG-330); a format engkicad-release/1 manifest has no such records and is still read.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-330";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-330' {
+        attribute 'text' : 'String' = "When electronics output is requested, the engineering model go shall run the kicad-cli exports of a board into its release folder and write a manifest with the sha256 of every file and source, of each variant of the board and of each part its BOM lines name, the KiCad version, the revision, the commit and the model elements.";
+        attribute 'notes' : 'String' = "ADR-EMG-324. engkicad release runs kicad-cli with no shell in the model folder (--kicad-cli names a wrapper): schematic PDF, Gerbers, drill, positions and BOM per variant, STEP, fab and assembly drawings, ERC and DRC reports, the normalized BOMs and manifest.json (engkicad-release/2, which adds the sha256 of each variant and of each part the BOM lines name, with an empty hash for a named part the model lacks, so adding it later is a change; a rerun still reads engkicad-release/1). The package is made in a staging folder next to the release folder and swapped in only when it is complete, so a run that fails before the swap leaves the previous package; the swap removes only the files that the previous manifest of the same board lists. The model folder, a folder that holds a source of the board, a folder with files but no manifest, a manifest of another format or board and a file the manifest does not list are refused, and then nothing is removed.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-331";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-331' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall report a rail supply that draws from no rail or loops, an LDO whose input is below its output plus its dropout and a regulator whose junction temperature exceeds its maximum.";
+        attribute 'notes' : 'String' = "ADR-EMG-327. A rail has supply (kind ldo or switching, part, from, efficiencyPct); the demand of a rail is its loads plus the input currents of the rails it feeds, recursively. electronics.power_tree_invalid; regulator_dropout and regulator_thermal (tier row WWEEE); Tj = Ta + P x thetaJA, P = (Vin - Vout) x I + Vin x Iq for an LDO.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-332";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-332' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall report each open-drain net without a pull-up, each IC supply pin without a decoupling capacitor on its sheet and each used connector pin without a port.";
+        attribute 'notes' : 'String' = "ADR-EMG-327. electronics.pullup_missing and decoupling_missing (tier row WWWEE), connector_pin_unmapped (WWWWW). Parts are recognized by reference prefix (R, C, U/IC, J/P/CN) and pins by KiCad electrical type.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-333";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-333' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall decide the result of a simulation verification from the measure of its ngspice output.";
+        attribute 'notes' : 'String' = "ADR-EMG-327. A verification of kind simulation has measure (name, min, max, unit); the engine reads the first 'name = value' line of the evidence; pass within the limits, fail outside them or without the line, not-run without the file.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-334";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-334' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall check the ports and rails of every board of a model and report a board-to-board mate whose pins do not carry the same interface signal on both boards.";
+        attribute 'notes' : 'String' = "ADR-EMG-326. A port and a rail may name their board; a model has mates (id, interface, a and b with board and connector, pinMap). electronics.mate_pin_mismatch; a port without a board on several boards is port_net_mismatch; pull-ups count across boards.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-335";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-335' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall report each layout constraint that names no reason and show each constraint as a hardware trace item at its rule.";
+        attribute 'notes' : 'String' = "ADR-EMG-323. A constraint without reasons loads and is electronics.constraint_unreasoned; each constraint with a rule in a generated rules file is a trace item of kind kicad_rule implementing the requirements among its reasons.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-336";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-336' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall mark each generated source with its owner unit, its generator and the links of each interface section, and report each interface whose only code is a generated file as one-sided.";
+        attribute 'notes' : 'String' = "ADR-EMG-328. Every generated constants file carries ENGMODEL-OWNER-UNIT from electronics.generate.ownerUnit and ENGMODEL-GENERATED: engkicad <subcommand>; each interface section carries ENGMODEL-LINKS with the HWIF ID and its data objects. A file with the marker is the contract of its interfaces and never their implementation: architecture.interface_one_sided still fires when only a generated file links an interface. A hand-written file with the marker, or one whose marker names another subcommand, is electronics.generated_marker_foreign; a generated file that differs is electronics.generated_stale.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-337";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-337' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall check the data objects of each hardware interface and report each data object no code of a unit on the interface links and each code item that links an interface and a data object it does not carry.";
+        attribute 'notes' : 'String' = "ADR-EMG-328. A hardware interface lists dataObjects: [DATA-...]; an unknown ID is model.invalid_hardware_data_object. A unit on the interface owns hand-written code that links it; generated files and tests do not count. architecture.interface_data_unlinked and architecture.interface_data_undeclared have tier row WWWEE.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-338";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-338' {
+        attribute 'text' : 'String' = "When electronics output is requested, the engineering model go shall write the constants of the hardware interfaces in C, Go, TypeScript, Python and SystemVerilog and the rules of each board with a rules path, read the trace markers of each, and report each such file that differs from them.";
+        attribute 'notes' : 'String' = "ADR-EMG-328. engkicad c, go, ts, py and sv write electronics.generate.c (a C99 and C++ header with an include guard), .go (consts and a Pin struct), .ts (as const objects), .py (Final constants and a frozen dataclass) and .sv (a package of localparams per interface). engkicad rules also writes electronics.boards[i].rules. The code scanner reads the markers of a Rust module, a grouped Go var block, an exported TypeScript const and a SystemVerilog package.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-339";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-339' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall load the simulators of each board with their level, source, unit, tool, configuration file and covered parts, reject a simulator whose kind, source or source fields do not hold, and report a simulator whose board or unit names no board or functional unit.";
+        attribute 'notes' : 'String' = "ADR-EMG-329, ADR-EMG-331. electronics.simulators[] (SIM-*): board, kind firmware_emulator or host_model, source project (unit required; no tool, no covers) or external (tool with name, version and digest, and config required; no unit), covers, command. The CUE schema rejects the rest; an unknown board or unit is electronics.reference_unknown. A part may say firmwareVisible.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-340";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-340' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall read the ENGMODEL-SIMULATES markers of the source files with the owner unit of each file, and report a marker that names an unknown board or part or that lies outside the in-project simulators of its board, and an in-project simulator whose unit carries no marker of its board.";
+        attribute 'notes' : 'String' = "ADR-EMG-331. // ENGMODEL-SIMULATES: <BRD-ID>: <part>, <part> on any comment line of a source file; a part is a reference designator of a symbol of the board or a PART-* record with a symbol on it. electronics.simulator_marker_unknown (an error at every tier; also an unknown covers entry of an external simulator) and electronics.simulator_unit_missing (tier row DDWEE). engkicad check reads the markers of the code under the model folder.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-341";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-341' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall report each board without a simulator and each board part the firmware sees that no simulator of the board covers, deferred at poc and prototype, a warning at mvp and an error from product.";
+        attribute 'notes' : 'String' = "ADR-EMG-330, ADR-EMG-331. electronics.simulator_missing and electronics.simulator_part_uncovered, tier row DDWEE (a warning without a tier). The firmware sees a fitted IC (U, IC) that is no rail regulator and whose EM_IF names a hardware interface, whose part has an I2C address or that shares a signal net with another such IC; firmwareVisible on the part overrides it. Passives, connectors and power parts need no simulator.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-342";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-342' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall report an external simulator whose tool has no exact version or a malformed digest, and a simulator whose configuration file is not a readable file inside the model folder.";
+        attribute 'notes' : 'String' = "ADR-EMG-331. electronics.simulator_external_unpinned (tier row WWWEE): tool.version must be an exact release (latest, ranges and wildcards are not), tool.digest when set sha256:<64 hex> or sha512:<128 hex>. electronics.simulator_config_missing (tier row DDWEE): config missing, outside the model folder, a symlink or larger than 8 MiB.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-343";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-343' {
+        attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall show each board simulator in the trace matrix with the board parts it covers and the markers or configuration file that record them.";
+        attribute 'notes' : 'String' = "ADR-EMG-331. The code index has one item of kind simulator per marker and per external simulator (its config file), linking the simulator, the board and the PART records it covers. The trace matrix has simulators: one row per simulator with board, kind, source, unit, tool@version, config, covers, parts, code and status covering or none.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-344";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-344' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall load each record of the enterprise or governance documents with its kind, prefix and source identity.";
+        attribute 'notes' : 'String' = "ADR-EMG-294. documents.enterprise holds capabilityMaps (BCM-), businessCapabilities (BCAP-, a level 1 to 6, a map, a parent and an operating model), valueStreams (VS-, with stages STAGE that are parts VS-X/STAGE), dataDomains (DD-), orgUnits (ORG-) and applications (APP-, with the business capabilities they support and a fit); documents.governance holds obligations (OBL-), principles (PRIN-), policies (POL-, with clauses that are parts POL-X/1), guardrails (GR-) and decisionLevels (DRL-). Every record has #RecordCore, which gains extRef (the identity of the record in its source system, system:kind:ref) and xrefs (opaque references to other environments). #Standard gains origin, owner, status and standardisation; #Decision gains authority (level and decider); #DataObject gains domain. PRIN- and POL- leave the reserved prefixes of the registry for the governance document.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-345";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-345' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each reference of an enterprise, governance or decision record that names no record of the prefix its field takes.";
+        attribute 'notes' : 'String' = "ADR-EMG-294. The enterprise and governance records join the strategy index (NewStrategyIndex) and its strategy.* reference checks, with the fields that name a record from the other documents: the authority of a decision, the owner of a standard and the domain of a data object. An owner names a ROLE-, ORG-, TEAM-, ACT- or STK- record; a part reference names VS-X/STAGE or POL-X/1. A system model without record documents is checked when one of these fields is set. The shared codes stay strategy.reference_unknown, strategy.duplicate_id and strategy.dependency_undeclared.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-346";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-346' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall accept a module of kind library that holds reference data without requirement switches.";
+        attribute 'notes' : 'String' = "ADR-EMG-294. module.kind library requires only the catalog and decisions documents, has no requirement switches and no system documents, and imports every dependency it declares, like the kinds process and strategy.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-347";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-347' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each enterprise or governance record that needs an owner without one of its own or of a parent.";
+        attribute 'notes' : 'String' = "ADR-EMG-295. ownership.owner_missing: a business capability of level 1 or 2, a value stream, an application, an obligation, a principle, a policy, a guardrail or a standard of origin organisation has no owner; a business capability below level 2 inherits the owner of its parent and is missing only when no parent up the chain has one (a parent of a dependency is judged in its own model). ownership.owner_unresolved: an owner written as text instead of an ID. Tier row WWEEE; in rollout at warn since v0.20.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-348";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-348' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each trace link to a business capability that states no fit.";
+        attribute 'notes' : 'String' = "ADR-EMG-296. capability.fit_missing: a trace link whose to is a BCAP- record, local or alias::BCAP-, has no fit (direct or partial). A link to any other kind needs none; an objective target needs a fit by the schema; a capability an application supports may say a fit but needs none, because an application portfolio maps thousands of applications without one. Tier row WWEEE; in rollout at warn since v0.20.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-349";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-349' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall resolve each reference to an enterprise or governance record of a dependency against the publications of the dependency.";
+        attribute 'notes' : 'String' = "ADR-EMG-294. Publications gain the enterprise and governance facets; a part of a record (alias::VS-X/STAGE) is visible when its record is published. The composition resolves alias::ID of a dependency without a subsystem for the kinds process, strategy and library, so a module links to the records of a library it depends on and the library never names it.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-350";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-350' {
+        attribute 'text' : 'String' = "When mcp tool call is received, the engineering model go shall return each enterprise or governance record as an entity of its kind for its ID or its source reference.";
+        attribute 'notes' : 'String' = "ADR-EMG-294. BuildEntityIndex reads the enterprise and governance documents with their own kinds, keeps stages and clauses as fields and adds the references as edges. graph.search matches the extRef of a record (system:kind:ref) and returns it on the node. model.entity does not resolve an extRef, since its entityId takes an ID (deferred).";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-351";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-351' {
+        attribute 'text' : 'String' = "When go api call is received, the engineering model go shall provide the enterprise architecture record types with their checks through the Go API.";
+        attribute 'notes' : 'String' = "ADR-EMG-294. enterprise_api.go aliases the types of the enterprise and governance documents, ExtRef, XRef and DecisionAuthority at the root, with ModuleKindLibrary, HasRecordDocuments, OwnerPrefixes, EnterpriseDiagnostics and EnterpriseRemedy.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-352";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-352' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall warn about each superseded decision that names no successor or whose successor does not name it back.";
+        attribute 'notes' : 'String' = "ADR-EMG-298. #Decision gains supersedes (a list of decisions) and supersededBy (one decision). decision.superseded_by_missing: a decision with status superseded has no supersededBy. decision.supersede_unlinked: the supersededBy names no local decision, or that decision does not list it in supersedes; a successor of a dependency (alias::) is judged in its own model. Tier row WWWEE; in rollout at warn since v0.20. The decisions of this repository record the chain of ADR-EMG-030.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-353";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-353' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall resolve the links of strategy, process and decision records to the enterprise and governance records.";
+        attribute 'notes' : 'String' = "ADR-EMG-299. A strategy serves one record or a list (RefList); an option is about any records; a goal depends on capabilities (CAP-, BCAP-) and is realized by policies (POL-); a goal, objective or diagnosis may be motivated by an obligation (OBL-); an objective says its measure in words when no MEAS- exists; a process flow realizes value stages (VS-X/STAGE); a step uses capabilities, follows guardrails (GR-) and cites whole standards (STD-); a value stage takes one entry, exit and value statement or a list of them (RefList); decisions and process records carry an infoClass. An owner written as an ID is a checked reference on every record (#OwnerRef).";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-354";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-354' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each missing accountability field at the severity of the tier of the model.";
+        attribute 'notes' : 'String' = "ADR-EMG-299. The schema no longer requires a standard edition, a flow version or owner or an initiative owner; their absence is process.standard_edition_missing, process.flow_version_missing, process.flow_owner_missing and strategy.initiative_owner_missing. A decision with status draft is decision.draft, and its missing date, context, text or consequences decision.draft_incomplete, instead of the core errors model.invalid_decision_status and model.missing_decision_*. process.decider_missing gains a tier row. All have tier row WWEEE (a warning at poc and prototype, an error from mvp); the new codes are in rollout at warn since v0.20. A decision of another status without its text is still a core error.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-355";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-355' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall load the classification, identity and handling fields of each value stream, value stage, data domain, application and obligation.";
+        attribute 'notes' : 'String' = "ADR-EMG-302 to ADR-EMG-304 and ADR-EMG-306. A value stream gains category, group, valueProposition and stakeholders; a value stage extRef, refines and stakeholders; a data domain classes, home, scopes (class, present, description), markings, includes, excludes, concepts, why, createdBy, usedBy, placement (places and groups, a verdict each), platform, openQuestions and schemeMappings (scheme, to, whole, partial); an application userBase and applicationTypeReview; an obligation area, why, sources (#SourceLink label, url), dates (#KeyDate date, text), basis, confirmation and asks (of, asks, gives). Every field is the organisation's own words; the engine checks only the references among them (REQ-EMG-356). The Go types encode with the YAML names of the schema.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-356";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-356' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each stage a value stage refines and each capability that creates or uses the data of a data domain that names no record of the prefix its field takes.";
+        attribute 'notes' : 'String' = "ADR-EMG-306, ADR-EMG-302. refines takes value stages (VS-X/STAGE, local or alias::); createdBy and usedBy take capabilities of either kind (CAP-, BCAP-, local or alias::). They are references of the strategy index, judged by the strategy reference rules: strategy.reference_unknown, strategy.dependency_undeclared and, in the composed pass, strategy.reference_unpublished. A stage is a record of the index with the extRef of its source.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-357";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-357' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each process step whose group names no step group of its flow.";
+        attribute 'notes' : 'String' = "ADR-EMG-305. A flow gains stepGroups (id local to the flow, title, when) and a step group. process.step_group_unknown at process.flows[i].steps[j].group; a step group ID given twice in a flow is process.duplicate_id. A step group added, removed or changed, and a step that moves to another group, are MINOR changes of the flow version. process.step_group_unknown is in rollout at warn since v0.20.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-358";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-358' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall load the extension document and pass the values of each extension through unchanged.";
+        attribute 'notes' : 'String' = "ADR-EMG-300. documents.extensions is optional for every module kind and may be split over files. #ExtensionDocument {schemaVersion, extensions: [#Extension]}; #Extension {namespace (lower-case words joined by dots), description, module (a mapping about the module), records (keyed by entity ID, any value)}. Bundle.Extensions (model.ExtensionDocument) holds them; every mapping is a map[string]any, so the values encode as YAML and JSON with sorted keys. The engine never interprets the values and never reads IDs or references out of them: an id inside them is no ID of the model.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-359";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-359' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each extension records key that names no entity of the module and each extension namespace given twice.";
-        attribute 'notes' : 'String' = "ADR-EMG-300. extension.target_unknown: a records key that names no record of a record document, no part of one (VS-X/STAGE, POL-X/1), no process definition or step and no other entity with a stable ID of this module; a key with alias:: names none. extension.namespace_duplicate: a namespace an earlier extension of the module gives. Nothing else of an extension is checked. Both are in rollout at warn since v0.18; no tier row, so an error at every tier once promoted.";
+        attribute 'notes' : 'String' = "ADR-EMG-300. extension.target_unknown: a records key that names no record of a record document, no part of one (VS-X/STAGE, POL-X/1), no process definition or step and no other entity with a stable ID of this module; a key with alias:: names none. extension.namespace_duplicate: a namespace an earlier extension of the module gives. Nothing else of an extension is checked. Both are in rollout at warn since v0.20; no tier row, so an error at every tier once promoted.";
     }
 
     @EngineeringElement {
@@ -8492,6 +9102,24 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
+        sourceId = "read-electronics-sources";
+        conceptKind = "action_usage";
+    }
+    action 'read-electronics-sources' : EngineeringAction {
+        in item 'input_DO_ARCHITECTURE_MODEL' : 'DO-ARCHITECTURE-MODEL';
+        out item 'output_DO_KICAD_DESIGN' : 'DO-KICAD-DESIGN';
+    }
+
+    @EngineeringElement {
+        sourceId = "read-kicad-design";
+        conceptKind = "action_usage";
+    }
+    action 'read-kicad-design' : EngineeringAction {
+        in item 'input_DO_ARCHITECTURE_MODEL' : 'DO-ARCHITECTURE-MODEL';
+        out item 'output_DO_KICAD_DESIGN' : 'DO-KICAD-DESIGN';
+    }
+
+    @EngineeringElement {
         sourceId = "read-link-users";
         conceptKind = "action_usage";
     }
@@ -8604,6 +9232,15 @@ package 'engineering-model-go' {
     }
     action 'report-diagnostics' : EngineeringAction {
         in item 'input_DO_MODEL_DIAGNOSTICS' : 'DO-MODEL-DIAGNOSTICS';
+    }
+
+    @EngineeringElement {
+        sourceId = "report-electronics-findings";
+        conceptKind = "action_usage";
+    }
+    action 'report-electronics-findings' : EngineeringAction {
+        in item 'input_DO_KICAD_DESIGN' : 'DO-KICAD-DESIGN';
+        out item 'output_DO_MODEL_DIAGNOSTICS' : 'DO-MODEL-DIAGNOSTICS';
     }
 
     @EngineeringElement {
@@ -8799,6 +9436,16 @@ package 'engineering-model-go' {
     }
     action 'validate-trlc-requirements' : EngineeringAction {
         inout item 'item_DO_TRLC_REQUIREMENTS' : 'DO-TRLC-REQUIREMENTS';
+    }
+
+    @EngineeringElement {
+        sourceId = "write-electronics-outputs";
+        conceptKind = "action_usage";
+    }
+    action 'write-electronics-outputs' : EngineeringAction {
+        in item 'input_DO_ARCHITECTURE_MODEL' : 'DO-ARCHITECTURE-MODEL';
+        in item 'input_DO_KICAD_DESIGN' : 'DO-KICAD-DESIGN';
+        out item 'output_DO_KICAD_DESIGN' : 'DO-KICAD-DESIGN';
     }
 
     @EngineeringElement {
@@ -9672,6 +10319,13 @@ package 'engineering-model-go' {
     dependency 'REL-4F88E063D8AB0F45' from 'FU-CLI-ORCHESTRATION' to 'IF-GO-TOOLCHAIN-CLI';
 
     @EngineeringRelationship {
+        sourceId = "REL-4F93B63161DC218D";
+        conceptKind = "dependency";
+        relationshipKind = "flow_ref";
+    }
+    dependency 'REL-4F93B63161DC218D' from 'read-electronics-sources' to 'FU-ELECTRONICS-CHECKS';
+
+    @EngineeringRelationship {
         sourceId = "REL-4FF77277CA72D599";
         conceptKind = "engineering_extension";
         relationshipKind = "bounded_by";
@@ -9862,6 +10516,17 @@ package 'engineering-model-go' {
         relationshipKind = "targets";
     }
     dependency 'REL-6088122D54F9887C' from 'AV-PATH-TRAVERSAL-IN-MCP' to 'FU-MCP-SERVER';
+
+    @EngineeringRelationship {
+        sourceId = "REL-60F5930F093071BB";
+        conceptKind = "transfer";
+        relationshipKind = "flow_transfer";
+    }
+    part def 'REL-60F5930F093071BB-context' {
+        part 'ACT-IMPLEMENTATION-ENGINEER' : EngineeringPart { port pOut : EngineeringPort; }
+        part 'FU-ELECTRONICS-CHECKS' : EngineeringPart { port pIn : EngineeringPort; }
+        flow 'REL-60F5930F093071BB' from 'ACT-IMPLEMENTATION-ENGINEER'.pOut to 'FU-ELECTRONICS-CHECKS'.pIn;
+    }
 
     @EngineeringRelationship {
         sourceId = "REL-6266E1D7DEA7407C";
@@ -10258,6 +10923,17 @@ package 'engineering-model-go' {
     dependency 'REL-8BB29CF5893C4459' from 'read-contract-items' to 'FU-ALLOCATION-TRACE';
 
     @EngineeringRelationship {
+        sourceId = "REL-8C8513BC76126981";
+        conceptKind = "transfer";
+        relationshipKind = "flow_transfer";
+    }
+    part def 'REL-8C8513BC76126981-context' {
+        part 'ACT-IMPLEMENTATION-ENGINEER' : EngineeringPart { port pOut : EngineeringPort; }
+        part 'FU-ELECTRONICS-CHECKS' : EngineeringPart { port pIn : EngineeringPort; }
+        flow 'REL-8C8513BC76126981' from 'ACT-IMPLEMENTATION-ENGINEER'.pOut to 'FU-ELECTRONICS-CHECKS'.pIn;
+    }
+
+    @EngineeringRelationship {
         sourceId = "REL-8DBF533D769DA3FA";
         conceptKind = "verification";
         relationshipKind = "verifies";
@@ -10465,6 +11141,13 @@ package 'engineering-model-go' {
         part 'FU-CODEMAP-INFERENCE' : EngineeringPart { port pIn : EngineeringPort; }
         flow 'REL-A11FA4E75029CB7E' from 'ACT-IMPLEMENTATION-ENGINEER'.pOut to 'FU-CODEMAP-INFERENCE'.pIn;
     }
+
+    @EngineeringRelationship {
+        sourceId = "REL-A156C2B53E7268A6";
+        conceptKind = "succession";
+        relationshipKind = "flow_next";
+    }
+    succession 'REL-A156C2B53E7268A6' first 'read-electronics-sources' then 'write-electronics-outputs';
 
     @EngineeringRelationship {
         sourceId = "REL-A1D6C65D0413236F";
@@ -11032,6 +11715,13 @@ package 'engineering-model-go' {
     dependency 'REL-EC535616F6927588' from 'reject-requirements-delta' to 'FU-MODEL-CHANGE';
 
     @EngineeringRelationship {
+        sourceId = "REL-ED38A9C71C3191C1";
+        conceptKind = "succession";
+        relationshipKind = "flow_next";
+    }
+    succession 'REL-ED38A9C71C3191C1' first 'read-kicad-design' then 'report-electronics-findings';
+
+    @EngineeringRelationship {
         sourceId = "REL-ED50DCDD2CDDA4CC";
         conceptKind = "succession";
         relationshipKind = "flow_next";
@@ -11132,6 +11822,20 @@ package 'engineering-model-go' {
     dependency 'REL-FB6988A6DDD6C7A0' from 'FU-SYSML-EXPORTER' to 'TB-EXTERNAL-VALIDATION-TOOLS';
 
     @EngineeringRelationship {
+        sourceId = "REL-FD48660AB2790FD5";
+        conceptKind = "dependency";
+        relationshipKind = "flow_ref";
+    }
+    dependency 'REL-FD48660AB2790FD5' from 'write-electronics-outputs' to 'FU-ELECTRONICS-CHECKS';
+
+    @EngineeringRelationship {
+        sourceId = "REL-FDD9CBB42412115B";
+        conceptKind = "dependency";
+        relationshipKind = "flow_ref";
+    }
+    dependency 'REL-FDD9CBB42412115B' from 'report-electronics-findings' to 'FU-ELECTRONICS-CHECKS';
+
+    @EngineeringRelationship {
         sourceId = "REL-FE0645A36FB72976";
         conceptKind = "dependency";
         relationshipKind = "flow_ref";
@@ -11144,6 +11848,13 @@ package 'engineering-model-go' {
         relationshipKind = "flow_next";
     }
     succession 'REL-FEA11A0D9DA02EC2' first 'build-entity-index' then 'build-trace-matrix';
+
+    @EngineeringRelationship {
+        sourceId = "REL-FED819FB04FEBEB3";
+        conceptKind = "dependency";
+        relationshipKind = "flow_ref";
+    }
+    dependency 'REL-FED819FB04FEBEB3' from 'read-kicad-design' to 'FU-ELECTRONICS-CHECKS';
 
     @EngineeringRelationship {
         sourceId = "REL-FF1F7D29C3448C73";

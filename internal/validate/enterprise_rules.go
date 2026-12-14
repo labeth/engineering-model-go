@@ -61,8 +61,8 @@ type enterpriseChecker struct {
 // governance records and of the standards of origin organisation: a record
 // whose kind or level needs an owner and has none, set or inherited
 // (ownership.owner_missing), an owner written as text
-// (ownership.owner_unresolved), and a trace link or application support to
-// a business capability without fit (capability.fit_missing).
+// (ownership.owner_unresolved), and a trace link to a business capability
+// without fit (capability.fit_missing).
 // TRLC-LINKS: REQ-EMG-347, REQ-EMG-348
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func EnterpriseDiagnostics(b model.Bundle) []Diagnostic {

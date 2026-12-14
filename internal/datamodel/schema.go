@@ -76,6 +76,7 @@ var documentNames = map[string]string{
 	"#RoadmapDocument":           "roadmap",
 	"#CapacityDocument":          "capacity",
 	"#TraceLinksDocument":        "traceLinks",
+	"#ElectronicsDocument":       "electronics",
 	"#EnterpriseDocument":        "enterprise",
 	"#GovernanceDocument":        "governance",
 	"#ExtensionDocument":         "extensions",

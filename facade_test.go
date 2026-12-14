@@ -95,6 +95,9 @@ func facadePackages1() []implPackage {
 			// the composed validation of internal/asciidoc, internal/generate and
 			// internal/export/exportgate.
 			"ComposeForValidation", "ValidationBundle", "ExcludeUnpublishedReferenceEchoes", "ValidateComposed",
+			// the registry default of composition, engws stage and the engws
+			// publication check (no public CUE registry by default).
+			"CUERegistryNone", "CUERegistry", "WithNoPublicDefault", "HasDefaultRoute", "NewModuleResolver",
 		}, rootName: map[string]string{"LinkDiagnostics": "RequirementLinkDiagnostics", "TierDiagnostics": "CompositionTierDiagnostics"}},
 		{dir: filepath.Join("internal", "reqlinks"), rootName: map[string]string{
 			"Kind": "ContractItemKind", "KindCapability": "ContractItemCapability", "KindAssumption": "ContractItemAssumption",
@@ -121,7 +124,12 @@ func facadePackages2() []implPackage {
 			// and internal/asciidoc; none of it is public API.
 			"CodeItem", "EvidenceFileKey", "EvidenceLabel", "EvidenceLabelLookup",
 			"GroupedEvidenceLabels", "GroupedFileLabels", "InferCodeItems",
-			"InferRuntimeItems", "InferVerificationChecks", "IsGeneratedSource", "IsVerificationCodeItem",
+			"InferRuntimeItems", "InferVerificationChecks", "IsGeneratedSource", "IsHardwareItem", "IsVerificationCodeItem",
+			// the generated contract files of the electronics document (ADR-EMG-328).
+			"GeneratedBy", "GeneratedContracts", "IsContractSource",
+			// the ENGMODEL-SIMULATES markers of the board simulators, read by
+			// cmd/engkicad (ADR-EMG-331).
+			"ParseSimulates", "SimulatorDiagnostics", "SimulatorMarkers",
 			"ItemDisplayName", "ItemEvidenceElement", "ItemPath", "JoinLineNumbers",
 			"LanguageFromPath", "ModelRootDir", "NormalizeResultStatus",
 			"ParseLineNumberList", "RuntimeItem", "SanitizeNode", "SanitizeSourcePath",
@@ -151,6 +159,13 @@ func facadePackages2() []implPackage {
 			"TierGapFromFiles": "TierGapFromFilesWith",
 			// the request struct of BuildFromFilesWith and TierGapFromFiles.
 			"FileRequest": "TraceFiles",
+			// the interface rows of the matrix (REQ-EMG-319).
+			"InterfaceRow": "TraceInterfaceRow", "InterfaceBoth": "TraceInterfaceBoth",
+			"InterfaceHardware": "TraceInterfaceHardware", "InterfaceSoftware": "TraceInterfaceSoftware",
+			"InterfaceNone": "TraceInterfaceNone",
+			// the simulator rows of the matrix (REQ-EMG-343).
+			"SimulatorRow": "TraceSimulatorRow", "SimulatorCovering": "TraceSimulatorCovering",
+			"SimulatorNone": "TraceSimulatorNone",
 		}, internalOnly: []string{
 			// used by internal/asciidoc and internal/reqdelta.
 			"EffectiveCodeRoots", "KnownModelIDs", "ScopeCodeToModel", "ValidateIntegrity",

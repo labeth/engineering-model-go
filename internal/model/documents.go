@@ -37,7 +37,7 @@ import (
 )
 
 // DocumentKinds are the document kinds of a manifest, in manifest order.
-var DocumentKinds = []string{"catalog", "requirements", "architecture", "behavior", "assurance", "compliance", "views", "decisions", "aviation", "reqLinks", "process", "method", "needs", "intelligence", "strategy", "measures", "roadmap", "capacity", "traceLinks", "enterprise", "governance", ExtensionDocumentKind}
+var DocumentKinds = []string{"catalog", "requirements", "architecture", "behavior", "assurance", "compliance", "views", "decisions", "aviation", "electronics", "reqLinks", "process", "method", "needs", "intelligence", "strategy", "measures", "roadmap", "capacity", "traceLinks", "enterprise", "governance", ExtensionDocumentKind}
 
 // StrategyDocumentKinds are the optional strategy documents (ADR-EMG-293),
 // in manifest order.
@@ -55,7 +55,7 @@ var RecordDocumentKinds = append(append([]string(nil), StrategyDocumentKinds...)
 // optionalDocumentKinds are the kinds a manifest of any module kind may
 // leave out.
 var optionalDocumentKinds = map[string]bool{
-	"aviation": true, "reqLinks": true, "process": true, "method": true,
+	"aviation": true, "electronics": true, "reqLinks": true, "process": true, "method": true,
 	"needs": true, "intelligence": true, "strategy": true, "measures": true, "roadmap": true, "capacity": true, "traceLinks": true,
 	"enterprise": true, "governance": true, ExtensionDocumentKind: true,
 }
@@ -69,7 +69,7 @@ var systemDocumentKinds = map[string]bool{"requirements": true, "architecture": 
 
 // DocumentRequired reports whether a module of moduleKind must name the
 // document kind.
-// TRLC-LINKS: REQ-EMG-263, REQ-EMG-293, REQ-EMG-345
+// TRLC-LINKS: REQ-EMG-263, REQ-EMG-293, REQ-EMG-346
 // ENGMODEL-LINKS: FU-MODEL-LOADER
 func DocumentRequired(moduleKind, kind string) bool {
 	if required, ok := requiredDocumentsByKind[strings.TrimSpace(moduleKind)]; ok {
@@ -98,7 +98,7 @@ func documentField(r *DocumentReferences, kind string) *[]string {
 	fields := map[string]*[]string{
 		"catalog": &r.Catalog, "requirements": &r.Requirements, "architecture": &r.Architecture,
 		"behavior": &r.Behavior, "assurance": &r.Assurance, "compliance": &r.Compliance,
-		"views": &r.Views, "decisions": &r.Decisions, "aviation": &r.Aviation, "reqLinks": &r.ReqLinks,
+		"views": &r.Views, "decisions": &r.Decisions, "aviation": &r.Aviation, "electronics": &r.Electronics, "reqLinks": &r.ReqLinks,
 		"process": &r.Process, "method": &r.Method,
 		"needs": &r.Needs, "intelligence": &r.Intelligence, "strategy": &r.Strategy, "measures": &r.Measures,
 		"roadmap": &r.Roadmap, "capacity": &r.Capacity, "traceLinks": &r.TraceLinks,

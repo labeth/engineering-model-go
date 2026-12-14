@@ -38,7 +38,7 @@ func lifecycleDiagnostics(b model.Bundle, asOf time.Time) []Diagnostic {
 	}
 	diags = append(diags, lifecycleTierDiagnostics(b, *l)...)
 	diags = append(diags, lifecycleSafetyDiagnostics(b, *l)...)
-	return append(diags, lifecycleRequirementDiagnostics(b)...)
+	return append(diags, lifecycleRequirementDiagnostics(b, readAIDecides(b, NewAcceptanceRefs(b)))...)
 }
 
 // lifecycleTierDiagnostics checks the tier, the bundles, the tier decision and
@@ -104,14 +104,18 @@ func lifecycleSafetyDiagnostics(b model.Bundle, l model.ManifestLifecycle) []Dia
 	return s.diags
 }
 
-// lifecycleRequirementDiagnostics warns about requirements that are not approved or not verified.
-// TRLC-LINKS: REQ-EMG-124, REQ-EMG-125, REQ-EMG-127, REQ-EMG-128, REQ-EMG-129, REQ-EMG-162, REQ-EMG-163
+// lifecycleRequirementDiagnostics warns about requirements that are not
+// approved or not verified, and lists the approvals of an AI agent under the
+// AI decides option (aiRequirementDiagnostics).
+// TRLC-LINKS: REQ-EMG-124, REQ-EMG-125, REQ-EMG-127, REQ-EMG-128, REQ-EMG-129, REQ-EMG-162, REQ-EMG-163, REQ-EMG-304
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
-func lifecycleRequirementDiagnostics(b model.Bundle) []Diagnostic {
+func lifecycleRequirementDiagnostics(b model.Bundle, ai aiDecides) []Diagnostic {
 	var s diagSink
 	for i, r := range b.Requirements.Requirements {
 		if !strings.Contains(r.ID, "::") {
-			s.requirementStatus(indexedPath("requirements", i)+".status", r)
+			path := indexedPath("requirements", i)
+			s.requirementStatus(path+".status", r)
+			s.diags = append(s.diags, ai.aiRequirementDiagnostics(path, r)...)
 		}
 	}
 	return s.diags

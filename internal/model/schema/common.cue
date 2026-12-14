@@ -57,7 +57,8 @@ package model
 // a process phase is PH-, so a capability phase is CPH-; a threat
 // assumption is ASM-, so a strategy assumption is an ASMT- assessment. An ID
 // of any document with a registry prefix that belongs to another document,
-// or is reserved, is model.prefix_reserved (warn in v0.17).
+// or is reserved, is model.prefix_reserved (warn in v0.17, enforce-new in
+// v0.18, enforced since v0.19).
 //
 // The references between records, of every record document and of the
 // fields of other documents that name a record (a decision's authority, a

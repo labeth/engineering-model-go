@@ -12,7 +12,8 @@ import (
 
 // The codes of the requirement kind rules (ADR-EMG-275). Each is a warning
 // that the tier policy raises to an error at product and operational
-// (rowRequirementKind) and that is in rollout at warn first (engineRollouts).
+// (rowRequirementKind); the rules were in rollout (warn in v0.16,
+// enforce-new in v0.17) and are enforced since v0.18.
 const (
 	codeKindUnknown              = "requirement.kind_unknown"
 	codeDeadlineMissing          = "requirement.deadline_missing"
@@ -21,6 +22,7 @@ const (
 	codeForEachUnresolved        = "requirement.foreach_unresolved"
 	codeRelationalEvidenceMissed = "requirement.relational_evidence_missing"
 	codeKindMismatchHint         = "requirement.kind_mismatch_hint"
+	codeQuantityMissing          = "requirement.quantity_missing"
 )
 
 // kindHint is one wording of a requirement text that suggests a kind other
@@ -111,6 +113,9 @@ func (c *kindChecker) check(path string, r model.Requirement) {
 	c.checkReference(fieldAt{r.ID, path + ".forEach", r.ForEach}, refRule{c.catalog, codeForEachUnresolved, "forEach", "a catalog term"})
 	c.checkReference(fieldAt{r.ID, path + ".until", r.Until}, refRule{c.events, codeOrderUnresolved, "until", "a catalog or behavior event"})
 	c.checkReference(fieldAt{r.ID, path + ".after", r.After}, refRule{c.events, codeOrderUnresolved, "after", "a catalog or behavior event"})
+	if kind == model.RequirementKindParametric && !r.Quantity.Bounded() {
+		c.warn(codeQuantityMissing, path, fmt.Sprintf("parametric requirement %q names no bounded quantity: give the value it bounds as quantity {name, unit, min, max} with min, max or both", r.ID))
+	}
 	if kind == model.RequirementKindRelational && len(r.Evidence) == 0 {
 		c.warn(codeRelationalEvidenceMissed, path, fmt.Sprintf("relational requirement %q names no evidence: no single machine models it, so list where it is verified in evidence (%s)", r.ID, strings.Join(model.RequirementEvidenceKinds, ", ")))
 	}

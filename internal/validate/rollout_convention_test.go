@@ -24,6 +24,73 @@ var sinceForm = regexp.MustCompile(`^v(\d+)\.(\d+)$`)
 // the field. TestEveryNewRuleStartsInRollout accepts them. The process and
 // method rules (ADR-EMG-264) fire only on the documents a model opts into.
 var optInCodes = map[string]string{
+	// The electronics rules (ADR-EMG-310) fire only on a model with the
+	// electronics document; the quantity of a parametric requirement only on
+	// the kind value new in the release.
+	"architecture.interface_one_sided":        "documents.electronics",
+	"architecture.interface_data_unlinked":    "authoredArchitecture.hardwareInterfaces[].dataObjects",
+	"architecture.interface_data_undeclared":  "authoredArchitecture.hardwareInterfaces[].dataObjects",
+	"electronics.generated_marker_foreign":    "the ENGMODEL-GENERATED marker",
+	"model.invalid_hardware_data_object":      "authoredArchitecture.hardwareInterfaces[].dataObjects",
+	"requirement.quantity_missing":            "requirements[].kind: parametric",
+	"electronics.reference_unknown":           "documents.electronics",
+	"electronics.port_signal_mismatch":        "documents.electronics",
+	"electronics.signal_without_port":         "documents.electronics",
+	"electronics.rail_overloaded":             "documents.electronics",
+	"electronics.rail_out_of_requirement":     "documents.electronics",
+	"electronics.part_incomplete":             "documents.electronics",
+	"electronics.i2c_address_duplicate":       "documents.electronics",
+	"electronics.constraint_invalid":          "documents.electronics",
+	"electronics.kicad_unreadable":            "documents.electronics",
+	"electronics.netlist_missing":             "documents.electronics",
+	"electronics.netlist_stale":               "documents.electronics",
+	"electronics.sheet_orphan":                "documents.electronics",
+	"electronics.block_marker_missing":        "documents.electronics",
+	"electronics.symbol_orphan":               "documents.electronics",
+	"electronics.link_unknown":                "documents.electronics",
+	"electronics.block_sheet_mismatch":        "documents.electronics",
+	"electronics.port_net_mismatch":           "documents.electronics",
+	"electronics.interface_net_unconnected":   "documents.electronics",
+	"electronics.power_pin_unrailed":          "documents.electronics",
+	"electronics.supply_voltage_out_of_range": "documents.electronics",
+	"electronics.part_mismatch":               "documents.electronics",
+	"electronics.symbol_part_incomplete":      "documents.electronics",
+	"electronics.generated_stale":             "documents.electronics",
+	"electronics.footprint_missing":           "documents.electronics",
+	"electronics.footprint_extra":             "documents.electronics",
+	"electronics.footprint_mismatch":          "documents.electronics",
+	"electronics.pcb_net_mismatch":            "documents.electronics",
+	"electronics.pcb_stackup_mismatch":        "documents.electronics",
+	"electronics.drc_report_missing":          "documents.electronics",
+	"electronics.drc_violation":               "documents.electronics",
+	"electronics.drc_unrouted":                "documents.electronics",
+	"electronics.drc_parity":                  "documents.electronics",
+	"electronics.drc_warning":                 "documents.electronics",
+	"electronics.netclass_drift":              "documents.electronics",
+	"electronics.bom_incomplete":              "documents.electronics",
+	"electronics.bom_inconsistent":            "documents.electronics",
+	"electronics.variant_mismatch":            "documents.electronics",
+	"electronics.revision_mismatch":           "documents.electronics",
+	"electronics.release_incomplete":          "documents.electronics",
+	"electronics.release_stale":               "documents.electronics",
+	"electronics.release_unclean":             "documents.electronics",
+	"electronics.pullup_missing":              "documents.electronics",
+	"electronics.decoupling_missing":          "documents.electronics",
+	"electronics.connector_pin_unmapped":      "documents.electronics",
+	"electronics.constraint_unreasoned":       "documents.electronics",
+	"electronics.part_eol":                    "documents.electronics",
+	"electronics.mate_pin_mismatch":           "documents.electronics",
+	"electronics.power_tree_invalid":          "documents.electronics",
+	"electronics.regulator_dropout":           "documents.electronics",
+	"electronics.regulator_thermal":           "documents.electronics",
+	// The board simulator rules (ADR-EMG-329 to ADR-EMG-331) fire only on
+	// a model with the electronics document, which no release has yet.
+	"electronics.simulator_missing":           "documents.electronics",
+	"electronics.simulator_part_uncovered":    "documents.electronics",
+	"electronics.simulator_external_unpinned": "documents.electronics",
+	"electronics.simulator_config_missing":    "documents.electronics",
+	"electronics.simulator_marker_unknown":    "documents.electronics",
+	"electronics.simulator_unit_missing":      "documents.electronics",
 	"method.step_unknown":                     "documents.method",
 	"process.accepted_by_missing":             "documents.process",
 	"process.artifact_type_unknown":           "documents.process",
@@ -53,6 +120,10 @@ var optInCodes = map[string]string{
 	"process.step_unknown":                    "documents.process",
 	"process.target_missing":                  "documents.process",
 	"process.tool_unknown":                    "documents.process",
+	// The AI decides rules (ADR-EMG-301) fire only on an acceptance with role
+	// ai-decides or a requirement note AI approved:, which no released model writes.
+	"acceptance.ai_decided":           "acceptedBy.role ai-decides, requirement notes AI approved:",
+	"acceptance.ai_decided_while_off": "acceptedBy.role ai-decides, requirement notes AI approved:",
 	// The strategy rules (ADR-EMG-293) fire only on the strategy documents.
 	"strategy.duplicate_id":           "documents.strategy",
 	"strategy.reference_unknown":      "documents.strategy",
@@ -173,7 +244,8 @@ func enforcedCodes(t *testing.T) map[string]bool {
 // opt-in code or a rank-0 code enforced from the start, and every enforced
 // code is still emitted. A rule enters the list
 // of enforced codes only when a release promotes it.
-// Mutation: dropping the lifecycle.poam_defers_undated row of engineRollouts fails this test.
+// Mutation: dropping the row of a rule in rollout from engineRollouts, or renaming the code a rule emits so
+// that it has no row, fails this test.
 // TRLC-LINKS: REQ-EMG-225
 func TestEveryNewRuleStartsInRollout(t *testing.T) {
 	emitted, enforced := emittedCodes(t), enforcedCodes(t)

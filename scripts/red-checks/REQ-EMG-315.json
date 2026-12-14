@@ -1,0 +1,19 @@
+{
+  "requirement": "REQ-EMG-315",
+  "checks": [
+    {
+      "file": "internal/electronics/nets.go",
+      "find": "\tif p.Type != \"power_in\" || ground[p.Net] {",
+      "replace": "\tif p.Type != \"power_in\" || ground[p.Net] || p.Net != \"\" {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./cmd/engkicad"],
+      "expected": { "verdict": "RED", "assertion": "TestPowerPinOffRailIsReported" }
+    },
+    {
+      "file": "internal/validate/electronics.go",
+      "find": "\tneed := sum * (1 + r.Margin()/100)",
+      "replace": "\tneed := sum",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestElectronics|TestPortSignals|TestRailBudget|TestParametricRail|TestPartsAre|TestConstraintsFit"],
+      "expected": { "verdict": "RED", "assertion": "TestRailBudgetWithMargin" }
+    }
+  ]
+}

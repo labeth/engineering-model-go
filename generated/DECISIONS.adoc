@@ -3467,10 +3467,11 @@ principle, a policy, a guardrail or a standard of origin organisation names an o
 inherits the owner of its parent and is a finding only when no parent up the local chain has one (a parent of a
 dependency is judged in its own model). ownership.owner_unresolved: an owner written as text. The reference check
 reports an owner ID that names no owner record as strategy.reference_unknown. The tier row is WWEEE (warning at poc and
-prototype, error from mvp); both rules enter the rollout at warn in v0.18, with enforce-new planned for v0.19.
+prototype, error from mvp); both rules enter the rollout at warn in v0.20, with enforce-new planned for v0.21.
 
 === Consequences
 
+- Amended on 2026-12-14 (recorded by the supervising agent): the rollout versions read v0.20 and v0.21, because v0.18 and v0.19 shipped without these rules. The owner, 2026-12-14, verbatim: "yes write the engine records yourself", to the question, verbatim: "May I write those engine records myself, including the three-deferral health decision and the v0.20 version amendment?", after the supervising agent's message, verbatim: "The matching amendment would read "in rollout at warn in v0.20 with enforce-new planned for v0.21". I recommend it, so the records match the code."
 - A model at mvp or above that adopts the enterprise or governance documents names an owner for each of these records, or raises or defers the rule.
 - Collaborators (businessCapabilities[].collaborators) and decision levels name further roles without making them accountable.
 
@@ -3493,13 +3494,14 @@ agent; accepted by the owner on 2026-12-09.
 
 Business capabilities are their own kind (BCAP-) in the enterprise document. A system or process model links to one with
 a trace link (supports) that states a fit (direct or partial); capability.fit_missing reports one without, tier row
-WWEEE, in rollout at warn in v0.18 with enforce-new planned for v0.19. An objective of the strategy may target a CAP- or
+WWEEE, in rollout at warn in v0.20 with enforce-new planned for v0.21. An objective of the strategy may target a CAP- or
 a BCAP- record, with the fit the schema requires. An application lists the capabilities it supports and may state a
 fit, but needs none: an application portfolio maps thousands of applications to capabilities, and its source does not
 know the fit, so a rule there would only be noise.
 
 === Consequences
 
+- Amended on 2026-12-14 (recorded by the supervising agent): the rollout versions read v0.20 and v0.21, because v0.18 and v0.19 shipped without these rules. The owner, 2026-12-14, verbatim: "yes write the engine records yourself", to the question, verbatim: "May I write those engine records myself, including the three-deferral health decision and the v0.20 version amendment?", after the supervising agent's message, verbatim: "The matching amendment would read "in rollout at warn in v0.20 with enforce-new planned for v0.21". I recommend it, so the records match the code."
 - A team states how its capability or flow serves the business capability, and a reviewer sees partial fits.
 - No CAP- record changes; the two kinds stay one definition each.
 
@@ -3550,11 +3552,12 @@ the implementing agent; accepted by the owner on 2026-12-09.
 replaces) and supersededBy (the decision that replaces it), all optional and checked as references.
 decision.superseded_by_missing: a decision with status superseded names no supersededBy. decision.supersede_unlinked: the
 supersededBy names no local decision, or that decision does not list it in supersedes; a successor of a dependency is
-judged in its own model. Tier row WWWEE (error from operational); both enter the rollout at warn in v0.18, with
-enforce-new planned for v0.19. The decisions of this repository record the chain of ADR-EMG-030.
+judged in its own model. Tier row WWWEE (error from operational); both enter the rollout at warn in v0.20, with
+enforce-new planned for v0.21. The decisions of this repository record the chain of ADR-EMG-030.
 
 === Consequences
 
+- Amended on 2026-12-14 (recorded by the supervising agent): the rollout versions read v0.20 and v0.21, because v0.18 and v0.19 shipped without these rules. The owner, 2026-12-14, verbatim: "yes write the engine records yourself", to the question, verbatim: "May I write those engine records myself, including the three-deferral health decision and the v0.20 version amendment?", after the supervising agent's message, verbatim: "The matching amendment would read "in rollout at warn in v0.20 with enforce-new planned for v0.21". I recommend it, so the records match the code."
 - Superseded decisions without a successor are warnings now and become errors at operational after the rollout; a model fixes them by naming the successor or defers the rule.
 
 [[ADR-EMG-299]]
@@ -3587,12 +3590,13 @@ absence is process.standard_edition_missing, process.flow_version_missing, proce
 strategy.initiative_owner_missing. decision.status takes draft: a draft is decision.draft, and its missing date, context,
 text or consequences decision.draft_incomplete, instead of the core errors. process.decider_missing becomes tier keyed.
 Every one of these has tier row WWEEE (a warning at poc and prototype, an error from mvp, as before); the new codes are in
-rollout at warn in v0.18 with enforce-new planned for v0.19. A decision of any other status without its text stays a
+rollout at warn in v0.20 with enforce-new planned for v0.21. A decision of any other status without its text stays a
 core error. Dependency direction for an enterprise architecture: the roles and decision levels are a library with no
 dependencies, the reference library depends on it, and team models depend on both; the example shows it.
 
 === Consequences
 
+- Amended on 2026-12-14 (recorded by the supervising agent): the rollout versions read v0.20 and v0.21, because v0.18 and v0.19 shipped without these rules. The owner, 2026-12-14, verbatim: "yes write the engine records yourself", to the question, verbatim: "May I write those engine records myself, including the three-deferral health decision and the v0.20 version amendment?", after the supervising agent's message, verbatim: "The matching amendment would read "in rollout at warn in v0.20 with enforce-new planned for v0.21". I recommend it, so the records match the code."
 - A converted module at prototype loads and checks, with its accountability debt as warnings; at mvp the same gaps are errors, so nothing gets weaker above prototype except that the new codes are warnings while in rollout.
 - A model below mvp no longer fails on a decision step without a Decide role; at mvp and above it does, as before.
 - The atlas strategy example names its initiative owner as portfolio::ACT-PORT-EXECUTIVE, since owner IDs are now checked.
@@ -3625,44 +3629,55 @@ values are any YAML and pass through unchanged: the engine never interprets them
 them, and an id inside them is no ID of the model. Go holds them in Bundle.Extensions (ExtensionDocument), every
 mapping a map[string]any, so they encode as YAML and JSON with sorted keys. Validation checks only the frame:
 extension.target_unknown (a records key that names no entity of the module) and extension.namespace_duplicate (a
-namespace given twice), in rollout at warn in v0.18 with enforce-new planned for v0.19, no tier row.
+namespace given twice), in rollout at warn in v0.20 with enforce-new planned for v0.21, no tier row.
 
 === Consequences
 
+- Amended on 2026-12-14 (recorded by the supervising agent): the rollout versions read v0.20 and v0.21, because v0.18 and v0.19 shipped without these rules. The owner, 2026-12-14, verbatim: "yes write the engine records yourself", to the question, verbatim: "May I write those engine records myself, including the three-deferral health decision and the v0.20 version amendment?", after the supervising agent's message, verbatim: "The matching amendment would read "in rollout at warn in v0.20 with enforce-new planned for v0.21". I recommend it, so the records match the code."
 - A tool keeps its display data beside the records it is about, in the module that owns them, and a renamed or removed record shows up as extension.target_unknown instead of silently orphaning the data.
 - The schema of the model records stays free of presentation; a field that turns out to be model data moves from an extension into the schema by its own decision.
 - Deferred, not part of this decision: publications of extensions (no publication facet exposes them, so a module above cannot read another module's extensions), extension data of a dependency's records, and a schema per namespace.
 
 [[ADR-EMG-301]]
-== ADR-EMG-301: A value stream carries the organisation's classification, value proposition and stakeholders, and a stage its source identity and the stages it refines
+== ADR-EMG-301: An AI agent may accept decisions and approve requirements while the tier decision turns AI decides on with a risk a person accepted
 
 Status:: accepted
-Date:: 2026-12-10
-Accepted by:: @labeth, on 2026-12-10, role owner, independence author
-Acceptance statement:: Accepted by the repository owner, verbatim: "accept ADR-EMG-300 to 305 and DEC-HEALTH-EA-FIELDS-2026-12-10".
+Date:: 2026-12-11
+Accepted by:: @labeth, on 2026-12-11, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "yes accept it", in answer to the supervising agent's question, verbatim: "Do you accept the ADR-EMG-301 change, where the grace applies only with an explicit `AI decides: no` and a project that never had the line gets the error?" Earlier on 2026-12-11 the owner had accepted the first text, verbatim: "yes accept all six as built", in answer to the supervising agent's six questions on the AI decides design as built. Recorded by the supervising agent.
 
 === Context
 
-The published data of an enterprise architecture team classifies its value streams in its own categories and groups,
-states each stream's value proposition and stakeholders, and lists for a stage of a specialised stream the stage of the
-general stream it refines. A stage also has an identity in the team's source tool, which a converter must keep so that
-a stage regrouped there keeps its stable ID. The value stream and stage of ADR-EMG-294 had no place for any of these.
-Recommended by the implementing agent; accepted by the owner on 2026-12-10.
+acceptance.actor_not_person (ADR-EMG-230) rejects every acceptance whose actor is an AI model or agent: an agent never
+accepts on the owner's behalf. A project owner wants to let an AI agent take design decisions and approve requirements
+for some work, and to turn that off for normal work, recording the choice as a risk. The tier decision already holds
+labelled lines that the engine and its consumers read (Tier:, Bundles:), and acceptance records already carry a free-text
+role. Requirements have no approval record, only a status. Options considered: (a) a lifecycle field in engmod.yml;
+(b) labelled lines in the accepted tier decision, which a person accepts and which carries the risk; (c) no engine change,
+leaving AI-made records as errors. (b) keeps the switch where the person's acceptance of the tier already is and needs no
+schema change. Recommended by the implementing agent; the owner accepted the first text on 2026-12-11. That text also
+gave the off grace to a project whose tier decision never had an AI decides line, so it was revised on 2026-12-11.
 
 === Decision
 
-#ValueStream gains category (the organisation's own classification of value streams, like the category of a capability
-map), group (a grouping within its category), valueProposition and stakeholders (text). #ValueStage gains extRef
-(#ExtRef, its identity in the source system; the stage record of the index carries its key), refines (#PartRef, the
-stages of other value streams, normally of those the stream specialises, that it refines; local VS-X/STAGE or
-alias::VS-X/STAGE) and stakeholders (text). refines is a checked reference of the strategy index with the prefix VS-:
-an unknown stage is strategy.reference_unknown, an undeclared alias strategy.dependency_undeclared and an unpublished
-one strategy.reference_unpublished, as for other part references.
+The accepted tier decision that lifecycle.tierDecision names turns the option on with AI decides: yes and AI decides
+risk: RISK-<ID>, when that risk is recorded accepted with a resolving acceptedBy of a person. An AI agent may then accept a
+decision with acceptedBy {actor: the agent, date, statement: rationale and options considered, role: ai-decides,
+independence: same-model or other-model} and approve a requirement with a notes line AI approved: <agent> <YYYY-MM-DD>;
+each is acceptance.ai_decided (warning), the audit list. Never under the option: a risk, a threat scenario, a DEC-TIER-*
+or DEC-INFO-CLASS decision or a decision that sets the option (acceptance.actor_not_person). The grace applies only
+with an explicit AI decides: no line in the tier decision: records dated on or before its acceptance date are
+acceptance.ai_decided_while_off (warning) and later ones do not count (acceptance.actor_not_person, or
+lifecycle.requirement_unapproved for a requirement). A project whose tier decision never had the line gets the
+error (acceptance.actor_not_person) for every acceptance by an AI agent. AcceptanceRefs.Resolves stays person-only.
+Covers REQ-EMG-301 to REQ-EMG-304.
 
 === Consequences
 
-- A page of value streams by category and group, and the refinement of the stages of a specialised stream, are generated from the model.
-- A stakeholder stays text; naming stakeholder records (STK-) instead is a later decision.
+- No schema change: the option is two labelled lines of a decision a person accepts, and the records use the existing role, independence and notes fields.
+- acceptance.ai_decided and acceptance.ai_decided_while_off fire only on records a model opts into (role ai-decides, AI approved:), so they need no rollout.
+- A consumer such as a project template parses the same two lines to show the option; a consumer gate that needs a person (a pull request approval, a release) is not changed by the option.
+- The engine cannot tell from the model when the option was on: the acceptance date of the tier decision that says AI decides: no bounds the records counted after it is turned off, and git history is the evidence of their dates.
 
 [[ADR-EMG-302]]
 == ADR-EMG-302: A data domain carries the organisation's classification, handling and placement of its data, and the capabilities that create and use it
@@ -3765,14 +3780,384 @@ on 2026-12-10.
 
 #ProcessFlow gains stepGroups ([...#StepGroup], {id: #StepID local to the flow, title, when}) and #ProcessStep gains
 group (#StepID). A step whose group names no step group of its flow is process.step_group_unknown, in rollout at warn in
-v0.18 with enforce-new planned for v0.19, no tier row; a step group ID given twice in a flow is process.duplicate_id. A
+v0.20 with enforce-new planned for v0.21, no tier row; a step group ID given twice in a flow is process.duplicate_id. A
 step group added, removed or changed and a step that moves to another group are MINOR changes of the flow version
 (process.flow_version_unbumped asks for at least a minor bump).
 
 === Consequences
 
+- Amended on 2026-12-14 (recorded by the supervising agent): the rollout versions read v0.20 and v0.21, because v0.18 and v0.19 shipped without these rules. The owner, 2026-12-14, verbatim: "yes write the engine records yourself", to the question, verbatim: "May I write those engine records myself, including the three-deferral health decision and the v0.20 version amendment?", after the supervising agent's message, verbatim: "The matching amendment would read "in rollout at warn in v0.20 with enforce-new planned for v0.21". I recommend it, so the records match the code."
 - A flow drawing with its groups is generated from the model, and a renamed group shows up as process.step_group_unknown on the steps that still name the old one.
 - A group is local to its flow; no other module references a step group.
+
+[[ADR-EMG-306]]
+== ADR-EMG-306: A value stream carries the organisation's classification, value proposition and stakeholders, and a stage its source identity and the stages it refines
+
+Status:: accepted
+Date:: 2026-12-10
+Accepted by:: @labeth, on 2026-12-10, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "accept ADR-EMG-300 to 305 and DEC-HEALTH-EA-FIELDS-2026-12-10".
+
+=== Context
+
+The published data of an enterprise architecture team classifies its value streams in its own categories and groups,
+states each stream's value proposition and stakeholders, and lists for a stage of a specialised stream the stage of the
+general stream it refines. A stage also has an identity in the team's source tool, which a converter must keep so that
+a stage regrouped there keeps its stable ID. The value stream and stage of ADR-EMG-294 had no place for any of these.
+Recommended by the implementing agent; accepted by the owner on 2026-12-10.
+
+=== Decision
+
+#ValueStream gains category (the organisation's own classification of value streams, like the category of a capability
+map), group (a grouping within its category), valueProposition and stakeholders (text). #ValueStage gains extRef
+(#ExtRef, its identity in the source system; the stage record of the index carries its key), refines (#PartRef, the
+stages of other value streams, normally of those the stream specialises, that it refines; local VS-X/STAGE or
+alias::VS-X/STAGE) and stakeholders (text). refines is a checked reference of the strategy index with the prefix VS-:
+an unknown stage is strategy.reference_unknown, an undeclared alias strategy.dependency_undeclared and an unpublished
+one strategy.reference_unpublished, as for other part references.
+
+=== Consequences
+
+- Renumbered on 2026-12-14 (recorded by the supervising agent): The repository owner, 2026-12-14, verbatim: "accept all your recommendations", answering the supervising agent's list "write out all things with your recommendations" (written by the agent), whose decision 8 was, verbatim: "Renumber ADR-EMG-301 to ADR-EMG-306 and REQ-EMG-301–316 to REQ-EMG-344–359, because those IDs are taken on master. Update the IDs in your two EA health decisions and the POA&M items, keeping your words verbatim with a note. Add one new health decision covering both sets of deferrals."; and the owner's answer, verbatim: "yes write the engine records yourself", to the question, verbatim: "May I write those engine records myself, including the three-deferral health decision and the v0.20 version amendment?". The quoted acceptance above keeps the IDs as the owner wrote them; ADR-EMG-301 of that text is ADR-EMG-306 here, and REQ-EMG-301 to REQ-EMG-316 are REQ-EMG-344 to REQ-EMG-359.
+- A page of value streams by category and group, and the refinement of the stages of a specialised stream, are generated from the model.
+- A stakeholder stays text; naming stakeholder records (STK-) instead is a later decision.
+
+[[ADR-EMG-310]]
+== ADR-EMG-310: Electronics is an optional document of the engine core, checked against the KiCad schematic and its netlist
+
+Status:: accepted
+Date:: 2026-12-11
+Accepted by:: @labeth, on 2026-12-11, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "yes accept both", in answer to the supervising agent's question "Do you accept ADR-EMG-310 and DEC-HEALTH-ELECTRONICS-2026-12-11 for the engine's electronics support?". Recorded by the supervising agent.
+
+=== Context
+
+A board designed in KiCad had none of the checks code has in the engine: nothing said which functional unit a sheet
+realizes, whether the pins of a connector carry the signals of the interface the firmware drives, whether a rail can feed
+its loads, whether a part is rated for its supply or whether two parts share an I2C address. The engine already models
+hardware items and hardware interfaces (HWIF-*), allocates requirements, traces code by markers and reports diagnostics by
+tier. KiCad 10 writes its schematic as s-expressions and exports an XML netlist with the connectivity, pin names and pin
+types (kicad-cli sch export netlist --format kicadxml), and accepts custom design rules in a .kicad_dru file. The owner
+asked for electronics in the engine. Recommended by the implementing agent; accepted by the owner on 2026-12-11.
+
+=== Decision
+
+documents.electronics is an optional document of every module with boards (BRD-), blocks (BLK-) that own sheets, ports
+(PORT-) that put an interface signal on a connector pin, rails (RAIL-) with a load budget, net classes (NC-), layout
+constraints (CON-) with their reasons, parts (PART-) with their identity, supply ratings and I2C address, verifications
+(VER-, shared with the control verifications; erc, drc, netlist, simulation, test, inspection) and the generated files.
+The hardware interface gains speedHz and signals (name, net); the requirement gains kind parametric with a quantity
+(name, unit, min, max). The family is in the engine core: internal/kicad reads the files, internal/electronics checks
+them, validate holds the model rules, and the trace and the code inference show the result. KiCad properties on sheets
+and symbols link the design to the model: EM_BLOCK (required on every sheet below the root, inherited by nested sheets),
+EM_IF, EM_REQ, EM_PART, MPN and Manufacturer. Connectivity comes from the XML netlist only, never from the raw schematic
+wires; without a netlist the net checks do not run and the engine says so (a warning), and a netlist whose references
+are not the schematic's is stale. The readers are bounded: files inside the model folder, no symlinks, 8 MiB per file,
+512 sheet files, 32 levels, 256 nested lists, 4 Mi nodes. Every finding is a diagnostic with an electronics.* code and
+a remedy; they fire only on the opt-in document, so none needs a rollout. A rail budget passes when
+sum(loads) x (1 + margin) <= max, margin 20 % by default; ground nets default to GND. Blocks become hardware trace items
+(kicad_sheet) that implement the requirements allocated to them, symbols with markers kicad_symbol items, and the
+verifications join the verification checks. The trace matrix gains one row per hardware interface with its hardware and
+its software only for a model with the document, so no existing output changes; architecture.interface_one_sided
+reports an interface that only one side implements (tier row WWWEE). engkicad rules writes the .kicad_dru (mm, mil, in
+and ps only, because KiCad rejects a whole rules file with another unit) and engkicad rust the Rust constants, one per
+port by port ID with documented fields; both are checked for drift.
+
+=== Consequences
+
+- Breaking for Go consumers: the Bundle has the electronics document, DocumentKinds lists it, HardwareInterface and Requirement have new optional fields and the facade aliases the new types; no existing model changes.
+- A KiCad project runs kicad-cli to export the netlist and the ERC and DRC reports; the engine never runs KiCad.
+- Not in this decision: PCB and DRC parity with the board file, net class parity with the .kicad_pro, simulation, ODB++ and IPC-2581 exports, a BOM export, connectivity from the raw schematic, generators for several boards in one file and symbol pin maps.
+
+[[ADR-EMG-323]]
+== ADR-EMG-323: The electronics design package is checked against the board file, the DRC report, the project file and the BOM exports of each variant
+
+Status:: accepted
+Date:: 2026-12-11
+Accepted by:: @labeth, on 2026-12-11, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "all as recommended" (2026-12-11T19:06:10Z), in answer to the supervising agent's recommendation to accept ADR-EMG-323 to ADR-EMG-328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics design package. The question shown, verbatim (2026-12-11T18:48:00Z, the second of three answers asked, one question for all six decisions, markdown and list layout removed): "Electronics design, engine #55: accept ADR-EMG-323 to 328, the choices for: the PCB and DRC read; the BOM format; variants; the release manifest; the electrical checks; the multi-language generators with the generated-code marker. I recommend yes." and "You can answer all three with "all as recommended"."; the message right before the answer, verbatim (2026-12-11T19:05:57Z): "To start, reply "all as recommended". That covers retiring the 3 checks, plus accepting ADR-EMG-323 to 328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics work." Recorded by the supervising agent. Confirmed on 2026-12-12 by the repository owner, verbatim: "you can contiune with approvals based on your recommendedation", to the agent's recommendation to record the question shown.
+
+=== Context
+
+ADR-EMG-310 checks the schematic and its netlist only and lists PCB and DRC parity, net class parity and a BOM as out of
+scope. A board is not designed until its layout matches the schematic, passes DRC, keeps the net classes of the model,
+lists a complete BOM per assembly variant and traces each layout rule to its reason. KiCad 10 writes the board as
+s-expressions, its DRC report as JSON (kicad-cli pcb drc --format json --schematic-parity), its project file as JSON
+with the net classes and their patterns, and its BOM per design variant as CSV (kicad-cli sch export bom --variant);
+the variant overrides are in the BOM export and not in the netlist. The owner asked for everything needed to create the
+design of a board, up to the step before production. Recommended by the implementing agent.
+
+=== Decision
+
+A board gains pcb, project, rules, bom (a path with {variant}), revision, ambientC, variants and release. The engine reads
+the .kicad_pcb directly with the bounded parser (footprints, pads and nets, copper layers, Edge.Cuts outline, title
+block), and the DRC report, the project file and the BOM exports as kicad-cli writes them. Each finding has a code:
+footprint_missing, footprint_extra, footprint_mismatch, pcb_net_mismatch, pcb_stackup_mismatch and netclass_drift are
+errors; drc_violation, drc_unrouted, drc_parity, drc_report_missing, bom_incomplete, bom_inconsistent and part_eol are
+tier rows WWWEE, so a prototype sees them as warnings and product and operational as errors; drc_warning is a warning.
+A DRC item is accepted only by a waiver (type, match, reason) on the drc verification. A variant is the KiCad 10 design
+variant of its name; exactly one is the default; its DNP and substituted references are checked against its BOM export
+(variant_mismatch). A part gains footprint, value, alternates, lifecycleDecision (an accepted decision keeps an eol
+part), thermal and regulator data. A layout constraint without reasons loads and is constraint_unreasoned instead of a
+load error, and each constraint is a hardware trace item of kind kicad_rule at its rule in the generated .kicad_dru;
+board.rules generates the rules next to the project, where KiCad reads them.
+
+=== Consequences
+
+- Breaking for Go consumers: Board, Part, Rail, Port, HardwareSignal and ElectronicsVerification have new optional fields, the facade aliases the new types and a constraint without reasons loads; no existing model changes.
+- A KiCad project runs kicad-cli for the DRC report and the BOM exports; engkicad check reads them and never runs KiCad.
+- Not in this decision: tracks and zones beyond what DRC judges, ODB++ and IPC-2581, production orders, stock and prices.
+
+[[ADR-EMG-324]]
+== ADR-EMG-324: engkicad release makes the design package of a board with kicad-cli and a manifest of hashes that the release checks hold
+
+Status:: accepted
+Date:: 2026-12-11
+Accepted by:: @labeth, on 2026-12-11, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "all as recommended" (2026-12-11T19:06:10Z), in answer to the supervising agent's recommendation to accept ADR-EMG-323 to ADR-EMG-328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics design package. The question shown, verbatim (2026-12-11T18:48:00Z, the second of three answers asked, one question for all six decisions, markdown and list layout removed): "Electronics design, engine #55: accept ADR-EMG-323 to 328, the choices for: the PCB and DRC read; the BOM format; variants; the release manifest; the electrical checks; the multi-language generators with the generated-code marker. I recommend yes." and "You can answer all three with "all as recommended"."; the message right before the answer, verbatim (2026-12-11T19:05:57Z): "To start, reply "all as recommended". That covers retiring the 3 checks, plus accepting ADR-EMG-323 to 328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics work." Recorded by the supervising agent. Confirmed on 2026-12-12 by the repository owner, verbatim: "you can contiune with approvals based on your recommendedation", to the agent's recommendation to record the question shown.
+
+=== Context
+
+A released board needs a fixed package for the steps after design: the schematic PDF, Gerbers, drill files, the
+pick-and-place and BOM of each variant, a STEP model and the fabrication and assembly drawings, all from one revision
+of the sources, with ERC and DRC clean. kicad-cli writes each of them. A checked-in package goes stale when a source
+changes after the release; git does not keep file times, so newer than the sources cannot be read from the files.
+Recommended by the implementing agent.
+
+=== Decision
+
+engkicad release --model --board [--out] [--kicad-cli] [--commit] runs the kicad-cli exports of the board with no shell
+in the model folder (a wrapper may start kicad-cli in a container), each into its own folder of the release folder,
+adds the normalized BOM of each variant and writes manifest.json (engkicad-release/2, amended on 2026-12-12): board,
+revision, KiCad version, commit, the model elements of the board, the variants, the sha256 of each source (sheet files,
+board file, project file, rules) and of each file with its kind and variant, and the sha256 of each variant of the board
+and of each part its BOM lines name. The manifest format changes only by a new version: a new field is a new version,
+and readers keep the old one, so the checks and a rerun read engkicad-release/1 (without the part and variant hashes)
+and engkicad-release/2. It empties only a folder that already holds a manifest. A board with
+release.status released is held to its package: release_incomplete (no manifest, another format or board, a missing
+output kind or variant), release_stale (a file or source that differs from its hash, a source not listed),
+revision_mismatch (a manifest, schematic or board file of another revision) and release_stale also for a part or variant
+that differs from its hash in a format 2 manifest, and release_unclean (ERC or DRC not pass,
+waived items excepted). A verification of kind release passes when the package checks find no error, and the trace
+counts it.
+
+=== Consequences
+
+- engkicad gains the release command; it is the only engine command that runs KiCad, and only when asked.
+- A released package is committed with its manifest; any change of a source needs a new release, normally with a new revision.
+- Amended on 2026-12-12 and accepted by the repository owner, verbatim: "lets accept all according to your recommendations" (2026-12-12), in answer to the supervising agent's question that begins, verbatim: "Hashing the model's parts and variants into the manifest changes the `engkicad-release/1` format...", with its recommendation, verbatim: "A. New version `engkicad-release/2` with the hashes; readers accept /1 and /2", and the line on how the format may change, verbatim: "a new field is a new version, and readers keep the old one". Basis: review finding R5, the packaged BOM takes the life cycle, export class and alternates of a part from the model, which the format 1 manifest does not hash, so an edited part was not stale. Recorded by the supervising agent.
+
+[[ADR-EMG-325]]
+== ADR-EMG-325: The normalized BOM engkicad-bom/1 is the stable hand-off format of a board variant
+
+Status:: accepted
+Date:: 2026-12-11
+Accepted by:: @labeth, on 2026-12-11, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "all as recommended" (2026-12-11T19:06:10Z), in answer to the supervising agent's recommendation to accept ADR-EMG-323 to ADR-EMG-328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics design package. The question shown, verbatim (2026-12-11T18:48:00Z, the second of three answers asked, one question for all six decisions, markdown and list layout removed): "Electronics design, engine #55: accept ADR-EMG-323 to 328, the choices for: the PCB and DRC read; the BOM format; variants; the release manifest; the electrical checks; the multi-language generators with the generated-code marker. I recommend yes." and "You can answer all three with "all as recommended"."; the message right before the answer, verbatim (2026-12-11T19:05:57Z): "To start, reply "all as recommended". That covers retiring the 3 checks, plus accepting ADR-EMG-323 to 328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics work." Recorded by the supervising agent. Confirmed on 2026-12-12 by the repository owner, verbatim: "you can contiune with approvals based on your recommendedation", to the agent's recommendation to record the question shown.
+
+=== Context
+
+The steps after design (purchasing, stock, assembly) need the parts of each variant in one format that does not change
+with the BOM presets of a KiCad project. Recommended by the implementing agent.
+
+=== Decision
+
+engkicad bom --model --board [--out] writes, per variant, <variant>.bom.json and <variant>.bom.csv from the kicad-cli
+BOM export of the variant and the parts of the model; engkicad release writes them into the package. The JSON is
+{format: engkicad-bom/1, board, revision, variant, lines[{part, mpn, manufacturer, value, footprint, quantity,
+references, fitted, lifecycle, exportClass, alternates}]}, one line per fitted state, MPN, value, footprint and part,
+fitted lines first, references in natural order; the CSV has the same columns. No time stamps: the same design gives
+the same bytes. A change of a field is a new format version.
+
+=== Consequences
+
+- Production and inventory tools read engkicad-bom/1 and never the KiCad BOM presets.
+
+[[ADR-EMG-326]]
+== ADR-EMG-326: A model holds several boards, and a mate joins the connectors of two boards pin by pin
+
+Status:: accepted
+Date:: 2026-12-11
+Accepted by:: @labeth, on 2026-12-11, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "all as recommended" (2026-12-11T19:06:10Z), in answer to the supervising agent's recommendation to accept ADR-EMG-323 to ADR-EMG-328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics design package. The question shown, verbatim (2026-12-11T18:48:00Z, the second of three answers asked, one question for all six decisions, markdown and list layout removed): "Electronics design, engine #55: accept ADR-EMG-323 to 328, the choices for: the PCB and DRC read; the BOM format; variants; the release manifest; the electrical checks; the multi-language generators with the generated-code marker. I recommend yes." and "You can answer all three with "all as recommended"."; the message right before the answer, verbatim (2026-12-11T19:05:57Z): "To start, reply "all as recommended". That covers retiring the 3 checks, plus accepting ADR-EMG-323 to 328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics work." Recorded by the supervising agent. Confirmed on 2026-12-12 by the repository owner, verbatim: "you can contiune with approvals based on your recommendedation", to the agent's recommendation to record the question shown.
+
+=== Context
+
+A product often has several boards on cables or board-to-board connectors (a main board and a sensor breakout). The
+checks of ADR-EMG-310 ran per board but a port named no board, a rail was on every board and nothing checked that two
+boards agree on the pins of the connectors that join them. Recommended by the implementing agent.
+
+=== Decision
+
+A port and a rail may name their board; a port without one is on each board that has its connector, and a port without
+a board on several boards is port_net_mismatch with the remedy to set the board. A mate (MATE-) names an interface, two
+ends (board and connector) and an optional pin map (pin for pin without one); mate_pin_mismatch reports a pin whose
+ports on the two ends carry different signals and a port of one end with no mated port on the other. The pull-up of an
+open-drain interface net counts on any board that has the net.
+
+=== Consequences
+
+- A model with several boards sets the board of its ports and rails; a model with one board needs no change.
+
+[[ADR-EMG-327]]
+== ADR-EMG-327: Small electrical analyses of the netlist and the power tree, and simulation results by a declared measure
+
+Status:: accepted
+Date:: 2026-12-11
+Accepted by:: @labeth, on 2026-12-11, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "all as recommended" (2026-12-11T19:06:10Z), in answer to the supervising agent's recommendation to accept ADR-EMG-323 to ADR-EMG-328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics design package. The question shown, verbatim (2026-12-11T18:48:00Z, the second of three answers asked, one question for all six decisions, markdown and list layout removed): "Electronics design, engine #55: accept ADR-EMG-323 to 328, the choices for: the PCB and DRC read; the BOM format; variants; the release manifest; the electrical checks; the multi-language generators with the generated-code marker. I recommend yes." and "You can answer all three with "all as recommended"."; the message right before the answer, verbatim (2026-12-11T19:05:57Z): "To start, reply "all as recommended". That covers retiring the 3 checks, plus accepting ADR-EMG-323 to 328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics work." Recorded by the supervising agent. Confirmed on 2026-12-12 by the repository owner, verbatim: "you can contiune with approvals based on your recommendedation", to the agent's recommendation to record the question shown.
+
+=== Context
+
+A schematic can pass ERC and still have an I2C bus without pull-ups, an IC without decoupling, a connector pin outside
+the interface contract or an LDO that overheats. Each of these is a small rule on the netlist and the model. A
+simulation (ngspice) proves a circuit value but its result was a file the engine could not read. Recommended by the
+implementing agent.
+
+=== Decision
+
+A rail may have a supply (ldo or switching, part, from, efficiencyPct); the demand of a rail is its loads plus the
+input current of the rails it feeds, recursively, so the budget of an input rail includes its regulators
+(power_tree_invalid for a supply from no rail or a loop). regulator_dropout: an LDO whose input band low less the
+nominal output is below the dropout. regulator_thermal: Ta + P x thetaJA above maxTjC, P = (Vin - Vout) x I + Vin x Iq
+for an LDO, Pout x (1/eta - 1) for a switching supply, I the demand with margin, Ta the board's ambientC (25 by
+default); both tier rows WWEEE. pullup_missing (an I2C SDA or SCL or an openDrain signal with no fitted R to a rail on
+any board, or open-collector pins of two parts without one) and decoupling_missing (a fitted U or IC supply pin on a
+rail with no fitted C to ground on its sheet) are WWWEE; connector_pin_unmapped (a used signal pin of a connector with
+ports and no port) is a warning. A simulation verification with a measure (name, min, max, unit) passes when the
+ngspice output line name = value is within the limits.
+
+=== Consequences
+
+- The analyses recognize parts by reference prefix and pins by KiCad electrical type; a design that names them otherwise needs a waiver or a rename.
+
+[[ADR-EMG-328]]
+== ADR-EMG-328: Generated constants are the contract of a hardware interface, in every language, and carry its data objects
+
+Status:: accepted
+Date:: 2026-12-11
+Accepted by:: @labeth, on 2026-12-11, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "all as recommended" (2026-12-11T19:06:10Z), in answer to the supervising agent's recommendation to accept ADR-EMG-323 to ADR-EMG-328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics design package. The question shown, verbatim (2026-12-11T18:48:00Z, the second of three answers asked, one question for all six decisions, markdown and list layout removed): "Electronics design, engine #55: accept ADR-EMG-323 to 328, the choices for: the PCB and DRC read; the BOM format; variants; the release manifest; the electrical checks; the multi-language generators with the generated-code marker. I recommend yes." and "You can answer all three with "all as recommended"."; the message right before the answer, verbatim (2026-12-11T19:05:57Z): "To start, reply "all as recommended". That covers retiring the 3 checks, plus accepting ADR-EMG-323 to 328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics work." Recorded by the supervising agent. Confirmed on 2026-12-12 by the repository owner, verbatim: "you can contiune with approvals based on your recommendedation", to the agent's recommendation to record the question shown.
+
+=== Context
+
+The Rust constants of the hardware interfaces were one language; firmware, host tools, tests and RTL also use the
+pins, speeds and addresses, in C, Go, TypeScript, Python and SystemVerilog. A generated file that links an interface
+would make architecture.interface_one_sided pass without any driver, and nothing said which data an interface carries.
+Recommended by the implementing agent.
+
+=== Decision
+
+engkicad c, go, ts, py and sv write the contract of electronics.generate next to rust, from one model of sections
+(speed, ports, I2C addresses), each file marked ENGMODEL-OWNER-UNIT (electronics.generate.ownerUnit) and
+ENGMODEL-GENERATED: engkicad <subcommand>, each section ENGMODEL-LINKS: HWIF-..., DATA-.... A marked file is the
+contract, never the implementation: the trace keeps it out of the software side of an interface, and a marker on any
+other file is electronics.generated_marker_foreign. A hardware interface lists dataObjects; a data object no
+hand-written code of a unit on the interface links, and code that links an interface and a data object it does not
+carry, are findings with tier row WWWEE. engkicad rules also writes the rules path of each board.
+
+=== Consequences
+
+- A device tree overlay is not generated yet; it is a follow-up.
+- Golden files and compile checks keep the six outputs stable; each compile check runs where its tool is installed, and CI installs a pinned tsc and verilator so all six run there.
+
+[[ADR-EMG-329]]
+== ADR-EMG-329: A board has simulators at two levels, a firmware emulator and a host board model
+
+Status:: accepted
+Date:: 2026-12-11
+Accepted by:: @labeth, on 2026-12-12, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "you can contiune with approvals based on your recommendedation", in answer to the supervising agent's question, verbatim: "Do you accept ADR-EMG-329 to 331, including the three tier differences above?", with its recommendation, verbatim: "I'd keep all three: they make the checks stricter, never looser, and none of them weakens your choices." The three tier differences are the extra simulator_config_missing code, simulator_external_unpinned as a warning at poc and prototype, and simulator_marker_unknown as an error at every tier. Recorded by the supervising agent.
+
+=== Context
+
+Firmware and application code of a board can only run where the board is, unless the board is simulated. Two levels
+are in use: a firmware emulator runs the real firmware binary on an emulated MCU with simulated peripherals (Renode,
+QEMU), and a host board model runs the application on the host against simulated devices behind the HAL. Basis: the
+owner's choice of 2026-12-11, "Both levels", among the options the supervising agent gave (sim kind). Recommended by
+the implementing agent.
+
+=== Decision
+
+The electronics document gains simulators (SIM-*): one entry per simulator of a board, with its board and its kind,
+firmware_emulator or host_model. A board may have either or both; a board counts as simulated with one of either kind.
+An optional command says how to run it. The model records the simulators and what they cover; running them and their
+results stay with the project's tests and verifications.
+
+=== Consequences
+
+- A board can declare an emulator and a host model at once; neither level is preferred by the checks.
+- The engine does not start a simulator; a test or verification of the project runs it.
+
+[[ADR-EMG-330]]
+== ADR-EMG-330: A board without a simulator is a warning from tier mvp and an error from tier product
+
+Status:: accepted
+Date:: 2026-12-11
+Accepted by:: @labeth, on 2026-12-12, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "you can contiune with approvals based on your recommendedation", in answer to the supervising agent's question, verbatim: "Do you accept ADR-EMG-329 to 331, including the three tier differences above?", with its recommendation, verbatim: "I'd keep all three: they make the checks stricter, never looser, and none of them weakens your choices." The three tier differences are the extra simulator_config_missing code, simulator_external_unpinned as a warning at poc and prototype, and simulator_marker_unknown as an error at every tier. Recorded by the supervising agent.
+
+=== Context
+
+A simulator is not needed to explore a board at poc or prototype, but a product needs one to test firmware without
+hardware. The engine keys the severity of a code by the project tier (validate.TierPolicy, ADR-EMG-031); its row
+DDWEE is deferred at poc and prototype (reported as debt, never blocking), a warning at mvp and an error from product.
+Basis: the owner's choice of 2026-12-11, "Error from product": the check warns when a board has no simulator from
+tier mvp and is an error from tier product; poc and prototype are not asked. Recommended by the implementing agent.
+
+=== Decision
+
+electronics.simulator_missing (a board no simulator names) and electronics.simulator_part_uncovered (a part the
+firmware sees that no simulator of its board covers) have tier row DDWEE, and so do the two codes of a declared
+simulator that does not exist, electronics.simulator_unit_missing and electronics.simulator_config_missing. Without a
+tier the first two are warnings and the last two errors. electronics.simulator_external_unpinned has row WWWEE and
+electronics.simulator_marker_unknown, a broken link, is an error at every tier. The codes are stable; a project flow
+that keeps its own tier mapping maps these codes the same way.
+
+=== Consequences
+
+- A prototype board without a simulator shows deferred findings only; the same board at product fails the check.
+- engineering-flow maps the severity of these codes by tier in its own check, in a separate change.
+
+[[ADR-EMG-331]]
+== ADR-EMG-331: Board simulators are declared in the model and their coverage of the board parts is checked
+
+Status:: accepted
+Date:: 2026-12-11
+Accepted by:: @labeth, on 2026-12-12, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "you can contiune with approvals based on your recommendedation", in answer to the supervising agent's question, verbatim: "Do you accept ADR-EMG-329 to 331, including the three tier differences above?", with its recommendation, verbatim: "I'd keep all three: they make the checks stricter, never looser, and none of them weakens your choices." The three tier differences are the extra simulator_config_missing code, simulator_external_unpinned as a warning at poc and prototype, and simulator_marker_unknown as an error at every tier. Recorded by the supervising agent.
+
+=== Context
+
+A declared simulator says nothing about which parts it simulates. The firmware depends on the parts it talks to: the
+MCU and the devices on its buses and pins. A simulator in the project is code, which the engine already traces by
+markers; an external simulator is a tool whose version decides what it emulates. Basis: the owner's choice of
+2026-12-11, "Declared + coverage": the model gets simulator entries per board; an in-project simulator is a model unit
+whose code is tagged with trace markers naming the board and each part it simulates; an external simulator names the
+tool, a pinned version (and a digest or checksum where available) and its platform or configuration file in the
+repository; the check flags board parts no simulator covers, with coverage asked of the active parts with a
+firmware-visible interface (MCU, I2C or SPI devices, GPIO-connected parts) and not of passives, connectors and power
+parts. Recommended by the implementing agent.
+
+=== Decision
+
+A simulator has source project (a functional unit in unit) or external (tool with name, version and digest, config,
+and covers); the CUE schema holds each to its fields. The code of an in-project simulator carries
+ENGMODEL-SIMULATES: <BRD-ID>: <part>, <part> (a reference designator or a PART-* record) in files whose
+ENGMODEL-OWNER-UNIT is the simulator's unit; internal/codescan reads the markers and internal/electronics checks them:
+an unknown board or part, or a marker outside the board's in-project simulators, is simulator_marker_unknown, and a
+simulator whose unit has no marker is simulator_unit_missing. An external tool needs an exact version and, when given,
+a sha256 or sha512 digest (simulator_external_unpinned); its config must be a readable file inside the model folder
+(simulator_config_missing). The firmware sees a fitted IC (reference U or IC) that is no rail regulator and whose
+EM_IF names a hardware interface, whose part has an I2C address or that shares a signal net with another such IC;
+a part's firmwareVisible overrides this. The trace gains a simulator code item per marker and external simulator and
+a simulators row per simulator in the matrix.
+
+=== Consequences
+
+- An analog IC on a net with the MCU is asked until its part says firmwareVisible: false; an LED or button on a GPIO is not asked until its part says firmwareVisible: true.
+- A digest is optional because not every tool publishes one; a tool with a container image or release checksum should record it.
+- Markers in a test file count when the file names the simulator unit in ENGMODEL-OWNER-UNIT.
 
 [[DEC-CODE-EXEMPT-MODEL-ONLY]]
 == DEC-CODE-EXEMPT-MODEL-ONLY: Eight machine elements are model-only and have no code site, so they are exempt from element to code coverage
@@ -3804,6 +4189,35 @@ element, not by machine, so a new state or transition of the same machines is st
 - If a later change adds code that implements one of the eight, code.exemption_unused makes the exemption an error until it is removed.
 - A reviewer reads one decision to see every element that is deliberately not implemented.
 
+[[DEC-HEALTH-AI-DECIDES-2026-12-11]]
+== DEC-HEALTH-AI-DECIDES-2026-12-11: The requirements of the AI decides option stay implemented, deferred by one POA&M item, until a person reviews them
+
+Status:: accepted
+Date:: 2026-12-11
+Accepted by:: @labeth, on 2026-12-11, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "accept the health decisions too", given when the supervising agent listed this decision among the health decisions of the AI decides change. Recorded by the supervising agent.
+
+=== Context
+
+REQ-EMG-301 to REQ-EMG-304 (the AI decides option, ADR-EMG-301) are new. A requirement is never verified without a
+person's review; an AI review does not count as one. At the operational tier a requirement that is not verified is
+lifecycle.requirement_unverified, an error, so the model check fails unless a POA&M item defers it. The new item
+POAM-HUMAN-REVIEW-AI-DECIDES-2026-12-11 grows the deferred set against the base revision, which enghealth check reports
+as health.policy_weakened until health.policyDecision names an accepted decision that records it. Recommended by the
+implementing agent; accepted by the owner on 2026-12-11.
+
+=== Decision
+
+REQ-EMG-301 to REQ-EMG-304 stay implemented and POAM-HUMAN-REVIEW-AI-DECIDES-2026-12-11 (due 2027-01-31, with a reason)
+defers their lifecycle.requirement_unverified until a person reviews the change and records verified. Once the owner
+accepts this decision, health.policyDecision of engmod.yml names it, which records the growth of the deferred set for
+enghealth check.
+
+=== Consequences
+
+- Until the owner accepts it, engmod.yml keeps health.policyDecision at DEC-HEALTH-STRATEGY-API-2026-12-09 and enghealth check against the base reports health.policy_weakened for the larger deferred set; once accepted, health.policyDecision names this decision, which records it.
+- Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; the item then matches nothing and is lifecycle.poam_defers_unused, so it is removed with the review.
+
 [[DEC-HEALTH-BASELINE]]
 == DEC-HEALTH-BASELINE: The existing code health debt of engineering-model-go is recorded in model/health-baseline.json
 
@@ -3831,6 +4245,35 @@ is excluded from the scan, not baselined.
 - Baselined findings are neither errors nor counted by the gate but still count toward the score.
 - Paying the debt down is done by fixing the code and rewriting the baseline; reversing the decision makes every listed finding an error again.
 
+[[DEC-HEALTH-BOARD-SIMULATORS-2026-12-11]]
+== DEC-HEALTH-BOARD-SIMULATORS-2026-12-11: The requirements of the board simulators stay implemented, deferred by one POA&M item, until a person reviews them
+
+Status:: accepted
+Date:: 2026-12-11
+Accepted by:: @labeth, on 2026-12-12, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "lets accept all according to your recommendations" (2026-12-12), in answer to the supervising agent's question, verbatim: "Do you accept DEC-HEALTH-BOARD-SIMULATORS-2026-12-11? It defers the 'not yet verified' findings on the five new simulator requirements until 2027-01-31, while they wait for a person's review.", with its recommendation, verbatim: "That's the same pattern as the other health deferrals, and I recommend accepting it." Recorded by the supervising agent.
+
+=== Context
+
+REQ-EMG-339 to REQ-EMG-343 (the board simulators, ADR-EMG-329 to ADR-EMG-331) are new. A requirement is never verified
+without a person's review; an AI review does not count as one. At the operational tier a requirement that is not
+verified is lifecycle.requirement_unverified, an error, so the model check fails unless a POA&M item defers it. The new
+item POAM-HUMAN-REVIEW-BOARD-SIMULATORS-2026-12-11 grows the deferred set against the base revision, which enghealth
+check reports as health.policy_weakened until health.policyDecision names an accepted decision that records it.
+Recommended by the implementing agent.
+
+=== Decision
+
+REQ-EMG-339 to REQ-EMG-343 stay implemented and POAM-HUMAN-REVIEW-BOARD-SIMULATORS-2026-12-11 (due 2027-01-31, with a
+reason) defers their lifecycle.requirement_unverified until a person reviews the change and records verified. When the
+owner accepts this decision, health.policyDecision of engmod.yml names it, which records the growth of the deferred
+set for enghealth check.
+
+=== Consequences
+
+- Until the owner accepts it, enghealth check against a base without the item reports health.policy_weakened.
+- Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified.
+
 [[DEC-HEALTH-EA-2026-12-09]]
 == DEC-HEALTH-EA-2026-12-09: The requirements of the enterprise architecture kinds stay implemented, deferred by one POA&M item, until a person reviews them
 
@@ -3841,7 +4284,7 @@ Acceptance statement:: Accepted by the repository owner, verbatim: "accept ADR-E
 
 === Context
 
-REQ-EMG-301 to REQ-EMG-311 (the enterprise and governance documents, module kind library, the owner, fit and supersede
+REQ-EMG-344 to REQ-EMG-354 (the enterprise and governance documents, module kind library, the owner, fit and supersede
 rules, composition, the MCP tools, the Go facade, the links of other documents and the accountability rules, ADR-EMG-294
 to ADR-EMG-299) are new. A requirement is never verified
 without a person's review; an AI review does not count as one. At the operational tier a requirement that is not verified
@@ -3852,14 +4295,43 @@ implementing agent; accepted by the owner on 2026-12-09.
 
 === Decision
 
-REQ-EMG-301 to REQ-EMG-311 stay implemented and POAM-HUMAN-REVIEW-EA-2026-12-09 (due 2027-01-31, with a reason) defers
+REQ-EMG-344 to REQ-EMG-354 stay implemented and POAM-HUMAN-REVIEW-EA-2026-12-09 (due 2027-01-31, with a reason) defers
 their lifecycle.requirement_unverified until a person reviews the change and records verified. health.policyDecision of engmod.yml names it, which records the growth of the deferred set for enghealth
 check.
 
 === Consequences
 
+- Renumbered on 2026-12-14 (recorded by the supervising agent): The repository owner, 2026-12-14, verbatim: "accept all your recommendations", answering the supervising agent's list "write out all things with your recommendations" (written by the agent), whose decision 8 was, verbatim: "Renumber ADR-EMG-301 to ADR-EMG-306 and REQ-EMG-301–316 to REQ-EMG-344–359, because those IDs are taken on master. Update the IDs in your two EA health decisions and the POA&M items, keeping your words verbatim with a note. Add one new health decision covering both sets of deferrals."; and the owner's answer, verbatim: "yes write the engine records yourself", to the question, verbatim: "May I write those engine records myself, including the three-deferral health decision and the v0.20 version amendment?". The quoted acceptance above keeps the IDs as the owner wrote them; ADR-EMG-301 of that text is ADR-EMG-306 here, and REQ-EMG-301 to REQ-EMG-316 are REQ-EMG-344 to REQ-EMG-359.
 - health.policyDecision names it, so enghealth check against the base records the growth of the deferred set.
 - Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.
+
+[[DEC-HEALTH-EA-BOARD-SIMULATORS-2026-12-14]]
+== DEC-HEALTH-EA-BOARD-SIMULATORS-2026-12-14: The merged health policy defers the enterprise architecture and board simulator requirements by their three accepted POA&M items until a person reviews them
+
+Status:: accepted
+Date:: 2026-12-14
+Accepted by:: @labeth, on 2026-12-14, role owner, independence author
+Acceptance statement:: The repository owner, 2026-12-14, verbatim: "accept all your recommendations", answering the supervising agent's list "write out all things with your recommendations" (written by the agent), whose decision 8 ended, verbatim: "Add one new health decision covering both sets of deferrals."; and, verbatim: "yes write the engine records yourself", to the question, verbatim: "May I write those engine records myself, including the three-deferral health decision and the v0.20 version amendment?", after the supervising agent's message that this decision names three POA&M items, POAM-HUMAN-REVIEW-EA-2026-12-09, POAM-HUMAN-REVIEW-EA-FIELDS-2026-12-10 and POAM-HUMAN-REVIEW-BOARD-SIMULATORS-2026-12-11, all already accepted, so nothing new is deferred. Recorded by the supervising agent.
+
+=== Context
+
+Pull request #52 (the enterprise architecture kinds) and master each name their own health decision in health.policyDecision of
+engmod.yml: DEC-HEALTH-EA-FIELDS-2026-12-10 on the branch (with DEC-HEALTH-EA-2026-12-09 before it) and
+DEC-HEALTH-BOARD-SIMULATORS-2026-12-11 on master. The field takes one decision, and against master as the base the merged branch
+grows the deferred set by the two enterprise architecture items. Written by the supervising agent.
+
+=== Decision
+
+health.policyDecision names this decision. It records the deferred set of three accepted POA&M items, each due 2027-01-31:
+POAM-HUMAN-REVIEW-EA-2026-12-09 (REQ-EMG-344 to REQ-EMG-354, DEC-HEALTH-EA-2026-12-09),
+POAM-HUMAN-REVIEW-EA-FIELDS-2026-12-10 (REQ-EMG-355 to REQ-EMG-359, DEC-HEALTH-EA-FIELDS-2026-12-10) and
+POAM-HUMAN-REVIEW-BOARD-SIMULATORS-2026-12-11 (REQ-EMG-339 to REQ-EMG-343, DEC-HEALTH-BOARD-SIMULATORS-2026-12-11). It defers
+nothing that those three decisions did not defer.
+
+=== Consequences
+
+- The three earlier decisions stay accepted as they are; this one only joins what they record into the one value health.policyDecision takes.
+- Each requirement leaves its item when a person has reviewed it and engws status-suggest records verified.
 
 [[DEC-HEALTH-EA-FIELDS-2026-12-10]]
 == DEC-HEALTH-EA-FIELDS-2026-12-10: The requirements of the enterprise record fields, step groups and extension document stay implemented, deferred by one POA&M item, until a person reviews them
@@ -3871,25 +4343,85 @@ Acceptance statement:: Accepted by the repository owner, verbatim: "accept ADR-E
 
 === Context
 
-REQ-EMG-312 to REQ-EMG-316 (the fields of value streams, stages, data domains, applications and obligations, their
-references, process step groups and the extension document, ADR-EMG-300 to ADR-EMG-305) are new. A requirement is never
+REQ-EMG-355 to REQ-EMG-359 (the fields of value streams, stages, data domains, applications and obligations, their
+references, process step groups and the extension document, ADR-EMG-300 and ADR-EMG-302 to ADR-EMG-306) are new. A requirement is never
 verified without a person's review; an AI review does not count as one. At the operational tier a requirement that is
 not verified is lifecycle.requirement_unverified, an error, so the model check fails unless a POA&M item defers it. The
 new item POAM-HUMAN-REVIEW-EA-FIELDS-2026-12-10 grows the deferred set; DEC-HEALTH-EA-2026-12-09, which
-health.policyDecision names, records REQ-EMG-301 to REQ-EMG-311 only. Recommended by the implementing agent; accepted by the owner
+health.policyDecision names, records REQ-EMG-344 to REQ-EMG-354 only. Recommended by the implementing agent; accepted by the owner
 on 2026-12-10.
 
 === Decision
 
-REQ-EMG-312 to REQ-EMG-316 stay implemented and POAM-HUMAN-REVIEW-EA-FIELDS-2026-12-10 (due 2027-01-31, with a reason)
+REQ-EMG-355 to REQ-EMG-359 stay implemented and POAM-HUMAN-REVIEW-EA-FIELDS-2026-12-10 (due 2027-01-31, with a reason)
 defers their lifecycle.requirement_unverified until a person reviews the change and records verified. health.policyDecision of engmod.yml
 names it, which records the growth of the deferred set for
 enghealth check.
 
 === Consequences
 
+- Renumbered on 2026-12-14 (recorded by the supervising agent): The repository owner, 2026-12-14, verbatim: "accept all your recommendations", answering the supervising agent's list "write out all things with your recommendations" (written by the agent), whose decision 8 was, verbatim: "Renumber ADR-EMG-301 to ADR-EMG-306 and REQ-EMG-301–316 to REQ-EMG-344–359, because those IDs are taken on master. Update the IDs in your two EA health decisions and the POA&M items, keeping your words verbatim with a note. Add one new health decision covering both sets of deferrals."; and the owner's answer, verbatim: "yes write the engine records yourself", to the question, verbatim: "May I write those engine records myself, including the three-deferral health decision and the v0.20 version amendment?". The quoted acceptance above keeps the IDs as the owner wrote them; ADR-EMG-301 of that text is ADR-EMG-306 here, and REQ-EMG-301 to REQ-EMG-316 are REQ-EMG-344 to REQ-EMG-359.
 - health.policyDecision names this decision, so enghealth check against the base records the growth of the deferred set by these five requirements.
 - Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.
+
+[[DEC-HEALTH-ELECTRONICS-2026-12-11]]
+== DEC-HEALTH-ELECTRONICS-2026-12-11: The requirements of the electronics document stay implemented, deferred by one POA&M item, until a person reviews them
+
+Status:: accepted
+Date:: 2026-12-11
+Accepted by:: @labeth, on 2026-12-11, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "yes accept both", in answer to the supervising agent's question "Do you accept ADR-EMG-310 and DEC-HEALTH-ELECTRONICS-2026-12-11 for the engine's electronics support?". Recorded by the supervising agent.
+
+=== Context
+
+REQ-EMG-310 to REQ-EMG-322 (the electronics document, the KiCad checks, the trace rows and the generators, ADR-EMG-310)
+are new. A requirement is never verified without a person's review; an AI review does not count as one. At the
+operational tier a requirement that is not verified is lifecycle.requirement_unverified, an error, so the model check
+fails unless a POA&M item defers it. The new item POAM-HUMAN-REVIEW-ELECTRONICS-2026-12-11 grows the deferred set against
+the base revision, which enghealth check reports as health.policy_weakened until health.policyDecision names an accepted
+decision that records it. Recommended by the implementing agent; accepted by the owner on 2026-12-11.
+
+=== Decision
+
+REQ-EMG-310 to REQ-EMG-322 stay implemented and POAM-HUMAN-REVIEW-ELECTRONICS-2026-12-11 (due 2027-01-31, with a reason)
+defers their lifecycle.requirement_unverified until a person reviews the change and records verified. When the owner
+accepts this decision, health.policyDecision of engmod.yml names it, which records the growth of the deferred set for
+enghealth check.
+
+=== Consequences
+
+- Until the owner accepts it, enghealth check against a base without the item reports health.policy_weakened.
+- Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified.
+
+[[DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11]]
+== DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11: The requirements of the electronics design package stay implemented, deferred by one POA&M item, until a person reviews them
+
+Status:: accepted
+Date:: 2026-12-11
+Accepted by:: @labeth, on 2026-12-11, role owner, independence author
+Acceptance statement:: Accepted by the repository owner, verbatim: "all as recommended" (2026-12-11T19:06:10Z), in answer to the supervising agent's recommendation to accept ADR-EMG-323 to ADR-EMG-328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics design package. The question shown, verbatim (2026-12-11T19:05:57Z, the message right before the answer): "To start, reply "all as recommended". That covers retiring the 3 checks, plus accepting ADR-EMG-323 to 328 and DEC-HEALTH-ELECTRONICS-DESIGN-2026-12-11 for the electronics work." Recorded by the supervising agent.
+
+=== Context
+
+REQ-EMG-323 to REQ-EMG-338 (the design package and its generated hardware contract, ADR-EMG-323 to ADR-EMG-328) are
+new. A requirement is never verified without a person's review; an AI review does not count as one. At the
+operational tier a requirement that is not verified is lifecycle.requirement_unverified, an error, so the model
+check fails unless a POA&M item defers it. The new item POAM-HUMAN-REVIEW-ELECTRONICS-DESIGN-2026-12-11 grows the
+deferred set against the base revision, which enghealth check reports as health.policy_weakened until
+health.policyDecision names an accepted decision that records it.
+Recommended by the implementing agent.
+
+=== Decision
+
+REQ-EMG-323 to REQ-EMG-338 stay implemented and POAM-HUMAN-REVIEW-ELECTRONICS-DESIGN-2026-12-11 (due 2027-01-31, with a
+reason) defers their lifecycle.requirement_unverified until a person reviews the change and records verified. When the
+owner accepts this decision, health.policyDecision of engmod.yml names it, which records the growth of the deferred
+set for enghealth check.
+
+=== Consequences
+
+- Until the owner accepts it, enghealth check against a base without the item reports health.policy_weakened.
+- Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified.
 
 [[DEC-HEALTH-HUMAN-REVIEW-2026-11-27]]
 == DEC-HEALTH-HUMAN-REVIEW-2026-11-27: The requirements of the integration of 2026-11-27 stay implemented, deferred by one POA&M item, until a person reviews them

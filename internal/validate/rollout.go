@@ -119,29 +119,12 @@ var engineRollouts = []RuleRollout{
 		Note: "an extension namespace given twice in a module (ADR-EMG-300); a warning in v0.20, enforce-new planned for v0.21"},
 	{Code: "capability.fit_missing", Maturity: MaturityWarn, Since: "v0.20",
 		Note: "a link to a business capability without fit (ADR-EMG-296); a warning in v0.20, enforce-new planned for v0.21"},
-	// The prefix registry of the strategy documents (ADR-EMG-293): a model
-	// that already uses a registry prefix in another document gets a warning
-	// first, so it can rename before the rule is enforced.
-	{Code: "model.prefix_reserved", Maturity: MaturityWarn, Since: "v0.17",
-		Note: "an ID whose prefix the strategy prefix registry gives to another document, or reserves (ADR-EMG-293); a warning in v0.17, enforced (an error) planned for v0.18"},
-	// The requirement kind rules (ADR-EMG-275): warnings in v0.16, so the
-	// models that adopt the kind fields could clean up, and enforce-new since
-	// v0.17, so their tier rows (an error at product and operational; the hint
-	// stays a warning at every tier) apply outside the deferred set.
-	{Code: "requirement.kind_unknown", Maturity: MaturityEnforceNew, Since: "v0.17",
-		Note: "a requirement kind that is not one of the five kinds (ADR-EMG-275); a warning in v0.16, enforce-new since v0.17: an error at product and operational unless a located POA&M defers entry defers it"},
-	{Code: "requirement.deadline_missing", Maturity: MaturityEnforceNew, Since: "v0.17",
-		Note: "a bounded-response requirement without deadline (ADR-EMG-275); a warning in v0.16, enforce-new since v0.17: an error at product and operational unless a located POA&M defers entry defers it"},
-	{Code: "requirement.deadline_invalid", Maturity: MaturityEnforceNew, Since: "v0.17",
-		Note: "a requirement deadline whose bound is not positive, whose unit is not a catalog term or whose clock is not an Integer machine variable (ADR-EMG-275); a warning in v0.16, enforce-new since v0.17: an error at product and operational unless a located POA&M defers entry defers it"},
-	{Code: "requirement.order_unresolved", Maturity: MaturityEnforceNew, Since: "v0.17",
-		Note: "a requirement until or after that names no event (ADR-EMG-275); a warning in v0.16, enforce-new since v0.17: an error at product and operational unless a located POA&M defers entry defers it"},
-	{Code: "requirement.foreach_unresolved", Maturity: MaturityEnforceNew, Since: "v0.17",
-		Note: "a requirement forEach that names no catalog term (ADR-EMG-275); a warning in v0.16, enforce-new since v0.17: an error at product and operational unless a located POA&M defers entry defers it"},
-	{Code: "requirement.relational_evidence_missing", Maturity: MaturityEnforceNew, Since: "v0.17",
-		Note: "a relational requirement without evidence (ADR-EMG-275); a warning in v0.16, enforce-new since v0.17: an error at product and operational unless a located POA&M defers entry defers it"},
-	{Code: "requirement.kind_mismatch_hint", Maturity: MaturityEnforceNew, Since: "v0.17",
-		Note: "a requirement without kind whose text says always, never, shall not, eventually or within (ADR-EMG-275); a warning in v0.16 and, by its tier row, a warning at every tier at enforce-new since v0.17"},
+	// No rule of v0.19 or earlier is below enforce. model.prefix_reserved (the
+	// prefix registry of the strategy documents, ADR-EMG-293), a warning in
+	// v0.17 and at enforce-new in v0.18, is enforced since v0.19 and listed
+	// in testdata/enforced-codes.txt. The electronics rules (ADR-EMG-310 to
+	// ADR-EMG-331) fire only on a model with the electronics document, so
+	// they are opt-in codes and have no row.
 }
 
 // RuleRollouts returns the engine rollout table, sorted by code.

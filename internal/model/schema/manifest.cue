@@ -81,6 +81,7 @@ package model
 	views?:        #DocumentFiles
 	decisions:     #DocumentFiles
 	aviation?:     #DocumentFiles
+	electronics?:  #DocumentFiles
 	reqLinks?:     #DocumentFiles
 	process?:      #DocumentFiles
 	method?:       #DocumentFiles

@@ -75,9 +75,8 @@ const (
 	rowStaleEntry = "WWWEE"
 	// rowRequirementKind is a warning up to mvp and an error at product and
 	// operational: the kind fields of a requirement (ADR-EMG-275) that do
-	// not resolve or that a kind needs. The rules are in rollout at warn
-	// first (engineRollouts), so they are warnings at every tier until a
-	// release promotes them.
+	// not resolve or that a kind needs. The rules were in rollout at warn in
+	// v0.16 and at enforce-new in v0.17, and are enforced since v0.18.
 	rowRequirementKind = "WWWEE"
 	// rowHint is a warning at every tier: a text heuristic that suggests a
 	// field, never an error (ADR-EMG-275).
@@ -117,6 +116,26 @@ var tierTable = map[string]tierRow{
 	"verification.failed":                       {base: rowDebtToOperational, note: "a linked test result failed"},
 	"verification.gated_only":                   {base: rowDebtToOperational, note: "every linked test is environment gated"},
 	"architecture.dependency_without_interface": {base: rowTopTwoTiers, note: "an architectural dependency (depends_on, calls, publishes, subscribes, reads, writes, streams, implements or interacts_with between functional units, actors, referenced elements, composed alias::ID elements or hardware items) that names no interface: neither end is an interface (a local one needs an owner), and two hardware items are joined by no hardware interface; self dependencies, containment and relationships to data objects or deployment targets are not asked (ADR-EMG-085)"},
+	"architecture.interface_one_sided":          {base: rowTopTwoTiers, note: "a hardware interface of a model with an electronics document that only one side implements: a port or a symbol with EM_IF and no code with ENGMODEL-LINKS to it, or the reverse (ADR-EMG-310)"},
+	"architecture.interface_data_unlinked":      {base: rowTopTwoTiers, note: "a data object a hardware interface carries (dataObjects) that no hand-written code of a unit on the interface links with ENGMODEL-LINKS (ADR-EMG-328)"},
+	"architecture.interface_data_undeclared":    {base: rowTopTwoTiers, note: "hand-written code that links a hardware interface and a data object the interface does not carry (ADR-EMG-328)"},
+	"electronics.drc_violation":                 {base: "WWWEE", note: "a DRC item of severity error in `violations` (clearance, track width, hole, courtyard, silkscreen and the others KiCad checks) that no waiver of the drc verification accepts. A waiver accepts the items of its `type` whose text holds `match` (ADR-EMG-323)"},
+	"electronics.drc_unrouted":                  {base: "WWWEE", note: "an `unconnected_items` entry of severity error (an unrouted connection) without a waiver (ADR-EMG-323)"},
+	"electronics.drc_parity":                    {base: "WWWEE", note: "a `schematic_parity` entry of severity error (a footprint or net the schematic and the board disagree on; DRC run with `--schematic-parity`) without a waiver (ADR-EMG-323)"},
+	"electronics.drc_report_missing":            {base: "WWWEE", note: "a board with a board file but no drc verification with a readable kicad-cli JSON report as its evidence (ADR-EMG-323)"},
+	"electronics.bom_incomplete":                {base: "WWWEE", note: "a variant whose kicad-cli BOM export cannot be read, or a fitted reference in it without MPN or Manufacturer (ADR-EMG-323)"},
+	"electronics.bom_inconsistent":              {base: "WWWEE", note: "one MPN with several values or footprints among the fitted references (ADR-EMG-323)"},
+	"electronics.part_eol":                      {base: "WWWEE", note: "a part with lifecycle `eol` or `obsolete` without a `lifecycleDecision` that names an accepted decision (ADR-EMG-323)"},
+	"electronics.pullup_missing":                {base: "WWWEE", note: "an open-drain net (an I2C SDA or SCL, or a signal with `openDrain: true`) that a board has and that no board pulls up with a fitted two-pin R from the net to a rail; or a net with open-collector pins of two parts and no pull-up on the board (ADR-EMG-323)"},
+	"electronics.decoupling_missing":            {base: "WWWEE", note: "a fitted IC (reference U or IC) whose `power_in` pin on a rail has no fitted two-pin C from that net to a ground net on the IC's sheet (ADR-EMG-323)"},
+	"electronics.regulator_dropout":             {base: "WWEEE", note: "an LDO whose lowest input (input band low) less the nominal output is below the part's `regulator.dropoutV` (ADR-EMG-323)"},
+	"electronics.regulator_thermal":             {base: "WWEEE", note: "a regulator whose junction temperature Ta + P·thetaJA exceeds the part's `thermal.maxTjC`: P = (Vin − Vout)·I + Vin·Iq for an LDO and Pout·(1/η − 1) for a switching supply, I the rail's demand with margin through the power tree, Ta the board's `ambientC` (default 25) (ADR-EMG-323)"},
+	"electronics.simulator_missing":             {base: rowDebtToProduct, note: "a board of the electronics document that no entry of `electronics.simulators` names: neither a firmware emulator nor a host board model. Not asked at poc and prototype (deferred), a warning at mvp and an error from product (ADR-EMG-330)"},
+	"electronics.simulator_part_uncovered":      {base: rowDebtToProduct, note: "a fitted part of a board with a simulator that the firmware sees (an IC, reference U or IC, that is no rail regulator and whose EM_IF names a hardware interface, whose part has an I2C address or that shares a signal net with another such IC; or a part with `firmwareVisible: true`) and that no ENGMODEL-SIMULATES marker of an in-project simulator and no `covers` of an external one names (ADR-EMG-330, ADR-EMG-331)"},
+	"electronics.simulator_unit_missing":        {base: rowDebtToProduct, note: "an in-project simulator whose unit owns no source file with an `ENGMODEL-SIMULATES: <board>: ...` marker of its board (ADR-EMG-331)"},
+	"electronics.simulator_config_missing":      {base: rowDebtToProduct, note: "an external simulator without `config`, or a simulator whose `config` is no readable regular file inside the model folder (ADR-EMG-331)"},
+	"electronics.simulator_external_unpinned":   {base: rowTopTwoTiers, note: "an external simulator whose `tool.version` is no exact release version (empty, latest, a range or a wildcard), or whose `tool.digest` is no sha256:<64 hex> or sha512:<128 hex> (ADR-EMG-331)"},
+	"electronics.connector_pin_unmapped":        {base: "WWWWW", note: "a fitted connector (reference J, P or CN) with a port on the board that has a used pin (not on an unconnected-* net, a rail or ground) without a port (ADR-EMG-323)"},
 	"architecture.interface_without_data":       {base: rowTopTwoTiers, note: "a local software interface that no flow step names in interfaceRef together with a data object in dataRefs, dataIn or dataOut (a composed alias::IF-* interface is checked in its own model; ADR-EMG-086)"},
 	"behavior.state_unreachable":                {base: rowHygiene},
 	"behavior.machine_deadlock":                 {base: rowHygiene, note: "a non-final machine state without outgoing transition"},
@@ -146,8 +165,9 @@ var tierTable = map[string]tierRow{
 	"strategy.initiative_owner_missing":           {base: rowOwnership, note: "an initiative without owner (ADR-EMG-299)"},
 	"decision.draft":                              {base: rowOwnership, note: "a decision with status draft (ADR-EMG-299)"},
 	"decision.draft_incomplete":                   {base: rowOwnership, note: "a draft decision without date, context, decision text or consequences (ADR-EMG-299)"},
-	"capability.fit_missing":                      {base: rowOwnership, note: "a trace link to a business capability (BCAP-), or a business capability an application supports, without fit (ADR-EMG-296)"},
-	"requirement.kind_unknown":                    {base: rowRequirementKind, note: "a requirement kind that is not reaction, invariant, bounded-response, liveness or relational (ADR-EMG-275)"},
+	"capability.fit_missing":                      {base: rowOwnership, note: "a trace link to a business capability (BCAP-) without fit; an application's supports may state a fit but need none (ADR-EMG-296)"},
+	"requirement.kind_unknown":                    {base: rowRequirementKind, note: "a requirement kind that is not reaction, invariant, bounded-response, liveness, relational or parametric (ADR-EMG-275, ADR-EMG-310)"},
+	"requirement.quantity_missing":                {base: rowRequirementKind, note: "a parametric requirement without quantity (ADR-EMG-310)"},
 	"requirement.deadline_missing":                {base: rowRequirementKind, note: "a bounded-response requirement without deadline (ADR-EMG-275)"},
 	"requirement.deadline_invalid":                {base: rowRequirementKind, note: "a requirement deadline whose bound is not positive, whose unit is not a catalog term or whose clock is not an Integer variable of a local machine (ADR-EMG-275)"},
 	"requirement.order_unresolved":                {base: rowRequirementKind, note: "a requirement until or after that names no catalog or behavior event (ADR-EMG-275)"},

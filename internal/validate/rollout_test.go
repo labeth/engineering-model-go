@@ -149,16 +149,30 @@ var coverCases = []coverCase{
 // names its location defers it, although the rule is an error at every tier.
 // Another location, an overdue item, a family pattern (of any rule) and an
 // entry without a location defer nothing, and an enforced untiered error is
-// never deferred.
+// never deferred. The same holds while lifecycle.poam_defers_pattern is
+// staged at warn, when an entry that names a rule still defers an ordinary
+// finding (TestPatternDefersAreStagedAtWarn): the deferred set of a rule at
+// enforce-new is its exact entries.
 // Mutation: dropping the enforce-new case of applyDefer fails the exact rows;
-// dropping the scoped check of deferMatcher.matches fails the pattern and no-location rows.
-// TRLC-LINKS: REQ-EMG-221, REQ-EMG-222
+// dropping the scoped check of deferMatcher.matches fails the pattern and no-location rows;
+// matching every entry for a finding of a rule at enforce-new in applyDefer fails the
+// pattern and no-location rows while the pattern rule is staged.
+// TRLC-LINKS: REQ-EMG-221, REQ-EMG-222, REQ-EMG-246
 func TestEnforceNewDefersOnlyExactEntries(t *testing.T) {
+	assertCoverCases(t, "pattern rule enforced")
+	stagedAtWarn(t, patternDefersCode)
+	assertCoverCases(t, "pattern rule at warn")
+}
+
+// assertCoverCases checks that the deferred set covers exactly the cover cases
+// marked covered.
+func assertCoverCases(t *testing.T, stage string) {
+	t.Helper()
 	for _, c := range coverCases {
 		d := one(t, rolled(t, rolloutBundle(model.TierPoC, c.due, c.defer_), errAt(c.code, c.path)))
 		deferred := d.Severity == SeverityWarning && d.Deferred && d.PoamRef == "POAM-A"
 		if deferred != c.covered {
-			t.Errorf("%s: %+v, want deferred = %v", c.name, d, c.covered)
+			t.Errorf("%s, %s: %+v, want deferred = %v", stage, c.name, d, c.covered)
 		}
 	}
 }
@@ -197,7 +211,7 @@ func TestAuthoringRulesListTheRollouts(t *testing.T) {
 	for _, r := range AuthoringRules().RuleRollouts {
 		codes = append(codes, r.Code+"="+string(r.Maturity))
 	}
-	if got := strings.Join(codes, ","); got != "capability.fit_missing=warn,decision.draft=warn,decision.draft_incomplete=warn,decision.supersede_unlinked=warn,decision.superseded_by_missing=warn,extension.namespace_duplicate=warn,extension.target_unknown=warn,model.prefix_reserved=warn,ownership.owner_missing=warn,ownership.owner_unresolved=warn,process.flow_owner_missing=warn,process.flow_version_missing=warn,process.standard_edition_missing=warn,process.step_group_unknown=warn,requirement.deadline_invalid=enforce-new,requirement.deadline_missing=enforce-new,requirement.foreach_unresolved=enforce-new,requirement.kind_mismatch_hint=enforce-new,requirement.kind_unknown=enforce-new,requirement.order_unresolved=enforce-new,requirement.relational_evidence_missing=enforce-new,strategy.initiative_owner_missing=warn" {
+	if got := strings.Join(codes, ","); got != "capability.fit_missing=warn,decision.draft=warn,decision.draft_incomplete=warn,decision.supersede_unlinked=warn,decision.superseded_by_missing=warn,extension.namespace_duplicate=warn,extension.target_unknown=warn,ownership.owner_missing=warn,ownership.owner_unresolved=warn,process.flow_owner_missing=warn,process.flow_version_missing=warn,process.standard_edition_missing=warn,process.step_group_unknown=warn,strategy.initiative_owner_missing=warn" {
 		t.Fatalf("AuthoringRules().RuleRollouts = %s", got)
 	}
 }

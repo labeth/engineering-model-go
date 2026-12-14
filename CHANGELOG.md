@@ -35,7 +35,6 @@ semantic versioning.
   `model.entity` and `model.list` return the records under their kinds; `graph.search` matches an `extRef` and returns
   it. `enterprise_api.go` aliases the record types with `ExtRef`, `XRef`, `DecisionAuthority`, `ModuleKindLibrary`,
   `HasRecordDocuments`, `OwnerPrefixes`, `EnterpriseDiagnostics` and `EnterpriseRemedy`.
-
 - **Links of other documents to the enterprise records (ADR-EMG-299, accepted; REQ-EMG-353).** A strategy `serves` one
   record or a list; an option is `about` records; a goal `dependsOn` capabilities (`CAP-`, `BCAP-`) and is `realizedBy`
   policies (`POL-`); `motivatedBy` takes an obligation (`OBL-`); an objective says its `measure` in words; a process flow
@@ -78,6 +77,163 @@ semantic versioning.
   before.
 - **`capability.fit_missing` asks only trace links.** An application's `supports` may state a fit but need not.
 - **An owner ID of a strategy record is now resolved**; the atlas strategy example names `portfolio::ACT-PORT-EXECUTIVE`.
+- **The release manifest is `engkicad-release/2` (ADR-EMG-324 as amended, R5).** `engkicad release` writes `manifest.json`
+  with `model`: the sha256 of each variant of the board and of each part its BOM lines name, besides the files and
+  sources. A part or variant edited after the release is `electronics.release_stale`, which names `part PART-…` or
+  `variant …`, a record the model no longer has or a variant the manifest lacks. A package of format
+  `engkicad-release/1` is still read: it has no model records, so the checks hold it as in v0.19, and a rerun of
+  `engkicad release` replaces it with a format 2 package. A part a BOM line names that the model lacks is recorded with
+  an empty hash, so adding it to the model later is a change, and a manifest of format 1 that carries model records is
+  `release_incomplete`. A new field of the manifest is a new format version, and readers keep the old one; the hash is
+  taken over the JSON form of the part or variant record, so a change of that form is a new format version too. Readers
+  upgrade first: an engine before this release reads a format 2 package as `release_incomplete` and refuses to rerun
+  over it, so a project moves every engine pin of its checks before it writes a format 2 package.
+- **The electronics outputs have their own trigger (R12).** REQ-EMG-327, REQ-EMG-330 and REQ-EMG-338 are triggered by
+  the new event `EVT-ELECTRONICS-OUTPUT-REQUESTED` (`engkicad bom`, `release` and the contract generators), with the flow
+  `FLOW-ELECTRONICS-OUTPUTS` on `IF-CLI-ENGKICAD`, instead of the generation run. The notes of REQ-EMG-330 say how a
+  rerun replaces a package.
+- **No public CUE registry by default (REQ-EMG-047, REQ-EMG-064, REQ-EMG-068, REQ-EMG-080).** CUE resolves modules from
+  its public registry (`registry.cue.works`) when `CUE_REGISTRY` is unset, and for every module that a `CUE_REGISTRY` of
+  prefix routes only does not name; the engine no longer does. An unset or blank `CUE_REGISTRY` is `none`, and a
+  `CUE_REGISTRY` of prefix routes only gets `none` as its default registry. A `file:` or `inline:` configuration is used
+  as written; CUE still gives one without a `defaultRegistry` its public registry, so name it there (`none` for no
+  registry). With no registry for a module, a dependency that is not replaced by a workspace checkout and that the module
+  cache does not reuse (not cached, `ENGMOD_MODULE_CACHE=refresh`, or lock regeneration with `ENGMOD_WORK=off`) is
+  `composition.module_fetch_failed`; with `CUE_REGISTRY` unset or blank its message says so and how to set it; lock check
+  mode reuses a cached module without comparing its digest with a registry. To fetch from a registry, set `CUE_REGISTRY`
+  (for example to `registry.cue.works` or the project's registry). The `engws` publication check resolves with the same
+  default, and `engws stage --serve` ends the printed `CUE_REGISTRY` in `none` when the current one names no default, so
+  a module that is not staged is not fetched from the public registry. A project whose engine pin is older keeps CUE's
+  fallback until it moves the pin.
+
+## [0.19.0] — 2026-12-12: KiCad electronics designs and board simulators
+
+### Added
+
+- **Board simulators (ADR-EMG-329 to ADR-EMG-331, REQ-EMG-339 to REQ-EMG-343).** The electronics document gains
+  `simulators` (`SIM-`): per board a firmware emulator (`kind: firmware_emulator`, the real firmware binary on an emulated
+  MCU) or a host board model (`kind: host_model`, the application on the host against simulated devices behind the HAL),
+  either code of the project (`source: project`, `unit`) or an external tool (`source: external`, `tool` with `name`,
+  `version` and `digest`, `config`, `covers`); parts gain `firmwareVisible`. The code of an in-project simulator carries
+  `ENGMODEL-SIMULATES: <BRD-ID>: <part>, <part>`, which `internal/codescan` reads. Six new codes:
+  `electronics.simulator_missing`, `simulator_part_uncovered`, `simulator_unit_missing` and `simulator_config_missing`
+  (tier row D D W E E: not asked at poc and prototype, a warning at mvp, an error from product),
+  `simulator_external_unpinned` (W W W E E) and `simulator_marker_unknown` (an error). A part needs a simulator when the
+  firmware sees it: a fitted IC that is no rail regulator and is on a hardware interface, has an I2C address or shares a
+  signal net with another such IC. `engkicad check` reports them; the code index has `simulator` items and the trace
+  matrix a `simulators` row per simulator.
+- **Generated hardware contract (ADR-EMG-328, REQ-EMG-336 to REQ-EMG-338).** `engkicad c`, `go`, `ts`, `py` and `sv`
+  write the constants of the hardware interfaces (speeds, ports, I2C addresses) to `electronics.generate.c`, `.go`,
+  `.ts`, `.py` and `.sv`, next to `engkicad rust`; `engkicad rules` also writes the `rules` path of each board, and
+  `--check` fails on drift. Each generated file carries `ENGMODEL-OWNER-UNIT` (`electronics.generate.ownerUnit`) and
+  `ENGMODEL-GENERATED: engkicad <subcommand>`, and each interface section `ENGMODEL-LINKS` with the HWIF ID and its data
+  objects. A generated file is the contract and never the implementation: `architecture.interface_one_sided` still fires
+  when only a generated file links an interface. Hardware interfaces gain `dataObjects`. Three new codes:
+  `electronics.generated_marker_foreign` (the marker on a hand-written file or of another subcommand),
+  `architecture.interface_data_unlinked` and `architecture.interface_data_undeclared` (tier row W W W E E). The code
+  scanner reads the markers of a Rust module, a grouped Go var block, an exported TypeScript const and a SystemVerilog
+  package; `.sv` files are scanned only for a model with the electronics document, so a model without it gets no new
+  finding. The generators validate the electronics document first and write nothing on an error.
+- **Electronics design package (ADR-EMG-323 to ADR-EMG-327, REQ-EMG-323 to REQ-EMG-335).** A board gains `pcb`,
+  `project`, `rules`, `bom`, `revision`, `ambientC`, `variants` and `release`; parts gain `footprint`, `value`,
+  `alternates`, `lifecycleDecision`, `thermal` and `regulator`; rails gain `board` and `supply`; ports gain `board`;
+  hardware signals gain `openDrain`; verifications gain `measure`, `waivers` and the kind `release`; the document gains
+  `mates`. The checks read the `.kicad_pcb` (footprint parity with the symbols and parts, pad nets, copper layers,
+  outline), the kicad-cli DRC JSON report (unrouted, violation and schematic parity items at a tier-set severity, with
+  waivers), the `.kicad_pro` net classes against the NC records, the kicad-cli BOM export of each variant, the variants,
+  the release package against its manifest, the power tree with LDO dropout and junction temperature, pull-ups, decoupling,
+  connector pin maps, board-to-board mates and constraint reasons (a constraint without reasons now loads and is
+  `electronics.constraint_unreasoned`), with 27 new `electronics.*` codes. Constraints are `kicad_rule` trace items.
+  `engkicad check` applies the tier policy. `engkicad bom` writes the normalized BOM `engkicad-bom/1` (JSON and CSV);
+  `engkicad release` runs the kicad-cli exports of a board and writes `manifest.json` (`engkicad-release/1`); a rerun
+  removes only the files the previous manifest of the same board lists, and the model folder or a folder with a source
+  of the board is refused.
+- **Electronics document (ADR-EMG-310, REQ-EMG-310 to REQ-EMG-322).** `documents.electronics` is a new optional document
+  that models a KiCad design: boards (`BRD-`), blocks that own sheets (`BLK-`), ports that put an interface signal on a
+  connector pin (`PORT-`), rails with a load budget (`RAIL-`), net classes (`NC-`), layout constraints with their reasons
+  (`CON-`), parts with their identity, supply ratings and I2C address (`PART-`) and verifications (`VER-`: erc, drc,
+  netlist, simulation, test, inspection). Hardware interfaces gain `speedHz` and `signals`; requirements gain
+  `kind: parametric` with a `quantity` (`requirement.quantity_missing` follows the requirement kind tier row).
+- **KiCad checks.** `internal/kicad` reads the `.kicad_sch` hierarchy (s-expressions) and the kicadxml netlist, inside the
+  model folder, without symlinks and within limits (8 MiB per file, 512 sheet files, 32 levels, 256 nested lists, 4 Mi
+  nodes). Connectivity comes from the netlist only. `internal/electronics` checks the design against the model through the
+  sheet and symbol properties `EM_BLOCK`, `EM_IF`, `EM_REQ`, `EM_PART`, `MPN` and `Manufacturer`, with 23 `electronics.*`
+  codes, each with a remedy and a rule doc in `docs/reference.md` (sheet and symbol ownership, marker links, swapped
+  connector pins, interface nets, power inputs off a rail, rail budgets, supply voltages and parametric rail
+  requirements, duplicate I2C addresses, part identity, stale netlists and stale generated files). They fire only on a
+  model with the document, so none needs a rollout.
+- **`engkicad`.** `engkicad check` prints the findings (exit 1 on an error); `engkicad rules` writes the `.kicad_dru` of
+  the layout constraints and `engkicad rust` the Rust constants of the hardware interfaces (one `Pin` per port, named by
+  port ID, and one address per I2C part); `--check` fails when a committed file drifts.
+- **Hardware in the trace.** A block with parts is a `kicad_sheet` code item that implements the requirements allocated to
+  it, and a symbol with a marker or a port a `kicad_symbol` item; the `VER-` verifications join the verification checks
+  (erc and drc from the kicad-cli JSON report). A model with the document gets `interfaces` in the trace matrix, one row
+  per hardware interface with its hardware, its software (code with `ENGMODEL-LINKS: HWIF-...`, Rust included) and a
+  status, and `architecture.interface_one_sided` (tier row W W W E E) for an interface that only one side implements.
+  Models without the document produce the same outputs as before.
+
+### Changed
+
+- **Breaking: `model.prefix_reserved` is enforced (ADR-EMG-293, ADR-EMG-095).** At `warn` in v0.17 and at `enforce-new`
+  in v0.18, it left the rollout table and is listed in `testdata/enforced-codes.txt`, as the v0.18 notes planned. It is
+  an error at every tier without a tier row, so a POA&M `defers` entry no longer defers a finding of it: an entry
+  `{code: model.prefix_reserved, path: …}` that deferred one in v0.18 now defers nothing. Fix a finding by renaming the
+  ID with a prefix of its own kind (the prefix registry, `stableIdentifiers.registry` of the authoring contract, lists
+  the prefixes the strategy documents own or reserve). Findings no longer carry `maturity: enforce-new`, and the
+  rollout table (`ruleRollouts` of the authoring contract) is empty.
+- **The electronics rules need no rollout (ADR-EMG-095).** The new codes of ADR-EMG-310 to ADR-EMG-331 (`electronics.*`,
+  `architecture.interface_one_sided`, `architecture.interface_data_unlinked`, `architecture.interface_data_undeclared`,
+  `model.invalid_hardware_data_object` and `requirement.quantity_missing`) fire only on a model with
+  `documents.electronics`, on the hardware interface fields or on `kind: parametric`, which no earlier release had, so
+  they ship at the tier rows their decisions set and not at `warn`. A model without the electronics document gets the
+  results of v0.18, and its SystemVerilog files are not scanned.
+
+## [0.18.0] — 2026-12-11: the AI decides option
+
+### Added
+
+- **The AI decides option (ADR-EMG-301, REQ-EMG-301 to REQ-EMG-304).** The accepted tier decision that
+  `lifecycle.tierDecision` names may hold the lines `AI decides: yes` and `AI decides risk: RISK-<ID>`. When that risk is
+  accepted by a person (status `accepted` or response `accept`, with a complete, resolving `acceptedBy`), an AI agent may
+  accept a decision with `acceptedBy` `{actor: <the agent>, date, statement: <rationale and options considered>, role:
+  ai-decides, independence: same-model}` and approve a requirement (status `approved` with a notes line
+  `AI approved: <agent> <YYYY-MM-DD>`). Each such record is `acceptance.ai_decided`, a warning that lists it for a person
+  to audit. Even with the option on, an AI agent never accepts a risk, a threat scenario, a `DEC-TIER-*` or
+  `DEC-INFO-CLASS` decision or a decision whose text has an `AI decides` line: those stay `acceptance.actor_not_person`,
+  as does an AI acceptance without `role: ai-decides`; an AI-decided acceptance with a person's independence is
+  `model.invalid_acceptance`. A bot account and an actor of kind `system` are not AI agents. The option has three
+  states. Turned off by an explicit `AI decides: no` line, records dated on or before the tier decision's acceptance
+  date are `acceptance.ai_decided_while_off` (warning, review them), and later or undated ones do not count
+  (`acceptance.actor_not_person`, or `lifecycle.requirement_unapproved` for a requirement). Never on (no `AI decides`
+  line, another value, or `AI decides: yes` whose risk is not, or no longer, accepted by a person), no record of an AI
+  agent counts, whatever its date: each stays `acceptance.actor_not_person`, so a model that never opted in keeps the
+  rule of earlier releases. To turn the option off and keep the records made while it was on, write `AI decides: no`
+  and have the person accept the tier decision again. Both new codes fire only on records a model opts into, so they
+  need no rollout. `AcceptanceRefs.Resolves` stays person-only: a `decisionRef` to an
+  AI-decided decision resolves no risk acceptance.
+
+### Changed
+
+- **Breaking: `model.prefix_reserved` is at `enforce-new` (ADR-EMG-293, ADR-EMG-095).** At `warn` in v0.17, it is an
+  error at every tier unless a located POA&M defers entry defers the finding, as the v0.17 notes planned. It is neither
+  a core nor a non-deferrable code, so it goes from `warn` to `enforce-new`, not straight to `enforce`. Fix a finding
+  by renaming the ID with a prefix of its own kind (the prefix registry, `stableIdentifiers.registry` of the authoring
+  contract, lists the prefixes the strategy documents own or reserve), or defer one that existed before with a
+  `defers` entry `{code: model.prefix_reserved, path: <the location of the finding>}` of an open POA&M item with
+  milestone `tier:<project tier>`, a `reason` and a `dueDate`. Findings carry `maturity: enforce-new`; `enforce` is
+  planned for v0.19.
+- **Breaking: the seven requirement kind rules are enforced (ADR-EMG-275, ADR-EMG-095).** `requirement.kind_unknown`,
+  `requirement.deadline_missing`, `requirement.deadline_invalid`, `requirement.order_unresolved`,
+  `requirement.foreach_unresolved`, `requirement.relational_evidence_missing` and `requirement.kind_mismatch_hint`, at
+  `enforce-new` in v0.17, left the rollout table and are listed in `testdata/enforced-codes.txt`, as the v0.17
+  convention planned. Each keeps its tier row: the six resolution codes are errors at product and operational and
+  warnings up to mvp; `requirement.kind_mismatch_hint` stays a warning at every tier. Fix a finding by correcting the
+  kind fields the code names (a known `kind`, a `deadline` for a bounded response, a catalog or behavior event in
+  `until` and `after`, a catalog term in `forEach`, `evidence` for a relational requirement) or, for the hint, by
+  setting the kind the text states or `kind: reaction`. They are tier-keyed codes, so a located POA&M defers entry
+  (`{code: requirement.deadline_missing, ref: REQ-…}`) of an open item of the project tier still defers a finding, as
+  for any tier-keyed code; the deferred set is no longer limited to findings of a rule at `enforce-new`. Findings no
+  longer carry `maturity: enforce-new`.
 
 ## [0.17.1] — 2026-12-09: the strategy API
 

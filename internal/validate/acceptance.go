@@ -285,7 +285,7 @@ func acceptanceDiagnostics(b model.Bundle) []Diagnostic {
 		}
 	}
 	diags = append(diags, threatAcceptanceDiagnostics(refs, a.ThreatScenarios)...)
-	return append(diags, decisionAcceptanceDiagnostics(refs, b.Architecture.Decisions)...)
+	return append(diags, decisionAcceptanceDiagnostics(refs, readAIDecides(b, refs), b.Architecture.Decisions)...)
 }
 
 // threatAcceptanceDiagnostics checks the acceptance record of each local threat scenario.
@@ -406,14 +406,35 @@ const acceptanceFieldHelp = "actor: the person who accepted, an ACT-* actor, @lo
 func (r AcceptanceRefs) fieldDiagnostics(path string, rec *model.AcceptanceRecord) []Diagnostic {
 	var diags []Diagnostic
 	for _, p := range r.Problems(rec) {
-		diags = append(diags, Diagnostic{Code: "model.invalid_acceptance", Severity: SeverityError, Message: p.Message, Path: path + "." + p.Field})
+		diags = append(diags, invalidAcceptance(path, p))
 	}
+	return append(diags, r.notPersonDiagnostics(path, rec, "")...)
+}
+
+// notPersonDiagnostics reports an acceptance actor that is no person
+// (acceptance.actor_not_person); why, when set, says why the AI decides
+// option does not let an AI agent record it.
+// TRLC-LINKS: REQ-EMG-233, REQ-EMG-240, REQ-EMG-302
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE, CTRL-TRACEABILITY-COVERAGE
+func (r AcceptanceRefs) notPersonDiagnostics(path string, rec *model.AcceptanceRecord, why string) []Diagnostic {
 	if rec == nil {
-		return diags
+		return nil
 	}
-	if reason := r.NotPerson(rec.Actor); reason != "" {
-		diags = append(diags, Diagnostic{Code: "acceptance.actor_not_person", Severity: SeverityError, Path: path + ".actor",
-			Message: fmt.Sprintf("acceptedBy actor %q is %s, not a person: an acceptance records a person's decision, and an agent never accepts on the owner's behalf; name the person who accepted (@login or name) and record the model's check as a review, not as the acceptance", strings.TrimSpace(rec.Actor), reason)})
+	reason := r.NotPerson(rec.Actor)
+	if reason == "" {
+		return nil
 	}
-	return diags
+	if why != "" {
+		why = " (" + why + ")"
+	}
+	return []Diagnostic{{Code: "acceptance.actor_not_person", Severity: SeverityError, Path: path + ".actor",
+		Message: fmt.Sprintf("acceptedBy actor %q is %s, not a person%s: an acceptance records a person's decision, and an agent never accepts on the owner's behalf; name the person who accepted (@login or name) and record the model's check as a review, not as the acceptance", strings.TrimSpace(rec.Actor), reason, why)}}
+}
+
+// invalidAcceptance is the model.invalid_acceptance error of one field of an
+// acceptance record at path.
+// TRLC-LINKS: REQ-EMG-085, REQ-EMG-231
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE, CTRL-TRACEABILITY-COVERAGE
+func invalidAcceptance(path string, p AcceptanceProblem) Diagnostic {
+	return Diagnostic{Code: "model.invalid_acceptance", Severity: SeverityError, Message: p.Message, Path: path + "." + p.Field}
 }

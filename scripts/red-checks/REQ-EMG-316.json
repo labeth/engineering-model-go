@@ -1,0 +1,19 @@
+{
+  "requirement": "REQ-EMG-316",
+  "checks": [
+    {
+      "file": "internal/electronics/nets.go",
+      "find": "\tif over || under {",
+      "replace": "\tif under || over && rating.MaxV < 0 {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./cmd/engkicad"],
+      "expected": { "verdict": "RED", "assertion": "TestOvervoltageIsReported" }
+    },
+    {
+      "file": "internal/validate/electronics.go",
+      "find": "\t\tif low, high := r.Band(); outside(low, high, q) {",
+      "replace": "\t\tif low, high := r.Band(); outside(low, low, q) {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestElectronics|TestPortSignals|TestRailBudget|TestParametricRail|TestPartsAre|TestConstraintsFit"],
+      "expected": { "verdict": "RED", "assertion": "TestParametricRailRequirement" }
+    }
+  ]
+}

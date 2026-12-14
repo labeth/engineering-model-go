@@ -10,15 +10,15 @@
     },
     {
       "file": "internal/reqlint/requirement_modeling.go",
-      "find": "\tcase model.RequirementKindRelational, model.RequirementKindInvariant:",
-      "replace": "\tcase model.RequirementKindInvariant:",
+      "find": "|| lifecycleExempt(r) || modeling.invariantRequirements[strings.TrimSpace(r.ID)] {",
+      "replace": "|| lifecycleExempt(r) || modeling.modeled(r) {",
       "command": ["go", "test", "-count=1", "-p", "1", "./internal/reqlint", "-run", "TestRequirementKindsInTheModeledCheck"],
       "expected": { "verdict": "RED", "assertion": "TestRequirementKindsInTheModeledCheck" }
     },
     {
       "file": "internal/reqlint/requirement_modeling.go",
-      "find": "|| lifecycleExempt(r) || modeling.invariantRequirements[strings.TrimSpace(r.ID)] {",
-      "replace": "|| lifecycleExempt(r) || modeling.modeled(r) {",
+      "find": "\tcase model.RequirementKindRelational, model.RequirementKindParametric, model.RequirementKindInvariant:",
+      "replace": "\tcase model.RequirementKindParametric, model.RequirementKindInvariant:",
       "command": ["go", "test", "-count=1", "-p", "1", "./internal/reqlint", "-run", "TestRequirementKindsInTheModeledCheck"],
       "expected": { "verdict": "RED", "assertion": "TestRequirementKindsInTheModeledCheck" }
     }

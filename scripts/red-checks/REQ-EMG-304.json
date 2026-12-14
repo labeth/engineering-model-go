@@ -1,0 +1,19 @@
+{
+  "requirement": "REQ-EMG-304",
+  "checks": [
+    {
+      "file": "internal/validate/lifecycle.go",
+      "find": "\t\t\ts.diags = append(s.diags, ai.aiRequirementDiagnostics(path, r)...)\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestAIDecides"],
+      "expected": { "verdict": "RED", "assertion": "TestAIDecidesListsTheRequirementsAnAIAgentApproved" }
+    },
+    {
+      "file": "internal/validate/ai_decides.go",
+      "find": "\tif verdict != aiRefused {\n\t\treturn []Diagnostic{s.auditDiagnostic(path+\".notes\", who, verdict)}\n\t}",
+      "replace": "\treturn []Diagnostic{s.auditDiagnostic(path+\".notes\", who, verdict)}",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestAIDecides"],
+      "expected": { "verdict": "RED", "assertion": "TestAIDecidesListsTheRequirementsAnAIAgentApproved" }
+    }
+  ]
+}

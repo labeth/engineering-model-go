@@ -1,0 +1,75 @@
+{
+  "requirement": "REQ-EMG-341",
+  "checks": [
+    {
+      "file": "cmd/engkicad/main.go",
+      "find": "append(diags, codescan.SimulatorDiagnostics(b, scan)...)",
+      "replace": "append(diags, codescan.SimulatorDiagnostics(b, scan)[:0]...)",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestCheckReportsTheSimulatorFindings" }
+    },
+    {
+      "file": "internal/electronics/simulators.go",
+      "find": "(s.Reference == entry || s.Properties[PropPart] == entry)",
+      "replace": "(s.Reference == entry)",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestSimulatorsOfTheFixtureAreClean" }
+    },
+    {
+      "file": "internal/electronics/simulators.go",
+      "find": "\t\tif !simulated[board.ID] {\n",
+      "replace": "\t\tif false {\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestABoardWithoutASimulatorIsMissing" }
+    },
+    {
+      "file": "internal/electronics/simulators.go",
+      "find": "\t\tif !c.covered[scan.Board.ID][s.Reference] {\n",
+      "replace": "\t\tif false {\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestAFirmwareVisiblePartNoSimulatorCoversIsUncovered" }
+    },
+    {
+      "file": "internal/electronics/simulator_parts.go",
+      "find": "\t\treturn *part.FirmwareVisible\n",
+      "replace": "\t\treturn true\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestAFirmwareVisiblePartNoSimulatorCoversIsUncovered" }
+    },
+    {
+      "file": "internal/electronics/simulator_parts.go",
+      "find": "return v.hasInterface(s, known && part.I2C != nil) || v.sharesSignalNet(s)",
+      "replace": "return v.hasInterface(s, known && part.I2C != nil)",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestAnICOnASignalNetWithAnotherICIsVisible" }
+    },
+    {
+      "file": "internal/electronics/simulator_parts.go",
+      "find": "signalPinTypes[p.Type] && v.signalNet(p.Net) && v.otherIC(",
+      "replace": "signalPinTypes[p.Type] && v.otherIC(",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestARailOrUnconnectedNetJoinsNoICs" }
+    },
+    {
+      "file": "internal/electronics/simulator_parts.go",
+      "find": "return i2c || len(v.interfaces(s)) > 0",
+      "replace": "return len(v.interfaces(s)) > 0",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestAnI2CAddressMakesAnICVisible" }
+    },
+    {
+      "file": "internal/validate/tier_policy.go",
+      "find": "\"electronics.simulator_missing\":               {base: rowDebtToProduct",
+      "replace": "\"electronics.simulator_missing\":               {base: rowTopTwoTiers",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestSimulatorCodesFollowTheirTierRows" }
+    },
+    {
+      "file": "internal/validate/tier_policy.go",
+      "find": "\"electronics.simulator_part_uncovered\":        {base: rowDebtToProduct",
+      "replace": "\"electronics.simulator_part_uncovered\":        {base: rowTopTwoTiers",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "./internal/codescan", "./internal/validate", "./internal/trace", "./cmd/engkicad", "-run", "TestSimulator|TestABoardWithoutASimulator|TestAFirmwareVisiblePart|TestAnICOnASignalNet|TestARailOrUnconnectedNet|TestAnI2CAddress|TestAnExternalSimulatorWithoutATool|TestAnUnpinned|TestAMissingConfiguration|TestAnUnknownMarker|TestAnInProjectSimulator|TestNoSimulator|TestParseSimulates|TestCodeItemsCarryTheSimulators|TestCheckReportsTheSimulatorFindings"],
+      "expected": { "verdict": "RED", "assertion": "TestSimulatorCodesFollowTheirTierRows" }
+    }
+  ]
+}

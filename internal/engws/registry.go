@@ -12,6 +12,8 @@ import (
 
 	"cuelang.org/go/mod/modconfig"
 	"cuelang.org/go/mod/modregistry"
+
+	"github.com/labeth/engineering-model-go/internal/composition"
 )
 
 // Publication is the registry answer for one module version.
@@ -47,17 +49,17 @@ type cueRegistry struct {
 }
 
 // NewCUERegistry returns the registry configured by CUE_REGISTRY. An unset
-// CUE_REGISTRY is reported as unknown instead of falling back to CUE's
-// public default registry, so engws never contacts a registry the project
-// did not configure.
-// TRLC-LINKS: REQ-EMG-068
+// CUE_REGISTRY is reported as unknown, and a set one resolves with the
+// engine's resolver (none as the default when it names prefix routes only),
+// so engws never contacts a registry the project did not configure.
+// TRLC-LINKS: REQ-EMG-068, REQ-EMG-047
 // ENGMODEL-LINKS: FU-CLI-ORCHESTRATION, FU-SYSTEM-COMPOSITION
 func NewCUERegistry() Registry {
 	r := &cueRegistry{env: strings.TrimSpace(os.Getenv("CUE_REGISTRY")), versions: map[string][]string{}, failures: map[string]string{}}
 	if r.env == "" {
 		return r
 	}
-	resolver, err := modconfig.NewResolver(nil)
+	resolver, err := composition.NewModuleResolver()
 	if err != nil {
 		r.initErr = err
 		return r
