@@ -53,7 +53,28 @@ type Scope struct {
 	Repo    string `yaml:"repo,omitempty"`
 }
 
-// RecordCore is what every record of the strategy documents carries.
+// ExtRef is the identity of a record in the system it was first recorded
+// in: the system, its kind of record, its own reference and optionally the
+// version read and a URI (ADR-EMG-294).
+// ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
+type ExtRef struct {
+	System  string `yaml:"system"`
+	Kind    string `yaml:"kind"`
+	Ref     string `yaml:"ref"`
+	Version string `yaml:"version,omitempty"`
+	URI     string `yaml:"uri,omitempty"`
+}
+
+// XRef is an opaque reference to a record of another environment: the
+// environment and the ID there; nothing resolves it (ADR-EMG-294).
+// ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
+type XRef struct {
+	Env string `yaml:"env"`
+	ID  string `yaml:"id"`
+}
+
+// RecordCore is what every record of the record documents (strategy,
+// enterprise, governance) carries.
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type RecordCore struct {
 	ID          string      `yaml:"id"`
@@ -62,6 +83,8 @@ type RecordCore struct {
 	Statement   string      `yaml:"statement,omitempty"`
 	Owner       string      `yaml:"owner,omitempty"`
 	Source      string      `yaml:"source,omitempty"`
+	ExtRef      *ExtRef     `yaml:"extRef,omitempty"`
+	XRefs       []XRef      `yaml:"xrefs,omitempty"`
 	When        string      `yaml:"when,omitempty"`
 	EvidencedBy []string    `yaml:"evidencedBy,omitempty"`
 	Provenance  *Provenance `yaml:"provenance,omitempty"`
@@ -283,6 +306,7 @@ type StrategyOption struct {
 	RecordCore `yaml:",inline"`
 	Kind       string            `yaml:"kind,omitempty"`
 	Severity   string            `yaml:"severity,omitempty"`
+	About      []string          `yaml:"about,omitempty"`
 	Argument   *OptionArgument   `yaml:"argument,omitempty"`
 	Evaluation *OptionEvaluation `yaml:"evaluation,omitempty"`
 	Outcome    string            `yaml:"outcome,omitempty"`
@@ -312,7 +336,7 @@ type RAPID struct {
 type StrategyKernel struct {
 	RecordCore `yaml:",inline"`
 	Level      string   `yaml:"level,omitempty"`
-	Serves     string   `yaml:"serves,omitempty"`
+	Serves     RefList  `yaml:"serves,omitempty"`
 	Channels   []string `yaml:"channels,omitempty"`
 	Diagnosis  string   `yaml:"diagnosis,omitempty"`
 	Policy     string   `yaml:"policy,omitempty"`
@@ -339,6 +363,8 @@ type Goal struct {
 	Refines     []string `yaml:"refines,omitempty"`
 	MotivatedBy []string `yaml:"motivatedBy,omitempty"`
 	MeasuredBy  []Target `yaml:"measuredBy,omitempty"`
+	DependsOn   []string `yaml:"dependsOn,omitempty"`
+	RealizedBy  []string `yaml:"realizedBy,omitempty"`
 }
 
 // CapabilityTarget is a capability an objective targets, with its fit.
@@ -356,6 +382,7 @@ type Objective struct {
 	Drives      []Drive            `yaml:"drives,omitempty"`
 	MotivatedBy []string           `yaml:"motivatedBy,omitempty"`
 	Targets     []CapabilityTarget `yaml:"targets,omitempty"`
+	Measure     string             `yaml:"measure,omitempty"`
 	Due         string             `yaml:"due,omitempty"`
 }
 

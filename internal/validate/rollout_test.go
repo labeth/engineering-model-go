@@ -211,7 +211,7 @@ func TestAuthoringRulesListTheRollouts(t *testing.T) {
 	for _, r := range AuthoringRules().RuleRollouts {
 		codes = append(codes, r.Code+"="+string(r.Maturity))
 	}
-	if got := strings.Join(codes, ","); got != "" {
+	if got := strings.Join(codes, ","); got != "capability.fit_missing=warn,decision.draft=warn,decision.draft_incomplete=warn,decision.supersede_unlinked=warn,decision.superseded_by_missing=warn,extension.namespace_duplicate=warn,extension.target_unknown=warn,ownership.owner_missing=warn,ownership.owner_unresolved=warn,process.flow_owner_missing=warn,process.flow_version_missing=warn,process.standard_edition_missing=warn,process.step_group_unknown=warn,strategy.initiative_owner_missing=warn" {
 		t.Fatalf("AuthoringRules().RuleRollouts = %s", got)
 	}
 }

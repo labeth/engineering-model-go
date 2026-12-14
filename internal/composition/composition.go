@@ -1202,7 +1202,7 @@ func publicationByID(publications []model.ManifestPublication, id string) (model
 	return model.ManifestPublication{}, false
 }
 
-// TRLC-LINKS: REQ-EMG-049, REQ-EMG-051
+// TRLC-LINKS: REQ-EMG-049, REQ-EMG-051, REQ-EMG-349
 func validatePublication(bundle model.Bundle, publication model.ManifestPublication) (map[string]bool, map[string]string, []validate.Diagnostic) {
 	check := publicationCheck{
 		bundle: bundle, publication: publication, owned: domainOwnedIDs(bundle),
@@ -1218,6 +1218,8 @@ func validatePublication(bundle model.Bundle, publication model.ManifestPublicat
 		"process":      publication.Process,
 		"method":       publication.Method,
 		"strategy":     publication.Strategy,
+		"enterprise":   publication.Enterprise,
+		"governance":   publication.Governance,
 	}
 	for domain, ids := range selected {
 		for _, id := range ids {
@@ -1253,7 +1255,7 @@ func (c *publicationCheck) expose(domain, id string) {
 	c.facets[id] = domain
 }
 
-// TRLC-LINKS: REQ-EMG-049, REQ-EMG-051
+// TRLC-LINKS: REQ-EMG-049, REQ-EMG-051, REQ-EMG-349
 func domainOwnedIDs(bundle model.Bundle) map[string]map[string]bool {
 	architecture := map[string]bool{}
 	for _, value := range []any{
@@ -1281,6 +1283,8 @@ func domainOwnedIDs(bundle model.Bundle) map[string]map[string]bool {
 	collectOwnedIDs(reflect.ValueOf(bundle.Views), result["views"])
 	result["process"], result["method"] = model.ProcessOwnedIDs(bundle), model.MethodOwnedIDs(bundle)
 	result["strategy"] = model.StrategyOwnedIDs(bundle)
+	result["enterprise"] = model.RecordOwnedIDs(bundle, "enterprise")
+	result["governance"] = model.RecordOwnedIDs(bundle, "governance")
 	return result
 }
 

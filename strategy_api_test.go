@@ -97,8 +97,11 @@ func assertPrefixRegistry(t *testing.T) {
 		t.Fatal("StrategyPrefixes is empty")
 	}
 	assertGoalPrefix(t)
-	if policy, _ := engmodel.PrefixRuleOf("POL-X"); !policy.Reserved {
-		t.Errorf("PrefixRuleOf(POL-X) = %+v, want a reserved entry", policy)
+	if technology, _ := engmodel.PrefixRuleOf("TEC-X"); !technology.Reserved {
+		t.Errorf("PrefixRuleOf(TEC-X) = %+v, want a reserved entry", technology)
+	}
+	if policy, _ := engmodel.PrefixRuleOf("POL-X"); policy.Reserved || !policy.AllowedIn("governance") {
+		t.Errorf("PrefixRuleOf(POL-X) = %+v, want the governance policy", policy)
 	}
 	if _, ok := engmodel.PrefixRuleOf("REQ-X"); ok {
 		t.Error("PrefixRuleOf(REQ-X) found a strategy entry")

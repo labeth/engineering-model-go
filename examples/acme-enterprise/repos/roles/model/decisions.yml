@@ -1,0 +1,19 @@
+schemaVersion: 3
+decisions:
+- id: DEC-TIER-PROTOTYPE
+  title: The roles library runs at the prototype tier with the foundation bundle
+  status: accepted
+  date: 2026-12-09
+  acceptedBy:
+    actor: "@acme-ea-owner"
+    date: "2026-12-09"
+    statement: Accepted by the owner of the example roles library.
+    role: owner
+    independence: author
+  context: The roles library holds the roles and decision levels the other modules name; it starts at prototype with the library.
+  decision: |-
+    Tier: prototype
+    Bundles: foundation
+    The roles library declares lifecycle tier prototype.
+  consequences:
+  - The accountability findings of the module are warnings until it reaches mvp.
