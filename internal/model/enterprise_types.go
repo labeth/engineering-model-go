@@ -41,6 +41,7 @@ type BusinessCapability struct {
 }
 
 // ValueStage is a stage of a value stream, with an ID local to the stream.
+// TRLC-LINKS: REQ-EMG-355
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type ValueStage struct {
 	ID          string   `yaml:"id"`
@@ -60,6 +61,7 @@ type ValueStage struct {
 
 // ValueStream is a value stream (VS-) and its stages; Category and Group
 // classify it in the organisation's own words (ADR-EMG-306).
+// TRLC-LINKS: REQ-EMG-355
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type ValueStream struct {
 	RecordCore       `yaml:",inline"`
@@ -74,6 +76,7 @@ type ValueStream struct {
 // DataDomain is an enterprise data domain (DD-), with the classification
 // and handling of its data in the organisation's own words (ADR-EMG-302).
 // CreatedBy and UsedBy name capabilities (CAP-, BCAP-).
+// TRLC-LINKS: REQ-EMG-355
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type DataDomain struct {
 	RecordCore     `yaml:",inline"`
@@ -138,6 +141,7 @@ type CapabilitySupport struct {
 }
 
 // Application is an application of the portfolio (APP-).
+// TRLC-LINKS: REQ-EMG-355
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type Application struct {
 	RecordCore            `yaml:",inline"`
@@ -188,6 +192,7 @@ type ObligationScope struct {
 // Obligation is that, and where, the organisation is bound (OBL-), with
 // the organisation's own account of it: area, why, sources, dates, basis,
 // confirmation and asks (ADR-EMG-303).
+// TRLC-LINKS: REQ-EMG-355
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type Obligation struct {
 	RecordCore     `yaml:",inline"`

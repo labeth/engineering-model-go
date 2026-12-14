@@ -71489,11 +71489,38 @@
         "FLOW-MODEL-CHECK",
         "FU-MODEL-LOADER"
       ],
+      "code": [
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ENTERPRISE-TYPES-GO--APPLICATION",
+          "path": "internal/model/enterprise_types.go",
+          "line": 146
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ENTERPRISE-TYPES-GO--DATADOMAIN",
+          "path": "internal/model/enterprise_types.go",
+          "line": 81
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ENTERPRISE-TYPES-GO--OBLIGATION",
+          "path": "internal/model/enterprise_types.go",
+          "line": 197
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ENTERPRISE-TYPES-GO--VALUESTAGE",
+          "path": "internal/model/enterprise_types.go",
+          "line": 46
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ENTERPRISE-TYPES-GO--VALUESTREAM",
+          "path": "internal/model/enterprise_types.go",
+          "line": 66
+        }
+      ],
       "verifications": [
         "VER-INF-TEST-ENTERPRISE_FIELDS_TEST-272D13"
       ],
       "result": "not-run",
-      "status": "verified",
+      "status": "implemented",
       "parents": [
         "CAP-EMG-MODEL-AUTHORING"
       ]
@@ -71682,7 +71709,7 @@
   ],
   "summary": {
     "requirements": 337,
-    "implemented": 327,
+    "implemented": 328,
     "tested": 321,
     "testLinked": 321,
     "passed": 13,
