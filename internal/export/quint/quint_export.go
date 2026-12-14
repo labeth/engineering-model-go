@@ -667,10 +667,15 @@ func (b *machineBuild) writeDeclarations(w *moduleWriter) {
 	for i, s := range b.m.States {
 		names[i] = b.stateCtor[s.ID]
 	}
-	// Quint reads "type State = Only" as an alias; a sum type with one
-	// constructor needs the leading bar.
+	// Apalache 0.62.4 cannot type-check a sum type with one constructor
+	// ("type State = | Only") once an action assigns it, so quint verify
+	// fails with an internal error. The one state is a string instead, and
+	// its name is a val, so guards, effects, invariants and witnesses read
+	// the same as with two or more states.
 	if len(names) == 1 {
-		w.line(1, "type State = | %s", names[0])
+		w.line(1, "// One state: a string, as Apalache cannot type-check a sum type with one constructor")
+		w.line(1, "type State = str")
+		w.line(1, "pure val %s: State = %q", names[0], names[0])
 	} else {
 		w.line(1, "type State = %s", strings.Join(names, " | "))
 	}

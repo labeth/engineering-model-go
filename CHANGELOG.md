@@ -108,6 +108,12 @@ semantic versioning.
 
 ### Fixed
 
+- **`quint verify` of a machine with one state (REQ-EMG-141, ADR-EMG-045 (12)).** `engquint` emitted the state of a
+  one-state machine as a sum type with one constructor (`type State = | X`), which Apalache 0.62.4 cannot type-check once
+  an action assigns it: `quint verify` failed with an internal error while `quint run` passed. The state of such a
+  machine is now a string, `type State = str` with `pure val X: State = "X"`, so guards, effects, `in_state`,
+  invariants and witnesses read as before. Modules of machines with two or more states are byte-identical. A committed
+  one-state module is drift until `engquint generate` rewrites it.
 - **A rerun of `engkicad release` removes only paths inside the release folder (REQ-EMG-330).** A previous manifest
   that lists an absolute path or a path with `..` is refused and nothing is removed, as before. The swap now opens the
   release folder through an `os.Root` of the model folder and lists, removes, and renames through it, so a symlink put in

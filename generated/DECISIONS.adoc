@@ -1308,7 +1308,9 @@ sysml.machine_construct_commented warning, never as invalid text. (10) Quint is 
 and engquint never downloads a tool.
 (11) Quint 0.33.1 has no string escapes, so a string value containing a double quote, a carriage return or a line feed
 cannot be generated and is a generation error (quint.unsupported_string); other strings are emitted raw. (12) A
-single-state machine is emitted as `type State = | X`, because Quint reads the form without the bar as a type alias.
+single-state machine is emitted as `type State = str` with `pure val X: State = "X"`, not as a sum type with one
+constructor (`type State = | X`): Apalache 0.62.4 cannot type-check that sum type once an action assigns it, so quint
+verify failed with an internal error while quint run passed.
 (13) The runner is the subpackage internal/export/quint/check, so its exported names are not part of the root facade;
 cmd/engquint imports it directly. (14) quint verify reports a deadlock as a violation, which would fail every machine
 with a final state, so verify runs with an Apalache configuration that sets no-deadlock; run mode reports a deadlock at
@@ -1414,6 +1416,7 @@ hash in the Apalache distribution and re-unpacks one without the marker; curl ac
 
 === Consequences
 
+- Point (12) amended on 2026-12-14 in pull request #62 (one-state machines are emitted with a string state, because Apalache 0.62.4 failed quint verify on a sum type with one constructor). The repository owner, 2026-12-14, verbatim: "yes review engine #62 [unrelated instruction omitted]", which allows the review and this record; it does not accept the amendment, and the decision's status says whether it is accepted. Recorded by the supervising agent.
 - Each choice can be changed by a later ADR without changing the authored YAML form, except (1) and (2).
 - Choice (4) means a String variable cannot start empty; use a one-character sentinel or an Integer or Boolean encoding.
 - The owner should review this ADR before the release is tagged.

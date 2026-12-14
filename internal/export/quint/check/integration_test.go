@@ -150,6 +150,60 @@ func TestRealQuintVerifyModePassesOnTheFixture(t *testing.T) {
 	}
 }
 
+// oneStateMachine replaces the states, transitions and invariants of the
+// fixture machine with one state and self-loops, and regenerates the module.
+func oneStateMachine(t *testing.T, e env) {
+	t.Helper()
+	behavior := filepath.Join(filepath.Dir(e.manifest), "model", "behavior.yml")
+	text := readFile(t, behavior)
+	head, _, found := strings.Cut(text, "    states:\n")
+	if !found {
+		t.Fatal("fixture states not found")
+	}
+	writeFile(t, behavior, head+`    states:
+    - id: STATE-PAYMENTS-IDLE
+      name: Idle
+    transitions:
+    - id: TR-PAYMENTS-001
+      from: STATE-PAYMENTS-IDLE
+      to: STATE-PAYMENTS-IDLE
+      on: EVT-PAYMENTS-AUTH-REQUESTED
+      guard: attempts < 3
+      effect: attempts := attempts + 1
+    - id: TR-PAYMENTS-002
+      from: STATE-PAYMENTS-IDLE
+      to: STATE-PAYMENTS-IDLE
+      on: EVT-PAYMENTS-AUTH-GRANTED
+      effect: attempts := 0
+    invariants:
+    - id: INV-PAYMENTS-001
+      requirements: [REQ-PAYMENTS-001]
+      expr: attempts >= 0 and attempts <= 3
+    - id: INV-PAYMENTS-002
+      requirements: [REQ-PAYMENTS-001, REQ-PAYMENTS-002]
+      expr: in_state(STATE-PAYMENTS-IDLE)
+`)
+	generateInto(t, e.manifest, e.outDir)
+}
+
+// A machine with one state passes quint verify: Apalache cannot type-check a
+// sum type with one constructor, so the generated state must not be one.
+//
+// TRLC-LINKS: REQ-EMG-141, REQ-EMG-144
+func TestRealQuintVerifyModePassesOnAOneStateMachine(t *testing.T) {
+	e, home := realVerifyEnv(t)
+	oneStateMachine(t, e)
+	report := mustCheck(t, CheckOptions{ModelPath: e.manifest, QuintPath: e.quint, QuintHome: home, Mode: ModeBoth, MaxSamples: 500})
+	if report.Failed() {
+		t.Fatalf("a one-state machine must pass in both modes: %+v", report.Modules)
+	}
+	for _, inv := range report.Modules[0].Invariants {
+		if inv.Verify == nil || inv.Verify.Status != StatusPass || inv.Run.Status != StatusPass {
+			t.Errorf("%s: run %+v verify %+v", inv.ID, inv.Run, inv.Verify)
+		}
+	}
+}
+
 // TRLC-LINKS: REQ-EMG-144
 func TestRealQuintVerifyModeFindsTheCounterexample(t *testing.T) {
 	e, home := realVerifyEnv(t)
