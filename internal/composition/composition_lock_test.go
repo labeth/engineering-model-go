@@ -270,13 +270,16 @@ func TestModuleCacheWithoutARegistry(t *testing.T) {
 	assertNoCompositionErrors(t, mustResolve(t, manifest, ResolutionOptions{Lock: LockModeWrite}).Diagnostics)
 	requireEqual(t, lockDigest(t, filepath.Join(workspace, CompositionLockFileName)), first)
 
-	for name, options := range map[string]ResolutionOptions{
-		"refresh":         {Lock: LockModeWrite, ModuleCache: ModuleCacheRefresh},
-		"lock regenerate": {Lock: LockModeWrite, Workspace: model.WorkspaceOff},
+	for _, c := range []struct {
+		name    string
+		options ResolutionOptions
+	}{
+		{"refresh", ResolutionOptions{Lock: LockModeWrite, ModuleCache: ModuleCacheRefresh}},
+		{"lock regenerate", ResolutionOptions{Lock: LockModeWrite, Workspace: model.WorkspaceOff}},
 	} {
-		failed := firstDiag(mustResolve(t, manifest, options).Diagnostics, "composition.module_fetch_failed")
+		failed := firstDiag(mustResolve(t, manifest, c.options).Diagnostics, "composition.module_fetch_failed")
 		if failed == nil || !strings.Contains(failed.Message, "CUE_REGISTRY is not set") {
-			t.Errorf("%s without a registry: %+v, want module_fetch_failed with the CUE_REGISTRY hint", name, failed)
+			t.Errorf("%s without a registry: %+v, want module_fetch_failed with the CUE_REGISTRY hint", c.name, failed)
 		}
 	}
 }

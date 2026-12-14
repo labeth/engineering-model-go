@@ -448,8 +448,8 @@ func TestStageEnvNamesNoPublicDefaultRegistry(t *testing.T) {
 // configuration is refused before anything is staged or served; a plain
 // stage, which prints no CUE_REGISTRY, still runs.
 // Mutation: dropping the refusal lets --serve stage and block until the
-// deadline, and the printed CUE_REGISTRY is the configuration followed by
-// routes, which CUE cannot parse.
+// deadline, and the printed CUE_REGISTRY is the staging routes followed by
+// the configuration, which CUE cannot parse.
 // TRLC-LINKS: REQ-EMG-080
 func TestStageServeRefusesARegistryConfiguration(t *testing.T) {
 	root := t.TempDir()

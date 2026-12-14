@@ -613,8 +613,11 @@ func packageFiles(root, out string) ([]ManifestFile, error) {
 			return err
 		}
 		rel, err := filepath.Rel(base, p)
+		if err != nil {
+			return err
+		}
 		files = append(files, manifestFile(filepath.ToSlash(rel), sum))
-		return err
+		return nil
 	})
 	sort.Slice(files, func(i, j int) bool { return files[i].Path < files[j].Path })
 	return files, err
