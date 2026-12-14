@@ -5,7 +5,7 @@
       "machine": "SM-YAW-CONTROL",
       "module": "sm_yaw_control",
       "qntFile": "generated/quint/sm_yaw_control.qnt",
-      "qntSha256": "5f5543aee987df84a3101a4dda1b281197f63451f4bdfae439ed96e07c7106c1",
+      "qntSha256": "9f2a7263d6ab3903eadd460e5acec00d3e8e086295c40dce21dc3c36a6047ca5",
       "quintVersion": "0.33.1",
       "backend": "typescript",
       "modes": [

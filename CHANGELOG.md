@@ -37,6 +37,15 @@ semantic versioning.
   a module that is not staged is not fetched from the public registry. A project whose engine pin is older keeps CUE's
   fallback until it moves the pin.
 
+### Fixed
+
+- **`quint verify` of a machine with one state (REQ-EMG-141, ADR-EMG-045 (12)).** `engquint` emitted the state of a
+  one-state machine as a sum type with one constructor (`type State = | X`), which Apalache 0.62.4 cannot type-check once
+  an action assigns it: `quint verify` failed with an internal error while `quint run` passed. The state of such a
+  machine is now a string, `type State = str` with `pure val X: State = "X"`, so guards, effects, `in_state`,
+  invariants and witnesses read as before. Modules of machines with two or more states are byte-identical. A committed
+  one-state module is drift until `engquint generate` rewrites it.
+
 ## [0.19.0] — 2026-12-12: KiCad electronics designs and board simulators
 
 ### Added

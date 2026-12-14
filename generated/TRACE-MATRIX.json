@@ -47549,12 +47549,12 @@
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--INITIALLITERAL",
           "path": "internal/export/quint/quint_export.go",
-          "line": 768
+          "line": 773
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--INTEGERINITIAL",
           "path": "internal/export/quint/quint_export.go",
-          "line": 793
+          "line": 798
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--INVARIANTCOMMENT",
@@ -47584,12 +47584,12 @@
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--PARSEFAILED",
           "path": "internal/export/quint/quint_export.go",
-          "line": 740
+          "line": 745
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--QUINTTYPE",
           "path": "internal/export/quint/quint_export.go",
-          "line": 753
+          "line": 758
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--RENDER",
@@ -47609,7 +47609,7 @@
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--STRINGINITIAL",
           "path": "internal/export/quint/quint_export.go",
-          "line": 808
+          "line": 813
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--TRANSITIONCOMMENT",
@@ -47629,7 +47629,7 @@
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--WRITEACTIONS",
           "path": "internal/export/quint/quint_export.go",
-          "line": 701
+          "line": 706
         },
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--WRITEDECLARATIONS",
@@ -47639,11 +47639,12 @@
         {
           "symbol": "CODE-INTERNAL-EXPORT-QUINT-QUINT-EXPORT-GO--WRITEIDLESTEP",
           "path": "internal/export/quint/quint_export.go",
-          "line": 724
+          "line": 729
         }
       ],
       "verifications": [
         "VER-INF-TEST-EXPR_LIMITS_TEST-8DD08C",
+        "VER-INF-TEST-INTEGRATION_TEST-5AE068",
         "VER-INF-TEST-LIFECYCLE_GATE_TEST-EBA950",
         "VER-INF-TEST-MAIN_TEST-CA33B3",
         "VER-INF-TEST-QUINT_EXPORT_TEST-48801A"
