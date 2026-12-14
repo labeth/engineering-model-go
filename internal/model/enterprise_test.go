@@ -53,7 +53,7 @@ var enterpriseRecordKinds = map[string]string{
 // indexed under its kind and document, a stage and a policy clause as a
 // record of its own (PARENT/ID), and a record keeps its source reference.
 // Mutation: dropping collectEnterprise from NewStrategyIndex fails this test.
-// TRLC-LINKS: REQ-EMG-301, REQ-EMG-303
+// TRLC-LINKS: REQ-EMG-344, REQ-EMG-346
 func TestLoadEnterpriseLibrary(t *testing.T) {
 	b, err := LoadBundle(copyEnterpriseExample(t))
 	if err != nil {
@@ -78,7 +78,7 @@ func TestLoadEnterpriseLibrary(t *testing.T) {
 // PLAN of the acme library writes a list, RELEASE single texts.
 // Mutation: making a stage's entry a list only, in the schema or in Go,
 // fails this test.
-// TRLC-LINKS: REQ-EMG-310
+// TRLC-LINKS: REQ-EMG-353
 func TestValueStageTakesOneTextOrAList(t *testing.T) {
 	b, err := LoadBundle(copyEnterpriseExample(t))
 	if err != nil {
@@ -167,7 +167,7 @@ var enterpriseRefWants = map[string]string{
 // owners name a role, org unit, team, actor or stakeholder, a stage
 // reference names a value stream, a decision authority a decision level.
 // Mutation: dropping collectRecordFields from NewStrategyIndex fails this test.
-// TRLC-LINKS: REQ-EMG-302
+// TRLC-LINKS: REQ-EMG-345
 func TestEnterpriseIndexReferences(t *testing.T) {
 	b, err := LoadBundle(copyEnterpriseExample(t))
 	if err != nil {
@@ -194,7 +194,7 @@ func TestEnterpriseIndexReferences(t *testing.T) {
 // origin and a decision authority with an unknown field fail the load; a
 // library needs no system document but a library module without decisions
 // does not load.
-// TRLC-LINKS: REQ-EMG-301, REQ-EMG-303
+// TRLC-LINKS: REQ-EMG-344, REQ-EMG-346
 func TestEnterpriseSchemaRejects(t *testing.T) {
 	cases := []struct {
 		name string
@@ -227,7 +227,7 @@ func TestEnterpriseSchemaRejects(t *testing.T) {
 // DocumentRequired of kind library is catalog and decisions; no kind
 // requires the enterprise or governance document.
 // Mutation: dropping the ModuleKindLibrary case of DocumentRequired fails this test.
-// TRLC-LINKS: REQ-EMG-303
+// TRLC-LINKS: REQ-EMG-346
 func TestDocumentRequiredByLibraryKind(t *testing.T) {
 	if got := requiredDocuments(ModuleKindLibrary, DocumentKinds); got != "catalog decisions" {
 		t.Errorf("a library requires %q, want catalog decisions", got)
@@ -254,7 +254,7 @@ func requiredDocuments(moduleKind string, kinds []string) string {
 // kinds; the stages of a value stream and the clauses of a policy, whose IDs
 // are local to their record, are fields and no entities.
 // Mutation: dropping "stages" from fieldLists fails this test.
-// TRLC-LINKS: REQ-EMG-307
+// TRLC-LINKS: REQ-EMG-350
 func TestEntityIndexEnterpriseRecords(t *testing.T) {
 	index := enterpriseEntities(t)
 	for id, kind := range map[string]string{"BCAP-ACME-RELEASE-MANAGEMENT": "business_capability", "POL-ACME-CHANGE": "policy",
@@ -296,7 +296,7 @@ func enterpriseEntities(t *testing.T) EntityIndex {
 // The enterprise and governance prefixes belong to their documents and
 // clash with no prefix the engine uses elsewhere, and a source reference
 // formats as system:kind:ref.
-// TRLC-LINKS: REQ-EMG-301, REQ-EMG-307
+// TRLC-LINKS: REQ-EMG-344, REQ-EMG-350
 func TestEnterprisePrefixesAndExtRef(t *testing.T) {
 	for id, document := range map[string]string{"BCM-X": "enterprise", "BCAP-X": "enterprise", "VS-X": "enterprise", "DD-X": "enterprise",
 		"ORG-X": "enterprise", "APP-X": "enterprise", "OBL-X": "governance", "PRIN-X": "governance", "POL-X": "governance",
@@ -312,7 +312,7 @@ func TestEnterprisePrefixesAndExtRef(t *testing.T) {
 
 // A source reference formats as system:kind:ref, a nil one as "", and a
 // part reference splits into its record and part.
-// TRLC-LINKS: REQ-EMG-301, REQ-EMG-307
+// TRLC-LINKS: REQ-EMG-344, REQ-EMG-350
 func TestExtRefKeyAndSplitPart(t *testing.T) {
 	if got := (&ExtRef{System: "ea", Kind: "capability", Ref: "a/b"}).Key(); got != "ea:capability:a/b" {
 		t.Errorf("ExtRef.Key = %q", got)
@@ -333,7 +333,7 @@ func TestExtRefKeyAndSplitPart(t *testing.T) {
 // and cites a whole standard; a decision and a process record carry an
 // infoClass.
 // Mutation: indexing step uses without its want prefixes fails this test.
-// TRLC-LINKS: REQ-EMG-310
+// TRLC-LINKS: REQ-EMG-353
 func TestEnterpriseLinksOfOtherDocuments(t *testing.T) {
 	b, err := LoadBundle(filepath.Join("..", "..", "examples", "acme-enterprise", "repos", "delivery", "engmod.yml"))
 	if err != nil {
@@ -380,7 +380,7 @@ func refsByPath(index StrategyIndex) map[string]string {
 
 // serves takes one ID or a list, and a list of one encodes as its scalar.
 // Mutation: decoding a scalar RefList as an error fails this test.
-// TRLC-LINKS: REQ-EMG-310
+// TRLC-LINKS: REQ-EMG-353
 func TestRefListTakesOneOrMany(t *testing.T) {
 	var serves struct {
 		One  RefList `yaml:"one"`

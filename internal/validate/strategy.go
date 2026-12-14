@@ -46,7 +46,7 @@ type strategyChecker struct {
 // The references of the fields of other documents that name a record (a
 // decision's authority, a standard's owner, a data object's domain) are
 // checked too, with or without a record document.
-// TRLC-LINKS: REQ-EMG-294, REQ-EMG-297, REQ-EMG-298, REQ-EMG-302
+// TRLC-LINKS: REQ-EMG-294, REQ-EMG-297, REQ-EMG-298, REQ-EMG-345
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func StrategyDiagnostics(b model.Bundle) []Diagnostic {
 	c := newStrategyChecker(b, nil)
@@ -65,7 +65,7 @@ func StrategyDiagnostics(b model.Bundle) []Diagnostic {
 // of b to its resolved dependencies: an ID the dependency does not define
 // (strategy.reference_unknown) or that no selected publication exposes
 // (strategy.reference_unpublished).
-// TRLC-LINKS: REQ-EMG-295, REQ-EMG-302
+// TRLC-LINKS: REQ-EMG-295, REQ-EMG-345
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE, FU-SYSTEM-COMPOSITION
 func StrategyImportDiagnostics(b model.Bundle, imports map[string]StrategyImport) []Diagnostic {
 	c := newStrategyChecker(b, imports)
@@ -78,7 +78,7 @@ func StrategyImportDiagnostics(b model.Bundle, imports map[string]StrategyImport
 
 // applies reports whether the pass has anything to judge: a record document,
 // or a field of another document that names a record.
-// TRLC-LINKS: REQ-EMG-302
+// TRLC-LINKS: REQ-EMG-345
 func (c *strategyChecker) applies() bool {
 	return model.HasRecordDocuments(c.b) || len(c.index.Refs) > 0
 }
@@ -105,7 +105,7 @@ func newStrategyChecker(b model.Bundle, imports map[string]StrategyImport) *stra
 // documents (a capability of the contract, an actor, a requirement), the
 // decisions and the definitions of the process document with the steps of
 // its flows (FLOW/STEP).
-// TRLC-LINKS: REQ-EMG-294, REQ-EMG-302
+// TRLC-LINKS: REQ-EMG-294, REQ-EMG-345
 func localStrategyIDs(b model.Bundle, index model.StrategyIndex) map[string]bool {
 	known := model.ProcessRecordIDs(b)
 	for _, r := range index.Records {
@@ -278,7 +278,7 @@ func hasAnyPrefix(id string, prefixes []string) bool {
 // checkImported judges a reference to a resolved dependency. A part
 // (alias::VS-X/STAGE) is visible when its record is: a record a publication
 // exposes exposes its parts.
-// TRLC-LINKS: REQ-EMG-295, REQ-EMG-306
+// TRLC-LINKS: REQ-EMG-295, REQ-EMG-349
 func (c *strategyChecker) checkImported(path string, ref model.StrategyRef) {
 	alias, id := splitStrategyRef(ref.Target)
 	imp, ok := c.imports[alias]

@@ -69,7 +69,7 @@ var systemDocumentKinds = map[string]bool{"requirements": true, "architecture": 
 
 // DocumentRequired reports whether a module of moduleKind must name the
 // document kind.
-// TRLC-LINKS: REQ-EMG-263, REQ-EMG-293, REQ-EMG-302
+// TRLC-LINKS: REQ-EMG-263, REQ-EMG-293, REQ-EMG-345
 // ENGMODEL-LINKS: FU-MODEL-LOADER
 func DocumentRequired(moduleKind, kind string) bool {
 	if required, ok := requiredDocumentsByKind[strings.TrimSpace(moduleKind)]; ok {
@@ -618,7 +618,7 @@ type itemIndex struct{ merged, local int }
 // mergeParts merges the top-level mappings of the parts, in order, into one.
 // The extension document defines no ID: an id in its values is data
 // (ADR-EMG-300), so its IDs are not collected.
-// TRLC-LINKS: REQ-EMG-212, REQ-EMG-213, REQ-EMG-315
+// TRLC-LINKS: REQ-EMG-212, REQ-EMG-213, REQ-EMG-358
 func mergeParts(kind string, parts []parsedPart) (*yaml.Node, DocumentSource, error) {
 	m := &documentMerger{kind: kind, listIDs: map[string]map[string]Position{},
 		source: DocumentSource{IDs: map[string]Position{}, Paths: map[string]Position{}}}

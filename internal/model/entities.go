@@ -168,7 +168,7 @@ func BuildEntityIndex(b Bundle) (EntityIndex, error) {
 
 // addStrategyDocuments adds the record documents the bundle has: the
 // strategy documents and the enterprise and governance documents.
-// TRLC-LINKS: REQ-EMG-299, REQ-EMG-307
+// TRLC-LINKS: REQ-EMG-299, REQ-EMG-350
 func addStrategyDocuments(docs map[string]any, b Bundle) {
 	for name, doc := range RecordDocuments(b) {
 		if b.Sources.Has(name) {

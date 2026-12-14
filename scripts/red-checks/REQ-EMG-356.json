@@ -1,5 +1,5 @@
 {
-  "requirement": "REQ-EMG-313",
+  "requirement": "REQ-EMG-356",
   "checks": [
     {
       "file": "internal/model/enterprise.go",

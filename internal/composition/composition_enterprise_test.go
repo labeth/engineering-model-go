@@ -33,7 +33,7 @@ func copyAcmeEnterprise(t *testing.T, repo string, edit strategyEdit) string {
 // step that uses it), and a decision level of the roles library and a stage
 // a flow realises resolve like any record.
 // Mutation: dropping "enterprise" from the publication facets of validatePublication fails this test.
-// TRLC-LINKS: REQ-EMG-306
+// TRLC-LINKS: REQ-EMG-349
 func TestEnterpriseReferencesResolveAgainstTheLibrary(t *testing.T) {
 	cases := []struct {
 		name, repo string
@@ -68,7 +68,7 @@ func TestEnterpriseReferencesResolveAgainstTheLibrary(t *testing.T) {
 
 // The enterprise and governance publication facets expose the records of
 // their documents, and a part of a record is visible with its record.
-// TRLC-LINKS: REQ-EMG-306
+// TRLC-LINKS: REQ-EMG-349
 func TestEnterprisePublicationFacets(t *testing.T) {
 	b, err := model.LoadBundle(filepath.Join("examples", "acme-enterprise", "repos", "library", "engmod.yml"))
 	if err != nil {

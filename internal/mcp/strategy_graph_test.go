@@ -55,7 +55,7 @@ func edgeSet(edges []map[string]any) map[string]bool {
 // and model entities of their kind; graph.search finds a record by its
 // source reference (extRef as system:kind:ref) and returns it.
 // Mutation: dropping extRefMatches from strategyNodes fails this test.
-// TRLC-LINKS: REQ-EMG-307
+// TRLC-LINKS: REQ-EMG-350
 func TestEnterpriseRecordsInGraphAndEntity(t *testing.T) {
 	b, err := model.LoadBundle(filepath.Join("..", "..", "examples", "acme-enterprise", "repos", "library", "engmod.yml"))
 	if err != nil {

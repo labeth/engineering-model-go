@@ -23,7 +23,7 @@ func groupedProcessBundle() model.Bundle {
 // at the step's group, with its remedy, and a step group ID given twice in
 // a flow is process.duplicate_id.
 // Mutation: dropping the checkStepGroups call of ProcessDiagnostics fails this test.
-// TRLC-LINKS: REQ-EMG-314
+// TRLC-LINKS: REQ-EMG-357
 func TestProcessStepGroups(t *testing.T) {
 	if codes := processCodes(groupedProcessBundle()); len(codes) != 0 {
 		t.Fatalf("grouped bundle has findings %v", codes)
@@ -57,7 +57,7 @@ func processFindings(b model.Bundle) string {
 
 // Through Bundle the unknown step group is in rollout at warn.
 // Mutation: dropping the process.step_group_unknown row of engineRollouts fails this test.
-// TRLC-LINKS: REQ-EMG-314
+// TRLC-LINKS: REQ-EMG-357
 func TestProcessStepGroupWarnsInRollout(t *testing.T) {
 	b := libraryBundle(t)
 	b.Process.Process.Flows = []model.ProcessFlow{{ID: "PROC-A", Title: "A", Version: "0.1.0", Owner: "roles::ROLE-ACME-CTO",

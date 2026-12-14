@@ -41,7 +41,7 @@ var processRemedies = map[string]string{
 
 // checkStepGroups reports, in the local pass, every step whose group names
 // no step group of its flow (ADR-EMG-305).
-// TRLC-LINKS: REQ-EMG-314
+// TRLC-LINKS: REQ-EMG-357
 func (c *processChecker) checkStepGroups() {
 	for i, f := range c.b.Process.Process.Flows {
 		c.checkFlowStepGroups(indexedPath("process.flows", i), f)
@@ -50,7 +50,7 @@ func (c *processChecker) checkStepGroups() {
 
 // checkFlowStepGroups reports the steps of one flow whose group the flow
 // does not define.
-// TRLC-LINKS: REQ-EMG-314
+// TRLC-LINKS: REQ-EMG-357
 func (c *processChecker) checkFlowStepGroups(path string, f model.ProcessFlow) {
 	groups := map[string]bool{}
 	for _, g := range f.StepGroups {

@@ -39,7 +39,7 @@ var accountabilityRemedies = map[string]string{
 
 // AccountabilityRemedy returns the remedy of an accountability code, or ""
 // for any other code.
-// TRLC-LINKS: REQ-EMG-311
+// TRLC-LINKS: REQ-EMG-354
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func AccountabilityRemedy(code string) string {
 	return accountabilityRemedies[code]
@@ -49,7 +49,7 @@ func AccountabilityRemedy(code string) string {
 // flows without version or owner and the initiatives without owner, as
 // errors that the tier policy keys; the draft decisions are reported by the
 // decision checks of Bundle.
-// TRLC-LINKS: REQ-EMG-311
+// TRLC-LINKS: REQ-EMG-354
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func AccountabilityDiagnostics(b model.Bundle) []Diagnostic {
 	var fields []accountableField

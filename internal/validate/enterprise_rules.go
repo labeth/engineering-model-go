@@ -38,7 +38,7 @@ var enterpriseRemedies = map[string]string{
 
 // EnterpriseRemedy returns the remedy of an enterprise rule code
 // (ADR-EMG-295, ADR-EMG-296), or "" for any other code.
-// TRLC-LINKS: REQ-EMG-304, REQ-EMG-305
+// TRLC-LINKS: REQ-EMG-347, REQ-EMG-348
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func EnterpriseRemedy(code string) string {
 	return enterpriseRemedies[code]
@@ -63,7 +63,7 @@ type enterpriseChecker struct {
 // (ownership.owner_missing), an owner written as text
 // (ownership.owner_unresolved), and a trace link or application support to
 // a business capability without fit (capability.fit_missing).
-// TRLC-LINKS: REQ-EMG-304, REQ-EMG-305
+// TRLC-LINKS: REQ-EMG-347, REQ-EMG-348
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func EnterpriseDiagnostics(b model.Bundle) []Diagnostic {
 	c := &enterpriseChecker{capabilities: map[string]model.BusinessCapability{}}
@@ -84,7 +84,7 @@ func EnterpriseDiagnostics(b model.Bundle) []Diagnostic {
 // capabilities (level 1 and 2 their own, deeper ones inherited through
 // parent), value streams, applications, obligations, principles, policies,
 // guardrails and the standards of origin organisation.
-// TRLC-LINKS: REQ-EMG-304
+// TRLC-LINKS: REQ-EMG-347
 func ownedRecords(b model.Bundle) []ownedRecord {
 	var out []ownedRecord
 	for i, k := range b.Enterprise.BusinessCapabilities {
@@ -110,7 +110,7 @@ func ownedRecords(b model.Bundle) []ownedRecord {
 }
 
 // cores maps a list of records to their #RecordCore.
-// TRLC-LINKS: REQ-EMG-304
+// TRLC-LINKS: REQ-EMG-347
 func cores[T any](list []T, core func(T) model.RecordCore) []model.RecordCore {
 	out := make([]model.RecordCore, len(list))
 	for i, v := range list {
@@ -121,7 +121,7 @@ func cores[T any](list []T, core func(T) model.RecordCore) []model.RecordCore {
 
 // checkOwner judges the owner of one record: an owner written as text is
 // unresolved; no owner is missing unless the record inherits one.
-// TRLC-LINKS: REQ-EMG-304
+// TRLC-LINKS: REQ-EMG-347
 func (c *enterpriseChecker) checkOwner(r ownedRecord) {
 	owner := strings.TrimSpace(r.owner)
 	switch {
@@ -139,7 +139,7 @@ func (c *enterpriseChecker) checkOwner(r ownedRecord) {
 
 // ownerIsID reports whether an owner is written as an ID, local or
 // alias::ID; the reference rules resolve it and judge its kind.
-// TRLC-LINKS: REQ-EMG-304
+// TRLC-LINKS: REQ-EMG-347
 func ownerIsID(owner string) bool {
 	_, id := splitStrategyRef(owner)
 	return stableIDForm.MatchString(id)
@@ -149,7 +149,7 @@ func ownerIsID(owner string) bool {
 // one with an owner and says why none was found, or "": a parent of a
 // dependency (alias::BCAP-) is judged in its own model, and an unknown
 // parent or a cycle is the reference rules' or the schema's finding.
-// TRLC-LINKS: REQ-EMG-304
+// TRLC-LINKS: REQ-EMG-347
 func (c *enterpriseChecker) inheritanceGap(r ownedRecord) string {
 	seen := map[string]bool{}
 	id, parent := strings.TrimSpace(r.id), strings.TrimSpace(r.parent)
@@ -172,7 +172,7 @@ func (c *enterpriseChecker) inheritanceGap(r ownedRecord) string {
 // an application portfolio maps applications to capabilities by the
 // thousand, and its source rarely knows the fit (ADR-EMG-296). An objective
 // target always says its fit (the schema requires it).
-// TRLC-LINKS: REQ-EMG-305
+// TRLC-LINKS: REQ-EMG-348
 func (c *enterpriseChecker) checkFits(b model.Bundle) {
 	for i, l := range b.TraceLinks.TraceLinks {
 		if namesBusinessCapability(l.To) && strings.TrimSpace(l.Fit) == "" {
@@ -183,7 +183,7 @@ func (c *enterpriseChecker) checkFits(b model.Bundle) {
 
 // namesBusinessCapability reports whether a reference names a business
 // capability, local or of a dependency.
-// TRLC-LINKS: REQ-EMG-305
+// TRLC-LINKS: REQ-EMG-348
 func namesBusinessCapability(ref string) bool {
 	_, id := splitStrategyRef(ref)
 	return strings.HasPrefix(id, "BCAP-")

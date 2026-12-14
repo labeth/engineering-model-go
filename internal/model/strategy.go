@@ -181,7 +181,7 @@ type strategyCollector struct {
 // NewStrategyIndex indexes the record documents of the bundle: the strategy
 // documents, the enterprise and governance documents and the fields of other
 // documents that name their records (ADR-EMG-294).
-// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294, REQ-EMG-301
+// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294, REQ-EMG-344
 // ENGMODEL-LINKS: FU-MODEL-LOADER
 func NewStrategyIndex(b Bundle) StrategyIndex {
 	x := &StrategyIndex{byID: map[string]int{}}
@@ -282,7 +282,7 @@ func (c *strategyCollector) list(list, kind string) recordList {
 
 // record records item i of the list with its common references (an owner
 // written as an ID is a reference, #OwnerRef) and returns its site.
-// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294, REQ-EMG-307, REQ-EMG-310
+// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294, REQ-EMG-350, REQ-EMG-353
 func (l recordList) record(i int, core RecordCore, value any) site {
 	s := l.c.add(StrategyRecord{ID: core.ID, Kind: l.kind, Path: indexPath(l.list, i), Title: core.Title, Statement: core.Statement, ExtRef: core.ExtRef.Key(), Value: value})
 	s.refs("evidencedBy", core.EvidencedBy, "EVD-")
@@ -376,7 +376,7 @@ func collectStrategyVision(c *strategyCollector, b Bundle) {
 
 // collectStrategyKernel indexes the kernel: diagnoses, guiding policies with
 // their choices, options, assessments and strategies.
-// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294, REQ-EMG-310
+// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294, REQ-EMG-353
 func collectStrategyKernel(c *strategyCollector, b Bundle) {
 	c.document = "strategy"
 	d := b.Strategy
@@ -409,7 +409,7 @@ func (c *strategyCollector) policy(i int, p GuidingPolicy) {
 }
 
 // kernel indexes a strategy and its kernel references.
-// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294, REQ-EMG-310
+// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294, REQ-EMG-353
 func (c *strategyCollector) kernel(i int, k StrategyKernel) {
 	s := c.list("strategies", "strategy").record(i, k.RecordCore, k)
 	s.refs("serves", k.Serves, "STRAT-", "MSN-", "VIS-", "GOAL-")
@@ -421,7 +421,7 @@ func (c *strategyCollector) kernel(i int, k StrategyKernel) {
 }
 
 // collectStrategyGoals indexes the goals and objectives.
-// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294, REQ-EMG-310
+// TRLC-LINKS: REQ-EMG-293, REQ-EMG-294, REQ-EMG-353
 func collectStrategyGoals(c *strategyCollector, b Bundle) {
 	c.document = "strategy"
 	for i, g := range b.Strategy.Goals {

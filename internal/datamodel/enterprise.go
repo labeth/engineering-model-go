@@ -77,7 +77,7 @@ var enterpriseDetails = []string{
 // documents: a node per record kind, the #RecordCore blocks and the other
 // parts as details; and the extensions of the extension document
 // (ADR-EMG-300), drawn with the records their data is most often about.
-// TRLC-LINKS: REQ-EMG-301
+// TRLC-LINKS: REQ-EMG-344
 func enterpriseKinds() map[string]kindSpec {
 	out := map[string]kindSpec{}
 	for _, r := range enterpriseRecords {
@@ -94,7 +94,7 @@ func enterpriseKinds() map[string]kindSpec {
 // governance documents and the fields of other documents that name their
 // records, with the kinds the validator lets each name
 // (internal/model/enterprise.go, internal/validate/decision_supersede.go).
-// TRLC-LINKS: REQ-EMG-302
+// TRLC-LINKS: REQ-EMG-345
 func enterpriseRefs() []refSpec {
 	var out []refSpec
 	for _, r := range enterpriseRecords {
@@ -110,7 +110,7 @@ func enterpriseRefs() []refSpec {
 // enterpriseCoreRefs are the common reference fields of one enterprise or
 // governance record kind: those of a strategy record, with the horizon not
 // probed, because no enterprise fixture model has a roadmap.
-// TRLC-LINKS: REQ-EMG-302
+// TRLC-LINKS: REQ-EMG-345
 func enterpriseCoreRefs(r strategyRecord) []refSpec {
 	out := strategyCoreRefs(r)
 	for i := range out {
@@ -128,7 +128,7 @@ const noRoadmapHorizon = "validate resolves a horizon against the roadmap bucket
 var ownerKinds = []string{kROLE, kORG, kTEAM, kACT, kSTK}
 
 // ownerRef is a checked reference field that names an owner.
-// TRLC-LINKS: REQ-EMG-302
+// TRLC-LINKS: REQ-EMG-345
 func ownerRef(field string) refSpec {
 	return ref(field, Checked, ownerKinds...)
 }

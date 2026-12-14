@@ -52,14 +52,14 @@ type ValueStage struct {
 	Value       RefList  `yaml:"value,omitempty"`
 	// ExtRef is the stage's identity in its source system, Refines the
 	// stages of other value streams it refines (VS-X/STAGE) and
-	// Stakeholders the stakeholders it involves (ADR-EMG-301).
+	// Stakeholders the stakeholders it involves (ADR-EMG-306).
 	ExtRef       *ExtRef  `yaml:"extRef,omitempty"`
 	Refines      []string `yaml:"refines,omitempty"`
 	Stakeholders []string `yaml:"stakeholders,omitempty"`
 }
 
 // ValueStream is a value stream (VS-) and its stages; Category and Group
-// classify it in the organisation's own words (ADR-EMG-301).
+// classify it in the organisation's own words (ADR-EMG-306).
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type ValueStream struct {
 	RecordCore       `yaml:",inline"`

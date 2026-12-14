@@ -1,7 +1,7 @@
 # Acme enterprise architecture workspace
 
 This directory simulates three independently publishable repositories of the
-fictional Acme Corp (ADR-EMG-294 to ADR-EMG-299, accepted; ADR-EMG-300 to ADR-EMG-305, proposed). The dependencies
+fictional Acme Corp (ADR-EMG-294 to ADR-EMG-300 and ADR-EMG-302 to ADR-EMG-306, accepted). The dependencies
 point one way: `delivery` depends on `library` and `roles`, `library` depends
 on `roles`, and `roles` depends on nothing.
 

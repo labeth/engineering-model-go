@@ -138,7 +138,7 @@ var tierTable = map[string]tierRow{
 	"ownership.owner_unresolved":                {base: rowOwnership, note: "an owner of such a record written as text, not as the ID of a role, org unit, team, actor or stakeholder (ADR-EMG-295)"},
 	"decision.superseded_by_missing":            {base: rowDecisionChain, note: "a decision with status superseded that names no supersededBy (ADR-EMG-298)"},
 	"decision.supersede_unlinked":               {base: rowDecisionChain, note: "a decision supersededBy that names no decision of the model, or one whose supersedes does not list it (ADR-EMG-298)"},
-	// The accountability fields (ADR-EMG-299, REQ-EMG-311).
+	// The accountability fields (ADR-EMG-299, REQ-EMG-354).
 	"process.decider_missing":                     {base: rowOwnership, note: "a decision or checkpoint step without a Decide role (rapid.D); a warning below mvp, so a process converted from another tool is held at prototype (ADR-EMG-299)"},
 	"process.standard_edition_missing":            {base: rowOwnership, note: "a standard without edition (ADR-EMG-299)"},
 	"process.flow_version_missing":                {base: rowOwnership, note: "a process flow without version (ADR-EMG-299)"},

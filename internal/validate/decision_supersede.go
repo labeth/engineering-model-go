@@ -32,7 +32,7 @@ var supersedeRemedies = map[string]string{
 // decision of the model or one that does not list the decision in its
 // supersedes (decision.supersede_unlinked). A successor of a dependency
 // (alias::DEC-) is judged in its own model.
-// TRLC-LINKS: REQ-EMG-309
+// TRLC-LINKS: REQ-EMG-352
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func SupersedeDiagnostics(b model.Bundle) []Diagnostic {
 	byID := map[string]model.Decision{}
@@ -56,7 +56,7 @@ type supersedeChecker struct {
 }
 
 // check judges the successor of one decision.
-// TRLC-LINKS: REQ-EMG-309
+// TRLC-LINKS: REQ-EMG-352
 func (s *supersedeChecker) check(path string, d model.Decision) {
 	next := strings.TrimSpace(d.SupersededBy)
 	switch {
@@ -74,7 +74,7 @@ func (s *supersedeChecker) check(path string, d model.Decision) {
 }
 
 // SupersedeRemedy returns the remedy of a supersede code, or "".
-// TRLC-LINKS: REQ-EMG-309
+// TRLC-LINKS: REQ-EMG-352
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func SupersedeRemedy(code string) string {
 	return supersedeRemedies[code]

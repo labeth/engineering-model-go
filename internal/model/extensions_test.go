@@ -26,7 +26,7 @@ const odditiesExtension = `- namespace: tool.layout
 // The extension document of the library loads: its namespace, module data
 // and records keyed by record and stage IDs, and Sources has it.
 // Mutation: dropping the extensions slot of optionalSlots fails this test.
-// TRLC-LINKS: REQ-EMG-315
+// TRLC-LINKS: REQ-EMG-358
 func TestLoadExtensionDocument(t *testing.T) {
 	b := loadEnterpriseLibrary(t)
 	if !b.Sources.Has(ExtensionDocumentKind) || len(b.Extensions.Extensions) != 1 {
@@ -43,7 +43,7 @@ func TestLoadExtensionDocument(t *testing.T) {
 // every run. An id inside the values is no ID of the model (no source
 // position, no prefix finding).
 // Mutation: dropping the map[any]any case of normalizeValue fails this test.
-// TRLC-LINKS: REQ-EMG-315
+// TRLC-LINKS: REQ-EMG-358
 func TestExtensionValuesPassThrough(t *testing.T) {
 	b := loadEnterpriseLibrary(t, [3]string{"model/extensions.yml", "extensions:\n", "extensions:\n" + odditiesExtension})
 	e := b.Extensions.Extensions[0]
@@ -74,7 +74,7 @@ func TestExtensionValuesPassThrough(t *testing.T) {
 // records), so the document a tool writes from Bundle.Extensions loads again
 // as the same document.
 // Mutation: tagging Extension.Records with another YAML name fails this test.
-// TRLC-LINKS: REQ-EMG-315
+// TRLC-LINKS: REQ-EMG-358
 func TestExtensionDocumentRoundTrip(t *testing.T) {
 	b := loadEnterpriseLibrary(t)
 	out, err := yaml.Marshal(b.Extensions)
@@ -101,7 +101,7 @@ func TestExtensionDocumentRoundTrip(t *testing.T) {
 // words joined by dots, an extension without namespace, an unknown key of an
 // extension and module data that is no mapping do not load; the values of
 // records may be anything.
-// TRLC-LINKS: REQ-EMG-315
+// TRLC-LINKS: REQ-EMG-358
 func TestExtensionSchemaRejects(t *testing.T) {
 	cases := []struct {
 		name, old, new, want string
@@ -123,7 +123,7 @@ func TestExtensionSchemaRejects(t *testing.T) {
 
 // A module of any kind may name the extension document, and one document
 // may be split over files whose extensions are concatenated.
-// TRLC-LINKS: REQ-EMG-315
+// TRLC-LINKS: REQ-EMG-358
 func TestExtensionDocumentOfAnyKindAndSplit(t *testing.T) {
 	if DocumentRequired(ModuleKindProcess, ExtensionDocumentKind) || DocumentRequired("", ExtensionDocumentKind) || DocumentRequired(ModuleKindLibrary, ExtensionDocumentKind) {
 		t.Fatal("the extension document is required of some module kind")

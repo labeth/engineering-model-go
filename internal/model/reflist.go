@@ -9,7 +9,7 @@ import "gopkg.in/yaml.v3"
 type RefList []string
 
 // UnmarshalYAML decodes a scalar or a sequence of scalars.
-// TRLC-LINKS: REQ-EMG-310
+// TRLC-LINKS: REQ-EMG-353
 func (r *RefList) UnmarshalYAML(node *yaml.Node) error {
 	if node.Kind == yaml.ScalarNode {
 		*r = RefList{node.Value}
@@ -24,7 +24,7 @@ func (r *RefList) UnmarshalYAML(node *yaml.Node) error {
 }
 
 // MarshalYAML encodes a list of one as its scalar.
-// TRLC-LINKS: REQ-EMG-310
+// TRLC-LINKS: REQ-EMG-353
 func (r RefList) MarshalYAML() (any, error) {
 	if len(r) == 1 {
 		return r[0], nil

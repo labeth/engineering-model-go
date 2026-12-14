@@ -39,7 +39,7 @@ var (
 )
 
 // OwnerPrefixes returns the prefixes an owner reference may name.
-// TRLC-LINKS: REQ-EMG-302
+// TRLC-LINKS: REQ-EMG-345
 // ENGMODEL-LINKS: FU-MODEL-LOADER
 func OwnerPrefixes() []string {
 	return append([]string(nil), wantOwner...)
@@ -47,7 +47,7 @@ func OwnerPrefixes() []string {
 
 // HasRecordDocuments reports whether the bundle names a record document: a
 // strategy, enterprise or governance document.
-// TRLC-LINKS: REQ-EMG-301
+// TRLC-LINKS: REQ-EMG-344
 // ENGMODEL-LINKS: FU-MODEL-LOADER
 func HasRecordDocuments(b Bundle) bool {
 	for _, kind := range RecordDocumentKinds {
@@ -60,7 +60,7 @@ func HasRecordDocuments(b Bundle) bool {
 
 // SplitPart splits a part reference X/PART into the record X and the part;
 // a reference without a part returns it and "".
-// TRLC-LINKS: REQ-EMG-302
+// TRLC-LINKS: REQ-EMG-345
 // ENGMODEL-LINKS: FU-MODEL-LOADER
 func SplitPart(id string) (string, string) {
 	record, part, _ := strings.Cut(strings.TrimSpace(id), "/")
@@ -70,7 +70,7 @@ func SplitPart(id string) (string, string) {
 // owner records the owner of an enterprise or governance record as a
 // reference when it is an ID; an owner written as text is judged by
 // ownership.owner_unresolved.
-// TRLC-LINKS: REQ-EMG-302
+// TRLC-LINKS: REQ-EMG-345
 func (s site) owner(owner string) {
 	if owner = strings.TrimSpace(owner); idLike(owner) {
 		s.ref("owner", owner, wantOwner...)
@@ -79,14 +79,14 @@ func (s site) owner(owner string) {
 
 // enterpriseRecord records item i of a list of the enterprise or governance
 // documents with its common references and its owner.
-// TRLC-LINKS: REQ-EMG-301, REQ-EMG-302
+// TRLC-LINKS: REQ-EMG-344, REQ-EMG-345
 func (l recordList) enterpriseRecord(i int, core RecordCore, value any) site {
 	return l.record(i, core, value)
 }
 
 // part records a part of a record with a local ID (a stage, a clause) as a
 // record of its own, PARENT/ID.
-// TRLC-LINKS: REQ-EMG-301
+// TRLC-LINKS: REQ-EMG-344
 func (s site) part(list string, j int, p StrategyRecord) site {
 	p.ID, p.Path, p.Parent = s.from+"/"+strings.TrimSpace(p.ID), indexPath(s.path+"."+list, j), s.from
 	return s.c.add(p)
@@ -94,7 +94,7 @@ func (s site) part(list string, j int, p StrategyRecord) site {
 
 // collectEnterprise indexes the capability maps, business capabilities,
 // value streams with their stages, data domains, org units and applications.
-// TRLC-LINKS: REQ-EMG-301, REQ-EMG-302
+// TRLC-LINKS: REQ-EMG-344, REQ-EMG-345
 func collectEnterprise(c *strategyCollector, b Bundle) {
 	c.document = "enterprise"
 	d := b.Enterprise
@@ -115,7 +115,7 @@ func collectEnterprise(c *strategyCollector, b Bundle) {
 
 // collectOrganisation indexes the value streams, data domains, with the
 // capabilities that create and use their data, and org units.
-// TRLC-LINKS: REQ-EMG-301, REQ-EMG-302, REQ-EMG-313
+// TRLC-LINKS: REQ-EMG-344, REQ-EMG-345, REQ-EMG-356
 func collectOrganisation(c *strategyCollector, d EnterpriseDocument) {
 	for i, v := range d.ValueStreams {
 		c.valueStream(i, v)
@@ -132,7 +132,7 @@ func collectOrganisation(c *strategyCollector, d EnterpriseDocument) {
 
 // application indexes an application, the org units that use it and the
 // business capabilities it supports.
-// TRLC-LINKS: REQ-EMG-301, REQ-EMG-302
+// TRLC-LINKS: REQ-EMG-344, REQ-EMG-345
 func (c *strategyCollector) application(i int, a Application) {
 	s := c.list("applications", "application").enterpriseRecord(i, a.RecordCore, a)
 	s.refs("usedBy", a.UsedBy, "ORG-")
@@ -143,7 +143,7 @@ func (c *strategyCollector) application(i int, a Application) {
 
 // valueStream indexes a value stream and its stages, each a record
 // VS-X/STAGE with the capabilities that enable it and the stages it refines.
-// TRLC-LINKS: REQ-EMG-301, REQ-EMG-302, REQ-EMG-313
+// TRLC-LINKS: REQ-EMG-344, REQ-EMG-345, REQ-EMG-356
 func (c *strategyCollector) valueStream(i int, v ValueStream) {
 	s := c.list("valueStreams", "value_stream").enterpriseRecord(i, v.RecordCore, v)
 	s.refs("specialises", v.Specialises, "VS-")
@@ -156,7 +156,7 @@ func (c *strategyCollector) valueStream(i int, v ValueStream) {
 
 // collectGovernance indexes the obligations, principles, policies with
 // their clauses, guardrails and decision levels.
-// TRLC-LINKS: REQ-EMG-301, REQ-EMG-302
+// TRLC-LINKS: REQ-EMG-344, REQ-EMG-345
 func collectGovernance(c *strategyCollector, b Bundle) {
 	c.document = "governance"
 	d := b.Governance
@@ -185,7 +185,7 @@ func collectGovernance(c *strategyCollector, b Bundle) {
 }
 
 // obligation indexes an obligation and the places it binds.
-// TRLC-LINKS: REQ-EMG-301, REQ-EMG-302
+// TRLC-LINKS: REQ-EMG-344, REQ-EMG-345
 func (c *strategyCollector) obligation(i int, o Obligation) {
 	s := c.list("obligations", "obligation").enterpriseRecord(i, o.RecordCore, o)
 	s.ref("catalog", o.Catalog, "STD-")
@@ -214,7 +214,7 @@ func (c *strategyCollector) obligation(i int, o Obligation) {
 // follows and cites (process) and a data object's domain (architecture).
 // Their From is the decision, standard, flow or data object, which is no
 // record of the index.
-// TRLC-LINKS: REQ-EMG-302, REQ-EMG-310
+// TRLC-LINKS: REQ-EMG-345, REQ-EMG-353
 func collectRecordFields(c *strategyCollector, b Bundle) {
 	for i, d := range b.Decisions.Decisions {
 		if d.Authority != nil {
@@ -238,7 +238,7 @@ func collectRecordFields(c *strategyCollector, b Bundle) {
 
 // flowLinks indexes the value stages a flow realizes and the capabilities,
 // guardrails and standards its steps use, follow and cite.
-// TRLC-LINKS: REQ-EMG-310
+// TRLC-LINKS: REQ-EMG-353
 func (c *strategyCollector) flowLinks(i int, f ProcessFlow) {
 	s := site{c: c, from: strings.TrimSpace(f.ID), path: indexPath("process.flows", i)}
 	s.refs("realizes", f.Realizes, "VS-")
@@ -253,7 +253,7 @@ func (c *strategyCollector) flowLinks(i int, f ProcessFlow) {
 // RecordOwnedIDs returns the IDs of the records of the given record
 // documents, or of every record document when none is given, parts
 // included: what a publication facet of those documents may expose.
-// TRLC-LINKS: REQ-EMG-306
+// TRLC-LINKS: REQ-EMG-349
 // ENGMODEL-LINKS: FU-MODEL-LOADER, FU-SYSTEM-COMPOSITION
 func RecordOwnedIDs(b Bundle, documents ...string) map[string]bool {
 	out := map[string]bool{}
@@ -268,7 +268,7 @@ func RecordOwnedIDs(b Bundle, documents ...string) map[string]bool {
 // ProcessRecordIDs returns the IDs of the process document a record may
 // name: its flows, roles, tools, artifact types, standards and phases, and
 // every step of a flow as FLOW/STEP.
-// TRLC-LINKS: REQ-EMG-302
+// TRLC-LINKS: REQ-EMG-345
 // ENGMODEL-LINKS: FU-MODEL-LOADER, FU-SYSTEM-COMPOSITION
 func ProcessRecordIDs(b Bundle) map[string]bool {
 	out := ProcessOwnedIDs(b)
@@ -282,7 +282,7 @@ func ProcessRecordIDs(b Bundle) map[string]bool {
 
 // Key is the source reference as system:kind:ref, the form a person or an
 // agent pastes from the source system; "" for no ExtRef.
-// TRLC-LINKS: REQ-EMG-307
+// TRLC-LINKS: REQ-EMG-350
 // ENGMODEL-LINKS: FU-MODEL-LOADER
 func (e *ExtRef) Key() string {
 	if e == nil {
@@ -293,7 +293,7 @@ func (e *ExtRef) Key() string {
 
 // RecordDocuments returns the record documents of the bundle by kind, held
 // or not.
-// TRLC-LINKS: REQ-EMG-301, REQ-EMG-307
+// TRLC-LINKS: REQ-EMG-344, REQ-EMG-350
 // ENGMODEL-LINKS: FU-MODEL-LOADER
 func RecordDocuments(b Bundle) map[string]any {
 	return map[string]any{

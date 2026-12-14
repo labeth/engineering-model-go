@@ -59,7 +59,7 @@ package model
 // other value streams, normally of those the stream specialises, that this
 // stage refines (VS-X/STAGE, local or alias::VS-X/STAGE, a checked
 // reference); stakeholders are the stakeholders it involves, as text
-// (ADR-EMG-301).
+// (ADR-EMG-306).
 #ValueStage: {
 	id:            #PartID
 	title:         #NonEmpty
@@ -81,7 +81,7 @@ package model
 // streams (like the category of a capability map) and group a grouping
 // within its category; valueProposition says the value to the stakeholder
 // in the organisation's words and stakeholders names them, as text
-// (ADR-EMG-301).
+// (ADR-EMG-306).
 #ValueStream: {
 	#RecordCore
 	id:                =~"^VS-"

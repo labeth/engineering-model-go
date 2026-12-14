@@ -1,5 +1,5 @@
 {
-  "requirement": "REQ-EMG-315",
+  "requirement": "REQ-EMG-358",
   "checks": [
     {
       "file": "internal/model/load.go",

@@ -35,7 +35,7 @@ func bundleCodes(b model.Bundle) []string {
 // The library has no finding at all: its references resolve, its owners
 // are named or inherited, its fits are said and its superseded decision
 // names its successor.
-// TRLC-LINKS: REQ-EMG-302, REQ-EMG-304, REQ-EMG-305, REQ-EMG-309
+// TRLC-LINKS: REQ-EMG-345, REQ-EMG-347, REQ-EMG-348, REQ-EMG-352
 func TestEnterpriseLibraryIsClean(t *testing.T) {
 	if got := bundleCodes(libraryBundle(t)); len(got) != 0 {
 		t.Fatalf("diagnostics = %v, want none", got)
@@ -109,7 +109,7 @@ var enterpriseRuleCases = []struct {
 // business capability below level 2 inherits the owner of its parent, so the
 // release management capability without owner is no finding.
 // Mutation: returning "" from inheritanceGap for a chain without owner fails this test.
-// TRLC-LINKS: REQ-EMG-302, REQ-EMG-304, REQ-EMG-305, REQ-EMG-309, REQ-EMG-313
+// TRLC-LINKS: REQ-EMG-345, REQ-EMG-347, REQ-EMG-348, REQ-EMG-352, REQ-EMG-356
 func TestEnterpriseRulesReportTheirMutation(t *testing.T) {
 	for _, tc := range enterpriseRuleCases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -128,7 +128,7 @@ func TestEnterpriseRulesReportTheirMutation(t *testing.T) {
 // error before the release that promotes it; the owner rule names the
 // capability whose parents have no owner and the remedy.
 // Mutation: dropping the ownership.owner_missing row of engineRollouts fails this test.
-// TRLC-LINKS: REQ-EMG-304, REQ-EMG-305, REQ-EMG-309
+// TRLC-LINKS: REQ-EMG-347, REQ-EMG-348, REQ-EMG-352
 func TestEnterpriseRulesWarnInRollout(t *testing.T) {
 	b := libraryBundle(t)
 	b.Enterprise.BusinessCapabilities[2].Parent = ""
@@ -141,7 +141,7 @@ func TestEnterpriseRulesWarnInRollout(t *testing.T) {
 	if got := strings.Join(bundleCodes(b), " "); got != "capability.fit_missing=error decision.superseded_by_missing=error ownership.owner_missing=error strategy.link_claimed_only=warning" {
 		t.Fatalf("raised codes = %q", got)
 	}
-	assertWarnSince(t, "v0.18", codeOwnerMissing, codeOwnerUnresolved, codeFitMissing, codeSupersededByMissing, codeSupersedeUnlinked)
+	assertWarnSince(t, "v0.20", codeOwnerMissing, codeOwnerUnresolved, codeFitMissing, codeSupersededByMissing, codeSupersedeUnlinked)
 }
 
 // assertWarnFinding requires a warning, and for the owner rule the message
@@ -170,7 +170,7 @@ func assertWarnSince(t *testing.T, since string, codes ...string) {
 // A trace link to a business capability, local or of a dependency, says a
 // fit; a link to any other kind needs none.
 // Mutation: making namesBusinessCapability ignore alias:: fails this test.
-// TRLC-LINKS: REQ-EMG-305
+// TRLC-LINKS: REQ-EMG-348
 func TestFitMissingOnLinksToBusinessCapabilities(t *testing.T) {
 	var b model.Bundle
 	b.TraceLinks.TraceLinks = []model.TraceLink{
@@ -188,7 +188,7 @@ func TestFitMissingOnLinksToBusinessCapabilities(t *testing.T) {
 // is visible when the record is published, and unpublished when it is not;
 // a part the dependency does not define is unknown.
 // Mutation: checking the visibility of the part ID instead of its record fails this test.
-// TRLC-LINKS: REQ-EMG-306
+// TRLC-LINKS: REQ-EMG-349
 func TestPartReferencesResolveAgainstImports(t *testing.T) {
 	var b model.Bundle
 	b.Manifest.Dependencies = []model.ManifestDependency{{Alias: "lib", Version: "v0.1.0"}}
@@ -220,7 +220,7 @@ func TestPartReferencesResolveAgainstImports(t *testing.T) {
 // name a record: a data object whose domain names no data domain is
 // strategy.reference_unknown.
 // Mutation: gating StrategyDiagnostics on HasRecordDocuments alone fails this test.
-// TRLC-LINKS: REQ-EMG-302
+// TRLC-LINKS: REQ-EMG-345
 func TestRecordFieldsOfSystemModelsAreChecked(t *testing.T) {
 	var b model.Bundle
 	b.Architecture.AuthoredArchitecture.DataObjects = []model.DataObject{{ID: "DO-A", Domain: "DD-NONE"}}
@@ -237,7 +237,7 @@ func TestRecordFieldsOfSystemModelsAreChecked(t *testing.T) {
 // mvp they are errors, as the schema errors and core errors they replace
 // were. A decision of another status without its text stays a core error.
 // Mutation: making decision.draft_incomplete a core code fails this test.
-// TRLC-LINKS: REQ-EMG-311
+// TRLC-LINKS: REQ-EMG-354
 func TestAccountabilityRulesFollowTheTier(t *testing.T) {
 	b := accountabilityBundle(t)
 	want := "decision.draft decision.draft_incomplete process.decider_missing process.flow_owner_missing process.flow_version_missing process.standard_edition_missing"
@@ -302,7 +302,7 @@ func rowSeverity(code string, severity Severity) Severity {
 // the local pass; the dependency's own records are judged in the composed
 // pass.
 // Mutation: giving refines the want BCAP- in valueStream fails this test.
-// TRLC-LINKS: REQ-EMG-313
+// TRLC-LINKS: REQ-EMG-356
 func TestEnterpriseFieldReferencesResolve(t *testing.T) {
 	b := libraryBundle(t)
 	b.Enterprise.ValueStreams[1].Stages[0].Refines = []string{"VS-ACME-DELIVER-CHANGE/PLAN", "roles::VS-X/STAGE"}

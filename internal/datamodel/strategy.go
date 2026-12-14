@@ -136,7 +136,7 @@ func strategyKinds() map[string]kindSpec {
 
 // coreDetails are the #RecordCore blocks (infoClass, provenance, scope,
 // extRef and the xrefs list) of every record kind that embeds it.
-// TRLC-LINKS: REQ-EMG-292, REQ-EMG-293, REQ-EMG-301
+// TRLC-LINKS: REQ-EMG-292, REQ-EMG-293, REQ-EMG-344
 func coreDetails(records []strategyRecord) []string {
 	var out []string
 	for _, r := range records {

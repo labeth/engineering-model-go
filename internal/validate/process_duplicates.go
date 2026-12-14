@@ -74,7 +74,7 @@ func addAll(s *idSeen, path string, all []string) {
 
 // checkFlowDuplicates reports a step ID or a step group ID twice in the
 // flow and a criterion ID twice in one step.
-// TRLC-LINKS: REQ-EMG-265, REQ-EMG-314
+// TRLC-LINKS: REQ-EMG-265, REQ-EMG-357
 func (c *processChecker) checkFlowDuplicates(path string, f model.ProcessFlow) {
 	addAll(c.newIDSeen("step group of "+f.ID), path+".stepGroups", ids(f.StepGroups, func(v model.StepGroup) string { return v.ID }))
 	steps := c.newIDSeen("step of " + f.ID)

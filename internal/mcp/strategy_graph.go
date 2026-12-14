@@ -14,7 +14,7 @@ import (
 // strategyNodes are the records of the record documents whose ID, title or
 // source reference (extRef as system:kind:ref) matches query; a record with
 // a source reference returns it as extRef.
-// TRLC-LINKS: REQ-EMG-299, REQ-EMG-307
+// TRLC-LINKS: REQ-EMG-299, REQ-EMG-350
 // ENGMODEL-LINKS: FU-MCP-SERVER, DO-MCP-TOOL-RESULT
 func strategyNodes(index model.StrategyIndex, query string) []map[string]any {
 	out := []map[string]any{}
@@ -32,7 +32,7 @@ func strategyNodes(index model.StrategyIndex, query string) []map[string]any {
 }
 
 // extRefMatches reports whether a source reference contains the query.
-// TRLC-LINKS: REQ-EMG-307
+// TRLC-LINKS: REQ-EMG-350
 func extRefMatches(query, extRef string) bool {
 	return extRef != "" && query != "" && strings.Contains(strings.ToLower(extRef), strings.ToLower(query))
 }

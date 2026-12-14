@@ -144,7 +144,7 @@ func gemaraIndex(t *testing.T, d GemaraDocument, source string) int {
 // group, are MINOR changes of a flow: a flow that makes them needs a minor
 // version bump (ADR-EMG-305).
 // Mutation: dropping the step group comparison of compareStep fails the moved step case.
-// TRLC-LINKS: REQ-EMG-314
+// TRLC-LINKS: REQ-EMG-357
 func TestDiffFlowStepGroupsAreMinor(t *testing.T) {
 	grouped := func(f *model.ProcessFlow) {
 		f.StepGroups = []model.StepGroup{{ID: "BUILD", Title: "Build"}, {ID: "REVIEW", Title: "Review"}}

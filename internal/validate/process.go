@@ -40,7 +40,7 @@ type processChecker struct {
 // entities, undeclared aliases, RAPID, automation levels, artifact types,
 // statements of applicability, mapping confirmations, duplicate IDs and the
 // step groups the steps name.
-// TRLC-LINKS: REQ-EMG-265, REQ-EMG-266, REQ-EMG-267, REQ-EMG-314
+// TRLC-LINKS: REQ-EMG-265, REQ-EMG-266, REQ-EMG-267, REQ-EMG-357
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func ProcessDiagnostics(b model.Bundle) []Diagnostic {
 	if !hasProcessDocuments(b) {

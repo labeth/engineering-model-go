@@ -1203,7 +1203,7 @@ func publicationByID(publications []model.ManifestPublication, id string) (model
 	return model.ManifestPublication{}, false
 }
 
-// TRLC-LINKS: REQ-EMG-049, REQ-EMG-051, REQ-EMG-306
+// TRLC-LINKS: REQ-EMG-049, REQ-EMG-051, REQ-EMG-349
 func validatePublication(bundle model.Bundle, publication model.ManifestPublication) (map[string]bool, map[string]string, []validate.Diagnostic) {
 	check := publicationCheck{
 		bundle: bundle, publication: publication, owned: domainOwnedIDs(bundle),
@@ -1256,7 +1256,7 @@ func (c *publicationCheck) expose(domain, id string) {
 	c.facets[id] = domain
 }
 
-// TRLC-LINKS: REQ-EMG-049, REQ-EMG-051, REQ-EMG-306
+// TRLC-LINKS: REQ-EMG-049, REQ-EMG-051, REQ-EMG-349
 func domainOwnedIDs(bundle model.Bundle) map[string]map[string]bool {
 	architecture := map[string]bool{}
 	for _, value := range []any{

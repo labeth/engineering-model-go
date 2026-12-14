@@ -60,7 +60,7 @@ func EffectiveSchemaVersion(version int) (int, error) {
 // LoadBundle reads the engmod.yml manifest at manifestPath and every document
 // it names, each merged from the files of its documents entry.
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL, IF-GO-PKG-MODEL, FLOW-ENGINE-INTEGRATIONS
-// TRLC-LINKS: REQ-EMG-001, REQ-EMG-044, REQ-EMG-046, REQ-EMG-049, REQ-EMG-051, REQ-EMG-053, REQ-EMG-054, REQ-EMG-094, REQ-EMG-132, REQ-EMG-212, REQ-EMG-213, REQ-EMG-315
+// TRLC-LINKS: REQ-EMG-001, REQ-EMG-044, REQ-EMG-046, REQ-EMG-049, REQ-EMG-051, REQ-EMG-053, REQ-EMG-054, REQ-EMG-094, REQ-EMG-132, REQ-EMG-212, REQ-EMG-213, REQ-EMG-358
 func LoadBundle(manifestPath string) (Bundle, error) {
 	return loadBundle(manifestPath, false)
 }
@@ -114,7 +114,7 @@ func loadBundle(manifestPath string, published bool) (Bundle, error) {
 // manifest names them: requirement links, process and method (ADR-EMG-264),
 // the strategy documents (ADR-EMG-293), the enterprise and governance
 // documents (ADR-EMG-294) and the extension document (ADR-EMG-300).
-// TRLC-LINKS: REQ-EMG-053, REQ-EMG-263, REQ-EMG-293, REQ-EMG-301, REQ-EMG-315
+// TRLC-LINKS: REQ-EMG-053, REQ-EMG-263, REQ-EMG-293, REQ-EMG-344, REQ-EMG-358
 func optionalSlots(b *Bundle) []documentSlot {
 	return []documentSlot{
 		{"reqLinks", &b.ReqLinks}, {"process", &b.Process}, {"method", &b.Method},

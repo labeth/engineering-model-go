@@ -61,7 +61,7 @@ func locatorDocuments(b model.Bundle) []any {
 // governance) under their kind, the first segment of a record diagnostic
 // path ("strategy.goals[0]", "enterprise.valueStreams[0]"), since their own
 // top-level keys are plain lists.
-// TRLC-LINKS: REQ-EMG-221, REQ-EMG-294, REQ-EMG-302
+// TRLC-LINKS: REQ-EMG-221, REQ-EMG-294, REQ-EMG-345
 func strategyLocatorRoot(b model.Bundle) map[string]any {
 	return model.RecordDocuments(b)
 }

@@ -211,7 +211,7 @@ type ProcessFlow struct {
 // StepGroup is a group of the steps of a flow, with an ID local to the flow
 // (ADR-EMG-305).
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
-// TRLC-LINKS: REQ-EMG-314
+// TRLC-LINKS: REQ-EMG-357
 type StepGroup struct {
 	ID    string `yaml:"id"`
 	Title string `yaml:"title"`

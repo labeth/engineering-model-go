@@ -229,11 +229,11 @@ An organisational unit: its parent unit, the organisation's own code for it and 
 
 ### Value stream
 
-An end-to-end series of stages that creates a result of value for a stakeholder (BIZBOK, UAF): what value flows, not how a team works (a process flow, PROC-, may realise a stage through a trace link). statement says the value it delivers; specialises names the streams it is a variant of. category is the organisation's own classification of value streams (like the category of a capability map) and group a grouping within its category; valueProposition says the value to the stakeholder in the organisation's words and stakeholders names them, as text (ADR-EMG-301).
+An end-to-end series of stages that creates a result of value for a stakeholder (BIZBOK, UAF): what value flows, not how a team works (a process flow, PROC-, may realise a stage through a trace link). statement says the value it delivers; specialises names the streams it is a variant of. category is the organisation's own classification of value streams (like the category of a capability map) and group a grouping within its category; valueProposition says the value to the stakeholder in the organisation's words and stakeholders names them, as text (ADR-EMG-306).
 
 ### Value stage
 
-A stage of a value stream, with an ID local to the stream (VS-X/STAGE names it): the business capabilities that enable it and, optionally, its entry and exit conditions and the value it adds. extRef is the stage's identity in its source system; refines names the stages of other value streams, normally of those the stream specialises, that this stage refines (VS-X/STAGE, local or alias::VS-X/STAGE, a checked reference); stakeholders are the stakeholders it involves, as text (ADR-EMG-301).
+A stage of a value stream, with an ID local to the stream (VS-X/STAGE names it): the business capabilities that enable it and, optionally, its entry and exit conditions and the value it adds. extRef is the stage's identity in its source system; refines names the stages of other value streams, normally of those the stream specialises, that this stage refines (VS-X/STAGE, local or alias::VS-X/STAGE, a checked reference); stakeholders are the stakeholders it involves, as text (ADR-EMG-306).
 
 ### Decision level
 

@@ -362,31 +362,33 @@ assurance:
     status: planned
     responsibleRole: ACT-ARCHITECTURE-AUTHOR
     artifacts:
+    - path: model/assurance.yml
+      description: 'Renumbered on 2026-12-14 (recorded by the supervising agent): the requirements this item defers had the IDs REQ-EMG-301 to REQ-EMG-316 before; they are REQ-EMG-344 to REQ-EMG-359 because REQ-EMG-301 to REQ-EMG-316 were taken on master. The repository owner, 2026-12-14, verbatim: "accept all your recommendations" (decision 8 of the supervising agent''s list "write out all things with your recommendations"), and "yes write the engine records yourself".'
     - path: model/requirements.yml
-      description: 'Human review debt of the enterprise architecture kinds (ADR-EMG-294 to ADR-EMG-299): 11 requirements implemented with linked tests, reviewed by AI agents only. Requirements: REQ-EMG-301 to REQ-EMG-311.'
+      description: 'Human review debt of the enterprise architecture kinds (ADR-EMG-294 to ADR-EMG-299): 11 requirements implemented with linked tests, reviewed by AI agents only. Requirements: REQ-EMG-344 to REQ-EMG-354.'
     defers:
     - code: lifecycle.requirement_unverified
-      ref: REQ-EMG-301
+      ref: REQ-EMG-344
     - code: lifecycle.requirement_unverified
-      ref: REQ-EMG-302
+      ref: REQ-EMG-345
     - code: lifecycle.requirement_unverified
-      ref: REQ-EMG-303
+      ref: REQ-EMG-346
     - code: lifecycle.requirement_unverified
-      ref: REQ-EMG-304
+      ref: REQ-EMG-347
     - code: lifecycle.requirement_unverified
-      ref: REQ-EMG-305
+      ref: REQ-EMG-348
     - code: lifecycle.requirement_unverified
-      ref: REQ-EMG-306
+      ref: REQ-EMG-349
     - code: lifecycle.requirement_unverified
-      ref: REQ-EMG-307
+      ref: REQ-EMG-350
     - code: lifecycle.requirement_unverified
-      ref: REQ-EMG-308
+      ref: REQ-EMG-351
     - code: lifecycle.requirement_unverified
-      ref: REQ-EMG-309
+      ref: REQ-EMG-352
     - code: lifecycle.requirement_unverified
-      ref: REQ-EMG-310
+      ref: REQ-EMG-353
     - code: lifecycle.requirement_unverified
-      ref: REQ-EMG-311
+      ref: REQ-EMG-354
   - id: POAM-HUMAN-REVIEW-EA-FIELDS-2026-12-10
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
@@ -395,19 +397,21 @@ assurance:
     status: planned
     responsibleRole: ACT-ARCHITECTURE-AUTHOR
     artifacts:
+    - path: model/assurance.yml
+      description: 'Renumbered on 2026-12-14 (recorded by the supervising agent): the requirements this item defers had the IDs REQ-EMG-301 to REQ-EMG-316 before; they are REQ-EMG-344 to REQ-EMG-359 because REQ-EMG-301 to REQ-EMG-316 were taken on master. The repository owner, 2026-12-14, verbatim: "accept all your recommendations" (decision 8 of the supervising agent''s list "write out all things with your recommendations"), and "yes write the engine records yourself".'
     - path: model/requirements.yml
-      description: 'Human review debt of the enterprise record fields, step groups and extension document (ADR-EMG-300 to ADR-EMG-305): 5 requirements implemented with linked tests, reviewed by AI agents only. Requirements: REQ-EMG-312 to REQ-EMG-316.'
+      description: 'Human review debt of the enterprise record fields, step groups and extension document (ADR-EMG-300 and ADR-EMG-302 to ADR-EMG-306): 5 requirements implemented with linked tests, reviewed by AI agents only. Requirements: REQ-EMG-355 to REQ-EMG-359.'
     defers:
     - code: lifecycle.requirement_unverified
-      ref: REQ-EMG-312
+      ref: REQ-EMG-355
     - code: lifecycle.requirement_unverified
-      ref: REQ-EMG-313
+      ref: REQ-EMG-356
     - code: lifecycle.requirement_unverified
-      ref: REQ-EMG-314
+      ref: REQ-EMG-357
     - code: lifecycle.requirement_unverified
-      ref: REQ-EMG-315
+      ref: REQ-EMG-358
     - code: lifecycle.requirement_unverified
-      ref: REQ-EMG-316
+      ref: REQ-EMG-359
   - id: POAM-HUMAN-REVIEW-STRATEGY-API-2026-12-09
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational

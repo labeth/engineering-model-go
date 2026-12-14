@@ -70,14 +70,14 @@ const ModuleKindLibrary = model.ModuleKindLibrary
 // HasRecordDocuments reports whether the bundle names a strategy,
 // enterprise or governance document.
 // ENGMODEL-LINKS: FU-MODEL-LOADER
-// TRLC-LINKS: REQ-EMG-301, REQ-EMG-308
+// TRLC-LINKS: REQ-EMG-344, REQ-EMG-351
 func HasRecordDocuments(b Bundle) bool {
 	return model.HasRecordDocuments(b)
 }
 
 // OwnerPrefixes returns the prefixes an owner reference may name.
 // ENGMODEL-LINKS: FU-MODEL-LOADER
-// TRLC-LINKS: REQ-EMG-302, REQ-EMG-308
+// TRLC-LINKS: REQ-EMG-345, REQ-EMG-351
 func OwnerPrefixes() []string {
 	return model.OwnerPrefixes()
 }
@@ -87,7 +87,7 @@ func OwnerPrefixes() []string {
 // capability.fit_missing) at the severity the rule emits; ValidateBundle
 // applies the tier policy and the rollout to them.
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
-// TRLC-LINKS: REQ-EMG-304, REQ-EMG-305, REQ-EMG-308
+// TRLC-LINKS: REQ-EMG-347, REQ-EMG-348, REQ-EMG-351
 func EnterpriseDiagnostics(b Bundle) []Diagnostic {
 	return validate.EnterpriseDiagnostics(b)
 }
@@ -96,7 +96,7 @@ func EnterpriseDiagnostics(b Bundle) []Diagnostic {
 // flows without version or owner and the initiatives without owner, which
 // the tier policy keys (ADR-EMG-299).
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
-// TRLC-LINKS: REQ-EMG-311
+// TRLC-LINKS: REQ-EMG-354
 func AccountabilityDiagnostics(b Bundle) []Diagnostic {
 	return validate.AccountabilityDiagnostics(b)
 }
@@ -104,7 +104,7 @@ func AccountabilityDiagnostics(b Bundle) []Diagnostic {
 // EnterpriseRemedy returns the remedy of an enterprise rule code, or "" for
 // any other code.
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
-// TRLC-LINKS: REQ-EMG-304, REQ-EMG-308
+// TRLC-LINKS: REQ-EMG-347, REQ-EMG-351
 func EnterpriseRemedy(code string) string {
 	return validate.EnterpriseRemedy(code)
 }

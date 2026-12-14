@@ -27,7 +27,7 @@ func loadEnterpriseLibrary(t *testing.T, edits ...[3]string) Bundle {
 // application's user base and type review; an obligation's area, why,
 // sources, dates, basis, confirmation and asks.
 // Mutation: dropping the Refines field of ValueStage fails this test (the strict decode refuses refines).
-// TRLC-LINKS: REQ-EMG-312
+// TRLC-LINKS: REQ-EMG-355
 func TestEnterpriseRecordFieldsLoad(t *testing.T) {
 	b := loadEnterpriseLibrary(t)
 	stream, fix, app := b.Enterprise.ValueStreams[0], b.Enterprise.ValueStreams[1], b.Enterprise.Applications[0]
@@ -87,7 +87,7 @@ func assertObligationFields(t *testing.T, o Obligation) {
 // them with yaml.Marshal loses no new field; a scope that is not present
 // keeps present: false.
 // Mutation: tagging DataDomain.Classes with another YAML name fails this test.
-// TRLC-LINKS: REQ-EMG-312
+// TRLC-LINKS: REQ-EMG-355
 func TestEnterpriseRecordFieldsRoundTrip(t *testing.T) {
 	b := loadEnterpriseLibrary(t)
 	assertEncodedKeys(t, b.Enterprise, "category:", "group:", "valueProposition:", "stakeholders:", "refines:", "extRef:", "classes:", "home:",
@@ -137,7 +137,7 @@ func assertRoundTrip[T any](t *testing.T, doc T, into *T) {
 // the prefixes they take: a stage of a value stream, a capability of either
 // kind.
 // Mutation: dropping the refines reference of valueStream fails this test.
-// TRLC-LINKS: REQ-EMG-313
+// TRLC-LINKS: REQ-EMG-356
 func TestEnterpriseFieldReferences(t *testing.T) {
 	index := NewStrategyIndex(loadEnterpriseLibrary(t))
 	if r, ok := index.Record("VS-ACME-DELIVER-CHANGE/RELEASE"); !ok || r.ExtRef != "acme-ea:value-stage:deliver-change/release" {
@@ -162,7 +162,7 @@ func TestEnterpriseFieldReferences(t *testing.T) {
 // scheme mapping without scheme, a placement verdict that is no text, an
 // ask without of, a key date that is no date and a source without label do
 // not load.
-// TRLC-LINKS: REQ-EMG-312
+// TRLC-LINKS: REQ-EMG-355
 func TestEnterpriseFieldSchemaRejects(t *testing.T) {
 	cases := []struct {
 		name string

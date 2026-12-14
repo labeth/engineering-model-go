@@ -85,7 +85,7 @@ func DiffFlow(previous, current model.ProcessFlow) FlowChange {
 
 // flowFields compares the fields of the flow itself; a step group added,
 // removed or changed is a MINOR change (ADR-EMG-305).
-// TRLC-LINKS: REQ-EMG-271, REQ-EMG-314
+// TRLC-LINKS: REQ-EMG-271, REQ-EMG-357
 func (c *change) flowFields(a, b model.ProcessFlow) {
 	if !reflect.DeepEqual([]any{a.Owner, a.Group, a.Phases, a.StepGroups}, []any{b.Owner, b.Group, b.Phases, b.StepGroups}) {
 		c.need(BumpMinor, "the owner, group, phases or step groups changed")
@@ -125,7 +125,7 @@ func stepOrder(steps []model.ProcessStep) []string {
 }
 
 // compareStep compares one step.
-// TRLC-LINKS: REQ-EMG-271, REQ-EMG-314
+// TRLC-LINKS: REQ-EMG-271, REQ-EMG-357
 func (c *change) compareStep(a, b model.ProcessStep) {
 	c.step = b.ID
 	if !reflect.DeepEqual(structural(a), structural(b)) {

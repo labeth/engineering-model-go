@@ -22,7 +22,7 @@ func extensionCodes(b model.Bundle) []string {
 // data domain and an obligation of the library: no finding. Records keyed by
 // a business capability, a policy clause, a decision and an org unit are no
 // finding either, and a bundle without an extension document has none.
-// TRLC-LINKS: REQ-EMG-316
+// TRLC-LINKS: REQ-EMG-359
 func TestExtensionTargetsOfTheModuleAreKnown(t *testing.T) {
 	b := libraryBundle(t)
 	if got := extensionCodes(b); len(got) != 0 {
@@ -44,7 +44,7 @@ func TestExtensionTargetsOfTheModuleAreKnown(t *testing.T) {
 // extension.target_unknown at the key, with its remedy; the value is never
 // read.
 // Mutation: dropping the unknownTargets call of ExtensionDiagnostics fails this test.
-// TRLC-LINKS: REQ-EMG-316
+// TRLC-LINKS: REQ-EMG-359
 func TestExtensionTargetUnknown(t *testing.T) {
 	b := libraryBundle(t)
 	records := b.Extensions.Extensions[0].Records
@@ -66,7 +66,7 @@ func TestExtensionTargetUnknown(t *testing.T) {
 // A namespace given by two extensions is extension.namespace_duplicate at
 // the second, naming the first; two namespaces are no finding.
 // Mutation: dropping the namespace_duplicate report of ExtensionDiagnostics fails this test.
-// TRLC-LINKS: REQ-EMG-316
+// TRLC-LINKS: REQ-EMG-359
 func TestExtensionNamespaceDuplicate(t *testing.T) {
 	b := libraryBundle(t)
 	b.Extensions.Extensions = append(b.Extensions.Extensions, model.Extension{Namespace: "tool.layout"})
@@ -84,9 +84,9 @@ func TestExtensionNamespaceDuplicate(t *testing.T) {
 }
 
 // Through Bundle the extension rules are in rollout at warn: a finding is a
-// warning in v0.18, and lifecycle.raise makes it an error.
+// warning in v0.20, and lifecycle.raise makes it an error.
 // Mutation: dropping the ExtensionDiagnostics line of appendPackageDiagnostics fails this test.
-// TRLC-LINKS: REQ-EMG-316
+// TRLC-LINKS: REQ-EMG-359
 func TestExtensionRulesWarnInRollout(t *testing.T) {
 	b := libraryBundle(t)
 	b.Extensions.Extensions[0].Records["VS-ACME-NONE"] = 1

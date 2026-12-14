@@ -39,7 +39,7 @@ type Extension struct {
 // normalize makes every mapping of the extension values a map[string]any,
 // so the values encode as JSON as well as YAML: YAML decodes a mapping with
 // a key that is not a string (1:, true:) as map[any]any.
-// TRLC-LINKS: REQ-EMG-315
+// TRLC-LINKS: REQ-EMG-358
 func (d *ExtensionDocument) normalize() {
 	for i := range d.Extensions {
 		e := &d.Extensions[i]
@@ -49,7 +49,7 @@ func (d *ExtensionDocument) normalize() {
 }
 
 // stringMap normalizes the values of a map; nil stays nil.
-// TRLC-LINKS: REQ-EMG-315
+// TRLC-LINKS: REQ-EMG-358
 func stringMap(m map[string]any) map[string]any {
 	if m == nil {
 		return nil
@@ -63,7 +63,7 @@ func stringMap(m map[string]any) map[string]any {
 
 // normalizeValue normalizes one value: a mapping becomes a map[string]any
 // with its keys written as text, a list keeps its order.
-// TRLC-LINKS: REQ-EMG-315
+// TRLC-LINKS: REQ-EMG-358
 func normalizeValue(v any) any {
 	switch x := v.(type) {
 	case map[string]any:

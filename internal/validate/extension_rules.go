@@ -29,7 +29,7 @@ var extensionRemedies = map[string]string{
 
 // ExtensionRemedy returns the remedy of an extension rule code
 // (ADR-EMG-300), or "" for any other code.
-// TRLC-LINKS: REQ-EMG-316
+// TRLC-LINKS: REQ-EMG-359
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func ExtensionRemedy(code string) string {
 	return extensionRemedies[code]
@@ -39,7 +39,7 @@ func ExtensionRemedy(code string) string {
 // entity of the module (extension.target_unknown) and a namespace that two
 // extensions share (extension.namespace_duplicate). A bundle without an
 // extension document has no finding.
-// TRLC-LINKS: REQ-EMG-316
+// TRLC-LINKS: REQ-EMG-359
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func ExtensionDiagnostics(b model.Bundle) []Diagnostic {
 	if len(b.Extensions.Extensions) == 0 {
@@ -63,7 +63,7 @@ func ExtensionDiagnostics(b model.Bundle) []Diagnostic {
 
 // unknownTargets reports the records keys of one extension that name no
 // entity of the module, in key order.
-// TRLC-LINKS: REQ-EMG-316
+// TRLC-LINKS: REQ-EMG-359
 func unknownTargets(path string, e model.Extension, known map[string]bool) []Diagnostic {
 	keys := make([]string, 0, len(e.Records))
 	for key := range e.Records {
@@ -80,7 +80,7 @@ func unknownTargets(path string, e model.Extension, known map[string]bool) []Dia
 }
 
 // extensionDiagnostic is an error of an extension rule with its remedy.
-// TRLC-LINKS: REQ-EMG-316
+// TRLC-LINKS: REQ-EMG-359
 func extensionDiagnostic(code, path, message string) Diagnostic {
 	return Diagnostic{Code: code, Severity: SeverityError, Path: path, Message: message, Remedy: extensionRemedies[code]}
 }

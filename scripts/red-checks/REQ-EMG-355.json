@@ -1,5 +1,5 @@
 {
-  "requirement": "REQ-EMG-312",
+  "requirement": "REQ-EMG-355",
   "checks": [
     {
       "file": "internal/model/enterprise_types.go",

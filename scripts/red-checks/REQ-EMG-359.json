@@ -1,5 +1,5 @@
 {
-  "requirement": "REQ-EMG-316",
+  "requirement": "REQ-EMG-359",
   "checks": [
     {
       "file": "internal/validate/validate.go",

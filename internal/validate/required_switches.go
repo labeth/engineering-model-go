@@ -85,7 +85,7 @@ func strategyOnly(b model.Bundle) bool {
 
 // libraryOnly reports whether b is a module of kind library without a
 // requirements document: it has no requirement switches (ADR-EMG-294).
-// TRLC-LINKS: REQ-EMG-303
+// TRLC-LINKS: REQ-EMG-346
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func libraryOnly(b model.Bundle) bool {
 	return strings.TrimSpace(b.Manifest.Module.Kind) == model.ModuleKindLibrary && !b.Sources.Has("requirements")
@@ -94,7 +94,7 @@ func libraryOnly(b model.Bundle) bool {
 // hasRequirementSwitches reports whether b asks the requirement switches:
 // every module but a process, strategy or library module without
 // requirements.
-// TRLC-LINKS: REQ-EMG-263, REQ-EMG-293, REQ-EMG-303
+// TRLC-LINKS: REQ-EMG-263, REQ-EMG-293, REQ-EMG-346
 func hasRequirementSwitches(b model.Bundle) bool {
 	return !processOnly(b) && !strategyOnly(b) && !libraryOnly(b)
 }

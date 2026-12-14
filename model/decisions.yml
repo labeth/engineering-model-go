@@ -3301,8 +3301,9 @@ decisions:
     inherits the owner of its parent and is a finding only when no parent up the local chain has one (a parent of a
     dependency is judged in its own model). ownership.owner_unresolved: an owner written as text. The reference check
     reports an owner ID that names no owner record as strategy.reference_unknown. The tier row is WWEEE (warning at poc and
-    prototype, error from mvp); both rules enter the rollout at warn in v0.18, with enforce-new planned for v0.19.
+    prototype, error from mvp); both rules enter the rollout at warn in v0.20, with enforce-new planned for v0.21.
   consequences:
+  - 'Amended on 2026-12-14 (recorded by the supervising agent): the rollout versions read v0.20 and v0.21, because v0.18 and v0.19 shipped without these rules. The owner, 2026-12-14, verbatim: "yes write the engine records yourself", to the question, verbatim: "May I write those engine records myself, including the three-deferral health decision and the v0.20 version amendment?", after the supervising agent''s message, verbatim: "The matching amendment would read "in rollout at warn in v0.20 with enforce-new planned for v0.21". I recommend it, so the records match the code."'
   - 'A model at mvp or above that adopts the enterprise or governance documents names an owner for each of these records, or raises or defers the rule.'
   - 'Collaborators (businessCapabilities[].collaborators) and decision levels name further roles without making them accountable.'
 - id: ADR-EMG-296
@@ -3323,11 +3324,12 @@ decisions:
   decision: |-
     Business capabilities are their own kind (BCAP-) in the enterprise document. A system or process model links to one with
     a trace link (supports) that states a fit (direct or partial); capability.fit_missing reports one without, tier row
-    WWEEE, in rollout at warn in v0.18 with enforce-new planned for v0.19. An objective of the strategy may target a CAP- or
+    WWEEE, in rollout at warn in v0.20 with enforce-new planned for v0.21. An objective of the strategy may target a CAP- or
     a BCAP- record, with the fit the schema requires. An application lists the capabilities it supports and may state a
     fit, but needs none: an application portfolio maps thousands of applications to capabilities, and its source does not
     know the fit, so a rule there would only be noise.
   consequences:
+  - 'Amended on 2026-12-14 (recorded by the supervising agent): the rollout versions read v0.20 and v0.21, because v0.18 and v0.19 shipped without these rules. The owner, 2026-12-14, verbatim: "yes write the engine records yourself", to the question, verbatim: "May I write those engine records myself, including the three-deferral health decision and the v0.20 version amendment?", after the supervising agent''s message, verbatim: "The matching amendment would read "in rollout at warn in v0.20 with enforce-new planned for v0.21". I recommend it, so the records match the code."'
   - 'A team states how its capability or flow serves the business capability, and a reviewer sees partial fits.'
   - 'No CAP- record changes; the two kinds stay one definition each.'
 - id: ADR-EMG-297
@@ -3372,9 +3374,10 @@ decisions:
     replaces) and supersededBy (the decision that replaces it), all optional and checked as references.
     decision.superseded_by_missing: a decision with status superseded names no supersededBy. decision.supersede_unlinked: the
     supersededBy names no local decision, or that decision does not list it in supersedes; a successor of a dependency is
-    judged in its own model. Tier row WWWEE (error from operational); both enter the rollout at warn in v0.18, with
-    enforce-new planned for v0.19. The decisions of this repository record the chain of ADR-EMG-030.
+    judged in its own model. Tier row WWWEE (error from operational); both enter the rollout at warn in v0.20, with
+    enforce-new planned for v0.21. The decisions of this repository record the chain of ADR-EMG-030.
   consequences:
+  - 'Amended on 2026-12-14 (recorded by the supervising agent): the rollout versions read v0.20 and v0.21, because v0.18 and v0.19 shipped without these rules. The owner, 2026-12-14, verbatim: "yes write the engine records yourself", to the question, verbatim: "May I write those engine records myself, including the three-deferral health decision and the v0.20 version amendment?", after the supervising agent''s message, verbatim: "The matching amendment would read "in rollout at warn in v0.20 with enforce-new planned for v0.21". I recommend it, so the records match the code."'
   - 'Superseded decisions without a successor are warnings now and become errors at operational after the rollout; a model fixes them by naming the successor or defers the rule.'
 - id: ADR-EMG-299
   title: Strategy, process and decision records link to the enterprise records, and the accountability fields an import lacks follow the tier
@@ -3405,10 +3408,11 @@ decisions:
     strategy.initiative_owner_missing. decision.status takes draft: a draft is decision.draft, and its missing date, context,
     text or consequences decision.draft_incomplete, instead of the core errors. process.decider_missing becomes tier keyed.
     Every one of these has tier row WWEEE (a warning at poc and prototype, an error from mvp, as before); the new codes are in
-    rollout at warn in v0.18 with enforce-new planned for v0.19. A decision of any other status without its text stays a
+    rollout at warn in v0.20 with enforce-new planned for v0.21. A decision of any other status without its text stays a
     core error. Dependency direction for an enterprise architecture: the roles and decision levels are a library with no
     dependencies, the reference library depends on it, and team models depend on both; the example shows it.
   consequences:
+  - 'Amended on 2026-12-14 (recorded by the supervising agent): the rollout versions read v0.20 and v0.21, because v0.18 and v0.19 shipped without these rules. The owner, 2026-12-14, verbatim: "yes write the engine records yourself", to the question, verbatim: "May I write those engine records myself, including the three-deferral health decision and the v0.20 version amendment?", after the supervising agent''s message, verbatim: "The matching amendment would read "in rollout at warn in v0.20 with enforce-new planned for v0.21". I recommend it, so the records match the code."'
   - 'A converted module at prototype loads and checks, with its accountability debt as warnings; at mvp the same gaps are errors, so nothing gets weaker above prototype except that the new codes are warnings while in rollout.'
   - 'A model below mvp no longer fails on a decision step without a Decide role; at mvp and above it does, as before.'
   - 'The atlas strategy example names its initiative owner as portfolio::ACT-PORT-EXECUTIVE, since owner IDs are now checked.'
@@ -3424,7 +3428,7 @@ decisions:
     independence: author
   date: 2026-12-09
   context: |-
-    REQ-EMG-301 to REQ-EMG-311 (the enterprise and governance documents, module kind library, the owner, fit and supersede
+    REQ-EMG-344 to REQ-EMG-354 (the enterprise and governance documents, module kind library, the owner, fit and supersede
     rules, composition, the MCP tools, the Go facade, the links of other documents and the accountability rules, ADR-EMG-294
     to ADR-EMG-299) are new. A requirement is never verified
     without a person's review; an AI review does not count as one. At the operational tier a requirement that is not verified
@@ -3433,10 +3437,11 @@ decisions:
     health.policy_weakened until health.policyDecision names an accepted decision that records it. Recommended by the
     implementing agent; accepted by the owner on 2026-12-09.
   decision: |-
-    REQ-EMG-301 to REQ-EMG-311 stay implemented and POAM-HUMAN-REVIEW-EA-2026-12-09 (due 2027-01-31, with a reason) defers
+    REQ-EMG-344 to REQ-EMG-354 stay implemented and POAM-HUMAN-REVIEW-EA-2026-12-09 (due 2027-01-31, with a reason) defers
     their lifecycle.requirement_unverified until a person reviews the change and records verified. health.policyDecision of engmod.yml names it, which records the growth of the deferred set for enghealth
     check.
   consequences:
+  - 'Renumbered on 2026-12-14 (recorded by the supervising agent): The repository owner, 2026-12-14, verbatim: "accept all your recommendations", answering the supervising agent''s list "write out all things with your recommendations" (written by the agent), whose decision 8 was, verbatim: "Renumber ADR-EMG-301 to ADR-EMG-306 and REQ-EMG-301–316 to REQ-EMG-344–359, because those IDs are taken on master. Update the IDs in your two EA health decisions and the POA&M items, keeping your words verbatim with a note. Add one new health decision covering both sets of deferrals."; and the owner''s answer, verbatim: "yes write the engine records yourself", to the question, verbatim: "May I write those engine records myself, including the three-deferral health decision and the v0.20 version amendment?". The quoted acceptance above keeps the IDs as the owner wrote them; ADR-EMG-301 of that text is ADR-EMG-306 here, and REQ-EMG-301 to REQ-EMG-316 are REQ-EMG-344 to REQ-EMG-359.'
   - 'health.policyDecision names it, so enghealth check against the base records the growth of the deferred set.'
   - 'Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.'
 - id: ADR-EMG-300
@@ -3465,12 +3470,13 @@ decisions:
     them, and an id inside them is no ID of the model. Go holds them in Bundle.Extensions (ExtensionDocument), every
     mapping a map[string]any, so they encode as YAML and JSON with sorted keys. Validation checks only the frame:
     extension.target_unknown (a records key that names no entity of the module) and extension.namespace_duplicate (a
-    namespace given twice), in rollout at warn in v0.18 with enforce-new planned for v0.19, no tier row.
+    namespace given twice), in rollout at warn in v0.20 with enforce-new planned for v0.21, no tier row.
   consequences:
+  - 'Amended on 2026-12-14 (recorded by the supervising agent): the rollout versions read v0.20 and v0.21, because v0.18 and v0.19 shipped without these rules. The owner, 2026-12-14, verbatim: "yes write the engine records yourself", to the question, verbatim: "May I write those engine records myself, including the three-deferral health decision and the v0.20 version amendment?", after the supervising agent''s message, verbatim: "The matching amendment would read "in rollout at warn in v0.20 with enforce-new planned for v0.21". I recommend it, so the records match the code."'
   - 'A tool keeps its display data beside the records it is about, in the module that owns them, and a renamed or removed record shows up as extension.target_unknown instead of silently orphaning the data.'
   - 'The schema of the model records stays free of presentation; a field that turns out to be model data moves from an extension into the schema by its own decision.'
   - 'Deferred, not part of this decision: publications of extensions (no publication facet exposes them, so a module above cannot read another module''s extensions), extension data of a dependency''s records, and a schema per namespace.'
-- id: ADR-EMG-301
+- id: ADR-EMG-306
   title: A value stream carries the organisation's classification, value proposition and stakeholders, and a stage its source identity and the stages it refines
   status: accepted
   acceptedBy:
@@ -3495,6 +3501,7 @@ decisions:
     an unknown stage is strategy.reference_unknown, an undeclared alias strategy.dependency_undeclared and an unpublished
     one strategy.reference_unpublished, as for other part references.
   consequences:
+  - 'Renumbered on 2026-12-14 (recorded by the supervising agent): The repository owner, 2026-12-14, verbatim: "accept all your recommendations", answering the supervising agent''s list "write out all things with your recommendations" (written by the agent), whose decision 8 was, verbatim: "Renumber ADR-EMG-301 to ADR-EMG-306 and REQ-EMG-301–316 to REQ-EMG-344–359, because those IDs are taken on master. Update the IDs in your two EA health decisions and the POA&M items, keeping your words verbatim with a note. Add one new health decision covering both sets of deferrals."; and the owner''s answer, verbatim: "yes write the engine records yourself", to the question, verbatim: "May I write those engine records myself, including the three-deferral health decision and the v0.20 version amendment?". The quoted acceptance above keeps the IDs as the owner wrote them; ADR-EMG-301 of that text is ADR-EMG-306 here, and REQ-EMG-301 to REQ-EMG-316 are REQ-EMG-344 to REQ-EMG-359.'
   - 'A page of value streams by category and group, and the refinement of the stages of a specialised stream, are generated from the model.'
   - 'A stakeholder stays text; naming stakeholder records (STK-) instead is a later decision.'
 - id: ADR-EMG-302
@@ -3585,10 +3592,11 @@ decisions:
   decision: |-
     #ProcessFlow gains stepGroups ([...#StepGroup], {id: #StepID local to the flow, title, when}) and #ProcessStep gains
     group (#StepID). A step whose group names no step group of its flow is process.step_group_unknown, in rollout at warn in
-    v0.18 with enforce-new planned for v0.19, no tier row; a step group ID given twice in a flow is process.duplicate_id. A
+    v0.20 with enforce-new planned for v0.21, no tier row; a step group ID given twice in a flow is process.duplicate_id. A
     step group added, removed or changed and a step that moves to another group are MINOR changes of the flow version
     (process.flow_version_unbumped asks for at least a minor bump).
   consequences:
+  - 'Amended on 2026-12-14 (recorded by the supervising agent): the rollout versions read v0.20 and v0.21, because v0.18 and v0.19 shipped without these rules. The owner, 2026-12-14, verbatim: "yes write the engine records yourself", to the question, verbatim: "May I write those engine records myself, including the three-deferral health decision and the v0.20 version amendment?", after the supervising agent''s message, verbatim: "The matching amendment would read "in rollout at warn in v0.20 with enforce-new planned for v0.21". I recommend it, so the records match the code."'
   - 'A flow drawing with its groups is generated from the model, and a renamed group shows up as process.step_group_unknown on the steps that still name the old one.'
   - 'A group is local to its flow; no other module references a step group.'
 - id: DEC-HEALTH-EA-FIELDS-2026-12-10
@@ -3602,18 +3610,19 @@ decisions:
     independence: author
   date: 2026-12-10
   context: |-
-    REQ-EMG-312 to REQ-EMG-316 (the fields of value streams, stages, data domains, applications and obligations, their
-    references, process step groups and the extension document, ADR-EMG-300 to ADR-EMG-305) are new. A requirement is never
+    REQ-EMG-355 to REQ-EMG-359 (the fields of value streams, stages, data domains, applications and obligations, their
+    references, process step groups and the extension document, ADR-EMG-300 and ADR-EMG-302 to ADR-EMG-306) are new. A requirement is never
     verified without a person's review; an AI review does not count as one. At the operational tier a requirement that is
     not verified is lifecycle.requirement_unverified, an error, so the model check fails unless a POA&M item defers it. The
     new item POAM-HUMAN-REVIEW-EA-FIELDS-2026-12-10 grows the deferred set; DEC-HEALTH-EA-2026-12-09, which
-    health.policyDecision names, records REQ-EMG-301 to REQ-EMG-311 only. Recommended by the implementing agent; accepted by the owner
+    health.policyDecision names, records REQ-EMG-344 to REQ-EMG-354 only. Recommended by the implementing agent; accepted by the owner
     on 2026-12-10.
   decision: |-
-    REQ-EMG-312 to REQ-EMG-316 stay implemented and POAM-HUMAN-REVIEW-EA-FIELDS-2026-12-10 (due 2027-01-31, with a reason)
+    REQ-EMG-355 to REQ-EMG-359 stay implemented and POAM-HUMAN-REVIEW-EA-FIELDS-2026-12-10 (due 2027-01-31, with a reason)
     defers their lifecycle.requirement_unverified until a person reviews the change and records verified. health.policyDecision of engmod.yml
     names it, which records the growth of the deferred set for
     enghealth check.
   consequences:
+  - 'Renumbered on 2026-12-14 (recorded by the supervising agent): The repository owner, 2026-12-14, verbatim: "accept all your recommendations", answering the supervising agent''s list "write out all things with your recommendations" (written by the agent), whose decision 8 was, verbatim: "Renumber ADR-EMG-301 to ADR-EMG-306 and REQ-EMG-301–316 to REQ-EMG-344–359, because those IDs are taken on master. Update the IDs in your two EA health decisions and the POA&M items, keeping your words verbatim with a note. Add one new health decision covering both sets of deferrals."; and the owner''s answer, verbatim: "yes write the engine records yourself", to the question, verbatim: "May I write those engine records myself, including the three-deferral health decision and the v0.20 version amendment?". The quoted acceptance above keeps the IDs as the owner wrote them; ADR-EMG-301 of that text is ADR-EMG-306 here, and REQ-EMG-301 to REQ-EMG-316 are REQ-EMG-344 to REQ-EMG-359.'
   - 'health.policyDecision names this decision, so enghealth check against the base records the growth of the deferred set by these five requirements.'
   - 'Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified; an entry that then matches nothing is lifecycle.poam_defers_unused, so the item shrinks with the review.'

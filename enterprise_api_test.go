@@ -18,7 +18,7 @@ var acmeLibrary = filepath.Join("examples", "acme-enterprise", "repos", "library
 // checks on them: the library has no finding, and one without the owner of
 // its value stream has ownership.owner_missing with its remedy.
 // Mutation: making EnterpriseDiagnostics return nil fails this test.
-// TRLC-LINKS: REQ-EMG-308
+// TRLC-LINKS: REQ-EMG-351
 func TestEnterpriseAPIReadsRecordsAndChecksOwners(t *testing.T) {
 	b := loadAcmeLibrary(t)
 	assertAcmeRecords(t, b)

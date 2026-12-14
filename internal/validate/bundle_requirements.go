@@ -126,7 +126,7 @@ func (v *bundleValidator) checkDecisionDate(path string, d model.Decision) {
 
 // isDraftDecision reports whether a decision has status draft: one being
 // written, for example imported from another tool (ADR-EMG-299).
-// TRLC-LINKS: REQ-EMG-311
+// TRLC-LINKS: REQ-EMG-354
 func isDraftDecision(d model.Decision) bool {
 	return strings.EqualFold(strings.TrimSpace(d.Status), decisionStatusDraft)
 }
@@ -136,7 +136,7 @@ func isDraftDecision(d model.Decision) bool {
 // warnings below mvp, so a module of imported drafts is held at prototype,
 // and errors from mvp, as a decision of another status is. A date that is
 // written is checked as for any decision.
-// TRLC-LINKS: REQ-EMG-311
+// TRLC-LINKS: REQ-EMG-354
 func (v *bundleValidator) checkDraftDecision(path string, d model.Decision) {
 	v.fail(codeDecisionDraft, path, fmt.Sprintf("decision %s is a draft; accept, propose or reject it", strings.TrimSpace(d.ID)))
 	var missing []string
