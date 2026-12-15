@@ -58,7 +58,7 @@ func routeOf(dir string, opts CheckOptions) checkRoute {
 // ENGMODEL-LINKS: FU-CLI-ORCHESTRATION
 func staleResult(target CheckTarget) CheckResult {
 	d := validate.Diagnostic{
-		Code: codeCheckTemplateStale, Severity: validate.SeverityError, Path: checkTemplateDir,
+		Code: codeCheckTemplateStale, Severity: validate.SeverityError, Path: ".github",
 		Message: "the repository has no .github/" + checkWrapperFile + " or " + checkTemplateDir + " that takes --workspace-root (missing, or its source lacks the flag), so it is not checked by another route",
 		Remedy:  strings.ReplaceAll(validate.RequiredRemedy(codeCheckTemplateStale), "<dir>", target.Entry.Dir),
 	}
@@ -182,7 +182,7 @@ func pinOutdatedDiagnostics(dir string) []validate.Diagnostic {
 func pinnedExec(ctx context.Context, root string, target CheckTarget) CheckResult {
 	restore := guardLock(target.Entry.Dir)
 	result := execCheck(ctx, root, target)
-	if !detectPinnedCheck(target.Entry.Dir).node {
+	if result.Method == methodExecGo {
 		addErrorDiagnostics(&result, pinOutdatedDiagnostics(target.Entry.Dir))
 	}
 	restore(&result)

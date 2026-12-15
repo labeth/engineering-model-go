@@ -1874,9 +1874,11 @@ requirements:
   - id: REQ-EMG-181
     status: implemented
     text: When model check is requested, the engineering model go shall report an engine pin of a repository that is older than the engine that checks it.
-    notes: 'ADR-EMG-072, removal plan phase 1. engine.pin_outdated compares the engineering-model-go version in the go.mod of the repository check template with the engine version of the running binary and reports an older pin with the remedy to bump the pin. An unparsable version or a local replacement is not compared.'
+    notes: 'ADR-EMG-072, removal plan phase 1. engine.pin_outdated compares the engineering-model-go version in the go.mod of the Go directory .github/engmod-check with the engine version of the running binary and reports an older pin with the remedy to bump the pin. An unparsable version or a local replacement is not compared. Amended on 2026-12-15 (ADR-EMG-072 point 5): when engws check runs the node wrapper .github/engmod-check.mjs instead, nothing is compared, because the wrapper has no go.mod; its engine is the one of the engflow tools release that .github/engflow.json pins, and how that pin is compared is an open item of ADR-EMG-072.
+
+      AI approved: claude-opus-5-5 2026-12-15 (ADR-EMG-301): the scope of the amendment of 2026-12-15 (ADR-EMG-072 point 5).'
     verificationMethods: [test]
-    verificationCriteria: When the go.mod of .github/engmod-check pins an engine version older than the running engine, then engine.pin_outdated is reported with a remedy; an equal or newer pin, a replace directive and a missing go.mod are not reported.
+    verificationCriteria: When the go.mod of .github/engmod-check pins an engine version older than the running engine and engws check runs that Go directory, then engine.pin_outdated is reported with a remedy; an equal or newer pin, a replace directive, a missing go.mod and a check run through the node wrapper .github/engmod-check.mjs are not reported.
     appliesTo:
       - FU-CLI-ORCHESTRATION
       - EVT-MODEL-CHECK-REQUESTED

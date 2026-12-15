@@ -147,7 +147,7 @@ var literalRemedies = map[string]string{
 	"model.unsupported_schema_version":     "set schemaVersion: 3 at the top of the file (edit the file; an upgrade command is planned in engineering-flow and does not exist yet)",
 	"model.id_missing":                     "set module.modelId in engmod.yml to the stable identifier of the model (for example MY-SYSTEM)",
 	"composition.lock_schema_outdated":     "regenerate the lock with the current engine: run engws bump <repo> <alias> <version> (it rewrites engmod.lock.yml with the current schemaVersion), then engws sync",
-	"engine.check_template_stale":          "run engflow upgrade --root <dir> to replace .github/engmod-check with the current template that takes --workspace-root",
+	"engine.check_template_stale":          "run engflow upgrade --root <dir> to install the current check template (.github/engmod-check.mjs) that takes --workspace-root",
 	"engine.pin_outdated":                  "bump the pin: go get github.com/labeth/engineering-model-go@<version> in .github/engmod-check",
 }
 

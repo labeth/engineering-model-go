@@ -91,8 +91,9 @@ command details:
                              off; a repo without one that takes the flag is
                              the error engine.check_template_stale (run
                              engflow upgrade --root <repo>), not checked by the
-                             library, and a pin older than this engine is
-                             engine.pin_outdated; --in-process uses the
+                             library, and a pin older than this engine in a
+                             Go directory's go.mod is engine.pin_outdated;
+                             --in-process uses the
                              built-in library for every repo (the safe choice
                              for untrusted checkouts); --refresh re-fetches every registry
                              dependency (ENGMOD_MODULE_CACHE=refresh); exit 1

@@ -117,6 +117,7 @@ Architecture elements and relationships remain defined once in the canonical Sys
 |`IF-CLI-ENGVIEW` |interface |engview CLI
 |`IF-CLI-ENGWS` |interface |engws CLI
 |`IF-CUE-OCI-REGISTRY-API` |interface |CUE OCI module registry API
+|`IF-ENGFLOW-CHECK-WRAPPER-CLI` |interface |Engflow check wrapper command line
 |`IF-GO-CODE-LOOKUP` |interface |Go API code declarations and catalog usage
 |`IF-GO-COMPOSITION` |interface |Go API composition
 |`IF-GO-ENTITY-INDEX-DIFF` |interface |Go API entity index and model diff
@@ -184,11 +185,12 @@ Architecture elements and relationships remain defined once in the canonical Sys
 |`FU-ASCIIDOC-GENERATOR` |contains |`IF-CLI-ENGDOC` |contains
 |`FU-CLI-ORCHESTRATION` |deployed_to |`DEP-CI-PIPELINE` |deployed_to
 |`FU-CLI-ORCHESTRATION` |contains |`IF-CLI-ENGWS` |contains
+|`FU-CLI-ORCHESTRATION` |depends_on |`IF-ENGFLOW-CHECK-WRAPPER-CLI` |depends_on: Runs the node check wrapper .github/engmod-check.mjs of a repository with node, which runs the model check of the engflow tools the repository pins (engws check).
 |`FU-CLI-ORCHESTRATION` |depends_on |`IF-GO-PKG-ASCIIDOC` |depends_on
 |`FU-CLI-ORCHESTRATION` |depends_on |`IF-GO-PKG-COMPOSITION` |depends_on: engws resolves CUE modules with the module resolver of the engine (no public registry by default), merges the staging routes with its route rules and builds the resolution options (lock check) of its compositions.
 |`FU-CLI-ORCHESTRATION` |depends_on |`IF-GO-PKG-MODEL` |depends_on
 |`FU-CLI-ORCHESTRATION` |depends_on |`IF-GO-PKG-VALIDATE` |depends_on
-|`FU-CLI-ORCHESTRATION` |depends_on |`IF-GO-TOOLCHAIN-CLI` |depends_on: Runs the pinned model check of a repository with go run and reads the toolchain version and module pins with go env and go get (engws check, sync and bump).
+|`FU-CLI-ORCHESTRATION` |depends_on |`IF-GO-TOOLCHAIN-CLI` |depends_on: Runs the pinned model check of a repository that has only the Go directory .github/engmod-check with go run and reads the toolchain version and module pins with go env and go get (engws check, sync and bump).
 |`FU-CODE-HEALTH` |contains |`IF-CLI-ENGHEALTH` |contains
 |`FU-CODE-HEALTH` |depends_on |`IF-GO-PKG-CODEMAP` |depends_on
 |`FU-CODE-HEALTH` |depends_on |`IF-GO-PKG-MODEL` |depends_on
@@ -284,6 +286,7 @@ Architecture elements and relationships remain defined once in the canonical Sys
 |`FU-QUINT-EXPORTER` |functional_unit |Quint Exporter
 |`FU-TRLC-EXPORTER` |functional_unit |TRLC Exporter
 |`FU-VALIDATION-ENGINE` |functional_unit |Validation Engine
+|`IF-ENGFLOW-CHECK-WRAPPER-CLI` |interface |Engflow check wrapper command line
 |`IF-GO-PKG-ASCIIDOC` |interface |Go package AsciiDoc generation
 |`IF-GO-PKG-CODEMAP` |interface |Go package code declarations
 |`IF-GO-PKG-COMPOSITION` |interface |Go package system composition
@@ -300,11 +303,12 @@ Architecture elements and relationships remain defined once in the canonical Sys
 |===
 |From |Type |To |Description
 |`FU-CLI-ORCHESTRATION` |deployed_to |`DEP-CI-PIPELINE` |deployed_to
+|`FU-CLI-ORCHESTRATION` |depends_on |`IF-ENGFLOW-CHECK-WRAPPER-CLI` |depends_on: Runs the node check wrapper .github/engmod-check.mjs of a repository with node, which runs the model check of the engflow tools the repository pins (engws check).
 |`FU-CLI-ORCHESTRATION` |depends_on |`IF-GO-PKG-ASCIIDOC` |depends_on
 |`FU-CLI-ORCHESTRATION` |depends_on |`IF-GO-PKG-COMPOSITION` |depends_on: engws resolves CUE modules with the module resolver of the engine (no public registry by default), merges the staging routes with its route rules and builds the resolution options (lock check) of its compositions.
 |`FU-CLI-ORCHESTRATION` |depends_on |`IF-GO-PKG-MODEL` |depends_on
 |`FU-CLI-ORCHESTRATION` |depends_on |`IF-GO-PKG-VALIDATE` |depends_on
-|`FU-CLI-ORCHESTRATION` |depends_on |`IF-GO-TOOLCHAIN-CLI` |depends_on: Runs the pinned model check of a repository with go run and reads the toolchain version and module pins with go env and go get (engws check, sync and bump).
+|`FU-CLI-ORCHESTRATION` |depends_on |`IF-GO-TOOLCHAIN-CLI` |depends_on: Runs the pinned model check of a repository that has only the Go directory .github/engmod-check with go run and reads the toolchain version and module pins with go env and go get (engws check, sync and bump).
 |`FU-CODE-HEALTH` |depends_on |`IF-GO-PKG-CODEMAP` |depends_on
 |`FU-CODE-HEALTH` |depends_on |`IF-GO-PKG-MODEL` |depends_on
 |`FU-CODE-HEALTH` |depends_on |`IF-GO-PKG-VALIDATE` |depends_on

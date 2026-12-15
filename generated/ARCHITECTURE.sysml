@@ -4165,6 +4165,17 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
+        sourceId = "IF-ENGFLOW-CHECK-WRAPPER-CLI";
+        conceptKind = "interface_definition";
+    }
+    interface def 'IF-ENGFLOW-CHECK-WRAPPER-CLI' {
+        end port 'source' : EngineeringPort;
+        end port 'target' : EngineeringPort;
+        attribute 'protocol' : 'String' = "cli";
+        attribute 'endpoint' : 'String' = "node .github/engmod-check.mjs";
+    }
+
+    @EngineeringElement {
         sourceId = "IF-GO-CODE-LOOKUP";
         conceptKind = "interface_definition";
     }
@@ -4671,6 +4682,12 @@ package 'engineering-model-go' {
         conceptKind = "engineering_extension";
     }
     attribute 'REF-CUE-OCI-MODULE-REGISTRY';
+
+    @EngineeringElement {
+        sourceId = "REF-ENGFLOW-CHECK-WRAPPER";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'REF-ENGFLOW-CHECK-WRAPPER';
 
     @EngineeringElement {
         sourceId = "REF-GO-TOOLCHAIN";
@@ -6283,7 +6300,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-181' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report an engine pin of a repository that is older than the engine that checks it.";
-        attribute 'notes' : 'String' = "ADR-EMG-072, removal plan phase 1. engine.pin_outdated compares the engineering-model-go version in the go.mod of the repository check template with the engine version of the running binary and reports an older pin with the remedy to bump the pin. An unparsable version or a local replacement is not compared.";
+        attribute 'notes' : 'String' = "ADR-EMG-072, removal plan phase 1. engine.pin_outdated compares the engineering-model-go version in the go.mod of the Go directory .github/engmod-check with the engine version of the running binary and reports an older pin with the remedy to bump the pin. An unparsable version or a local replacement is not compared. Amended on 2026-12-15 (ADR-EMG-072 point 5): when engws check runs the node wrapper .github/engmod-check.mjs instead, nothing is compared, because the wrapper has no go.mod; its engine is the one of the engflow tools release that .github/engflow.json pins, and how that pin is compared is an open item of ADR-EMG-072.\nAI approved: claude-opus-5-5 2026-12-15 (ADR-EMG-301): the scope of the amendment of 2026-12-15 (ADR-EMG-072 point 5).";
     }
 
     @EngineeringElement {
@@ -9378,6 +9395,14 @@ package 'engineering-model-go' {
     action 'restore-bump-files' : EngineeringAction;
 
     @EngineeringElement {
+        sourceId = "run-check-wrapper";
+        conceptKind = "action_usage";
+    }
+    action 'run-check-wrapper' : EngineeringAction {
+        inout item 'item_DO_MODEL_DIAGNOSTICS' : 'DO-MODEL-DIAGNOSTICS';
+    }
+
+    @EngineeringElement {
         sourceId = "run-go-toolchain";
         conceptKind = "action_usage";
     }
@@ -10751,6 +10776,13 @@ package 'engineering-model-go' {
     }
 
     @EngineeringRelationship {
+        sourceId = "REL-6B44126B09C3466E";
+        conceptKind = "dependency";
+        relationshipKind = "depends_on";
+    }
+    dependency 'REL-6B44126B09C3466E' from 'FU-CLI-ORCHESTRATION' to 'IF-ENGFLOW-CHECK-WRAPPER-CLI';
+
+    @EngineeringRelationship {
         sourceId = "REL-6BB08983CB2D26BE";
         conceptKind = "transfer";
         relationshipKind = "step_transfer";
@@ -10837,6 +10869,13 @@ package 'engineering-model-go' {
         relationshipKind = "flow_ref";
     }
     dependency 'REL-75A662BE19BB539C' from 'use-validate-package' to 'FU-VALIDATION-ENGINE';
+
+    @EngineeringRelationship {
+        sourceId = "REL-77D1488B438E408E";
+        conceptKind = "dependency";
+        relationshipKind = "flow_ref";
+    }
+    dependency 'REL-77D1488B438E408E' from 'run-check-wrapper' to 'REF-ENGFLOW-CHECK-WRAPPER';
 
     @EngineeringRelationship {
         sourceId = "REL-78A21C08F16E3679";
@@ -11104,6 +11143,17 @@ package 'engineering-model-go' {
         relationshipKind = "flow_next";
     }
     succession 'REL-8F5B9168F505B35E' first 'load-bundle' then 'validate-bundle';
+
+    @EngineeringRelationship {
+        sourceId = "REL-9047A63BDC5C12E3";
+        conceptKind = "transfer";
+        relationshipKind = "step_transfer";
+    }
+    part def 'REL-9047A63BDC5C12E3-context' {
+        part 'FU-CLI-ORCHESTRATION' : EngineeringPart { port pOut : EngineeringPort; }
+        part 'REF-ENGFLOW-CHECK-WRAPPER' : EngineeringPart { port pIn : EngineeringPort; }
+        flow 'REL-9047A63BDC5C12E3' from 'FU-CLI-ORCHESTRATION'.pOut to 'REF-ENGFLOW-CHECK-WRAPPER'.pIn;
+    }
 
     @EngineeringRelationship {
         sourceId = "REL-905319B6B6D5292E";

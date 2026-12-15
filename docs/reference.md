@@ -200,8 +200,8 @@ An absent or invalid switch is an error that names its remedy (`validate.Require
 | schemaVersion 3 in every document | `model.unsupported_schema_version` | set schemaVersion: 3 at the top of the file (edit the file; an upgrade command is planned in engineering-flow and does not exist yet) |
 | module.modelId | `model.id_missing` | set module.modelId in engmod.yml to the stable identifier of the model (for example MY-SYSTEM) |
 | engmod.lock.yml schemaVersion (the version the engine writes) | `composition.lock_schema_outdated` | regenerate the lock with the current engine: run engws bump <repo> <alias> <version> (it rewrites engmod.lock.yml with the current schemaVersion), then engws sync |
-| repository .github/engmod-check that takes --workspace-root | `engine.check_template_stale` | run engflow upgrade --root <dir> to replace .github/engmod-check with the current template that takes --workspace-root |
-| engineering-model-go pin of .github/engmod-check (not older than the running engine) | `engine.pin_outdated` | bump the pin: go get github.com/labeth/engineering-model-go@<version> in .github/engmod-check |
+| repository .github/engmod-check.mjs or .github/engmod-check that takes --workspace-root | `engine.check_template_stale` | run engflow upgrade --root <dir> to install the current check template (.github/engmod-check.mjs) that takes --workspace-root |
+| engineering-model-go pin of the Go directory .github/engmod-check (not older than the running engine) | `engine.pin_outdated` | bump the pin: go get github.com/labeth/engineering-model-go@<version> in .github/engmod-check |
 
 ## Severity by life-cycle tier
 
@@ -1916,8 +1916,9 @@ command details:
                              off; a repo without one that takes the flag is
                              the error engine.check_template_stale (run
                              engflow upgrade --root <repo>), not checked by the
-                             library, and a pin older than this engine is
-                             engine.pin_outdated; --in-process uses the
+                             library, and a pin older than this engine in a
+                             Go directory's go.mod is engine.pin_outdated;
+                             --in-process uses the
                              built-in library for every repo (the safe choice
                              for untrusted checkouts); --refresh re-fetches every registry
                              dependency (ENGMOD_MODULE_CACHE=refresh); exit 1
@@ -2147,8 +2148,9 @@ usage: engws [--root DIR] check [--summary] [--in-process] [--all] [--refresh]
                              off; a repo without one that takes the flag is
                              the error engine.check_template_stale (run
                              engflow upgrade --root <repo>), not checked by the
-                             library, and a pin older than this engine is
-                             engine.pin_outdated; --in-process uses the
+                             library, and a pin older than this engine in a
+                             Go directory's go.mod is engine.pin_outdated;
+                             --in-process uses the
                              built-in library for every repo (the safe choice
                              for untrusted checkouts); --refresh re-fetches every registry
                              dependency (ENGMOD_MODULE_CACHE=refresh); exit 1

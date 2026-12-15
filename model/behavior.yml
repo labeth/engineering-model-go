@@ -1894,6 +1894,7 @@ behavior:
     - use-codemap-package
     - use-composition-package
     - run-go-toolchain
+    - run-check-wrapper
     - validate-threat-dragon-json
     - validate-open-otm-json
     - validate-structurizr-dsl
@@ -1910,6 +1911,7 @@ behavior:
     - use-codemap-package
     - use-composition-package
     - run-go-toolchain
+    - run-check-wrapper
     - validate-threat-dragon-json
     - validate-open-otm-json
     - validate-structurizr-dsl
@@ -1984,7 +1986,16 @@ behavior:
       sourceRef: FU-CLI-ORCHESTRATION
       destinationRef: REF-GO-TOOLCHAIN
       interfaceRef: IF-GO-TOOLCHAIN-CLI
-      action: 'engws check runs the pinned model check of a repository with go run and reads the error and warning lines it prints.'
+      action: 'engws check runs the pinned model check of a repository that has only the Go directory .github/engmod-check with go run and reads the error and warning lines it prints.'
+      dataRefs:
+      - DO-MODEL-DIAGNOSTICS
+    - id: run-check-wrapper
+      kind: integration_call
+      ref: REF-ENGFLOW-CHECK-WRAPPER
+      sourceRef: FU-CLI-ORCHESTRATION
+      destinationRef: REF-ENGFLOW-CHECK-WRAPPER
+      interfaceRef: IF-ENGFLOW-CHECK-WRAPPER-CLI
+      action: 'engws check runs the node check wrapper .github/engmod-check.mjs of a repository with node, which runs the model check of the engflow tools the repository pins from the machine cache, and reads the error and warning lines it prints.'
       dataRefs:
       - DO-MODEL-DIAGNOSTICS
     - id: validate-threat-dragon-json
@@ -2173,7 +2184,11 @@ behavior:
   - type: depends_on
     from: FU-CLI-ORCHESTRATION
     to: IF-GO-TOOLCHAIN-CLI
-    description: Runs the pinned model check of a repository with go run and reads the toolchain version and module pins with go env and go get (engws check, sync and bump).
+    description: Runs the pinned model check of a repository that has only the Go directory .github/engmod-check with go run and reads the toolchain version and module pins with go env and go get (engws check, sync and bump).
+  - type: depends_on
+    from: FU-CLI-ORCHESTRATION
+    to: IF-ENGFLOW-CHECK-WRAPPER-CLI
+    description: Runs the node check wrapper .github/engmod-check.mjs of a repository with node, which runs the model check of the engflow tools the repository pins (engws check).
   - type: depends_on
     from: FU-THREAT-EXPORTER
     to: IF-THREAT-DRAGON-SCHEMA

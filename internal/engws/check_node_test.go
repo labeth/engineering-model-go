@@ -3,6 +3,7 @@ package engws
 
 import (
 	"context"
+	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
@@ -16,7 +17,7 @@ const nodeWrapperReporting = `#!/usr/bin/env node
 // Adds --workspace-root unless given; passes --summary through.
 console.log('tool.args [error] ' + process.argv.slice(2).join(' '));
 console.log('tool.cwd [error] ' + process.cwd());
-for (const key of ['GOWORK', 'ENGMOD_WORK', 'ENGFLOW_TOOLS_HOME', 'ENGWS_TEST_SECRET_TOKEN']) {
+for (const key of ['GOWORK', 'ENGMOD_WORK', 'ENGFLOW_TOOLS_HOME', 'ENGWS_TEST_SECRET_TOKEN', 'NODE_OPTIONS']) {
   console.log('tool.env [error] ' + key + '=' + (process.env[key] ?? '<unset>'));
 }
 process.exit(1);
@@ -35,10 +36,14 @@ func writeNodeWrapper(t *testing.T, dir, source string) {
 	write(t, filepath.Join(dir, ".github", checkWrapperFile), source)
 }
 
-// needNode skips the rest of a test when node is not on PATH.
+// needNode skips the rest of a test when node is not on PATH, except in CI,
+// where the node route must not go untested unnoticed.
 func needNode(t *testing.T) {
 	t.Helper()
 	if _, err := exec.LookPath("node"); err != nil {
+		if os.Getenv("CI") != "" {
+			t.Fatal("node is not on PATH in CI; the node check wrapper route is untested")
+		}
 		t.Skip("node is not on PATH")
 	}
 }
@@ -95,7 +100,21 @@ func assertNodeRouting(t *testing.T, c nodeRoutingCase) {
 	}
 	if c.route == routeStale {
 		result := RunChecks(context.Background(), []CheckTarget{{Entry: Entry{Checkout: Checkout{Name: "if-a", Dir: dir}}, Reason: "local"}}, CheckOptions{Root: root})[0]
-		assertStaleResult(t, result, dir)
+		assertStaleNamesBothChecks(t, result, dir)
+	}
+}
+
+// assertStaleNamesBothChecks checks a stale result whose message names the
+// wrapper and the Go directory and whose fix installs the current template.
+// TRLC-LINKS: REQ-EMG-180
+func assertStaleNamesBothChecks(t *testing.T, result CheckResult, dir string) {
+	t.Helper()
+	assertStaleResult(t, result, dir)
+	if want := "no .github/engmod-check.mjs or .github/engmod-check that takes --workspace-root"; !strings.Contains(result.Lines[0], want) {
+		t.Fatalf("stale line %q lacks %q", result.Lines[0], want)
+	}
+	if want := "  fix: run engflow upgrade --root " + dir + " to install the current check template (.github/engmod-check.mjs)"; !strings.HasPrefix(result.Lines[1], want) {
+		t.Fatalf("fix line %q, want prefix %q", result.Lines[1], want)
 	}
 }
 
@@ -106,8 +125,9 @@ func assertNodeRouting(t *testing.T, c nodeRoutingCase) {
 // variable of the caller. A Go directory next to it with an older pin is not
 // run, so its pin is not reported.
 // Mutation: running the wrapper without --workspace-root or --summary,
-// passing the unfiltered environment, dropping ENGFLOW_TOOLS_HOME from the
-// allowlist, or reporting the Go directory's pin fails this test.
+// passing the unfiltered environment (NODE_OPTIONS or a token), dropping
+// ENGFLOW_TOOLS_HOME from the allowlist, or reporting the Go directory's pin
+// fails this test.
 // TRLC-LINKS: REQ-EMG-068, REQ-EMG-180
 // ENGMODEL-LINKS: FU-CLI-ORCHESTRATION
 func TestNodeCheckWrapperRunsWithTheGoRouteArguments(t *testing.T) {
@@ -116,6 +136,7 @@ func TestNodeCheckWrapperRunsWithTheGoRouteArguments(t *testing.T) {
 	t.Setenv("ENGMOD_WORK", "")
 	t.Setenv("ENGFLOW_TOOLS_HOME", "/tools/home")
 	t.Setenv("ENGWS_TEST_SECRET_TOKEN", "s3cret")
+	t.Setenv("NODE_OPTIONS", "--require /nonexistent/preload.js")
 	root := t.TempDir()
 	dir := checkout(t, repoSpec{Root: root, Name: "if-a"})
 	writeNodeWrapper(t, dir, nodeWrapperReporting)
@@ -134,10 +155,12 @@ func TestNodeCheckWrapperRunsWithTheGoRouteArguments(t *testing.T) {
 		"tool.env [error] ENGMOD_WORK="+work,
 		"tool.env [error] ENGFLOW_TOOLS_HOME=/tools/home",
 		"tool.env [error] ENGWS_TEST_SECRET_TOKEN=<unset>",
+		"tool.env [error] NODE_OPTIONS=<unset>",
 	)
 }
 
 // assertLinesExactly fails unless lines are want, in order.
+// TRLC-LINKS: REQ-EMG-180
 func assertLinesExactly(t *testing.T, lines []string, want ...string) {
 	t.Helper()
 	if strings.Join(lines, "\n") != strings.Join(want, "\n") {
@@ -173,4 +196,26 @@ func TestCheckCLIRunsTheNodeCheckWrapper(t *testing.T) {
 	}
 	assertOutputHas(t, out, "ok   if-a (0 errors, 0 warnings) [exec .github/engmod-check.mjs; local]",
 		"runs each checkout's own .github/engmod-check.mjs or .github/engmod-check")
+}
+
+// A wrapper that cannot start because node is not on PATH fails its checkout
+// and says why; it is not checked by the Go directory or the library instead.
+// Mutation: dropping the start error from execFailure (an empty line, the old
+// behaviour), or falling back to another route, fails this test.
+// TRLC-LINKS: REQ-EMG-180
+// ENGMODEL-LINKS: FU-CLI-ORCHESTRATION
+func TestNodeCheckWrapperWithoutNodeSaysWhy(t *testing.T) {
+	root := t.TempDir()
+	dir := checkout(t, repoSpec{Root: root, Name: "if-a"})
+	writeNodeWrapper(t, dir, nodeWrapperPassing)
+	writeTemplate(t, dir, templateFiles{templateGoMod, currentSource})
+	t.Setenv("PATH", t.TempDir())
+	target := CheckTarget{Entry: Entry{Checkout: Checkout{Name: "if-a", Dir: dir}}, Reason: "local"}
+	result := RunChecks(context.Background(), []CheckTarget{target}, CheckOptions{Root: root})[0]
+	if !result.Failed || result.Method != "exec .github/engmod-check.mjs" || len(result.Lines) != 1 {
+		t.Fatalf("want one failure line of the wrapper route, got %+v", result)
+	}
+	if line := result.Lines[0]; !strings.HasPrefix(line, "cannot run the check: ") || !strings.Contains(line, `"node"`) {
+		t.Fatalf("failure line %q does not name node", line)
+	}
 }

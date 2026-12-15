@@ -16,7 +16,11 @@ semantic versioning.
   and the allowlisted environment of the Go route, and wins over a Go directory. The Go directory is still used for
   older projects, and a checkout with neither check that takes the flag is still `engine.check_template_stale`.
   `ENGFLOW_TOOLS_HOME`, the machine cache of the tools the wrapper runs, joins the environment allowlist of both routes
-  (REQ-EMG-068). `engine.pin_outdated` reads only the Go directory's `go.mod` and is not reported for the wrapper.
+  (REQ-EMG-068). `engine.pin_outdated` reads only the Go directory's `go.mod` and is not reported for the wrapper
+  (REQ-EMG-181; comparing the pin of the wrapper's tools is an open item of ADR-EMG-072). A check that cannot start,
+  such as the wrapper with no `node` on `PATH`, now fails its checkout with the start error instead of an empty line.
+  The remedy of `engine.check_template_stale` reads "install the current check template (`.github/engmod-check.mjs`)",
+  and the architecture model gains the check wrapper as a referenced element with its command-line interface.
 - **`engws stage --serve` refuses a `file:` or `inline:` `CUE_REGISTRY` (REQ-EMG-080).** It merges route lists, and a
   registry configuration cannot be merged with routes, so the printed `CUE_REGISTRY` was not one CUE can parse. It is
   now refused before anything is staged; `engws stage` without `--serve` prints no `CUE_REGISTRY` and still runs.

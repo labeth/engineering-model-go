@@ -162,6 +162,11 @@ catalog:
     definition: Go compiler, test runner, and module tooling used by the repository.
     aliases:
     - go
+  - id: REF-ENGFLOW-CHECK-WRAPPER
+    name: engflow check wrapper
+    definition: The node script .github/engmod-check.mjs of a project made from the current engineering-flow template, which runs the model check of the engflow tools the project pins from the machine cache.
+    aliases:
+    - check wrapper
   - id: REF-THREAT-DRAGON-SCHEMAS
     name: threat dragon schemas
     definition: External JSON schemas used to validate Threat Dragon exports.

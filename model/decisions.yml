@@ -2170,7 +2170,10 @@ decisions:
     take the workspace root. Both accept an out-of-date project without saying so. The owner instructed, verbatim: "i dont want
     any backwards compatabillity in the model yet, it should always require a full upgrade." Taken by the implementing agent
     under the owner's instruction to take recommended decisions. OWNER items: whether an engine pin older than the running
-    engine is an error at every tier or only reported.
+    engine is an error at every tier or only reported; and (added 2026-12-15 with point 5) how the engine pin of a project
+    checked through the node wrapper is compared, since it lives in the engflow tools release that .github/engflow.json pins
+    and not in a go.mod (one option: read the engineering-model-go dependency from the build information of the cached
+    engmod-check binary without running it).
   decision: |-
     (1) composition.lock_schema_outdated is a core error (rank 0, never deferred) for a lock whose schemaVersion is missing or not
     the current one; its remedy names engws bump and engws sync. (2) engws check no longer falls back to the library for a
@@ -2185,13 +2188,16 @@ decisions:
     Go directory of older templates. The wrapper is used first, when its source names --workspace-root, and runs with node in
     the checkout with the arguments and the allowlisted environment of the Go route (which gains ENGFLOW_TOOLS_HOME, the
     machine cache of those tools); the Go directory is used when the wrapper is missing or lacks the flag. Either runs only
-    because the checkout is local and so trusted, as before. A checkout with neither that takes the flag stays
-    engine.check_template_stale. engine.pin_outdated of (3) reads the go.mod of the Go directory and is not reported when
-    the wrapper is run. Recorded by the implementing agent; it amends text that is still proposed and accepts nothing.
+    because the checkout is local and so trusted, as before; for the wrapper that trust extends to the user's own tools
+    cache, from which it runs the pinned binary. A checkout with neither that takes the flag stays
+    engine.check_template_stale, with the remedy to install the current check template. engine.pin_outdated of (3) reads
+    the go.mod of the Go directory and is not reported when the wrapper is run (an OWNER item above). This point is also the
+    technology record of Node.js as a runtime need of engws check. Recorded by the implementing agent; it amends text that
+    is still proposed and accepts nothing.
   consequences:
   - A workspace that relied on the fallback now reports each stale repository, which is the point.
   - The remedy names engflow upgrade, which exists since the flow's feat/engflow-upgrade branch.
-  - 'Amended on 2026-12-15: without (5) every project of the current engineering-flow template was engine.check_template_stale, and only engws check --in-process passed. With it, engws check needs node on PATH for such a project; a missing node or uninstalled pinned tools fail that checkout with the wrapper''s message.'
+  - 'Amended on 2026-12-15: without (5) every project of the current engineering-flow template was engine.check_template_stale, and only engws check --in-process passed. With it, engws check needs node on PATH for such a project; a missing node fails that checkout with the error of starting it, and uninstalled pinned tools fail it with the wrapper''s message.'
 - id: ADR-EMG-073
   title: Phase 3 removes the aliases and dead fields that no caller uses and keeps the two that are live features
   status: proposed
