@@ -151,6 +151,42 @@ assurance:
     residualRisk: low
     rationale: Deterministic generation plus the CI freshness gate fail the build when committed artifacts drift from the
       model.
+  - id: RISK-AI-DECIDES
+    title: AI agents take decisions and approve requirements without a person
+    statement: >-
+      With AI decides: yes in the tier decision, an AI agent accepts design
+      decisions (DEC-*, acceptedBy role ai-decides) and approves requirements
+      (status approved, notes line AI approved:) without asking a person. A
+      wrong or biased choice can reach the default branch with only AI review.
+      The option never covers risks, threat scenarios, DEC-TIER-*,
+      DEC-INFO-CLASS, consent decisions (DEC-AGENT-*, DEC-EXP-*), the health
+      policy decision or any decision that sets the option. It never covers a
+      RAPID decision, an approving review or a merge. Mitigations: the model
+      check lists every AI-decided record (acceptance.ai_decided) for a person
+      to audit; ef-review and ef-ready run on every change; the developer
+      reviews every draft pull request and the Decider approves every merge;
+      the owner turns the option off for normal work, and records made while
+      it was on are listed again for review (acceptance.ai_decided_while_off).
+    status: accepted
+    likelihood: medium
+    impact: medium
+    response: accept
+    owner: ACT-ARCHITECTURE-AUTHOR
+    appliesTo:
+    - FU-VALIDATION-ENGINE
+    - FU-CLI-ORCHESTRATION
+    residualRisk: medium
+    rationale: >-
+      Likelihood and impact are proposed by the agent against DEC-RISK-METHOD
+      and checked by the owner. Medium likelihood: an agent decides in normal
+      use while the option is on. Medium impact: a decision is reversible and
+      is reviewed before merge, but several changes can build on it.
+    acceptedBy:
+      actor: ACT-ARCHITECTURE-AUTHOR
+      date: "2026-12-15"
+      statement: 'Accepted by @labeth, who holds ACT-ARCHITECTURE-AUTHOR, the owner of this risk. The repository owner, 2026-12-15, verbatim: "turn it on for anything not decide role in PR. for the repos including the tools", answering the supervising agent''s question (written by the agent): "Do you want AI decides turned on in engflow and the engine, do you accept A, B and C for engine #67, and may I post the decide on engineering-tool #52 at head e3874a52 and merge it?". The risk text is the engineering-flow template of RISK-AI-DECIDES, which the owner accepted for engineering-flow on 2026-12-11. Recorded by the supervising agent''s delegate on the owner''s instruction.'
+      role: owner
+      independence: author
   poamItems:
   - id: POAM-MCP-PATH-FUZZING
     riskRef: RISK-MCP-PATH-ESCAPE

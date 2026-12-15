@@ -7693,6 +7693,12 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
+        sourceId = "RISK-AI-DECIDES";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'RISK-AI-DECIDES';
+
+    @EngineeringElement {
         sourceId = "RISK-MCP-PATH-ESCAPE";
         conceptKind = "engineering_extension";
     }
