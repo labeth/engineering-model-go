@@ -8,9 +8,21 @@ semantic versioning.
 
 ## [0.20.1] — 2026-12-15: `engws check` runs the node check wrapper
 
-A patch release. No schema or contract change: the authoring contract stays `engineering-model.authoring.v12`, and no
-rule changes maturity (the rules at `warn` since v0.20 stay there; their promotion is still planned for v0.21). Move an
-engine pin to `v0.20.1` when `engws check` runs over checkouts that ship `.github/engmod-check.mjs`.
+A patch release. No schema or authoring contract change: the authoring contract stays `engineering-model.authoring.v12`,
+and no rule changes maturity (the rules at `warn` since v0.20 stay there; their promotion is still planned for v0.21).
+The published contract of this repository's model has a minor impact (realizing requirements of CAP-EMG-SYSTEM-COMPOSITION
+and CAP-EMG-ELECTRONICS added or changed), which in v0.x is a patch. Use `engws` v0.20.1 to run `engws check` over
+checkouts that ship `.github/engmod-check.mjs`, and move an engine pin to v0.20.1 when a project runs `engkicad release`.
+
+### Model
+
+- ADR-EMG-332 (no CUE registry unless `CUE_REGISTRY` names one) and REQ-EMG-360 (the `CUE_REGISTRY` hint of a module
+  fetch failure) with the threat scenario, attack vector, control, mitigation and verification of registry module
+  requests. ADR-EMG-332, REQ-EMG-360 and the amendments of REQ-EMG-180 and REQ-EMG-181 were accepted or approved
+  under the AI decides option (ADR-EMG-301) and are listed as `acceptance.ai_decided` for a person to audit.
+- The AI decides option of the tier decision, with the risk record RISK-AI-DECIDES.
+- `health.policyDecision` is DEC-HEALTH-REGISTRY-2026-12-15, and POAM-REGISTRY-DEFAULT-2026-12-15 defers the open
+  verification of the registry control.
 
 ### Fixed
 
