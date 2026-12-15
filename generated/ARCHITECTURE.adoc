@@ -65435,8 +65435,8 @@ This chapter renders the model as OpenSSF Gemara (https://gemara.openssf.org) do
 |===
 |Risk |Accepted by |Statement |Accepted findings
 |RISK-AI-DECIDES
-|ACT-ARCHITECTURE-AUTHOR, on 2026-12-15, role owner, independence author
-|Accepted by @labeth, who holds ACT-ARCHITECTURE-AUTHOR, the owner of this risk. The repository owner, 2026-12-15, verbatim: "turn it on for anything not decide role in PR. for the repos including the tools", answering the supervising agent's question (written by the agent): "Do you want AI decides turned on in engflow and the engine, do you accept A, B and C for engine #67, and may I post the decide on engineering-tool #52 at head e3874a52 and merge it?". The risk text is the engineering-flow template of RISK-AI-DECIDES, which the owner accepted for engineering-flow on 2026-12-11. Recorded by the supervising agent's delegate on the owner's instruction.
+|@labeth, on 2026-12-15, role owner, independence author
+|The repository owner, 2026-12-15, verbatim: "turn it on for anything not decide role in PR. for the repos including the tools", answering the supervising agent's question (written by the agent): "Do you want AI decides turned on in engflow and the engine, do you accept A, B and C for engine #67, and may I post the decide on engineering-tool #52 at head e3874a52 and merge it?". The risk text is the engineering-flow template of RISK-AI-DECIDES, which the owner accepted for engineering-flow on 2026-12-11. Recorded by the supervising agent's delegate on the owner's instruction.
 |
 |===
 
