@@ -493,7 +493,7 @@ flowchart LR
   assurance_assurance_threatScenarios -->|"outOfScopeRefs"| assurance_assurance_threatOutOfScope
   assurance_assurance_threatScenarios -->|"mitigationRefs"| assurance_assurance_threatMitigations
   assurance_assurance_threatScenarios -->|"verificationRefs"| assurance_assurance_controlVerifications
-  assurance_assurance_threatScenarios -->|"owner"| architecture_architecture_actors
+  assurance_assurance_threatScenarios -->|"owner, acceptedBy.actor"| architecture_architecture_actors
   assurance_assurance_threatScenarios -->|"acceptedBy.decisionRef"| decisions_decisions
   assurance_assurance_threatAssumptions -->|"owner"| architecture_architecture_actors
   assurance_assurance_threatOutOfScope -->|"owner"| architecture_architecture_actors
@@ -511,7 +511,7 @@ flowchart LR
   assurance_assurance_risks -->|"attackVectors"| assurance_assurance_attackVectors
   assurance_assurance_risks -->|"threatScenarios"| assurance_assurance_threatScenarios
   assurance_assurance_risks -->|"dependencies"| engmod_yml_dependencies
-  assurance_assurance_risks -->|"owner"| architecture_architecture_actors
+  assurance_assurance_risks -->|"owner, acceptedBy.actor"| architecture_architecture_actors
   assurance_assurance_risks -->|"acceptedBy.decisionRef"| decisions_decisions
   assurance_assurance_poamItems -->|"riskRef"| assurance_assurance_risks
   assurance_assurance_poamItems -->|"responsibleRole"| architecture_architecture_actors
@@ -519,6 +519,7 @@ flowchart LR
   compliance_compliance_mappings -->|"profileRef"| compliance_compliance_profiles
   compliance_compliance_mappings -->|"modelControlRef"| assurance_assurance_controls
   compliance_compliance_mappings -->|"responsibleRoles"| architecture_architecture_actors
+  decisions_decisions -->|"acceptedBy.actor,<br/>authority.decider"| architecture_architecture_actors
   engmod_yml_lifecycle -->|"tierDecision"| decisions_decisions
   engmod_yml_health -->|"policyDecision,<br/>baseline.decision"| decisions_decisions
   engmod_yml_health_waivers -->|"decision"| decisions_decisions
@@ -1115,7 +1116,6 @@ flowchart LR
   decisions_decisions -->|"authority.decider"| process_process_roles
   decisions_decisions -->|"authority.decider"| enterprise_orgUnits
   decisions_decisions -->|"authority.decider"| capacity_teams
-  decisions_decisions -->|"authority.decider"| architecture_architecture_actors
   decisions_decisions -->|"authority.decider"| needs_stakeholders
   process_process_standards -->|"owner"| process_process_roles
   process_process_standards -->|"owner"| enterprise_orgUnits

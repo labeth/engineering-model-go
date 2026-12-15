@@ -4179,8 +4179,8 @@ a simulators row per simulator in the matrix.
 
 Status:: accepted
 Date:: 2026-12-15
-Accepted by:: @labeth, on 2026-12-15, role owner, independence author
-Acceptance statement:: The repository owner, 2026-12-15, verbatim: "accept all your recommendations", answering the supervising agent's question "Do you accept my recommendations on decisions 1–19?" (written by the agent), asked on the list the owner requested, verbatim: "give me all your recommendations". Item 1 of that list recommended yes (written by the agent): "Record "no public CUE registry by default" as a new decision, ADR-EMG-332, which amends ADR-EMG-020". Recorded by the supervising agent.
+Accepted by:: claude-opus-5-5, on 2026-12-15, role ai-decides, independence same-model
+Acceptance statement:: Accepted by the supervising agent (claude-opus-5-5) on 2026-12-15 under the AI decides option (ADR-EMG-301, RISK-AI-DECIDES), for the text as corrected after the review of pull request 67. The repository owner accepted the first text the same day, verbatim: "accept all your recommendations" (item 1 of the agent's list). The review then asked for three corrections, which the agent decided under the option the owner turned on: (A) COND-CUE-REGISTRY-NONE reads "cue registry is unset", and REQ-EMG-360 and the last sentence of the decision give the CUE_REGISTRY hint only while CUE_REGISTRY is unset or blank; (B) a consequence says that a file: or inline: configuration without defaultRegistry still gets the public registry of CUE as its default; (C) FLOW-ENGINE-INTEGRATIONS is added to the appliesTo of REQ-EMG-047 and REQ-EMG-360. Options considered: accept A to C (chosen: they make the text say what the code and its tests do, which the reviews confirmed); change the code so that a set CUE_REGISTRY also gets the hint (not chosen: a code change that needs a new review round); keep the first text (not chosen: it claimed a hint the code does not give). A person audits this record (acceptance.ai_decided).
 
 === Context
 

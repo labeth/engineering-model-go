@@ -236,6 +236,7 @@ var systemRefs = []refSpec{
 	ref(kTS+".verificationRefs", Checked, kCV),
 	ref(kTS+".owner", Checked, kACT),
 	ref(kTS+".acceptedBy.decisionRef", Checked, kDEC),
+	probe(ref(kTS+".acceptedBy.actor", Checked, kACT), "ACT-PROBE-DANGLING"),
 	ref(kASM+".appliesTo", Checked, AnyElement),
 	ref(kASM+".owner", Checked, kACT),
 	ref(kOOS+".appliesTo", Checked, AnyElement),
@@ -256,6 +257,7 @@ var systemRefs = []refSpec{
 	ref(kRISK+".dependencies", Checked, kDEPEND),
 	ref(kRISK+".owner", Checked, kACT),
 	ref(kRISK+".acceptedBy.decisionRef", Checked, kDEC),
+	probe(ref(kRISK+".acceptedBy.actor", Checked, kACT), "ACT-PROBE-DANGLING"),
 	ref(kPOAM+".riskRef", Checked, kRISK),
 	ref(kPOAM+".defers[].ref", Checked, AnyElement),
 	ref(kPOAM+".responsibleRole", Checked, kACT),
@@ -270,6 +272,7 @@ var systemRefs = []refSpec{
 
 	// Decisions and governance.
 	ref(kDEC+".acceptedBy.decisionRef", Checked, kDEC),
+	probe(ref(kDEC+".acceptedBy.actor", Checked, kACT), "ACT-PROBE-DANGLING"),
 	ref("engmod.yml:lifecycle.tierDecision", Checked, kDEC),
 	ref("engmod.yml:health.policyDecision", Checked, kDEC),
 	ref("engmod.yml:health.baseline.decision", Checked, kDEC),

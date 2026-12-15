@@ -7759,7 +7759,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-360' {
         attribute 'text' : 'String' = "If cue registry is unset, then the engineering model go shall report each dependency that must be fetched as composition.module_fetch_failed with the CUE_REGISTRY remedy.";
-        attribute 'notes' : 'String' = "ADR-EMG-332. With no registry for a module, a dependency that must be fetched (not replaced by a workspace checkout and not reused from the module cache) fails with composition.module_fetch_failed; with CUE_REGISTRY unset or blank its message says that CUE_REGISTRY is not set and how to set it, and a person opts in by setting CUE_REGISTRY. No machine: a stateless outcome of one fetch, with no mode or state; verified by TestAFetchWithoutCUERegistrySaysHowToSetOne and TestTheFetchHintIsOnlyForAMissingRegistry.";
+        attribute 'notes' : 'String' = "ADR-EMG-332. With no registry for a module, a dependency that must be fetched (not replaced by a workspace checkout and not reused from the module cache) fails with composition.module_fetch_failed; with CUE_REGISTRY unset or blank its message says that CUE_REGISTRY is not set and how to set it, and a person opts in by setting CUE_REGISTRY. No machine: a stateless outcome of one fetch, with no mode or state; verified by TestAFetchWithoutCUERegistrySaysHowToSetOne and TestTheFetchHintIsOnlyForAMissingRegistry.\nAI approved: claude-opus-5-5 2026-12-15 (ADR-EMG-301): the text as corrected after the review of pull request 67 (item A of ADR-EMG-332).";
     }
 
     @EngineeringElement {

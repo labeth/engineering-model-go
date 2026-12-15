@@ -108,7 +108,7 @@ flowchart LR
   family_behavior -->|"requirements, pass or fail<br/>per requirement"| family_requirements
   family_behavior -->|"dataRefs, from, sourceRef +7<br/>more"| family_architecture
   family_behavior -->|"to, from, threats +1 more"| family_assurance
-  family_assurance -->|"owner, appliesTo, entryPoint<br/>+2 more"| family_architecture
+  family_assurance -->|"owner, acceptedBy.actor,<br/>appliesTo +3 more"| family_architecture
   family_assurance -->|"flowRefs"| family_behavior
   family_assurance -->|"acceptedBy.decisionRef"| family_governance
   family_assurance -->|"verificationRefs"| family_requirements
@@ -116,6 +116,7 @@ flowchart LR
   family_assurance -->|"dependencies"| family_composition
   family_compliance -->|"modelControlRef"| family_assurance
   family_compliance -->|"responsibleRoles"| family_architecture
+  family_governance -->|"acceptedBy.actor,<br/>authority.decider"| family_architecture
   family_composition -->|"child, by, evidence +3 more"| family_requirements
   family_composition -->|"by, reviewedBy"| family_architecture
   family_requirements -->|"catalogRef"| family_documents
@@ -146,7 +147,6 @@ flowchart LR
   family_governance -->|"authority.decider,<br/>authority.level"| family_enterprise
   family_governance -->|"authority.decider"| family_process
   family_governance -->|"authority.decider"| family_strategy
-  family_governance -->|"authority.decider"| family_architecture
   family_process -->|"follows, owner, realizes +1<br/>more"| family_enterprise
   family_process -->|"owner"| family_strategy
   family_process -->|"owner"| family_architecture
@@ -1197,7 +1197,7 @@ flowchart LR
   assurance_assurance_threatScenarios -->|"outOfScopeRefs"| assurance_assurance_threatOutOfScope
   assurance_assurance_threatScenarios -->|"mitigationRefs"| assurance_assurance_threatMitigations
   assurance_assurance_threatScenarios -->|"verificationRefs"| assurance_assurance_controlVerifications
-  assurance_assurance_threatScenarios -->|"owner"| architecture_architecture_actors
+  assurance_assurance_threatScenarios -->|"owner, acceptedBy.actor"| architecture_architecture_actors
   assurance_assurance_threatScenarios -->|"acceptedBy.decisionRef"| decisions_decisions
   assurance_assurance_threatAssumptions -->|"appliesTo"| ANY_ELEMENT
   assurance_assurance_threatAssumptions -->|"owner"| architecture_architecture_actors
@@ -1241,7 +1241,7 @@ flowchart LR
   assurance_assurance_risks -->|"attackVectors"| assurance_assurance_attackVectors
   assurance_assurance_risks -->|"threatScenarios"| assurance_assurance_threatScenarios
   assurance_assurance_risks -->|"dependencies"| engmod_yml_dependencies
-  assurance_assurance_risks -->|"owner"| architecture_architecture_actors
+  assurance_assurance_risks -->|"owner, acceptedBy.actor"| architecture_architecture_actors
   assurance_assurance_risks -->|"acceptedBy.decisionRef"| decisions_decisions
   assurance_assurance_poamItems -->|"riskRef"| assurance_assurance_risks
   assurance_assurance_poamItems -->|"defers.ref"| ANY_ELEMENT
@@ -1299,6 +1299,7 @@ flowchart LR
   file_engmod_yml["<b>Manifest</b><br/>yml<br/><i>Composition across<br/>repositories</i>"]
   assurance_assurance_threatScenarios["<b>Threat scenario</b><br/>threatScenarios[] · TS-…<br/><i>Assurance and security</i>"]
   assurance_assurance_risks["<b>Risk</b><br/>risks[] · RISK-…<br/><i>Assurance and security</i>"]
+  architecture_architecture_actors["<b>Actor</b><br/>actors[] · ACT-…<br/><i>Architecture</i>"]
   ANY_ELEMENT[["Any model element"]]
   electronics_electronics_constraints["<b>Layout constraint</b><br/>constraints[] · CON-…<br/>(required)<br/><i>Electronics</i>"]
   electronics_electronics_parts["<b>Part</b><br/>parts[] · PART-… (required)<br/><i>Electronics</i>"]
@@ -1307,7 +1308,6 @@ flowchart LR
   process_process_roles["<b>Role</b><br/>roles[] · ROLE-… (required)<br/><i>Process and method</i>"]
   enterprise_orgUnits["<b>Org unit</b><br/>orgUnits[] · ORG-…<br/>(required)<br/><i>Enterprise architecture</i>"]
   capacity_teams["<b>Team</b><br/>teams[] · TEAM-… (required)<br/><i>Strategy</i>"]
-  architecture_architecture_actors["<b>Actor</b><br/>actors[] · ACT-…<br/><i>Architecture</i>"]
   needs_stakeholders["<b>Stakeholder</b><br/>stakeholders[] · STK-…<br/>(required)<br/><i>Strategy</i>"]
   file_engmod_yml --o|"codeCoverage.exempt[]"| engmod_yml_codeCoverage_exempt
   file_engmod_yml --o|"health"| engmod_yml_health
@@ -1316,6 +1316,7 @@ flowchart LR
   assurance_assurance_threatScenarios -->|"acceptedBy.decisionRef"| decisions_decisions
   assurance_assurance_risks -->|"acceptedBy.decisionRef"| decisions_decisions
   decisions_decisions -->|"acceptedBy.decisionRef,<br/>supersededBy"| decisions_decisions
+  decisions_decisions -->|"acceptedBy.actor,<br/>authority.decider"| architecture_architecture_actors
   engmod_yml_lifecycle -->|"tierDecision"| decisions_decisions
   engmod_yml_health -->|"policyDecision,<br/>baseline.decision"| decisions_decisions
   engmod_yml_health_waivers -->|"decision"| decisions_decisions
@@ -1328,13 +1329,12 @@ flowchart LR
   decisions_decisions -->|"authority.decider"| process_process_roles
   decisions_decisions -->|"authority.decider"| enterprise_orgUnits
   decisions_decisions -->|"authority.decider"| capacity_teams
-  decisions_decisions -->|"authority.decider"| architecture_architecture_actors
   decisions_decisions -->|"authority.decider"| needs_stakeholders
   decisions_decisions -.->|"supersedes (not checked)"| decisions_decisions
   classDef any fill:#ffffff,stroke:#888888,color:#444444
   class ANY_ELEMENT any
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class file_engmod_yml,assurance_assurance_threatScenarios,assurance_assurance_risks,electronics_electronics_constraints,electronics_electronics_parts,strategy_strategies,governance_decisionLevels,process_process_roles,enterprise_orgUnits,capacity_teams,architecture_architecture_actors,needs_stakeholders other
+  class file_engmod_yml,assurance_assurance_threatScenarios,assurance_assurance_risks,architecture_architecture_actors,electronics_electronics_constraints,electronics_electronics_parts,strategy_strategies,governance_decisionLevels,process_process_roles,enterprise_orgUnits,capacity_teams,needs_stakeholders other
 ```
 <!-- END GENERATED: data-model governance/governance -->
 
