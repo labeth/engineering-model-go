@@ -1986,7 +1986,7 @@ behavior:
       sourceRef: FU-CLI-ORCHESTRATION
       destinationRef: REF-GO-TOOLCHAIN
       interfaceRef: IF-GO-TOOLCHAIN-CLI
-      action: 'engws check runs the pinned model check of a repository that has only the Go directory .github/engmod-check with go run and reads the error and warning lines it prints.'
+      action: 'engws check runs the pinned model check of a repository whose check is the Go directory .github/engmod-check (no node wrapper that takes --workspace-root) with go run and reads the error and warning lines it prints.'
       dataRefs:
       - DO-MODEL-DIAGNOSTICS
     - id: run-check-wrapper
@@ -2184,7 +2184,7 @@ behavior:
   - type: depends_on
     from: FU-CLI-ORCHESTRATION
     to: IF-GO-TOOLCHAIN-CLI
-    description: Runs the pinned model check of a repository that has only the Go directory .github/engmod-check with go run and reads the toolchain version and module pins with go env and go get (engws check, sync and bump).
+    description: Runs the pinned model check of a repository whose check is the Go directory .github/engmod-check with go run and reads the toolchain version and module pins with go env and go get (engws check, sync and bump).
   - type: depends_on
     from: FU-CLI-ORCHESTRATION
     to: IF-ENGFLOW-CHECK-WRAPPER-CLI

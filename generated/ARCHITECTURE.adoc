@@ -1571,7 +1571,7 @@ flowchart TB
     style FGCTX_FG_MCP_INTEGRATION fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px;
   end
   style SYSTEM_BOUNDARY fill:#f5f5f5,stroke:#424242,stroke-width:1px;
-  FU_FU_CLI_ORCHESTRATION -->|Runs the pinned model check of a repository that has only the Go directory .github/engmod-check with go run and reads the toolchain version and module pins with go env and go get (engws check, sync and bump).| REF_REF_GO_TOOLCHAIN
+  FU_FU_CLI_ORCHESTRATION -->|Runs the pinned model check of a repository whose check is the Go directory .github/engmod-check with go run and reads the toolchain version and module pins with go env and go get (engws check, sync and bump).| REF_REF_GO_TOOLCHAIN
   FU_FU_CLI_ORCHESTRATION -->|Runs the node check wrapper .github/engmod-check.mjs of a repository with node, which runs the model check of the engflow tools the repository pins (engws check).| REF_REF_ENGFLOW_CHECK_WRAPPER
   FU_FU_THREAT_EXPORTER -->|depends_on| REF_REF_THREAT_DRAGON_SCHEMAS
   FU_FU_THREAT_EXPORTER -->|depends_on| REF_REF_OPEN_OTM_SCHEMA
@@ -32036,6 +32036,11 @@ What this section shows: per-requirement result mapping inferred from test-resul
 |not-run
 |none; No parsed test-result artifact for this <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> yet.
 
+|<<REF_IDX-VER_VER_INF_TEST_CHECK_NODE_TEST_AAEA57,VER-INF-TEST-CHECK_NODE_TEST-AAEA57>>
+|<<REF_IDX-REQ_REQ_EMG_181,REQ-EMG-181>>
+|not-run
+|none; No parsed test-result artifact for this <<REF_IDX-ENGMODEL_TERM_REQUIREMENT,requirement>> yet.
+
 |<<REF_IDX-VER_VER_INF_TEST_ENGINECHECK_TEST_21D337,VER-INF-TEST-ENGINECHECK_TEST-21D337>>
 |<<REF_IDX-REQ_REQ_EMG_181,REQ-EMG-181>>
 |not-run
@@ -47725,6 +47730,10 @@ flowchart TB
   CODE_REQ_EMG_181_ENGWS_CHECK_GO["engws/check.go: 168, 196"]:::code_element
   RTC_FU_CLI_ORCHESTRATION_RUNTIME --->|implemented_by| CODE_REQ_EMG_181_ENGWS_CHECK_GO
   REQC_REQ_EMG_181 -->|code trace| CODE_REQ_EMG_181_ENGWS_CHECK_GO
+  VERC_VER_INF_TEST_CHECK_NODE_TEST_AAEA57["VER-INF-TEST-CHECK_NODE_TEST-AAEA57 (not-run)"]:::verification
+  VERC_VER_INF_TEST_CHECK_NODE_TEST_AAEA57 -->|verifies| REQC_REQ_EMG_181
+  VERCODE_REQ_EMG_181_VER_INF_TEST_CHECK_NODE_TEST_AAEA57_CHECK_NODE_TEST_GO["check_node_test.go: 59, 133, 188, 207"]:::code_element
+  VERC_VER_INF_TEST_CHECK_NODE_TEST_AAEA57 --->|implemented_by| VERCODE_REQ_EMG_181_VER_INF_TEST_CHECK_NODE_TEST_AAEA57_CHECK_NODE_TEST_GO
   VERC_VER_INF_TEST_ENGINECHECK_TEST_21D337["VER-INF-TEST-ENGINECHECK_TEST-21D337 (not-run)"]:::verification
   VERC_VER_INF_TEST_ENGINECHECK_TEST_21D337 -->|verifies| REQC_REQ_EMG_181
   VERCODE_REQ_EMG_181_VER_INF_TEST_ENGINECHECK_TEST_21D337_ENGINECHECK_TEST_GO["enginecheck_test.go: 57, 138, 159, 227"]:::code_element
@@ -59965,10 +59974,10 @@ What this section shows: verification checks inferred from test artifacts, linke
 |ID |<<REF_IDX-VER_VER_INF_TEST_CHECK_NODE_TEST_AAEA57,VER-INF-TEST-CHECK_NODE_TEST-AAEA57>>
 |Kind |test
 |Status |not-run
-|Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_068,REQ-EMG-068>>, <<REF_IDX-REQ_REQ_EMG_180,REQ-EMG-180>>
+|Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_068,REQ-EMG-068>>, <<REF_IDX-REQ_REQ_EMG_180,REQ-EMG-180>>, <<REF_IDX-REQ_REQ_EMG_181,REQ-EMG-181>>
 |Test Code Elements |check_node_test.go:59, 133, 188, 207
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-CATALOG_EVT_WORKSPACE_SYNC_REQUESTED,EVT-WORKSPACE-SYNC-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-FLOW_FLOW_WORKSPACE_SYNC,FLOW-WORKSPACE-SYNC>>, <<REF_IDX-CATALOG_FU_CLI_ORCHESTRATION,FU-CLI-ORCHESTRATION>>, <<REF_IDX-CATALOG_FU_SYSTEM_COMPOSITION,FU-SYSTEM-COMPOSITION>>
-|Result Summary |not-run:2
+|Result Summary |not-run:3
 |Evidence |internal/engws/check_node_test.go
 
 |Notes |Inferred from test source artifact.
@@ -67933,13 +67942,13 @@ kind=integration_call; ref=REF-ENGFLOW-CHECK-WRAPPER; action=engws check runs th
 [discrete]
 ==== FLOW-ENGINE-INTEGRATIONS::run-go-toolchain
 
-kind=integration_call; ref=REF-GO-TOOLCHAIN; action=engws check runs the pinned model check of a repository that has only the Go directory .github/engmod-check with go run and reads the error and warning lines it prints.; dataIn=; dataOut=; async=false
+kind=integration_call; ref=REF-GO-TOOLCHAIN; action=engws check runs the pinned model check of a repository whose check is the Go directory .github/engmod-check (no node wrapper that takes --workspace-root) with go run and reads the error and warning lines it prints.; dataIn=; dataOut=; async=false
 
 [cols="1,4",options="header"]
 |===
 |Key |Value
 |Kind |Flow Step
-|Name |engws check runs the pinned model check of a repository that has only the Go directory .github/engmod-check with go run and reads the error and warning lines it prints.
+|Name |engws check runs the pinned model check of a repository whose check is the Go directory .github/engmod-check (no node wrapper that takes --workspace-root) with go run and reads the error and warning lines it prints.
 |Mentioned In |n/a
 |===
 [[REF_IDX-FLOW-STEP_FLOW_ENGINE_INTEGRATIONS__RUN_SYSML_TOOLCHAIN]]
@@ -71645,7 +71654,7 @@ When model check is requested, the engineering model go shall report an engine p
 |Key |Value
 |Kind |Requirement
 |Name |REQ-EMG-181
-|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_VERIFY_VER_INF_TEST_ENGINECHECK_TEST_21D337,Enginecheck Test>>
+|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-INTERACTION-FLOW,Interaction Flow View>>, <<REF_VERIFY_VER_INF_TEST_CHECK_NODE_TEST_AAEA57,Check Node Test>>, <<REF_VERIFY_VER_INF_TEST_ENGINECHECK_TEST_21D337,Enginecheck Test>>
 |===
 [[REF_IDX-REQ_REQ_EMG_182]]
 [discrete]

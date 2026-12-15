@@ -128,7 +128,7 @@ func assertStaleNamesBothChecks(t *testing.T, result CheckResult, dir string) {
 // passing the unfiltered environment (NODE_OPTIONS or a token), dropping
 // ENGFLOW_TOOLS_HOME from the allowlist, or reporting the Go directory's pin
 // fails this test.
-// TRLC-LINKS: REQ-EMG-068, REQ-EMG-180
+// TRLC-LINKS: REQ-EMG-068, REQ-EMG-180, REQ-EMG-181
 // ENGMODEL-LINKS: FU-CLI-ORCHESTRATION
 func TestNodeCheckWrapperRunsWithTheGoRouteArguments(t *testing.T) {
 	needNode(t)

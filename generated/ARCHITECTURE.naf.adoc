@@ -190,7 +190,7 @@ Architecture elements and relationships remain defined once in the canonical Sys
 |`FU-CLI-ORCHESTRATION` |depends_on |`IF-GO-PKG-COMPOSITION` |depends_on: engws resolves CUE modules with the module resolver of the engine (no public registry by default), merges the staging routes with its route rules and builds the resolution options (lock check) of its compositions.
 |`FU-CLI-ORCHESTRATION` |depends_on |`IF-GO-PKG-MODEL` |depends_on
 |`FU-CLI-ORCHESTRATION` |depends_on |`IF-GO-PKG-VALIDATE` |depends_on
-|`FU-CLI-ORCHESTRATION` |depends_on |`IF-GO-TOOLCHAIN-CLI` |depends_on: Runs the pinned model check of a repository that has only the Go directory .github/engmod-check with go run and reads the toolchain version and module pins with go env and go get (engws check, sync and bump).
+|`FU-CLI-ORCHESTRATION` |depends_on |`IF-GO-TOOLCHAIN-CLI` |depends_on: Runs the pinned model check of a repository whose check is the Go directory .github/engmod-check with go run and reads the toolchain version and module pins with go env and go get (engws check, sync and bump).
 |`FU-CODE-HEALTH` |contains |`IF-CLI-ENGHEALTH` |contains
 |`FU-CODE-HEALTH` |depends_on |`IF-GO-PKG-CODEMAP` |depends_on
 |`FU-CODE-HEALTH` |depends_on |`IF-GO-PKG-MODEL` |depends_on
@@ -308,7 +308,7 @@ Architecture elements and relationships remain defined once in the canonical Sys
 |`FU-CLI-ORCHESTRATION` |depends_on |`IF-GO-PKG-COMPOSITION` |depends_on: engws resolves CUE modules with the module resolver of the engine (no public registry by default), merges the staging routes with its route rules and builds the resolution options (lock check) of its compositions.
 |`FU-CLI-ORCHESTRATION` |depends_on |`IF-GO-PKG-MODEL` |depends_on
 |`FU-CLI-ORCHESTRATION` |depends_on |`IF-GO-PKG-VALIDATE` |depends_on
-|`FU-CLI-ORCHESTRATION` |depends_on |`IF-GO-TOOLCHAIN-CLI` |depends_on: Runs the pinned model check of a repository that has only the Go directory .github/engmod-check with go run and reads the toolchain version and module pins with go env and go get (engws check, sync and bump).
+|`FU-CLI-ORCHESTRATION` |depends_on |`IF-GO-TOOLCHAIN-CLI` |depends_on: Runs the pinned model check of a repository whose check is the Go directory .github/engmod-check with go run and reads the toolchain version and module pins with go env and go get (engws check, sync and bump).
 |`FU-CODE-HEALTH` |depends_on |`IF-GO-PKG-CODEMAP` |depends_on
 |`FU-CODE-HEALTH` |depends_on |`IF-GO-PKG-MODEL` |depends_on
 |`FU-CODE-HEALTH` |depends_on |`IF-GO-PKG-VALIDATE` |depends_on
