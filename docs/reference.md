@@ -200,8 +200,8 @@ An absent or invalid switch is an error that names its remedy (`validate.Require
 | schemaVersion 3 in every document | `model.unsupported_schema_version` | set schemaVersion: 3 at the top of the file (edit the file; an upgrade command is planned in engineering-flow and does not exist yet) |
 | module.modelId | `model.id_missing` | set module.modelId in engmod.yml to the stable identifier of the model (for example MY-SYSTEM) |
 | engmod.lock.yml schemaVersion (the version the engine writes) | `composition.lock_schema_outdated` | regenerate the lock with the current engine: run engws bump <repo> <alias> <version> (it rewrites engmod.lock.yml with the current schemaVersion), then engws sync |
-| repository .github/engmod-check that takes --workspace-root | `engine.check_template_stale` | run engflow upgrade --root <dir> to replace .github/engmod-check with the current template that takes --workspace-root |
-| engineering-model-go pin of .github/engmod-check (not older than the running engine) | `engine.pin_outdated` | bump the pin: go get github.com/labeth/engineering-model-go@<version> in .github/engmod-check |
+| repository .github/engmod-check.mjs or .github/engmod-check that takes --workspace-root | `engine.check_template_stale` | run engflow upgrade --root <dir> to install the current check template (.github/engmod-check.mjs) that takes --workspace-root |
+| engineering-model-go pin of the Go directory .github/engmod-check (not older than the running engine) | `engine.pin_outdated` | bump the pin: go get github.com/labeth/engineering-model-go@<version> in .github/engmod-check |
 
 ## Severity by life-cycle tier
 
@@ -1862,10 +1862,12 @@ pin <repo>, or a reachable CUE_REGISTRY). sync, pin and unpin write only at the
 root (engmod.work.yml, go.work, .engws.yml); bump writes inside the consumer
 checkout (engmod.yml, go.mod, go.sum, engmod.lock.yml).
 
-Trust: check runs each checkout's own .github/engmod-check, so every
-checkout under the root is trusted code. It gets a filtered environment
-(PATH, HOME, Go, CUE, proxy and certificate settings, CI, ENGMOD_*; no API
-keys or other credentials). Use check --in-process for checkouts you do not
+Trust: check runs each checkout's own .github/engmod-check.mjs (with node)
+or .github/engmod-check (with go run), so every checkout under the root is
+trusted code. It gets a filtered environment
+(PATH, HOME, Go, CUE, proxy and certificate settings, CI, ENGMOD_*, and
+ENGFLOW_TOOLS_HOME for the tools of the node wrapper; no API keys or other
+credentials). Use check --in-process for checkouts you do not
 trust: the built-in library checks them and no checkout code runs.
 
 commands:
@@ -1906,15 +1908,17 @@ command details:
                              run the model check in the local checkouts, their
                              reverse dependencies and the top systems: one line
                              per repo plus its errors (--summary: lines only);
-                             a repo's own .github/engmod-check (trusted code,
-                             see Trust) is used when it supports
+                             a repo's own .github/engmod-check.mjs (node) or
+                             .github/engmod-check (go run; trusted code, see
+                             Trust) is used when it supports
                              --workspace-root, run with GOWORK set to its
                              .github/engmod-check/go.work if present, else
                              off; a repo without one that takes the flag is
                              the error engine.check_template_stale (run
                              engflow upgrade --root <repo>), not checked by the
-                             library, and a pin older than this engine is
-                             engine.pin_outdated; --in-process uses the
+                             library, and a pin older than this engine in a
+                             Go directory's go.mod is engine.pin_outdated;
+                             --in-process uses the
                              built-in library for every repo (the safe choice
                              for untrusted checkouts); --refresh re-fetches every registry
                              dependency (ENGMOD_MODULE_CACHE=refresh); exit 1
@@ -2136,15 +2140,17 @@ usage: engws [--root DIR] check [--summary] [--in-process] [--all] [--refresh]
                              run the model check in the local checkouts, their
                              reverse dependencies and the top systems: one line
                              per repo plus its errors (--summary: lines only);
-                             a repo's own .github/engmod-check (trusted code,
-                             see Trust) is used when it supports
+                             a repo's own .github/engmod-check.mjs (node) or
+                             .github/engmod-check (go run; trusted code, see
+                             Trust) is used when it supports
                              --workspace-root, run with GOWORK set to its
                              .github/engmod-check/go.work if present, else
                              off; a repo without one that takes the flag is
                              the error engine.check_template_stale (run
                              engflow upgrade --root <repo>), not checked by the
-                             library, and a pin older than this engine is
-                             engine.pin_outdated; --in-process uses the
+                             library, and a pin older than this engine in a
+                             Go directory's go.mod is engine.pin_outdated;
+                             --in-process uses the
                              built-in library for every repo (the safe choice
                              for untrusted checkouts); --refresh re-fetches every registry
                              dependency (ENGMOD_MODULE_CACHE=refresh); exit 1

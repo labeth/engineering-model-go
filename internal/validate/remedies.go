@@ -21,7 +21,7 @@ const (
 	// emitters replace <dir> and <version> with the repository and the
 	// running engine version.
 	remedyLockSchema    = "regenerate the lock with the current engine: run engws bump <repo> <alias> <version> (it rewrites engmod.lock.yml with the current schemaVersion), then engws sync"
-	remedyCheckTemplate = "run engflow upgrade --root <dir> to replace .github/engmod-check with the current template that takes --workspace-root"
+	remedyCheckTemplate = "run engflow upgrade --root <dir> to install the current check template (.github/engmod-check.mjs) that takes --workspace-root"
 	remedyEnginePin     = "bump the pin: go get github.com/labeth/engineering-model-go@<version> in .github/engmod-check"
 )
 
@@ -63,8 +63,8 @@ var requiredSwitches = []RequiredSwitch{
 	{fmt.Sprintf("schemaVersion %d in every document", model.CurrentSchemaVersion), "model.unsupported_schema_version", remedyUpgrade},
 	{"module.modelId", "model.id_missing", remedyModelID},
 	{"engmod.lock.yml schemaVersion (the version the engine writes)", "composition.lock_schema_outdated", remedyLockSchema},
-	{"repository .github/engmod-check that takes --workspace-root", "engine.check_template_stale", remedyCheckTemplate},
-	{"engineering-model-go pin of .github/engmod-check (not older than the running engine)", "engine.pin_outdated", remedyEnginePin},
+	{"repository .github/engmod-check.mjs or .github/engmod-check that takes --workspace-root", "engine.check_template_stale", remedyCheckTemplate},
+	{"engineering-model-go pin of the Go directory .github/engmod-check (not older than the running engine)", "engine.pin_outdated", remedyEnginePin},
 }
 
 // RequiredSwitches returns the table of required model switches with the

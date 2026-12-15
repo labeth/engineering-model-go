@@ -119,7 +119,7 @@ func checkNewConsumers(consumers []int, reason map[int]string, by string) []int 
 // CheckResult is the outcome of the model check in one checkout.
 type CheckResult struct {
 	Target   CheckTarget
-	Method   string // exec: the repo's pinned .github/engmod-check; library: in-process
+	Method   string // exec: the repo's pinned .github/engmod-check.mjs or .github/engmod-check; library: in-process
 	Errors   int
 	Warnings int
 	Lines    []string // error lines and other failure output
@@ -152,11 +152,13 @@ type CheckOptions struct {
 }
 
 // RunChecks runs the model check in every target. A repository that ships
-// .github/engmod-check with --workspace-root support is checked with its
-// own pinned engine (go run with GOWORK from ToolGoWork, so the root go.work
-// never captures the check module), and its result carries engine.pin_outdated
-// when that pin is older than the running engine (ADR-EMG-072). A repository
-// without such a template is not checked by another route: its result is the
+// .github/engmod-check.mjs (the node wrapper of the current template) or
+// .github/engmod-check (the Go directory of an older one) with
+// --workspace-root support is checked with its own pinned engine (node, or go
+// run, with GOWORK from ToolGoWork, so the root go.work never captures the
+// check module); a Go directory's result carries engine.pin_outdated when its
+// pin is older than the running engine (ADR-EMG-072). A repository
+// without such a check is not checked by another route: its result is the
 // error engine.check_template_stale with the remedy engflow upgrade, unless
 // opts.InProcess asks for the library in this binary, which then checks every
 // target in-process. Exec checks run concurrently; in-process checks run one
@@ -263,17 +265,43 @@ func lockRestoreChanged(path string, before []byte, result *CheckResult) {
 	}
 }
 
-// pinnedCheck describes a repository's own .github/engmod-check.
+// pinnedCheck describes a repository's own check: the node wrapper
+// .github/engmod-check.mjs of the current template, which runs the engflow
+// tools the repository pins, or the Go directory .github/engmod-check of an
+// older template.
 type pinnedCheck struct {
-	present bool // a Go check that accepts --workspace-root
+	present bool // a check that accepts --workspace-root
 	summary bool // it also accepts --summary
+	node    bool // the node wrapper, run with node; else the Go directory, run with go run
 }
 
-// detectPinnedCheck inspects dir/.github/engmod-check. Without
-// --workspace-root a template check refuses the workspace file above the
-// project, so such a check is not used.
-// TRLC-LINKS: REQ-EMG-068
+// detectPinnedCheck inspects dir/.github/engmod-check.mjs and then
+// dir/.github/engmod-check; the first that accepts --workspace-root is used.
+// Without --workspace-root a template check refuses the workspace file above
+// the project, so such a check is not used.
+// TRLC-LINKS: REQ-EMG-068, REQ-EMG-180
 func detectPinnedCheck(dir string) pinnedCheck {
+	if found := detectNodeCheck(dir); found.present {
+		return found
+	}
+	return detectGoCheck(dir)
+}
+
+// detectNodeCheck inspects the node wrapper dir/.github/engmod-check.mjs: it
+// is used when its source names --workspace-root.
+// TRLC-LINKS: REQ-EMG-068, REQ-EMG-180
+func detectNodeCheck(dir string) pinnedCheck {
+	data, err := os.ReadFile(filepath.Join(dir, ".github", checkWrapperFile))
+	if err != nil || !bytes.Contains(data, []byte("--workspace-root")) {
+		return pinnedCheck{}
+	}
+	return pinnedCheck{present: true, node: true, summary: bytes.Contains(data, []byte("--summary"))}
+}
+
+// detectGoCheck inspects the Go directory dir/.github/engmod-check: it is used
+// when it has a go.mod and a Go source that names "workspace-root".
+// TRLC-LINKS: REQ-EMG-068, REQ-EMG-180
+func detectGoCheck(dir string) pinnedCheck {
 	checkDir := filepath.Join(dir, ".github", "engmod-check")
 	if _, err := os.Stat(filepath.Join(checkDir, "go.mod")); err != nil {
 		return pinnedCheck{}
@@ -322,40 +350,101 @@ func ToolGoWork(repoDir string) string {
 }
 
 // execCheck runs the repository's own pinned check with summary output.
-// TRLC-LINKS: REQ-EMG-068
+// TRLC-LINKS: REQ-EMG-068, REQ-EMG-180
 // ENGMODEL-LINKS: FLOW-ENGINE-INTEGRATIONS
+// The command, the method and (in pinnedExec) the pin diagnostic all come
+// from one detection of the check, so they cannot disagree.
 func execCheck(ctx context.Context, root string, target CheckTarget) CheckResult {
-	result := CheckResult{Target: target, Method: "exec .github/engmod-check"}
-	out, err := execCheckCommand(ctx, root, target).CombinedOutput()
+	check := detectPinnedCheck(target.Entry.Dir)
+	result := CheckResult{Target: target, Method: methodExecGo}
+	if check.node {
+		result.Method = methodExecNode
+	}
+	out, err := execCheckCommand(ctx, target.Entry.Dir, checkCommandLine(target.Entry.Dir, root, check)).CombinedOutput()
 	execCountLines(&result, string(out))
 	if err != nil {
-		result.Failed = true
-		if result.Errors == 0 {
-			// Build, flag or trace failure without diagnostic lines: show the tail.
-			result.Lines = append(result.Lines, tail(strings.TrimSpace(string(out)), 8)...)
-		}
+		execFailure(&result, strings.TrimSpace(string(out)), err)
 	}
 	return result
 }
 
-// execCheckCommand builds the go run command of the repository's own check.
-// TRLC-LINKS: REQ-EMG-068
-// ENGMODEL-LINKS: FLOW-ENGINE-INTEGRATIONS
-func execCheckCommand(ctx context.Context, root string, target CheckTarget) *exec.Cmd {
-	args := []string{"-C", ".github/engmod-check", "run", ".",
-		"--model", "../../engmod.yml", "--code-root", ".", "--workspace-root", root}
-	if detectPinnedCheck(target.Entry.Dir).summary {
-		args = append(args, "--summary")
+// The methods of an exec check, by the check that ran.
+const (
+	methodExecGo   = "exec .github/engmod-check"
+	methodExecNode = "exec .github/" + checkWrapperFile
+)
+
+// execFailure marks a failed exec check. Without diagnostic lines (a build,
+// flag or trace failure) it shows the tail of the output, and the error itself
+// when there is no output, such as node or go missing from PATH.
+// TRLC-LINKS: REQ-EMG-068, REQ-EMG-180
+func execFailure(result *CheckResult, out string, err error) {
+	result.Failed = true
+	if result.Errors > 0 {
+		return
 	}
-	cmd := exec.CommandContext(ctx, "go", args...)
-	cmd.Dir = target.Entry.Dir
-	cmd.Env = append(checkEnvironment(os.Environ()), "GOWORK="+ToolGoWork(target.Entry.Dir))
-	if work := filepath.Join(root, model.WorkspaceFileName); fileExists(work) && os.Getenv("ENGMOD_WORK") == "" {
+	if out == "" {
+		result.Lines = append(result.Lines, "cannot run the check: "+err.Error())
+		return
+	}
+	result.Lines = append(result.Lines, tail(out, 8)...)
+}
+
+// execCheckCommand builds the command of the repository's own check from
+// its command line (checkCommandLine) in the checkout. Both routes get the
+// same environment: the allowlist, GOWORK by ToolGoWork (which the node
+// wrapper passes on to a go run of its own) and ENGMOD_WORK.
+// TRLC-LINKS: REQ-EMG-068, REQ-EMG-180
+// ENGMODEL-LINKS: FLOW-ENGINE-INTEGRATIONS
+func execCheckCommand(ctx context.Context, dir string, line checkCommand) *exec.Cmd {
+	cmd := exec.CommandContext(ctx, line.name, line.args...)
+	cmd.Dir = dir
+	cmd.Env = append(checkEnvironment(os.Environ()), "GOWORK="+ToolGoWork(dir))
+	if work := filepath.Join(line.root, model.WorkspaceFileName); fileExists(work) && os.Getenv("ENGMOD_WORK") == "" {
 		// Pin the check to the root work file; engines without ENGMOD_WORK
 		// support ignore it and find the same file by parent search.
 		cmd.Env = append(cmd.Env, "ENGMOD_WORK="+work)
 	}
 	return cmd
+}
+
+// checkCommand is the command line of a repository's own check and the
+// workspace root it checks against.
+type checkCommand struct {
+	root string
+	name string
+	args []string
+}
+
+// checkCommandLine is the program and the arguments of the check in dir:
+// node .github/engmod-check.mjs or go run of .github/engmod-check, with
+// the model, code root ., the workspace root and --summary when the check
+// declares it.
+// TRLC-LINKS: REQ-EMG-068, REQ-EMG-180
+func checkCommandLine(dir, root string, check pinnedCheck) checkCommand {
+	name, args := "go", []string{"-C", ".github/engmod-check", "run", ".",
+		"--model", "../../engmod.yml", "--code-root", ".", "--workspace-root", root}
+	if check.node {
+		// The wrapper runs the tool with the project as working directory;
+		// the absolute model path is the one it would add itself.
+		name, args = "node", []string{filepath.Join(".github", checkWrapperFile),
+			"--model", nodeModelPath(dir), "--code-root", ".", "--workspace-root", root}
+	}
+	if check.summary {
+		args = append(args, "--summary")
+	}
+	return checkCommand{root: root, name: name, args: args}
+}
+
+// nodeModelPath is the absolute path of dir/engmod.yml, the --model the node
+// wrapper passes when none is given; dir/engmod.yml when dir has no
+// absolute form.
+// TRLC-LINKS: REQ-EMG-180
+func nodeModelPath(dir string) string {
+	if abs, err := filepath.Abs(dir); err == nil {
+		dir = abs
+	}
+	return filepath.Join(dir, "engmod.yml")
 }
 
 // execCountLines counts the error and warning lines of the check output and
@@ -398,6 +487,8 @@ var checkEnvAllowlist = map[string]bool{
 	"CUE_REGISTRY": true, "CUE_CONFIG_DIR": true, "CUE_CACHE_DIR": true,
 	"XDG_CONFIG_HOME": true, "XDG_CACHE_HOME": true, "XDG_RUNTIME_DIR": true,
 	"DOCKER_CONFIG": true, "CI": true,
+	// The machine cache of the engflow tools the node wrapper runs (a path).
+	"ENGFLOW_TOOLS_HOME": true,
 }
 
 // checkEnvironment filters environ to the allowlist and ENGMOD_*; GOWORK is

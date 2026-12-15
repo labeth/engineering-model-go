@@ -243,8 +243,8 @@ func TestRunChecksReportsOutdatedPinOfExecCheck(t *testing.T) {
 			if c.want && (!result.Failed || !strings.Contains(joined, "fix: bump the pin: go get github.com/labeth/engineering-model-go@v0.12.0")) {
 				t.Fatalf("outdated pin must fail with its fix line: %+v", result)
 			}
-			if !strings.HasPrefix(result.Method, "exec") {
-				t.Fatalf("method %q", result.Method)
+			if result.Method != "exec .github/engmod-check" {
+				t.Fatalf("method %q, want the go run of the Go directory", result.Method)
 			}
 		})
 	}

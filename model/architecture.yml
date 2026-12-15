@@ -158,6 +158,10 @@ architecture:
     kind: platform_service
     layer: code
     name: Go Toolchain
+  - id: REF-ENGFLOW-CHECK-WRAPPER
+    kind: platform_service
+    layer: code
+    name: Engflow Check Wrapper
   - id: REF-THREAT-DRAGON-SCHEMAS
     kind: external_service_endpoint
     layer: runtime
@@ -406,6 +410,11 @@ architecture:
     protocol: cli
     endpoint: go run, go env and go get
     owner: REF-GO-TOOLCHAIN
+  - id: IF-ENGFLOW-CHECK-WRAPPER-CLI
+    name: Engflow check wrapper command line
+    protocol: cli
+    endpoint: node .github/engmod-check.mjs
+    owner: REF-ENGFLOW-CHECK-WRAPPER
   - id: IF-THREAT-DRAGON-SCHEMA
     name: Threat Dragon v2 model schema
     protocol: json-schema
