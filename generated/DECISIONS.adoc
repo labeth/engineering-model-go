@@ -4674,8 +4674,8 @@ The requirements marked approve that were already implemented are reviewed by th
 
 Status:: accepted
 Date:: 2026-11-12
-Accepted by:: @labeth, on 2026-11-13, role owner, independence author
-Acceptance statement:: Accepted by the repository owner.
+Accepted by:: @labeth, on 2026-12-15, role owner, independence author
+Acceptance statement:: The repository owner, 2026-12-15, verbatim: "turn it on for anything not decide role in PR. for the repos including the tools", answering the supervising agent's question (written by the agent): "Do you want AI decides turned on in engflow and the engine, do you accept A, B and C for engine #67, and may I post the decide on engineering-tool #52 at head e3874a52 and merge it?" Recorded by the supervising agent's delegate on the owner's instruction.
 
 === Context
 
@@ -4685,11 +4685,17 @@ tier. The security bundle of ADR-EMG-062 is not declared here because this tier-
 The owner's words cover the tier. Foundation only, the POA&M deferral and its due dates are the implementing agent's
 proposals. The owner accepted this record on 2026-11-13, verbatim: "accept the decisions and update and tell me how to push so we
 can just tag master after." The acceptance covers the whole record, including foundation only and the POA&M deferral.
+Amendment 2026-12-15: the AI decides option of ADR-EMG-301, with the accepted risk RISK-AI-DECIDES, in a change of its
+own. The supervising agent asked (question written by the agent) "Do you want AI decides turned on in engflow and the engine, do you accept A, B and C for engine #67, and may I post the decide on engineering-tool #52 at head e3874a52 and merge it?", and the repository owner
+answered, verbatim: "turn it on for anything not decide role in PR. for the repos including the tools". The acceptance of 2026-11-13 ("Accepted by the repository owner.") is
+replaced by the acceptance of 2026-12-15 (acceptedBy).
 
 === Decision
 
 Tier: operational
 Bundles: foundation
+AI decides: yes
+AI decides risk: RISK-AI-DECIDES
 The repository declares lifecycle tier operational with requirementLinks strict and lintRun mode strict. Evidence that
 cannot be produced yet is recorded as POA&M items with milestone tier:operational (POAM-TIER-OPERATIONAL-*), not hidden.
 

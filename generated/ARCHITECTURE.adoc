@@ -65299,7 +65299,7 @@ This chapter renders the model as OpenSSF Gemara (https://gemara.openssf.org) do
 |10
 |L3
 |Risk Catalog
-|3
+|4
 |L3
 |Policy
 |13
@@ -65311,7 +65311,7 @@ This chapter renders the model as OpenSSF Gemara (https://gemara.openssf.org) do
 |162
 |L7
 |Audit Log
-|16
+|17
 |===
 
 === Controls (L2)
@@ -65424,6 +65424,20 @@ This chapter renders the model as OpenSSF Gemara (https://gemara.openssf.org) do
 |RISK-STALE-ARTIFACTS
 |Stale generated artifacts misrepresent the system
 |Low
+|RISK-AI-DECIDES
+|AI agents take decisions and approve requirements without a person
+|Medium
+|===
+
+=== Risk Acceptance
+
+[cols="1,3,3,2",options="header"]
+|===
+|Risk |Accepted by |Statement |Accepted findings
+|RISK-AI-DECIDES
+|@labeth, on 2026-12-15, role owner, independence author
+|The repository owner, 2026-12-15, verbatim: "turn it on for anything not decide role in PR. for the repos including the tools", answering the supervising agent's question (written by the agent): "Do you want AI decides turned on in engflow and the engine, do you accept A, B and C for engine #67, and may I post the decide on engineering-tool #52 at head e3874a52 and merge it?". The risk text is the engineering-flow template of RISK-AI-DECIDES, which the owner accepted for engineering-flow on 2026-12-11. Recorded by the supervising agent's delegate on the owner's instruction.
+|
 |===
 
 
