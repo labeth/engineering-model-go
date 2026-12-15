@@ -4112,8 +4112,13 @@ decisions:
   - 'Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified.'
 - id: ADR-EMG-332
   title: Resolve CUE modules from no registry unless CUE_REGISTRY names one
-  status: proposed
-  # OWNER-ACCEPTANCE-PENDING
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-15"
+    statement: 'The repository owner, 2026-12-15, verbatim: "accept all your recommendations", answering the supervising agent''s question "Do you accept my recommendations on decisions 1–19?" (written by the agent), asked on the list the owner requested, verbatim: "give me all your recommendations". Item 1 of that list recommended yes (written by the agent): "Record "no public CUE registry by default" as a new decision, ADR-EMG-332, which amends ADR-EMG-020". Recorded by the supervising agent.'
+    role: owner
+    independence: author
   date: 2026-12-15
   context: |-
     CUE resolves a module from its public registry when CUE_REGISTRY is unset, and for every module a CUE_REGISTRY of prefix
@@ -4129,8 +4134,13 @@ decisions:
   - 'No module request leaves the machine unless CUE_REGISTRY names a registry (TS-REGISTRY-MODULE-DISCLOSURE).'
 - id: DEC-HEALTH-REGISTRY-2026-12-15
   title: The health policy also defers the requirement and the control of the no-registry default by one POA&M item until a person reviews them
-  status: proposed
-  # OWNER-ACCEPTANCE-PENDING
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-15"
+    statement: 'The repository owner, 2026-12-15, verbatim: "accept all your recommendations", answering the supervising agent''s question "Do you accept my recommendations on decisions 1–19?" (written by the agent), asked on the list the owner requested, verbatim: "give me all your recommendations". Item 2 recommended yes (written by the agent): "Add REQ-EMG-360 … plus the condition COND-CUE-REGISTRY-NONE. It''s deferred under a new POA&M item and health decision."; item 19 recommended (written by the agent): "Record the check of the no-registry default (VER-NO-PUBLIC-REGISTRY-DEFAULT) as partial, as the model''s own rule says, not pass". Recorded by the supervising agent.'
+    role: owner
+    independence: author
   date: 2026-12-15
   context: |-
     Pull request #67 adds REQ-EMG-360 (status implemented) and records VER-NO-PUBLIC-REGISTRY-DEFAULT as partial, because the
