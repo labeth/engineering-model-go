@@ -523,6 +523,23 @@ assurance:
       ref: REQ-EMG-337
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-338
+  - id: POAM-REGISTRY-DEFAULT-2026-12-15
+    riskRef: RISK-TRACEABILITY-DRIFT
+    milestone: tier:operational
+    dueDate: '2027-01-31'
+    reason: 'REQ-EMG-360 is implemented and tested, but no RED check is recorded for this tree and no person has reviewed it, so it stays implemented; VER-NO-PUBLIC-REGISTRY-DEFAULT is partial until the requirements it verifies (REQ-EMG-047, REQ-EMG-068, REQ-EMG-080, REQ-EMG-360) are verified, so CTRL-NO-PUBLIC-REGISTRY-DEFAULT is Needs Review (ADR-EMG-332, DEC-HEALTH-REGISTRY-2026-12-15).'
+    status: planned
+    responsibleRole: ACT-ARCHITECTURE-AUTHOR
+    artifacts:
+    - path: model/requirements.yml
+      description: 'REQ-EMG-360, the composition.module_fetch_failed remedy for a module with no registry: implemented with linked tests, not yet verified.'
+    - path: model/assurance.yml
+      description: 'CTRL-NO-PUBLIC-REGISTRY-DEFAULT is Needs Review in the Gemara evaluation log (gemara.control_needs_review) while VER-NO-PUBLIC-REGISTRY-DEFAULT is partial.'
+    defers:
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-360
+    - code: gemara.control_needs_review
+      path: authoredArchitecture.controls[8]
   - id: POAM-HUMAN-REVIEW-BOARD-SIMULATORS-2026-12-11
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
@@ -1649,22 +1666,26 @@ assurance:
     threatScenarioRefs:
     - TS-REGISTRY-MODULE-DISCLOSURE
     method: test
-    status: pass
+    status: partial
     owner: ACT-ARCHITECTURE-AUTHOR
     verificationRefs:
+    - REQ-EMG-047
+    - REQ-EMG-068
+    - REQ-EMG-080
+    - REQ-EMG-360
     - CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-TEST-GO--TESTANUNSETCUEREGISTRYRESOLVESTONOREGISTRY
     - CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-TEST-GO--TESTWITHNOPUBLICDEFAULT
     - CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-TEST-GO--TESTAFETCHWITHOUTCUEREGISTRYSAYSHOWTOSETONE
     - CODE-INTERNAL-ENGWS-REGISTRY-TEST-GO--TESTPUBLICATIONCHECKUSESNOPUBLICDEFAULT
     - CODE-INTERNAL-ENGWS-STAGE-TEST-GO--TESTSTAGEENVNAMESNOPUBLICDEFAULTREGISTRY
     findings:
+    - Partial because REQ-EMG-047, REQ-EMG-068, REQ-EMG-080 and REQ-EMG-360 are not verified, since no RED check is recorded
+      for this tree (POAM-REGISTRY-DEFAULT-2026-12-15).
     - An unset, blank or prefix-only CUE_REGISTRY resolves a module to no registry instead of CUE's public one; a fetch
       then fails with composition.module_fetch_failed, with the CUE_REGISTRY hint when CUE_REGISTRY is unset; the engws publication check with
       a prefix-only CUE_REGISTRY reports the version as unknown without contacting a registry; a registry the user named
       is used as given; the routes stage --serve prints end in none unless the user named a default. A file or inline
-      registry configuration is used as written, so one without a defaultRegistry still gets CUE's public default. The
-      requirements these tests verify (REQ-EMG-047, REQ-EMG-068, REQ-EMG-080) are still deferred in
-      POAM-TIER-OPERATIONAL-14 until a RED check is recorded for this tree.
+      registry configuration is used as written, so one without a defaultRegistry still gets CUE's public default.
   - id: VER-CHILD-USER-NONDISCLOSURE
     controlRef: CTRL-CHILD-USER-NONDISCLOSURE
     threatScenarioRefs:

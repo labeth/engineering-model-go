@@ -94,7 +94,7 @@ func TestWithNoPublicDefault(t *testing.T) {
 // no registry is set and how to name one. That no registry is contacted is
 // TestAnUnsetCUERegistryResolvesToNoRegistry.
 // Mutation: dropping the hint, or adding it when CUE_REGISTRY is set, fails this test.
-// TRLC-LINKS: REQ-EMG-047
+// TRLC-LINKS: REQ-EMG-047, REQ-EMG-360
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, REF-CUE-OCI-MODULE-REGISTRY
 func TestAFetchWithoutCUERegistrySaysHowToSetOne(t *testing.T) {
 	unsetCUERegistry(t)
@@ -123,7 +123,7 @@ func TestAFetchWithoutCUERegistrySaysHowToSetOne(t *testing.T) {
 // The hint is added only to a failure that found no registry for the module,
 // and only while CUE_REGISTRY is not set.
 // Mutation: adding the hint to every failure fails this test.
-// TRLC-LINKS: REQ-EMG-047
+// TRLC-LINKS: REQ-EMG-360
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION
 func TestTheFetchHintIsOnlyForAMissingRegistry(t *testing.T) {
 	unsetCUERegistry(t)

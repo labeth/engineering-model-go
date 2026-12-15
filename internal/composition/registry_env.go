@@ -94,7 +94,7 @@ func NewModuleResolver() (*modconfig.Resolver, error) {
 // when CUE_REGISTRY is not set; another failure (a cache folder, lock or
 // unpack error) gets none. modregistry reports a module that resolves to no
 // registry as ErrNotFound (it maps ErrRegistryNotFound to it).
-// TRLC-LINKS: REQ-EMG-047
+// TRLC-LINKS: REQ-EMG-360
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION
 func fetchHint(err error) string {
 	if cueRegistrySet() || !errors.Is(err, modregistry.ErrNotFound) {

@@ -551,6 +551,7 @@ decisions:
   - Published artifacts remain valid CUE modules and can use existing OCI registry authentication and mirroring.
   - The resolver must reject ambiguous source declarations, invalid versions, path escapes, and replacement module identity
     mismatches.
+  - Amended by ADR-EMG-332 (v0.20.0); the resolver uses no public registry by default.
 - id: ADR-EMG-021
   title: Derive file references from repository paths instead of authored source artifacts
   status: accepted
@@ -4109,3 +4110,40 @@ decisions:
   consequences:
   - 'Until the owner accepts it, enghealth check against a base without the item reports health.policy_weakened.'
   - 'Each requirement leaves the item when a person has reviewed it and engws status-suggest records verified.'
+- id: ADR-EMG-332
+  title: Resolve CUE modules from no registry unless CUE_REGISTRY names one
+  status: proposed
+  # OWNER-ACCEPTANCE-PENDING
+  date: 2026-12-15
+  context: |-
+    CUE resolves a module from its public registry when CUE_REGISTRY is unset, and for every module a CUE_REGISTRY of prefix
+    routes does not name. For a private model this sends the module paths and versions of the model to a registry nobody
+    named, and reads back whatever it serves. ADR-EMG-020 said only that the resolver uses CUE_REGISTRY.
+  decision: |-
+    Amends ADR-EMG-020: the engine resolves an unset or blank CUE_REGISTRY as none and appends none as the default registry
+    to a CUE_REGISTRY of prefix routes only, in composition, the engws publication check and the routes of engws stage --serve. A file: or
+    inline: configuration is used as written (stage --serve refuses one). A fetch that finds no registry is
+    composition.module_fetch_failed with a hint how to set CUE_REGISTRY.
+  consequences:
+  - 'A model that used the public registry implicitly sets CUE_REGISTRY=registry.cue.works (CHANGELOG 0.20.0).'
+  - 'No module request leaves the machine unless CUE_REGISTRY names a registry (TS-REGISTRY-MODULE-DISCLOSURE).'
+- id: DEC-HEALTH-REGISTRY-2026-12-15
+  title: The health policy also defers the requirement and the control of the no-registry default by one POA&M item until a person reviews them
+  status: proposed
+  # OWNER-ACCEPTANCE-PENDING
+  date: 2026-12-15
+  context: |-
+    Pull request #67 adds REQ-EMG-360 (status implemented) and records VER-NO-PUBLIC-REGISTRY-DEFAULT as partial, because the
+    requirements it verifies are not verified. That reports lifecycle.requirement_unverified for REQ-EMG-360 and
+    gemara.control_needs_review for CTRL-NO-PUBLIC-REGISTRY-DEFAULT, and deferring them grows the deferred set against master,
+    which needs a health.policyDecision. health.policyDecision takes one decision and names
+    DEC-HEALTH-EA-BOARD-SIMULATORS-2026-12-14 on master. Written by the supervising agent.
+  decision: |-
+    health.policyDecision names this decision. It keeps the three items DEC-HEALTH-EA-BOARD-SIMULATORS-2026-12-14 records
+    (POAM-HUMAN-REVIEW-EA-2026-12-09, POAM-HUMAN-REVIEW-EA-FIELDS-2026-12-10 and
+    POAM-HUMAN-REVIEW-BOARD-SIMULATORS-2026-12-11), which are already on master, and against master adds only
+    POAM-REGISTRY-DEFAULT-2026-12-15, due 2027-01-31, which defers lifecycle.requirement_unverified for REQ-EMG-360 and
+    gemara.control_needs_review for CTRL-NO-PUBLIC-REGISTRY-DEFAULT. Nothing else is deferred.
+  consequences:
+  - 'DEC-HEALTH-EA-BOARD-SIMULATORS-2026-12-14 stays accepted as it is; this decision only adds the one item to the one value health.policyDecision takes.'
+  - 'REQ-EMG-360 leaves the item when a person has reviewed it and engws status-suggest records verified; the control leaves it when VER-NO-PUBLIC-REGISTRY-DEFAULT is recorded pass.'
