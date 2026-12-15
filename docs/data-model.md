@@ -406,11 +406,11 @@ A typed relationship between two model elements. The base types are contains, de
 | Control verification | `assurance: assurance.controlVerifications[]` | CV-… | `controlRef` → Control (checked)<br>`threatScenarioRefs` → Threat scenario (checked)<br>`riskRefs` → Risk (checked)<br>`verificationRefs` → Requirement, Test (checked)<br>`owner` → Actor (checked) |
 | Control | `assurance: assurance.controls[]` | CTRL-… | - |
 | POA&M item | `assurance: assurance.poamItems[]` | POAM-… | `riskRef` → Risk (checked)<br>`defers.ref` → any model element (checked)<br>`responsibleRole` → Actor (checked) |
-| Risk | `assurance: assurance.risks[]` | RISK-… | `appliesTo` → any model element (checked)<br>`relatedControls` → Control (checked)<br>`attackVectors` → Attack vector (checked)<br>`threatScenarios` → Threat scenario (checked)<br>`dependencies` → Dependency (checked)<br>`owner` → Actor (checked)<br>`acceptedBy.decisionRef` → Decision (checked) |
+| Risk | `assurance: assurance.risks[]` | RISK-… | `appliesTo` → any model element (checked)<br>`relatedControls` → Control (checked)<br>`attackVectors` → Attack vector (checked)<br>`threatScenarios` → Threat scenario (checked)<br>`dependencies` → Dependency (checked)<br>`owner` → Actor (checked)<br>`acceptedBy.decisionRef` → Decision (checked)<br>`acceptedBy.actor` → Actor (checked) |
 | Threat assumption | `assurance: assurance.threatAssumptions[]` | ASM-… | `appliesTo` → any model element (checked)<br>`owner` → Actor (checked) |
 | Threat mitigation | `assurance: assurance.threatMitigations[]` | MIT-… | `threatScenarioRef` → Threat scenario (checked)<br>`controlRef` → Control (checked)<br>`verificationRefs` → Control verification (checked)<br>`owner` → Actor (checked) |
 | Threat out of scope | `assurance: assurance.threatOutOfScope[]` | OOS-… | `appliesTo` → any model element (checked)<br>`owner` → Actor (checked) |
-| Threat scenario | `assurance: assurance.threatScenarios[]` | TS-… | `attackVectorRef` → Attack vector (checked)<br>`entryPoint` → Interface, any model element (not checked)<br>`appliesTo` → Functional unit, any model element (checked)<br>`flowRefs` → Flow (checked)<br>`riskRef` → Risk (checked)<br>`relatedControls` → Control (checked)<br>`assumptionRefs` → Threat assumption (checked)<br>`outOfScopeRefs` → Threat out of scope (checked)<br>`mitigationRefs` → Threat mitigation (checked)<br>`verificationRefs` → Control verification (checked)<br>`owner` → Actor (checked)<br>`acceptedBy.decisionRef` → Decision (checked) |
+| Threat scenario | `assurance: assurance.threatScenarios[]` | TS-… | `attackVectorRef` → Attack vector (checked)<br>`entryPoint` → Interface, any model element (not checked)<br>`appliesTo` → Functional unit, any model element (checked)<br>`flowRefs` → Flow (checked)<br>`riskRef` → Risk (checked)<br>`relatedControls` → Control (checked)<br>`assumptionRefs` → Threat assumption (checked)<br>`outOfScopeRefs` → Threat out of scope (checked)<br>`mitigationRefs` → Threat mitigation (checked)<br>`verificationRefs` → Control verification (checked)<br>`owner` → Actor (checked)<br>`acceptedBy.decisionRef` → Decision (checked)<br>`acceptedBy.actor` → Actor (checked) |
 | Trust boundary | `assurance: assurance.trustBoundaries[]` | TB-… | `parentRef` → Trust boundary (checked)<br>`members` → Functional unit, any model element (checked) |
 
 ### Control verification
@@ -456,7 +456,7 @@ An OSCAL profile and its catalog, the selected baseline (href and catalogHref).
 
 | Kind | Where | ID prefix | References |
 |---|---|---|---|
-| Decision | `decisions: decisions[]` | ADR-…, DEC-… | `acceptedBy.decisionRef` → Decision (checked)<br>`authority.level` → Decision level (checked)<br>`authority.decider` → Role, Org unit, Team, Actor, Stakeholder (checked)<br>`supersededBy` → Decision (checked)<br>`supersedes` → Decision (not checked) |
+| Decision | `decisions: decisions[]` | ADR-…, DEC-… | `acceptedBy.decisionRef` → Decision (checked)<br>`acceptedBy.actor` → Actor (checked)<br>`authority.level` → Decision level (checked)<br>`authority.decider` → Role, Org unit, Team, Actor, Stakeholder (checked)<br>`supersededBy` → Decision (checked)<br>`supersedes` → Decision (not checked) |
 | Code coverage exemption | `engmod.yml: codeCoverage.exempt[]` | - | `decision` → Decision (checked)<br>`id` → any model element (checked) |
 | Code health policy | `engmod.yml: health` | - | `policyDecision` → Decision (checked)<br>`baseline.decision` → Decision (checked) |
 | Health waiver | `engmod.yml: health.waivers[]` | - | `decision` → Decision (checked) |

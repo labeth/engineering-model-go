@@ -524,6 +524,7 @@ publications:
   - REQ-EMG-357
   - REQ-EMG-358
   - REQ-EMG-359
+  - REQ-EMG-360
   views:
   - VIEW-ARCHITECTURE-INTENT
   - VIEW-TRACEABILITY
@@ -558,7 +559,7 @@ lifecycle:
   tierDecision: DEC-TIER-OPERATIONAL
 requirementLinks: strict
 health:
-  policyDecision: DEC-HEALTH-EA-BOARD-SIMULATORS-2026-12-14
+  policyDecision: DEC-HEALTH-REGISTRY-2026-12-15
   exclude:
   - generated/**
   - internal/model/sysml_metamodel_generated.go

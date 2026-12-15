@@ -26,6 +26,11 @@ assurance:
     description: Content of another model in the composition (a dependency's published contract, a sibling checkout's
       requirement links, a workspace file, git refs) that the tools read, compare, render or act on across the boundary
       between a child model and the systems that use it.
+  - id: AV-REGISTRY-MODULE-REQUEST
+    name: Registry Module Request
+    description: A module request of composition or engws that goes to a CUE registry the user did not name (CUE's
+      public registry when CUE_REGISTRY is unset or routes only some module prefixes), disclosing the private module
+      paths and versions of the model to that registry.
   controls:
   - id: CTRL-MCP-PATH-BOUNDARY
     name: MCP Path Boundary Enforcement
@@ -65,6 +70,13 @@ assurance:
     description: Require a complete, resolving acceptedBy record (existing actor, calendar date, accepted decision) for every
       accepted risk and threat scenario, warn when the actor is not the risk owner, and list only such risks as accepted in
       the Gemara policy. Human review of the diff that adds the record remains the control that the owner gave it.
+  - id: CTRL-NO-PUBLIC-REGISTRY-DEFAULT
+    name: No Public Registry by Default
+    category: confidentiality
+    description: Resolve CUE modules with none as the default registry when CUE_REGISTRY is unset, blank or names prefix
+      routes only, in composition, the engws publication check and the routes engws stage --serve prints, so a module
+      request goes only to a registry the user named. A file or inline registry configuration is used as written; one
+      without a defaultRegistry gets CUE's public default, so it names defaultRegistry itself (none for no registry).
   - id: CTRL-CHILD-USER-NONDISCLOSURE
     name: Child User Non-Disclosure
     category: confidentiality
@@ -178,13 +190,13 @@ assurance:
     residualRisk: medium
     rationale: >-
       Likelihood and impact are proposed by the agent against DEC-RISK-METHOD
-      and checked by the owner. Medium likelihood: an agent decides in normal
+      and shown to the owner as a summary. Medium likelihood: an agent decides in normal
       use while the option is on. Medium impact: a decision is reversible and
       is reviewed before merge, but several changes can build on it.
     acceptedBy:
-      actor: "@labeth"
+      actor: ACT-ARCHITECTURE-AUTHOR
       date: "2026-12-15"
-      statement: 'The repository owner, 2026-12-15, verbatim: "yes accept the risk for all, decide #89 and release", answering the supervising agent''s question (written by the agent): "Do you accept RISK-AI-DECIDES (an AI agent accepts decisions and approves requirements without asking you; likelihood, impact and residual risk all medium) for [this repository and four sibling repositories]?", followed by a question on posting a decision and a release in a sibling repository and one on accepting a decision there. The agent had described the risk: an AI agent accepts design decisions and approves requirements without asking the owner, so a wrong choice can reach the default branch with only AI review; never covered: risks, tier, information-class and consent decisions, the /rapid decide and merges; every AI record is listed as acceptance.ai_decided for audit. With these words the owner accepted this repository''s RISK-AI-DECIDES, which the agent summarized as above, with its likelihood, impact and residual risk medium. This replaces the acceptance recorded earlier on 2026-12-15, which quoted the owner''s instruction to turn the option on ("turn it on for anything not decide role in PR. for the repos including the tools") and did not name the risk. Recorded by the supervising agent''s delegate on the owner''s instruction.'
+      statement: 'Accepted by @labeth, the repository owner, who holds ACT-ARCHITECTURE-AUTHOR, the owner of this risk. The repository owner, 2026-12-15, verbatim: "yes accept the risk for all, decide #89 and release", answering the supervising agent''s question (written by the agent): "Do you accept RISK-AI-DECIDES (an AI agent accepts decisions and approves requirements without asking you; likelihood, impact and residual risk all medium) for [this repository and four sibling repositories]?", followed by a question on posting a decision and a release in a sibling repository and one on accepting a decision there. The agent had described the risk: an AI agent accepts design decisions and approves requirements without asking the owner, so a wrong choice can reach the default branch with only AI review; never covered: risks, tier, information-class and consent decisions, the /rapid decide and merges; every AI record is listed as acceptance.ai_decided for audit. With these words the owner accepted this repository''s RISK-AI-DECIDES, which the agent summarized as above, with its likelihood, impact and residual risk medium. This replaces the acceptance recorded earlier on 2026-12-15, which quoted the owner''s instruction to turn the option on ("turn it on for anything not decide role in PR. for the repos including the tools") and did not name the risk. Recorded by the supervising agent''s delegate on the owner''s instruction.'
       role: owner
       independence: author
   poamItems:
@@ -547,6 +559,23 @@ assurance:
       ref: REQ-EMG-337
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-338
+  - id: POAM-REGISTRY-DEFAULT-2026-12-15
+    riskRef: RISK-TRACEABILITY-DRIFT
+    milestone: tier:operational
+    dueDate: '2027-01-31'
+    reason: 'REQ-EMG-360 is implemented and tested, but no RED check is recorded for this tree and no person has reviewed it, so it stays implemented; VER-NO-PUBLIC-REGISTRY-DEFAULT is partial until the requirements it verifies (REQ-EMG-047, REQ-EMG-068, REQ-EMG-080, REQ-EMG-360) are verified, so CTRL-NO-PUBLIC-REGISTRY-DEFAULT is Needs Review (ADR-EMG-332, DEC-HEALTH-REGISTRY-2026-12-15).'
+    status: planned
+    responsibleRole: ACT-ARCHITECTURE-AUTHOR
+    artifacts:
+    - path: model/requirements.yml
+      description: 'REQ-EMG-360, the composition.module_fetch_failed remedy for a module with no registry: implemented with linked tests, not yet verified.'
+    - path: model/assurance.yml
+      description: 'CTRL-NO-PUBLIC-REGISTRY-DEFAULT is Needs Review in the Gemara evaluation log (gemara.control_needs_review) while VER-NO-PUBLIC-REGISTRY-DEFAULT is partial. authoredArchitecture.controls[8] is CTRL-NO-PUBLIC-REGISTRY-DEFAULT; review the path when the controls are reordered.'
+    defers:
+    - code: lifecycle.requirement_unverified
+      ref: REQ-EMG-360
+    - code: gemara.control_needs_review
+      path: authoredArchitecture.controls[8]
   - id: POAM-HUMAN-REVIEW-BOARD-SIMULATORS-2026-12-11
     riskRef: RISK-TRACEABILITY-DRIFT
     milestone: tier:operational
@@ -1416,6 +1445,29 @@ assurance:
     - CTRL-CHILD-USER-NONDISCLOSURE
     verificationRefs:
     - VER-CHILD-USER-NONDISCLOSURE
+  - id: TS-REGISTRY-MODULE-DISCLOSURE
+    title: Module requests reach a registry nobody named
+    summary: A composition, a lock check or an engws publication check with CUE_REGISTRY unset, or with routes for some
+      module prefixes only, asks CUE's public registry for the private module paths and versions of the model.
+    category: confidentiality
+    stride: information_disclosure
+    attackVectorRef: AV-REGISTRY-MODULE-REQUEST
+    appliesTo:
+    - FU-SYSTEM-COMPOSITION
+    - FU-CLI-ORCHESTRATION
+    flowRefs:
+    - FLOW-ENGINE-INTEGRATIONS
+    - FLOW-DEPENDENCY-BUMP
+    - FLOW-GO-COMPOSE-AND-LINK
+    likelihood: medium
+    impact: medium
+    severity: medium
+    status: mitigating
+    owner: ACT-ARCHITECTURE-AUTHOR
+    relatedControls:
+    - CTRL-NO-PUBLIC-REGISTRY-DEFAULT
+    verificationRefs:
+    - VER-NO-PUBLIC-REGISTRY-DEFAULT
   - id: TS-HIDDEN-CHILD-CHANGE
     title: A child change escapes the link review
     summary: A child release changes what a linked capability or a realizing requirement obliges in a field the bump
@@ -1539,6 +1591,14 @@ assurance:
     owner: ACT-ARCHITECTURE-AUTHOR
     verificationRefs:
     - VER-CHILD-USER-NONDISCLOSURE
+  - id: TM-NO-PUBLIC-REGISTRY-DEFAULT
+    threatScenarioRef: TS-REGISTRY-MODULE-DISCLOSURE
+    controlRef: CTRL-NO-PUBLIC-REGISTRY-DEFAULT
+    status: implemented
+    effectiveness: medium
+    owner: ACT-ARCHITECTURE-AUTHOR
+    verificationRefs:
+    - VER-NO-PUBLIC-REGISTRY-DEFAULT
   - id: TM-FINGERPRINT-COVERAGE
     threatScenarioRef: TS-HIDDEN-CHILD-CHANGE
     controlRef: CTRL-FINGERPRINT-COVERAGE
@@ -1637,6 +1697,33 @@ assurance:
     findings:
     - Partial because REQ-EMG-085 is not verified, since no RED check is recorded for this tree. Missing, unresolvable and non-owner acceptance records are reported, and the Gemara policy and its consistency check
       accept only resolving records. The tests cannot show that the owner gave the acceptance; review of the diff does.
+  - id: VER-NO-PUBLIC-REGISTRY-DEFAULT
+    controlRef: CTRL-NO-PUBLIC-REGISTRY-DEFAULT
+    threatScenarioRefs:
+    - TS-REGISTRY-MODULE-DISCLOSURE
+    method: test
+    status: partial
+    owner: ACT-ARCHITECTURE-AUTHOR
+    verificationRefs:
+    - REQ-EMG-047
+    - REQ-EMG-068
+    - REQ-EMG-080
+    - REQ-EMG-360
+    - CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-TEST-GO--TESTANUNSETCUEREGISTRYRESOLVESTONOREGISTRY
+    - CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-TEST-GO--TESTWITHNOPUBLICDEFAULT
+    - CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-TEST-GO--TESTAFETCHWITHOUTCUEREGISTRYSAYSHOWTOSETONE
+    - CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-TEST-GO--TESTTHEFETCHHINTISONLYFORAMISSINGREGISTRY
+    - CODE-INTERNAL-ENGWS-REGISTRY-TEST-GO--TESTPUBLICATIONCHECKUSESNOPUBLICDEFAULT
+    - CODE-INTERNAL-ENGWS-STAGE-TEST-GO--TESTSTAGEENVNAMESNOPUBLICDEFAULTREGISTRY
+    findings:
+    - Partial because REQ-EMG-047, REQ-EMG-068, REQ-EMG-080 and REQ-EMG-360 are not verified, since no RED check is recorded
+      for this tree (POAM-TIER-OPERATIONAL-14 defers the first three, POAM-REGISTRY-DEFAULT-2026-12-15 REQ-EMG-360 and the
+      control).
+    - An unset, blank or prefix-only CUE_REGISTRY resolves a module to no registry instead of CUE's public one; a fetch
+      then fails with composition.module_fetch_failed, with the CUE_REGISTRY hint when CUE_REGISTRY is unset; the engws publication check with
+      a prefix-only CUE_REGISTRY reports the version as unknown without contacting a registry; a registry the user named
+      is used as given; the routes stage --serve prints end in none unless the user named a default. A file or inline
+      registry configuration is used as written, so one without a defaultRegistry still gets CUE's public default.
   - id: VER-CHILD-USER-NONDISCLOSURE
     controlRef: CTRL-CHILD-USER-NONDISCLOSURE
     threatScenarioRefs:

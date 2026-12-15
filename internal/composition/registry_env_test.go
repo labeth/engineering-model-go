@@ -94,7 +94,7 @@ func TestWithNoPublicDefault(t *testing.T) {
 // no registry is set and how to name one. That no registry is contacted is
 // TestAnUnsetCUERegistryResolvesToNoRegistry.
 // Mutation: dropping the hint, or adding it when CUE_REGISTRY is set, fails this test.
-// TRLC-LINKS: REQ-EMG-047
+// TRLC-LINKS: REQ-EMG-047, REQ-EMG-360
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, REF-CUE-OCI-MODULE-REGISTRY
 func TestAFetchWithoutCUERegistrySaysHowToSetOne(t *testing.T) {
 	unsetCUERegistry(t)
@@ -106,6 +106,9 @@ func TestAFetchWithoutCUERegistrySaysHowToSetOne(t *testing.T) {
 	d := firstDiag(res.Diagnostics, "composition.module_fetch_failed")
 	if d == nil {
 		t.Fatalf("no fetch failure without a registry: %v", res.Diagnostics)
+	}
+	if !strings.Contains(d.Message, `dependency "shared"`) {
+		t.Errorf("the failure does not name the dependency: %s", d.Message)
 	}
 	if !strings.Contains(d.Message, "CUE_REGISTRY is not set, so the engine uses no registry") || !strings.Contains(d.Message, "registry.cue.works") {
 		t.Errorf("the failure does not say how to set a registry: %s", d.Message)
@@ -121,9 +124,10 @@ func TestAFetchWithoutCUERegistrySaysHowToSetOne(t *testing.T) {
 }
 
 // The hint is added only to a failure that found no registry for the module,
-// and only while CUE_REGISTRY is not set.
-// Mutation: adding the hint to every failure fails this test.
-// TRLC-LINKS: REQ-EMG-047
+// and only while CUE_REGISTRY is not set or blank.
+// Mutation: adding the hint to every failure, or not trimming a blank
+// CUE_REGISTRY, fails this test.
+// TRLC-LINKS: REQ-EMG-360
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION
 func TestTheFetchHintIsOnlyForAMissingRegistry(t *testing.T) {
 	unsetCUERegistry(t)
@@ -132,5 +136,9 @@ func TestTheFetchHintIsOnlyForAMissingRegistry(t *testing.T) {
 	}
 	if got := fetchHint(errors.New("mkdir .engmod/modules: permission denied")); got != "" {
 		t.Errorf("a local failure gets the hint: %q", got)
+	}
+	t.Setenv("CUE_REGISTRY", "  ")
+	if fetchHint(fmt.Errorf("fetch: %w", modregistry.ErrNotFound)) == "" {
+		t.Error("no hint for a blank CUE_REGISTRY")
 	}
 }

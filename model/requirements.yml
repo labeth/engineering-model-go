@@ -471,12 +471,15 @@ requirements:
   - id: REQ-EMG-047
     status: implemented
     text: Where system composition is enabled, when generation run is requested, the engineering model go shall resolve each exact CUE module version from the OCI registry configured by CUE_REGISTRY.
-    notes: 'Dependencies are declared only in engmod.yml with an alias, major-qualified module path, exact semantic version, and selected publications. The resolved module contains engmod.yml, its domain documents, and cue.mod/module.cue. An unset or blank CUE_REGISTRY resolves as none, and a CUE_REGISTRY of prefix routes only gets none as its default registry, so the engine does not fall back to CUE''s public default registry (registry.cue.works) for a module no route names; a file: or inline: CUE_REGISTRY configuration is used as written, and CUE gives one without a defaultRegistry its public registry as the default, so it names its defaultRegistry itself (none for no registry). With no registry for a module, a dependency that must be fetched (not replaced by a workspace checkout and not reused from the module cache) fails with composition.module_fetch_failed; with CUE_REGISTRY unset or blank its message says that CUE_REGISTRY is not set and how to set it, and a person opts in by setting CUE_REGISTRY. The engws publication check resolves with the same default (REQ-EMG-068).'
+    notes: 'Dependencies are declared only in engmod.yml with an alias, major-qualified module path, exact semantic version, and selected publications. The resolved module contains engmod.yml, its domain documents, and cue.mod/module.cue. An unset or blank CUE_REGISTRY resolves as none, and a CUE_REGISTRY of prefix routes only gets none as its default registry, so the engine does not fall back to CUE''s public default registry (registry.cue.works) for a module no route names; a file: or inline: CUE_REGISTRY configuration is used as written, and CUE gives one without a defaultRegistry its public registry as the default, so it names its defaultRegistry itself (none for no registry). The engws publication check resolves with the same default (REQ-EMG-068). A model check composes too: engws check runs GenerateAsciiDoc and GenerateCompositionFromFile (internal/engws/check.go), so the requirement also applies to EVT-MODEL-CHECK-REQUESTED.'
     appliesTo:
       - FU-SYSTEM-COMPOSITION
       - FU-MODEL-LOADER
       - EVT-GENERATION-RUN-REQUESTED
       - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+      - FLOW-ENGINE-INTEGRATIONS
     realizes: [CAP-EMG-SYSTEM-COMPOSITION]
   - id: REQ-EMG-048
     status: implemented
@@ -3711,3 +3714,19 @@ requirements:
       - EVT-MODEL-CHECK-REQUESTED
       - FLOW-MODEL-CHECK
     realizes: [CAP-EMG-MODEL-VALIDATION]
+  - id: REQ-EMG-360
+    status: implemented
+    text: 'If cue registry is unset, then the engineering model go shall report each dependency that must be fetched as composition.module_fetch_failed with the CUE_REGISTRY remedy.'
+    notes: 'ADR-EMG-332. With no registry for a module, a dependency that must be fetched (not replaced by a workspace checkout and not reused from the module cache) fails with composition.module_fetch_failed; with CUE_REGISTRY unset or blank its message says that CUE_REGISTRY is not set and how to set it, and a person opts in by setting CUE_REGISTRY. No machine: a stateless outcome of one fetch, with no mode or state; verified by TestAFetchWithoutCUERegistrySaysHowToSetOne and TestTheFetchHintIsOnlyForAMissingRegistry.
+
+      AI approved: claude-opus-5-5 2026-12-15 (ADR-EMG-301): the text as corrected after the review of pull request 67 (item A of ADR-EMG-332).'
+    verificationMethods: [test]
+    verificationCriteria: 'When a dependency must be fetched and CUE_REGISTRY is unset or blank, then composition.module_fetch_failed names the dependency and says CUE_REGISTRY is not set and how to set it; when CUE_REGISTRY is set, also with prefix routes that name no registry for the module, or the failure is not a missing registry, then the message has no such hint.'
+    appliesTo:
+      - FU-SYSTEM-COMPOSITION
+      - EVT-GENERATION-RUN-REQUESTED
+      - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+      - FLOW-ENGINE-INTEGRATIONS
+    realizes: [CAP-EMG-SYSTEM-COMPOSITION]

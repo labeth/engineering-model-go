@@ -65,7 +65,7 @@ func IsRegistryConfig(v string) bool {
 // HasDefaultRoute reports whether a CUE_REGISTRY route list names a default
 // registry: a part without a module prefix.
 // TRLC-LINKS: REQ-EMG-047, REQ-EMG-080
-// ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, REF-CUE-OCI-MODULE-REGISTRY
+// ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, REF-CUE-OCI-MODULE-REGISTRY, IF-GO-PKG-COMPOSITION
 func HasDefaultRoute(routes []string) bool {
 	for _, part := range routes {
 		if part = strings.TrimSpace(part); part != "" && !strings.Contains(part, "=") {
@@ -85,7 +85,7 @@ func cueRegistrySet() bool {
 // NewModuleResolver is the CUE module resolver of CUERegistry, with CUE's
 // own logins and credential helpers.
 // TRLC-LINKS: REQ-EMG-047, REQ-EMG-068
-// ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, REF-CUE-OCI-MODULE-REGISTRY
+// ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, REF-CUE-OCI-MODULE-REGISTRY, IF-GO-PKG-COMPOSITION
 func NewModuleResolver() (*modconfig.Resolver, error) {
 	return modconfig.NewResolver(&modconfig.Config{CUERegistry: CUERegistry()})
 }
@@ -94,7 +94,7 @@ func NewModuleResolver() (*modconfig.Resolver, error) {
 // when CUE_REGISTRY is not set; another failure (a cache folder, lock or
 // unpack error) gets none. modregistry reports a module that resolves to no
 // registry as ErrNotFound (it maps ErrRegistryNotFound to it).
-// TRLC-LINKS: REQ-EMG-047
+// TRLC-LINKS: REQ-EMG-360
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION
 func fetchHint(err error) string {
 	if cueRegistrySet() || !errors.Is(err, modregistry.ErrNotFound) {

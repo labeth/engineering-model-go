@@ -806,6 +806,12 @@ package 'engineering-model-go' {
     attribute 'ADR-EMG-331';
 
     @EngineeringElement {
+        sourceId = "ADR-EMG-332";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-332';
+
+    @EngineeringElement {
         sourceId = "AV-COMPOSED-MODEL-CONTENT";
         conceptKind = "engineering_extension";
     }
@@ -828,6 +834,12 @@ package 'engineering-model-go' {
         conceptKind = "engineering_extension";
     }
     attribute 'AV-PATH-TRAVERSAL-IN-MCP';
+
+    @EngineeringElement {
+        sourceId = "AV-REGISTRY-MODULE-REQUEST";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'AV-REGISTRY-MODULE-REQUEST';
 
     @EngineeringElement {
         sourceId = "AV-SCHEMA-SUPPLY-CHAIN-TAMPER";
@@ -2082,6 +2094,12 @@ package 'engineering-model-go' {
     attribute 'COND-CODE-TRACE-LINK-DANGLING';
 
     @EngineeringElement {
+        sourceId = "COND-CUE-REGISTRY-NONE";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'COND-CUE-REGISTRY-NONE';
+
+    @EngineeringElement {
         sourceId = "COND-EXTERNAL-SCHEMA-AVAILABLE";
         conceptKind = "engineering_extension";
     }
@@ -2218,6 +2236,12 @@ package 'engineering-model-go' {
         conceptKind = "engineering_extension";
     }
     attribute 'CTRL-MCP-PATH-BOUNDARY';
+
+    @EngineeringElement {
+        sourceId = "CTRL-NO-PUBLIC-REGISTRY-DEFAULT";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'CTRL-NO-PUBLIC-REGISTRY-DEFAULT';
 
     @EngineeringElement {
         sourceId = "CTRL-REPO-LOCAL-WRITES";
@@ -2578,6 +2602,12 @@ package 'engineering-model-go' {
         conceptKind = "engineering_extension";
     }
     attribute 'DEC-HEALTH-HUMAN-REVIEW-2026-12-08';
+
+    @EngineeringElement {
+        sourceId = "DEC-HEALTH-REGISTRY-2026-12-15";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'DEC-HEALTH-REGISTRY-2026-12-15';
 
     @EngineeringElement {
         sourceId = "DEC-HEALTH-STRATEGY-2026-12-08";
@@ -2968,28 +2998,34 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-0469A949AB69E63C";
+        sourceId = "EVIDENCE-03F58A029D781E42";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-0469A949AB69E63C';
+    attribute 'EVIDENCE-03F58A029D781E42';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-05878CBCA734926F";
+        sourceId = "EVIDENCE-04B8DB0AAB07CECF";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-05878CBCA734926F';
+    attribute 'EVIDENCE-04B8DB0AAB07CECF';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-0652B8DCFBD92CF2";
+        sourceId = "EVIDENCE-06698BF5EDB8C5FC";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-0652B8DCFBD92CF2';
+    attribute 'EVIDENCE-06698BF5EDB8C5FC';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-0BC2F5B70279E082";
+        sourceId = "EVIDENCE-07E41820BDD49C71";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-0BC2F5B70279E082';
+    attribute 'EVIDENCE-07E41820BDD49C71';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-0C716E785B353071";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-0C716E785B353071';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-139EC30ED19D5D0E";
@@ -3004,16 +3040,10 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-17D343CA44AF427E';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-1A1BCB39162F29C9";
+        sourceId = "EVIDENCE-1917E738757A785A";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-1A1BCB39162F29C9';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-1F759AEA9CF11C3A";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-1F759AEA9CF11C3A';
+    attribute 'EVIDENCE-1917E738757A785A';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-284E0CF1ECA34386";
@@ -3022,28 +3052,34 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-284E0CF1ECA34386';
 
     @EngineeringElement {
+        sourceId = "EVIDENCE-2B3244426BADB307";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-2B3244426BADB307';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-2FEB9A663BE8BB40";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-2FEB9A663BE8BB40';
+
+    @EngineeringElement {
         sourceId = "EVIDENCE-35E14AFEA404A519";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-35E14AFEA404A519';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-45D5DF09A3ACDE2D";
+        sourceId = "EVIDENCE-3A6E63912254FAD0";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-45D5DF09A3ACDE2D';
+    attribute 'EVIDENCE-3A6E63912254FAD0';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-4BC0CA65096A43BE";
+        sourceId = "EVIDENCE-4D99E9EDAD5BA44A";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-4BC0CA65096A43BE';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-5028319CEC325229";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-5028319CEC325229';
+    attribute 'EVIDENCE-4D99E9EDAD5BA44A';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-50D15D4C9AB1DB2D";
@@ -3052,10 +3088,10 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-50D15D4C9AB1DB2D';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-50E56F7EBD5584DE";
+        sourceId = "EVIDENCE-551F4DE610C9CAFC";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-50E56F7EBD5584DE';
+    attribute 'EVIDENCE-551F4DE610C9CAFC';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-5737A7EFE782046F";
@@ -3070,10 +3106,40 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-5B24EBE43267766E';
 
     @EngineeringElement {
+        sourceId = "EVIDENCE-66B041C6F576A06A";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-66B041C6F576A06A';
+
+    @EngineeringElement {
         sourceId = "EVIDENCE-6928AC0C3411FE08";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-6928AC0C3411FE08';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-6B7FE0DF9B683DC1";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-6B7FE0DF9B683DC1';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-6BBB7AFFBF9F9DA5";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-6BBB7AFFBF9F9DA5';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-6BCC912C0645F2AA";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-6BCC912C0645F2AA';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-6C4679BF918776C6";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-6C4679BF918776C6';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-736EEE7AA476C443";
@@ -3088,10 +3154,28 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-73A27A3950E0B1C9';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-7B351E7D82C2AA22";
+        sourceId = "EVIDENCE-75E4A17E65527A92";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-7B351E7D82C2AA22';
+    attribute 'EVIDENCE-75E4A17E65527A92';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-767877C1DB0359C1";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-767877C1DB0359C1';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-84CBAB3DDD7C7E99";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-84CBAB3DDD7C7E99';
+
+    @EngineeringElement {
+        sourceId = "EVIDENCE-878D7ED7B6546831";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'EVIDENCE-878D7ED7B6546831';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-8BB3EFF8BF7142B1";
@@ -3100,70 +3184,58 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-8BB3EFF8BF7142B1';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-93C6F2470CC36773";
+        sourceId = "EVIDENCE-92470BC7680EBBEE";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-93C6F2470CC36773';
+    attribute 'EVIDENCE-92470BC7680EBBEE';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-95186CA263D4A74D";
+        sourceId = "EVIDENCE-96582C66B25536A4";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-95186CA263D4A74D';
+    attribute 'EVIDENCE-96582C66B25536A4';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-9B6F765F2FB4F606";
+        sourceId = "EVIDENCE-99092EBB456C6CCB";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-9B6F765F2FB4F606';
+    attribute 'EVIDENCE-99092EBB456C6CCB';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-A43EF1B72619C0BF";
+        sourceId = "EVIDENCE-997EC681A30C2B49";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-A43EF1B72619C0BF';
+    attribute 'EVIDENCE-997EC681A30C2B49';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-A449BC1B0D71E6FD";
+        sourceId = "EVIDENCE-9ACEDAF089A938DC";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-A449BC1B0D71E6FD';
+    attribute 'EVIDENCE-9ACEDAF089A938DC';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-A71E341DFDC33E04";
+        sourceId = "EVIDENCE-A645B1E41E123F73";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-A71E341DFDC33E04';
+    attribute 'EVIDENCE-A645B1E41E123F73';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-A9B052D80DFF6265";
+        sourceId = "EVIDENCE-A6A0EBB716704395";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-A9B052D80DFF6265';
+    attribute 'EVIDENCE-A6A0EBB716704395';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-ABCDDD98BBE954D5";
+        sourceId = "EVIDENCE-AAE3B473B9CCACAC";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-ABCDDD98BBE954D5';
+    attribute 'EVIDENCE-AAE3B473B9CCACAC';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-B3183E47A7F54192";
+        sourceId = "EVIDENCE-AE339B843F8CBFA7";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-B3183E47A7F54192';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-B50AB40C4F66DB92";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-B50AB40C4F66DB92';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-C1C21937EDFCD81C";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-C1C21937EDFCD81C';
+    attribute 'EVIDENCE-AE339B843F8CBFA7';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-D1A0C0EF613B1206";
@@ -3184,46 +3256,16 @@ package 'engineering-model-go' {
     attribute 'EVIDENCE-D5906DEC190EAB1E';
 
     @EngineeringElement {
-        sourceId = "EVIDENCE-D5AB912475B478A8";
+        sourceId = "EVIDENCE-D7B5DCFB30CF6720";
         conceptKind = "engineering_extension";
     }
-    attribute 'EVIDENCE-D5AB912475B478A8';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-DE0CDCA7DB28C413";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-DE0CDCA7DB28C413';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-E136A9162723805F";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-E136A9162723805F';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-E4E9DF285AEBDD56";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-E4E9DF285AEBDD56';
+    attribute 'EVIDENCE-D7B5DCFB30CF6720';
 
     @EngineeringElement {
         sourceId = "EVIDENCE-EF5710F27BBD8EC7";
         conceptKind = "engineering_extension";
     }
     attribute 'EVIDENCE-EF5710F27BBD8EC7';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-EFA7EB9AE82352DF";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-EFA7EB9AE82352DF';
-
-    @EngineeringElement {
-        sourceId = "EVIDENCE-FEACEF702B8F0028";
-        conceptKind = "engineering_extension";
-    }
-    attribute 'EVIDENCE-FEACEF702B8F0028';
 
     @EngineeringElement {
         sourceId = "EVT-ARTIFACT-GENERATED";
@@ -3573,6 +3615,7 @@ package 'engineering-model-go' {
     action def 'FLOW-ENGINE-INTEGRATIONS' {
         inout item 'item_DO_ARCHITECTURE_DOCUMENT' : 'DO-ARCHITECTURE-DOCUMENT';
         inout item 'item_DO_CODE_DECLARATIONS' : 'DO-CODE-DECLARATIONS';
+        inout item 'item_DO_COMPOSITION_RESULT' : 'DO-COMPOSITION-RESULT';
         inout item 'item_DO_LOBSTER_ACTIVITY' : 'DO-LOBSTER-ACTIVITY';
         inout item 'item_DO_MODEL_BUNDLE' : 'DO-MODEL-BUNDLE';
         inout item 'item_DO_MODEL_DIAGNOSTICS' : 'DO-MODEL-DIAGNOSTICS';
@@ -4206,6 +4249,18 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
+        sourceId = "IF-GO-PKG-COMPOSITION";
+        conceptKind = "interface_definition";
+    }
+    interface def 'IF-GO-PKG-COMPOSITION' {
+        end port 'source' : EngineeringPort;
+        end port 'target' : EngineeringPort;
+        attribute 'protocol' : 'String' = "go-package";
+        attribute 'endpoint' : 'String' = "internal/composition";
+        attribute 'schemaRef' : 'String' = "internal/composition/composition.go";
+    }
+
+    @EngineeringElement {
         sourceId = "IF-GO-PKG-MODEL";
         conceptKind = "interface_definition";
     }
@@ -4502,6 +4557,12 @@ package 'engineering-model-go' {
         conceptKind = "engineering_extension";
     }
     attribute 'POAM-MCP-PATH-FUZZING';
+
+    @EngineeringElement {
+        sourceId = "POAM-REGISTRY-DEFAULT-2026-12-15";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'POAM-REGISTRY-DEFAULT-2026-12-15';
 
     @EngineeringElement {
         sourceId = "POAM-TIER-OPERATIONAL-01";
@@ -5070,7 +5131,7 @@ package 'engineering-model-go' {
     }
     requirement def 'REQ-EMG-047' {
         attribute 'text' : 'String' = "Where system composition is enabled, when generation run is requested, the engineering model go shall resolve each exact CUE module version from the OCI registry configured by CUE_REGISTRY.";
-        attribute 'notes' : 'String' = "Dependencies are declared only in engmod.yml with an alias, major-qualified module path, exact semantic version, and selected publications. The resolved module contains engmod.yml, its domain documents, and cue.mod/module.cue. An unset or blank CUE_REGISTRY resolves as none, and a CUE_REGISTRY of prefix routes only gets none as its default registry, so the engine does not fall back to CUE's public default registry (registry.cue.works) for a module no route names; a file: or inline: CUE_REGISTRY configuration is used as written, and CUE gives one without a defaultRegistry its public registry as the default, so it names its defaultRegistry itself (none for no registry). With no registry for a module, a dependency that must be fetched (not replaced by a workspace checkout and not reused from the module cache) fails with composition.module_fetch_failed; with CUE_REGISTRY unset or blank its message says that CUE_REGISTRY is not set and how to set it, and a person opts in by setting CUE_REGISTRY. The engws publication check resolves with the same default (REQ-EMG-068).";
+        attribute 'notes' : 'String' = "Dependencies are declared only in engmod.yml with an alias, major-qualified module path, exact semantic version, and selected publications. The resolved module contains engmod.yml, its domain documents, and cue.mod/module.cue. An unset or blank CUE_REGISTRY resolves as none, and a CUE_REGISTRY of prefix routes only gets none as its default registry, so the engine does not fall back to CUE's public default registry (registry.cue.works) for a module no route names; a file: or inline: CUE_REGISTRY configuration is used as written, and CUE gives one without a defaultRegistry its public registry as the default, so it names its defaultRegistry itself (none for no registry). The engws publication check resolves with the same default (REQ-EMG-068). A model check composes too: engws check runs GenerateAsciiDoc and GenerateCompositionFromFile (internal/engws/check.go), so the requirement also applies to EVT-MODEL-CHECK-REQUESTED.";
     }
 
     @EngineeringElement {
@@ -7693,6 +7754,15 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
+        sourceId = "REQ-EMG-360";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-360' {
+        attribute 'text' : 'String' = "If cue registry is unset, then the engineering model go shall report each dependency that must be fetched as composition.module_fetch_failed with the CUE_REGISTRY remedy.";
+        attribute 'notes' : 'String' = "ADR-EMG-332. With no registry for a module, a dependency that must be fetched (not replaced by a workspace checkout and not reused from the module cache) fails with composition.module_fetch_failed; with CUE_REGISTRY unset or blank its message says that CUE_REGISTRY is not set and how to set it, and a person opts in by setting CUE_REGISTRY. No machine: a stateless outcome of one fetch, with no mode or state; verified by TestAFetchWithoutCUERegistrySaysHowToSetOne and TestTheFetchHintIsOnlyForAMissingRegistry.\nAI approved: claude-opus-5-5 2026-12-15 (ADR-EMG-301): the text as corrected after the review of pull request 67 (item A of ADR-EMG-332).";
+    }
+
+    @EngineeringElement {
         sourceId = "RISK-AI-DECIDES";
         conceptKind = "engineering_extension";
     }
@@ -8583,6 +8653,12 @@ package 'engineering-model-go' {
     attribute 'TM-MCP-PATH-BOUNDARY';
 
     @EngineeringElement {
+        sourceId = "TM-NO-PUBLIC-REGISTRY-DEFAULT";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'TM-NO-PUBLIC-REGISTRY-DEFAULT';
+
+    @EngineeringElement {
         sourceId = "TM-REPO-LOCAL-WRITES";
         conceptKind = "engineering_extension";
     }
@@ -8649,6 +8725,12 @@ package 'engineering-model-go' {
     attribute 'TS-MCP-PATH-TRAVERSAL';
 
     @EngineeringElement {
+        sourceId = "TS-REGISTRY-MODULE-DISCLOSURE";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'TS-REGISTRY-MODULE-DISCLOSURE';
+
+    @EngineeringElement {
         sourceId = "TS-TRACEABILITY-DRIFT";
         conceptKind = "engineering_extension";
     }
@@ -8707,6 +8789,12 @@ package 'engineering-model-go' {
         conceptKind = "verification_case_usage";
     }
     verification 'VER-MCP-PATH-BOUNDARY' : EngineeringVerification;
+
+    @EngineeringElement {
+        sourceId = "VER-NO-PUBLIC-REGISTRY-DEFAULT";
+        conceptKind = "verification_case_usage";
+    }
+    verification 'VER-NO-PUBLIC-REGISTRY-DEFAULT' : EngineeringVerification;
 
     @EngineeringElement {
         sourceId = "VER-REPO-LOCAL-WRITES";
@@ -9262,6 +9350,14 @@ package 'engineering-model-go' {
     action 'report-lookup-error' : EngineeringAction;
 
     @EngineeringElement {
+        sourceId = "report-module-fetch-failed";
+        conceptKind = "action_usage";
+    }
+    action 'report-module-fetch-failed' : EngineeringAction {
+        out item 'output_DO_MODEL_DIAGNOSTICS' : 'DO-MODEL-DIAGNOSTICS';
+    }
+
+    @EngineeringElement {
         sourceId = "report-read-error";
         conceptKind = "action_usage";
     }
@@ -9350,6 +9446,14 @@ package 'engineering-model-go' {
     action 'use-codemap-package' : EngineeringAction {
         inout item 'item_DO_MODEL_BUNDLE' : 'DO-MODEL-BUNDLE';
         inout item 'item_DO_CODE_DECLARATIONS' : 'DO-CODE-DECLARATIONS';
+    }
+
+    @EngineeringElement {
+        sourceId = "use-composition-package";
+        conceptKind = "action_usage";
+    }
+    action 'use-composition-package' : EngineeringAction {
+        inout item 'item_DO_COMPOSITION_RESULT' : 'DO-COMPOSITION-RESULT';
     }
 
     @EngineeringElement {
@@ -9937,6 +10041,13 @@ package 'engineering-model-go' {
     succession 'REL-283401A597880F01' first 'list-code-declarations' then 'find-code-definitions';
 
     @EngineeringRelationship {
+        sourceId = "REL-294F44453C30CCB3";
+        conceptKind = "dependency";
+        relationshipKind = "flow_ref";
+    }
+    dependency 'REL-294F44453C30CCB3' from 'use-composition-package' to 'FU-SYSTEM-COMPOSITION';
+
+    @EngineeringRelationship {
         sourceId = "REL-29ABE04028602533";
         conceptKind = "dependency";
         relationshipKind = "flow_ref";
@@ -10183,17 +10294,6 @@ package 'engineering-model-go' {
     }
 
     @EngineeringRelationship {
-        sourceId = "REL-4222DFE5DE836EBA";
-        conceptKind = "transfer";
-        relationshipKind = "step_transfer";
-    }
-    part def 'REL-4222DFE5DE836EBA-context' {
-        part 'FU-CLI-ORCHESTRATION' : EngineeringPart { port pOut : EngineeringPort; }
-        part 'REF-CUE-OCI-MODULE-REGISTRY' : EngineeringPart { port pIn : EngineeringPort; }
-        flow 'REL-4222DFE5DE836EBA' from 'FU-CLI-ORCHESTRATION'.pOut to 'REF-CUE-OCI-MODULE-REGISTRY'.pIn;
-    }
-
-    @EngineeringRelationship {
         sourceId = "REL-430D193FBCBE3DF6";
         conceptKind = "dependency";
         relationshipKind = "flow_ref";
@@ -10428,6 +10528,17 @@ package 'engineering-model-go' {
     }
 
     @EngineeringRelationship {
+        sourceId = "REL-569D6E48C776B15F";
+        conceptKind = "transfer";
+        relationshipKind = "step_transfer";
+    }
+    part def 'REL-569D6E48C776B15F-context' {
+        part 'FU-CLI-ORCHESTRATION' : EngineeringPart { port pOut : EngineeringPort; }
+        part 'FU-SYSTEM-COMPOSITION' : EngineeringPart { port pIn : EngineeringPort; }
+        flow 'REL-569D6E48C776B15F' from 'FU-CLI-ORCHESTRATION'.pOut to 'FU-SYSTEM-COMPOSITION'.pIn;
+    }
+
+    @EngineeringRelationship {
         sourceId = "REL-56D94B0E429D076D";
         conceptKind = "verification";
         relationshipKind = "verifies";
@@ -10658,6 +10769,16 @@ package 'engineering-model-go' {
     dependency 'REL-6DC3124981EB6EC3' from 'read-link-users' to 'FU-SYSTEM-COMPOSITION';
 
     @EngineeringRelationship {
+        sourceId = "REL-6E52C465675EF906";
+        conceptKind = "verification";
+        relationshipKind = "verifies";
+    }
+    verification 'REL-6E52C465675EF906' : EngineeringVerification {
+        subject 'VER-NO-PUBLIC-REGISTRY-DEFAULT' : EngineeringItem;
+        objective 'CTRL-NO-PUBLIC-REGISTRY-DEFAULT' : EngineeringRequirement;
+    }
+
+    @EngineeringRelationship {
         sourceId = "REL-6E736D47074A3CEA";
         conceptKind = "engineering_extension";
         relationshipKind = "bounded_by";
@@ -10702,6 +10823,13 @@ package 'engineering-model-go' {
         relationshipKind = "flow_ref";
     }
     dependency 'REL-738E6C1177C2768B' from 'list-code-declarations' to 'FU-CODEMAP-INFERENCE';
+
+    @EngineeringRelationship {
+        sourceId = "REL-74C68004929C2138";
+        conceptKind = "dependency";
+        relationshipKind = "flow_ref";
+    }
+    dependency 'REL-74C68004929C2138' from 'report-module-fetch-failed' to 'FU-SYSTEM-COMPOSITION';
 
     @EngineeringRelationship {
         sourceId = "REL-75A662BE19BB539C";
@@ -10888,6 +11016,13 @@ package 'engineering-model-go' {
         part 'FU-TRLC-EXPORTER' : EngineeringPart { port pIn : EngineeringPort; }
         flow 'REL-87FACDBCF0AE0B59' from 'ACT-IMPLEMENTATION-ENGINEER'.pOut to 'FU-TRLC-EXPORTER'.pIn;
     }
+
+    @EngineeringRelationship {
+        sourceId = "REL-8850299FE3706D1B";
+        conceptKind = "succession";
+        relationshipKind = "flow_error";
+    }
+    succession 'REL-8850299FE3706D1B' first 'fetch-model-module' then 'report-module-fetch-failed';
 
     @EngineeringRelationship {
         sourceId = "REL-897E676167BD1BFC";
@@ -11592,6 +11727,17 @@ package 'engineering-model-go' {
     dependency 'REL-CF490754BA1ECD75' from 'export-oscal' to 'FU-OSCAL-EXPORTER';
 
     @EngineeringRelationship {
+        sourceId = "REL-D21B98C53E84EF0B";
+        conceptKind = "transfer";
+        relationshipKind = "step_transfer";
+    }
+    part def 'REL-D21B98C53E84EF0B-context' {
+        part 'FU-SYSTEM-COMPOSITION' : EngineeringPart { port pOut : EngineeringPort; }
+        part 'REF-CUE-OCI-MODULE-REGISTRY' : EngineeringPart { port pIn : EngineeringPort; }
+        flow 'REL-D21B98C53E84EF0B' from 'FU-SYSTEM-COMPOSITION'.pOut to 'REF-CUE-OCI-MODULE-REGISTRY'.pIn;
+    }
+
+    @EngineeringRelationship {
         sourceId = "REL-D275B775291609BD";
         conceptKind = "transfer";
         relationshipKind = "step_transfer";
@@ -11819,6 +11965,13 @@ package 'engineering-model-go' {
         relationshipKind = "flow_error";
     }
     succession 'REL-F808BADA7946F75D' first 'validate-model' then 'fail-validation';
+
+    @EngineeringRelationship {
+        sourceId = "REL-F9F6AF303201AF41";
+        conceptKind = "dependency";
+        relationshipKind = "depends_on";
+    }
+    dependency 'REL-F9F6AF303201AF41' from 'FU-CLI-ORCHESTRATION' to 'IF-GO-PKG-COMPOSITION';
 
     @EngineeringRelationship {
         sourceId = "REL-FB6988A6DDD6C7A0";

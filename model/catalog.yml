@@ -650,6 +650,9 @@ catalog:
   - id: COND-REQUIREMENTS-APPLY-UNSAFE
     name: requirements apply is unsafe
     definition: Another engchange run holds the requirements change lock, the candidate requirements document has blocking diagnostics, or the requirements document changed while the delta was planned.
+  - id: COND-CUE-REGISTRY-NONE
+    name: cue registry is unset
+    definition: CUE_REGISTRY is unset or blank, so the none default of REQ-EMG-047 routes every module to no registry.
   dataTerms:
   - id: DATA-SYSML-V2-METAMODEL
     name: sysml v2 metamodel
