@@ -1,0 +1,18 @@
+[
+ {
+  "file": "internal/composition/composition.go",
+  "find": "\tif e.cached && r.cacheMode == moduleCacheVerify {\n\t\treturn e.dest, nil\n\t}\n\treturn \"\", err\n",
+  "replace": "\tif e.cached {\n\t\treturn e.dest, nil\n\t}\n\treturn \"\", err\n",
+  "req": [
+   "REQ-EMG-064"
+  ]
+ },
+ {
+  "file": "internal/composition/composition.go",
+  "find": "\tif e.cached && r.cacheMode == moduleCacheVerify {\n\t\treturn e.dest, nil\n\t}\n\treturn \"\", err\n",
+  "replace": "\tif false && e.cached {\n\t\treturn e.dest, nil\n\t}\n\treturn \"\", err\n",
+  "req": [
+   "REQ-EMG-064"
+  ]
+ }
+]

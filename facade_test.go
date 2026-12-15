@@ -97,7 +97,7 @@ func facadePackages1() []implPackage {
 			"ComposeForValidation", "ValidationBundle", "ExcludeUnpublishedReferenceEchoes", "ValidateComposed",
 			// the registry default of composition, engws stage and the engws
 			// publication check (no public CUE registry by default).
-			"CUERegistryNone", "CUERegistry", "WithNoPublicDefault", "HasDefaultRoute", "NewModuleResolver",
+			"CUERegistryNone", "CUERegistry", "WithNoPublicDefault", "HasDefaultRoute", "NewModuleResolver", "IsRegistryConfig",
 		}, rootName: map[string]string{"LinkDiagnostics": "RequirementLinkDiagnostics", "TierDiagnostics": "CompositionTierDiagnostics"}},
 		{dir: filepath.Join("internal", "reqlinks"), rootName: map[string]string{
 			"Kind": "ContractItemKind", "KindCapability": "ContractItemCapability", "KindAssumption": "ContractItemAssumption",

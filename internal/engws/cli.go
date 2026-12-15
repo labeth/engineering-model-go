@@ -13,6 +13,7 @@ import (
 	"text/tabwriter"
 	"unicode"
 
+	"github.com/labeth/engineering-model-go/internal/composition"
 	"github.com/labeth/engineering-model-go/internal/linkreview"
 	"github.com/labeth/engineering-model-go/internal/model"
 	"github.com/labeth/engineering-model-go/internal/validate"
@@ -228,10 +229,11 @@ zip} and list, for each checkout with go.mod, zipped from committed files.
 The version is module.version from engmod.yml (tag v<version>). CUE has no
 file:// registry, so --serve loads the layouts into an in-memory read-only
 registry on 127.0.0.1 and prints CUE_REGISTRY routes for the staged modules
-only (merged with the current CUE_REGISTRY). To prove the release order and
-run the pre-push gate before pushing anything, keep engws stage --serve
-running and, in another shell, export the printed lines and run the gate in
-each checkout, dependencies first:
+only (merged with the current CUE_REGISTRY, which must be routes: --serve
+refuses a file: or inline: configuration before staging). To prove the
+release order and run the pre-push gate before pushing anything, keep engws
+stage --serve running and, in another shell, export the printed lines and
+run the gate in each checkout, dependencies first:
   export CUE_REGISTRY=example.com/fam/if=127.0.0.1:PORT+insecure,...
   export GOPROXY=file://<root>/.engmod/staging/goproxy,off GONOPROXY=none
   export GONOSUMDB=<staged Go modules> GOWORK=off ENGMOD_WORK=off
@@ -913,6 +915,10 @@ func printBumpLinkDiff(w io.Writer, l BumpLink) {
 // ENGMODEL-LINKS: FU-CLI-ORCHESTRATION, FU-SYSTEM-COMPOSITION
 func (c *cliCall) runStage(root string) (int, error) {
 	w := c.stdout
+	current := stageCurrentEnv()
+	if err := stageServeRoutes(c.flags.serve, current); err != nil {
+		return 1, err
+	}
 	result, err := Stage(c.ctx, root, c.flags.versionFrom)
 	for _, warning := range result.Warnings {
 		fmt.Fprintln(w, "engws: warning:", warning)
@@ -926,7 +932,6 @@ func (c *cliCall) runStage(root string) (int, error) {
 	}
 	printStagedModules(w, result)
 	fmt.Fprintf(w, "engws: staging %s\n", filepath.Join(root, filepath.FromSlash(StagingDir)))
-	current := stageCurrentEnv()
 	if !c.flags.serve {
 		fmt.Fprintln(w, "engws: CUE has no file registry; run engws stage --serve for CUE_REGISTRY. Go environment:")
 		printStageEnv(w, StageEnv(result, "", current))
@@ -941,6 +946,18 @@ func (c *cliCall) runStage(root string) (int, error) {
 		return 1, err
 	}
 	return 0, nil
+}
+
+// stageServeRoutes refuses --serve when the current CUE_REGISTRY is a file:
+// or inline: configuration, which the printed routes cannot be merged with.
+// TRLC-LINKS: REQ-EMG-080
+// ENGMODEL-LINKS: FU-CLI-ORCHESTRATION, REF-CUE-OCI-MODULE-REGISTRY
+func stageServeRoutes(serve bool, current map[string]string) error {
+	if serve && composition.IsRegistryConfig(current["CUE_REGISTRY"]) {
+		return errors.New("stage --serve merges CUE_REGISTRY routes, and CUE_REGISTRY is a file: or inline: configuration: " +
+			"set CUE_REGISTRY to routes (module-prefix=host,..., or none) for the gate against staging")
+	}
+	return nil
 }
 
 // printStageFailures prints the checkouts that cannot be published.

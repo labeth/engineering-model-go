@@ -40,7 +40,7 @@ func CUERegistry() string {
 // ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, REF-CUE-OCI-MODULE-REGISTRY
 func WithNoPublicDefault(v string) string {
 	v = strings.TrimSpace(v)
-	if strings.HasPrefix(v, "file:") || strings.HasPrefix(v, "inline:") {
+	if IsRegistryConfig(v) {
 		return v
 	}
 	routes, _ := strings.CutPrefix(v, "simple:")
@@ -51,6 +51,15 @@ func WithNoPublicDefault(v string) string {
 		return v
 	}
 	return v + "," + CUERegistryNone
+}
+
+// IsRegistryConfig reports whether a CUE_REGISTRY value is a file: or
+// inline: registry configuration instead of a list of routes.
+// TRLC-LINKS: REQ-EMG-047, REQ-EMG-080
+// ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, REF-CUE-OCI-MODULE-REGISTRY
+func IsRegistryConfig(v string) bool {
+	v = strings.TrimSpace(v)
+	return strings.HasPrefix(v, "file:") || strings.HasPrefix(v, "inline:")
 }
 
 // HasDefaultRoute reports whether a CUE_REGISTRY route list names a default

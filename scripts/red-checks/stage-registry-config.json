@@ -1,0 +1,10 @@
+[
+ {
+  "file": "internal/engws/cli.go",
+  "find": "\tif serve && composition.IsRegistryConfig(current[\"CUE_REGISTRY\"]) {\n",
+  "replace": "\tif false && composition.IsRegistryConfig(current[\"CUE_REGISTRY\"]) {\n",
+  "req": [
+   "REQ-EMG-080"
+  ]
+ }
+]
