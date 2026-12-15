@@ -479,6 +479,7 @@ requirements:
       - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
       - EVT-MODEL-CHECK-REQUESTED
       - FLOW-MODEL-CHECK
+      - FLOW-ENGINE-INTEGRATIONS
     realizes: [CAP-EMG-SYSTEM-COMPOSITION]
   - id: REQ-EMG-048
     status: implemented
@@ -3715,14 +3716,15 @@ requirements:
     realizes: [CAP-EMG-MODEL-VALIDATION]
   - id: REQ-EMG-360
     status: implemented
-    text: 'If module resolves to no registry, then the engineering model go shall report the dependency as composition.module_fetch_failed with the CUE_REGISTRY remedy.'
+    text: 'If cue registry is unset, then the engineering model go shall report each dependency that must be fetched as composition.module_fetch_failed with the CUE_REGISTRY remedy.'
     notes: 'ADR-EMG-332. With no registry for a module, a dependency that must be fetched (not replaced by a workspace checkout and not reused from the module cache) fails with composition.module_fetch_failed; with CUE_REGISTRY unset or blank its message says that CUE_REGISTRY is not set and how to set it, and a person opts in by setting CUE_REGISTRY. No machine: a stateless outcome of one fetch, with no mode or state; verified by TestAFetchWithoutCUERegistrySaysHowToSetOne and TestTheFetchHintIsOnlyForAMissingRegistry.'
     verificationMethods: [test]
-    verificationCriteria: 'When a dependency must be fetched and CUE_REGISTRY is unset, then composition.module_fetch_failed names the dependency and says CUE_REGISTRY is not set and how to set it; when CUE_REGISTRY is set or the failure is not a missing registry, then the message has no such hint.'
+    verificationCriteria: 'When a dependency must be fetched and CUE_REGISTRY is unset or blank, then composition.module_fetch_failed names the dependency and says CUE_REGISTRY is not set and how to set it; when CUE_REGISTRY is set, also with prefix routes that name no registry for the module, or the failure is not a missing registry, then the message has no such hint.'
     appliesTo:
       - FU-SYSTEM-COMPOSITION
       - EVT-GENERATION-RUN-REQUESTED
       - FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS
       - EVT-MODEL-CHECK-REQUESTED
       - FLOW-MODEL-CHECK
+      - FLOW-ENGINE-INTEGRATIONS
     realizes: [CAP-EMG-SYSTEM-COMPOSITION]

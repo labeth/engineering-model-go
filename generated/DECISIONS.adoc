@@ -4193,12 +4193,12 @@ named, and reads back whatever it serves. ADR-EMG-020 said only that the resolve
 Amends ADR-EMG-020: the engine resolves an unset or blank CUE_REGISTRY as none and appends none as the default registry
 to a CUE_REGISTRY of prefix routes only, in composition, the engws publication check and the routes of engws stage --serve. A file: or
 inline: configuration is used as written (stage --serve refuses one). A fetch that finds no registry is
-composition.module_fetch_failed with a hint how to set CUE_REGISTRY.
+composition.module_fetch_failed; while CUE_REGISTRY is unset or blank its message says how to set CUE_REGISTRY.
 
 === Consequences
 
 - A model that used the public registry implicitly sets CUE_REGISTRY=registry.cue.works (CHANGELOG 0.20.0).
-- No module request leaves the machine unless CUE_REGISTRY names a registry (TS-REGISTRY-MODULE-DISCLOSURE).
+- No module request leaves the machine unless CUE_REGISTRY names a registry (TS-REGISTRY-MODULE-DISCLOSURE); a file: or inline: configuration without defaultRegistry still gets CUE's public registry as its default (REQ-EMG-047).
 
 [[DEC-CODE-EXEMPT-MODEL-ONLY]]
 == DEC-CODE-EXEMPT-MODEL-ONLY: Eight machine elements are model-only and have no code site, so they are exempt from element to code coverage

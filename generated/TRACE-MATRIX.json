@@ -22188,6 +22188,7 @@
       "units": [
         "EVT-GENERATION-RUN-REQUESTED",
         "EVT-MODEL-CHECK-REQUESTED",
+        "FLOW-ENGINE-INTEGRATIONS",
         "FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS",
         "FLOW-MODEL-CHECK",
         "FU-MODEL-LOADER",
@@ -71760,10 +71761,11 @@
     },
     {
       "id": "REQ-EMG-360",
-      "text": "If module resolves to no registry, then the engineering model go shall report the dependency as composition.module_fetch_failed with the CUE_REGISTRY remedy.",
+      "text": "If cue registry is unset, then the engineering model go shall report each dependency that must be fetched as composition.module_fetch_failed with the CUE_REGISTRY remedy.",
       "units": [
         "EVT-GENERATION-RUN-REQUESTED",
         "EVT-MODEL-CHECK-REQUESTED",
+        "FLOW-ENGINE-INTEGRATIONS",
         "FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS",
         "FLOW-MODEL-CHECK",
         "FU-SYSTEM-COMPOSITION"
