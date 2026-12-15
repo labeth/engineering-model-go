@@ -6,6 +6,12 @@ semantic versioning.
 
 ## [Unreleased]
 
+## [0.20.1] — 2026-12-15: `engws check` runs the node check wrapper
+
+A patch release. No schema or contract change: the authoring contract stays `engineering-model.authoring.v12`, and no
+rule changes maturity (the rules at `warn` since v0.20 stay there; their promotion is still planned for v0.21). Move an
+engine pin to `v0.20.1` when `engws check` runs over checkouts that ship `.github/engmod-check.mjs`.
+
 ### Fixed
 
 - **`engws check` runs the node check wrapper of the current engineering-flow template (REQ-EMG-180, ADR-EMG-072
