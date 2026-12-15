@@ -37,10 +37,12 @@ pin <repo>, or a reachable CUE_REGISTRY). sync, pin and unpin write only at the
 root (engmod.work.yml, go.work, .engws.yml); bump writes inside the consumer
 checkout (engmod.yml, go.mod, go.sum, engmod.lock.yml).
 
-Trust: check runs each checkout's own .github/engmod-check, so every
-checkout under the root is trusted code. It gets a filtered environment
-(PATH, HOME, Go, CUE, proxy and certificate settings, CI, ENGMOD_*; no API
-keys or other credentials). Use check --in-process for checkouts you do not
+Trust: check runs each checkout's own .github/engmod-check.mjs (with node)
+or .github/engmod-check (with go run), so every checkout under the root is
+trusted code. It gets a filtered environment
+(PATH, HOME, Go, CUE, proxy and certificate settings, CI, ENGMOD_*, and
+ENGFLOW_TOOLS_HOME for the tools of the node wrapper; no API keys or other
+credentials). Use check --in-process for checkouts you do not
 trust: the built-in library checks them and no checkout code runs.
 
 commands:
@@ -81,8 +83,9 @@ command details:
                              run the model check in the local checkouts, their
                              reverse dependencies and the top systems: one line
                              per repo plus its errors (--summary: lines only);
-                             a repo's own .github/engmod-check (trusted code,
-                             see Trust) is used when it supports
+                             a repo's own .github/engmod-check.mjs (node) or
+                             .github/engmod-check (go run; trusted code, see
+                             Trust) is used when it supports
                              --workspace-root, run with GOWORK set to its
                              .github/engmod-check/go.work if present, else
                              off; a repo without one that takes the flag is
@@ -789,7 +792,7 @@ func (c *cliCall) runCheck(root string) (int, error) {
 	if c.flags.inProcess {
 		fmt.Fprintln(c.stdout, "engws: --in-process: the built-in library checks every checkout; no checkout code runs")
 	} else {
-		fmt.Fprintf(c.stdout, "engws: runs each checkout's own .github/engmod-check: every checkout under %s is trusted code (use --in-process for untrusted checkouts)\n", root)
+		fmt.Fprintf(c.stdout, "engws: runs each checkout's own .github/engmod-check.mjs or .github/engmod-check: every checkout under %s is trusted code (use --in-process for untrusted checkouts)\n", root)
 	}
 	targets := SelectCheckTargets(plan)
 	if len(targets) == 0 {

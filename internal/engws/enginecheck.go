@@ -23,6 +23,7 @@ const (
 	codeCheckTemplateStale = "engine.check_template_stale"
 	codePinOutdated        = "engine.pin_outdated"
 	checkTemplateDir       = ".github/engmod-check"
+	checkWrapperFile       = "engmod-check.mjs" // the node wrapper in .github/ of the current template
 )
 
 // checkRoute is how RunChecks checks one target.
@@ -30,7 +31,7 @@ type checkRoute int
 
 const (
 	routeLibrary checkRoute = iota // in-process library, only by explicit request
-	routeExec                      // the repository's own .github/engmod-check
+	routeExec                      // the repository's own .github/engmod-check.mjs or .github/engmod-check
 	routeStale                     // not checked: its template cannot take the workspace root
 )
 
@@ -58,7 +59,7 @@ func routeOf(dir string, opts CheckOptions) checkRoute {
 func staleResult(target CheckTarget) CheckResult {
 	d := validate.Diagnostic{
 		Code: codeCheckTemplateStale, Severity: validate.SeverityError, Path: checkTemplateDir,
-		Message: "the repository has no " + checkTemplateDir + " that takes --workspace-root (missing, or its source lacks the flag), so it is not checked by another route",
+		Message: "the repository has no .github/" + checkWrapperFile + " or " + checkTemplateDir + " that takes --workspace-root (missing, or its source lacks the flag), so it is not checked by another route",
 		Remedy:  strings.ReplaceAll(validate.RequiredRemedy(codeCheckTemplateStale), "<dir>", target.Entry.Dir),
 	}
 	result := CheckResult{Target: target, Method: "not checked (" + codeCheckTemplateStale + ")"}
@@ -172,14 +173,18 @@ func pinOutdatedDiagnostics(dir string) []validate.Diagnostic {
 	}}
 }
 
-// pinnedExec runs the repository's own check with the lock guard and adds
-// the pin diagnostic to its result.
-// TRLC-LINKS: REQ-EMG-068, REQ-EMG-181
+// pinnedExec runs the repository's own check with the lock guard and, for a
+// Go directory check, adds the pin diagnostic of its go.mod to the result; the
+// node wrapper runs the engflow tools the repository pins and has no such
+// go.mod.
+// TRLC-LINKS: REQ-EMG-068, REQ-EMG-180, REQ-EMG-181
 // ENGMODEL-LINKS: FU-CLI-ORCHESTRATION
 func pinnedExec(ctx context.Context, root string, target CheckTarget) CheckResult {
 	restore := guardLock(target.Entry.Dir)
 	result := execCheck(ctx, root, target)
-	addErrorDiagnostics(&result, pinOutdatedDiagnostics(target.Entry.Dir))
+	if !detectPinnedCheck(target.Entry.Dir).node {
+		addErrorDiagnostics(&result, pinOutdatedDiagnostics(target.Entry.Dir))
+	}
 	restore(&result)
 	return result
 }

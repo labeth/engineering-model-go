@@ -2330,11 +2330,20 @@ when the in-process option is given; without it the result is the same error. (3
 of the check template pins an engineering-model-go older than the running engine, with the remedy to bump the pin; it is
 untiered, like the flow side's engine.pin_too_old. (4) The three codes are listed in the required-switch inventory with
 remedies and are covered by the inventory test. Covers REQ-EMG-179 to REQ-EMG-181.
+(5) Amended on 2026-12-15: the check template of (2) is .github/engmod-check.mjs, the node wrapper of the current
+engineering-flow template (0.19 and later) that runs the engflow tools the repository pins, or .github/engmod-check, the
+Go directory of older templates. The wrapper is used first, when its source names --workspace-root, and runs with node in
+the checkout with the arguments and the allowlisted environment of the Go route (which gains ENGFLOW_TOOLS_HOME, the
+machine cache of those tools); the Go directory is used when the wrapper is missing or lacks the flag. Either runs only
+because the checkout is local and so trusted, as before. A checkout with neither that takes the flag stays
+engine.check_template_stale. engine.pin_outdated of (3) reads the go.mod of the Go directory and is not reported when
+the wrapper is run. Recorded by the implementing agent; it amends text that is still proposed and accepts nothing.
 
 === Consequences
 
 - A workspace that relied on the fallback now reports each stale repository, which is the point.
 - The remedy names engflow upgrade, which exists since the flow's feat/engflow-upgrade branch.
+- Amended on 2026-12-15: without (5) every project of the current engineering-flow template was engine.check_template_stale, and only engws check --in-process passed. With it, engws check needs node on PATH for such a project; a missing node or uninstalled pinned tools fail that checkout with the wrapper's message.
 
 [[ADR-EMG-073]]
 == ADR-EMG-073: Phase 3 removes the aliases and dead fields that no caller uses and keeps the two that are live features

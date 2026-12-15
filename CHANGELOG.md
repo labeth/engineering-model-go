@@ -8,6 +8,15 @@ semantic versioning.
 
 ### Fixed
 
+- **`engws check` runs the node check wrapper of the current engineering-flow template (REQ-EMG-180, ADR-EMG-072
+  point 5).** The default exec mode looked only for the Go directory `.github/engmod-check`, so every project from the
+  engineering-flow template 0.19 and later, which ships `.github/engmod-check.mjs` instead, was
+  `engine.check_template_stale` and only `engws check --in-process` passed. A `.github/engmod-check.mjs` whose source
+  names `--workspace-root` is now the repository's own check: it runs with `node` in the checkout, with the arguments
+  and the allowlisted environment of the Go route, and wins over a Go directory. The Go directory is still used for
+  older projects, and a checkout with neither check that takes the flag is still `engine.check_template_stale`.
+  `ENGFLOW_TOOLS_HOME`, the machine cache of the tools the wrapper runs, joins the environment allowlist of both routes
+  (REQ-EMG-068). `engine.pin_outdated` reads only the Go directory's `go.mod` and is not reported for the wrapper.
 - **`engws stage --serve` refuses a `file:` or `inline:` `CUE_REGISTRY` (REQ-EMG-080).** It merges route lists, and a
   registry configuration cannot be merged with routes, so the printed `CUE_REGISTRY` was not one CUE can parse. It is
   now refused before anything is staged; `engws stage` without `--serve` prints no `CUE_REGISTRY` and still runs.
