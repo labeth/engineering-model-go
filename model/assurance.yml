@@ -75,8 +75,8 @@ assurance:
     category: confidentiality
     description: Resolve CUE modules with none as the default registry when CUE_REGISTRY is unset, blank or names prefix
       routes only, in composition, the engws publication check and the routes engws stage --serve prints, so a module
-      request goes only to a registry the user named. A file or inline registry configuration is used as written and
-      names its own default registry.
+      request goes only to a registry the user named. A file or inline registry configuration is used as written; one
+      without a defaultRegistry gets CUE's public default, so it names defaultRegistry itself (none for no registry).
   - id: CTRL-CHILD-USER-NONDISCLOSURE
     name: Child User Non-Disclosure
     category: confidentiality
@@ -534,7 +534,7 @@ assurance:
     - path: model/requirements.yml
       description: 'REQ-EMG-360, the composition.module_fetch_failed remedy for a module with no registry: implemented with linked tests, not yet verified.'
     - path: model/assurance.yml
-      description: 'CTRL-NO-PUBLIC-REGISTRY-DEFAULT is Needs Review in the Gemara evaluation log (gemara.control_needs_review) while VER-NO-PUBLIC-REGISTRY-DEFAULT is partial.'
+      description: 'CTRL-NO-PUBLIC-REGISTRY-DEFAULT is Needs Review in the Gemara evaluation log (gemara.control_needs_review) while VER-NO-PUBLIC-REGISTRY-DEFAULT is partial. authoredArchitecture.controls[8] is CTRL-NO-PUBLIC-REGISTRY-DEFAULT; review the path when the controls are reordered.'
     defers:
     - code: lifecycle.requirement_unverified
       ref: REQ-EMG-360
@@ -1676,11 +1676,13 @@ assurance:
     - CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-TEST-GO--TESTANUNSETCUEREGISTRYRESOLVESTONOREGISTRY
     - CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-TEST-GO--TESTWITHNOPUBLICDEFAULT
     - CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-TEST-GO--TESTAFETCHWITHOUTCUEREGISTRYSAYSHOWTOSETONE
+    - CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-TEST-GO--TESTTHEFETCHHINTISONLYFORAMISSINGREGISTRY
     - CODE-INTERNAL-ENGWS-REGISTRY-TEST-GO--TESTPUBLICATIONCHECKUSESNOPUBLICDEFAULT
     - CODE-INTERNAL-ENGWS-STAGE-TEST-GO--TESTSTAGEENVNAMESNOPUBLICDEFAULTREGISTRY
     findings:
     - Partial because REQ-EMG-047, REQ-EMG-068, REQ-EMG-080 and REQ-EMG-360 are not verified, since no RED check is recorded
-      for this tree (POAM-REGISTRY-DEFAULT-2026-12-15).
+      for this tree (POAM-TIER-OPERATIONAL-14 defers the first three, POAM-REGISTRY-DEFAULT-2026-12-15 REQ-EMG-360 and the
+      control).
     - An unset, blank or prefix-only CUE_REGISTRY resolves a module to no registry instead of CUE's public one; a fetch
       then fails with composition.module_fetch_failed, with the CUE_REGISTRY hint when CUE_REGISTRY is unset; the engws publication check with
       a prefix-only CUE_REGISTRY reports the version as unknown without contacting a registry; a registry the user named

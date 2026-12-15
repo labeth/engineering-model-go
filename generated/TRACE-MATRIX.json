@@ -22187,7 +22187,9 @@
       "text": "Where system composition is enabled, when generation run is requested, the engineering model go shall resolve each exact CUE module version from the OCI registry configured by CUE_REGISTRY.",
       "units": [
         "EVT-GENERATION-RUN-REQUESTED",
+        "EVT-MODEL-CHECK-REQUESTED",
         "FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS",
+        "FLOW-MODEL-CHECK",
         "FU-MODEL-LOADER",
         "FU-SYSTEM-COMPOSITION"
       ],
@@ -22446,11 +22448,6 @@
           "symbol": "CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-GO--CUEREGISTRYSET",
           "path": "internal/composition/registry_env.go",
           "line": 81
-        },
-        {
-          "symbol": "CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-GO--FETCHHINT",
-          "path": "internal/composition/registry_env.go",
-          "line": 99
         },
         {
           "symbol": "CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-GO--HASDEFAULTROUTE",
@@ -71760,6 +71757,32 @@
       "parents": [
         "CAP-EMG-MODEL-VALIDATION"
       ]
+    },
+    {
+      "id": "REQ-EMG-360",
+      "text": "If module resolves to no registry, then the engineering model go shall report the dependency as composition.module_fetch_failed with the CUE_REGISTRY remedy.",
+      "units": [
+        "EVT-GENERATION-RUN-REQUESTED",
+        "EVT-MODEL-CHECK-REQUESTED",
+        "FLOW-MODEL-CHANGE-TO-VERIFIED-ARTIFACTS",
+        "FLOW-MODEL-CHECK",
+        "FU-SYSTEM-COMPOSITION"
+      ],
+      "code": [
+        {
+          "symbol": "CODE-INTERNAL-COMPOSITION-REGISTRY-ENV-GO--FETCHHINT",
+          "path": "internal/composition/registry_env.go",
+          "line": 99
+        }
+      ],
+      "verifications": [
+        "VER-INF-TEST-REGISTRY_ENV_TEST-DA51DF"
+      ],
+      "result": "not-run",
+      "status": "implemented",
+      "parents": [
+        "CAP-EMG-SYSTEM-COMPOSITION"
+      ]
     }
   ],
   "danglingLinks": null,
@@ -71769,10 +71792,10 @@
     "REQ-EMG-184"
   ],
   "summary": {
-    "requirements": 337,
-    "implemented": 328,
-    "tested": 321,
-    "testLinked": 321,
+    "requirements": 338,
+    "implemented": 329,
+    "tested": 322,
+    "testLinked": 322,
     "passed": 13,
     "delegated": 0,
     "orphan": 3,

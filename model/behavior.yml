@@ -1915,6 +1915,7 @@ behavior:
     - validate-structurizr-dsl
     - run-sysml-toolchain
     - fetch-model-module
+    - report-module-fetch-failed
     - follow-naf-specification
     - validate-trlc-requirements
     - read-lobster-activity
@@ -1974,7 +1975,7 @@ behavior:
       sourceRef: FU-CLI-ORCHESTRATION
       destinationRef: FU-SYSTEM-COMPOSITION
       interfaceRef: IF-GO-PKG-COMPOSITION
-      action: 'engws resolves module locations through NewModuleResolver of the internal/composition package, which names no public registry by default, merges the routes of engws stage --serve with HasDefaultRoute and CUERegistryNone, and passes ResolutionOptions with LockModeCheck to the compositions of bump and review-links, whose composition result it reads; those compositions run through the root facade and internal/linkreview.'
+      action: 'engws resolves module locations through NewModuleResolver of the internal/composition package, which names no public registry by default, merges the routes of engws stage --serve with HasDefaultRoute and CUERegistryNone, and builds the ResolutionOptions (LockModeCheck) of the bump and review-links compositions and reads their composition result with the types of the package.'
       dataRefs:
       - DO-COMPOSITION-RESULT
     - id: run-go-toolchain
@@ -2028,9 +2029,17 @@ behavior:
       sourceRef: FU-SYSTEM-COMPOSITION
       destinationRef: REF-CUE-OCI-MODULE-REGISTRY
       interfaceRef: IF-CUE-OCI-REGISTRY-API
-      action: 'Composition fetches the model module of a dependency at its exact version from the CUE OCI registry into the module cache.'
+      action: 'Composition fetches the model module of a dependency at its exact version from the registry CUE_REGISTRY names (none by default, ADR-EMG-332) into the module cache.'
       dataRefs:
       - DO-MODEL-MODULE-ARCHIVE
+      onError:
+      - report-module-fetch-failed
+    - id: report-module-fetch-failed
+      kind: notification
+      ref: FU-SYSTEM-COMPOSITION
+      action: 'Composition reports the dependency as composition.module_fetch_failed; while CUE_REGISTRY is unset or blank the message says how to set it (REQ-EMG-360).'
+      dataOut:
+      - DO-MODEL-DIAGNOSTICS
     - id: follow-naf-specification
       kind: integration_call
       ref: REF-NAF-V4-1-SPECIFICATION
@@ -2154,7 +2163,7 @@ behavior:
   - type: depends_on
     from: FU-CLI-ORCHESTRATION
     to: IF-GO-PKG-COMPOSITION
-    description: engws resolves CUE modules with the module resolver of the engine (no public registry by default) and merges the staging routes with its route rules.
+    description: engws resolves CUE modules with the module resolver of the engine (no public registry by default), merges the staging routes with its route rules and builds the resolution options (lock check) of its compositions.
   - type: depends_on
     from: FU-MODEL-CHANGE
     to: IF-GO-PKG-MODEL
