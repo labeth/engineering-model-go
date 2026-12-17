@@ -812,6 +812,12 @@ package 'engineering-model-go' {
     attribute 'ADR-EMG-332';
 
     @EngineeringElement {
+        sourceId = "ADR-EMG-333";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-333';
+
+    @EngineeringElement {
         sourceId = "AV-COMPOSED-MODEL-CONTENT";
         conceptKind = "engineering_extension";
     }
@@ -7777,6 +7783,15 @@ package 'engineering-model-go' {
     requirement def 'REQ-EMG-360' {
         attribute 'text' : 'String' = "If cue registry is unset, then the engineering model go shall report each dependency that must be fetched as composition.module_fetch_failed with the CUE_REGISTRY remedy.";
         attribute 'notes' : 'String' = "ADR-EMG-332. With no registry for a module, a dependency that must be fetched (not replaced by a workspace checkout and not reused from the module cache) fails with composition.module_fetch_failed; with CUE_REGISTRY unset or blank its message says that CUE_REGISTRY is not set and how to set it, and a person opts in by setting CUE_REGISTRY. No machine: a stateless outcome of one fetch, with no mode or state; verified by TestAFetchWithoutCUERegistrySaysHowToSetOne and TestTheFetchHintIsOnlyForAMissingRegistry.\nAI approved: claude-opus-5-5 2026-12-15 (ADR-EMG-301): the text as corrected after the review of pull request 67 (item A of ADR-EMG-332).";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-361";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-361' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each reference designator that two blocks of one board state, each block designator that the read schematic of its board does not put in that block, each connector designator that no port of its board names and, on a board whose blocks state designators, each port whose connector no block of the board states.";
+        attribute 'notes' : 'String' = "ADR-EMG-333 (proposed). A block may state the reference designators of the parts it owns on its board (electronics.blocks[].designators, optional, a list because one block owns several parts), and the Go model gives the block of a designator (ElectronicsModel.BlockOfDesignator, Block.HasDesignator) and of a port connector (ElectronicsModel.PortBlock; a port without a board resolves only in a model of one board). electronics.designator_duplicate (an error at every tier): a designator that an earlier block of the board, or the same block, states. electronics.designator_block_mismatch (an error at every tier, read from the schematic): a designator that is no symbol of the board or whose symbol is in another block. electronics.designator_unused (a warning at every tier): a connector designator (J, P or CN, model.IsConnectorDesignator) that no port of the board names; an IC or a passive needs no port. electronics.port_designator_unowned (tier row WWWEE): a port whose connector no block of its board states, on a board where a block states designators; a board whose blocks state none is not asked. A port without a board counts for every board when designator_unused looks for a port, and resolves to a block only in a model of one board. The lists may be partial: a designator that BlockOfDesignator does not find may still be in a block of the schematic. Each fires only on the new designators field, so they are opt-in codes and need no rollout. Proposed by the implementing agent; it needs the approval of a person.";
     }
 
     @EngineeringElement {

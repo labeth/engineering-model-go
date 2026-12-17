@@ -17,11 +17,9 @@ import (
 	"github.com/labeth/engineering-model-go/internal/validate"
 )
 
-// The reference prefixes the analyses recognize.
-var (
-	icPrefixes        = map[string]bool{"U": true, "IC": true}
-	connectorPrefixes = map[string]bool{"J": true, "P": true, "CN": true}
-)
+// icPrefixes are the reference prefixes of an IC; model.IsConnectorDesignator
+// recognizes a connector.
+var icPrefixes = map[string]bool{"U": true, "IC": true}
 
 // unconnectedPrefix starts the name KiCad gives the net of a single pin.
 const unconnectedPrefix = "unconnected-"
@@ -253,7 +251,7 @@ func (c *checker) decoupled(s kicad.Symbol, net string) bool {
 func (c *checker) checkConnectorPins() {
 	mapped := c.mappedPins()
 	for _, ref := range sortedKeys(mapped) {
-		if connectorPrefixes[kicad.RefPrefix(ref)] && c.fitted(ref) {
+		if model.IsConnectorDesignator(ref) && c.fitted(ref) {
 			c.checkConnector(c.symbolIndex()[ref], mapped[ref])
 		}
 	}

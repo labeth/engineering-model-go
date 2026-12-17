@@ -185,3 +185,43 @@ func (c *checker) checkSymbolPart(s kicad.Symbol) {
 		c.report(CodePartMismatch, s.Source, fmt.Sprintf("symbol %s has MPN %q, but its part %q is %q", s.Reference, mpn, p.ID, p.MPN))
 	}
 }
+
+// checkDesignators reports each designator a block of the board states
+// that is no symbol of the board's schematic, or whose symbol is in another
+// block (its own EM_BLOCK, else its sheet's; ADR-EMG-333).
+// TRLC-LINKS: REQ-EMG-361
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func (c *checker) checkDesignators() {
+	for i, b := range c.x.b.Electronics.Electronics.Blocks {
+		if strings.TrimSpace(b.Board) != c.scan.Board.ID {
+			continue
+		}
+		for j, d := range b.Designators {
+			c.checkDesignator(blockPath(i)+".designators["+itoa(j)+"]", b.ID, strings.TrimSpace(d))
+		}
+	}
+}
+
+// checkDesignator reports one designator of a block that the schematic
+// lacks or puts in another block.
+// TRLC-LINKS: REQ-EMG-361
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func (c *checker) checkDesignator(path, block, d string) {
+	owner, ok := c.scan.SymbolBlock[d]
+	switch {
+	case !ok:
+		c.report(CodeDesignatorBlockMismatch, path, fmt.Sprintf("block %q states designator %s, which the schematic of board %q does not have", block, d, c.scan.Board.ID))
+	case owner != block:
+		c.report(CodeDesignatorBlockMismatch, path, fmt.Sprintf("block %q states designator %s, but the schematic of board %q puts %s in %s", block, d, c.scan.Board.ID, d, orElse(blockLabel(owner), "no block")))
+	}
+}
+
+// blockLabel names a block for a message, and is empty for no block.
+// TRLC-LINKS: REQ-EMG-361
+// ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
+func blockLabel(id string) string {
+	if id == "" {
+		return ""
+	}
+	return fmt.Sprintf("block %q", id)
+}

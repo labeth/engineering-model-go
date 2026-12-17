@@ -784,7 +784,7 @@ One projected view of the model. View IDs are free-form.
 
 ### Block
 
-A functional block: one hierarchical sheet, by its sheet path of sheet names from the root (/power/; / is the root sheet), the functional units (FU-*) or hardware items (HW-*) it realizes and the requirements allocated to it. A requirement allocated to a block (here or by its appliesTo) is implemented in hardware once the block's sheet has a part.
+A functional block: one hierarchical sheet, by its sheet path of sheet names from the root (/power/; / is the root sheet), the functional units (FU-*) or hardware items (HW-*) it realizes and the requirements allocated to it. A requirement allocated to a block (here or by its appliesTo) is implemented in hardware once the block's sheet has a part. designators are the reference designators of the parts the block owns on its board (U1, J4, R1), so a reader of the model finds the block, and what it realizes, of the connector a port names without reading KiCad (ADR-EMG-333). A block may own several. Each is unique on its board (electronics.designator_duplicate); a connector one (J, P or CN) that no port of the board names is electronics.designator_unused; once a block of a board states designators, a port of that board whose connector no block states is electronics.port_designator_unowned (tier row WWWEE); and the schematic must have each as a symbol of the block (electronics.designator_block_mismatch).
 
 ### Board
 

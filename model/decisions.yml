@@ -4178,3 +4178,42 @@ decisions:
   consequences:
   - 'DEC-HEALTH-EA-BOARD-SIMULATORS-2026-12-14 stays accepted as it is; this decision only adds the one item to the one value health.policyDecision takes.'
   - 'REQ-EMG-360 leaves the item when a person has reviewed it and engws status-suggest records verified; the control leaves it when VER-NO-PUBLIC-REGISTRY-DEFAULT is recorded pass.'
+- id: ADR-EMG-333
+  title: A block states the reference designators of the parts it owns
+  status: proposed
+  date: 2026-12-17
+  context: |-
+    A board lists its connector and chip designators only through ports: a port names its board, its connector
+    designator, a pin, a signal and a hardware interface. A block names its board, its sheet and what it realizes, but
+    no designator, so nothing in the model says that U1 is the MCU block that realizes the MCU hardware item. KiCad knows
+    it (the EM_BLOCK of the symbol's sheet), but a reader of the model alone, such as a viewer that opens a part and
+    shows its connectors and pins, has to guess the owner from the buses that pass through a connector, and the guess
+    fails when two parts of a board share the same buses. Options considered: (a) one designator per block (not
+    chosen: a block owns several parts, such as a connector block with J2 and its ESD diode, or a sensor block with two
+    ICs and their pull-ups, as the fixture board shows); (b) a list of designators on the block (chosen); (c) a block
+    field on the port (not chosen: it states the owner once per pin instead of once per part, and leaves the parts
+    without ports unowned); (d) no field, the reader parses KiCad (not chosen: it is the gap); (e) the engine derives
+    the designator map from the schematic (it already knows the block of each symbol) and exports or generates it (not
+    chosen: a reader of the model without KiCad files or the engine, such as a published model, still has no owner;
+    the chosen field states a fact the schematic also holds, so the schematic check keeps the two in step). Proposed
+    by the implementing agent; it needs the acceptance of a person.
+  decision: |-
+    A block may state designators, the reference designators of the parts it owns on its board. The field is optional;
+    the electronics Go model returns the block of a designator on a board and the block of a port's connector. A
+    designator names one part of its board, so two blocks of one board stating it, or one block twice, is
+    electronics.designator_duplicate, an error at every tier. Where the schematic is read, a designator must be a symbol
+    of the board in that block (its own EM_BLOCK, else its sheet's): electronics.designator_block_mismatch, an error at
+    every tier. A connector designator (J, P or CN) that no port of the board names is electronics.designator_unused, a
+    warning at every tier, because a connector without ports may be legitimate (a debug header) but is often a typo; an
+    IC or a passive is not asked, since ports name connector pins and most parts have none. Once a block of a board
+    states designators, a port of that board whose connector no block states is electronics.port_designator_unowned,
+    tier row WWWEE: a warning up to mvp and an error at product and operational, where a reader must find the owner of
+    every port. A board whose blocks state none is not asked, and a port without a board only in a model of one board.
+  consequences:
+  - 'A model written before the field reports nothing new at any tier: every rule fires only on the designators field, so the codes are opt-in and need no rollout (rule 4 of engineRollouts).'
+  - 'A board that adopts designators at product or operational has to state the owner of every port connector before the board is clean.'
+  - 'model.IsConnectorDesignator is the one definition of a connector reference (J, P, CN), shared with electronics.connector_pin_unmapped.'
+  - 'The lists may be partial: the schematic check holds each stated designator to a symbol of its block, but nothing asks a block to state every symbol of its sheet except the port connectors from product, so a designator no block states may still have a block in KiCad.'
+  - 'A connector that legitimately carries no port (a debug header) keeps electronics.designator_unused as a warning at every tier; the owner may choose a way to accept it instead, such as limiting the rule to connectors with used signal pins.'
+  - 'A board-only footprint (a mounting hole or fiducial) has no symbol, so stating its designator is electronics.designator_block_mismatch.'
+  - 'An engine of v0.20.1 or older rejects a model that writes designators (#Block is closed), so a project moves its engine pin before it uses the field; the authoring contract stays engineering-model.authoring.v12 (an optional field).'

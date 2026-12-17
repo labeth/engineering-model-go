@@ -120,7 +120,7 @@ func (x *index) railOn(board, net string) (model.Rail, bool) {
 
 // Scan reads and checks the KiCad sources of the boards of b; a model
 // without an electronics document yields nothing.
-// TRLC-LINKS: REQ-EMG-311, REQ-EMG-312, REQ-EMG-313, REQ-EMG-314, REQ-EMG-315, REQ-EMG-316, REQ-EMG-317, REQ-EMG-318, REQ-EMG-319, REQ-EMG-321, REQ-EMG-323, REQ-EMG-324, REQ-EMG-325, REQ-EMG-327, REQ-EMG-328, REQ-EMG-329, REQ-EMG-332, REQ-EMG-334
+// TRLC-LINKS: REQ-EMG-311, REQ-EMG-312, REQ-EMG-313, REQ-EMG-314, REQ-EMG-315, REQ-EMG-316, REQ-EMG-317, REQ-EMG-318, REQ-EMG-319, REQ-EMG-321, REQ-EMG-323, REQ-EMG-324, REQ-EMG-325, REQ-EMG-327, REQ-EMG-328, REQ-EMG-329, REQ-EMG-332, REQ-EMG-334, REQ-EMG-361
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS, FLOW-ELECTRONICS-CHECK, DO-KICAD-DESIGN
 func Scan(b model.Bundle) Result {
 	if !b.Sources.Has("electronics") {
@@ -158,7 +158,7 @@ type checker struct {
 
 // run reads the board and runs its checks; placed collects the boards each
 // port is on.
-// TRLC-LINKS: REQ-EMG-311, REQ-EMG-323, REQ-EMG-332
+// TRLC-LINKS: REQ-EMG-311, REQ-EMG-323, REQ-EMG-332, REQ-EMG-361
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
 func (c *checker) run(placed map[string][]string) {
 	if !c.read() {
@@ -166,6 +166,7 @@ func (c *checker) run(placed map[string][]string) {
 	}
 	c.checkOwnership()
 	c.checkSymbols()
+	c.checkDesignators()
 	c.checkDesignPackage()
 	if c.scan.Netlist == nil {
 		return

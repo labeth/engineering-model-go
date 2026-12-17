@@ -525,6 +525,7 @@ publications:
   - REQ-EMG-358
   - REQ-EMG-359
   - REQ-EMG-360
+  - REQ-EMG-361
   views:
   - VIEW-ARCHITECTURE-INTENT
   - VIEW-TRACEABILITY
