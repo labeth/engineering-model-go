@@ -4218,8 +4218,10 @@ composition.module_fetch_failed; while CUE_REGISTRY is unset or blank its messag
 [[ADR-EMG-333]]
 == ADR-EMG-333: A block states the reference designators of the parts it owns
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-17
+Accepted by:: @labeth, on 2026-12-17, role owner, independence author
+Acceptance statement:: The repository owner, 2026-12-17, verbatim: "Accept (Recommended)", the answer the owner chose in the supervising agent's question dialog on decision 1 of pull request #74, whether to accept ADR-EMG-333 (the question and its answer labels written by the agent). Recorded by the implementing agent on the owner's instruction.
 
 === Context
 
@@ -4236,7 +4238,8 @@ without ports unowned); (d) no field, the reader parses KiCad (not chosen: it is
 the designator map from the schematic (it already knows the block of each symbol) and exports or generates it (not
 chosen: a reader of the model without KiCad files or the engine, such as a published model, still has no owner;
 the chosen field states a fact the schematic also holds, so the schematic check keeps the two in step). Proposed
-by the implementing agent; it needs the acceptance of a person.
+by the implementing agent and accepted by the repository owner on 2026-12-17 (acceptedBy). The owner also kept
+electronics.designator_unused a warning for a connector without ports, verbatim: "Keep the warning (Recommended)".
 
 === Decision
 
@@ -4258,7 +4261,7 @@ every port. A board whose blocks state none is not asked, and a port without a b
 - A board that adopts designators at product or operational has to state the owner of every port connector before the board is clean.
 - model.IsConnectorDesignator is the one definition of a connector reference (J, P, CN), shared with electronics.connector_pin_unmapped.
 - The lists may be partial: the schematic check holds each stated designator to a symbol of its block, but nothing asks a block to state every symbol of its sheet except the port connectors from product, so a designator no block states may still have a block in KiCad.
-- A connector that legitimately carries no port (a debug header) keeps electronics.designator_unused as a warning at every tier; the owner may choose a way to accept it instead, such as limiting the rule to connectors with used signal pins.
+- A connector that legitimately carries no port (a debug header) keeps electronics.designator_unused as a warning at every tier, as the owner chose.
 - A board-only footprint (a mounting hole or fiducial) has no symbol, so stating its designator is electronics.designator_block_mismatch.
 - An engine of v0.20.1 or older rejects a model that writes designators (#Block is closed), so a project moves its engine pin before it uses the field; the authoring contract stays engineering-model.authoring.v12 (an optional field).
 

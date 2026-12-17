@@ -8,7 +8,7 @@ semantic versioning.
 
 ### Added
 
-- **A block states the reference designators of the parts it owns (ADR-EMG-333, REQ-EMG-361, both proposed).** The
+- **A block states the reference designators of the parts it owns (ADR-EMG-333, REQ-EMG-361).** The
   electronics block gains the optional `designators` list (U1, J4, R1), so a reader of the model finds the block, and
   the hardware item or functional unit it realizes, of the connector a port names without reading KiCad or guessing
   from the buses that pass through it. The Go model gives the block of a designator,
@@ -33,8 +33,9 @@ semantic versioning.
 
 ### Model
 
-- ADR-EMG-333 and REQ-EMG-361 are proposed: they wait for a person to accept the decision and approve the
-  requirement, and for the review debt of the requirement to be recorded.
+- The repository owner accepted ADR-EMG-333 and approved REQ-EMG-361 on 2026-12-17 and reviewed pull request #74;
+  REQ-EMG-361 is verified, with its linked tests and the RED checks of `scripts/red-checks/block-designators.json`
+  (`engws status-suggest`).
 
 ## [0.20.1] — 2026-12-15: `engws check` runs the node check wrapper
 

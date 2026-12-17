@@ -41198,7 +41198,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--EFFECTIVETIER",
           "path": "internal/validate/tier_policy.go",
-          "line": 410
+          "line": 411
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-VALIDATE-GO--APPENDAMBIGUOUSCODEREFERENCES",
@@ -41636,92 +41636,92 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLY",
           "path": "internal/validate/tier_policy.go",
-          "line": 607
+          "line": 608
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYROW",
           "path": "internal/validate/tier_policy.go",
-          "line": 626
+          "line": 627
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 510
+          "line": 511
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 563
+          "line": 564
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICYAT",
           "path": "internal/validate/tier_policy.go",
-          "line": 519
+          "line": 520
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--CORECODES",
           "path": "internal/validate/tier_policy.go",
-          "line": 254
+          "line": 255
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--EFFECTIVETIER",
           "path": "internal/validate/tier_policy.go",
-          "line": 410
+          "line": 411
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--ISCORECODE",
           "path": "internal/validate/tier_policy.go",
-          "line": 295
+          "line": 296
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--LETTERSEVERITY",
           "path": "internal/validate/tier_policy.go",
-          "line": 317
+          "line": 318
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--LINE",
           "path": "internal/validate/tier_policy.go",
-          "line": 647
+          "line": 648
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--MATCHCODEPATTERN",
           "path": "internal/validate/tier_policy.go",
-          "line": 307
+          "line": 308
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--NEWTIERPOLICYRUN",
           "path": "internal/validate/tier_policy.go",
-          "line": 588
+          "line": 589
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--RAISED",
           "path": "internal/validate/tier_policy.go",
-          "line": 436
+          "line": 437
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--REQUIREDFROM",
           "path": "internal/validate/tier_policy.go",
-          "line": 339
+          "line": 340
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--ROWSEVERITIES",
           "path": "internal/validate/tier_policy.go",
-          "line": 329
+          "line": 330
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--TIERKEYED",
           "path": "internal/validate/tier_policy.go",
-          "line": 400
+          "line": 401
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--TIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 353
+          "line": 354
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--TIERPOLICYMARKDOWN",
           "path": "internal/validate/tier_policy.go",
-          "line": 373
+          "line": 374
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-VALIDATE-GO--AVIATIONSCHEMAVERSION",
@@ -42437,22 +42437,22 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLY",
           "path": "internal/validate/tier_policy.go",
-          "line": 607
+          "line": 608
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 510
+          "line": 511
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 563
+          "line": 564
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICYAT",
           "path": "internal/validate/tier_policy.go",
-          "line": 519
+          "line": 520
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-VALIDATE-GO--APPENDAMBIGUOUSCODEREFERENCES",
@@ -42562,32 +42562,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLY",
           "path": "internal/validate/tier_policy.go",
-          "line": 607
+          "line": 608
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYROW",
           "path": "internal/validate/tier_policy.go",
-          "line": 626
+          "line": 627
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 510
+          "line": 511
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 563
+          "line": 564
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICYAT",
           "path": "internal/validate/tier_policy.go",
-          "line": 519
+          "line": 520
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--EFFECTIVEREQUIREMENTLINKMODE",
           "path": "internal/validate/tier_policy.go",
-          "line": 426
+          "line": 427
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--EFFECTIVEREQUIREMENTLINKMODE",
@@ -43369,77 +43369,77 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--ACTIVEPOAMITEMS",
           "path": "internal/validate/tier_policy.go",
-          "line": 692
+          "line": 693
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLY",
           "path": "internal/validate/tier_policy.go",
-          "line": 607
+          "line": 608
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYDEFER",
           "path": "internal/validate/tier_policy.go",
-          "line": 663
+          "line": 664
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 510
+          "line": 511
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 563
+          "line": 564
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICYAT",
           "path": "internal/validate/tier_policy.go",
-          "line": 519
+          "line": 520
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--ASOF",
           "path": "internal/validate/tier_policy.go",
-          "line": 490
+          "line": 491
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--DEFERRABLE",
           "path": "internal/validate/tier_policy.go",
-          "line": 676
+          "line": 677
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--HONOURSDEFERS",
           "path": "internal/validate/tier_policy.go",
-          "line": 707
+          "line": 708
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--ISCORECODE",
           "path": "internal/validate/tier_policy.go",
-          "line": 295
+          "line": 296
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--ISNONDEFERRABLE",
           "path": "internal/validate/tier_policy.go",
-          "line": 283
+          "line": 284
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--NONDEFERRABLECODES",
           "path": "internal/validate/tier_policy.go",
-          "line": 276
+          "line": 277
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--POAMCOMPLETED",
           "path": "internal/validate/tier_policy.go",
-          "line": 716
+          "line": 717
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--POAMOVERDUE",
           "path": "internal/validate/tier_policy.go",
-          "line": 724
+          "line": 725
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--SETASOF",
           "path": "internal/validate/tier_policy.go",
-          "line": 476
+          "line": 477
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--APPLYTIERPOLICY",
@@ -43670,12 +43670,12 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--RENDERSDESPITE",
           "path": "internal/validate/tier_policy.go",
-          "line": 455
+          "line": 456
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--TIERKEYED",
           "path": "internal/validate/tier_policy.go",
-          "line": 400
+          "line": 401
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--RENDERSDESPITE",
@@ -58660,22 +58660,22 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLY",
           "path": "internal/validate/tier_policy.go",
-          "line": 607
+          "line": 608
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 563
+          "line": 564
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICYAT",
           "path": "internal/validate/tier_policy.go",
-          "line": 519
+          "line": 520
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--NEWTIERPOLICYRUN",
           "path": "internal/validate/tier_policy.go",
-          "line": 588
+          "line": 589
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--APPLYTIERPOLICYWITH",
@@ -58814,17 +58814,17 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYDEFER",
           "path": "internal/validate/tier_policy.go",
-          "line": 663
+          "line": 664
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 563
+          "line": 564
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICYAT",
           "path": "internal/validate/tier_policy.go",
-          "line": 519
+          "line": 520
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--APPLYTIERPOLICYWITH",
@@ -58894,7 +58894,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYTIERPOLICY",
           "path": "internal/validate/tier_policy.go",
-          "line": 563
+          "line": 564
         }
       ],
       "verifications": [
@@ -59945,7 +59945,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYDEFER",
           "path": "internal/validate/tier_policy.go",
-          "line": 663
+          "line": 664
         }
       ],
       "verifications": [
@@ -66364,52 +66364,52 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BLOCK",
           "path": "internal/model/electronics.go",
-          "line": 254
+          "line": 259
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BOARD",
           "path": "internal/model/electronics.go",
-          "line": 50
+          "line": 53
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--ELECTRONICSDOCUMENT",
           "path": "internal/model/electronics.go",
-          "line": 18
+          "line": 21
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--ELECTRONICSMODEL",
           "path": "internal/model/electronics.go",
-          "line": 26
+          "line": 29
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--ELECTRONICSVERIFICATION",
           "path": "internal/model/electronics.go",
-          "line": 514
+          "line": 599
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--LAYOUTCONSTRAINT",
           "path": "internal/model/electronics.go",
-          "line": 414
+          "line": 499
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--NETCLASS",
           "path": "internal/model/electronics.go",
-          "line": 401
+          "line": 486
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PART",
           "path": "internal/model/electronics.go",
-          "line": 434
+          "line": 519
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PORT",
           "path": "internal/model/electronics.go",
-          "line": 295
+          "line": 380
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--RAIL",
           "path": "internal/model/electronics.go",
-          "line": 316
+          "line": 401
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--ADDOPTIONALDOCUMENTS",
@@ -66449,27 +66449,27 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ADD",
           "path": "internal/validate/electronics.go",
-          "line": 170
+          "line": 171
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ADDELECTRONICSKINDS",
           "path": "internal/validate/electronics.go",
-          "line": 97
+          "line": 98
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--BOARDANDBLOCKREFS",
           "path": "internal/validate/electronics.go",
-          "line": 204
+          "line": 205
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKREFERENCE",
           "path": "internal/validate/electronics.go",
-          "line": 148
+          "line": 149
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKREFERENCES",
           "path": "internal/validate/electronics.go",
-          "line": 137
+          "line": 138
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ELECTRONICSDIAGNOSTICS",
@@ -66479,37 +66479,37 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ELECTRONICSKINDS",
           "path": "internal/validate/electronics.go",
-          "line": 67
+          "line": 68
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--MANYREF",
           "path": "internal/validate/electronics.go",
-          "line": 129
+          "line": 130
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ONEREF",
           "path": "internal/validate/electronics.go",
-          "line": 122
+          "line": 123
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--OPTIONALREF",
           "path": "internal/validate/electronics.go",
-          "line": 261
+          "line": 262
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--PARTANDVERIFICATIONREFS",
           "path": "internal/validate/electronics.go",
-          "line": 243
+          "line": 244
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--RAILANDPORTREFS",
           "path": "internal/validate/electronics.go",
-          "line": 220
+          "line": 221
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--REFERENCES",
           "path": "internal/validate/electronics.go",
-          "line": 178
+          "line": 179
         }
       ],
       "verifications": [
@@ -66568,7 +66568,7 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-CODES-GO--SEVERITYOF",
           "path": "internal/electronics/codes.go",
-          "line": 77
+          "line": 80
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-NETS-GO--CHECKNETLISTFRESH",
@@ -66603,7 +66603,7 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--ABS",
           "path": "internal/electronics/scan.go",
-          "line": 260
+          "line": 261
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--NEWINDEX",
@@ -66613,17 +66613,17 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--READ",
           "path": "internal/electronics/scan.go",
-          "line": 225
+          "line": 226
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--READNETLIST",
           "path": "internal/electronics/scan.go",
-          "line": 243
+          "line": 244
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--REPORT",
           "path": "internal/electronics/scan.go",
-          "line": 202
+          "line": 203
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--RUN",
@@ -66873,12 +66873,12 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BOARD",
           "path": "internal/model/electronics.go",
-          "line": 50
+          "line": 53
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-RULES-GO--ELECTRONICSREMEDY",
           "path": "internal/validate/electronics_rules.go",
-          "line": 77
+          "line": 81
         }
       ],
       "verifications": [
@@ -66956,17 +66956,17 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BLOCK",
           "path": "internal/model/electronics.go",
-          "line": 254
+          "line": 259
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--NORMALIZESHEETPATH",
           "path": "internal/model/electronics.go",
-          "line": 276
+          "line": 361
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--SHEETPATH",
           "path": "internal/model/electronics.go",
-          "line": 268
+          "line": 353
         }
       ],
       "verifications": [
@@ -67035,12 +67035,12 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--SPLITLIST",
           "path": "internal/electronics/scan.go",
-          "line": 267
+          "line": 268
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BLOCK",
           "path": "internal/model/electronics.go",
-          "line": 254
+          "line": 259
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERELECTRONICS",
@@ -67050,27 +67050,27 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--BOARDANDBLOCKREFS",
           "path": "internal/validate/electronics.go",
-          "line": 204
+          "line": 205
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKREFERENCE",
           "path": "internal/validate/electronics.go",
-          "line": 148
+          "line": 149
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKREFERENCES",
           "path": "internal/validate/electronics.go",
-          "line": 137
+          "line": 138
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ELECTRONICSKINDS",
           "path": "internal/validate/electronics.go",
-          "line": 67
+          "line": 68
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--REFERENCES",
           "path": "internal/validate/electronics.go",
-          "line": 178
+          "line": 179
         }
       ],
       "verifications": [
@@ -67165,37 +67165,37 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--HARDWARESIGNAL",
           "path": "internal/model/electronics.go",
-          "line": 638
+          "line": 723
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PORT",
           "path": "internal/model/electronics.go",
-          "line": 295
+          "line": 380
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--SIGNAL",
           "path": "internal/model/electronics.go",
-          "line": 647
+          "line": 732
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKCARRIEDSIGNALS",
           "path": "internal/validate/electronics.go",
-          "line": 333
+          "line": 334
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKINTERFACESIGNALS",
           "path": "internal/validate/electronics.go",
-          "line": 345
+          "line": 346
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKPORTS",
           "path": "internal/validate/electronics.go",
-          "line": 284
+          "line": 285
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKPORTSIGNAL",
           "path": "internal/validate/electronics.go",
-          "line": 303
+          "line": 304
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ELECTRONICSDIAGNOSTICS",
@@ -67205,17 +67205,17 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--HARDWAREINTERFACES",
           "path": "internal/validate/electronics.go",
-          "line": 271
+          "line": 272
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--RAILANDPORTREFS",
           "path": "internal/validate/electronics.go",
-          "line": 220
+          "line": 221
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--SIGNALNAMES",
           "path": "internal/validate/electronics.go",
-          "line": 318
+          "line": 319
         }
       ],
       "verifications": [
@@ -67271,32 +67271,32 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--GROUNDS",
           "path": "internal/model/electronics.go",
-          "line": 241
+          "line": 244
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--MARGIN",
           "path": "internal/model/electronics.go",
-          "line": 373
+          "line": 458
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--RAIL",
           "path": "internal/model/electronics.go",
-          "line": 316
+          "line": 401
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--RAILLOAD",
           "path": "internal/model/electronics.go",
-          "line": 392
+          "line": 477
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKRAILBUDGET",
           "path": "internal/validate/electronics.go",
-          "line": 376
+          "line": 377
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKRAILS",
           "path": "internal/validate/electronics.go",
-          "line": 358
+          "line": 359
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ELECTRONICSDIAGNOSTICS",
@@ -67306,12 +67306,12 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--NUM",
           "path": "internal/validate/electronics.go",
-          "line": 389
+          "line": 390
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--RAILANDPORTREFS",
           "path": "internal/validate/electronics.go",
-          "line": 220
+          "line": 221
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-POWER-GO--OWN",
@@ -67382,27 +67382,27 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BAND",
           "path": "internal/model/electronics.go",
-          "line": 384
+          "line": 469
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BOUNDED",
           "path": "internal/model/electronics.go",
-          "line": 670
+          "line": 755
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PART",
           "path": "internal/model/electronics.go",
-          "line": 434
+          "line": 519
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--REQUIREMENTQUANTITY",
           "path": "internal/model/electronics.go",
-          "line": 660
+          "line": 745
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--SUPPLYPIN",
           "path": "internal/model/electronics.go",
-          "line": 495
+          "line": 580
         },
         {
           "symbol": "CODE-INTERNAL-REQLINT-REQUIREMENT-MODELING-GO--KINDEXEMPT",
@@ -67412,12 +67412,12 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKRAILREQUIREMENT",
           "path": "internal/validate/electronics.go",
-          "line": 397
+          "line": 398
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKRAILS",
           "path": "internal/validate/electronics.go",
-          "line": 358
+          "line": 359
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ELECTRONICSDIAGNOSTICS",
@@ -67427,12 +67427,12 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--LIMITS",
           "path": "internal/validate/electronics.go",
-          "line": 426
+          "line": 427
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--OUTSIDE",
           "path": "internal/validate/electronics.go",
-          "line": 417
+          "line": 418
         }
       ],
       "verifications": [
@@ -67478,22 +67478,22 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--I2CADDRESS",
           "path": "internal/model/electronics.go",
-          "line": 504
+          "line": 589
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PART",
           "path": "internal/model/electronics.go",
-          "line": 434
+          "line": 519
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKPARTADDRESS",
           "path": "internal/validate/electronics.go",
-          "line": 476
+          "line": 477
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKPARTS",
           "path": "internal/validate/electronics.go",
-          "line": 441
+          "line": 442
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ELECTRONICSDIAGNOSTICS",
@@ -67503,7 +67503,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--PARTANDVERIFICATIONREFS",
           "path": "internal/validate/electronics.go",
-          "line": 243
+          "line": 244
         }
       ],
       "verifications": [
@@ -67550,12 +67550,12 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PART",
           "path": "internal/model/electronics.go",
-          "line": 434
+          "line": 519
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKPARTS",
           "path": "internal/validate/electronics.go",
-          "line": 441
+          "line": 442
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ELECTRONICSDIAGNOSTICS",
@@ -67565,7 +67565,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--MISSINGPARTFIELDS",
           "path": "internal/validate/electronics.go",
-          "line": 458
+          "line": 459
         }
       ],
       "verifications": [
@@ -67686,32 +67686,32 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--ELECTRONICSOUTPUTS",
           "path": "internal/model/electronics.go",
-          "line": 622
+          "line": 707
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--LAYOUTCONSTRAINT",
           "path": "internal/model/electronics.go",
-          "line": 414
+          "line": 499
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--NETCLASS",
           "path": "internal/model/electronics.go",
-          "line": 401
+          "line": 486
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKCONSTRAINTS",
           "path": "internal/validate/electronics.go",
-          "line": 493
+          "line": 494
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKNETCLASSPATTERNS",
           "path": "internal/validate/electronics.go",
-          "line": 507
+          "line": 508
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CONSTRAINTUNITPROBLEM",
           "path": "internal/validate/electronics.go",
-          "line": 521
+          "line": 522
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ELECTRONICSDIAGNOSTICS",
@@ -67880,7 +67880,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--ELECTRONICSVERIFICATION",
           "path": "internal/model/electronics.go",
-          "line": 514
+          "line": 599
         },
         {
           "symbol": "CODE-INTERNAL-TRACE-INTERFACES-GO--CODEREFOF",
@@ -67890,7 +67890,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--PARTANDVERIFICATIONREFS",
           "path": "internal/validate/electronics.go",
-          "line": 243
+          "line": 244
         }
       ],
       "verifications": [
@@ -68051,7 +68051,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--ELECTRONICSOUTPUTS",
           "path": "internal/model/electronics.go",
-          "line": 622
+          "line": 707
         }
       ],
       "verifications": [
@@ -68224,12 +68224,12 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--CHECKDESIGNPACKAGE",
           "path": "internal/electronics/scan.go",
-          "line": 189
+          "line": 190
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--OPTIONALFILE",
           "path": "internal/electronics/scan.go",
-          "line": 214
+          "line": 215
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--RUN",
@@ -68329,7 +68329,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BOARD",
           "path": "internal/model/electronics.go",
-          "line": 50
+          "line": 53
         }
       ],
       "verifications": [
@@ -68355,7 +68355,7 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-CODES-GO--SEVERITYOF",
           "path": "internal/electronics/codes.go",
-          "line": 77
+          "line": 80
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-DRC-GO--CHECKDRC",
@@ -68390,7 +68390,7 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--CHECKDESIGNPACKAGE",
           "path": "internal/electronics/scan.go",
-          "line": 189
+          "line": 190
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--SCAN",
@@ -68420,7 +68420,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--REPORTWAIVER",
           "path": "internal/model/electronics.go",
-          "line": 550
+          "line": 635
         }
       ],
       "verifications": [
@@ -68485,7 +68485,7 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--CHECKDESIGNPACKAGE",
           "path": "internal/electronics/scan.go",
-          "line": 189
+          "line": 190
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--SCAN",
@@ -68510,7 +68510,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PROJECTFILE",
           "path": "internal/model/electronics.go",
-          "line": 87
+          "line": 90
         }
       ],
       "verifications": [
@@ -68535,17 +68535,17 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--ENDOFLIFE",
           "path": "internal/model/electronics.go",
-          "line": 455
+          "line": 540
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PART",
           "path": "internal/model/electronics.go",
-          "line": 434
+          "line": 519
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PARTALTERNATE",
           "path": "internal/model/electronics.go",
-          "line": 467
+          "line": 552
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-DESIGN-GO--CHECKPARTLIFECYCLE",
@@ -68570,7 +68570,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--MISSINGPARTFIELDS",
           "path": "internal/validate/electronics.go",
-          "line": 458
+          "line": 459
         }
       ],
       "verifications": [
@@ -68705,7 +68705,7 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--CHECKDESIGNPACKAGE",
           "path": "internal/electronics/scan.go",
-          "line": 189
+          "line": 190
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--SCAN",
@@ -68765,7 +68765,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BOMFILE",
           "path": "internal/model/electronics.go",
-          "line": 113
+          "line": 116
         }
       ],
       "verifications": [
@@ -68855,7 +68855,7 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--CHECKDESIGNPACKAGE",
           "path": "internal/electronics/scan.go",
-          "line": 189
+          "line": 190
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--SCAN",
@@ -68880,17 +68880,17 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--ALLVARIANTS",
           "path": "internal/model/electronics.go",
-          "line": 102
+          "line": 105
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BOARDVARIANT",
           "path": "internal/model/electronics.go",
-          "line": 133
+          "line": 136
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PARTSUBSTITUTION",
           "path": "internal/model/electronics.go",
-          "line": 144
+          "line": 147
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-DESIGN-GO--CHECKVARIANTNAMES",
@@ -69127,7 +69127,7 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--CHECKDESIGNPACKAGE",
           "path": "internal/electronics/scan.go",
-          "line": 189
+          "line": 190
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--SCAN",
@@ -69142,22 +69142,22 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BOARDRELEASE",
           "path": "internal/model/electronics.go",
-          "line": 177
+          "line": 180
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--RELEASED",
           "path": "internal/model/electronics.go",
-          "line": 123
+          "line": 126
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--REPORTWAIVER",
           "path": "internal/model/electronics.go",
-          "line": 550
+          "line": 635
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--REQUIRED",
           "path": "internal/model/electronics.go",
-          "line": 186
+          "line": 189
         }
       ],
       "verifications": [
@@ -69554,27 +69554,27 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--AMBIENT",
           "path": "internal/model/electronics.go",
-          "line": 76
+          "line": 79
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--EFFICIENCY",
           "path": "internal/model/electronics.go",
-          "line": 357
+          "line": 442
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PARTREGULATOR",
           "path": "internal/model/electronics.go",
-          "line": 486
+          "line": 571
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PARTTHERMAL",
           "path": "internal/model/electronics.go",
-          "line": 477
+          "line": 562
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--RAILSUPPLY",
           "path": "internal/model/electronics.go",
-          "line": 341
+          "line": 426
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-DESIGN-GO--DESIGNREFS",
@@ -69589,7 +69589,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKRAILBUDGET",
           "path": "internal/validate/electronics.go",
-          "line": 376
+          "line": 377
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ELECTRONICSDIAGNOSTICS",
@@ -69699,102 +69699,102 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-ANALYSIS-GO--CHECKCONNECTOR",
           "path": "internal/electronics/analysis.go",
-          "line": 282
+          "line": 280
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-ANALYSIS-GO--CHECKCONNECTORPINS",
           "path": "internal/electronics/analysis.go",
-          "line": 253
+          "line": 251
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-ANALYSIS-GO--CHECKDECOUPLING",
           "path": "internal/electronics/analysis.go",
-          "line": 188
+          "line": 186
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-ANALYSIS-GO--CHECKICDECOUPLING",
           "path": "internal/electronics/analysis.go",
-          "line": 220
+          "line": 218
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-ANALYSIS-GO--COLLECTPULLUPS",
           "path": "internal/electronics/analysis.go",
-          "line": 77
+          "line": 75
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-ANALYSIS-GO--DECOUPLED",
           "path": "internal/electronics/analysis.go",
-          "line": 237
+          "line": 235
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-ANALYSIS-GO--FITTED",
           "path": "internal/electronics/analysis.go",
-          "line": 33
+          "line": 31
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-ANALYSIS-GO--GROUNDSET",
           "path": "internal/electronics/analysis.go",
-          "line": 200
+          "line": 198
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-ANALYSIS-GO--INTERFACEPULLUPS",
           "path": "internal/electronics/analysis.go",
-          "line": 132
+          "line": 130
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-ANALYSIS-GO--MAPPEDPINS",
           "path": "internal/electronics/analysis.go",
-          "line": 265
+          "line": 263
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-ANALYSIS-GO--NETPRESENCE",
           "path": "internal/electronics/analysis.go",
-          "line": 172
+          "line": 170
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-ANALYSIS-GO--OPENCOLLECTORS",
           "path": "internal/electronics/analysis.go",
-          "line": 105
+          "line": 103
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-ANALYSIS-GO--OPENDRAIN",
           "path": "internal/electronics/analysis.go",
-          "line": 164
+          "line": 162
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-ANALYSIS-GO--OPENDRAINNETS",
           "path": "internal/electronics/analysis.go",
-          "line": 146
+          "line": 144
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-ANALYSIS-GO--OTHER",
           "path": "internal/electronics/analysis.go",
-          "line": 58
+          "line": 56
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-ANALYSIS-GO--PULLEDUP",
           "path": "internal/electronics/analysis.go",
-          "line": 92
+          "line": 90
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-ANALYSIS-GO--PULLUPDIAGNOSTICS",
           "path": "internal/electronics/analysis.go",
-          "line": 120
+          "line": 118
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-ANALYSIS-GO--SIGNALNET",
           "path": "internal/electronics/analysis.go",
-          "line": 299
+          "line": 297
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-ANALYSIS-GO--SUPPLIED",
           "path": "internal/electronics/analysis.go",
-          "line": 212
+          "line": 210
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-ANALYSIS-GO--SYMBOLINDEX",
           "path": "internal/electronics/analysis.go",
-          "line": 41
+          "line": 39
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--RUN",
@@ -69815,6 +69815,11 @@
           "symbol": "CODE-INTERNAL-KICAD-NETLIST-GO--NETPINS",
           "path": "internal/kicad/netlist.go",
           "line": 238
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--ISCONNECTORDESIGNATOR",
+          "path": "internal/model/electronics.go",
+          "line": 314
         }
       ],
       "verifications": [
@@ -69854,7 +69859,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--SIMULATIONMEASURE",
           "path": "internal/model/electronics.go",
-          "line": 539
+          "line": 624
         }
       ],
       "verifications": [
@@ -69879,17 +69884,17 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-ANALYSIS-GO--INTERFACEPULLUPS",
           "path": "internal/electronics/analysis.go",
-          "line": 132
+          "line": 130
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-ANALYSIS-GO--NETPRESENCE",
           "path": "internal/electronics/analysis.go",
-          "line": 172
+          "line": 170
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-ANALYSIS-GO--PULLUPDIAGNOSTICS",
           "path": "internal/electronics/analysis.go",
-          "line": 120
+          "line": 118
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-NETS-GO--CHECKPORTS",
@@ -69919,22 +69924,22 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BOARDMATE",
           "path": "internal/model/electronics.go",
-          "line": 198
+          "line": 201
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--MATEDPIN",
           "path": "internal/model/electronics.go",
-          "line": 226
+          "line": 229
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--MATEEND",
           "path": "internal/model/electronics.go",
-          "line": 209
+          "line": 212
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PINPAIR",
           "path": "internal/model/electronics.go",
-          "line": 217
+          "line": 220
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-DESIGN-GO--ADDMATE",
@@ -70195,7 +70200,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--ELECTRONICSOUTPUTS",
           "path": "internal/model/electronics.go",
-          "line": 622
+          "line": 707
         },
         {
           "symbol": "CODE-INTERNAL-TRACE-INTERFACES-DATA-GO--FOREIGNMARKER",
@@ -70544,7 +70549,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--ELECTRONICSOUTPUTS",
           "path": "internal/model/electronics.go",
-          "line": 622
+          "line": 707
         }
       ],
       "verifications": [
@@ -70578,12 +70583,12 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BOARDSIMULATOR",
           "path": "internal/model/electronics.go",
-          "line": 581
+          "line": 666
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--EXTERNAL",
           "path": "internal/model/electronics.go",
-          "line": 598
+          "line": 683
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ELECTRONICSDIAGNOSTICS",
@@ -70593,7 +70598,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--SIMULATORREFS",
           "path": "internal/validate/electronics.go",
-          "line": 191
+          "line": 192
         }
       ],
       "verifications": [
@@ -70722,7 +70727,7 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-CODES-GO--SEVERITYOF",
           "path": "internal/electronics/codes.go",
-          "line": 77
+          "line": 80
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SIMULATOR-PARTS-GO--ACTIVEIC",
@@ -70807,7 +70812,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PART",
           "path": "internal/model/electronics.go",
-          "line": 434
+          "line": 519
         }
       ],
       "verifications": [
@@ -70839,7 +70844,7 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-CODES-GO--SEVERITYOF",
           "path": "internal/electronics/codes.go",
-          "line": 77
+          "line": 80
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SIMULATORS-GO--CHECKCONFIG",
@@ -70864,7 +70869,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--SIMULATORTOOL",
           "path": "internal/model/electronics.go",
-          "line": 607
+          "line": 692
         }
       ],
       "verifications": [
@@ -71853,6 +71858,109 @@
       "parents": [
         "CAP-EMG-SYSTEM-COMPOSITION"
       ]
+    },
+    {
+      "id": "REQ-EMG-361",
+      "text": "When model check is requested, the engineering model go shall report each reference designator that two blocks of one board state, each block designator that the read schematic of its board does not put in that block, each connector designator that no port of its board names and, on a board whose blocks state designators, each port whose connector no block of the board states.",
+      "units": [
+        "EVT-MODEL-CHECK-REQUESTED",
+        "FLOW-MODEL-CHECK",
+        "FU-ELECTRONICS-CHECKS",
+        "FU-MODEL-LOADER",
+        "FU-VALIDATION-ENGINE"
+      ],
+      "code": [
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-OWNERSHIP-GO--BLOCKLABEL",
+          "path": "internal/electronics/ownership.go",
+          "line": 222
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-OWNERSHIP-GO--CHECKDESIGNATOR",
+          "path": "internal/electronics/ownership.go",
+          "line": 209
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-OWNERSHIP-GO--CHECKDESIGNATORS",
+          "path": "internal/electronics/ownership.go",
+          "line": 194
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--RUN",
+          "path": "internal/electronics/scan.go",
+          "line": 163
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--SCAN",
+          "path": "internal/electronics/scan.go",
+          "line": 125
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BLOCK",
+          "path": "internal/model/electronics.go",
+          "line": 259
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BLOCKOFDESIGNATOR",
+          "path": "internal/model/electronics.go",
+          "line": 296
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--HASDESIGNATOR",
+          "path": "internal/model/electronics.go",
+          "line": 275
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--ISCONNECTORDESIGNATOR",
+          "path": "internal/model/electronics.go",
+          "line": 314
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PORTBLOCK",
+          "path": "internal/model/electronics.go",
+          "line": 341
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PORTBOARD",
+          "path": "internal/model/electronics.go",
+          "line": 327
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-DESIGNATORS-GO--CHECK",
+          "path": "internal/validate/electronics_designators.go",
+          "line": 63
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-DESIGNATORS-GO--CHECKDESIGNATORS",
+          "path": "internal/validate/electronics_designators.go",
+          "line": 45
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-DESIGNATORS-GO--CHECKPORTOWNER",
+          "path": "internal/validate/electronics_designators.go",
+          "line": 102
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-DESIGNATORS-GO--PORTONCONNECTOR",
+          "path": "internal/validate/electronics_designators.go",
+          "line": 86
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ELECTRONICSDIAGNOSTICS",
+          "path": "internal/validate/electronics.go",
+          "line": 45
+        }
+      ],
+      "verifications": [
+        "VER-INF-TEST-DESIGNATORS_TEST-20DF01",
+        "VER-INF-TEST-ELECTRONICS_DESIGNATORS_TEST-1D09A9",
+        "VER-INF-TEST-ELECTRONICS_DESIGNATOR_TEST-2E0203"
+      ],
+      "result": "not-run",
+      "status": "implemented",
+      "parents": [
+        "CAP-EMG-ELECTRONICS"
+      ]
     }
   ],
   "danglingLinks": null,
@@ -71862,10 +71970,10 @@
     "REQ-EMG-184"
   ],
   "summary": {
-    "requirements": 338,
-    "implemented": 329,
-    "tested": 322,
-    "testLinked": 322,
+    "requirements": 339,
+    "implemented": 330,
+    "tested": 323,
+    "testLinked": 323,
     "passed": 13,
     "delegated": 0,
     "orphan": 3,
