@@ -91,6 +91,13 @@ var optInCodes = map[string]string{
 	"electronics.simulator_config_missing":    "documents.electronics",
 	"electronics.simulator_marker_unknown":    "documents.electronics",
 	"electronics.simulator_unit_missing":      "documents.electronics",
+	// The designator rules (ADR-EMG-333) fire only on the designators field
+	// of a block, new in this release: a board none of whose blocks states
+	// designators reports none of them.
+	"electronics.designator_duplicate":        "electronics.blocks[].designators",
+	"electronics.designator_unused":           "electronics.blocks[].designators",
+	"electronics.port_designator_unowned":     "electronics.blocks[].designators",
+	"electronics.designator_block_mismatch":   "electronics.blocks[].designators",
 	"method.step_unknown":                     "documents.method",
 	"process.accepted_by_missing":             "documents.process",
 	"process.artifact_type_unknown":           "documents.process",

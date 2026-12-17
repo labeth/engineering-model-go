@@ -6,6 +6,37 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- **A block states the reference designators of the parts it owns (ADR-EMG-333, REQ-EMG-361).** The
+  electronics block gains the optional `designators` list (U1, J4, R1), so a reader of the model finds the block, and
+  the hardware item or functional unit it realizes, of the connector a port names without reading KiCad or guessing
+  from the buses that pass through it. The Go model gives the block of a designator,
+  `ElectronicsModel.BlockOfDesignator(board, designator)` and `Block.HasDesignator`, and the block of a port's
+  connector, `ElectronicsModel.PortBlock(port)` (its board from `ElectronicsModel.PortBoard(port)`: a port without a
+  board has one only in a model of one board); the lists may be partial, so a designator no block states may still
+  have a block in KiCad. The internal `model.IsConnectorDesignator` is the one definition of a connector reference (J,
+  P or CN) and is now shared with `electronics.connector_pin_unmapped`. The authoring contract stays
+  `engineering-model.authoring.v12`, but an engine of v0.20.1 or older rejects a block with `designators`: move the
+  engine pin before a model writes the field. Four new codes, all opt-in on the
+  new field, so they need no rollout and a model written before it reports nothing new at any tier:
+  - `electronics.designator_duplicate`, an error at every tier: a designator that two blocks of one board state, or
+    one block twice. Remove it from one of them.
+  - `electronics.designator_block_mismatch`, an error at every tier, from the schematic: a designator that is no
+    symbol of the board, or whose symbol is in another block (its own `EM_BLOCK`, else its sheet's). State it in the
+    block that holds the symbol.
+  - `electronics.designator_unused`, a warning at every tier: a connector designator that no port of the board names.
+    Add the ports of the connector, or drop the designator. An IC or a passive needs no port.
+  - `electronics.port_designator_unowned`, tier row WWWEE (a warning up to mvp, an error at product and operational):
+    a port whose connector no block of its board states, on a board where a block states designators. Add the
+    connector to its block's `designators`. A board whose blocks state none is not asked.
+
+### Model
+
+- The repository owner accepted ADR-EMG-333 and approved REQ-EMG-361 on 2026-12-17 and reviewed pull request #74;
+  REQ-EMG-361 is verified, with its linked tests and the RED checks of `scripts/red-checks/block-designators.json`
+  (`engws status-suggest`).
+
 ## [0.20.1] — 2026-12-15: `engws check` runs the node check wrapper
 
 A patch release. No schema or authoring contract change: the authoring contract stays `engineering-model.authoring.v12`,

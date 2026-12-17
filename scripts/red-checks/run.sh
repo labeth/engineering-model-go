@@ -12,7 +12,8 @@
 # option REQ-EMG-301 to REQ-EMG-304 (ADR-EMG-301), of the electronics checks REQ-EMG-310 to REQ-EMG-338, of the
 # CUE registry default of REQ-EMG-047, REQ-EMG-064, REQ-EMG-068 and REQ-EMG-080, of the release manifest size of
 # REQ-EMG-330 and of the enterprise record fields, step groups and
-# extension document REQ-EMG-355 to REQ-EMG-359 (ADR-EMG-300 and ADR-EMG-302 to ADR-EMG-306).
+# extension document REQ-EMG-355 to REQ-EMG-359 (ADR-EMG-300 and ADR-EMG-302 to ADR-EMG-306) and of the block
+# designators REQ-EMG-361 (ADR-EMG-333).
 #
 # Every file here is a list of mutations of the engine's own source for red-check.mjs of engineering-flow: the
 # requirement the mutation is evidence for, the file, the text to find and the text to put in its place. A mutation is
@@ -148,4 +149,8 @@ check stage-registry-config.json ./internal/engws -run 'TestStageServeRefusesARe
 check module-cache-no-registry.json ./internal/composition -run 'TestModuleCacheWithoutARegistry'
 # REQ-EMG-330: the release writes no manifest larger than the release checks read.
 check release-manifest-size.json ./internal/electronics -run 'TestTheReleaseRefusesAManifestTooLargeToRead'
+# REQ-EMG-361: the reference designators of a block (ADR-EMG-333): the duplicate keyed by board, the connector and
+# board filters of designator_unused, the port rule only on a board whose blocks state designators and its tier row,
+# the schematic check of the scanned board and the board of a port without one.
+check block-designators.json ./internal/validate ./internal/electronics ./internal/model -run 'Designator|PortConnector|ConnectorDesignator|PortResolves|PortBlock'
 exit $status

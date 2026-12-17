@@ -135,6 +135,7 @@ var tierTable = map[string]tierRow{
 	"electronics.simulator_unit_missing":        {base: rowDebtToProduct, note: "an in-project simulator whose unit owns no source file with an `ENGMODEL-SIMULATES: <board>: ...` marker of its board (ADR-EMG-331)"},
 	"electronics.simulator_config_missing":      {base: rowDebtToProduct, note: "an external simulator without `config`, or a simulator whose `config` is no readable regular file inside the model folder (ADR-EMG-331)"},
 	"electronics.simulator_external_unpinned":   {base: rowTopTwoTiers, note: "an external simulator whose `tool.version` is no exact release version (empty, latest, a range or a wildcard), or whose `tool.digest` is no sha256:<64 hex> or sha512:<128 hex> (ADR-EMG-331)"},
+	"electronics.port_designator_unowned":       {base: rowTopTwoTiers, note: "a port whose connector no block of its board states in designators, on a board where a block states designators (ADR-EMG-333)"},
 	"electronics.connector_pin_unmapped":        {base: "WWWWW", note: "a fitted connector (reference J, P or CN) with a port on the board that has a used pin (not on an unconnected-* net, a rail or ground) without a port (ADR-EMG-323)"},
 	"architecture.interface_without_data":       {base: rowTopTwoTiers, note: "a local software interface that no flow step names in interfaceRef together with a data object in dataRefs, dataIn or dataOut (a composed alias::IF-* interface is checked in its own model; ADR-EMG-086)"},
 	"behavior.state_unreachable":                {base: rowHygiene},

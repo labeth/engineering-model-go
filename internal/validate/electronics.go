@@ -40,7 +40,7 @@ type electronicsChecker struct {
 
 // ElectronicsDiagnostics reports the findings of the electronics document
 // of b that the model alone decides.
-// TRLC-LINKS: REQ-EMG-310, REQ-EMG-314, REQ-EMG-315, REQ-EMG-316, REQ-EMG-317, REQ-EMG-318, REQ-EMG-319, REQ-EMG-326, REQ-EMG-328, REQ-EMG-331, REQ-EMG-334, REQ-EMG-335, REQ-EMG-339
+// TRLC-LINKS: REQ-EMG-310, REQ-EMG-314, REQ-EMG-315, REQ-EMG-316, REQ-EMG-317, REQ-EMG-318, REQ-EMG-319, REQ-EMG-326, REQ-EMG-328, REQ-EMG-331, REQ-EMG-334, REQ-EMG-335, REQ-EMG-339, REQ-EMG-361
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE, FU-ELECTRONICS-CHECKS
 func ElectronicsDiagnostics(b model.Bundle) []Diagnostic {
 	if !b.Sources.Has(electronicsDocumentKey) {
@@ -56,6 +56,7 @@ func ElectronicsDiagnostics(b model.Bundle) []Diagnostic {
 	c.checkConstraintReasons()
 	c.checkVariants()
 	c.checkMates()
+	c.checkDesignators()
 	return c.diags
 }
 

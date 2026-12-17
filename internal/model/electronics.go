@@ -1,7 +1,10 @@
 // ENGMODEL-OWNER-UNIT: FU-MODEL-LOADER
 package model
 
-import "strings"
+import (
+	"strings"
+	"unicode"
+)
 
 // The electronics document (ADR-EMG-310) holds the architecture of a circuit
 // board at the level the model holds code: the board, its blocks (a KiCad
@@ -248,8 +251,10 @@ func (b Board) Grounds() []string {
 // Block is a functional block of a board (BLK-*): one KiCad hierarchical
 // sheet, named by its sheet path (the sheet names from the root, /power/;
 // / is the root sheet). It realizes functional units or hardware items and
-// may be allocated requirements.
-// TRLC-LINKS: REQ-EMG-310, REQ-EMG-312, REQ-EMG-313
+// may be allocated requirements. Designators are the reference designators
+// of the parts it owns on its board (U1, J4, R1; ADR-EMG-333), so a reader
+// finds the block of the connector a port names without reading KiCad.
+// TRLC-LINKS: REQ-EMG-310, REQ-EMG-312, REQ-EMG-313, REQ-EMG-361
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type Block struct {
 	ID           string   `yaml:"id" json:"id"`
@@ -258,7 +263,87 @@ type Block struct {
 	Sheet        string   `yaml:"sheet" json:"sheet"`
 	Realizes     []string `yaml:"realizes,omitempty" json:"realizes,omitempty"`
 	Requirements []string `yaml:"requirements,omitempty" json:"requirements,omitempty"`
+	Designators  []string `yaml:"designators,omitempty" json:"designators,omitempty"`
 	Description  string   `yaml:"description,omitempty" json:"description,omitempty"`
+}
+
+// HasDesignator reports whether the block states the reference designator
+// (compared without surrounding space, case-sensitive as KiCad compares
+// references).
+// TRLC-LINKS: REQ-EMG-361
+// ENGMODEL-LINKS: FU-MODEL-LOADER
+func (b Block) HasDesignator(designator string) bool {
+	designator = strings.TrimSpace(designator)
+	if designator == "" {
+		return false
+	}
+	for _, d := range b.Designators {
+		if strings.TrimSpace(d) == designator {
+			return true
+		}
+	}
+	return false
+}
+
+// BlockOfDesignator returns the block of the board that states the
+// reference designator, and false when no block of the board states it.
+// The checks hold a designator to one block of its board
+// (electronics.designator_duplicate); were two to state it, the first is
+// returned. The lists may be partial: false means no block states the
+// designator, not that KiCad puts it in no block.
+// TRLC-LINKS: REQ-EMG-361
+// ENGMODEL-LINKS: FU-MODEL-LOADER
+func (e ElectronicsModel) BlockOfDesignator(board, designator string) (Block, bool) {
+	board = strings.TrimSpace(board)
+	for _, b := range e.Blocks {
+		if strings.TrimSpace(b.Board) == board && b.HasDesignator(designator) {
+			return b, true
+		}
+	}
+	return Block{}, false
+}
+
+// connectorPrefixes are the reference prefixes of a connector.
+var connectorPrefixes = map[string]bool{"J": true, "P": true, "CN": true}
+
+// IsConnectorDesignator reports whether a reference designator names a
+// connector: its letters before the first other character are J, P or CN
+// (J4, P1, CN2).
+// TRLC-LINKS: REQ-EMG-332, REQ-EMG-361
+// ENGMODEL-LINKS: FU-MODEL-LOADER
+func IsConnectorDesignator(ref string) bool {
+	ref = strings.TrimSpace(ref)
+	if i := strings.IndexFunc(ref, func(r rune) bool { return !unicode.IsLetter(r) }); i >= 0 {
+		ref = ref[:i]
+	}
+	return connectorPrefixes[ref]
+}
+
+// PortBoard returns the board of a port: its own board, else the one board
+// of the model; a port without a board in a model of several boards has
+// none, and PortBoard returns false.
+// TRLC-LINKS: REQ-EMG-361
+// ENGMODEL-LINKS: FU-MODEL-LOADER
+func (e ElectronicsModel) PortBoard(p Port) (string, bool) {
+	if board := strings.TrimSpace(p.Board); board != "" {
+		return board, true
+	}
+	if len(e.Boards) != 1 {
+		return "", false
+	}
+	return strings.TrimSpace(e.Boards[0].ID), true
+}
+
+// PortBlock returns the block that owns the connector of a port: the block
+// of the port's board (PortBoard) that states the connector's designator.
+// TRLC-LINKS: REQ-EMG-361
+// ENGMODEL-LINKS: FU-MODEL-LOADER
+func (e ElectronicsModel) PortBlock(p Port) (Block, bool) {
+	board, ok := e.PortBoard(p)
+	if !ok {
+		return Block{}, false
+	}
+	return e.BlockOfDesignator(board, p.Connector)
 }
 
 // SheetPath is the normalized sheet path of the block: a leading and a

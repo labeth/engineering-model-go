@@ -21,16 +21,19 @@ electronics:
     board: BRD-NODE
     sheet: /
     realizes: [FU-HOST-LINK]
+    designators: [J1, D1]
   - id: BLK-POWER
     name: 3.3 V regulator
     board: BRD-NODE
     sheet: /power/
     realizes: [FU-POWER]
+    designators: [U1, C1, C3]
   - id: BLK-SENSOR
     name: Sensor and memory
     board: BRD-NODE
     sheet: /sensor/
     realizes: [FU-SENSING]
+    designators: [U2, U3, R1, R2, C2]
   ports:
   - id: PORT-J1-SDA
     interface: HWIF-HOST-I2C

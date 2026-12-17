@@ -1,0 +1,76 @@
+{
+  "requirement": "REQ-EMG-361",
+  "checks": [
+    {
+      "file": "internal/validate/electronics_designators.go",
+      "find": "key := board + \"|\" + d",
+      "replace": "key := d",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/electronics", "./internal/model", "-run", "Designator|PortConnector|ConnectorDesignator|PortResolves|PortBlock"],
+      "expected": { "verdict": "RED", "assertion": "TestADesignatorHasOneBlock" }
+    },
+    {
+      "file": "internal/validate/electronics_designators.go",
+      "find": "Code: codeDesignatorDuplicate, Severity: SeverityError",
+      "replace": "Code: codeDesignatorDuplicate, Severity: SeverityWarning",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/electronics", "./internal/model", "-run", "Designator|PortConnector|ConnectorDesignator|PortResolves|PortBlock"],
+      "expected": { "verdict": "RED", "assertion": "TestADesignatorHasOneBlock" }
+    },
+    {
+      "file": "internal/validate/electronics_designators.go",
+      "find": "if model.IsConnectorDesignator(d) && !s.c.portOnConnector(board, d) {",
+      "replace": "if !s.c.portOnConnector(board, d) {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/electronics", "./internal/model", "-run", "Designator|PortConnector|ConnectorDesignator|PortResolves|PortBlock"],
+      "expected": { "verdict": "RED", "assertion": "TestBlockDesignatorsNameTheOwnerOfAPart" }
+    },
+    {
+      "file": "internal/validate/electronics_designators.go",
+      "find": "(on == \"\" || on == board) &&",
+      "replace": "(on == \"\" || on == board || on != \"\") &&",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/electronics", "./internal/model", "-run", "Designator|PortConnector|ConnectorDesignator|PortResolves|PortBlock"],
+      "expected": { "verdict": "RED", "assertion": "TestAConnectorDesignatorCarriesAPort" }
+    },
+    {
+      "file": "internal/validate/electronics_designators.go",
+      "find": "if !ok || !stating[board] {",
+      "replace": "if !ok {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/electronics", "./internal/model", "-run", "Designator|PortConnector|ConnectorDesignator|PortResolves|PortBlock"],
+      "expected": { "verdict": "RED", "assertion": "TestModelsWithoutDesignatorsAreUnchanged" }
+    },
+    {
+      "file": "internal/validate/tier_policy.go",
+      "find": "\"electronics.port_designator_unowned\":       {base: rowTopTwoTiers,",
+      "replace": "\"electronics.port_designator_unowned\":       {base: \"WWWWE\",",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/electronics", "./internal/model", "-run", "Designator|PortConnector|ConnectorDesignator|PortResolves|PortBlock"],
+      "expected": { "verdict": "RED", "assertion": "TestAPortConnectorHasAnOwnerOnceTheBoardStatesDesignators" }
+    },
+    {
+      "file": "internal/electronics/ownership.go",
+      "find": "if strings.TrimSpace(b.Board) != c.scan.Board.ID {",
+      "replace": "if false {",
+      "nth": 2,
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/electronics", "./internal/model", "-run", "Designator|PortConnector|ConnectorDesignator|PortResolves|PortBlock"],
+      "expected": { "verdict": "RED", "assertion": "TestADesignatorIsASymbolOfItsBlock" }
+    },
+    {
+      "file": "internal/electronics/ownership.go",
+      "find": "case owner != block:",
+      "replace": "case false:",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/electronics", "./internal/model", "-run", "Designator|PortConnector|ConnectorDesignator|PortResolves|PortBlock"],
+      "expected": { "verdict": "RED", "assertion": "TestADesignatorIsASymbolOfItsBlock" }
+    },
+    {
+      "file": "internal/model/electronics.go",
+      "find": "if len(e.Boards) != 1 {\n\t\treturn \"\", false",
+      "replace": "if len(e.Boards) == 0 {\n\t\treturn \"\", false",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/electronics", "./internal/model", "-run", "Designator|PortConnector|ConnectorDesignator|PortResolves|PortBlock"],
+      "expected": { "verdict": "RED", "assertion": "TestModelsWithoutDesignatorsAreUnchanged" }
+    },
+    {
+      "file": "internal/model/electronics.go",
+      "find": "return connectorPrefixes[ref]",
+      "replace": "return !connectorPrefixes[ref]",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/electronics", "./internal/model", "-run", "Designator|PortConnector|ConnectorDesignator|PortResolves|PortBlock"],
+      "expected": { "verdict": "RED", "assertion": "TestBlockDesignatorsNameTheOwnerOfAPart" }
+    }
+  ]
+}

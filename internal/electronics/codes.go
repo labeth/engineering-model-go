@@ -22,6 +22,9 @@ const (
 	CodePartMismatch         = "electronics.part_mismatch"
 	CodeSymbolPartIncomplete = "electronics.symbol_part_incomplete"
 	CodeGeneratedStale       = "electronics.generated_stale"
+	// CodeDesignatorBlockMismatch is a designator a block states that the
+	// schematic lacks or puts in another block (ADR-EMG-333).
+	CodeDesignatorBlockMismatch = "electronics.designator_block_mismatch"
 )
 
 // The codes of the design package checks (ADR-EMG-323 to ADR-EMG-327).

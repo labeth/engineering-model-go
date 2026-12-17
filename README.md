@@ -1765,6 +1765,15 @@ footprint of the same reference on the board file (`footprint_mismatch`,
 `footprint_missing`). A footprint without a symbol must be marked board-only
 (`footprint_extra`).
 
+**Designators.** A block may list the reference designators of the parts it
+owns in `designators` (U1, J4, R1), so a reader of the model finds the block
+of a part, and of the connector a port names, without reading KiCad. A
+designator belongs to one block of its board (`designator_duplicate`), and the
+schematic must have it as a symbol of that block (`designator_block_mismatch`).
+A connector designator that no port names is `designator_unused`. Once a block
+of a board lists designators, a port whose connector no block lists is
+`port_designator_unowned`.
+
 **Board file, rules and DRC.** A board with `pcb` is held to its schematic.
 Its stackup must have the model's copper layers and an outline on
 Edge.Cuts. Each pad must be on the net the netlist gives it, and the title
