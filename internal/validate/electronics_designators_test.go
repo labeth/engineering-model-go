@@ -137,6 +137,9 @@ func TestAPortResolvesToTheBlockOfItsConnector(t *testing.T) {
 		t.Fatal(err)
 	}
 	e := b.Electronics.Electronics
+	if len(e.Ports) != 2 {
+		t.Fatalf("want the two J1 ports of the fixture, got %d", len(e.Ports))
+	}
 	for _, p := range e.Ports {
 		if got := portOwner(e, p); got != "BLK-CONN realizing FU-HOST-LINK" {
 			t.Errorf("PortBlock(%s) = %q; want BLK-CONN realizing FU-HOST-LINK", p.ID, got)
@@ -195,14 +198,14 @@ func TestAConnectorDesignatorCarriesAPort(t *testing.T) {
 
 // Once a block of the board states designators, a port whose connector no
 // block states is port_designator_unowned at the port's connector: a
-// warning at prototype and mvp and an error at product and operational
+// warning at poc, prototype and mvp and an error at product and operational
 // (tier row WWWEE).
 // Mutation: asking every port, also on a board whose blocks state none,
 // fails TestModelsWithoutDesignatorsAreUnchanged.
 // TRLC-LINKS: REQ-EMG-361
 func TestAPortConnectorHasAnOwnerOnceTheBoardStatesDesignators(t *testing.T) {
 	unowned := electronicsEdit(connDesignators, "    designators: [D1]\n")
-	for tier, want := range map[string]Severity{"prototype": SeverityWarning, "mvp": SeverityWarning, "product": SeverityError, "operational": SeverityError} {
+	for tier, want := range map[string]Severity{"poc": SeverityWarning, "prototype": SeverityWarning, "mvp": SeverityWarning, "product": SeverityError, "operational": SeverityError} {
 		diags := designatorFindings(tieredFindings(t, append(atTier(tier), unowned)...))
 		if len(diags) != 2 {
 			t.Errorf("at %s want two findings:\n%s", tier, diagLines(diags))

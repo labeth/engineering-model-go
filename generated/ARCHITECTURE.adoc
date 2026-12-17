@@ -55144,7 +55144,7 @@ flowchart TB
   CODE_REQ_EMG_310_ENTITIES_GO["entities.go: 175"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_310_ENTITIES_GO
   REQC_REQ_EMG_310 -->|code trace| CODE_REQ_EMG_310_ENTITIES_GO
-  CODE_REQ_EMG_310_MODEL_ELECTRONICS_GO["model/electronics.go: 21, 29, 53, 259, 370, 391, 476, 489, 509, 589"]:::code_element
+  CODE_REQ_EMG_310_MODEL_ELECTRONICS_GO["model/electronics.go: 21, 29, 53, 259, 380, 401, 486, 499, 519, 599"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_310_MODEL_ELECTRONICS_GO
   REQC_REQ_EMG_310 -->|code trace| CODE_REQ_EMG_310_MODEL_ELECTRONICS_GO
   CODE_REQ_EMG_310_MODEL_LOAD_GO["model/load.go: 119"]:::code_element
@@ -57311,7 +57311,7 @@ flowchart TB
   REQC_REQ_EMG_339 -->|applies_to| FU_FU_MODEL_LOADER
   RTC_FU_MODEL_LOADER_RUNTIME["Model Loader runtime (inferred)"]:::runtime_element
   FU_FU_MODEL_LOADER -->|runtime evidence| RTC_FU_MODEL_LOADER_RUNTIME
-  CODE_REQ_EMG_339_MODEL_ELECTRONICS_GO["model/electronics.go: 656, 673"]:::code_element
+  CODE_REQ_EMG_339_MODEL_ELECTRONICS_GO["model/electronics.go: 666, 683"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_339_MODEL_ELECTRONICS_GO
   REQC_REQ_EMG_339 -->|code trace| CODE_REQ_EMG_339_MODEL_ELECTRONICS_GO
   FU_FU_VALIDATION_ENGINE["Validation Engine"]:::functional_unit
@@ -58716,7 +58716,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report each reference designator that two blocks of one board <<REF_IDX-ENGMODEL_TERM_STATE,state>>, each block designator that the read schematic of its board does not put in that block, each connector designator that no port of its board names and, on a board whose blocks <<REF_IDX-ENGMODEL_TERM_STATE,state>> designators, each port whose connector no block of the board <<REF_IDX-ENGMODEL_TERM_STATE,states>>.
 
 
-NOTE: ADR-EMG-333 (proposed). A block may <<REF_IDX-ENGMODEL_TERM_STATE,state>> the reference designators of the parts it owns on its board (electronics.blocks[].designators, optional, a list because one block owns several parts), and the Go <<REF_IDX-ENGMODEL_TERM_MODEL,model>> gives the block of a designator (ElectronicsModel.BlockOfDesignator, Block.HasDesignator) and of a port connector (ElectronicsModel.PortBlock; a port without a board resolves only in a <<REF_IDX-ENGMODEL_TERM_MODEL,model>> of one board). electronics.designator_duplicate (an error at every tier): a designator that an earlier block of the board, or the same block, <<REF_IDX-ENGMODEL_TERM_STATE,states>>. electronics.designator_block_mismatch (an error at every tier, read from the schematic): a designator that is no symbol of the board or whose symbol is in another block. electronics.designator_unused (a warning at every tier): a connector designator (J, P or CN, <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.IsConnectorDesignator) that no port of the board names; an IC or a passive needs no port. electronics.port_designator_unowned (tier row WWWEE): a port whose connector no block of its board <<REF_IDX-ENGMODEL_TERM_STATE,states>>, on a board where a block <<REF_IDX-ENGMODEL_TERM_STATE,states>> designators; a board whose blocks <<REF_IDX-ENGMODEL_TERM_STATE,state>> none is not asked. A port without a board counts for every board when designator_unused looks for a port, and resolves to a block only in a <<REF_IDX-ENGMODEL_TERM_MODEL,model>> of one board. The lists may be partial: a designator that BlockOfDesignator does not find may still be in a block of the schematic. Each fires only on the new designators field, so they are opt-in codes and need no rollout. Proposed by the implementing agent; it needs the approval of a person.
+NOTE: ADR-EMG-333. A block may <<REF_IDX-ENGMODEL_TERM_STATE,state>> the reference designators of the parts it owns on its board (electronics.blocks[].designators, optional, a list because one block owns several parts), and the Go <<REF_IDX-ENGMODEL_TERM_MODEL,model>> gives the block of a designator (ElectronicsModel.BlockOfDesignator, Block.HasDesignator) and of a port connector (ElectronicsModel.PortBlock, through ElectronicsModel.PortBoard: a port without a board resolves only in a <<REF_IDX-ENGMODEL_TERM_MODEL,model>> of one board). electronics.designator_duplicate (an error at every tier): a designator that an earlier block of the board, or the same block, <<REF_IDX-ENGMODEL_TERM_STATE,states>>. electronics.designator_block_mismatch (an error at every tier, read from the schematic): a designator that is no symbol of the board or whose symbol is in another block. electronics.designator_unused (a warning at every tier): a connector designator (J, P or CN, <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.IsConnectorDesignator) that no port of the board names; an IC or a passive needs no port. electronics.port_designator_unowned (tier row WWWEE): a port whose connector no block of its board <<REF_IDX-ENGMODEL_TERM_STATE,states>>, on a board where a block <<REF_IDX-ENGMODEL_TERM_STATE,states>> designators; a board whose blocks <<REF_IDX-ENGMODEL_TERM_STATE,state>> none is not asked. A port without a board counts for every board when designator_unused looks for a port, and resolves to a block only in a <<REF_IDX-ENGMODEL_TERM_MODEL,model>> of one board. The lists may be partial: a designator that BlockOfDesignator does not find may still be in a block of the schematic. Each fires only on the new designators field, so they are opt-in codes and need no rollout. Proposed by the implementing agent; it needs the approval of a person.
 
 
 
@@ -58747,14 +58747,14 @@ flowchart TB
   REQC_REQ_EMG_361 -->|applies_to| FU_FU_MODEL_LOADER
   RTC_FU_MODEL_LOADER_RUNTIME["Model Loader runtime (inferred)"]:::runtime_element
   FU_FU_MODEL_LOADER -->|runtime evidence| RTC_FU_MODEL_LOADER_RUNTIME
-  CODE_REQ_EMG_361_MODEL_ELECTRONICS_GO["model/electronics.go: 259, 275, 296, 314, 328"]:::code_element
+  CODE_REQ_EMG_361_MODEL_ELECTRONICS_GO["model/electronics.go: 259, 275, 296, 314, 327, 341"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_361_MODEL_ELECTRONICS_GO
   REQC_REQ_EMG_361 -->|code trace| CODE_REQ_EMG_361_MODEL_ELECTRONICS_GO
   FU_FU_VALIDATION_ENGINE["Validation Engine"]:::functional_unit
   REQC_REQ_EMG_361 -->|applies_to| FU_FU_VALIDATION_ENGINE
   RTC_FU_VALIDATION_ENGINE_RUNTIME["Validation Engine runtime (inferred)"]:::runtime_element
   FU_FU_VALIDATION_ENGINE -->|runtime evidence| RTC_FU_VALIDATION_ENGINE_RUNTIME
-  CODE_REQ_EMG_361_ELECTRONICS_DESIGNATORS_GO["electronics_designators.go: 45, 63, 85, 101"]:::code_element
+  CODE_REQ_EMG_361_ELECTRONICS_DESIGNATORS_GO["electronics_designators.go: 45, 63, 86, 102"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_361_ELECTRONICS_DESIGNATORS_GO
   REQC_REQ_EMG_361 -->|code trace| CODE_REQ_EMG_361_ELECTRONICS_DESIGNATORS_GO
   CODE_REQ_EMG_361_VALIDATE_ELECTRONICS_GO["validate/electronics.go: 45"]:::code_element
@@ -58766,7 +58766,7 @@ flowchart TB
   VERC_VER_INF_TEST_DESIGNATORS_TEST_20DF01 --->|implemented_by| VERCODE_REQ_EMG_361_VER_INF_TEST_DESIGNATORS_TEST_20DF01_DESIGNATORS_TEST_GO
   VERC_VER_INF_TEST_ELECTRONICS_DESIGNATORS_TEST_1D09A9["VER-INF-TEST-ELECTRONICS_DESIGNATORS_TEST-1D09A9 (not-run)"]:::verification
   VERC_VER_INF_TEST_ELECTRONICS_DESIGNATORS_TEST_1D09A9 -->|verifies| REQC_REQ_EMG_361
-  VERCODE_REQ_EMG_361_VER_INF_TEST_ELECTRONICS_DESIGNATORS_TEST_1D09A9_ELECTRONICS_DESIGNATORS_TEST_GO["electronics_designators_test.go: 111, 134, 163, 181, 203, 221, 239"]:::code_element
+  VERCODE_REQ_EMG_361_VER_INF_TEST_ELECTRONICS_DESIGNATORS_TEST_1D09A9_ELECTRONICS_DESIGNATORS_TEST_GO["electronics_designators_test.go: 111, 134, 166, 184, 206, 224, 242"]:::code_element
   VERC_VER_INF_TEST_ELECTRONICS_DESIGNATORS_TEST_1D09A9 --->|implemented_by| VERCODE_REQ_EMG_361_VER_INF_TEST_ELECTRONICS_DESIGNATORS_TEST_1D09A9_ELECTRONICS_DESIGNATORS_TEST_GO
   VERC_VER_INF_TEST_ELECTRONICS_DESIGNATOR_TEST_2E0203["VER-INF-TEST-ELECTRONICS_DESIGNATOR_TEST-2E0203 (not-run)"]:::verification
   VERC_VER_INF_TEST_ELECTRONICS_DESIGNATOR_TEST_2E0203 -->|verifies| REQC_REQ_EMG_361
@@ -61170,7 +61170,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |test
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_361,REQ-EMG-361>>
-|Test Code Elements |electronics_designators_test.go:111, 134, 163, 181, 203, 221, 239
+|Test Code Elements |electronics_designators_test.go:111, 134, 166, 184, 206, 224, 242
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-CATALOG_FU_ELECTRONICS_CHECKS,FU-ELECTRONICS-CHECKS>>, <<REF_IDX-CATALOG_FU_MODEL_LOADER,FU-MODEL-LOADER>>, <<REF_IDX-CATALOG_FU_VALIDATION_ENGINE,FU-VALIDATION-ENGINE>>
 |Result Summary |not-run:1
 |Evidence |internal/validate/electronics_designators_test.go

@@ -319,19 +319,29 @@ func IsConnectorDesignator(ref string) bool {
 	return connectorPrefixes[ref]
 }
 
+// PortBoard returns the board of a port: its own board, else the one board
+// of the model; a port without a board in a model of several boards has
+// none, and PortBoard returns false.
+// TRLC-LINKS: REQ-EMG-361
+// ENGMODEL-LINKS: FU-MODEL-LOADER
+func (e ElectronicsModel) PortBoard(p Port) (string, bool) {
+	if board := strings.TrimSpace(p.Board); board != "" {
+		return board, true
+	}
+	if len(e.Boards) != 1 {
+		return "", false
+	}
+	return strings.TrimSpace(e.Boards[0].ID), true
+}
+
 // PortBlock returns the block that owns the connector of a port: the block
-// of the port's board that states the connector's designator. A port
-// without a board is resolved on the one board of the model; with several
-// boards it needs its board, and PortBlock returns false.
+// of the port's board (PortBoard) that states the connector's designator.
 // TRLC-LINKS: REQ-EMG-361
 // ENGMODEL-LINKS: FU-MODEL-LOADER
 func (e ElectronicsModel) PortBlock(p Port) (Block, bool) {
-	board := strings.TrimSpace(p.Board)
-	if board == "" {
-		if len(e.Boards) != 1 {
-			return Block{}, false
-		}
-		board = e.Boards[0].ID
+	board, ok := e.PortBoard(p)
+	if !ok {
+		return Block{}, false
 	}
 	return e.BlockOfDesignator(board, p.Connector)
 }

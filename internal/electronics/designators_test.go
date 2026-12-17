@@ -27,8 +27,9 @@ func TestADesignatorIsASymbolOfItsBlock(t *testing.T) {
 	expectOnly(t, findings(t, moved), want(codeDesignatorBlockMismatch, `block "BLK-POWER" states designator U2`, `puts U2 in block "BLK-SENSOR"`, "electronics.blocks[1].designators[3]"))
 
 	missing := copyFixture(t, edit(electronicsFile, "    designators: [U1, C1, C3]\n", "    designators: [U1, C1, C3, U9]\n"))
-	expectOnly(t, findings(t, missing), want(codeDesignatorBlockMismatch, "U9", `the schematic of board "BRD-NODE" does not have`))
-	for _, d := range withCode(findings(t, missing), codeDesignatorBlockMismatch) {
+	missingFindings := findings(t, missing)
+	expectOnly(t, missingFindings, want(codeDesignatorBlockMismatch, "U9", `the schematic of board "BRD-NODE" does not have`))
+	for _, d := range withCode(missingFindings, codeDesignatorBlockMismatch) {
 		if d.Severity != validate.SeverityError {
 			t.Errorf("designator_block_mismatch is no error: %s", d.Line())
 		}

@@ -13,7 +13,8 @@ semantic versioning.
   the hardware item or functional unit it realizes, of the connector a port names without reading KiCad or guessing
   from the buses that pass through it. The Go model gives the block of a designator,
   `ElectronicsModel.BlockOfDesignator(board, designator)` and `Block.HasDesignator`, and the block of a port's
-  connector, `ElectronicsModel.PortBlock(port)`; the lists may be partial, so a designator no block states may still
+  connector, `ElectronicsModel.PortBlock(port)` (its board from `ElectronicsModel.PortBoard(port)`: a port without a
+  board has one only in a model of one board); the lists may be partial, so a designator no block states may still
   have a block in KiCad. The internal `model.IsConnectorDesignator` is the one definition of a connector reference (J,
   P or CN) and is now shared with `electronics.connector_pin_unmapped`. The authoring contract stays
   `engineering-model.authoring.v12`, but an engine of v0.20.1 or older rejects a block with `designators`: move the

@@ -61,20 +61,21 @@ func (c *electronicsChecker) checkDesignators() {
 // TRLC-LINKS: REQ-EMG-361
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func (s designatorScan) check(path string, b model.Block, d string) {
-	key := strings.TrimSpace(b.Board) + "|" + d
+	board := strings.TrimSpace(b.Board)
+	key := board + "|" + d
 	if first, dup := s.owners[key]; dup {
 		who := fmt.Sprintf("block %q", first.block)
 		if first.block == b.ID {
 			who = "the block itself"
 		}
 		s.c.add(Diagnostic{Code: codeDesignatorDuplicate, Severity: SeverityError, Path: path,
-			Message: fmt.Sprintf("block %q states designator %s of board %q, which %s states already at %s", b.ID, d, b.Board, who, first.path)})
+			Message: fmt.Sprintf("block %q states designator %s of board %q, which %s states already at %s", b.ID, d, board, who, first.path)})
 		return
 	}
 	s.owners[key] = designatorOwner{block: b.ID, path: path}
-	if model.IsConnectorDesignator(d) && !s.c.portOnConnector(b.Board, d) {
+	if model.IsConnectorDesignator(d) && !s.c.portOnConnector(board, d) {
 		s.c.add(Diagnostic{Code: codeDesignatorUnused, Severity: SeverityWarning, Path: path,
-			Message: fmt.Sprintf("block %q states connector %s, which no port of board %q names", b.ID, d, b.Board)})
+			Message: fmt.Sprintf("block %q states connector %s, which no port of board %q names", b.ID, d, board)})
 	}
 }
 
@@ -99,11 +100,8 @@ func (c *electronicsChecker) portOnConnector(board, connector string) bool {
 // TRLC-LINKS: REQ-EMG-361
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func (c *electronicsChecker) checkPortOwner(path string, p model.Port, stating map[string]bool) {
-	board := strings.TrimSpace(p.Board)
-	if board == "" && len(c.e.Boards) == 1 {
-		board = strings.TrimSpace(c.e.Boards[0].ID)
-	}
-	if !stating[board] {
+	board, ok := c.e.PortBoard(p)
+	if !ok || !stating[board] {
 		return
 	}
 	if _, ok := c.e.BlockOfDesignator(board, p.Connector); !ok {
