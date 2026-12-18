@@ -198,17 +198,84 @@ package model
 }
 
 // #SupplyPin is the rated supply voltage of the pins of a part with one pin
-// name of its KiCad library symbol.
+// name of its KiCad library symbol, and where the rating was read.
 #SupplyPin: {
-	pin:   #NonEmpty
-	minV?: number
-	maxV:  number
+	pin:     #NonEmpty
+	minV?:   number
+	maxV:    number
+	source?: #ValueSource
 }
 
-// #I2CAddress is the 7-bit address of an I2C part on a hardware interface.
+// #I2CAddress is the 7-bit address of an I2C part on a hardware interface,
+// and where the address was read.
 #I2CAddress: {
 	interface: #NonEmpty
 	address:   int & >=0 & <=127
+	source?:   #ValueSource
+}
+
+// #Datasheet is a document the values of parts come from (ADR-EMG-337): a
+// datasheet, an errata sheet, a reference manual, an application note, a
+// standard or a tool export, by its id (DS-*), with the title, maker,
+// document number and revision as printed and the date of that revision
+// (YYYY-MM-DD). url is where it is published (http or https), file the path
+// of a pinned copy relative to the folder of engmod.yml (inside it; a local
+// path is not checked for a file) and sha256 the hash of that copy; a
+// datasheet has a url or a file. covers lists the MPNs or ordering-code
+// patterns (* and ? wildcards, compared without case) it covers; a part
+// whose datasheet covers another MPN is electronics.datasheet_mismatch.
+#Datasheet: {
+	id:            =~"^DS-"
+	kind:          "datasheet" | "errata" | "reference_manual" | "app_note" | "standard" | "tool_export"
+	title:         #NonEmpty
+	manufacturer?: #NonEmpty
+	number?:       #NonEmpty
+	revision:      #NonEmpty
+	date?:         #CalendarDate
+	url?:          #NonEmpty & =~"^https?://[^\\s]+$"
+	file?:         #ModelFilePath
+	sha256?:       =~"^[0-9a-f]{64}$"
+	covers?: [...#NonEmpty]
+	description?: string
+	if url == _|_ {
+		file!: #ModelFilePath
+	}
+}
+
+// #CalendarDate is a YYYY-MM-DD date.
+#CalendarDate: #NonEmpty & =~"^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+
+// #ModelFilePath is a path relative to the folder of engmod.yml that stays
+// inside it: no leading slash, no .. segment, no backslash or colon.
+#ModelFilePath: #NonEmpty & !~"^/" & !~"[\\\\:]" & !~"(^|/)\\.\\.(/|$)"
+
+// #ValueSource says where the values of a group were read (ADR-EMG-337):
+// doc (a datasheet record DS-*; the part's datasheet when absent), page (the
+// 1-based page index of the PDF, as #page= of RFC 8118 opens it, not the
+// printed page number, which label holds when it differs), ref (the table or
+// figure, "Table 7.5 Electrical Characteristics"), row (the row label as
+// printed), quote (the row text as printed, verbatim) and fromGraph (read
+// off a curve). by is who extracted the values: a person (human), an AI agent
+// (ai) or a tool (tool); agent names the model or tool and its version.
+// page is required unless a tool extracted the values. verified is the
+// person who checked the values against the page, and when; only a person
+// sets it, never an agent or the engine (electronics.source_verified_not_person).
+// A source an AI agent extracted from text, not from a graph, without a
+// quote is electronics.source_quote_missing.
+#ValueSource: {
+	doc?:       #NonEmpty
+	page?:      int & >=1
+	label?:     #NonEmpty
+	ref?:       #NonEmpty
+	row?:       #NonEmpty
+	quote?:     string
+	fromGraph?: bool
+	by:         "human" | "ai" | "tool"
+	agent?:     #NonEmpty
+	verified?: {by: #NonEmpty, on: #CalendarDate}
+	if by != "tool" {
+		page!: int & >=1
+	}
 }
 
 // #Part is a part that matters: its identity (mpn, manufacturer), life
@@ -221,6 +288,15 @@ package model
 // sources), lifecycleDecision (the accepted decision that keeps an eol or
 // obsolete part, electronics.part_eol), thermal (thetaJA and maxTjC of the
 // thermal estimate) and regulator (dropoutV and quiescentA of a regulator).
+//
+// The datasheet fields (ADR-EMG-337): datasheet (the datasheet record DS-*
+// of the part) and docs (the other records its values come from, such as
+// errata and application notes); each supply pin entry, thermal, regulator
+// and i2c has an optional source (#ValueSource) that says where its values
+// were read. A part with supply pin, thermal or regulator values but no
+// datasheet, other than values whose source names a doc, is
+// electronics.datasheet_missing; a value group of a part with a datasheet
+// without a source is electronics.value_unsourced.
 #Part: {
 	id:                 =~"^PART-"
 	mpn?:               #NonEmpty
@@ -231,10 +307,12 @@ package model
 	lifecycleDecision?: #NonEmpty
 	exportClass?:       #NonEmpty
 	alternates?: [...{mpn: #NonEmpty, manufacturer: #NonEmpty}]
+	datasheet?: #NonEmpty
+	docs?: [...#NonEmpty]
 	supplyPins?: [...#SupplyPin]
 	i2c?: #I2CAddress
-	thermal?: {thetaJA: number & >0, maxTjC: number}
-	regulator?: {dropoutV?: number & >=0, quiescentA?: number & >=0}
+	thermal?: {thetaJA: number & >0, maxTjC: number, source?: #ValueSource}
+	regulator?: {dropoutV?: number & >=0, quiescentA?: number & >=0, source?: #ValueSource}
 	// firmwareVisible says whether the firmware sees the part, so a
 	// simulator of its board must cover it (ADR-EMG-331); without it the
 	// checks decide from the board.
@@ -340,6 +418,7 @@ package model
 	verifications?: [...#ElectronicsVerification]
 	mates?: [...#BoardMate]
 	simulators?: [...#BoardSimulator]
+	datasheets?: [...#Datasheet]
 	generate?: #ElectronicsOutputs
 }
 

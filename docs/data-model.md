@@ -810,9 +810,10 @@ One projected view of the model. View IDs are free-form.
 | Block | `electronics: electronics.blocks[]` | BLK-… *required* | `board` → Board (checked)<br>`realizes` → Functional unit, Hardware item (checked)<br>`requirements` → Requirement (checked) |
 | Board | `electronics: electronics.boards[]` | BRD-… *required* | `hardwareItem` → Hardware item (checked) |
 | Layout constraint | `electronics: electronics.constraints[]` | CON-… *required* | `netClass` → Net class (checked)<br>`reasons` → Requirement, Decision (checked) |
+| Datasheet | `electronics: electronics.datasheets[]` | DS-… *required* | - |
 | Board mate | `electronics: electronics.mates[]` | MATE-… *required* | `interface` → Hardware interface (checked)<br>`a.board` → Board (checked)<br>`b.board` → Board (checked) |
 | Net class | `electronics: electronics.netClasses[]` | NC-… *required* | - |
-| Part | `electronics: electronics.parts[]` | PART-… *required* | `i2c.interface` → Hardware interface (checked)<br>`lifecycleDecision` → Decision (checked) |
+| Part | `electronics: electronics.parts[]` | PART-… *required* | `i2c.interface` → Hardware interface (checked)<br>`lifecycleDecision` → Decision (checked)<br>`datasheet` → Datasheet (checked)<br>`docs` → Datasheet (checked) |
 | Port | `electronics: electronics.ports[]` | PORT-… *required* | `interface` → Hardware interface (checked)<br>`board` → Board (checked) |
 | Rail | `electronics: electronics.rails[]` | RAIL-… *required* | `source` → Block (checked)<br>`loads.block` → Block (checked)<br>`board` → Board (checked)<br>`supply.from` → Rail (checked)<br>`supply.part` → Part (checked) |
 | Board simulator | `electronics: electronics.simulators[]` | SIM-… *required* | `board` → Board (checked)<br>`unit` → Functional unit (checked) |
@@ -830,6 +831,10 @@ A printed circuit board: its root schematic sheet and the XML netlist kicad-cli 
 
 A layout rule on a net class, with the requirements or decisions it exists for (a constraint without one is electronics.constraint_unreasoned). engkicad rules writes it to the .kicad_dru file of generate.kicadRules as a rule on A.NetName matching the class pattern; bound defaults to min (max for length, skew and via_count). The units are those KiCad 10 rules accept: mm, mil, in, and ps for a length or skew in time; via_count takes none (electronics.constraint_invalid).
 
+### Datasheet
+
+A document the values of parts come from (ADR-EMG-337): a datasheet, an errata sheet, a reference manual, an application note, a standard or a tool export, by its id (DS-*), with the title, maker, document number and revision as printed and the date of that revision (YYYY-MM-DD). url is where it is published (http or https), file the path of a pinned copy relative to the folder of engmod.yml (inside it; a local path is not checked for a file) and sha256 the hash of that copy; a datasheet has a url or a file. covers lists the MPNs or ordering-code patterns (* and ? wildcards, compared without case) it covers; a part whose datasheet covers another MPN is electronics.datasheet_mismatch.
+
 ### Board mate
 
 Joins a connector of one board to a connector of another: pin a of one carries what the mated pin b of the other carries, by pinMap or pin for pin (electronics.mate_pin_mismatch).
@@ -840,7 +845,7 @@ A class of nets by a KiCad wildcard pattern over net names (* and ?) and its vol
 
 ### Part
 
-A part that matters: its identity (mpn, manufacturer), life cycle, export class, rated supply voltage per pin name and I2C address. The four identity fields are asked by electronics.part_incomplete, so a part can be listed before they are known. The design package fields (ADR-EMG-323): footprint (the KiCad footprint library ID the symbols and the board use), value, alternates (second sources), lifecycleDecision (the accepted decision that keeps an eol or obsolete part, electronics.part_eol), thermal (thetaJA and maxTjC of the thermal estimate) and regulator (dropoutV and quiescentA of a regulator).
+A part that matters: its identity (mpn, manufacturer), life cycle, export class, rated supply voltage per pin name and I2C address. The four identity fields are asked by electronics.part_incomplete, so a part can be listed before they are known. The design package fields (ADR-EMG-323): footprint (the KiCad footprint library ID the symbols and the board use), value, alternates (second sources), lifecycleDecision (the accepted decision that keeps an eol or obsolete part, electronics.part_eol), thermal (thetaJA and maxTjC of the thermal estimate) and regulator (dropoutV and quiescentA of a regulator). The datasheet fields (ADR-EMG-337): datasheet (the datasheet record DS-* of the part) and docs (the other records its values come from, such as errata and application notes); each supply pin entry, thermal, regulator and i2c has an optional source (#ValueSource) that says where its values were read. A part with supply pin, thermal or regulator values but no datasheet, other than values whose source names a doc, is electronics.datasheet_missing; a value group of a part with a datasheet without a source is electronics.value_unsourced.
 
 | Field | Meaning |
 |---|---|

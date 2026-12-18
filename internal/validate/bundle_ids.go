@@ -32,7 +32,7 @@ func (v *bundleValidator) registerIDs() {
 // (ADR-EMG-310), so a duplicate ID is model.duplicate_id and a requirement
 // may apply to a block, rail, part or board.
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE, FU-ELECTRONICS-CHECKS
-// TRLC-LINKS: REQ-EMG-310, REQ-EMG-313
+// TRLC-LINKS: REQ-EMG-310, REQ-EMG-313, REQ-EMG-374
 func (v *bundleValidator) registerElectronics() {
 	e := v.b.Electronics.Electronics
 	lists := []struct {
@@ -49,6 +49,7 @@ func (v *bundleValidator) registerElectronics() {
 		{"electronics_verification", "electronics.verifications", idsOf(e.Verifications, func(x model.ElectronicsVerification) string { return x.ID })},
 		{"board_mate", "electronics.mates", idsOf(e.Mates, func(x model.BoardMate) string { return x.ID })},
 		{"board_simulator", "electronics.simulators", idsOf(e.Simulators, func(x model.BoardSimulator) string { return x.ID })},
+		{"datasheet", "electronics.datasheets", idsOf(e.Datasheets, func(x model.Datasheet) string { return x.ID })},
 	}
 	for _, list := range lists {
 		for i, id := range list.ids {

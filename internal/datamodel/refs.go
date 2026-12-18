@@ -108,6 +108,7 @@ const (
 	kRAIL   = "electronics:electronics.rails[]"
 	kNC     = "electronics:electronics.netClasses[]"
 	kPART   = "electronics:electronics.parts[]"
+	kDS     = "electronics:electronics.datasheets[]"
 	kCATDAT = "catalog:catalog.dataTerms[]"
 	kCATEVT = "catalog:catalog.events[]"
 )
@@ -427,6 +428,8 @@ var systemRefs = []refSpec{
 	eref("electronics:electronics.mates[].b.board", kBRD),
 	eref("electronics:electronics.simulators[].board", kBRD),
 	eref("electronics:electronics.simulators[].unit", kFU),
+	eref(kPART+".datasheet", kDS),
+	eref(kPART+".docs", kDS),
 }
 
 // notReferences lists the schema fields that hold a string equal to some

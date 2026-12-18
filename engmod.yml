@@ -537,6 +537,8 @@ publications:
   - REQ-EMG-376
   - REQ-EMG-377
   - REQ-EMG-378
+  - REQ-EMG-379
+  - REQ-EMG-380
   views:
   - VIEW-ARCHITECTURE-INTENT
   - VIEW-TRACEABILITY

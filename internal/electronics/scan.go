@@ -29,6 +29,7 @@ const (
 	PropPart         = "EM_PART"
 	PropMPN          = "MPN"
 	PropManufacturer = "Manufacturer"
+	PropDatasheet    = "Datasheet"
 )
 
 // BoardScan is what the scan read of one board: the schematic, the netlist

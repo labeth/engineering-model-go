@@ -272,7 +272,7 @@ var notCodeLiterals = map[string]bool{
 	"process.flow": true, "process.step": true, "process.criteria": true, "process.clauses": true, "process.coverage": true,
 	"electronics.boards": true, "electronics.blocks": true, "electronics.ports": true, "electronics.rails": true,
 	"electronics.constraints": true, "electronics.parts": true, "electronics.verifications": true, "electronics.mates": true,
-	"electronics.simulators":  true,
+	"electronics.simulators": true, "electronics.datasheets": true,
 	"architecture.deployment": true,
 }
 

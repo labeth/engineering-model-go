@@ -6,6 +6,35 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- **Datasheet records, and a source on each datasheet-derived value of a part (ADR-EMG-337, REQ-EMG-374 to
+  REQ-EMG-380).** The electronics document gains the optional `datasheets`, records `DS-*` of the documents part
+  values come from (`kind` datasheet, errata, reference_manual, app_note, standard or tool_export; `title`,
+  `manufacturer`, `number`, `revision`, `date`, `url` and/or `file`, `sha256`, `covers`). A part names its
+  `datasheet` and `docs`; each `supplyPins` entry, `thermal`, `regulator` and `i2c` takes the optional `source`
+  {`doc` (default the part's datasheet), `page` (the PDF page index), `label`, `ref`, `row`, `quote`, `fromGraph`,
+  `by` (human, ai or tool), `agent`, `verified` {`by`, `on`}}. The existing fields keep their meaning, and the JSON of
+  a part without the new fields does not change. The authoring contract stays `engineering-model.authoring.v12`, but
+  an engine of v0.21.0 or older rejects the fields: move the engine pin before a model writes them.
+  - *Go API.* `ElectronicsModel.Datasheets`, `Datasheet`, `Part.Datasheet`, `Part.Docs`, `ValueSource`,
+    `ValueVerified` and `engmodel.PartValueSources(bundle)`: each value group of each part with its path, source, the
+    record it names and its evidence (`verified`: a tool's source or one a person verified; `unverified`; `assumed`:
+    no source). It reads the model only.
+  - *Rules, at `warn` in v0.22* (`engineRollouts`, ADR-EMG-095; enforce-new planned for v0.23), all warnings:
+    - `electronics.datasheet_missing`: a part without `datasheet` with supply pin, thermal or regulator values whose
+      source names no doc. A model of v0.21 with such parts reports one per part: name the datasheet record.
+    - `electronics.value_unsourced`: a value group of a part with a datasheet without a source.
+    - `electronics.datasheet_mismatch`: a part whose datasheet's `covers` its `mpn` matches none of, or, read with
+      the schematic, a symbol whose `Datasheet` property names neither the `url` nor the `file` of its part's record.
+    - `electronics.source_quote_missing`: a source with `by: ai`, not `fromGraph`, without a `quote`.
+  - *Only a person verifies a value.* `electronics.source_verified_not_person`, an error at every tier on the new
+    `verified` field (opt-in, no rollout): a `verified.by` that is an AI model, a bot, an agent login or an agent
+    actor. `model.patch` refuses to write `verified` at any depth.
+  - The planned next steps (the operating, absolute-maximum and characteristics values with their conditions, the
+    circuit requirements of a datasheet and the checks that read them, and the quote checked against the pinned PDF)
+    are listed in ADR-EMG-337.
+
 ## [0.21.0] — 2026-12-18: conditions of flow ways, stack layers and placements, block designators
 
 A minor release, breaking for Go consumers and for a model with findings of the rules it promotes. `FlowStep.Next` is

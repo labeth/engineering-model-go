@@ -34,6 +34,7 @@ var optInCodes = map[string]string{
 	"model.invalid_hardware_data_object":      "authoredArchitecture.hardwareInterfaces[].dataObjects",
 	"requirement.quantity_missing":            "requirements[].kind: parametric",
 	"electronics.reference_unknown":           "documents.electronics",
+	"electronics.source_verified_not_person":  "the verified field of a value source (ADR-EMG-337)",
 	"electronics.port_signal_mismatch":        "documents.electronics",
 	"electronics.signal_without_port":         "documents.electronics",
 	"electronics.rail_overloaded":             "documents.electronics",

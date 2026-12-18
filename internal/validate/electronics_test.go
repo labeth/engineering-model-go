@@ -94,7 +94,7 @@ func TestElectronicsReferencesResolve(t *testing.T) {
 		{"{block: BLK-POWER, currentA: 0.05}", "{block: BLK-NONE, currentA: 0.05}", "electronics.rails[0].loads[0].block"},
 		{"    netClass: NC-POWER\n", "    netClass: NC-NONE\n", "electronics.constraints[0].netClass"},
 		{"    reasons: [REQ-NODE-004]\n", "    reasons: [RAIL-5V]\n", "electronics.constraints[0].reasons[0]"},
-		{"i2c: {interface: HWIF-HOST-I2C, address: 0x48}", "i2c: {interface: HWIF-NONE, address: 0x48}", "electronics.parts[1].i2c.interface"},
+		{"i2c: {interface: HWIF-HOST-I2C, address: 0x48,", "i2c: {interface: HWIF-NONE, address: 0x48,", "electronics.parts[1].i2c.interface"},
 		{"    requirements: [REQ-NODE-002]\n", "    requirements: [REQ-NODE-999]\n", "electronics.verifications[3].requirements[0]"},
 		{"    kind: test\n", "    kind: test\n    board: BRD-NONE\n", "electronics.verifications[3].board"},
 		{"    connector: J1\n    pin: \"3\"", "    board: BRD-NONE\n    connector: J1\n    pin: \"3\"", "electronics.ports[0].board"},

@@ -374,4 +374,5 @@ var systemKinds = map[string]kindSpec{
 	"electronics:electronics.mates[].pinMap[]":          detail,
 	"electronics:electronics.simulators[]":              node(at{"electronics", "simulators"}, "Board simulator", "SIM"),
 	"electronics:electronics.simulators[].tool":         detail,
+	"electronics:electronics.datasheets[]":              node(at{"electronics", "layout"}, "Datasheet", "DS"),
 }

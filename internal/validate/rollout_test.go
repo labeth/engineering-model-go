@@ -211,7 +211,7 @@ func TestAuthoringRulesListTheRollouts(t *testing.T) {
 	for _, r := range AuthoringRules().RuleRollouts {
 		codes = append(codes, r.Code+"="+string(r.Maturity))
 	}
-	if got := strings.Join(codes, ","); got != "capability.fit_missing=enforce-new,decision.draft=enforce-new,decision.draft_incomplete=enforce-new,decision.supersede_unlinked=enforce-new,decision.superseded_by_missing=enforce-new,extension.namespace_duplicate=enforce-new,extension.target_unknown=enforce-new,ownership.owner_missing=enforce-new,ownership.owner_unresolved=enforce-new,process.flow_owner_missing=enforce-new,process.flow_version_missing=enforce-new,process.standard_edition_missing=enforce-new,process.step_group_unknown=enforce-new,strategy.initiative_owner_missing=enforce-new" {
+	if got := strings.Join(codes, ","); got != "capability.fit_missing=enforce-new,decision.draft=enforce-new,decision.draft_incomplete=enforce-new,decision.supersede_unlinked=enforce-new,decision.superseded_by_missing=enforce-new,electronics.datasheet_mismatch=warn,electronics.datasheet_missing=warn,electronics.source_quote_missing=warn,electronics.value_unsourced=warn,extension.namespace_duplicate=enforce-new,extension.target_unknown=enforce-new,ownership.owner_missing=enforce-new,ownership.owner_unresolved=enforce-new,process.flow_owner_missing=enforce-new,process.flow_version_missing=enforce-new,process.standard_edition_missing=enforce-new,process.step_group_unknown=enforce-new,strategy.initiative_owner_missing=enforce-new" {
 		t.Fatalf("AuthoringRules().RuleRollouts = %s", got)
 	}
 }

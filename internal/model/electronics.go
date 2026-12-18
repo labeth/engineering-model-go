@@ -37,6 +37,7 @@ type ElectronicsModel struct {
 	Verifications []ElectronicsVerification `yaml:"verifications,omitempty" json:"verifications,omitempty"`
 	Mates         []BoardMate               `yaml:"mates,omitempty" json:"mates,omitempty"`
 	Simulators    []BoardSimulator          `yaml:"simulators,omitempty" json:"simulators,omitempty"`
+	Datasheets    []Datasheet               `yaml:"datasheets,omitempty" json:"datasheets,omitempty"`
 	Generate      ElectronicsOutputs        `yaml:"generate,omitempty" json:"generate,omitempty"`
 }
 
@@ -513,8 +514,10 @@ type LayoutConstraint struct {
 // sources, the accepted decision that keeps an end-of-life part, and the
 // thermal and regulator data of the power checks. FirmwareVisible says
 // whether the firmware sees the part, so a simulator of its board must cover
-// it (ADR-EMG-331); without it the checks decide from the board.
-// TRLC-LINKS: REQ-EMG-310, REQ-EMG-316, REQ-EMG-317, REQ-EMG-318, REQ-EMG-326, REQ-EMG-341
+// it (ADR-EMG-331); without it the checks decide from the board. Datasheet
+// (a DS-* record) and Docs are the documents its values were read from, and
+// each value group says where in its Source (ADR-EMG-337).
+// TRLC-LINKS: REQ-EMG-310, REQ-EMG-316, REQ-EMG-317, REQ-EMG-318, REQ-EMG-326, REQ-EMG-341, REQ-EMG-374
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type Part struct {
 	ID                string          `yaml:"id" json:"id"`
@@ -526,6 +529,8 @@ type Part struct {
 	LifecycleDecision string          `yaml:"lifecycleDecision,omitempty" json:"lifecycleDecision,omitempty"`
 	ExportClass       string          `yaml:"exportClass,omitempty" json:"exportClass,omitempty"`
 	Alternates        []PartAlternate `yaml:"alternates,omitempty" json:"alternates,omitempty"`
+	Datasheet         string          `yaml:"datasheet,omitempty" json:"datasheet,omitempty"`
+	Docs              []string        `yaml:"docs,omitempty" json:"docs,omitempty"`
 	SupplyPins        []SupplyPin     `yaml:"supplyPins,omitempty" json:"supplyPins,omitempty"`
 	I2C               *I2CAddress     `yaml:"i2c,omitempty" json:"i2c,omitempty"`
 	Thermal           *PartThermal    `yaml:"thermal,omitempty" json:"thermal,omitempty"`
@@ -556,39 +561,45 @@ type PartAlternate struct {
 
 // PartThermal is the thermal data of a part: the junction-to-ambient
 // thermal resistance on the board in degrees Celsius per watt and the
-// maximum junction temperature.
-// TRLC-LINKS: REQ-EMG-331
+// maximum junction temperature, and where they were read.
+// TRLC-LINKS: REQ-EMG-331, REQ-EMG-374
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type PartThermal struct {
-	ThetaJA float64 `yaml:"thetaJA" json:"thetaJA"`
-	MaxTjC  float64 `yaml:"maxTjC" json:"maxTjC"`
+	ThetaJA float64      `yaml:"thetaJA" json:"thetaJA"`
+	MaxTjC  float64      `yaml:"maxTjC" json:"maxTjC"`
+	Source  *ValueSource `yaml:"source,omitempty" json:"source,omitempty"`
 }
 
 // PartRegulator is the data of a regulator part: its dropout voltage at
-// full load and its quiescent (ground) current.
-// TRLC-LINKS: REQ-EMG-331
+// full load and its quiescent (ground) current, and where they were read.
+// TRLC-LINKS: REQ-EMG-331, REQ-EMG-374
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type PartRegulator struct {
-	DropoutV   float64 `yaml:"dropoutV,omitempty" json:"dropoutV,omitempty"`
-	QuiescentA float64 `yaml:"quiescentA,omitempty" json:"quiescentA,omitempty"`
+	DropoutV   float64      `yaml:"dropoutV,omitempty" json:"dropoutV,omitempty"`
+	QuiescentA float64      `yaml:"quiescentA,omitempty" json:"quiescentA,omitempty"`
+	Source     *ValueSource `yaml:"source,omitempty" json:"source,omitempty"`
 }
 
 // SupplyPin is the rated voltage of the supply pins of a part with one pin
-// name (the name of the pin in the KiCad library symbol).
-// TRLC-LINKS: REQ-EMG-316
+// name (the name of the pin in the KiCad library symbol), and where the
+// rating was read.
+// TRLC-LINKS: REQ-EMG-316, REQ-EMG-374
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type SupplyPin struct {
-	Pin  string   `yaml:"pin" json:"pin"`
-	MinV *float64 `yaml:"minV,omitempty" json:"minV,omitempty"`
-	MaxV float64  `yaml:"maxV" json:"maxV"`
+	Pin    string       `yaml:"pin" json:"pin"`
+	MinV   *float64     `yaml:"minV,omitempty" json:"minV,omitempty"`
+	MaxV   float64      `yaml:"maxV" json:"maxV"`
+	Source *ValueSource `yaml:"source,omitempty" json:"source,omitempty"`
 }
 
-// I2CAddress is the 7-bit address of an I2C device on a hardware interface.
-// TRLC-LINKS: REQ-EMG-317
+// I2CAddress is the 7-bit address of an I2C device on a hardware
+// interface, and where the address was read.
+// TRLC-LINKS: REQ-EMG-317, REQ-EMG-374
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type I2CAddress struct {
-	Interface string `yaml:"interface" json:"interface"`
-	Address   int    `yaml:"address" json:"address"`
+	Interface string       `yaml:"interface" json:"interface"`
+	Address   int          `yaml:"address" json:"address"`
+	Source    *ValueSource `yaml:"source,omitempty" json:"source,omitempty"`
 }
 
 // ElectronicsVerification is a verification of the board (VER-*): an ERC

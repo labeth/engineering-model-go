@@ -122,7 +122,19 @@ var engineRollouts = []RuleRollout{
 		Note: "an extension namespace given twice in a module (ADR-EMG-300); a warning in v0.20, at enforce-new since v0.21, enforce planned for v0.22"},
 	{Code: "capability.fit_missing", Maturity: MaturityEnforceNew, Since: "v0.21",
 		Note: "a link to a business capability without fit (ADR-EMG-296); a warning in v0.20, at enforce-new since v0.21, enforce planned for v0.22"},
-	// The 14 rows above went from warn (v0.20) to enforce-new in v0.21; none
+	// The datasheet rules (ADR-EMG-337) start at warn in v0.22: a model of
+	// v0.21 with parts that carry supply pin, thermal or regulator values
+	// gets datasheet_missing for each, and the other three fire on the new
+	// datasheet fields. All four stay warnings once promoted.
+	{Code: "electronics.datasheet_missing", Maturity: MaturityWarn, Since: "v0.22",
+		Note: "a part with supply pin, thermal or regulator values and no datasheet (ADR-EMG-337); a warning in v0.22, enforce-new planned for v0.23"},
+	{Code: "electronics.value_unsourced", Maturity: MaturityWarn, Since: "v0.22",
+		Note: "a value group of a part with a datasheet without a source (ADR-EMG-337); a warning in v0.22, enforce-new planned for v0.23"},
+	{Code: "electronics.datasheet_mismatch", Maturity: MaturityWarn, Since: "v0.22",
+		Note: "a part outside the covers of its datasheet, or a symbol whose Datasheet is not its part's (ADR-EMG-337); a warning in v0.22, enforce-new planned for v0.23"},
+	{Code: "electronics.source_quote_missing", Maturity: MaturityWarn, Since: "v0.22",
+		Note: "a value an AI agent read from a page without its quote (ADR-EMG-337); a warning in v0.22, enforce-new planned for v0.23"},
+	// The 14 rows above the datasheet rules went from warn (v0.20) to enforce-new in v0.21; none
 	// is a core or gate code. No rule of v0.19 or earlier is below enforce.
 	// model.prefix_reserved (the prefix registry of the strategy documents,
 	// ADR-EMG-293), a warning in v0.17 and at enforce-new in v0.18, is

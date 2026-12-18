@@ -162,7 +162,7 @@ flowchart LR
   class family_documents,family_vocabulary,family_strategy,family_enterprise,family_requirements,family_architecture,family_behavior,family_evidence,family_assurance,family_compliance,family_governance,family_process,family_composition,family_views,family_aviation,family_electronics family
 ```
 
-Each box is a family of record kinds. See the full data model, all 206 kinds and 941 links between them: [docs/data-model-full.md](docs/data-model-full.md).
+Each box is a family of record kinds. See the full data model, all 207 kinds and 943 links between them: [docs/data-model-full.md](docs/data-model-full.md).
 <!-- END GENERATED: data-model overview -->
 
 ### Vocabulary
@@ -1778,6 +1778,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   electronics_electronics_constraints["<b>Layout constraint</b><br/>constraints[] · CON-…<br/>(required)"]
+  electronics_electronics_datasheets["<b>Datasheet</b><br/>datasheets[] · DS-…<br/>(required)"]
   electronics_electronics_netClasses["<b>Net class</b><br/>netClasses[] · NC-…<br/>(required)"]
   electronics_electronics_parts["<b>Part</b><br/>parts[] · PART-… (required)"]
   electronics_electronics_verifications["<b>Electronics verification</b><br/>verifications[] · VER-…<br/>(required)"]
@@ -1787,6 +1788,7 @@ flowchart LR
   architecture_architecture_hardwareInterfaces["<b>Hardware interface</b><br/>hardwareInterfaces[] ·<br/>HWIF-…<br/><i>Architecture</i>"]
   electronics_electronics_boards["<b>Board</b><br/>boards[] · BRD-… (required)"]
   doc_electronics --o|"electronics.constraints[]"| electronics_electronics_constraints
+  doc_electronics --o|"electronics.datasheets[]"| electronics_electronics_datasheets
   doc_electronics --o|"electronics.netClasses[]"| electronics_electronics_netClasses
   doc_electronics --o|"electronics.parts[]"| electronics_electronics_parts
   doc_electronics --o|"electronics.verifications[]"| electronics_electronics_verifications
@@ -1797,6 +1799,7 @@ flowchart LR
   electronics_electronics_verifications -->|"requirements"| requirements_requirements
   electronics_electronics_verifications -->|"board"| electronics_electronics_boards
   electronics_electronics_parts -->|"lifecycleDecision"| decisions_decisions
+  electronics_electronics_parts -->|"datasheet, docs"| electronics_electronics_datasheets
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
   class doc_electronics,requirements_requirements,decisions_decisions,architecture_architecture_hardwareInterfaces,electronics_electronics_boards other
 ```
@@ -1824,6 +1827,32 @@ schematic must have it as a symbol of that block (`designator_block_mismatch`).
 A connector designator that no port names is `designator_unused`. Once a block
 of a board lists designators, a port whose connector no block lists is
 `port_designator_unowned`.
+
+**Datasheets.** The numbers the power, thermal and bus checks read come from
+datasheets, so the model says which one and where (ADR-EMG-337). A
+`datasheets` record (`DS-*`) pins a document: its kind, title, revision, URL
+or file and the MPNs it covers. A part names its `datasheet` and other `docs`,
+and each value group (a `supplyPins` entry, `thermal`, `regulator`, `i2c`)
+says in `source` where it was read and who read it:
+
+```yaml
+datasheet: DS-TEMP-I2C-01
+supplyPins:
+- pin: VDD
+  minV: 1.4
+  maxV: 3.6
+  source: {page: 2, ref: Table 6.3 Recommended operating conditions, row: Supply voltage,
+           quote: "VDD Supply voltage 1.4 3.6 V", by: ai, agent: example-model 1.0}
+```
+
+`page` is the PDF page index, `quote` the row as printed, and `verified`
+`{by, on}` the person who checked the value against the page: an agent never
+writes it. `engmodel.PartValueSources` lists every value with its record and
+evidence (verified, unverified or assumed) for a review tool. A part with
+limits and no datasheet is `datasheet_missing`, an unsourced value of a part
+with one `value_unsourced`, a part outside its datasheet's `covers` or a
+symbol whose `Datasheet` is not its part's `datasheet_mismatch`, and an AI
+value without a quote `source_quote_missing`; the four are warnings in v0.22.
 
 **Board file, rules and DRC.** A board with `pcb` is held to its schematic.
 Its stackup must have the model's copper layers and an outline on
