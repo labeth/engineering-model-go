@@ -122,7 +122,29 @@ var engineRollouts = []RuleRollout{
 		Note: "an extension namespace given twice in a module (ADR-EMG-300); a warning in v0.20, at enforce-new since v0.21, enforce planned for v0.22"},
 	{Code: "capability.fit_missing", Maturity: MaturityEnforceNew, Since: "v0.21",
 		Note: "a link to a business capability without fit (ADR-EMG-296); a warning in v0.20, at enforce-new since v0.21, enforce planned for v0.22"},
-	// The 14 rows above went from warn (v0.20) to enforce-new in v0.21; none
+	// The qualification rules (ADR-EMG-338) start at warn in v0.22: a model
+	// that adopts the qualification document fills its matrix with warnings
+	// first; qualification.reference_unknown and result_unaccepted are opt-in
+	// errors from the start.
+	{Code: "qualification.part_temperature_outside_environment", Maturity: MaturityWarn, Since: "v0.22",
+		Note: "a part whose operating temperature range does not cover the operating temperature of a profile of its basis (ADR-EMG-338); a warning in v0.22, enforce-new planned for v0.23"},
+	{Code: "qualification.item_suspect", Maturity: MaturityWarn, Since: "v0.22",
+		Note: "a claimed, passed or failed qualification item whose configuration differs from the current one (ADR-EMG-338); a warning in v0.22, enforce-new planned for v0.23"},
+	{Code: "qualification.requirement_unqualified", Maturity: MaturityWarn, Since: "v0.22",
+		Note: "a requirement under a basis, verified by test or analysis, with no item passed on the current configuration (ADR-EMG-338); a warning in v0.22, enforce-new planned for v0.23"},
+	{Code: "qualification.condition_uncovered", Maturity: MaturityWarn, Since: "v0.22",
+		Note: "a profile condition neither covered by a qualification item nor tailored out (ADR-EMG-338); a warning in v0.22, enforce-new planned for v0.23"},
+	{Code: "qualification.part_not_approved", Maturity: MaturityWarn, Since: "v0.22",
+		Note: "a part not approved against the approved parts list of a basis (ADR-EMG-338); a warning in v0.22, enforce-new planned for v0.23"},
+	{Code: "qualification.part_source_unauthorised", Maturity: MaturityWarn, Since: "v0.22",
+		Note: "a part from a broker that the parts policy does not allow or no decision approves (ADR-EMG-338); a warning in v0.22, enforce-new planned for v0.23"},
+	{Code: "qualification.evidence_class_exceeds_model", Maturity: MaturityWarn, Since: "v0.22",
+		Note: "a record or piece of evidence held in the model above its information class (ADR-EMG-338); a warning in v0.22, enforce-new planned for v0.23"},
+	{Code: "qualification.export_class_exceeds_product", Maturity: MaturityWarn, Since: "v0.22",
+		Note: "a part whose export class is above the product's (ADR-EMG-338); a warning in v0.22, enforce-new planned for v0.23"},
+	{Code: "qualification.export_pending", Maturity: MaturityWarn, Since: "v0.22",
+		Note: "a product or part export class still pending at tier product (ADR-EMG-338); a warning in v0.22, enforce-new planned for v0.23"},
+	// The 14 rows above the qualification rules went from warn (v0.20) to enforce-new in v0.21; none
 	// is a core or gate code. No rule of v0.19 or earlier is below enforce.
 	// model.prefix_reserved (the prefix registry of the strategy documents,
 	// ADR-EMG-293), a warning in v0.17 and at enforce-new in v0.18, is

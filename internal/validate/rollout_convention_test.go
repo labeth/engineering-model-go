@@ -27,13 +27,18 @@ var optInCodes = map[string]string{
 	// The electronics rules (ADR-EMG-310) fire only on a model with the
 	// electronics document; the quantity of a parametric requirement only on
 	// the kind value new in the release.
-	"architecture.interface_one_sided":        "documents.electronics",
-	"architecture.interface_data_unlinked":    "authoredArchitecture.hardwareInterfaces[].dataObjects",
-	"architecture.interface_data_undeclared":  "authoredArchitecture.hardwareInterfaces[].dataObjects",
-	"electronics.generated_marker_foreign":    "the ENGMODEL-GENERATED marker",
-	"model.invalid_hardware_data_object":      "authoredArchitecture.hardwareInterfaces[].dataObjects",
-	"requirement.quantity_missing":            "requirements[].kind: parametric",
-	"electronics.reference_unknown":           "documents.electronics",
+	"architecture.interface_one_sided":       "documents.electronics",
+	"architecture.interface_data_unlinked":   "authoredArchitecture.hardwareInterfaces[].dataObjects",
+	"architecture.interface_data_undeclared": "authoredArchitecture.hardwareInterfaces[].dataObjects",
+	"electronics.generated_marker_foreign":   "the ENGMODEL-GENERATED marker",
+	"model.invalid_hardware_data_object":     "authoredArchitecture.hardwareInterfaces[].dataObjects",
+	"requirement.quantity_missing":           "requirements[].kind: parametric",
+	"electronics.reference_unknown":          "documents.electronics",
+	// The reference and result rules of the qualification document
+	// (ADR-EMG-338) fire only on the new document; its matrix and part
+	// rules start at warn in v0.22 instead (engineRollouts).
+	"qualification.reference_unknown":         "documents.qualification",
+	"qualification.result_unaccepted":         "documents.qualification",
 	"electronics.port_signal_mismatch":        "documents.electronics",
 	"electronics.signal_without_port":         "documents.electronics",
 	"electronics.rail_overloaded":             "documents.electronics",

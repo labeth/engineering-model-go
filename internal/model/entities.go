@@ -93,7 +93,7 @@ var listKinds = map[string]string{
 // documentOrder is the order documents are read in. The catalog is last, so a catalog entry for an ID
 // that another document defines joins that entity instead of defining a second one.
 var documentOrder = []string{"requirements", "architecture", "behavior", "assurance", "compliance", "views", "decisions", "reqLinks", "aviation",
-	"electronics", "needs", "intelligence", "strategy", "measures", "roadmap", "capacity", "traceLinks", "enterprise", "governance", "catalog"}
+	"electronics", "qualification", "needs", "intelligence", "strategy", "measures", "roadmap", "capacity", "traceLinks", "enterprise", "governance", "catalog"}
 
 // documentListKinds are the kinds of the lists of a record or electronics document whose key another document uses for
 // another kind (needs stakeholders are not NAF stakeholders) or that a plain singular would misname.
@@ -114,12 +114,19 @@ var documentListKinds = map[string]map[string]string{
 		"guardrails": "guardrail", "decisionLevels": "decision_level"},
 	"electronics": {"boards": "board", "blocks": "block", "ports": "port", "rails": "rail", "netClasses": "net_class",
 		"constraints": "layout_constraint", "parts": "part", "verifications": "electronics_verification", "simulators": "board_simulator"},
+	"qualification": {"bases": "certification_basis", "profiles": "environment_profile", "items": "qualification_item",
+		"deltas": "qualification_delta", "sensitivity": "sensitivity"},
 }
 
 // fieldLists are the lists of IDs that are local to their record (the acceptance criteria AC-1 of a work
 // package, the stages of a value stream, the clauses of a policy): they stay fields of the record and are no
 // entities.
 var fieldLists = map[string]bool{"acceptance": true, "stages": true, "clauses": true}
+
+// entityFieldLists are the lists of local IDs that a record holds inside it but whose key names entities at the
+// top level of another document: the conditions of a qualification profile (ENV-X/TEMP-OP-LOW, ADR-EMG-338) are
+// fields of the profile, while the catalog's top-level conditions are entities.
+var entityFieldLists = map[string]bool{"conditions": true}
 
 // EdgeTraceLink is a typed trace link of the traceLinks document: Via is the link type (delivers,
 // providedBy, ...) and Description the link ID.
@@ -169,12 +176,13 @@ func BuildEntityIndex(b Bundle) (EntityIndex, error) {
 }
 
 // addOptionalDocuments adds the optional documents the bundle has: the record
-// documents (the strategy, enterprise and governance documents) and the
-// electronics document.
-// TRLC-LINKS: REQ-EMG-299, REQ-EMG-310, REQ-EMG-350
+// documents (the strategy, enterprise and governance documents), the
+// electronics document and the qualification document.
+// TRLC-LINKS: REQ-EMG-299, REQ-EMG-310, REQ-EMG-350, REQ-EMG-390
 func addOptionalDocuments(docs map[string]any, b Bundle) {
 	optional := RecordDocuments(b)
 	optional["electronics"] = b.Electronics
+	optional["qualification"] = b.Qualification
 	for name, doc := range optional {
 		if b.Sources.Has(name) {
 			docs[name] = doc
@@ -278,7 +286,7 @@ func splitEntityFields(m map[string]any) (fields map[string]any, children []stri
 	for _, k := range sortedKeys(m) {
 		switch {
 		case k == "id":
-		case isEntityList(m[k]) && !fieldLists[k]:
+		case isEntityList(m[k]) && !fieldLists[k] && !entityFieldLists[k]:
 			children = append(children, k)
 		default:
 			fields[k] = m[k]

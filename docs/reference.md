@@ -190,6 +190,17 @@ rule has at every tier. Warnings do not fail `engdoc`; errors do.
 | `architecture.interface_one_sided` | `authoredArchitecture.hardwareInterfaces[i]` | W W W E E | in a model with `documents.electronics`, a hardware interface that only one side implements: a port or a symbol with `EM_IF` and no code with `ENGMODEL-LINKS` to it or to its `softwareInterfaceRef`, or such code and nothing on a board. A file the engine generates (`ENGMODEL-GENERATED`) is the interface's contract and does not count as code. Reported by the trace | implement the interface on both sides: link the driver code with // ENGMODEL-LINKS: HWIF-..., or put a port or a symbol with EM_IF on the board; an interface that one side does not need is removed or split |
 | `architecture.interface_data_unlinked` | `authoredArchitecture.hardwareInterfaces[i].dataObjects` | W W W E E | a data object a hardware interface carries that no hand-written code of a unit on the interface (a unit whose code links the interface) links with `ENGMODEL-LINKS`; generated files and tests do not count. Reported by the trace. Tier row WWWEE | mark the type or function that produces or consumes the data object with // ENGMODEL-LINKS: DATA-..., in a unit whose code links the interface; or remove the data object from the interface's dataObjects |
 | `architecture.interface_data_undeclared` | a code item | W W W E E | hand-written code that links a hardware interface and a data object of the model the interface does not carry in `dataObjects`. Reported by the trace. Tier row WWWEE | add the data object to the interface's dataObjects, or drop the DATA- link from the code that links the interface |
+| `qualification.reference_unknown` | `qualification.<list>[i].<field>` | error, every tier | a field of the qualification document that names no record of a kind it takes: a basis's `product` (HW-*), `obligation` (OBL-*), `derating` and `partsPolicy.decision` (DEC-*), `standards[].standard` and `safety.standard` (STD-*), `standards[].profile` (ENV-*) and `baseline.firmware[].unit` (FU-*); a profile's `basis` and `appliesTo` (HW-*, BRD-*, HWIF-*); a condition's `requirements`, `notApplicable.decision`, `clause` (STD-ID/CLAUSE of a standard of the model) and `ports` (a hardware interface with `external: true`); an item's `condition` (ENV-ID/CONDITION-ID), `requirements`, `clause`, `similarTo` and its configuration's `item`, `boards[].board` and `firmware[].unit`. An alias::ID is left to the composition (ADR-EMG-338) |  |
+| `qualification.result_unaccepted` | `qualification.items[i].acceptedBy` | error, every tier | an item with state `passed` or `failed` without a complete `acceptedBy` (actor, date, statement or decisionRef, independence): only a person sets a result, an agent writes `claimed`; an actor that names an AI model, a bot or an agent is `acceptance.actor_not_person` (ADR-EMG-338) |  |
+| `qualification.part_temperature_outside_environment` | `electronics.parts[i].tempRangeC` | W W W E E | a part whose `tempRangeC` does not cover the lowest `min` or the highest `max` of the applicable temperature conditions of phase operation (or without a phase) of the profiles of a basis; the message names the conditions and the derived envelope of the parts (the range every part with a range covers and the parts that limit each end) (ADR-EMG-338) |  |
+| `qualification.item_suspect` | `qualification.items[i].configuration` | W W W E E | a claimed, passed or failed item whose configuration differs from the current one: the product revision or a firmware version other than the `baseline` of its basis, a board revision other than the board's `revision`, or a release manifest sha256 other than that of the `manifest.json` of the board's `release.dir` now (none without a release); the engine reports the item suspect and never writes it (ADR-EMG-338) |  |
+| `qualification.requirement_unqualified` | `requirements[i]` | W W W E E | a requirement that an applicable condition or an item names, with `verificationMethods` test or analysis, and no item naming it that is passed on the current configuration (not suspect) or tailored out (ADR-EMG-338) |  |
+| `qualification.condition_uncovered` | `qualification.profiles[i].conditions[j]` | W W W E E | a condition without `notApplicable` that no item names in its `condition` (ADR-EMG-338) |  |
+| `qualification.part_not_approved` | `electronics.parts[i].qualification.approval` | W W W E E | for each basis, a part whose approval is `prohibited` or `pending`, `nonstandard` without a `decision`, or missing when the basis has a `partsPolicy` (ADR-EMG-338) |  |
+| `qualification.part_source_unauthorised` | `electronics.parts[i].qualification.channel` | W W W E E | for each basis, a part with the channel `broker` when the basis's parts policy does not have `brokerAllowed: true`, or whose approval names no `decision` (ADR-EMG-338) |  |
+| `qualification.evidence_class_exceeds_model` | `qualification.<list>[i].infoClass`, `.evidence[j]`, `.conditions[j].levelRef` | error, every tier; at warn in v0.22 | with `qualification.ladders.infoClass` and the `Information class:` line of the DEC-INFO-CLASS decision, a record of the document, or a piece of evidence or level reference with an `extRef` or a `path`, whose `infoClass.level` is above the class of the model or not on the ladder; an `xref` alone is existence only and is never reported (ADR-EMG-338) |  |
+| `qualification.export_class_exceeds_product` | `electronics.parts[i]` | W W W E E | with `qualification.ladders.exportClass`, a part whose `export.class` (else `exportClass`) is above the `export.class` of a basis, both on the ladder (ADR-EMG-338) |  |
+| `qualification.export_pending` | `qualification.bases[i].export`, `electronics.parts[i]` | warning, at tier product and operational; at warn in v0.22 | at tier product or operational, a basis without an export class or with `pending` or `not-set`, and a part whose export class is `pending` or `not-set`: trade compliance determines it (ADR-EMG-338) |  |
 
 Core codes (rank 0; a trailing `*` matches a code prefix): `model.duplicate_id`, `model.broken_reference`, `model.invalid_*`, `model.missing_*`, `code.dangling_*`, `composition.cycle`, `composition.lock_*`, `link.version_mismatch`, `link.broken`, `link.parent_unknown`, `link.parent_missing`, `link.child_unpublished`, `link.review_unrecorded`, `link.invalid_status`, `contract.realizer_unpublished`, `requirement.realizes_unknown`, `risk.acceptance_unrecorded`, `acceptance.actor_not_person`, `lifecycle.invalid_tier`, `lifecycle.invalid_bundle`, `lifecycle.tier_decision_mismatch`, `lifecycle.requirement_links_conflict`, `lifecycle.poam_defers_core`, `lifecycle.missing`, `lifecycle.bundles_missing`, `lifecycle.tier_decision_missing`, `model.requirement_links_missing`, `model.unsupported_schema_version`, `model.id_missing`, `lint.mode_missing`, `lint.mode_invalid`, `lint.mode_guided_at_tier`, `health.block_missing`, `aviation.ai_actor_as_credit`, `aviation.authority_state_unevidenced`, `composition.dependency_tier_unknown`.
 
@@ -333,6 +344,13 @@ safety bundle. The rules of the tier, the bundles and the POA&M deferred set are
 | `process.flow_owner_missing` | W | W | E | E | E |
 | `process.flow_version_missing` | W | W | E | E | E |
 | `process.standard_edition_missing` | W | W | E | E | E |
+| `qualification.condition_uncovered` | W | W | W | E | E |
+| `qualification.export_class_exceeds_product` | W | W | W | E | E |
+| `qualification.item_suspect` | W | W | W | E | E |
+| `qualification.part_not_approved` | W | W | W | E | E |
+| `qualification.part_source_unauthorised` | W | W | W | E | E |
+| `qualification.part_temperature_outside_environment` | W | W | W | E | E |
+| `qualification.requirement_unqualified` | W | W | W | E | E |
 | `requirement.deadline_invalid` | W | W | W | E | E |
 | `requirement.deadline_missing` | W | W | W | E | E |
 | `requirement.foreach_unresolved` | W | W | W | E | E |
@@ -438,6 +456,13 @@ Notes:
 - `process.flow_owner_missing`: a process flow without owner (ADR-EMG-299)
 - `process.flow_version_missing`: a process flow without version (ADR-EMG-299)
 - `process.standard_edition_missing`: a standard without edition (ADR-EMG-299)
+- `qualification.condition_uncovered`: a profile condition neither covered nor tailored out (ADR-EMG-338)
+- `qualification.export_class_exceeds_product`: a part export class above the product's (ADR-EMG-338)
+- `qualification.item_suspect`: a qualification item whose configuration differs from the current one (ADR-EMG-338)
+- `qualification.part_not_approved`: a part not approved against the parts policy of a basis (ADR-EMG-338)
+- `qualification.part_source_unauthorised`: a part from an unauthorised source (ADR-EMG-338)
+- `qualification.part_temperature_outside_environment`: a part whose temperature range does not cover the operating profile of a basis (ADR-EMG-338)
+- `qualification.requirement_unqualified`: a requirement under a basis with no item passed on the current configuration (ADR-EMG-338)
 - `requirement.deadline_invalid`: a requirement deadline whose bound is not positive, whose unit is not a catalog term or whose clock is not an Integer variable of a local machine (ADR-EMG-275)
 - `requirement.deadline_missing`: a bounded-response requirement without deadline (ADR-EMG-275)
 - `requirement.foreach_unresolved`: a requirement forEach that names no catalog term (ADR-EMG-275)
@@ -472,6 +497,15 @@ The release convention is the doc comment of `engineRollouts` in `internal/valid
 | `process.flow_version_missing` | enforce-new | v0.21 | a flow without version, which the schema required before (ADR-EMG-299); a warning in v0.20, at enforce-new since v0.21, enforce planned for v0.22 |
 | `process.standard_edition_missing` | enforce-new | v0.21 | a standard without edition, which the schema required before (ADR-EMG-299); a warning in v0.20, at enforce-new since v0.21, enforce planned for v0.22 |
 | `process.step_group_unknown` | enforce-new | v0.21 | a step whose group names no step group of its flow (ADR-EMG-305); a warning in v0.20, at enforce-new since v0.21, enforce planned for v0.22 |
+| `qualification.condition_uncovered` | warn | v0.22 | a profile condition neither covered by a qualification item nor tailored out (ADR-EMG-338); a warning in v0.22, enforce-new planned for v0.23 |
+| `qualification.evidence_class_exceeds_model` | warn | v0.22 | a record or piece of evidence held in the model above its information class (ADR-EMG-338); a warning in v0.22, enforce-new planned for v0.23 |
+| `qualification.export_class_exceeds_product` | warn | v0.22 | a part whose export class is above the product's (ADR-EMG-338); a warning in v0.22, enforce-new planned for v0.23 |
+| `qualification.export_pending` | warn | v0.22 | a product or part export class still pending at tier product (ADR-EMG-338); a warning in v0.22, enforce-new planned for v0.23 |
+| `qualification.item_suspect` | warn | v0.22 | a claimed, passed or failed qualification item whose configuration differs from the current one (ADR-EMG-338); a warning in v0.22, enforce-new planned for v0.23 |
+| `qualification.part_not_approved` | warn | v0.22 | a part not approved against the approved parts list of a basis (ADR-EMG-338); a warning in v0.22, enforce-new planned for v0.23 |
+| `qualification.part_source_unauthorised` | warn | v0.22 | a part from a broker that the parts policy does not allow or no decision approves (ADR-EMG-338); a warning in v0.22, enforce-new planned for v0.23 |
+| `qualification.part_temperature_outside_environment` | warn | v0.22 | a part whose operating temperature range does not cover the operating temperature of a profile of its basis (ADR-EMG-338); a warning in v0.22, enforce-new planned for v0.23 |
+| `qualification.requirement_unqualified` | warn | v0.22 | a requirement under a basis, verified by test or analysis, with no item passed on the current configuration (ADR-EMG-338); a warning in v0.22, enforce-new planned for v0.23 |
 | `strategy.initiative_owner_missing` | enforce-new | v0.21 | an initiative without owner, which the schema required before (ADR-EMG-299); a warning in v0.20, at enforce-new since v0.21, enforce planned for v0.22 |
 
 ## Schema versions

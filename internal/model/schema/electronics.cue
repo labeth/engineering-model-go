@@ -44,6 +44,12 @@ package model
 	rules?:    #NonEmpty & =~"\\.kicad_dru$"
 	bom?:      #NonEmpty & =~"\\{variant\\}"
 	ambientC?: number
+	// ambientMinC is the cold end of the board's ambient and internalRiseC
+	// the rise of the air inside the enclosure over the outside, which the
+	// part temperature check adds to the hot end of a profile
+	// (ADR-EMG-338).
+	ambientMinC?:   number
+	internalRiseC?: number & >=0
 	variants?: [...#BoardVariant]
 	release?:     #BoardRelease
 	description?: string
@@ -239,7 +245,54 @@ package model
 	// simulator of its board must cover it (ADR-EMG-331); without it the
 	// checks decide from the board.
 	firmwareVisible?: bool
-	description?:     string
+	// tempRangeC, qualification and export are the qualification fields
+	// of a part (ADR-EMG-338): the operating temperature range (ambient,
+	// or junction) with where it was read, the temperature grade, the
+	// qualification standard and screening, the approval against the
+	// approved parts list, the source channel, the termination finish and
+	// the export classification as a structured value.
+	tempRangeC?:    #PartTempRange
+	qualification?: #PartQualification
+	export?:        #ExportDetermination
+	description?:   string
+}
+
+// #PartTempRange is the operating temperature range of a part in degrees
+// Celsius: of the ambient (tamb, the default), the junction (tj) or the
+// case (tcase), and where each bound was read (source for both, or
+// minSource and maxSource when the bounds come from two places: a datasheet
+// and its page, or the DS-* record of ADR-EMG-337). It moves onto the
+// datasheet operating values once they exist.
+#PartTempRange: {
+	param?:     "tamb" | "tj" | "tcase"
+	min:        number
+	max:        number
+	source?:    #NonEmpty
+	minSource?: #NonEmpty
+	maxSource?: #NonEmpty
+}
+
+// #PartQualification is how a part is qualified and bought: its
+// temperature grade, the qualification standard (AEC-Q100 grade 1,
+// MIL-PRF-38535 QML-Q), the screening, the approval against the approved
+// parts list (a decision for a nonstandard part), the source channel and
+// the termination finish.
+#PartQualification: {
+	grade?:     "commercial" | "industrial" | "extended" | "automotive" | "military" | "space" | "uprated"
+	standard?:  #NonEmpty
+	screening?: #NonEmpty
+	approval?:  #PartApproval
+	channel?:   "manufacturer" | "authorised" | "franchised" | "broker"
+	finish?:    #NonEmpty
+}
+
+// #PartApproval is the status of a part against the approved parts list,
+// the list entry and the decision that approves a nonstandard or broker
+// part.
+#PartApproval: {
+	status:    "preferred" | "approved" | "restricted" | "nonstandard" | "prohibited" | "pending"
+	list?:     #ExtRef
+	decision?: #ModelRef
 }
 
 // #ElectronicsVerification is a verification of a board: kind erc or drc

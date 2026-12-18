@@ -26,6 +26,30 @@ func (v *bundleValidator) registerIDs() {
 	v.registerThreatIDs()
 	v.registerComplianceAndViewIDs()
 	v.registerElectronics()
+	v.registerQualification()
+}
+
+// registerQualification registers the records of the qualification
+// document (ADR-EMG-338), so a duplicate ID is model.duplicate_id.
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+// TRLC-LINKS: REQ-EMG-390
+func (v *bundleValidator) registerQualification() {
+	q := v.b.Qualification.Qualification
+	lists := []struct {
+		kind, path string
+		ids        []string
+	}{
+		{"certification_basis", "qualification.bases", idsOf(q.Bases, func(x model.CertificationBasis) string { return x.ID })},
+		{"environment_profile", "qualification.profiles", idsOf(q.Profiles, func(x model.EnvironmentProfile) string { return x.ID })},
+		{"qualification_item", "qualification.items", idsOf(q.Items, func(x model.QualificationItem) string { return x.ID })},
+		{"qualification_delta", "qualification.deltas", idsOf(q.Deltas, func(x model.QualificationDelta) string { return x.ID })},
+		{"sensitivity", "qualification.sensitivity", idsOf(q.Sensitivity, func(x model.Sensitivity) string { return x.ID })},
+	}
+	for _, list := range lists {
+		for i, id := range list.ids {
+			v.register(idKind{list.kind, nil}, id, indexedPath(list.path, i))
+		}
+	}
 }
 
 // registerElectronics registers the records of the electronics document

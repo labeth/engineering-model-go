@@ -1,0 +1,253 @@
+schemaVersion: 3
+# The qualification of the fictitious logger unit. The levels are public
+# default figures of the standards, not a real platform's; a real
+# programme's tailored levels go to levelRef, an xref where restricted. The
+# model mirrors the record of qualified status (the product life-cycle
+# system, the signed reports, the customer's acceptance); it is not that
+# record.
+qualification:
+  ladders:
+    infoClass: [CU, CR, CC, XC]
+    exportClass: [uncontrolled, dual-use, military]
+  bases:
+  - id: CB-LGU
+    infoClass: {level: CR}
+    title: Certification basis of the temperature logger unit
+    product: HW-LOGGER-UNIT
+    obligation: OBL-CONTRACT-LGU
+    domain: ground_vehicle
+    authority: customer
+    standards:
+    - {standard: quals::STD-MIL-STD-810H, edition: H, profile: ENV-LGU-CLIMATIC}
+    - {standard: quals::STD-MIL-STD-461G, edition: G, profile: ENV-LGU-EMC}
+    - {standard: quals::STD-MIL-STD-1275E, edition: E, profile: ENV-LGU-POWER}
+    safety: {level: not yet allocated}
+    workmanship: {class: "3", assembly: J-STD-001, acceptability: IPC-A-610, pcb: IPC-6012}
+    partsPolicy:
+      list: {system: plm, kind: ppsl, ref: PPSL-LGU, version: "3"}
+      brokerAllowed: false
+    export:
+      jurisdiction: eu-dual-use
+      class: uncontrolled
+      basis: trade_compliance
+      ref: {system: trade-compliance, kind: determination, ref: TC-LGU-001, version: "1"}
+    baseline:
+      revision: B
+      firmware: [{unit: FU-LOGGER-FW, version: v0.5.0}]
+      enclosure: {system: plm, kind: drawing, ref: DRW-LGU-ENCL, version: B}
+    sources:
+    - {system: plm, kind: document, ref: SPEC-LGU-ENV, version: A}
+  profiles:
+  - id: ENV-LGU-CLIMATIC
+    infoClass: {level: CR}
+    title: Climatic and dynamic environment of the logger unit
+    kind: environment
+    basis: CB-LGU
+    appliesTo: [HW-LOGGER-UNIT]
+    phases: [storage, transport, operation]
+    conditions:
+    - id: TEMP-OP-HIGH
+      clauses: [quals::STD-MIL-STD-810H/501.7]
+      procedure: II
+      phase: operation
+      quantity: {kind: temperature, max: 49, unit: degC}
+      requirements: [REQ-LGU-001]
+    - id: TEMP-OP-LOW
+      clauses: [quals::STD-MIL-STD-810H/502.7]
+      procedure: II
+      phase: operation
+      quantity: {kind: temperature, min: -46, unit: degC}
+      requirements: [REQ-LGU-001]
+    - id: TEMP-STORE
+      clauses: [quals::STD-MIL-STD-810H/501.7, quals::STD-MIL-STD-810H/502.7]
+      procedure: I
+      phase: storage
+      quantity: {kind: temperature, min: -51, max: 71, unit: degC}
+      requirements: [REQ-LGU-002]
+    - id: VIBRATION
+      clauses: [quals::STD-MIL-STD-810H/514.8]
+      procedure: I
+      phase: operation
+      levelRef: {what: tailored vibration spectrum, extRef: {system: plm, kind: document, ref: SPEC-LGU-ENV, version: A}, infoClass: {level: CR}}
+      requirements: [REQ-LGU-003]
+    - id: HUMIDITY
+      clauses: [quals::STD-MIL-STD-810H/507.6]
+      phase: operation
+      requirements: [REQ-LGU-007]
+    - id: SALT-FOG
+      clauses: [quals::STD-MIL-STD-810H/509.7]
+      applicable: false
+      reason: The unit is installed inside the crew compartment and not exposed to salt spray (SPEC-LGU-ENV section 3.2).
+      decision: DEC-TAILOR-LGU
+  - id: ENV-LGU-EMC
+    infoClass: {level: CR}
+    title: EMC profile of the logger unit
+    kind: emc
+    basis: CB-LGU
+    appliesTo: [HW-LOGGER-UNIT]
+    conditions:
+    - id: CE102
+      clauses: [quals::STD-MIL-STD-461G/CE102]
+      category: ground-army
+      ports: [HWIF-VEHICLE-28V]
+      requirements: [REQ-LGU-004]
+    - id: RS103
+      clauses: [quals::STD-MIL-STD-461G/RS103]
+      category: ground-army
+      levelRef: {what: tailored field strengths, xref: {env: restricted-cc, id: EMC-LIMITS-LGU}, infoClass: {level: CC}}
+      requirements: [REQ-LGU-005]
+  - id: ENV-LGU-POWER
+    infoClass: {level: CR}
+    title: Power-quality profile of the 28 V input
+    kind: power
+    basis: CB-LGU
+    appliesTo: [HWIF-VEHICLE-28V]
+    conditions:
+    - id: SURGE
+      clauses: [quals::STD-MIL-STD-1275E/SURGE]
+      category: generator-only
+      ports: [HWIF-VEHICLE-28V]
+      quantity: {kind: supply_transient, max: 100, unit: V}
+      requirements: [REQ-LGU-006]
+  items:
+  # Passed on revision A; BRD-MAIN, the firmware and the product revision
+  # changed since, so the engine reports it suspect.
+  - id: QI-TEMP-OP-HIGH
+    infoClass: {level: CR}
+    condition: ENV-LGU-CLIMATIC/TEMP-OP-HIGH
+    requirements: [REQ-LGU-001]
+    method: test
+    family: thermal
+    runs:
+    - configuration:
+        item: HW-LOGGER-UNIT
+        revision: A
+        boards:
+        - {board: BRD-MAIN, revision: A, manifest: "sha256:1111111111111111111111111111111111111111111111111111111111111111"}
+        - {board: BRD-SENSOR, revision: A, manifest: "sha256:4f52aea09228263ff98a7dc7c4e57dc3c8d0174a1f06152e6d739cbaa0a168ab"}
+        firmware: [{unit: FU-LOGGER-FW, version: v0.4.0}]
+        enclosure: {system: plm, kind: drawing, ref: DRW-LGU-ENCL, version: B}
+      status: passed
+      by: {kind: person, who: "@test-engineer", role: test engineer}
+      date: "2027-02-01"
+      envelope: [{kind: temperature, max: 55, unit: degC}]
+      evidence:
+      - {what: test report, extRef: {system: plm, kind: test-report, ref: QTR-LGU-501, version: "1"}, infoClass: {level: CR}}
+      acceptedBy: {actor: "@qualification-engineer", date: "2027-02-03", statement: The high temperature test passed on revision A., role: qualification engineer, independence: other-person}
+  # Planned only: the requirement it closes is not qualified.
+  - id: QI-TEMP-OP-LOW
+    infoClass: {level: CR}
+    condition: ENV-LGU-CLIMATIC/TEMP-OP-LOW
+    requirements: [REQ-LGU-001]
+    method: test
+    family: thermal
+  # Passed on the current configuration.
+  - id: QI-TEMP-STORE
+    infoClass: {level: CR}
+    condition: ENV-LGU-CLIMATIC/TEMP-STORE
+    requirements: [REQ-LGU-002]
+    method: test
+    family: thermal
+    runs:
+    - configuration:
+        item: HW-LOGGER-UNIT
+        revision: B
+        boards:
+        - {board: BRD-MAIN, revision: B, manifest: "sha256:a20085d7196e34ca2092964598f613f2c6d39124937d7fe08fb864a39dd2c504"}
+        - {board: BRD-SENSOR, revision: A, manifest: "sha256:4f52aea09228263ff98a7dc7c4e57dc3c8d0174a1f06152e6d739cbaa0a168ab"}
+        firmware: [{unit: FU-LOGGER-FW, version: v0.5.0}]
+        enclosure: {system: plm, kind: drawing, ref: DRW-LGU-ENCL, version: B}
+      status: passed
+      by: {kind: person, who: "@test-engineer", role: test engineer}
+      date: "2027-03-02"
+      evidence:
+      - {what: test report, extRef: {system: plm, kind: test-report, ref: QTR-LGU-502, version: "2"}, infoClass: {level: CR}}
+      acceptedBy: {actor: "@qualification-engineer", date: "2027-03-04", statement: The storage test passed on revision B., role: qualification engineer, independence: other-person}
+  # Of the sensor board only: BRD-SENSOR did not change, so the result
+  # carries over although the product revision did. Its run was recorded as
+  # passed without a person's acceptance: an error.
+  - id: QI-VIBRATION
+    infoClass: {level: CR}
+    condition: ENV-LGU-CLIMATIC/VIBRATION
+    requirements: [REQ-LGU-003]
+    method: test
+    board: BRD-SENSOR
+    family: mechanical
+    runs:
+    - configuration:
+        item: HW-LOGGER-UNIT
+        revision: A
+        boards: [{board: BRD-SENSOR, revision: A, manifest: "sha256:4f52aea09228263ff98a7dc7c4e57dc3c8d0174a1f06152e6d739cbaa0a168ab"}]
+      status: passed
+      by: {kind: agent, who: example-agent, role: implementer}
+      date: "2027-02-10"
+      evidence:
+      - {what: test report, extRef: {system: plm, kind: test-report, ref: QTR-LGU-514, version: "1"}, infoClass: {level: CR}}
+  # Accepted by an agent, which is no person; its evidence is held in the
+  # model at CC, above the class of the model.
+  - id: QI-CE102
+    infoClass: {level: CR}
+    condition: ENV-LGU-EMC/CE102
+    requirements: [REQ-LGU-004]
+    method: test
+    port: HWIF-VEHICLE-28V
+    family: emc-conducted
+    runs:
+    - configuration:
+        item: HW-LOGGER-UNIT
+        revision: B
+        boards: [{board: BRD-MAIN, revision: B, manifest: "sha256:a20085d7196e34ca2092964598f613f2c6d39124937d7fe08fb864a39dd2c504"}]
+        firmware: [{unit: FU-LOGGER-FW, version: v0.5.0}]
+      status: passed
+      by: {kind: person, who: "@emc-engineer", role: EMC engineer}
+      date: "2027-03-10"
+      evidence:
+      - {what: EMI test report, extRef: {system: lab, kind: test-report, ref: EMITR-LGU-CE102, version: "1"}, infoClass: {level: CC}}
+      acceptedBy: {actor: claude-opus, date: "2027-03-11", statement: Accepted on behalf of the EMC engineer., role: qualification engineer, independence: other-person}
+  # The report and its levels are restricted: the model holds that it
+  # exists (an xref), never its content.
+  - id: QI-RS103
+    infoClass: {level: CR}
+    condition: ENV-LGU-EMC/RS103
+    requirements: [REQ-LGU-005]
+    method: test
+    family: emc-radiated
+    runs:
+    - configuration:
+        item: HW-LOGGER-UNIT
+        revision: B
+        boards: [{board: BRD-MAIN, revision: B, manifest: "sha256:a20085d7196e34ca2092964598f613f2c6d39124937d7fe08fb864a39dd2c504"}]
+        firmware: [{unit: FU-LOGGER-FW, version: v0.5.0}]
+      status: passed_with_deviation
+      by: {kind: person, who: "@emc-engineer", role: EMC engineer}
+      date: "2027-03-12"
+      deviation: {text: One frequency band was run at a lower field strength, ref: {system: plm, kind: rfd, ref: RFD-LGU-004, version: "1"}}
+      evidence:
+      - {what: EMI test report, xref: {env: restricted-cc, id: EMITR-LGU-RS103}, infoClass: {level: CC}}
+      acceptedBy: {actor: "@qualification-engineer", date: "2027-03-14", statement: Accepted with the deviation of RFD-LGU-004., role: qualification engineer, independence: other-person}
+  # An agent's analysis on the current configuration: claimed, which is
+  # what an agent writes; a person has not set a result.
+  - id: QI-SURGE
+    infoClass: {level: CR}
+    condition: ENV-LGU-POWER/SURGE
+    requirements: [REQ-LGU-006]
+    method: analysis
+    port: HWIF-VEHICLE-28V
+    family: power-quality
+    runs:
+    - configuration:
+        item: HW-LOGGER-UNIT
+        revision: B
+        boards: [{board: BRD-MAIN, revision: B, manifest: "sha256:a20085d7196e34ca2092964598f613f2c6d39124937d7fe08fb864a39dd2c504"}]
+      status: claimed
+      by: {kind: agent, who: example-agent, role: implementer}
+      date: "2027-03-15"
+      statement: The input TVS clamps the 100 V surge below the converter's absolute maximum input.
+  sensitivity:
+  - id: SENS-FIRMWARE-THERMAL
+    infoClass: {level: CR}
+    change: firmware
+    family: thermal
+    disposition: analysis
+    rationale: A firmware change can raise the duty cycle and the dissipation; analyse it, retest when the dissipation rises.
+    acceptedBy: {actor: "@example-owner", date: "2026-12-18", statement: Accepted for the example., role: owner, independence: author}

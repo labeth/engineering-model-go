@@ -164,6 +164,8 @@ type DocumentReferences struct {
 	Aviation     []string `yaml:"aviation,omitempty"`
 	// Electronics is the optional electronics document (ADR-EMG-310).
 	Electronics []string `yaml:"electronics,omitempty"`
+	// Qualification is the optional qualification document (ADR-EMG-338).
+	Qualification []string `yaml:"qualification,omitempty"`
 	// ReqLinks is the optional requirement link document (model/req-links.yml):
 	// links from this model's requirements to dependency contract items.
 	ReqLinks []string `yaml:"reqLinks,omitempty"`
@@ -1229,6 +1231,9 @@ type HardwareInterface struct {
 	// code that produces or consumes each is marked with its ID in a unit
 	// linked to the interface (ADR-EMG-328).
 	DataObjects []string `yaml:"dataObjects,omitempty"`
+	// External marks an interface that leaves the product, to which the EMC
+	// and power conditions of a qualification profile apply (ADR-EMG-338).
+	External bool `yaml:"external,omitempty" json:",omitempty"`
 }
 
 // ContractModel is a system's published, parent-agnostic boundary: what it provides and requires.
@@ -1324,6 +1329,9 @@ type Bundle struct {
 	// Electronics is the electronics document; empty when the manifest names
 	// none (Sources.Has tells, ADR-EMG-310).
 	Electronics ElectronicsDocument
+	// Qualification is the qualification document; empty when the manifest
+	// names none (Sources.Has tells, ADR-EMG-338).
+	Qualification QualificationDocument
 	// ReqLinks is the requirement link file; empty when the manifest names none.
 	ReqLinks ReqLinksDocument
 	// Process and Method are the process and method documents; empty when the

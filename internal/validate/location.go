@@ -57,6 +57,9 @@ func locatorDocuments(b model.Bundle) []any {
 	if b.Sources.Has("electronics") {
 		docs = append(docs, b.Electronics)
 	}
+	if b.Sources.Has("qualification") {
+		docs = append(docs, b.Qualification)
+	}
 	return docs
 }
 

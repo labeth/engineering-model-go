@@ -51,22 +51,26 @@ type ElectronicsModel struct {
 // TRLC-LINKS: REQ-EMG-310, REQ-EMG-311, REQ-EMG-323
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type Board struct {
-	ID           string         `yaml:"id" json:"id"`
-	Name         string         `yaml:"name" json:"name"`
-	Layers       int            `yaml:"layers,omitempty" json:"layers,omitempty"`
-	HardwareItem string         `yaml:"hardwareItem,omitempty" json:"hardwareItem,omitempty"`
-	Schematic    string         `yaml:"schematic" json:"schematic"`
-	Netlist      string         `yaml:"netlist,omitempty" json:"netlist,omitempty"`
-	GroundNets   []string       `yaml:"groundNets,omitempty" json:"groundNets,omitempty"`
-	Revision     string         `yaml:"revision,omitempty" json:"revision,omitempty"`
-	PCB          string         `yaml:"pcb,omitempty" json:"pcb,omitempty"`
-	Project      string         `yaml:"project,omitempty" json:"project,omitempty"`
-	Rules        string         `yaml:"rules,omitempty" json:"rules,omitempty"`
-	BOM          string         `yaml:"bom,omitempty" json:"bom,omitempty"`
-	AmbientC     *float64       `yaml:"ambientC,omitempty" json:"ambientC,omitempty"`
-	Variants     []BoardVariant `yaml:"variants,omitempty" json:"variants,omitempty"`
-	Release      *BoardRelease  `yaml:"release,omitempty" json:"release,omitempty"`
-	Description  string         `yaml:"description,omitempty" json:"description,omitempty"`
+	ID           string   `yaml:"id" json:"id"`
+	Name         string   `yaml:"name" json:"name"`
+	Layers       int      `yaml:"layers,omitempty" json:"layers,omitempty"`
+	HardwareItem string   `yaml:"hardwareItem,omitempty" json:"hardwareItem,omitempty"`
+	Schematic    string   `yaml:"schematic" json:"schematic"`
+	Netlist      string   `yaml:"netlist,omitempty" json:"netlist,omitempty"`
+	GroundNets   []string `yaml:"groundNets,omitempty" json:"groundNets,omitempty"`
+	Revision     string   `yaml:"revision,omitempty" json:"revision,omitempty"`
+	PCB          string   `yaml:"pcb,omitempty" json:"pcb,omitempty"`
+	Project      string   `yaml:"project,omitempty" json:"project,omitempty"`
+	Rules        string   `yaml:"rules,omitempty" json:"rules,omitempty"`
+	BOM          string   `yaml:"bom,omitempty" json:"bom,omitempty"`
+	AmbientC     *float64 `yaml:"ambientC,omitempty" json:"ambientC,omitempty"`
+	// AmbientMinC is the cold end of the board's ambient and InternalRiseC
+	// the rise of the air inside the enclosure (ADR-EMG-338).
+	AmbientMinC   *float64       `yaml:"ambientMinC,omitempty" json:"ambientMinC,omitempty"`
+	InternalRiseC *float64       `yaml:"internalRiseC,omitempty" json:"internalRiseC,omitempty"`
+	Variants      []BoardVariant `yaml:"variants,omitempty" json:"variants,omitempty"`
+	Release       *BoardRelease  `yaml:"release,omitempty" json:"release,omitempty"`
+	Description   string         `yaml:"description,omitempty" json:"description,omitempty"`
 }
 
 // DefaultAmbientC is the ambient temperature of a board without ambientC.
@@ -531,7 +535,12 @@ type Part struct {
 	Thermal           *PartThermal    `yaml:"thermal,omitempty" json:"thermal,omitempty"`
 	Regulator         *PartRegulator  `yaml:"regulator,omitempty" json:"regulator,omitempty"`
 	FirmwareVisible   *bool           `yaml:"firmwareVisible,omitempty" json:"firmwareVisible,omitempty"`
-	Description       string          `yaml:"description,omitempty" json:"description,omitempty"`
+	// TempRangeC, Qualification and Export are the qualification fields of
+	// the part (ADR-EMG-338).
+	TempRangeC    *PartTempRange       `yaml:"tempRangeC,omitempty" json:"tempRangeC,omitempty"`
+	Qualification *PartQualification   `yaml:"qualification,omitempty" json:"qualification,omitempty"`
+	Export        *ExportDetermination `yaml:"export,omitempty" json:"export,omitempty"`
+	Description   string               `yaml:"description,omitempty" json:"description,omitempty"`
 }
 
 // EndOfLife reports whether the part's life cycle is eol or obsolete.

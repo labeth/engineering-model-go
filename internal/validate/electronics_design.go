@@ -27,7 +27,7 @@ const (
 // designRefs are the references of the design package fields: the board
 // of a port and of a rail, the regulator of a rail, the decision of a part,
 // the parts of the variant substitutions and the ends of the mates.
-// TRLC-LINKS: REQ-EMG-310, REQ-EMG-326, REQ-EMG-328, REQ-EMG-331, REQ-EMG-334
+// TRLC-LINKS: REQ-EMG-310, REQ-EMG-326, REQ-EMG-328, REQ-EMG-331, REQ-EMG-334, REQ-EMG-391
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func (c *electronicsChecker) designRefs() []electronicsRef {
 	var refs []electronicsRef
@@ -39,6 +39,9 @@ func (c *electronicsChecker) designRefs() []electronicsRef {
 	}
 	for i, x := range c.e.Parts {
 		refs = append(refs, optionalRef(indexedPath("electronics.parts", i)+".lifecycleDecision", x.LifecycleDecision, "decision")...)
+		if x.Qualification != nil && x.Qualification.Approval != nil {
+			refs = append(refs, optionalRef(indexedPath("electronics.parts", i)+".qualification.approval.decision", x.Qualification.Approval.Decision, "decision")...)
+		}
 	}
 	for i, x := range c.e.Boards {
 		refs = append(refs, variantRefs(indexedPath("electronics.boards", i), x)...)

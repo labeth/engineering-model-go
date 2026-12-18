@@ -1,0 +1,81 @@
+schemaVersion: 3
+# The catalogs hold clause IDs and short titles of our own only, never the
+# text of a standard; the licensed or official copy is kept where href says.
+# The method and test numbers follow the editions named here; check them
+# against the edition a contract names before use.
+process:
+  standards:
+  - id: STD-MIL-STD-810H
+    title: Environmental engineering considerations and laboratory tests
+    edition: H (with Change Notice 1)
+    href: https://quicksearch.dla.mil/
+    description: Part One is the tailoring process; the methods of Part Two are listed by method number.
+    clauses:
+    - {id: "500.6", title: "Low pressure (altitude)", group: Climatic}
+    - {id: "501.7", title: "High temperature", group: Climatic}
+    - {id: "502.7", title: "Low temperature", group: Climatic}
+    - {id: "503.7", title: "Temperature shock", group: Climatic}
+    - {id: "505.7", title: "Solar radiation", group: Climatic}
+    - {id: "506.6", title: "Rain", group: Climatic}
+    - {id: "507.6", title: "Humidity", group: Climatic}
+    - {id: "508.8", title: "Fungus", group: Climatic}
+    - {id: "509.7", title: "Salt fog", group: Climatic}
+    - {id: "510.7", title: "Sand and dust", group: Climatic}
+    - {id: "511.7", title: "Explosive atmosphere", group: Climatic}
+    - {id: "512.6", title: "Immersion", group: Climatic}
+    - {id: "513.8", title: "Acceleration", group: Dynamic}
+    - {id: "514.8", title: "Vibration", group: Dynamic}
+    - {id: "516.8", title: "Shock", group: Dynamic}
+    - {id: "519.8", title: "Gunfire shock", group: Dynamic}
+    - {id: "520.5", title: "Combined environments", group: Dynamic}
+  - id: STD-MIL-STD-461G
+    title: Control of electromagnetic interference characteristics of subsystems and equipment
+    edition: G
+    href: https://quicksearch.dla.mil/
+    description: The emission and susceptibility requirements by their own designation; the applicability by platform is in the standard.
+    clauses:
+    - {id: CE101, title: "Conducted emissions, audio frequency currents, power leads", group: Conducted emissions}
+    - {id: CE102, title: "Conducted emissions, radio frequency potentials, power leads", group: Conducted emissions}
+    - {id: CS101, title: "Conducted susceptibility, power leads", group: Conducted susceptibility}
+    - {id: CS106, title: "Conducted susceptibility, transients, power leads", group: Conducted susceptibility}
+    - {id: CS109, title: "Conducted susceptibility, structure current", group: Conducted susceptibility}
+    - {id: CS114, title: "Conducted susceptibility, bulk cable injection", group: Conducted susceptibility}
+    - {id: CS115, title: "Conducted susceptibility, bulk cable injection, impulse excitation", group: Conducted susceptibility}
+    - {id: CS116, title: "Conducted susceptibility, damped sinusoidal transients", group: Conducted susceptibility}
+    - {id: CS117, title: "Conducted susceptibility, lightning induced transients", group: Conducted susceptibility}
+    - {id: CS118, title: "Personnel borne electrostatic discharge", group: Conducted susceptibility}
+    - {id: RE101, title: "Radiated emissions, magnetic field", group: Radiated emissions}
+    - {id: RE102, title: "Radiated emissions, electric field", group: Radiated emissions}
+    - {id: RE103, title: "Radiated emissions, antenna spurious and harmonic outputs", group: Radiated emissions}
+    - {id: RS101, title: "Radiated susceptibility, magnetic field", group: Radiated susceptibility}
+    - {id: RS103, title: "Radiated susceptibility, electric field", group: Radiated susceptibility}
+    - {id: RS105, title: "Radiated susceptibility, transient electromagnetic field", group: Radiated susceptibility}
+  - id: STD-MIL-STD-1275E
+    title: Characteristics of 28 volt DC input power to utilization equipment in military vehicles
+    edition: E
+    href: https://quicksearch.dla.mil/
+    description: Clause IDs of our own by characteristic; map each to the clause of the edition the contract names.
+    clauses:
+    - {id: STEADY-STATE, title: "Steady-state voltage", group: Characteristics}
+    - {id: RIPPLE, title: "Voltage ripple", group: Characteristics}
+    - {id: SURGE, title: "Voltage surges", group: Transients}
+    - {id: SPIKE, title: "Voltage spikes", group: Transients}
+    - {id: STARTING, title: "Starting disturbances", group: Transients}
+    - {id: GENERATOR-ONLY, title: "Generator-only mode", group: Modes}
+    - {id: BATTERY-ONLY, title: "Battery-only mode", group: Modes}
+    - {id: REVERSE-POLARITY, title: "Reverse polarity", group: Protection}
+  - id: STD-IEC-60068-2
+    title: Environmental testing, Part 2, tests
+    edition: the parts' current editions
+    href: https://webstore.iec.ch/
+    description: Licensed; the parts of the series by their own number.
+    clauses:
+    - {id: "2-1", title: "Test A: Cold", group: Climatic}
+    - {id: "2-2", title: "Test B: Dry heat", group: Climatic}
+    - {id: "2-6", title: "Test Fc: Vibration (sinusoidal)", group: Dynamic}
+    - {id: "2-11", title: "Test Ka: Salt mist", group: Climatic}
+    - {id: "2-14", title: "Test N: Change of temperature", group: Climatic}
+    - {id: "2-27", title: "Test Ea: Shock", group: Dynamic}
+    - {id: "2-30", title: "Test Db: Damp heat, cyclic", group: Climatic}
+    - {id: "2-64", title: "Test Fh: Vibration, broadband random", group: Dynamic}
+    - {id: "2-78", title: "Test Cab: Damp heat, steady state", group: Climatic}

@@ -82,6 +82,7 @@ package model
 	decisions:     #DocumentFiles
 	aviation?:     #DocumentFiles
 	electronics?:  #DocumentFiles
+	qualification?: #DocumentFiles
 	reqLinks?:     #DocumentFiles
 	process?:      #DocumentFiles
 	method?:       #DocumentFiles

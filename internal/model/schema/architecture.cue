@@ -115,8 +115,10 @@ package model
 	continuum?: #ContinuumTier
 }
 
-// #HardwareItem is a physical item: its kind, part number, supplier, DO-254
-// design assurance level (safetyLevel) and the software it hosts. engdoc
+// #HardwareItem is a physical item: its kind (board, processor, lru for a
+// line replaceable unit that a certification basis qualifies, ADR-EMG-338,
+// and others), part number, supplier, DO-254 design assurance level
+// (safetyLevel) and the software it hosts. engdoc
 // renders HW/SW interface views from hardware items and interfaces.
 #HardwareItem: {
 	id?:          string
@@ -188,6 +190,10 @@ package model
 	signals?: [...#HardwareSignal]
 	// dataObjects are the data objects the interface carries (ADR-EMG-328).
 	dataObjects?: #StringList
+	// external marks an interface that leaves the product (a port of the
+	// line replaceable unit), to which the EMC and power conditions of a
+	// qualification profile apply (ADR-EMG-338).
+	external?: bool
 }
 
 // #HardwareSignal is one signal of a hardware interface (SDA, TX, CS) and
