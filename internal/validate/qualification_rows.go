@@ -30,7 +30,7 @@ func (c *qualChecker) checkSuspect() {
 		for _, ch := range r.Changes {
 			texts = append(texts, ch.Text)
 		}
-		c.add(codeQualItemSuspect, SeverityError, r.Path,
+		c.fail(codeQualItemSuspect, r.Path,
 			fmt.Sprintf("qualification item %s was qualified on a configuration that is no longer the current one (%s); it is suspect until it runs on the current configuration or a person disposes of it in an accepted delta", r.Item, strings.Join(texts, "; ")))
 	}
 }
@@ -57,7 +57,7 @@ func (c *qualChecker) checkUnqualified() {
 		if len(states) > 0 {
 			what = "its items are " + strings.Join(states, ", ")
 		}
-		c.add(codeQualRequirementUnqualified, SeverityError, indexedPath("requirements", i),
+		c.fail(codeQualRequirementUnqualified, indexedPath("requirements", i),
 			fmt.Sprintf("requirement %s (%s) has no qualification item that passes on the current configuration: %s", id, strings.Join(req.VerificationMethods, ", "), what))
 	}
 }
@@ -70,15 +70,23 @@ func (c *qualChecker) requirementsInScope() map[string]bool {
 	out := map[string]bool{}
 	for _, p := range c.q.Profiles {
 		for _, cond := range p.Conditions {
-			if cond.Applicable() {
-				addRequirementIDs(out, cond.Requirements)
-			}
+			addApplicableRequirements(out, cond)
 		}
 	}
 	for _, it := range c.q.Items {
 		addRequirementIDs(out, it.Requirements)
 	}
 	return out
+}
+
+// addApplicableRequirements adds the requirements of an applicable
+// condition to the set.
+// TRLC-LINKS: REQ-EMG-394
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func addApplicableRequirements(set map[string]bool, cond model.Condition) {
+	if cond.Applicable() {
+		addRequirementIDs(set, cond.Requirements)
+	}
 }
 
 // addRequirementIDs adds the trimmed IDs to the set.
@@ -147,14 +155,21 @@ func (c *qualChecker) checkUncovered() {
 		covered[r.Condition] = true
 	}
 	for i, p := range c.q.Profiles {
-		for j, cond := range p.Conditions {
-			key, at := profileConditionKey(p, cond), indexedPath(indexedPath("qualification.profiles", i)+".conditions", j)
-			switch {
-			case !cond.Applicable() && strings.TrimSpace(cond.Reason) == "":
-				c.add(codeQualConditionUncovered, SeverityError, at+".reason", fmt.Sprintf("condition %s is tailored out (applicable: false) without a reason", key))
-			case cond.Applicable() && !covered[key]:
-				c.add(codeQualConditionUncovered, SeverityError, at, fmt.Sprintf("condition %s is neither covered by a qualification item nor tailored out", key))
-			}
+		c.checkProfileCovered(indexedPath("qualification.profiles", i), p, covered)
+	}
+}
+
+// checkProfileCovered checks the conditions of one profile.
+// TRLC-LINKS: REQ-EMG-395
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func (c *qualChecker) checkProfileCovered(at string, p model.EnvironmentProfile, covered map[string]bool) {
+	for j, cond := range p.Conditions {
+		key, path := profileConditionKey(p, cond), indexedPath(at+".conditions", j)
+		switch {
+		case !cond.Applicable() && strings.TrimSpace(cond.Reason) == "":
+			c.fail(codeQualConditionUncovered, path+".reason", fmt.Sprintf("condition %s is tailored out (applicable: false) without a reason", key))
+		case cond.Applicable() && !covered[key]:
+			c.fail(codeQualConditionUncovered, path, fmt.Sprintf("condition %s is neither covered by a qualification item nor tailored out", key))
 		}
 	}
 }

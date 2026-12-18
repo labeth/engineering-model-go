@@ -24,28 +24,49 @@ func (c *qualChecker) checkReferences() {
 		refs = append(refs, basisRefs(indexedPath("qualification.bases", i), x)...)
 	}
 	for i, x := range c.q.Profiles {
-		at := indexedPath("qualification.profiles", i)
-		refs = append(refs, oneRef(at+".basis", x.Basis, "certification_basis"))
-		refs = append(refs, manyRef(at+".appliesTo", x.AppliesTo, "hardware_item", "board", "hardware_interface"))
-		for j, cond := range x.Conditions {
-			refs = append(refs, c.conditionRefs(fmt.Sprintf("%s.conditions[%d]", at, j), cond)...)
-		}
+		refs = append(refs, c.profileRefs(indexedPath("qualification.profiles", i), x)...)
 	}
 	for i, x := range c.q.Items {
 		refs = append(refs, c.itemRefs(indexedPath("qualification.items", i), x)...)
 	}
 	for i, x := range c.q.Deltas {
-		at := indexedPath("qualification.deltas", i)
-		refs = append(refs, configurationRefs(at+".configuration", x.Configuration)...)
-		for j, d := range x.Dispositions {
-			refs = append(refs, oneRef(fmt.Sprintf("%s.dispositions[%d].item", at, j), d.Item, "qualification_item"))
-		}
+		refs = append(refs, deltaRefs(indexedPath("qualification.deltas", i), x)...)
 	}
 	for _, r := range refs {
-		for j, id := range r.ids {
-			c.checkReference(r, j, strings.TrimSpace(id))
-		}
+		c.checkRef(r)
 	}
+}
+
+// checkRef checks each ID of one reference field.
+// TRLC-LINKS: REQ-EMG-390
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func (c *qualChecker) checkRef(r electronicsRef) {
+	for j, id := range r.ids {
+		c.checkReference(r, j, strings.TrimSpace(id))
+	}
+}
+
+// profileRefs are the references of a profile and its conditions.
+// TRLC-LINKS: REQ-EMG-390
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func (c *qualChecker) profileRefs(at string, x model.EnvironmentProfile) []electronicsRef {
+	refs := []electronicsRef{oneRef(at+".basis", x.Basis, "certification_basis"), manyRef(at+".appliesTo", x.AppliesTo, "hardware_item", "board", "hardware_interface")}
+	for j, cond := range x.Conditions {
+		refs = append(refs, c.conditionRefs(indexedPath(at+".conditions", j), cond)...)
+	}
+	return refs
+}
+
+// deltaRefs are the references of a delta: its configuration and the
+// items it disposes of.
+// TRLC-LINKS: REQ-EMG-390
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func deltaRefs(at string, x model.QualificationDelta) []electronicsRef {
+	refs := configurationRefs(at+".configuration", x.Configuration)
+	for j, d := range x.Dispositions {
+		refs = append(refs, oneRef(fmt.Sprintf("%s.dispositions[%d].item", at, j), d.Item, "qualification_item"))
+	}
+	return refs
 }
 
 // basisRefs are the references of a certification basis.
@@ -99,7 +120,7 @@ func (c *qualChecker) itemRefs(at string, x model.QualificationItem) []electroni
 	refs = append(refs, optionalRef(at+".similarTo", x.SimilarTo, "qualification_item")...)
 	refs = append(refs, optionalRef(at+".board", x.Board, "board")...)
 	if cond := strings.TrimSpace(x.Condition); cond != "" && c.matrix.condition(cond) == nil {
-		c.add(codeQualReference, SeverityError, at+".condition", fmt.Sprintf("%q names no condition of a profile; the field takes ENV-ID/CONDITION-ID", cond))
+		c.fail(codeQualReference, at+".condition", fmt.Sprintf("%q names no condition of a profile; the field takes ENV-ID/CONDITION-ID", cond))
 	}
 	c.checkClause(at+".clause", x.Clause)
 	if port := strings.TrimSpace(x.Port); port != "" {
@@ -151,7 +172,7 @@ func (c *qualChecker) checkReference(r electronicsRef, j int, id string) {
 	if kind != "" {
 		what = "is a " + kind
 	}
-	c.add(codeQualReference, SeverityError, path, fmt.Sprintf("%q %s; the field takes a %s", id, what, strings.Join(r.kinds, " or ")))
+	c.fail(codeQualReference, path, fmt.Sprintf("%q %s; the field takes a %s", id, what, strings.Join(r.kinds, " or ")))
 }
 
 // checkClause reports a clause (STD-X/CLAUSE, or a clause one local
@@ -161,19 +182,27 @@ func (c *qualChecker) checkReference(r electronicsRef, j int, id string) {
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func (c *qualChecker) checkClause(at, clause string) {
 	clause = strings.TrimSpace(clause)
-	if clause == "" || strings.Contains(clause, "::") {
+	if clause == "" || strings.Contains(clause, "::") || c.clauseDefined(clause) {
 		return
 	}
+	c.fail(codeQualReference, at, fmt.Sprintf("%q names no clause of a standard of the model; the field takes STD-ID/CLAUSE, or alias::STD-ID/CLAUSE of a dependency", clause))
+}
+
+// clauseDefined reports whether a standard of the model defines the
+// clause: the standard it names, or any for a clause without STD-ID/.
+// TRLC-LINKS: REQ-EMG-390
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func (c *qualChecker) clauseDefined(clause string) bool {
 	std, id, scoped := strings.Cut(clause, "/")
 	if !scoped {
 		std, id = "", clause
 	}
 	for _, s := range c.b.Process.Process.Standards {
 		if (std == "" || strings.TrimSpace(s.ID) == std) && standardHasClause(s, id) {
-			return
+			return true
 		}
 	}
-	c.add(codeQualReference, SeverityError, at, fmt.Sprintf("%q names no clause of a standard of the model; the field takes STD-ID/CLAUSE, or alias::STD-ID/CLAUSE of a dependency", clause))
+	return false
 }
 
 // standardHasClause reports whether the standard defines the clause.
@@ -199,8 +228,8 @@ func (c *qualChecker) checkPort(at, id string) {
 	hwif, ok := hardwareInterfaces(c.b)[id]
 	switch {
 	case !ok:
-		c.add(codeQualReference, SeverityError, at, fmt.Sprintf("%q names no hardware interface; the field takes an HWIF-* with external: true", id))
+		c.fail(codeQualReference, at, fmt.Sprintf("%q names no hardware interface; the field takes an HWIF-* with external: true", id))
 	case !hwif.External:
-		c.add(codeQualReference, SeverityError, at, fmt.Sprintf("%q is a hardware interface without external: true; an EMC or power condition applies to a port that leaves the product", id))
+		c.fail(codeQualReference, at, fmt.Sprintf("%q is a hardware interface without external: true; an EMC or power condition applies to a port that leaves the product", id))
 	}
 }

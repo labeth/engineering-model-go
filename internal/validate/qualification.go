@@ -89,11 +89,18 @@ func qualificationKinds(b model.Bundle) map[string]string {
 	return kinds
 }
 
-// add records a diagnostic with the remedy of its code.
+// fail records an error with the remedy of its code.
 // TRLC-LINKS: REQ-EMG-390
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
-func (c *qualChecker) add(code string, severity Severity, path, message string) {
-	c.diags = append(c.diags, Diagnostic{Code: code, Severity: severity, Path: path, Message: message, Remedy: qualificationRemedies[code]})
+func (c *qualChecker) fail(code, path, message string) {
+	c.diags = append(c.diags, Diagnostic{Code: code, Severity: SeverityError, Path: path, Message: message, Remedy: qualificationRemedies[code]})
+}
+
+// warn records a warning with the remedy of its code.
+// TRLC-LINKS: REQ-EMG-398
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func (c *qualChecker) warn(code, path, message string) {
+	c.diags = append(c.diags, Diagnostic{Code: code, Severity: SeverityWarning, Path: path, Message: message, Remedy: qualificationRemedies[code]})
 }
 
 // checkResults reports a passed, passed_with_deviation or failed run
@@ -106,23 +113,34 @@ func (c *qualChecker) add(code string, severity Severity, path, message string) 
 func (c *qualChecker) checkResults() {
 	refs := NewAcceptanceRefs(c.b)
 	for i, it := range c.q.Items {
-		for k, run := range it.Runs {
-			at := indexedPath(indexedPath("qualification.items", i)+".runs", k)
-			c.checkRunResult(at, it.ID, run)
-			if run.AcceptedBy != nil {
-				c.diags = append(c.diags, refs.fieldDiagnostics(at+".acceptedBy", run.AcceptedBy)...)
-			}
-		}
+		c.checkRuns(refs, indexedPath("qualification.items", i), it)
 	}
 	for i, d := range c.q.Deltas {
-		if d.AcceptedBy != nil {
-			c.diags = append(c.diags, refs.fieldDiagnostics(indexedPath("qualification.deltas", i)+".acceptedBy", d.AcceptedBy)...)
-		}
+		c.checkAcceptance(refs, indexedPath("qualification.deltas", i), d.AcceptedBy)
 	}
 	for i, s := range c.q.Sensitivity {
-		if s.AcceptedBy != nil {
-			c.diags = append(c.diags, refs.fieldDiagnostics(indexedPath("qualification.sensitivity", i)+".acceptedBy", s.AcceptedBy)...)
-		}
+		c.checkAcceptance(refs, indexedPath("qualification.sensitivity", i), s.AcceptedBy)
+	}
+}
+
+// checkRuns checks the result and the acceptance of each run of an item.
+// TRLC-LINKS: REQ-EMG-399
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func (c *qualChecker) checkRuns(refs AcceptanceRefs, at string, it model.QualificationItem) {
+	for k, run := range it.Runs {
+		path := indexedPath(at+".runs", k)
+		c.checkRunResult(path, it.ID, run)
+		c.checkAcceptance(refs, path, run.AcceptedBy)
+	}
+}
+
+// checkAcceptance reports the fields of the acceptance of the record at
+// path that do not resolve or name no person.
+// TRLC-LINKS: REQ-EMG-399
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func (c *qualChecker) checkAcceptance(refs AcceptanceRefs, at string, rec *model.AcceptanceRecord) {
+	if rec != nil {
+		c.diags = append(c.diags, refs.fieldDiagnostics(at+".acceptedBy", rec)...)
 	}
 }
 
@@ -135,7 +153,7 @@ func (c *qualChecker) checkRunResult(at, item string, run model.QualificationRun
 		return
 	}
 	if missing := AcceptanceIncomplete(run.AcceptedBy); len(missing) > 0 {
-		c.add(codeQualResultUnaccepted, SeverityError, at+".acceptedBy",
+		c.fail(codeQualResultUnaccepted, at+".acceptedBy",
 			fmt.Sprintf("a run of qualification item %s is %s without the acceptance of the person who set it; add acceptedBy with %s (%s), or set the status claimed, which is what an agent writes", strings.TrimSpace(item), status, strings.Join(missing, ", "), acceptanceFieldHelp))
 	}
 }

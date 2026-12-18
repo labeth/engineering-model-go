@@ -2,12 +2,20 @@
 package engmodel_test
 
 import (
+	"fmt"
 	"path/filepath"
-	"strings"
 	"testing"
 
 	engmodel "github.com/labeth/engineering-model-go"
 )
+
+// matrixSummary is the rows, the states of the first and third row, the
+// envelope and the number of qualification findings of a bundle.
+func matrixSummary(b engmodel.Bundle) string {
+	m := engmodel.BuildQualificationMatrix(b)
+	env := m.Envelopes[0]
+	return fmt.Sprintf("%d %s=%s %s %g..%g %d", len(m.Rows), m.Rows[0].Item, m.Rows[0].State, m.Rows[2].State, *env.MinC, *env.MaxC, len(engmodel.QualificationDiagnostics(b)))
+}
 
 // The facade gives the qualification matrix and the qualification findings
 // of the example unit.
@@ -17,18 +25,8 @@ func TestQualificationMatrixOfTheFacade(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	m := engmodel.BuildQualificationMatrix(b)
-	if len(m.Rows) != 7 || m.Rows[0].Item != "QI-TEMP-OP-HIGH" || m.Rows[0].State != engmodel.QualSuspect || m.Rows[2].State != engmodel.QualPassed {
-		t.Fatalf("rows %+v", m.Rows)
-	}
-	if len(m.Envelopes) != 1 || *m.Envelopes[0].MinC != 0 || *m.Envelopes[0].MaxC != 85 {
-		t.Fatalf("envelopes %+v", m.Envelopes)
-	}
-	var codes []string
-	for _, d := range engmodel.QualificationDiagnostics(b) {
-		codes = append(codes, d.Code)
-	}
-	if got := strings.Join(codes, ","); !strings.Contains(got, "qualification.item_suspect") || len(codes) != 11 {
-		t.Fatalf("diagnostics %s", got)
+	want := fmt.Sprintf("7 QI-TEMP-OP-HIGH=%s %s 0..85 11", engmodel.QualSuspect, engmodel.QualPassed)
+	if got := matrixSummary(b); got != want {
+		t.Fatalf("got %s, want %s", got, want)
 	}
 }

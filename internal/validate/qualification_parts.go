@@ -56,43 +56,78 @@ func qualificationEnvelopes(b model.Bundle) []QualificationEnvelope {
 	return out
 }
 
+// rangeEnd is one end of a range and what sets it.
+type rangeEnd struct {
+	at *float64
+	by []string
+}
+
+// take moves the end to v when v is beyond it (by beyond), set by key; a
+// value that ties the end adds key to what sets it.
+// TRLC-LINKS: REQ-EMG-392
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func (e *rangeEnd) take(v *float64, key string, beyond func(a, b float64) bool) {
+	switch {
+	case v == nil:
+	case e.at == nil || beyond(*v, *e.at):
+		e.at, e.by = floatPtr(*v), []string{key}
+	case *v == *e.at:
+		e.by = append(e.by, key)
+	}
+}
+
+// colder reports whether temperature a is below b.
+// TRLC-LINKS: REQ-EMG-392
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func colder(a, b float64) bool { return a < b }
+
+// warmer reports whether temperature a is above b.
+// TRLC-LINKS: REQ-EMG-392
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func warmer(a, b float64) bool { return a > b }
+
 // requiredRange sets the operating temperature the applicable conditions
 // of the basis's profiles ask for: those of phase operation or without a
 // phase.
 // TRLC-LINKS: REQ-EMG-392
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func requiredRange(env *QualificationEnvelope, profiles []model.EnvironmentProfile) {
+	low, high := rangeEnd{}, rangeEnd{}
 	for _, p := range profiles {
-		if strings.TrimSpace(p.Basis) != env.Basis {
-			continue
+		if strings.TrimSpace(p.Basis) == env.Basis {
+			profileRange(p, &low, &high)
 		}
-		for _, cond := range p.Conditions {
-			qty := cond.Quantity
-			if !cond.Applicable() || qty == nil || qty.Kind != "temperature" || (cond.Phase != "" && cond.Phase != "operation") {
-				continue
-			}
-			key := profileConditionKey(p, cond)
-			env.RequiredMinC, env.LowConditions = extend(env.RequiredMinC, qty.Min, env.LowConditions, key, func(a, b float64) bool { return a < b })
-			env.RequiredMaxC, env.HighConditions = extend(env.RequiredMaxC, qty.Max, env.HighConditions, key, func(a, b float64) bool { return a > b })
+	}
+	env.RequiredMinC, env.LowConditions = low.at, low.by
+	env.RequiredMaxC, env.HighConditions = high.at, high.by
+}
+
+// profileRange moves the ends of the required range to the operating
+// temperatures of a profile.
+// TRLC-LINKS: REQ-EMG-392
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func profileRange(p model.EnvironmentProfile, low, high *rangeEnd) {
+	for _, cond := range p.Conditions {
+		if qty := operatingTemperature(cond); qty != nil {
+			low.take(qty.Min, profileConditionKey(p, cond), colder)
+			high.take(qty.Max, profileConditionKey(p, cond), warmer)
 		}
 	}
 }
 
-// extend moves an end of the required range to v when v is beyond it (by
-// beyond), with the condition that sets it; a condition that ties the end
-// joins the list.
+// operatingTemperature is the temperature of an applicable condition of
+// phase operation or without a phase, or nil.
 // TRLC-LINKS: REQ-EMG-392
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
-func extend(end, v *float64, by []string, key string, beyond func(a, b float64) bool) (*float64, []string) {
-	switch {
-	case v == nil:
-		return end, by
-	case end == nil || beyond(*v, *end):
-		return floatPtr(*v), []string{key}
-	case *v == *end:
-		return end, append(by, key)
+func operatingTemperature(cond model.Condition) *model.ConditionQuantity {
+	qty := cond.Quantity
+	if !cond.Applicable() || qty == nil || qty.Kind != "temperature" {
+		return nil
 	}
-	return end, by
+	if cond.Phase != "" && cond.Phase != "operation" {
+		return nil
+	}
+	return qty
 }
 
 // partsRange sets the range every part with a range covers and the parts
@@ -100,27 +135,17 @@ func extend(end, v *float64, by []string, key string, beyond func(a, b float64) 
 // TRLC-LINKS: REQ-EMG-392
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func partsRange(env *QualificationEnvelope, parts []model.Part) {
+	low, high := rangeEnd{}, rangeEnd{}
 	for _, p := range parts {
-		r := p.TempRangeC
-		if r == nil {
-			continue
-		}
-		id := strings.TrimSpace(p.ID)
-		switch {
-		case env.MinC == nil || r.Min > *env.MinC:
-			env.MinC, env.LowLimitedBy = floatPtr(r.Min), []string{id}
-		case r.Min == *env.MinC:
-			env.LowLimitedBy = append(env.LowLimitedBy, id)
-		}
-		switch {
-		case env.MaxC == nil || r.Max < *env.MaxC:
-			env.MaxC, env.HighLimitedBy = floatPtr(r.Max), []string{id}
-		case r.Max == *env.MaxC:
-			env.HighLimitedBy = append(env.HighLimitedBy, id)
+		if r := p.TempRangeC; r != nil {
+			low.take(floatPtr(r.Min), strings.TrimSpace(p.ID), warmer)
+			high.take(floatPtr(r.Max), strings.TrimSpace(p.ID), colder)
 		}
 	}
-	sort.Strings(env.LowLimitedBy)
-	sort.Strings(env.HighLimitedBy)
+	sort.Strings(low.by)
+	sort.Strings(high.by)
+	env.MinC, env.LowLimitedBy = low.at, low.by
+	env.MaxC, env.HighLimitedBy = high.at, high.by
 }
 
 // higher is the higher of a and b, either of which may be unset.
@@ -148,11 +173,18 @@ func floatPtr(v float64) *float64 {
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func (c *qualChecker) checkPartTemperature() {
 	for _, env := range c.matrix.Envelopes {
-		for i, p := range c.b.Electronics.Electronics.Parts {
-			if short := shortfall(p.TempRangeC, env); short != "" {
-				c.add(codeQualPartTemperature, SeverityError, indexedPath("electronics.parts", i)+".tempRangeC",
-					fmt.Sprintf("part %s is rated %s and does not cover %s that %s asks for; the derived envelope of %s is %s", strings.TrimSpace(p.ID), rangeText(p.TempRangeC), short, env.Basis, env.Product, envelopeText(env)))
-			}
+		c.checkEnvelope(env)
+	}
+}
+
+// checkEnvelope checks each part against the envelope of one basis.
+// TRLC-LINKS: REQ-EMG-392
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func (c *qualChecker) checkEnvelope(env QualificationEnvelope) {
+	for i, p := range c.b.Electronics.Electronics.Parts {
+		if short := shortfall(p.TempRangeC, env); short != "" {
+			c.fail(codeQualPartTemperature, indexedPath("electronics.parts", i)+".tempRangeC",
+				fmt.Sprintf("part %s is rated %s and does not cover %s that %s asks for; the derived envelope of %s is %s", strings.TrimSpace(p.ID), rangeText(p.TempRangeC), short, env.Basis, env.Product, envelopeText(env)))
 		}
 	}
 }
@@ -168,17 +200,26 @@ func shortfall(r *model.PartTempRange, env QualificationEnvelope) string {
 	if env.RequiredMinC != nil && r.Min > *env.RequiredMinC {
 		ends = append(ends, fmt.Sprintf("the low end %s °C (%s)", number(*env.RequiredMinC), strings.Join(env.LowConditions, ", ")))
 	}
-	if env.RequiredMaxC != nil {
-		hot, rise := *env.RequiredMaxC, ""
-		if env.InternalRiseC != nil && *env.InternalRiseC > 0 {
-			hot += *env.InternalRiseC
-			rise = fmt.Sprintf(" (%s °C and the internal rise of %s °C)", number(*env.RequiredMaxC), number(*env.InternalRiseC))
-		}
-		if r.Max < hot {
-			ends = append(ends, fmt.Sprintf("the high end %s °C%s (%s)", number(hot), rise, strings.Join(env.HighConditions, ", ")))
-		}
+	if hot, text := hotEnd(env); hot != nil && r.Max < *hot {
+		ends = append(ends, text)
 	}
 	return strings.Join(ends, " and ")
+}
+
+// hotEnd is the hot end a part must reach (the profile's plus the internal
+// rise) and how a finding names it; nil without a hot end.
+// TRLC-LINKS: REQ-EMG-392
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func hotEnd(env QualificationEnvelope) (*float64, string) {
+	if env.RequiredMaxC == nil {
+		return nil, ""
+	}
+	hot, rise := *env.RequiredMaxC, ""
+	if env.InternalRiseC != nil && *env.InternalRiseC > 0 {
+		hot += *env.InternalRiseC
+		rise = fmt.Sprintf(" (%s °C and the internal rise of %s °C)", number(*env.RequiredMaxC), number(*env.InternalRiseC))
+	}
+	return &hot, fmt.Sprintf("the high end %s °C%s (%s)", number(hot), rise, strings.Join(env.HighConditions, ", "))
 }
 
 // rangeText is a part's range with its parameter and sources.
@@ -220,30 +261,45 @@ func number(v float64) string {
 func (c *qualChecker) checkPartApproval() {
 	for _, basis := range c.q.Bases {
 		for i, p := range c.b.Electronics.Electronics.Parts {
-			at := indexedPath("electronics.parts", i) + ".qualification"
-			if why := notApproved(p, basis.PartsPolicy); why != "" {
-				c.add(codeQualPartNotApproved, SeverityError, at+".approval", fmt.Sprintf("part %s %s (%s)", strings.TrimSpace(p.ID), why, strings.TrimSpace(basis.ID)))
-			}
-			if why := unauthorisedSource(p, basis.PartsPolicy); why != "" {
-				c.add(codeQualPartSourceUnauthorised, SeverityError, at+".channel", fmt.Sprintf("part %s %s (%s)", strings.TrimSpace(p.ID), why, strings.TrimSpace(basis.ID)))
-			}
+			c.checkOnePartApproval(basis, indexedPath("electronics.parts", i)+".qualification", p)
 		}
 	}
+}
+
+// checkOnePartApproval checks the approval and channel of one part.
+// TRLC-LINKS: REQ-EMG-396
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func (c *qualChecker) checkOnePartApproval(basis model.CertificationBasis, at string, p model.Part) {
+	if why := notApproved(p, basis.PartsPolicy); why != "" {
+		c.fail(codeQualPartNotApproved, at+".approval", fmt.Sprintf("part %s %s (%s)", strings.TrimSpace(p.ID), why, strings.TrimSpace(basis.ID)))
+	}
+	if why := unauthorisedSource(p, basis.PartsPolicy); why != "" {
+		c.fail(codeQualPartSourceUnauthorised, at+".channel", fmt.Sprintf("part %s %s (%s)", strings.TrimSpace(p.ID), why, strings.TrimSpace(basis.ID)))
+	}
+}
+
+// approvalOf is the approval of a part, or nil.
+// TRLC-LINKS: REQ-EMG-396
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func approvalOf(p model.Part) *model.PartApproval {
+	if p.Qualification == nil {
+		return nil
+	}
+	return p.Qualification.Approval
 }
 
 // notApproved says why a part is not approved, or "".
 // TRLC-LINKS: REQ-EMG-396
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func notApproved(p model.Part, policy *model.PartsPolicy) string {
-	var a *model.PartApproval
-	if p.Qualification != nil {
-		a = p.Qualification.Approval
+	a := approvalOf(p)
+	if a == nil {
+		if policy != nil {
+			return "has no approval status against the approved parts list of the parts policy"
+		}
+		return ""
 	}
 	switch {
-	case a == nil && policy != nil:
-		return "has no approval status against the approved parts list of the parts policy"
-	case a == nil:
-		return ""
 	case a.Status == "prohibited" || a.Status == "pending":
 		return "is " + a.Status + " on the approved parts list"
 	case a.Status == "nonstandard" && strings.TrimSpace(a.Decision) == "":
@@ -264,7 +320,7 @@ func unauthorisedSource(p model.Part, policy *model.PartsPolicy) string {
 	if policy == nil || !policy.BrokerAllowed {
 		return "comes from a broker, which the parts policy does not allow"
 	}
-	if a := p.Qualification.Approval; a == nil || strings.TrimSpace(a.Decision) == "" {
+	if a := approvalOf(p); a == nil || strings.TrimSpace(a.Decision) == "" {
 		return "comes from a broker without the decision that approves it (with its counterfeit-avoidance evidence)"
 	}
 	return ""

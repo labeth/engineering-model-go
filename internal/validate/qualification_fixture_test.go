@@ -83,25 +83,49 @@ func findingKeys(diags []Diagnostic) []string {
 	return out
 }
 
-// findingAt is the finding of the code at the path, or nil.
-func findingAt(diags []Diagnostic, code, path string) *Diagnostic {
+// findingAt is the finding at key (code@path), or nil.
+func findingAt(diags []Diagnostic, key string) *Diagnostic {
 	for i, d := range diags {
-		if d.Code == code && d.Path == path {
+		if d.Code+"@"+d.Path == key {
 			return &diags[i]
 		}
 	}
 	return nil
 }
 
-// mustFind is the finding of the code at the path; the test fails without
-// it.
-func mustFind(t *testing.T, diags []Diagnostic, code, path string) Diagnostic {
+// mustFind is the finding at key (code@path); the test fails without it.
+func mustFind(t *testing.T, diags []Diagnostic, key string) Diagnostic {
 	t.Helper()
-	d := findingAt(diags, code, path)
+	d := findingAt(diags, key)
 	if d == nil {
-		t.Fatalf("no %s at %s in %v", code, path, findingKeys(diags))
+		t.Fatalf("no %s in %v", key, findingKeys(diags))
 	}
 	return *d
+}
+
+// absent fails the test when the finding at key (code@path) is there.
+func absent(t *testing.T, diags []Diagnostic, key string) {
+	t.Helper()
+	if findingAt(diags, key) != nil {
+		t.Errorf("%s is reported", key)
+	}
+}
+
+// says fails the test when the message of the finding at key lacks the
+// text.
+func says(t *testing.T, diags []Diagnostic, keyAndText [2]string) {
+	t.Helper()
+	if d := mustFind(t, diags, keyAndText[0]); !strings.Contains(d.Message, keyAndText[1]) {
+		t.Errorf("%s message %q lacks %q", keyAndText[0], d.Message, keyAndText[1])
+	}
+}
+
+// eq fails the test when got is not want.
+func eq(t *testing.T, got, want string) {
+	t.Helper()
+	if got != want {
+		t.Errorf("got  %s\nwant %s", got, want)
+	}
 }
 
 // codeCount is how many findings have the code.

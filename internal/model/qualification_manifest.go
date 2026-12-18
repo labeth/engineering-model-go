@@ -56,16 +56,27 @@ func ReleaseManifestDigest(manifestPath, dir string) (string, error) {
 // ENGMODEL-LINKS: FU-MODEL-LOADER, TB-REPO-WORKSPACE
 func releaseManifestPath(manifestPath, dir string) (string, error) {
 	dir = strings.TrimSpace(dir)
+	if problem := releaseFolderProblem(dir); problem != "" {
+		return "", fmt.Errorf("%w: the release folder %q %s", ErrReleaseManifest, dir, problem)
+	}
+	return filepath.Join(filepath.Dir(manifestPath), filepath.FromSlash(path.Clean(dir)), ReleaseManifestName), nil
+}
+
+// releaseFolderProblem says why a release folder is not a relative path
+// inside the model folder, or "".
+// TRLC-LINKS: REQ-EMG-393
+// ENGMODEL-LINKS: FU-MODEL-LOADER, TB-REPO-WORKSPACE
+func releaseFolderProblem(dir string) string {
 	clean := path.Clean(dir)
 	switch {
 	case dir == "":
-		return "", fmt.Errorf("%w: the release folder is empty", ErrReleaseManifest)
-	case strings.Contains(dir, "\\") || strings.HasPrefix(dir, "/") || filepath.IsAbs(dir) || strings.Contains(dir, ":"):
-		return "", fmt.Errorf("%w: the release folder %s is not a relative path", ErrReleaseManifest, dir)
+		return "is empty"
+	case strings.ContainsAny(dir, "\\:") || strings.HasPrefix(dir, "/") || filepath.IsAbs(dir):
+		return "is not a relative path"
 	case clean == ".." || strings.HasPrefix(clean, "../"):
-		return "", fmt.Errorf("%w: the release folder %s leaves the model folder", ErrReleaseManifest, dir)
+		return "leaves the model folder"
 	}
-	return filepath.Join(filepath.Dir(manifestPath), filepath.FromSlash(clean), ReleaseManifestName), nil
+	return ""
 }
 
 // resolvesInside reports whether full, with its links resolved, is inside

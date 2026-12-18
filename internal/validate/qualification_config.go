@@ -32,7 +32,7 @@ const (
 func (m *matrixBuilder) scopedChanges(cfg *model.QualifiedConfiguration, basis *model.CertificationBasis, board string) []QualificationChange {
 	var out []QualificationChange
 	if board == "" && basis != nil && basis.Baseline != nil {
-		out = append(out, changed(changeProductRevision, "product revision", cfg.Revision, basis.Baseline.Revision)...)
+		out = append(out, valueChange{changeProductRevision, "product revision", cfg.Revision, basis.Baseline.Revision}.list()...)
 		out = append(out, firmwareChanges(cfg.Firmware, basis.Baseline.Firmware)...)
 		out = append(out, enclosureChange(cfg.Enclosure, basis.Baseline.Enclosure)...)
 	}
@@ -44,15 +44,20 @@ func (m *matrixBuilder) scopedChanges(cfg *model.QualifiedConfiguration, basis *
 	return out
 }
 
-// changed is the change of one value, none when either side is not known.
+// valueChange is one value of a configuration, as tested and as it is
+// now, with the kind of change and what the value is.
+type valueChange struct{ kind, what, was, now string }
+
+// list is the change of the value, none when either side is not known or
+// both are the same.
 // TRLC-LINKS: REQ-EMG-393
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
-func changed(kind, what, was, now string) []QualificationChange {
-	was, now = strings.TrimSpace(was), strings.TrimSpace(now)
+func (v valueChange) list() []QualificationChange {
+	was, now := strings.TrimSpace(v.was), strings.TrimSpace(v.now)
 	if was == "" || now == "" || was == now {
 		return nil
 	}
-	return []QualificationChange{{Kind: kind, Text: fmt.Sprintf("%s %s, now %s", what, was, now)}}
+	return []QualificationChange{{Kind: v.kind, Text: fmt.Sprintf("%s %s, now %s", v.what, was, now)}}
 }
 
 // firmwareChanges are the firmware versions of a configuration that differ
@@ -67,7 +72,7 @@ func firmwareChanges(tested, baseline []model.FirmwareVersion) []QualificationCh
 	var out []QualificationChange
 	for _, f := range tested {
 		unit := strings.TrimSpace(f.Unit)
-		out = append(out, changed(changeFirmware, unit+" firmware", f.Version, now[unit])...)
+		out = append(out, valueChange{changeFirmware, unit + " firmware", f.Version, now[unit]}.list()...)
 	}
 	return out
 }
@@ -80,7 +85,7 @@ func enclosureChange(tested, now *model.ExtRef) []QualificationChange {
 	if tested == nil || now == nil {
 		return nil
 	}
-	return changed(changeEnclosure, "enclosure", enclosureText(tested), enclosureText(now))
+	return valueChange{changeEnclosure, "enclosure", enclosureText(tested), enclosureText(now)}.list()
 }
 
 // enclosureText is an enclosure drawing and its revision.
@@ -102,7 +107,7 @@ func (m *matrixBuilder) boardChanges(bd model.QualifiedBoard) []QualificationCha
 	if board == nil {
 		return nil
 	}
-	out := changed(changeBoardRevision, id+" revision", bd.Revision, board.Revision)
+	out := valueChange{changeBoardRevision, id + " revision", bd.Revision, board.Revision}.list()
 	pinned := strings.TrimSpace(bd.Manifest)
 	if now := m.digest(*board); pinned != "" && now != pinned {
 		out = append(out, QualificationChange{Kind: changeBoardRevision, Text: fmt.Sprintf("%s release manifest %s, now %s", id, shortDigest(pinned), shortDigest(now))})
@@ -172,7 +177,10 @@ func carriesItem(d model.QualificationDelta, item string) bool {
 // TRLC-LINKS: REQ-EMG-393, REQ-EMG-399
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func (m *matrixBuilder) acceptedByPerson(rec *model.AcceptanceRecord) bool {
-	return rec != nil && len(AcceptanceIncomplete(rec)) == 0 && m.refs.NotPerson(rec.Actor) == "" && len(m.refs.Problems(rec)) == 0
+	if rec == nil || len(AcceptanceIncomplete(rec)) > 0 {
+		return false
+	}
+	return m.refs.NotPerson(rec.Actor) == "" && len(m.refs.Problems(rec)) == 0
 }
 
 // proposals are the dispositions the accepted rows of the sensitivity
@@ -187,10 +195,21 @@ func (m *matrixBuilder) proposals(family string, changes []QualificationChange) 
 	}
 	var out []QualificationProposal
 	for _, s := range m.q.Sensitivity {
-		if family == "" || strings.TrimSpace(s.Family) != family || !kinds[s.Change] || !m.acceptedByPerson(s.AcceptedBy) {
-			continue
+		if m.proposes(s, family, kinds) {
+			out = append(out, QualificationProposal{Sensitivity: strings.TrimSpace(s.ID), Change: s.Change, Qualifier: strings.TrimSpace(s.Qualifier), Disposition: s.Disposition})
 		}
-		out = append(out, QualificationProposal{Sensitivity: strings.TrimSpace(s.ID), Change: s.Change, Qualifier: strings.TrimSpace(s.Qualifier), Disposition: s.Disposition})
 	}
 	return out
+}
+
+// proposes reports whether a sensitivity row proposes for an item of the
+// family with changes of the kinds: an accepted row of the family and of
+// one of the kinds.
+// TRLC-LINKS: REQ-EMG-400
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func (m *matrixBuilder) proposes(s model.Sensitivity, family string, kinds map[string]bool) bool {
+	if family == "" || strings.TrimSpace(s.Family) != family {
+		return false
+	}
+	return kinds[s.Change] && m.acceptedByPerson(s.AcceptedBy)
 }

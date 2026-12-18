@@ -38,10 +38,7 @@ func (c *electronicsChecker) designRefs() []electronicsRef {
 		refs = append(refs, railDesignRefs(indexedPath("electronics.rails", i), x)...)
 	}
 	for i, x := range c.e.Parts {
-		refs = append(refs, optionalRef(indexedPath("electronics.parts", i)+".lifecycleDecision", x.LifecycleDecision, "decision")...)
-		if x.Qualification != nil && x.Qualification.Approval != nil {
-			refs = append(refs, optionalRef(indexedPath("electronics.parts", i)+".qualification.approval.decision", x.Qualification.Approval.Decision, "decision")...)
-		}
+		refs = append(refs, partDecisionRefs(indexedPath("electronics.parts", i), x)...)
 	}
 	for i, x := range c.e.Boards {
 		refs = append(refs, variantRefs(indexedPath("electronics.boards", i), x)...)
@@ -50,6 +47,18 @@ func (c *electronicsChecker) designRefs() []electronicsRef {
 		at := indexedPath("electronics.mates", i)
 		refs = append(refs, oneRef(at+".a.board", x.A.Board, "board"), oneRef(at+".b.board", x.B.Board, "board"))
 		refs = append(refs, optionalRef(at+".interface", x.Interface, "hardware_interface")...)
+	}
+	return refs
+}
+
+// partDecisionRefs are the decisions of a part: the one that keeps an
+// end-of-life part and the one that approves it (ADR-EMG-338).
+// TRLC-LINKS: REQ-EMG-326, REQ-EMG-391
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func partDecisionRefs(at string, p model.Part) []electronicsRef {
+	refs := optionalRef(at+".lifecycleDecision", p.LifecycleDecision, "decision")
+	if a := approvalOf(p); a != nil {
+		refs = append(refs, optionalRef(at+".qualification.approval.decision", a.Decision, "decision")...)
 	}
 	return refs
 }

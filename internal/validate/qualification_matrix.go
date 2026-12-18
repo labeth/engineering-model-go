@@ -177,20 +177,28 @@ func (m *matrixBuilder) row(at string, it model.QualificationItem) Qualification
 	if basis != nil {
 		r.Basis, r.Product = strings.TrimSpace(basis.ID), strings.TrimSpace(basis.Product)
 	}
+	scope := itemScope{board: r.Board, basis: basis}
 	for k, run := range it.Runs {
-		r.Runs = append(r.Runs, m.runView(indexedPath(at+".runs", k), r.Board, run, basis))
+		r.Runs = append(r.Runs, m.runView(indexedPath(at+".runs", k), scope, run))
 	}
 	m.deriveState(&r, it)
 	return r
 }
 
+// itemScope is what the runs of an item are compared in: its board (none
+// for the whole product) and its basis.
+type itemScope struct {
+	board string
+	basis *model.CertificationBasis
+}
+
 // runView is the view of one run: its changes in the item's scope.
 // TRLC-LINKS: REQ-EMG-393, REQ-EMG-400
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
-func (m *matrixBuilder) runView(at, board string, run model.QualificationRun, basis *model.CertificationBasis) QualificationRunView {
+func (m *matrixBuilder) runView(at string, scope itemScope, run model.QualificationRun) QualificationRunView {
 	v := QualificationRunView{Path: at, Status: strings.TrimSpace(run.Status), By: run.By, Date: run.Date, Configuration: run.Configuration, ToolResult: run.ToolResult}
 	if run.Configuration != nil {
-		v.Changes = m.scopedChanges(run.Configuration, basis, board)
+		v.Changes = m.scopedChanges(run.Configuration, scope.basis, scope.board)
 	}
 	v.Current = len(v.Changes) == 0
 	for _, e := range run.Evidence {
@@ -252,10 +260,20 @@ func (m *matrixBuilder) basisOf(it model.QualificationItem, cond conditionAt, ha
 		if run.Configuration == nil {
 			continue
 		}
-		for i, x := range m.q.Bases {
-			if strings.TrimSpace(x.Product) == strings.TrimSpace(run.Configuration.Item) {
-				return &m.q.Bases[i]
-			}
+		if basis := m.basisOfProduct(strings.TrimSpace(run.Configuration.Item)); basis != nil {
+			return basis
+		}
+	}
+	return nil
+}
+
+// basisOfProduct is the basis of the product, or nil.
+// TRLC-LINKS: REQ-EMG-393
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func (m *matrixBuilder) basisOfProduct(product string) *model.CertificationBasis {
+	for i, x := range m.q.Bases {
+		if strings.TrimSpace(x.Product) == product {
+			return &m.q.Bases[i]
 		}
 	}
 	return nil
@@ -282,16 +300,30 @@ func clauseFamily(b model.Bundle, ref string) string {
 	if !ok {
 		return ""
 	}
-	_, local, aliased := strings.Cut(std, "::")
 	for _, s := range b.Process.Process.Standards {
-		sid := strings.TrimSpace(s.ID)
-		if sid != std && !(aliased && sid == local) {
-			continue
+		if namesStandard(std, strings.TrimSpace(s.ID)) {
+			return familyOf(s, id)
 		}
-		for _, cl := range s.Clauses {
-			if strings.TrimSpace(cl.ID) == id {
-				return strings.TrimSpace(cl.Family)
-			}
+	}
+	return ""
+}
+
+// namesStandard reports whether a standard reference, local or alias::,
+// names the standard with the ID.
+// TRLC-LINKS: REQ-EMG-400
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func namesStandard(ref, id string) bool {
+	_, local, aliased := strings.Cut(ref, "::")
+	return ref == id || (aliased && local == id)
+}
+
+// familyOf is the family of a clause of the standard, or "".
+// TRLC-LINKS: REQ-EMG-400
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func familyOf(s model.Standard, id string) string {
+	for _, cl := range s.Clauses {
+		if strings.TrimSpace(cl.ID) == id {
+			return strings.TrimSpace(cl.Family)
 		}
 	}
 	return ""
