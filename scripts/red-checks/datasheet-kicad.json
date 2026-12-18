@@ -1,0 +1,26 @@
+[
+ {
+  "file": "internal/electronics/ownership.go",
+  "find": "\t\tc.checkSymbolDatasheet(s)\n",
+  "replace": "",
+  "req": "REQ-EMG-377"
+ },
+ {
+  "file": "internal/electronics/datasheets.go",
+  "find": "\tvalue = filepath.FromSlash(strings.Replace(value, projectVariable, project, 1))",
+  "replace": "\tvalue = filepath.FromSlash(value)",
+  "req": "REQ-EMG-377"
+ },
+ {
+  "file": "internal/electronics/datasheets.go",
+  "find": "\t\tif strings.EqualFold(strings.TrimSpace(p.MPN), mpn) {\n\t\t\treturn p, true",
+  "replace": "\t\tif false && strings.EqualFold(strings.TrimSpace(p.MPN), mpn) {\n\t\t\treturn p, true",
+  "req": "REQ-EMG-377"
+ },
+ {
+  "file": "internal/electronics/datasheets.go",
+  "find": "\tif value == \"\" || value == \"~\" {",
+  "replace": "\tif value == \"\" {",
+  "req": "REQ-EMG-377"
+ }
+]

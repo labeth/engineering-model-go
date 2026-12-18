@@ -1,0 +1,47 @@
+{
+  "requirement": "REQ-EMG-377",
+  "checks": [
+    {
+      "file": "internal/validate/electronics_datasheets.go",
+      "find": "\t\tc.checkDatasheetCovers(at, p)\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "ValueSourceNames|PartWithLimits|ValueOfAPart|PartOutside|AIExtracted|OnlyAPerson|DatasheetRules|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestAPartOutsideItsDatasheetCoversIsAWarning" }
+    },
+    {
+      "file": "internal/model/electronics_datasheet.go",
+      "find": "`\\*`, \".*\"",
+      "replace": "`\\*`, \"[^/]*\"",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "ValueSourceNames|PartWithLimits|ValueOfAPart|PartOutside|AIExtracted|OnlyAPerson|DatasheetRules|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestAPartOutsideItsDatasheetCoversIsAWarning" }
+    },
+    {
+      "file": "internal/electronics/ownership.go",
+      "find": "\t\tc.checkSymbolDatasheet(s)\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "SymbolDatasheet|SymbolWithoutEMPart|LocalDatasheet"],
+      "expected": { "verdict": "RED", "assertion": "TestASymbolDatasheetOtherThanItsPartsIsAWarning" }
+    },
+    {
+      "file": "internal/electronics/datasheets.go",
+      "find": "\tvalue = filepath.FromSlash(strings.Replace(value, projectVariable, project, 1))",
+      "replace": "\tvalue = filepath.FromSlash(value)",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "SymbolDatasheet|SymbolWithoutEMPart|LocalDatasheet"],
+      "expected": { "verdict": "RED", "assertion": "TestALocalDatasheetComparesAsAPath" }
+    },
+    {
+      "file": "internal/electronics/datasheets.go",
+      "find": "\t\tif strings.EqualFold(strings.TrimSpace(p.MPN), mpn) {\n\t\t\treturn p, true",
+      "replace": "\t\tif false && strings.EqualFold(strings.TrimSpace(p.MPN), mpn) {\n\t\t\treturn p, true",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "SymbolDatasheet|SymbolWithoutEMPart|LocalDatasheet"],
+      "expected": { "verdict": "RED", "assertion": "TestASymbolWithoutEMPartIsMatchedByItsMPN" }
+    },
+    {
+      "file": "internal/electronics/datasheets.go",
+      "find": "\tif value == \"\" || value == \"~\" {",
+      "replace": "\tif value == \"\" {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/electronics", "-run", "SymbolDatasheet|SymbolWithoutEMPart|LocalDatasheet"],
+      "expected": { "verdict": "RED", "assertion": "TestASymbolDatasheetOfItsPartOrNoneIsNoFinding" }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "requirement": "REQ-EMG-380",
+  "checks": [
+    {
+      "file": "internal/validate/electronics_datasheets.go",
+      "find": "\tif why := people.NotPerson(s.Verified.By); why != \"\" {",
+      "replace": "\tif why := \"\"; why != \"\" {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "ValueSourceNames|PartWithLimits|ValueOfAPart|PartOutside|AIExtracted|OnlyAPerson|DatasheetRules|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestOnlyAPersonVerifiesAValue" }
+    },
+    {
+      "file": "internal/mcp/patch_verified.go",
+      "find": "\treturn slices.ContainsFunc(op.path, isVerifiedField) || anyEntry(op.value, func(key string, _ any) bool { return isVerifiedField(key) })",
+      "replace": "\treturn slices.ContainsFunc(op.path, isVerifiedField)",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/mcp", "-run", "TestModelPatchNeverRecordsAVerification"],
+      "expected": { "verdict": "RED", "assertion": "TestModelPatchNeverRecordsAVerification" }
+    },
+    {
+      "file": "internal/mcp/patch_acceptance.go",
+      "find": "\treturn verificationWriteProblem(req)\n}",
+      "replace": "\treturn nil\n}",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/mcp", "-run", "TestModelPatchNeverRecordsAVerification"],
+      "expected": { "verdict": "RED", "assertion": "TestModelPatchNeverRecordsAVerification" }
+    },
+    {
+      "file": "internal/validate/electronics_datasheets.go",
+      "find": "\t\t\tc.checkSourceVerifier(g, people)\n",
+      "replace": "\t\t\t_ = people\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "ValueSourceNames|PartWithLimits|ValueOfAPart|PartOutside|AIExtracted|OnlyAPerson|DatasheetRules|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestOnlyAPersonVerifiesAValue" }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "requirement": "REQ-EMG-378",
+  "checks": [
+    {
+      "file": "internal/model/electronics_datasheet.go",
+      "find": "\tcase s.Verified != nil || strings.TrimSpace(s.By) == SourceByTool:",
+      "replace": "\tcase s.Verified != nil:",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/model", ".", "-run", "PartReads|ValueGroups|PartDatasheet|ValueSourceSchema|PartValueSources"],
+      "expected": { "verdict": "RED", "assertion": "TestPartValueSourcesListEachGroupWithItsSource" }
+    },
+    {
+      "file": "internal/model/electronics_datasheet.go",
+      "find": "\tif d, ok := e.Datasheet(row.Doc); ok {\n\t\trow.Datasheet = &d\n\t}\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/model", ".", "-run", "PartReads|ValueGroups|PartDatasheet|ValueSourceSchema|PartValueSources"],
+      "expected": { "verdict": "RED", "assertion": "TestPartValueSourcesListEachGroupWithItsSource" }
+    },
+    {
+      "file": "api_part_datasheets.go",
+      "find": "\treturn bundle.Electronics.Electronics.PartValueSources()",
+      "replace": "\treturn bundle.Electronics.Electronics.PartValueSources()[1:]",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/model", ".", "-run", "PartReads|ValueGroups|PartDatasheet|ValueSourceSchema|PartValueSources"],
+      "expected": { "verdict": "RED", "assertion": "TestPartValueSourcesOfTheFacade" }
+    }
+  ]
+}

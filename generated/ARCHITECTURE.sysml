@@ -830,6 +830,12 @@ package 'engineering-model-go' {
     attribute 'ADR-EMG-335';
 
     @EngineeringElement {
+        sourceId = "ADR-EMG-337";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-337';
+
+    @EngineeringElement {
         sourceId = "AV-COMPOSED-MODEL-CONTENT";
         conceptKind = "engineering_extension";
     }
@@ -7858,6 +7864,69 @@ package 'engineering-model-go' {
     requirement def 'REQ-EMG-367' {
         attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall label each way out of a flow step in a flow view with its condition.";
         attribute 'notes' : 'String' = "ADR-EMG-334. The view projection gives each edge of a way out of a step the condition of the way (view.Edge.Condition): its when, otherwise for the default way, or none; the Mermaid flowchart draws it as the edge label, after the kind of an async way (async: pressed), and a way without a condition keeps its plain arrow. engview and the other generators that draw flow views show the labels. No machine: a stateless projection of one view, with no mode or state; verified by TestRenderFlowLabelsTheWaysOfAFork. Proposed by the implementing agent; it needs the approval of a person. Approved by the repository owner on 2026-12-18, verbatim \"Approve all six (Recommended)\" in the supervising agent's question dialog on pull request #75; the owner reviewed the diff of pull request #75 at 49681c009c0d80e4d40371ff4f1b72f4d93632be (\"I've reviewed it\").";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-374";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-374' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall read the datasheet records of the electronics document, the datasheet and other documents of each part and the source of each datasheet-derived value group of the part.";
+        attribute 'notes' : 'String' = "ADR-EMG-337. electronics.datasheets are records {id (DS-*), kind (datasheet, errata, reference_manual, app_note, standard or tool_export), title, manufacturer, number, revision, date, url, file, sha256, covers, description} (ElectronicsModel.Datasheets, Datasheet, ElectronicsModel.Datasheet); id, kind, title, revision and a url or a file are required, url is http or https, file a model-relative path without a leading slash, a .. segment, a backslash or a colon, date YYYY-MM-DD, sha256 64 lowercase hexadecimal digits. A part has the optional datasheet and docs (DS-* IDs; Part.Datasheet, Part.Docs); a supply pin entry, thermal, regulator and i2c have the optional source (SupplyPin.Source, PartThermal.Source, PartRegulator.Source, I2CAddress.Source, a *ValueSource {Doc, Page, Label, Ref, Row, Quote, FromGraph, By, Agent, Verified {By, On}}): by (human, ai or tool) is required, page (the 1-based PDF page index) unless by is tool, and Part.SourceDoc gives the doc, else the part's datasheet. The fields are omitted from YAML and JSON when unset, so a part without them encodes as before. A datasheet, a docs entry or a source doc that names no datasheet record is electronics.reference_unknown (an error at every tier), and the DS-* IDs join the IDs of the model (model.duplicate_id). No machine: a stateless reading of one document, with no mode or state; verified by TestPartReadsItsDatasheetDocumentsAndSources, TestValueGroupsReadTheirSources, TestPartDatasheetSchemaRefusesABadDocumentOrSource, TestValueSourceSchemaRefusesAnIncompleteSource, TestPartDatasheetFieldsEncodeOnlyWhenSet, TestPartDatasheetFieldsEncodeWhenSet and TestAValueSourceNamesADatasheetRecord. Proposed by the implementing agent; it needs the approval of a person.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-375";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-375' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each part without a datasheet that has a supply pin, thermal or regulator value group whose source names no document.";
+        attribute 'notes' : 'String' = "ADR-EMG-337. electronics.datasheet_missing, a warning at every tier, at electronics.parts[i] with a remedy, once per part, naming the groups (supplyPins[j], thermal, regulator) without a source or with a source without doc; a group whose source names a doc needs no datasheet, and i2c alone does not ask for one. In rollout at warn in v0.22 (engineRollouts, ADR-EMG-095): through Bundle a finding is a warning with maturity warn; enforce-new planned for v0.23. No machine: a stateless check of one part, with no mode or state; verified by TestAPartWithLimitsButNoDatasheetIsAWarning and TestDatasheetRulesAreAtWarnThroughBundle. Proposed by the implementing agent; it needs the approval of a person.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-376";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-376' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each datasheet-derived value group of a part with a datasheet that states no source.";
+        attribute 'notes' : 'String' = "ADR-EMG-337. electronics.value_unsourced, a warning at every tier, at electronics.parts[i].supplyPins[j], .thermal, .regulator or .i2c with a remedy, only for a part with a datasheet, so a model that names no datasheet is not asked. In rollout at warn in v0.22 (engineRollouts, ADR-EMG-095), enforce-new planned for v0.23. No machine: a stateless check of one part, with no mode or state; verified by TestAValueOfAPartWithADatasheetNeedsASource and TestDatasheetRulesAreAtWarnThroughBundle. Proposed by the implementing agent; it needs the approval of a person.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-377";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-377' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each part whose part number its datasheet does not cover and each schematic symbol whose datasheet differs from the datasheet of the part with its part number.";
+        attribute 'notes' : 'String' = "ADR-EMG-337. electronics.datasheet_mismatch, a warning at every tier with a remedy: in the model, at electronics.parts[i].datasheet, a part whose datasheet record lists covers that its mpn matches none of (Datasheet.CoversMPN: compared without case, * any run of characters, a slash too, ? one character; a record without covers covers every MPN); in KiCad, at the symbol, where the KiCad checks read the schematic, a symbol whose MPN is the mpn of its part (the part its EM_PART names, else the part with that mpn, compared without case) and whose Datasheet property, trimmed, is not empty or ~ and names neither the url nor the file of the part's datasheet record: a value with :// compares with the url as written, a path with the file as a cleaned path, the KiCad value from the project folder (the folder of the board's root schematic, also for ${KIPRJMOD}) and the file from the folder of engmod.yml. A part without datasheet and a symbol without MPN or Datasheet are not asked. In rollout at warn in v0.22 (engineRollouts, ADR-EMG-095), enforce-new planned for v0.23. No machine: a stateless comparison, with no mode or state; verified by TestAPartOutsideItsDatasheetCoversIsAWarning, TestASymbolDatasheetOtherThanItsPartsIsAWarning, TestASymbolWithoutEMPartIsMatchedByItsMPN, TestASymbolDatasheetOfItsPartOrNoneIsNoFinding, TestALocalDatasheetComparesAsAPath and TestDatasheetRulesAreAtWarnThroughBundle. Proposed by the implementing agent; it needs the approval of a person.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-378";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-378' {
+        attribute 'text' : 'String' = "When go api call is received, the engineering model go shall give each datasheet-derived value group of each part with its source, the datasheet record the source names and the evidence of the source.";
+        attribute 'notes' : 'String' = "ADR-EMG-337. engmodel.PartValueSources(bundle), ElectronicsModel.PartValueSources and Part.ValueSources give a PartValueSource per value group in model order (each supply pin entry, then thermal, regulator and i2c): Part, Path (electronics.parts[i].supplyPins[j] and so on; Part.ValueSources gives the path below the part and no record), Group, Pin (of a supply pin), Source, Doc (the source's doc, else the part's datasheet), Datasheet (the record of Doc, nil when the model lacks it) and Evidence (ValueSource.Evidence: verified for a tool's source or one a person verified, unverified for a person's or an AI agent's source nobody verified, assumed for no source). A part without value groups gives none. They read the model only. No machine: a stateless answer to one call, with no mode or state; verified by TestPartValueSourcesListEachGroupWithItsSource and TestPartValueSourcesOfTheFacade. Proposed by the implementing agent; it needs the approval of a person.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-379";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-379' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each datasheet value source that an AI agent extracted from the text of a page without a quote of the row.";
+        attribute 'notes' : 'String' = "ADR-EMG-337. electronics.source_quote_missing, a warning at every tier, at electronics.parts[i].<group>.source.quote with a remedy, for a source with by: ai, not fromGraph: true, whose quote is empty or blank; a source by human or tool and a value read off a graph need none. Whether the quote is on the page of the pinned PDF is planned with the check of the pinned file (ADR-EMG-337). In rollout at warn in v0.22 (engineRollouts, ADR-EMG-095), enforce-new planned for v0.23. No machine: a stateless check of one source, with no mode or state; verified by TestAnAIExtractedValueNeedsItsQuote and TestDatasheetRulesAreAtWarnThroughBundle. Proposed by the implementing agent; it needs the approval of a person.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-380";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-380' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each datasheet value source that an agent, a bot or a tool is recorded to have verified, and model patch shall never write that a datasheet value was verified.";
+        attribute 'notes' : 'String' = "ADR-EMG-337. electronics.source_verified_not_person, an error at every tier, at electronics.parts[i].<group>.source.verified.by with a remedy: a verified.by that AcceptanceRefs.NotPerson names (an AI model id, a provider/model id, a bot account, an engineering-flow agent, an ACT-* actor of kind agent or system or with an agent or model word), the actor rules of acceptance.actor_not_person; it fires only on the new verified field, so it is an opt-in code without a rollout. model.patch refuses a set, append or remove whose path has a verified segment or whose value carries a verified key at any depth (verificationWriteProblem), whatever the entity, and writes nothing; an unset is allowed. No machine: a stateless check of one source and of one request, with no mode or state; verified by TestOnlyAPersonVerifiesAValue and TestModelPatchNeverRecordsAVerification. Proposed by the implementing agent; it needs the approval of a person.";
     }
 
     @EngineeringElement {

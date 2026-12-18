@@ -1,0 +1,19 @@
+{
+  "requirement": "REQ-EMG-379",
+  "checks": [
+    {
+      "file": "internal/validate/electronics_datasheets.go",
+      "find": "\t\t\tc.checkSourceQuote(g)\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "ValueSourceNames|PartWithLimits|ValueOfAPart|PartOutside|AIExtracted|OnlyAPerson|DatasheetRules|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestAnAIExtractedValueNeedsItsQuote" }
+    },
+    {
+      "file": "internal/validate/electronics_datasheets.go",
+      "find": "\tif s == nil || s.FromGraph {",
+      "replace": "\tif s == nil {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "ValueSourceNames|PartWithLimits|ValueOfAPart|PartOutside|AIExtracted|OnlyAPerson|DatasheetRules|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestAPartWithLimitsButNoDatasheetIsAWarning" }
+    }
+  ]
+}

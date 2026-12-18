@@ -1,0 +1,32 @@
+[
+ {
+  "file": "internal/model/schema/electronics.cue",
+  "find": "\t\tpage!: int & >=1\n",
+  "replace": "\t\tpage?: int & >=1\n",
+  "req": "REQ-EMG-374"
+ },
+ {
+  "file": "internal/model/electronics.go",
+  "find": "Datasheet         string          `yaml:\"datasheet,omitempty\"",
+  "replace": "Datasheet         string          `yaml:\"-\"",
+  "req": "REQ-EMG-374"
+ },
+ {
+  "file": "internal/model/electronics_datasheet.go",
+  "find": "\tcase s.Verified != nil || strings.TrimSpace(s.By) == SourceByTool:",
+  "replace": "\tcase s.Verified != nil:",
+  "req": "REQ-EMG-378"
+ },
+ {
+  "file": "internal/model/electronics_datasheet.go",
+  "find": "\tif d, ok := e.Datasheet(row.Doc); ok {\n\t\trow.Datasheet = &d\n\t}\n",
+  "replace": "",
+  "req": "REQ-EMG-378"
+ },
+ {
+  "file": "api_part_datasheets.go",
+  "find": "\treturn bundle.Electronics.Electronics.PartValueSources()",
+  "replace": "\treturn bundle.Electronics.Electronics.PartValueSources()[1:]",
+  "req": "REQ-EMG-378"
+ }
+]
