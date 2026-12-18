@@ -1,0 +1,82 @@
+{
+  "requirement": "REQ-EMG-372",
+  "checks": [
+    {
+      "file": "internal/model/flow_replay.go",
+      "find": "\tr.current[i] = strings.TrimSpace(t.To)",
+      "replace": "\tr.current[i] = from",
+      "command": ["go", "test", "-count=1", "-p", "1", ".", "./internal/model", "-run", "ReplayFlow|FlowPath"],
+      "expected": { "verdict": "RED", "assertion": "TestReplayFlowOfTheFacade" }
+    },
+    {
+      "file": "internal/model/flow_replay.go",
+      "find": "UnevaluatedGuard: strings.TrimSpace(t.Guard)})",
+      "replace": "UnevaluatedGuard: \"\"})",
+      "command": ["go", "test", "-count=1", "-p", "1", ".", "./internal/model", "-run", "ReplayFlow|FlowPath"],
+      "expected": { "verdict": "RED", "assertion": "TestReplayFlowOfTheFacade" }
+    },
+    {
+      "file": "internal/model/flow_replay.go",
+      "find": "\tif len(matches) > 1 {",
+      "replace": "\tif len(matches) > 2 {",
+      "command": ["go", "test", "-count=1", "-p", "1", ".", "./internal/model", "-run", "ReplayFlow|FlowPath"],
+      "expected": { "verdict": "RED", "assertion": "TestReplayFlowMovesTheMachinesStepByStep" }
+    },
+    {
+      "file": "internal/model/flow_replay.go",
+      "find": "\t\tif listens {",
+      "replace": "\t\tif !listens {",
+      "command": ["go", "test", "-count=1", "-p", "1", ".", "./internal/model", "-run", "ReplayFlow|FlowPath"],
+      "expected": { "verdict": "RED", "assertion": "TestReplayFlowMovesTheMachinesStepByStep" }
+    },
+    {
+      "file": "internal/model/flow_replay.go",
+      "find": "\tif !r.handled[event] {",
+      "replace": "\tif r.handled[event] {",
+      "command": ["go", "test", "-count=1", "-p", "1", ".", "./internal/model", "-run", "ReplayFlow|FlowPath"],
+      "expected": { "verdict": "RED", "assertion": "TestReplayFlowOfTheFacade" }
+    },
+    {
+      "file": "internal/model/flow_replay.go",
+      "find": "\tif containsTrimmed(prev.Next.Steps(), id) || containsTrimmed(prev.OnError, id) {",
+      "replace": "\tif id != \"\" {",
+      "command": ["go", "test", "-count=1", "-p", "1", ".", "./internal/model", "-run", "ReplayFlow|FlowPath"],
+      "expected": { "verdict": "RED", "assertion": "TestReplayFlowRefusesAPathTheFlowDoesNotHave" }
+    },
+    {
+      "file": "internal/model/flow_replay.go",
+      "find": "len(f.Entry) > 0 && !containsTrimmed(f.Entry, id) {",
+      "replace": "len(f.Entry) < 0 && !containsTrimmed(f.Entry, id) {",
+      "command": ["go", "test", "-count=1", "-p", "1", ".", "./internal/model", "-run", "ReplayFlow|FlowPath"],
+      "expected": { "verdict": "RED", "assertion": "TestReplayFlowRefusesAPathTheFlowDoesNotHave" }
+    },
+    {
+      "file": "internal/model/flow_replay.go",
+      "find": "\t\tr.current[i] = strings.TrimSpace(m.Initial)",
+      "replace": "\t\tr.current[i] = strings.TrimSpace(m.ID)",
+      "command": ["go", "test", "-count=1", "-p", "1", ".", "./internal/model", "-run", "ReplayFlow|FlowPath"],
+      "expected": { "verdict": "RED", "assertion": "TestReplayFlowOfTheFacade" }
+    },
+    {
+      "file": "internal/model/flow_replay.go",
+      "find": "\t\tif strings.TrimSpace(t.From) == from {",
+      "replace": "\t\tif strings.TrimSpace(t.From) != \"\" {",
+      "command": ["go", "test", "-count=1", "-p", "1", ".", "./internal/model", "-run", "ReplayFlow|FlowPath"],
+      "expected": { "verdict": "RED", "assertion": "TestReplayFlowMovesTheMachinesStepByStep" }
+    },
+    {
+      "file": "internal/model/flow_replay.go",
+      "find": "\t\treturn nil, fmt.Errorf(\"the path through flow %q has no step\", f.ID)",
+      "replace": "\t\treturn nil, nil",
+      "command": ["go", "test", "-count=1", "-p", "1", ".", "./internal/model", "-run", "ReplayFlow|FlowPath"],
+      "expected": { "verdict": "RED", "assertion": "TestReplayFlowRefusesAPathTheFlowDoesNotHave" }
+    },
+    {
+      "file": "api_flow_replay.go",
+      "find": "\treturn bundle.Architecture.AuthoredArchitecture.ReplayFlow(flowID, path)",
+      "replace": "\treturn FlowReplay{}, nil",
+      "command": ["go", "test", "-count=1", "-p", "1", ".", "./internal/model", "-run", "ReplayFlow|FlowPath"],
+      "expected": { "verdict": "RED", "assertion": "TestReplayFlowOfTheFacade" }
+    }
+  ]
+}
