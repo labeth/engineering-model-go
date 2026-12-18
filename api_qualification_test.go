@@ -25,7 +25,7 @@ func TestQualificationMatrixOfTheFacade(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := fmt.Sprintf("7 QI-TEMP-OP-HIGH=%s %s 0..85 11", engmodel.QualSuspect, engmodel.QualPassed)
+	want := fmt.Sprintf("7 QI-TEMP-OP-HIGH=%s %s 0..85 9", engmodel.QualSuspect, engmodel.QualPassed)
 	if got := matrixSummary(b); got != want {
 		t.Fatalf("got %s, want %s", got, want)
 	}

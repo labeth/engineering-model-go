@@ -164,8 +164,7 @@ qualification:
       - {what: test report, extRef: {system: plm, kind: test-report, ref: QTR-LGU-502, version: "2"}, infoClass: {level: CR}}
       acceptedBy: {actor: "@qualification-engineer", date: "2027-03-04", statement: The storage test passed on revision B., role: qualification engineer, independence: other-person}
   # Of the sensor board only: BRD-SENSOR did not change, so the result
-  # carries over although the product revision did. Its run was recorded as
-  # passed without a person's acceptance: an error.
+  # carries over although the product revision did.
   - id: QI-VIBRATION
     infoClass: {level: CR}
     condition: ENV-LGU-CLIMATIC/VIBRATION
@@ -179,12 +178,13 @@ qualification:
         revision: A
         boards: [{board: BRD-SENSOR, revision: A, manifest: "sha256:4f52aea09228263ff98a7dc7c4e57dc3c8d0174a1f06152e6d739cbaa0a168ab"}]
       status: passed
-      by: {kind: agent, who: example-agent, role: implementer}
+      by: {kind: person, who: "@test-engineer", role: test engineer}
       date: "2027-02-10"
       evidence:
       - {what: test report, extRef: {system: plm, kind: test-report, ref: QTR-LGU-514, version: "1"}, infoClass: {level: CR}}
-  # Accepted by an agent, which is no person; its evidence is held in the
-  # model at CC, above the class of the model.
+      acceptedBy: {actor: "@qualification-engineer", date: "2027-02-12", statement: The vibration test of the sensor board passed., role: qualification engineer, independence: other-person}
+  # Its evidence is held in the model at CC, above the class of the model:
+  # it belongs in an xref.
   - id: QI-CE102
     infoClass: {level: CR}
     condition: ENV-LGU-EMC/CE102
@@ -203,7 +203,7 @@ qualification:
       date: "2027-03-10"
       evidence:
       - {what: EMI test report, extRef: {system: lab, kind: test-report, ref: EMITR-LGU-CE102, version: "1"}, infoClass: {level: CC}}
-      acceptedBy: {actor: claude-opus, date: "2027-03-11", statement: Accepted on behalf of the EMC engineer., role: qualification engineer, independence: other-person}
+      acceptedBy: {actor: "@qualification-engineer", date: "2027-03-11", statement: The conducted emissions test passed., role: qualification engineer, independence: other-person}
   # The report and its levels are restricted: the model holds that it
   # exists (an xref), never its content.
   - id: QI-RS103

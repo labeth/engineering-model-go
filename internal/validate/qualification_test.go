@@ -19,7 +19,6 @@ const (
 
 // exampleFindings are the qualification findings of the example unit.
 var exampleFindings = []string{
-	"acceptance.actor_not_person@qualification.items[4].runs[0].acceptedBy.actor",
 	"qualification.condition_uncovered@qualification.profiles[0].conditions[4]",
 	"qualification.evidence_class_exceeds_model@qualification.items[4].runs[0].evidence[0]",
 	"qualification.export_class_exceeds_product@electronics.parts[3]",
@@ -29,7 +28,6 @@ var exampleFindings = []string{
 	"qualification.part_temperature_outside_environment@electronics.parts[0].tempRangeC",
 	"qualification.requirement_unqualified@requirements[5]",
 	"qualification.requirement_unqualified@requirements[6]",
-	"qualification.result_unaccepted@qualification.items[3].runs[0].acceptedBy",
 }
 
 // severityOfFinding is a finding's severity, maturity and whether it has a
@@ -38,22 +36,14 @@ func severityOfFinding(d Diagnostic) string {
 	return fmt.Sprintf("%s %s %s %v", d.Code, d.Severity, d.Maturity, d.Remedy != "")
 }
 
-// The qualification example reports each qualification check once, at warn
-// in v0.22, and the two opt-in rules as errors outside the rollout.
-// TRLC-LINKS: REQ-EMG-392, REQ-EMG-393, REQ-EMG-394, REQ-EMG-395, REQ-EMG-396, REQ-EMG-397, REQ-EMG-398, REQ-EMG-399
+// The qualification example, a valid model, reports each qualification
+// check in rollout once, a warning at warn in v0.22.
+// TRLC-LINKS: REQ-EMG-392, REQ-EMG-393, REQ-EMG-394, REQ-EMG-395, REQ-EMG-396, REQ-EMG-397, REQ-EMG-398
 func TestTheQualificationExampleReportsEachCheck(t *testing.T) {
 	diags := qualFindings(qualBundle(t))
 	eq(t, strings.Join(findingKeys(diags), "\n"), strings.Join(exampleFindings, "\n"))
-	want := map[string]string{
-		"acceptance.actor_not_person":     "acceptance.actor_not_person error  false",
-		"qualification.result_unaccepted": "qualification.result_unaccepted error  true",
-	}
 	for _, d := range diags {
-		expected, optIn := want[d.Code]
-		if !optIn {
-			expected = d.Code + " warning warn true"
-		}
-		eq(t, severityOfFinding(d), expected)
+		eq(t, severityOfFinding(d), d.Code+" warning warn true")
 	}
 }
 
@@ -222,6 +212,7 @@ func TestAnItemIsSuspectWhenItsConfigurationChanged(t *testing.T) {
 	says(t, qualFindings(qualBundle(t)), [2]string{suspectKey(0), "product revision A, now B; FU-LOGGER-FW firmware v0.4.0, now v0.5.0; BRD-MAIN revision A, now B; BRD-MAIN release manifest sha256:111111111111, now sha256:a20085d7196e"})
 	m := BuildQualificationMatrix(qualBundle(t))
 	eq(t, rowState(rowOf(t, m, "QI-VIBRATION")), "passed carried=true by= current=true")
+	eq(t, rowState(rowOf(t, m, "QI-CE102")), "passed carried=false by= current=true")
 	eq(t, rowState(rowOf(t, m, "QI-TEMP-STORE")), "passed carried=false by= current=true")
 	fw := qualFindings(qualBundle(t, qualEdit{qualDoc, "firmware: [{unit: FU-LOGGER-FW, version: v0.5.0}]\n      enclosure", "firmware: [{unit: FU-LOGGER-FW, version: v0.6.0}]\n      enclosure"}))
 	says(t, fw, [2]string{suspectKey(2), "(FU-LOGGER-FW firmware v0.5.0, now v0.6.0)"})
@@ -404,14 +395,25 @@ func TestAProductExportClassNotSetAtTierProduct(t *testing.T) {
 	absent(t, notSet, codeQualExportExceeds+"@electronics.parts[3]")
 }
 
+// The edits that leave the result of QI-VIBRATION unaccepted and have an
+// AI model accept the result of QI-CE102.
+var (
+	vibrationUnaccepted = qualEdit{qualDoc, "      acceptedBy: {actor: \"@qualification-engineer\", date: \"2027-02-12\", statement: The vibration test of the sensor board passed., role: qualification engineer, independence: other-person}\n", ""}
+	ce102ByAnAgent      = qualEdit{qualDoc, "acceptedBy: {actor: \"@qualification-engineer\", date: \"2027-03-11\"", "acceptedBy: {actor: claude-opus, date: \"2027-03-11\""}
+)
+
 // A passed, passed_with_deviation or failed run needs the complete
-// acceptance of a person; a claimed run does not.
+// acceptance of a person, an error outside the rollout; a claimed run does
+// not.
 // TRLC-LINKS: REQ-EMG-399
 func TestAResultNeedsTheAcceptanceOfAPerson(t *testing.T) {
-	diags := qualFindings(qualBundle(t))
-	says(t, diags, [2]string{codeQualResultUnaccepted + "@qualification.items[3].runs[0].acceptedBy", "a run of qualification item QI-VIBRATION is passed without the acceptance of the person who set it"})
-	mustFind(t, diags, "acceptance.actor_not_person@qualification.items[4].runs[0].acceptedBy.actor")
+	diags := qualFindings(qualBundle(t, vibrationUnaccepted, ce102ByAnAgent))
+	unaccepted := mustFind(t, diags, codeQualResultUnaccepted+"@qualification.items[3].runs[0].acceptedBy")
+	eq(t, severityOfFinding(unaccepted), "qualification.result_unaccepted error  true")
+	says(t, diags, [2]string{unaccepted.Code + "@" + unaccepted.Path, "a run of qualification item QI-VIBRATION is passed without the acceptance of the person who set it"})
+	eq(t, string(mustFind(t, diags, "acceptance.actor_not_person@qualification.items[4].runs[0].acceptedBy.actor").Severity), "error")
 	eq(t, fmt.Sprint(codeCount(diags, codeQualResultUnaccepted)), "1")
+	eq(t, fmt.Sprint(codeCount(qualFindings(qualBundle(t)), codeQualResultUnaccepted)), "0")
 	mustFind(t, qualFindings(qualBundle(t, qualEdit{qualDoc, "      status: claimed\n", "      status: failed\n"})), codeQualResultUnaccepted+"@qualification.items[6].runs[0].acceptedBy")
 	noIndependence := qualEdit{qualDoc, "statement: The storage test passed on revision B., role: qualification engineer, independence: other-person}", "statement: The storage test passed on revision B., role: qualification engineer}"}
 	says(t, qualFindings(qualBundle(t, noIndependence)), [2]string{codeQualResultUnaccepted + "@qualification.items[2].runs[0].acceptedBy", "independence"})

@@ -12,8 +12,8 @@ environment, EMC and power-quality standards (`documents.qualification`, ADR-EMG
   of its electronics document. The schematics are empty placeholders and the release manifests stand for the design
   packages of the boards.
 
-The model is deliberately flawed so that every qualification check reports once (`go test ./internal/validate -run
-Qualification`):
+The model is valid at its tier, and flawed so that every qualification check in rollout reports once, as a warning
+(`go test ./internal/validate -run Qualification`):
 
 | Finding | Where |
 |---|---|
@@ -24,9 +24,10 @@ Qualification`):
 | `part_not_approved`, `part_source_unauthorised` | a nonstandard part without a decision; a broker part the policy does not allow |
 | `evidence_class_exceeds_model` | the CE102 report is held at CC in a model of class CR; the RS103 report, an `xref`, is not reported |
 | `export_class_exceeds_product` (and `export_pending` at tier product) | a dual-use part in an uncontrolled product; a part still pending |
-| `result_unaccepted`, `acceptance.actor_not_person` | a passed run without a person's acceptance; one accepted by an AI model |
 
-`QI-VIBRATION` is of the sensor board only: the product revision changed but `BRD-SENSOR` did not, so its result
+The errors of a passed run without a person's acceptance (`result_unaccepted`) or accepted by an AI model
+(`acceptance.actor_not_person`) are shown by the tests with an edit of the example, which stays valid. `QI-VIBRATION`
+is of the sensor board only: the product revision changed but `BRD-SENSOR` did not, so its result
 carries over. The levels are public default figures of the standards, not a real platform's; a programme's tailored
 levels go to a `levelRef`, an `xref` where restricted. The model mirrors the record of qualified status; it is not that
 record.
