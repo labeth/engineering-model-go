@@ -66,21 +66,45 @@
   "req": "REQ-EMG-365"
  },
  {
-  "file": "model_api.go",
+  "file": "api_placement.go",
   "find": "\treturn composed.Architecture.AuthoredArchitecture.Placements(variant)",
   "replace": "\treturn composed.Architecture.AuthoredArchitecture.Placements(\"\")",
   "req": "REQ-EMG-365"
  },
  {
-  "file": "model_api.go",
-  "find": "composed, err := composition.EnrichBundleFromComposition(bundle, \"architecture\")",
-  "replace": "composed, err := composition.EnrichBundleFromComposition(bundle, \"behavior\")",
+  "file": "api_placement.go",
+  "find": "return composition.BuildCompositionProjection(result).EnrichBundle(bundle, \"architecture\"), nil",
+  "replace": "return composition.BuildCompositionProjection(result).EnrichBundle(bundle, \"behavior\"), nil",
   "req": "REQ-EMG-365"
  },
  {
   "file": "internal/model/deployment_resolve.go",
   "find": "\tfor _, line := range r.named[namedKey(variant, id)] {",
   "replace": "\tfor _, line := range r.named[namedKey(\"\", id)] {",
+  "req": "REQ-EMG-365"
+ },
+ {
+  "file": "api_placement.go",
+  "find": "\toptions := ResolutionOptions{Lock: LockModeCheck}",
+  "replace": "\toptions := ResolutionOptions{}",
+  "req": "REQ-EMG-365"
+ },
+ {
+  "file": "api_placement.go",
+  "find": "len(blocking), findingList(blocking))",
+  "replace": "len(blocking), \"see the diagnostics\")",
+  "req": "REQ-EMG-365"
+ },
+ {
+  "file": "api_placement.go",
+  "find": "if blocking := blockingFindings(result.Diagnostics); len(blocking) > 0 {",
+  "replace": "if blocking := blockingFindings(result.Diagnostics); len(blocking) > 99 {",
+  "req": "REQ-EMG-365"
+ },
+ {
+  "file": "internal/composition/composition_projection.go",
+  "find": "if selected[entity.Domain] && !entity.present(present) {",
+  "replace": "if selected[entity.Domain] {",
   "req": "REQ-EMG-365"
  }
 ]

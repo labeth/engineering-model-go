@@ -4364,8 +4364,12 @@ composing project names alias::FU-* and alias::FG-* of a composed publication wi
 unit in a variant the first of these wins: a placement of the variant naming the unit, one naming its group, then
 outside a variant a placement, deployed_to relationship or hosts list naming the unit, then a placement naming its
 group; without one the source is the default tier of the product, else none. engmodel.UnitPlacements composes a
-bundle with dependencies before it answers, as engdoc validates it, so the units, groups and hosts a dependency
-publishes are placed with the layer and tiers their product gives them. A
+bundle with dependencies before it answers, so the units, groups and hosts a dependency publishes are placed with
+the layer and tiers their product gives them. It is a read and does not write: it resolves the composition as the
+model server's read tools do, in lock check mode whatever ENGMOD_LOCK says (no engmod.lock.yml or
+engmod.lock.local.yml is created or changed) and reusing cached modules unless ENGMOD_MODULE_CACHE is set. A
+composition that does not resolve, or has an error finding other than one of the lock, gives no placement but an
+error that names its first findings. A
 referenced element states its continuum, or with-users for a library or SDK that runs where its users run; a
 software interface names in carriedBy the hardware interfaces, buses or network links, that carry it. Errors at
 every tier: an unknown tier or layer (model.invalid_continuum, model.invalid_stack_layer), a carriedBy entry that is
@@ -4381,7 +4385,7 @@ a hardware item above hal (architecture.hardware_item_above_hal).
 - A model written before the fields reports nothing new at any tier: every rule fires only on a field new in this release, so the codes are opt-in and need no rollout (rule 4 of engineRollouts).
 - A product repository adds the layer and the tiers of its units once; each project that composes it places the units on its own hosts in as many variants as it needs, with one line per group and a line per unit only where a unit goes elsewhere.
 - The deployed_to relationships and the hosts lists keep their meaning and count as placements outside a variant, so a model that uses them gets answers from UnitPlacements without a change.
-- A placement can only name what the composition brings in: an alias::ID of a unit, group or host that the publication of the dependency does not list is composition.unpublished_reference (place and on are reference fields), so a product publishes the groups or units a project is to place. The deployment rules leave an alias::ID the bundle does not have to the composition, so a bundle validated without its composition (ValidateBundle, model.diagnose) reports no false placement_unknown for the units of its dependencies.
+- A placement can only name what the composition brings in: an alias::ID of a unit, group or host that the publication of the dependency does not list is composition.unpublished_reference (place and on are reference fields of the deployment only), so a product publishes the groups or units a project is to place. The deployment rules leave an alias::ID the bundle does not have to the composition, so a bundle validated without its composition (ValidateBundle, model.diagnose) reports no false placement_unknown for the units of its dependencies.
 - An engine of v0.20.1 or older rejects the fields (the architecture schema is closed), so a project moves its engine pin before it writes them; the authoring contract stays engineering-model.authoring.v12 (optional fields), with the vocabularies in its enums.
 - Open for later: a network link element whose ends may be deployment targets (a device to a cloud region), and placements of interfaces or data objects.
 

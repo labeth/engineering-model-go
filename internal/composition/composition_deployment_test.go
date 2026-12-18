@@ -3,9 +3,11 @@ package composition
 
 import (
 	"reflect"
+	"strings"
 	"testing"
 
 	"github.com/labeth/engineering-model-go/internal/model"
+	"github.com/labeth/engineering-model-go/internal/validate"
 )
 
 // fleetProduct is a product that publishes a functional group of two units
@@ -142,6 +144,33 @@ func TestAnUnpublishedPlacementIsAnUnpublishedReference(t *testing.T) {
 		"composition.unpublished_reference :architecture.deployment.placements[0].on[0]",
 		"composition.unpublished_reference :architecture.deployment.variants[0].placements[0].place[1]",
 	}
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("got %v\nwant %v", got, want)
+	}
+}
+
+// The place and on reference fields belong to the deployment: a machine
+// transition whose on names an alias::EVT the dependency does not publish
+// is reported once, by the machine check as behavior.transition_unknown_event,
+// when the project is checked with its composition, and the composition
+// does not report the transition as an unpublished reference.
+// TRLC-LINKS: REQ-EMG-366
+// ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION
+func TestATransitionOnAnUnpublishedEventIsReportedOnce(t *testing.T) {
+	machine := model.Machine{ID: "SM-A", Initial: "STATE-A", States: []model.MachineState{{ID: "STATE-A"}, {ID: "STATE-B"}},
+		Transitions: []model.MachineTransition{{ID: "TR-A", From: "STATE-A", To: "STATE-B", On: "fleet::EVT-HIDDEN"}}}
+	project := model.Bundle{}
+	project.Behavior.Behavior.Machines = []model.Machine{machine}
+	project.Architecture.AuthoredArchitecture.Machines = []model.Machine{machine}
+	compositionDiags := QualifiedReferenceDiagnostics(project, fleetComposition(t))
+	diags := append(ExcludeUnpublishedReferenceEchoes(validate.Bundle(project), compositionDiags), compositionDiags...)
+	var got []string
+	for _, d := range diags {
+		if strings.Contains(d.Message, `"fleet::EVT-HIDDEN"`) {
+			got = append(got, d.Code+" "+d.Path)
+		}
+	}
+	want := []string{"behavior.transition_unknown_event authoredArchitecture.machines[0].transitions[0].on"}
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("got %v\nwant %v", got, want)
 	}

@@ -1312,7 +1312,7 @@ behavior:
       sourceRef: ACT-GO-CONSUMER
       destinationRef: FU-MODEL-LOADER
       interfaceRef: IF-GO-MODEL-LOADING
-      action: 'UnitPlacements composes a bundle with dependencies and returns, for a deployment variant, the hosts, continuum tiers and source of the placement of each functional unit, the units of the dependencies included; a composition that does not resolve or a variant the deployment does not have is an error.'
+      action: 'UnitPlacements composes a bundle with dependencies read-only, checking the lock without writing it, and returns, for a deployment variant, the hosts, continuum tiers and source of the placement of each functional unit, the units of the dependencies included; a composition that does not resolve or has an error finding other than one of the lock, or a variant the deployment does not have, is an error.'
       dataRefs:
       - DO-MODEL-BUNDLE
       onError:

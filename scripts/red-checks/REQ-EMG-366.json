@@ -5,106 +5,113 @@
       "file": "internal/validate/deployment_rules.go",
       "find": "\treturn append(diags, placementDiagnostics(a)...)",
       "replace": "\treturn diags",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|ComposingProject"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|TransitionOnAnUnpublished|ComposingProject"],
       "expected": { "verdict": "RED", "assertion": "TestDeploymentPlacementFindings" }
     },
     {
       "file": "internal/validate/deployment_rules.go",
       "find": "\t\tif !ok && local(id) {",
       "replace": "\t\tif false && !ok {",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|ComposingProject"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|TransitionOnAnUnpublished|ComposingProject"],
       "expected": { "verdict": "RED", "assertion": "TestDeploymentPlacementFindings" }
     },
     {
       "file": "internal/validate/deployment_rules.go",
       "find": "if _, ok := x.hosts[strings.TrimSpace(host)]; !ok {",
       "replace": "if _, ok := x.hosts[strings.TrimSpace(host)]; ok && !ok {",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|ComposingProject"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|TransitionOnAnUnpublished|ComposingProject"],
       "expected": { "verdict": "RED", "assertion": "TestDeploymentPlacementFindings" }
     },
     {
       "file": "internal/validate/deployment_rules.go",
       "find": "return len(u.DeployableTo) == 0 || slices.Contains(",
       "replace": "return len(u.DeployableTo) >= 0 || slices.Contains(",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|ComposingProject"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|TransitionOnAnUnpublished|ComposingProject"],
       "expected": { "verdict": "RED", "assertion": "TestDeploymentValuesAndLayers" }
     },
     {
       "file": "internal/validate/deployment_rules.go",
       "find": "\t\tif strings.TrimSpace(m.Type) == \"deployed_to\" {",
       "replace": "\t\tif strings.TrimSpace(m.Type) == \"deployed\" {",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|ComposingProject"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|TransitionOnAnUnpublished|ComposingProject"],
       "expected": { "verdict": "RED", "assertion": "TestDeploymentPlacementFindings" }
     },
     {
       "file": "internal/validate/deployment_rules.go",
       "find": "\t\tfor j, unit := range h.Hosts {",
       "replace": "\t\tfor j, unit := range h.Hosts[:0] {",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|ComposingProject"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|TransitionOnAnUnpublished|ComposingProject"],
       "expected": { "verdict": "RED", "assertion": "TestDeploymentPlacementFindings" }
     },
     {
       "file": "internal/validate/deployment_rules.go",
       "find": "\t\tif seen[id] {",
       "replace": "\t\tif seen[id+\"x\"] {",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|ComposingProject"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|TransitionOnAnUnpublished|ComposingProject"],
       "expected": { "verdict": "RED", "assertion": "TestDeploymentPlacementFindings" }
     },
     {
       "file": "internal/validate/deployment_rules.go",
       "find": "\t\tif v.Default && defaults > 1 {",
       "replace": "\t\tif v.Default && defaults > 2 {",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|ComposingProject"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|TransitionOnAnUnpublished|ComposingProject"],
       "expected": { "verdict": "RED", "assertion": "TestDeploymentPlacementFindings" }
     },
     {
       "file": "internal/validate/deployment_rules.go",
       "find": "\tmembers, ok := x.members[id]",
       "replace": "\tmembers, ok := x.members[id+\"x\"]",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|ComposingProject"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|TransitionOnAnUnpublished|ComposingProject"],
       "expected": { "verdict": "RED", "assertion": "TestDeploymentOfValidLayersAndPlacementsIsClean" }
     },
     {
       "file": "internal/validate/deployment_rules.go",
       "find": "\tif d == \"\" || len(u.DeployableTo) == 0 || deployable(u, d) {",
       "replace": "\tif d == \"\" || len(u.DeployableTo) == 0 || true {",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|ComposingProject"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|TransitionOnAnUnpublished|ComposingProject"],
       "expected": { "verdict": "RED", "assertion": "TestDeploymentValuesAndLayers" }
     },
     {
       "file": "internal/validate/deployment_rules.go",
       "find": "\tif tier == \"\" {\n\t\treturn nil\n\t}",
       "replace": "\tif tier != \"x\" {\n\t\treturn nil\n\t}",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|ComposingProject"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|TransitionOnAnUnpublished|ComposingProject"],
       "expected": { "verdict": "RED", "assertion": "TestDeploymentPlacementFindings" }
     },
     {
       "file": "internal/validate/deployment_rules.go",
       "find": "\t\tif !ok && local(id) {",
       "replace": "\t\tif !ok {",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|ComposingProject"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|TransitionOnAnUnpublished|ComposingProject"],
       "expected": { "verdict": "RED", "assertion": "TestDeploymentPlacementFindings" }
     },
     {
       "file": "internal/validate/deployment_rules.go",
       "find": "\t\tif !local(host) {\n\t\t\treturn nil",
       "replace": "\t\tif false {\n\t\t\treturn nil",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|ComposingProject"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|TransitionOnAnUnpublished|ComposingProject"],
       "expected": { "verdict": "RED", "assertion": "TestDeploymentPlacementFindings" }
-    },
-    {
-      "file": "internal/composition/composition.go",
-      "find": "\t\"place\", \"on\",\n",
-      "replace": "",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|ComposingProject"],
-      "expected": { "verdict": "RED", "assertion": "TestAnUnpublishedPlacementIsAnUnpublishedReference" }
     },
     {
       "file": "internal/composition/composition.go",
       "find": "\t\t{\"architecture.deployment\", a.Deployment},\n",
       "replace": "",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|ComposingProject"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|TransitionOnAnUnpublished|ComposingProject"],
       "expected": { "verdict": "RED", "assertion": "TestAnUnpublishedPlacementIsAnUnpublishedReference" }
+    },
+    {
+      "file": "internal/composition/composition.go",
+      "find": "var partReferenceFields = map[string][]string{\"architecture.deployment\": deploymentReferenceFields}",
+      "replace": "var partReferenceFields = map[string][]string{}",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|TransitionOnAnUnpublished|ComposingProject"],
+      "expected": { "verdict": "RED", "assertion": "TestAnUnpublishedPlacementIsAnUnpublishedReference" }
+    },
+    {
+      "file": "internal/composition/composition.go",
+      "find": "if !isReferenceField(tag) && !slices.Contains(w.fields, strings.ToLower(tag)) {",
+      "replace": "if !isReferenceField(tag) && !slices.Contains(deploymentReferenceFields, strings.ToLower(tag)) {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "./internal/integration", "-run", "Deployment|UnpublishedPlacement|TransitionOnAnUnpublished|ComposingProject"],
+      "expected": { "verdict": "RED", "assertion": "TestATransitionOnAnUnpublishedEventIsReportedOnce" }
     }
   ]
 }

@@ -2,14 +2,19 @@
 package integration
 
 import (
+	"errors"
+	"io/fs"
+	"os"
 	"path/filepath"
 	"reflect"
 	"sort"
+	"strings"
 	"testing"
 
 	engmodel "github.com/labeth/engineering-model-go"
 	"github.com/labeth/engineering-model-go/internal/composition"
 	"github.com/labeth/engineering-model-go/internal/model"
+	"github.com/labeth/engineering-model-go/internal/testutil"
 )
 
 // The deployment of the requirement links system (ADR-EMG-335): the
@@ -53,16 +58,32 @@ func composedDeployment(t *testing.T) string {
 // the variant and keys the answer by unit.
 func placementsByUnit(t *testing.T, manifest, variant string) map[string]engmodel.UnitPlacement {
 	t.Helper()
+	return placementsOf(t, loadSystem(t, manifest), variant)
+}
+
+// loadSystem loads the bundle of the manifest.
+func loadSystem(t *testing.T, manifest string) engmodel.Bundle {
+	t.Helper()
 	bundle, err := engmodel.LoadBundle(manifest)
 	if err != nil {
 		t.Fatal(err)
 	}
+	return bundle
+}
+
+// placementsOf runs the facade UnitPlacements on the bundle for the variant
+// and keys the answer by unit; a unit answered twice is an error.
+func placementsOf(t *testing.T, bundle engmodel.Bundle, variant string) map[string]engmodel.UnitPlacement {
+	t.Helper()
 	placements, err := engmodel.UnitPlacements(bundle, variant)
 	if err != nil {
 		t.Fatal(err)
 	}
 	out := map[string]engmodel.UnitPlacement{}
 	for _, p := range placements {
+		if _, twice := out[p.Unit]; twice {
+			t.Errorf("unit %s is answered twice", p.Unit)
+		}
 		out[p.Unit] = p
 	}
 	return out
@@ -86,13 +107,77 @@ func TestUnitPlacementsOfAComposingProject(t *testing.T) {
 	if got := placementsByUnit(t, manifest, ""); !reflect.DeepEqual(got, lab) {
 		t.Errorf("default variant:\n got %+v\nwant %+v", got, lab)
 	}
-	cloud := map[string]engmodel.UnitPlacement{
-		"FU-LAB-NETWORK":      {Unit: "FU-LAB-NETWORK", Source: "none"},
-		"encoder::FU-ENCODER": {Unit: "encoder::FU-ENCODER", Hosts: []engmodel.PlacedHost{{ID: "DEP-PANEL", Continuum: "smart-device"}, {ID: "DEP-CLOUD", Continuum: "central-dc"}}, Continuum: []string{"smart-device", "central-dc"}, Source: "placement", Variant: "cloud", At: []string{"authoredArchitecture.deployment.variants[1].placements[1]"}},
-		"bridge::FU-BRIDGE":   {Unit: "bridge::FU-BRIDGE", Hosts: []engmodel.PlacedHost{{ID: "DEP-CLOUD", Continuum: "central-dc"}}, Continuum: []string{"central-dc"}, Source: "placement", Variant: "cloud", At: []string{"authoredArchitecture.deployment.variants[1].placements[0]"}},
+	if got := placementsByUnit(t, manifest, "cloud"); !reflect.DeepEqual(got, cloudPlacements) {
+		t.Errorf("variant cloud:\n got %+v\nwant %+v", got, cloudPlacements)
 	}
-	if got := placementsByUnit(t, manifest, "cloud"); !reflect.DeepEqual(got, cloud) {
-		t.Errorf("variant cloud:\n got %+v\nwant %+v", got, cloud)
+}
+
+// cloudPlacements are the placements of the variant cloud of the composed
+// deployment.
+var cloudPlacements = map[string]engmodel.UnitPlacement{
+	"FU-LAB-NETWORK":      {Unit: "FU-LAB-NETWORK", Source: "none"},
+	"encoder::FU-ENCODER": {Unit: "encoder::FU-ENCODER", Hosts: []engmodel.PlacedHost{{ID: "DEP-PANEL", Continuum: "smart-device"}, {ID: "DEP-CLOUD", Continuum: "central-dc"}}, Continuum: []string{"smart-device", "central-dc"}, Source: "placement", Variant: "cloud", At: []string{"authoredArchitecture.deployment.variants[1].placements[1]"}},
+	"bridge::FU-BRIDGE":   {Unit: "bridge::FU-BRIDGE", Hosts: []engmodel.PlacedHost{{ID: "DEP-CLOUD", Continuum: "central-dc"}}, Continuum: []string{"central-dc"}, Source: "placement", Variant: "cloud", At: []string{"authoredArchitecture.deployment.variants[1].placements[0]"}},
+}
+
+// UnitPlacements is a read: on the composing project, with the committed
+// lock of the system in place and workspace replacements active, it leaves
+// engmod.lock.yml as it was and writes no engmod.lock.local.yml, where a
+// resolution in the default lock mode writes the local lock.
+// TRLC-LINKS: REQ-EMG-365
+// ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, FU-MODEL-LOADER
+func TestUnitPlacementsWritesNoLock(t *testing.T) {
+	manifest := composedDeployment(t)
+	dir := filepath.Dir(manifest)
+	committed, err := os.ReadFile(filepath.Join(requirementLinksExample, "repos", "system", "engmod.lock.yml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	lock := filepath.Join(dir, "engmod.lock.yml")
+	testutil.WriteFile(t, lock, string(committed))
+	placementsByUnit(t, manifest, "cloud")
+	if after, err := os.ReadFile(lock); err != nil || string(after) != string(committed) {
+		t.Errorf("engmod.lock.yml changed (%v)", err)
+	}
+	if _, err := os.Stat(filepath.Join(dir, "engmod.lock.local.yml")); !errors.Is(err, fs.ErrNotExist) {
+		t.Errorf("engmod.lock.local.yml was written (%v)", err)
+	}
+}
+
+// A bundle the caller already enriched with its composition is answered
+// as the loaded one: each unit once, with the same placements.
+// TRLC-LINKS: REQ-EMG-365
+// ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, FU-MODEL-LOADER
+func TestUnitPlacementsOfAnEnrichedBundle(t *testing.T) {
+	enriched, err := composition.EnrichBundleFromComposition(loadSystem(t, composedDeployment(t)), "architecture")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := placementsOf(t, enriched, "cloud"); !reflect.DeepEqual(got, cloudPlacements) {
+		t.Errorf("enriched, variant cloud:\n got %+v\nwant %+v", got, cloudPlacements)
+	}
+}
+
+// A composition with an error finding gives no placement: a placement of
+// encoder::FU-HIDDEN, which the encoder publication does not show, makes
+// UnitPlacements an error that names composition.unpublished_reference and
+// the reference.
+// TRLC-LINKS: REQ-EMG-365
+// ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION, FU-MODEL-LOADER
+func TestUnitPlacementsOfAFailingComposition(t *testing.T) {
+	manifest := composedDeployment(t)
+	editFile(t, filepath.Join(filepath.Dir(manifest), "model", "architecture.yml"), textEdit{
+		from: "      - {place: encoder::FG-ENCODER, on: DEP-SIM-PC}\n",
+		to:   "      - {place: [encoder::FG-ENCODER, encoder::FU-HIDDEN], on: DEP-SIM-PC}\n",
+	})
+	placements, err := engmodel.UnitPlacements(loadSystem(t, manifest), "")
+	if err == nil || placements != nil {
+		t.Fatalf("want an error and no placement, got %+v, %v", placements, err)
+	}
+	for _, want := range []string{"composition.unpublished_reference", `"encoder::FU-HIDDEN"`} {
+		if !strings.Contains(err.Error(), want) {
+			t.Errorf("the error does not name %s: %v", want, err)
+		}
 	}
 }
 

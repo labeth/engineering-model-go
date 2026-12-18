@@ -53,8 +53,9 @@ semantic versioning.
     variant and in named `variants` (`{id, title, description, default, placements}`). A group places every unit of
     it, a composing project places `alias::FU-*` and `alias::FG-*` on its own hosts, and the `deployed_to`
     relationships and `hosts` lists count as placements outside a variant. `engmodel.UnitPlacements(bundle, variant)`
-    composes a bundle with dependencies and gives each unit's hosts, tiers and source (placement, default or none),
-    the units of the dependencies included. A referenced element states its `continuum` or `with-users`; a software
+    composes a bundle with dependencies read-only (the lock is checked, never written, and cached modules are reused)
+    and gives each unit's hosts, tiers and source (placement, default or none), the units of the dependencies
+    included; a composition with an error finding other than one of the lock is an error that names its findings. A referenced element states its `continuum` or `with-users`; a software
     interface names the hardware interfaces (buses or network links) that carry it in `carriedBy`. Errors:
     `model.invalid_continuum`, `model.invalid_stack_layer`, `model.invalid_interface_carrier`,
     `architecture.placement_unknown`, `architecture.placement_host_unknown`, `architecture.variant_duplicate` and

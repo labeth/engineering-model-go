@@ -1869,6 +1869,7 @@ flowchart LR
     subgraph RT_FU_MODEL_LOADER_MODEL_LOADER_RUNTIME__INFERRED_["Model Loader runtime (inferred)"]
       direction TB
       CODE_API_DIFF_GO["api_diff.go"]:::code_element
+      CODE_API_PLACEMENT_GO["api_placement.go"]:::code_element
       CODE_AUTHORING_GO["authoring.go"]:::code_element
       CODE_DEPLOYMENT_GO["deployment.go"]:::code_element
       CODE_DEPLOYMENT_RESOLVE_GO["deployment_resolve.go"]:::code_element
@@ -35639,7 +35640,7 @@ flowchart TB
   CODE_REQ_EMG_001_MODEL_TYPES_GO["model/types.go: 6"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_001_MODEL_TYPES_GO
   REQC_REQ_EMG_001 -->|code trace| CODE_REQ_EMG_001_MODEL_TYPES_GO
-  CODE_REQ_EMG_001_MODEL_API_GO["model_api.go: 370"]:::code_element
+  CODE_REQ_EMG_001_MODEL_API_GO["model_api.go: 349"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_001_MODEL_API_GO
   REQC_REQ_EMG_001 -->|code trace| CODE_REQ_EMG_001_MODEL_API_GO
   FU_FU_OSCAL_EXPORTER["OSCAL Exporter"]:::functional_unit
@@ -37470,7 +37471,7 @@ flowchart TB
   REQC_REQ_EMG_019 -->|applies_to| FU_FU_SYSTEM_COMPOSITION
   RTC_FU_SYSTEM_COMPOSITION_RUNTIME["System Composition runtime (inferred)"]:::runtime_element
   FU_FU_SYSTEM_COMPOSITION -->|runtime evidence| RTC_FU_SYSTEM_COMPOSITION_RUNTIME
-  CODE_REQ_EMG_019_COMPOSITION_COMPOSITION_GO["composition/composition.go: 1440, 1454, 1477, 1496, 1519, 1728"]:::code_element
+  CODE_REQ_EMG_019_COMPOSITION_COMPOSITION_GO["composition/composition.go: 1440, 1454, 1477, 1496, 1519, 1740"]:::code_element
   RTC_FU_SYSTEM_COMPOSITION_RUNTIME --->|implemented_by| CODE_REQ_EMG_019_COMPOSITION_COMPOSITION_GO
   REQC_REQ_EMG_019 -->|code trace| CODE_REQ_EMG_019_COMPOSITION_COMPOSITION_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
@@ -38426,7 +38427,7 @@ flowchart TB
   CODE_REQ_EMG_035_MODEL_SCHEMA_GO["model/schema.go: 34, 130, 185, 201"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_035_MODEL_SCHEMA_GO
   REQC_REQ_EMG_035 -->|code trace| CODE_REQ_EMG_035_MODEL_SCHEMA_GO
-  CODE_REQ_EMG_035_MODEL_API_GO["model_api.go: 398, 406, 414, 422, 429"]:::code_element
+  CODE_REQ_EMG_035_MODEL_API_GO["model_api.go: 377, 385, 393, 401, 408"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_035_MODEL_API_GO
   REQC_REQ_EMG_035 -->|code trace| CODE_REQ_EMG_035_MODEL_API_GO
   CODE_REQ_EMG_035_PROJECTION_GO["projection.go: 16, 26, 51, 76, 91, 98, 105, 112, 127, 139"]:::code_element
@@ -39370,7 +39371,7 @@ flowchart TB
   CODE_REQ_EMG_044_MODEL_TYPES_GO["model/types.go: 155, 196, 332, 935, 1012, 1033, 1040, 1047, 1084, 1101, 1110"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_044_MODEL_TYPES_GO
   REQC_REQ_EMG_044 -->|code trace| CODE_REQ_EMG_044_MODEL_TYPES_GO
-  CODE_REQ_EMG_044_MODEL_API_GO["model_api.go: 370, 398, 437"]:::code_element
+  CODE_REQ_EMG_044_MODEL_API_GO["model_api.go: 349, 377, 416"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_044_MODEL_API_GO
   REQC_REQ_EMG_044 -->|code trace| CODE_REQ_EMG_044_MODEL_API_GO
   CODE_REQ_EMG_044_PROJECTION_GO["projection.go: 26"]:::code_element
@@ -39478,7 +39479,7 @@ flowchart TB
   CODE_REQ_EMG_045_MODEL_AUTHORING_GO["model/authoring.go: 171, 189, 212, 257, 262"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_045_MODEL_AUTHORING_GO
   REQC_REQ_EMG_045 -->|code trace| CODE_REQ_EMG_045_MODEL_AUTHORING_GO
-  CODE_REQ_EMG_045_MODEL_API_GO["model_api.go: 437"]:::code_element
+  CODE_REQ_EMG_045_MODEL_API_GO["model_api.go: 416"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_045_MODEL_API_GO
   REQC_REQ_EMG_045 -->|code trace| CODE_REQ_EMG_045_MODEL_API_GO
   VERC_VER_INF_TEST_AUTHORING_RULES_TEST_1EA88F["VER-INF-TEST-AUTHORING_RULES_TEST-1EA88F (not-run)"]:::verification
@@ -39554,7 +39555,7 @@ flowchart TB
   CODE_REQ_EMG_046_MODEL_TYPES_GO["model/types.go: 155, 332, 935, 1012, 1033, 1040, 1047, 1084, 1101, 1110"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_046_MODEL_TYPES_GO
   REQC_REQ_EMG_046 -->|code trace| CODE_REQ_EMG_046_MODEL_TYPES_GO
-  CODE_REQ_EMG_046_MODEL_API_GO["model_api.go: 370, 398"]:::code_element
+  CODE_REQ_EMG_046_MODEL_API_GO["model_api.go: 349, 377"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_046_MODEL_API_GO
   REQC_REQ_EMG_046 -->|code trace| CODE_REQ_EMG_046_MODEL_API_GO
   CODE_REQ_EMG_046_PROJECTION_GO["projection.go: 26"]:::code_element
@@ -39663,7 +39664,7 @@ flowchart TB
   CODE_REQ_EMG_047_MODEL_TYPES_GO["model/types.go: 196, 207, 216, 332, 1274"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_047_MODEL_TYPES_GO
   REQC_REQ_EMG_047 -->|code trace| CODE_REQ_EMG_047_MODEL_TYPES_GO
-  CODE_REQ_EMG_047_MODEL_API_GO["model_api.go: 437"]:::code_element
+  CODE_REQ_EMG_047_MODEL_API_GO["model_api.go: 416"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_047_MODEL_API_GO
   REQC_REQ_EMG_047 -->|code trace| CODE_REQ_EMG_047_MODEL_API_GO
   CODE_REQ_EMG_047_SUBSYSTEM_GO["subsystem.go: 16"]:::code_element
@@ -39771,7 +39772,7 @@ flowchart TB
   CODE_REQ_EMG_048_MODEL_AUTHORING_GO["model/authoring.go: 171, 212"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_048_MODEL_AUTHORING_GO
   REQC_REQ_EMG_048 -->|code trace| CODE_REQ_EMG_048_MODEL_AUTHORING_GO
-  CODE_REQ_EMG_048_MODEL_API_GO["model_api.go: 437, 444, 452, 460"]:::code_element
+  CODE_REQ_EMG_048_MODEL_API_GO["model_api.go: 416, 423, 431, 439"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_048_MODEL_API_GO
   REQC_REQ_EMG_048 -->|code trace| CODE_REQ_EMG_048_MODEL_API_GO
   CODE_REQ_EMG_048_WORKSPACE_GO["workspace.go: 19, 53, 74, 93, 113, 134, 149, 192, 204"]:::code_element
@@ -39864,7 +39865,7 @@ flowchart TB
   CODE_REQ_EMG_049_API_COMPOSITION_GO["api_composition.go: 16, 20, 91, 104, 123"]:::code_element
   RTC_FU_SYSTEM_COMPOSITION_RUNTIME --->|implemented_by| CODE_REQ_EMG_049_API_COMPOSITION_GO
   REQC_REQ_EMG_049 -->|code trace| CODE_REQ_EMG_049_API_COMPOSITION_GO
-  CODE_REQ_EMG_049_COMPOSITION_COMPOSITION_GO["composition/composition.go: 60, 81, 243, 256, 277, 312, 335, 357, 373, 486, 528, 579, 620, 628, 646, 666, 693, 765, 780, 789, 825, 835, 855, 1105, 1113, 1144, 1162, 1177, 1196, 1206, 1245, 1259, 1292, 1312, 1331, 1346, 1370, 1393, 1423, 1531, 1543, 1563, 1597, 1615, 1636, 1656, 1705"]:::code_element
+  CODE_REQ_EMG_049_COMPOSITION_COMPOSITION_GO["composition/composition.go: 60, 81, 243, 256, 277, 312, 335, 357, 373, 486, 528, 579, 620, 628, 646, 666, 693, 765, 780, 789, 825, 835, 855, 1105, 1113, 1144, 1162, 1177, 1196, 1206, 1245, 1259, 1292, 1312, 1331, 1346, 1370, 1393, 1423, 1531, 1543, 1568, 1605, 1623, 1644, 1664, 1717"]:::code_element
   RTC_FU_SYSTEM_COMPOSITION_RUNTIME --->|implemented_by| CODE_REQ_EMG_049_COMPOSITION_COMPOSITION_GO
   REQC_REQ_EMG_049 -->|code trace| CODE_REQ_EMG_049_COMPOSITION_COMPOSITION_GO
   CODE_REQ_EMG_049_COMPOSITION_CONFINEMENT_GO["composition_confinement.go: 34, 71, 84, 95, 103, 118, 132, 156, 165, 176, 195, 206, 223"]:::code_element
@@ -40121,7 +40122,7 @@ flowchart TB
   CODE_REQ_EMG_051_MODEL_TYPES_GO["model/types.go: 207, 216, 332, 1274, 1301"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_051_MODEL_TYPES_GO
   REQC_REQ_EMG_051 -->|code trace| CODE_REQ_EMG_051_MODEL_TYPES_GO
-  CODE_REQ_EMG_051_MODEL_API_GO["model_api.go: 370, 467, 474"]:::code_element
+  CODE_REQ_EMG_051_MODEL_API_GO["model_api.go: 349, 446, 453"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_051_MODEL_API_GO
   REQC_REQ_EMG_051 -->|code trace| CODE_REQ_EMG_051_MODEL_API_GO
   CODE_REQ_EMG_051_SUBSYSTEM_GO["subsystem.go: 32, 47"]:::code_element
@@ -40134,7 +40135,7 @@ flowchart TB
   CODE_REQ_EMG_051_API_COMPOSITION_GO["api_composition.go: 16, 20, 37, 41, 46, 91, 104, 123, 142, 148, 155"]:::code_element
   RTC_FU_SYSTEM_COMPOSITION_RUNTIME --->|implemented_by| CODE_REQ_EMG_051_API_COMPOSITION_GO
   REQC_REQ_EMG_051 -->|code trace| CODE_REQ_EMG_051_API_COMPOSITION_GO
-  CODE_REQ_EMG_051_COMPOSITION_COMPOSITION_GO["composition/composition.go: 60, 81, 243, 256, 277, 312, 335, 357, 373, 486, 528, 579, 620, 628, 646, 666, 693, 1144, 1162, 1177, 1196, 1206, 1245, 1259, 1292, 1312, 1331, 1393, 1531, 1543, 1563, 1597, 1615, 1636, 1656, 1705"]:::code_element
+  CODE_REQ_EMG_051_COMPOSITION_COMPOSITION_GO["composition/composition.go: 60, 81, 243, 256, 277, 312, 335, 357, 373, 486, 528, 579, 620, 628, 646, 666, 693, 1144, 1162, 1177, 1196, 1206, 1245, 1259, 1292, 1312, 1331, 1393, 1531, 1543, 1568, 1605, 1623, 1644, 1664, 1717"]:::code_element
   RTC_FU_SYSTEM_COMPOSITION_RUNTIME --->|implemented_by| CODE_REQ_EMG_051_COMPOSITION_COMPOSITION_GO
   REQC_REQ_EMG_051 -->|code trace| CODE_REQ_EMG_051_COMPOSITION_COMPOSITION_GO
   CODE_REQ_EMG_051_COMPOSITION_PROJECTION_GO["composition_projection.go: 18, 30, 42, 50, 79, 104, 111, 129, 139, 150, 162, 186, 209, 220, 232, 247, 258, 268, 282, 306, 311, 331, 341, 370, 394, 429, 480, 516, 528, 540, 554, 569, 580, 594, 611, 617, 622"]:::code_element
@@ -40316,7 +40317,7 @@ flowchart TB
   CODE_REQ_EMG_053_MODEL_SCHEMA_GO["model/schema.go: 34"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_053_MODEL_SCHEMA_GO
   REQC_REQ_EMG_053 -->|code trace| CODE_REQ_EMG_053_MODEL_SCHEMA_GO
-  CODE_REQ_EMG_053_MODEL_API_GO["model_api.go: 370, 437"]:::code_element
+  CODE_REQ_EMG_053_MODEL_API_GO["model_api.go: 349, 416"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_053_MODEL_API_GO
   REQC_REQ_EMG_053 -->|code trace| CODE_REQ_EMG_053_MODEL_API_GO
   FU_FU_VALIDATION_ENGINE["Validation Engine"]:::functional_unit
@@ -41002,7 +41003,7 @@ flowchart TB
   REQC_REQ_EMG_063 -->|applies_to| FU_FU_MODEL_LOADER
   RTC_FU_MODEL_LOADER_RUNTIME["Model Loader runtime (inferred)"]:::runtime_element
   FU_FU_MODEL_LOADER -->|runtime evidence| RTC_FU_MODEL_LOADER_RUNTIME
-  CODE_REQ_EMG_063_MODEL_API_GO["model_api.go: 460"]:::code_element
+  CODE_REQ_EMG_063_MODEL_API_GO["model_api.go: 439"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_063_MODEL_API_GO
   REQC_REQ_EMG_063 -->|code trace| CODE_REQ_EMG_063_MODEL_API_GO
   CODE_REQ_EMG_063_WORKSPACE_GO["workspace.go: 74, 93, 113, 134, 149"]:::code_element
@@ -41180,7 +41181,7 @@ flowchart TB
   CODE_REQ_EMG_065_API_COMPOSITION_GO["api_composition.go: 117, 134"]:::code_element
   RTC_FU_SYSTEM_COMPOSITION_RUNTIME --->|implemented_by| CODE_REQ_EMG_065_API_COMPOSITION_GO
   REQC_REQ_EMG_065 -->|code trace| CODE_REQ_EMG_065_API_COMPOSITION_GO
-  CODE_REQ_EMG_065_COMPOSITION_COMPOSITION_GO["composition/composition.go: 269, 1543, 1563, 1597, 1615, 1636, 1656, 1680, 1705"]:::code_element
+  CODE_REQ_EMG_065_COMPOSITION_COMPOSITION_GO["composition/composition.go: 269, 1543, 1568, 1605, 1623, 1644, 1664, 1688, 1717"]:::code_element
   RTC_FU_SYSTEM_COMPOSITION_RUNTIME --->|implemented_by| CODE_REQ_EMG_065_COMPOSITION_COMPOSITION_GO
   REQC_REQ_EMG_065 -->|code trace| CODE_REQ_EMG_065_COMPOSITION_COMPOSITION_GO
   CODE_REQ_EMG_065_COMPOSITION_PROJECTION_GO["composition_projection.go: 282, 306, 311, 331, 341, 370, 394, 429, 480, 516, 528, 540, 554, 569, 580"]:::code_element
@@ -41308,7 +41309,7 @@ flowchart TB
   CODE_REQ_EMG_066_API_COMPOSITION_GO["api_composition.go: 104, 117"]:::code_element
   RTC_FU_SYSTEM_COMPOSITION_RUNTIME --->|implemented_by| CODE_REQ_EMG_066_API_COMPOSITION_GO
   REQC_REQ_EMG_066 -->|code trace| CODE_REQ_EMG_066_API_COMPOSITION_GO
-  CODE_REQ_EMG_066_COMPOSITION_COMPOSITION_GO["composition/composition.go: 113, 235, 256, 269, 277, 312, 335, 357, 373, 727, 1440, 1454, 1477, 1496, 1519, 1738"]:::code_element
+  CODE_REQ_EMG_066_COMPOSITION_COMPOSITION_GO["composition/composition.go: 113, 235, 256, 269, 277, 312, 335, 357, 373, 727, 1440, 1454, 1477, 1496, 1519, 1750"]:::code_element
   RTC_FU_SYSTEM_COMPOSITION_RUNTIME --->|implemented_by| CODE_REQ_EMG_066_COMPOSITION_COMPOSITION_GO
   REQC_REQ_EMG_066 -->|code trace| CODE_REQ_EMG_066_COMPOSITION_COMPOSITION_GO
   CODE_REQ_EMG_066_COMPOSITION_VALIDATION_GO["composition_validation.go: 25, 36, 48"]:::code_element
@@ -42718,7 +42719,7 @@ flowchart TB
   CODE_REQ_EMG_090_MODEL_REQLINKS_GO["model/reqlinks.go: 66"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_090_MODEL_REQLINKS_GO
   REQC_REQ_EMG_090 -->|code trace| CODE_REQ_EMG_090_MODEL_REQLINKS_GO
-  CODE_REQ_EMG_090_MODEL_API_GO["model_api.go: 357"]:::code_element
+  CODE_REQ_EMG_090_MODEL_API_GO["model_api.go: 336"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_090_MODEL_API_GO
   REQC_REQ_EMG_090 -->|code trace| CODE_REQ_EMG_090_MODEL_API_GO
   FU_FU_VALIDATION_ENGINE["Validation Engine"]:::functional_unit
@@ -45016,7 +45017,7 @@ flowchart TB
   CODE_REQ_EMG_124_MODEL_LIFECYCLE_GO["model/lifecycle.go: 34, 45, 60, 75"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_124_MODEL_LIFECYCLE_GO
   REQC_REQ_EMG_124 -->|code trace| CODE_REQ_EMG_124_MODEL_LIFECYCLE_GO
-  CODE_REQ_EMG_124_MODEL_API_GO["model_api.go: 349"]:::code_element
+  CODE_REQ_EMG_124_MODEL_API_GO["model_api.go: 328"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_124_MODEL_API_GO
   REQC_REQ_EMG_124 -->|code trace| CODE_REQ_EMG_124_MODEL_API_GO
   FU_FU_VALIDATION_ENGINE["Validation Engine"]:::functional_unit
@@ -50569,7 +50570,7 @@ flowchart TB
   CODE_REQ_EMG_194_API_DIFF_GO["api_diff.go: 70"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_194_API_DIFF_GO
   REQC_REQ_EMG_194 -->|code trace| CODE_REQ_EMG_194_API_DIFF_GO
-  CODE_REQ_EMG_194_MODEL_API_GO["model_api.go: 370"]:::code_element
+  CODE_REQ_EMG_194_MODEL_API_GO["model_api.go: 349"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_194_MODEL_API_GO
   REQC_REQ_EMG_194 -->|code trace| CODE_REQ_EMG_194_MODEL_API_GO
   FU_SM_GO_BUNDLE_SESSION["Go Bundle Session"]:::functional_unit
@@ -51233,7 +51234,7 @@ flowchart TB
   CODE_REQ_EMG_206_API_DIFF_GO["api_diff.go: 70"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_206_API_DIFF_GO
   REQC_REQ_EMG_206 -->|code trace| CODE_REQ_EMG_206_API_DIFF_GO
-  CODE_REQ_EMG_206_MODEL_API_GO["model_api.go: 370"]:::code_element
+  CODE_REQ_EMG_206_MODEL_API_GO["model_api.go: 349"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_206_MODEL_API_GO
   REQC_REQ_EMG_206 -->|code trace| CODE_REQ_EMG_206_MODEL_API_GO
   FU_SM_GO_BUNDLE_SESSION["Go Bundle Session"]:::functional_unit
@@ -51993,7 +51994,7 @@ flowchart TB
   CODE_REQ_EMG_217_MODEL_NORMALIZE_GO["model/normalize.go: 27, 46, 75, 91, 105, 119, 145, 166, 179, 198, 215, 225"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_217_MODEL_NORMALIZE_GO
   REQC_REQ_EMG_217 -->|code trace| CODE_REQ_EMG_217_MODEL_NORMALIZE_GO
-  CODE_REQ_EMG_217_MODEL_API_GO["model_api.go: 381, 390"]:::code_element
+  CODE_REQ_EMG_217_MODEL_API_GO["model_api.go: 360, 369"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_217_MODEL_API_GO
   REQC_REQ_EMG_217 -->|code trace| CODE_REQ_EMG_217_MODEL_API_GO
   FU_IF_CLI_ENGWS["engws CLI"]:::functional_unit
@@ -54492,7 +54493,7 @@ flowchart TB
   REQC_REQ_EMG_262 -->|applies_to| FU_FU_MODEL_LOADER
   RTC_FU_MODEL_LOADER_RUNTIME["Model Loader runtime (inferred)"]:::runtime_element
   FU_FU_MODEL_LOADER -->|runtime evidence| RTC_FU_MODEL_LOADER_RUNTIME
-  CODE_REQ_EMG_262_MODEL_API_GO["model_api.go: 370"]:::code_element
+  CODE_REQ_EMG_262_MODEL_API_GO["model_api.go: 349"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_262_MODEL_API_GO
   REQC_REQ_EMG_262 -->|code trace| CODE_REQ_EMG_262_MODEL_API_GO
   FU_FU_VALIDATION_ENGINE["Validation Engine"]:::functional_unit
@@ -55357,7 +55358,7 @@ flowchart TB
   CODE_REQ_EMG_275_MODEL_REQUIREMENT_KIND_GO["model/requirement_kind.go: 62, 85, 95, 118, 140, 155"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_275_MODEL_REQUIREMENT_KIND_GO
   REQC_REQ_EMG_275 -->|code trace| CODE_REQ_EMG_275_MODEL_REQUIREMENT_KIND_GO
-  CODE_REQ_EMG_275_MODEL_API_GO["model_api.go: 342"]:::code_element
+  CODE_REQ_EMG_275_MODEL_API_GO["model_api.go: 321"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_275_MODEL_API_GO
   REQC_REQ_EMG_275 -->|code trace| CODE_REQ_EMG_275_MODEL_API_GO
   VERC_VER_INF_TEST_REQUIREMENT_KIND_TEST_9F126F["VER-INF-TEST-REQUIREMENT_KIND_TEST-9F126F (not-run)"]:::verification
@@ -60712,7 +60713,7 @@ flowchart TB
   CODE_REQ_EMG_362_FLOW_WAY_GO["flow_way.go: 21, 30, 37, 47, 57, 64, 71, 89, 99, 108"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_362_FLOW_WAY_GO
   REQC_REQ_EMG_362 -->|code trace| CODE_REQ_EMG_362_FLOW_WAY_GO
-  CODE_REQ_EMG_362_MODEL_API_GO["model_api.go: 314"]:::code_element
+  CODE_REQ_EMG_362_MODEL_API_GO["model_api.go: 313"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_362_MODEL_API_GO
   REQC_REQ_EMG_362 -->|code trace| CODE_REQ_EMG_362_MODEL_API_GO
   FU_FU_VALIDATION_ENGINE["Validation Engine"]:::functional_unit
@@ -60728,7 +60729,7 @@ flowchart TB
   VERC_VER_INF_TEST_API_PLACEMENT_TEST_875146 --->|implemented_by| VERCODE_REQ_EMG_362_VER_INF_TEST_API_PLACEMENT_TEST_875146_API_PLACEMENT_TEST_GO
   VERC_VER_INF_TEST_FLOW_WAY_TEST_D241CE["VER-INF-TEST-FLOW_WAY_TEST-D241CE (not-run)"]:::verification
   VERC_VER_INF_TEST_FLOW_WAY_TEST_D241CE -->|verifies| REQC_REQ_EMG_362
-  VERCODE_REQ_EMG_362_VER_INF_TEST_FLOW_WAY_TEST_D241CE_FLOW_WAY_TEST_GO["flow_way_test.go: 54, 77, 100, 123, 141, 159"]:::code_element
+  VERCODE_REQ_EMG_362_VER_INF_TEST_FLOW_WAY_TEST_D241CE_FLOW_WAY_TEST_GO["flow_way_test.go: 54, 77, 100, 123, 141, 159, 177"]:::code_element
   VERC_VER_INF_TEST_FLOW_WAY_TEST_D241CE --->|implemented_by| VERCODE_REQ_EMG_362_VER_INF_TEST_FLOW_WAY_TEST_D241CE_FLOW_WAY_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -60890,7 +60891,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_GO_API_CALL_RECEIVED,go api call is received>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall give, for a deployment variant, the hosts, the continuum tiers and the source of the placement of each <<REF_IDX-ENGMODEL_TERM_FUNCTIONAL_UNIT,functional unit>>.
 
 
-NOTE: ADR-EMG-335 (proposed). <<REF_IDX-CATALOG_ENGMODEL,engmodel>>.UnitPlacements(bundle, variant) composes a bundle with dependencies first (EnrichBundleFromComposition with the workspace, lock and module cache of the environment; a bundle already enriched is not enriched twice, and a <<REF_IDX-CATALOG_COMPOSITION,composition>> that does not resolve is an error) and answers with AuthoredArchitecture.Placements(variant) of the composed architecture: "" is the default variant, or the placements outside a variant when none is default; an unknown variant is an error. For each <<REF_IDX-ENGMODEL_TERM_FUNCTIONAL_UNIT,functional unit>>, composed alias:: units included, the first that puts it on a host wins: a placement of the variant naming the unit, one of the variant naming its group, outside a variant a placement, deployed_to relationship or hosts list naming the unit, then a placement naming its group. Without one the source is default (the defaultContinuum of the product) or none. Each answer gives the hosts with their continuum, the distinct tiers, the variant whose placement applies and the paths of the placements. The placements, deployed_to relationships and hosts lists are indexed once per call. No machine: a stateless answer to one call, with no mode or <<REF_IDX-ENGMODEL_TERM_STATE,state>>; verified by TestPlacementPrecedence, TestPlacementsOfTheDefaultAndAnUnknownVariant, TestDefaultVariant, TestAProjectPlacesComposedUnitsPerVariant, TestAnUnplacedUnitTakesTheProductDefault, TestUnitPlacementsAndFlowWaysOfTheFacade and TestUnitPlacementsOfAComposingProject. Proposed by the implementing agent; it needs the approval of a person.
+NOTE: ADR-EMG-335 (proposed). <<REF_IDX-CATALOG_ENGMODEL,engmodel>>.UnitPlacements(bundle, variant) composes a bundle with dependencies first, read-only as the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> server's read tools do: lock check mode whatever ENGMOD_LOCK says, so no engmod.lock.yml or engmod.lock.local.yml is created or changed, and module cache reuse unless ENGMOD_MODULE_CACHE is set, with the workspace of the environment. A bundle already enriched is not enriched twice. No placement is given, and the answer is an error, when the <<REF_IDX-CATALOG_COMPOSITION,composition>> does not resolve (a dependency that cannot be read or fetched) or has an error finding other than a <<REF_IDX-CATALOG_COMPOSITION,composition>>.lock_* one (an unpublished alias::ID, a cycle, an unsatisfied contract); the error names the first three findings with code, path and message and how many more there are. It answers with AuthoredArchitecture.Placements(variant) of the composed architecture: "" is the default variant, or the placements outside a variant when none is default; an unknown variant is an error. For each <<REF_IDX-ENGMODEL_TERM_FUNCTIONAL_UNIT,functional unit>>, composed alias:: units included, the first that puts it on a host wins: a placement of the variant naming the unit, one of the variant naming its group, outside a variant a placement, deployed_to relationship or hosts list naming the unit, then a placement naming its group. Without one the source is default (the defaultContinuum of the product) or none. Each answer gives the hosts with their continuum, the distinct tiers, the variant whose placement applies and the paths of the placements. The placements, deployed_to relationships and hosts lists are indexed once per call. No machine: a stateless answer to one call, with no mode or <<REF_IDX-ENGMODEL_TERM_STATE,state>>; verified by TestPlacementPrecedence, TestPlacementsOfTheDefaultAndAnUnknownVariant, TestDefaultVariant, TestAProjectPlacesComposedUnitsPerVariant, TestAnUnplacedUnitTakesTheProductDefault, TestUnitPlacementsAndFlowWaysOfTheFacade, TestUnitPlacementsOfAComposingProject, TestUnitPlacementsWritesNoLock, TestUnitPlacementsOfAnEnrichedBundle and TestUnitPlacementsOfAFailingComposition. Proposed by the implementing agent; it needs the approval of a person.
 
 
 
@@ -60913,22 +60914,22 @@ flowchart TB
   REQC_REQ_EMG_365 -->|applies_to| FU_FU_MODEL_LOADER
   RTC_FU_MODEL_LOADER_RUNTIME["Model Loader runtime (inferred)"]:::runtime_element
   FU_FU_MODEL_LOADER -->|runtime evidence| RTC_FU_MODEL_LOADER_RUNTIME
+  CODE_REQ_EMG_365_API_PLACEMENT_GO["api_placement.go: 36, 49, 67, 79, 96"]:::code_element
+  RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_365_API_PLACEMENT_GO
+  REQC_REQ_EMG_365 -->|code trace| CODE_REQ_EMG_365_API_PLACEMENT_GO
   CODE_REQ_EMG_365_DEPLOYMENT_GO["deployment.go: 84, 94, 108"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_365_DEPLOYMENT_GO
   REQC_REQ_EMG_365 -->|code trace| CODE_REQ_EMG_365_DEPLOYMENT_GO
   CODE_REQ_EMG_365_DEPLOYMENT_RESOLVE_GO["deployment_resolve.go: 27, 40, 49, 58, 77, 91, 106, 127, 165, 180, 187, 199, 215, 228, 249, 261, 272, 287, 302, 312, 318"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_365_DEPLOYMENT_RESOLVE_GO
   REQC_REQ_EMG_365 -->|code trace| CODE_REQ_EMG_365_DEPLOYMENT_RESOLVE_GO
-  CODE_REQ_EMG_365_MODEL_API_GO["model_api.go: 330"]:::code_element
-  RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_365_MODEL_API_GO
-  REQC_REQ_EMG_365 -->|code trace| CODE_REQ_EMG_365_MODEL_API_GO
   FU_FU_SYSTEM_COMPOSITION["System Composition"]:::functional_unit
   REQC_REQ_EMG_365 -->|applies_to| FU_FU_SYSTEM_COMPOSITION
   FU_IF_GO_MODEL_LOADING["Go API model loading"]:::functional_unit
   REQC_REQ_EMG_365 -->|applies_to| FU_IF_GO_MODEL_LOADING
   VERC_VER_INF_INTEGRATION_DEPLOYMENT_COMPOSED_TEST_C3C1FE["VER-INF-INTEGRATION-DEPLOYMENT_COMPOSED_TEST-C3C1FE (not-run)"]:::verification
   VERC_VER_INF_INTEGRATION_DEPLOYMENT_COMPOSED_TEST_C3C1FE -->|verifies| REQC_REQ_EMG_365
-  VERCODE_REQ_EMG_365_VER_INF_INTEGRATION_DEPLOYMENT_COMPOSED_TEST_C3C1FE_DEPLOYMENT_COMPOSED_TEST_GO["deployment_composed_test.go: 79, 107"]:::code_element
+  VERCODE_REQ_EMG_365_VER_INF_INTEGRATION_DEPLOYMENT_COMPOSED_TEST_C3C1FE_DEPLOYMENT_COMPOSED_TEST_GO["deployment_composed_test.go: 100, 129, 151, 167, 192"]:::code_element
   VERC_VER_INF_INTEGRATION_DEPLOYMENT_COMPOSED_TEST_C3C1FE --->|implemented_by| VERCODE_REQ_EMG_365_VER_INF_INTEGRATION_DEPLOYMENT_COMPOSED_TEST_C3C1FE_DEPLOYMENT_COMPOSED_TEST_GO
   VERC_VER_INF_TEST_API_PLACEMENT_TEST_875146["VER-INF-TEST-API_PLACEMENT_TEST-875146 (not-run)"]:::verification
   VERC_VER_INF_TEST_API_PLACEMENT_TEST_875146 -->|verifies| REQC_REQ_EMG_365
@@ -60936,7 +60937,7 @@ flowchart TB
   VERC_VER_INF_TEST_API_PLACEMENT_TEST_875146 --->|implemented_by| VERCODE_REQ_EMG_365_VER_INF_TEST_API_PLACEMENT_TEST_875146_API_PLACEMENT_TEST_GO
   VERC_VER_INF_TEST_COMPOSITION_DEPLOYMENT_TEST_8B6958["VER-INF-TEST-COMPOSITION_DEPLOYMENT_TEST-8B6958 (not-run)"]:::verification
   VERC_VER_INF_TEST_COMPOSITION_DEPLOYMENT_TEST_8B6958 -->|verifies| REQC_REQ_EMG_365
-  VERCODE_REQ_EMG_365_VER_INF_TEST_COMPOSITION_DEPLOYMENT_TEST_8B6958_COMPOSITION_DEPLOYMENT_TEST_GO["composition_deployment_test.go: 62, 110, 129"]:::code_element
+  VERCODE_REQ_EMG_365_VER_INF_TEST_COMPOSITION_DEPLOYMENT_TEST_8B6958_COMPOSITION_DEPLOYMENT_TEST_GO["composition_deployment_test.go: 64, 112, 131, 159"]:::code_element
   VERC_VER_INF_TEST_COMPOSITION_DEPLOYMENT_TEST_8B6958 --->|implemented_by| VERCODE_REQ_EMG_365_VER_INF_TEST_COMPOSITION_DEPLOYMENT_TEST_8B6958_COMPOSITION_DEPLOYMENT_TEST_GO
   VERC_VER_INF_TEST_DEPLOYMENT_TEST_C45D14["VER-INF-TEST-DEPLOYMENT_TEST-C45D14 (not-run)"]:::verification
   VERC_VER_INF_TEST_DEPLOYMENT_TEST_C45D14 -->|verifies| REQC_REQ_EMG_365
@@ -60970,7 +60971,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report each placement of an unknown unit, group or host, each unit placed outside its deployable tiers and each deployment variant given twice or as a second default.
 
 
-NOTE: ADR-EMG-335 (proposed). architecture.placement_unknown (an entry of place that is no <<REF_IDX-ENGMODEL_TERM_FUNCTIONAL_UNIT,functional unit>> or group of the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> or its <<REF_IDX-CATALOG_COMPOSITION,composition>>), architecture.placement_host_unknown (an entry of on that is no <<REF_IDX-ENGMODEL_TERM_DEPLOYMENT_TARGET,deployment target>> or hardware item), architecture.variant_duplicate and architecture.variant_default_multiple are errors at every tier; architecture.placement_not_deployable is a warning at every tier, at the host of a placement, deployed_to relationship or hosts list whose tier a placed unit does not list in deployableTo, and at a defaultContinuum outside it. A unit without deployableTo or a host without a tier is not asked. An alias::ID entry the bundle does not have is left to the <<REF_IDX-CATALOG_COMPOSITION,composition>>: the bundle composed as <<REF_IDX-CATALOG_ENGDOC,engdoc>> validates it has every unit, group and host a dependency publishes, and <<REF_IDX-CATALOG_COMPOSITION,composition>>.unpublished_reference reports one no publication shows (place and on are reference fields), so a <<REF_IDX-CATALOG_BUNDLE_VALID,bundle valid>>ated without its <<REF_IDX-CATALOG_COMPOSITION,composition>> reports no placement_unknown for an alias::ID. Each fires only on a field new in this release, so they are opt-in codes and need no rollout. No machine: a stateless check of the deployment, with no mode or <<REF_IDX-ENGMODEL_TERM_STATE,state>>; verified by TestDeploymentPlacementFindings, TestDeploymentOfValidLayersAndPlacementsIsClean, TestAnUnpublishedPlacementIsAnUnpublishedReference and TestPlacementChecksOfAComposingProject. Proposed by the implementing agent; it needs the approval of a person.
+NOTE: ADR-EMG-335 (proposed). architecture.placement_unknown (an entry of place that is no <<REF_IDX-ENGMODEL_TERM_FUNCTIONAL_UNIT,functional unit>> or group of the <<REF_IDX-ENGMODEL_TERM_MODEL,model>> or its <<REF_IDX-CATALOG_COMPOSITION,composition>>), architecture.placement_host_unknown (an entry of on that is no <<REF_IDX-ENGMODEL_TERM_DEPLOYMENT_TARGET,deployment target>> or hardware item), architecture.variant_duplicate and architecture.variant_default_multiple are errors at every tier; architecture.placement_not_deployable is a warning at every tier, at the host of a placement, deployed_to relationship or hosts list whose tier a placed unit does not list in deployableTo, and at a defaultContinuum outside it. A unit without deployableTo or a host without a tier is not asked. An alias::ID entry the bundle does not have is left to the <<REF_IDX-CATALOG_COMPOSITION,composition>>: the bundle composed as <<REF_IDX-CATALOG_ENGDOC,engdoc>> validates it has every unit, group and host a dependency publishes, and <<REF_IDX-CATALOG_COMPOSITION,composition>>.unpublished_reference reports one no publication shows (place and on are reference fields of the deployment only; on of a machine transition is the <<REF_IDX-ENGMODEL_TERM_EVENT,event>> the machine checks report), so a <<REF_IDX-CATALOG_BUNDLE_VALID,bundle valid>>ated without its <<REF_IDX-CATALOG_COMPOSITION,composition>> reports no placement_unknown for an alias::ID. Each fires only on a field new in this release, so they are opt-in codes and need no rollout. No machine: a stateless check of the deployment, with no mode or <<REF_IDX-ENGMODEL_TERM_STATE,state>>; verified by TestDeploymentPlacementFindings, TestDeploymentOfValidLayersAndPlacementsIsClean, TestAnUnpublishedPlacementIsAnUnpublishedReference, TestATransitionOnAnUnpublishedEventIsReportedOnce and TestPlacementChecksOfAComposingProject. Proposed by the implementing agent; it needs the approval of a person.
 
 
 
@@ -60991,7 +60992,7 @@ flowchart TB
   REQC_REQ_EMG_366 -->|applies_to| FU_FU_SYSTEM_COMPOSITION
   RTC_FU_SYSTEM_COMPOSITION_RUNTIME["System Composition runtime (inferred)"]:::runtime_element
   FU_FU_SYSTEM_COMPOSITION -->|runtime evidence| RTC_FU_SYSTEM_COMPOSITION_RUNTIME
-  CODE_REQ_EMG_366_COMPOSITION_COMPOSITION_GO["composition/composition.go: 1563"]:::code_element
+  CODE_REQ_EMG_366_COMPOSITION_COMPOSITION_GO["composition/composition.go: 1568"]:::code_element
   RTC_FU_SYSTEM_COMPOSITION_RUNTIME --->|implemented_by| CODE_REQ_EMG_366_COMPOSITION_COMPOSITION_GO
   REQC_REQ_EMG_366 -->|code trace| CODE_REQ_EMG_366_COMPOSITION_COMPOSITION_GO
   FU_FU_VALIDATION_ENGINE["Validation Engine"]:::functional_unit
@@ -61003,11 +61004,11 @@ flowchart TB
   REQC_REQ_EMG_366 -->|code trace| CODE_REQ_EMG_366_DEPLOYMENT_RULES_GO
   VERC_VER_INF_INTEGRATION_DEPLOYMENT_COMPOSED_TEST_C3C1FE["VER-INF-INTEGRATION-DEPLOYMENT_COMPOSED_TEST-C3C1FE (not-run)"]:::verification
   VERC_VER_INF_INTEGRATION_DEPLOYMENT_COMPOSED_TEST_C3C1FE -->|verifies| REQC_REQ_EMG_366
-  VERCODE_REQ_EMG_366_VER_INF_INTEGRATION_DEPLOYMENT_COMPOSED_TEST_C3C1FE_DEPLOYMENT_COMPOSED_TEST_GO["deployment_composed_test.go: 79, 107"]:::code_element
+  VERCODE_REQ_EMG_366_VER_INF_INTEGRATION_DEPLOYMENT_COMPOSED_TEST_C3C1FE_DEPLOYMENT_COMPOSED_TEST_GO["deployment_composed_test.go: 100, 129, 151, 167, 192"]:::code_element
   VERC_VER_INF_INTEGRATION_DEPLOYMENT_COMPOSED_TEST_C3C1FE --->|implemented_by| VERCODE_REQ_EMG_366_VER_INF_INTEGRATION_DEPLOYMENT_COMPOSED_TEST_C3C1FE_DEPLOYMENT_COMPOSED_TEST_GO
   VERC_VER_INF_TEST_COMPOSITION_DEPLOYMENT_TEST_8B6958["VER-INF-TEST-COMPOSITION_DEPLOYMENT_TEST-8B6958 (not-run)"]:::verification
   VERC_VER_INF_TEST_COMPOSITION_DEPLOYMENT_TEST_8B6958 -->|verifies| REQC_REQ_EMG_366
-  VERCODE_REQ_EMG_366_VER_INF_TEST_COMPOSITION_DEPLOYMENT_TEST_8B6958_COMPOSITION_DEPLOYMENT_TEST_GO["composition_deployment_test.go: 62, 110, 129"]:::code_element
+  VERCODE_REQ_EMG_366_VER_INF_TEST_COMPOSITION_DEPLOYMENT_TEST_8B6958_COMPOSITION_DEPLOYMENT_TEST_GO["composition_deployment_test.go: 64, 112, 131, 159"]:::code_element
   VERC_VER_INF_TEST_COMPOSITION_DEPLOYMENT_TEST_8B6958 --->|implemented_by| VERCODE_REQ_EMG_366_VER_INF_TEST_COMPOSITION_DEPLOYMENT_TEST_8B6958_COMPOSITION_DEPLOYMENT_TEST_GO
   VERC_VER_INF_TEST_DEPLOYMENT_RULES_TEST_4D6218["VER-INF-TEST-DEPLOYMENT_RULES_TEST-4D6218 (not-run)"]:::verification
   VERC_VER_INF_TEST_DEPLOYMENT_RULES_TEST_4D6218 -->|verifies| REQC_REQ_EMG_366
@@ -61214,7 +61215,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |integration
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_365,REQ-EMG-365>>, <<REF_IDX-REQ_REQ_EMG_366,REQ-EMG-366>>
-|Test Code Elements |deployment_composed_test.go:79, 107
+|Test Code Elements |deployment_composed_test.go:100, 129, 151, 167, 192
 |Derived Functional Owners |<<REF_IDX-DO_DO_MODEL_BUNDLE,DO-MODEL-BUNDLE>>, <<REF_IDX-CATALOG_EVT_GO_API_CALL_RECEIVED,EVT-GO-API-CALL-RECEIVED>>, <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-FLOW_FLOW_GO_READ_MODEL,FLOW-GO-READ-MODEL>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-CATALOG_FU_MODEL_LOADER,FU-MODEL-LOADER>>, <<REF_IDX-CATALOG_FU_SYSTEM_COMPOSITION,FU-SYSTEM-COMPOSITION>>, <<REF_IDX-CATALOG_FU_VALIDATION_ENGINE,FU-VALIDATION-ENGINE>>, <<REF_IDX-IF_IF_GO_MODEL_LOADING,IF-GO-MODEL-LOADING>>
 |Result Summary |not-run:2
 |Evidence |internal/integration/deployment_composed_test.go
@@ -62754,7 +62755,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |test
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_365,REQ-EMG-365>>, <<REF_IDX-REQ_REQ_EMG_366,REQ-EMG-366>>
-|Test Code Elements |composition_deployment_test.go:62, 110, 129
+|Test Code Elements |composition_deployment_test.go:64, 112, 131, 159
 |Derived Functional Owners |<<REF_IDX-DO_DO_MODEL_BUNDLE,DO-MODEL-BUNDLE>>, <<REF_IDX-CATALOG_EVT_GO_API_CALL_RECEIVED,EVT-GO-API-CALL-RECEIVED>>, <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-FLOW_FLOW_GO_READ_MODEL,FLOW-GO-READ-MODEL>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-CATALOG_FU_MODEL_LOADER,FU-MODEL-LOADER>>, <<REF_IDX-CATALOG_FU_SYSTEM_COMPOSITION,FU-SYSTEM-COMPOSITION>>, <<REF_IDX-CATALOG_FU_VALIDATION_ENGINE,FU-VALIDATION-ENGINE>>, <<REF_IDX-IF_IF_GO_MODEL_LOADING,IF-GO-MODEL-LOADING>>
 |Result Summary |not-run:2
 |Evidence |internal/<<REF_IDX-CATALOG_COMPOSITION,composition>>/composition_deployment_test.go
@@ -64174,7 +64175,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |test
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_362,REQ-EMG-362>>
-|Test Code Elements |flow_way_test.go:54, 77, 100, 123, 141, 159
+|Test Code Elements |flow_way_test.go:54, 77, 100, 123, 141, 159, 177
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-CATALOG_FU_MODEL_LOADER,FU-MODEL-LOADER>>, <<REF_IDX-CATALOG_FU_VALIDATION_ENGINE,FU-VALIDATION-ENGINE>>
 |Result Summary |not-run:1
 |Evidence |internal/<<REF_IDX-ENGMODEL_TERM_MODEL,model>>/flow_way_test.go
@@ -71031,13 +71032,13 @@ kind=integration_call; ref=FU-VALIDATION-ENGINE; action=CatalogUsage lists every
 [discrete]
 ==== FLOW-GO-READ-MODEL::read-unit-placements
 
-kind=integration_call; ref=FU-MODEL-LOADER; action=UnitPlacements composes a bundle with dependencies and returns, for a deployment variant, the hosts, continuum tiers and source of the placement of each functional unit, the units of the dependencies included; a composition that does not resolve or a variant the deployment does not have is an error.; dataIn=; dataOut=; async=false
+kind=integration_call; ref=FU-MODEL-LOADER; action=UnitPlacements composes a bundle with dependencies read-only, checking the lock without writing it, and returns, for a deployment variant, the hosts, continuum tiers and source of the placement of each functional unit, the units of the dependencies included; a composition that does not resolve or has an error finding other than one of the lock, or a variant the deployment does not have, is an error.; dataIn=; dataOut=; async=false
 
 [cols="1,4",options="header"]
 |===
 |Key |Value
 |Kind |Flow Step
-|Name |UnitPlacements composes a bundle with dependencies and returns, for a deployment variant, the hosts, continuum tiers and source of the placement of each functional unit, the units of the dependencies included; a composition that does not resolve or a variant the deployment does not have is an error.
+|Name |UnitPlacements composes a bundle with dependencies read-only, checking the lock without writing it, and returns, for a deployment variant, the hosts, continuum tiers and source of the placement of each functional unit, the units of the dependencies included; a composition that does not resolve or has an error finding other than one of the lock, or a variant the deployment does not have, is an error.
 |Mentioned In |n/a
 |===
 [[REF_IDX-FLOW-STEP_FLOW_GO_READ_MODEL__REPORT_READ_ERROR]]
@@ -81414,7 +81415,7 @@ An authored trigger signal that drives transitions, flow progress, or asynchrono
 |Key |Value
 |Kind |Engineering Model Term
 |Name |event
-|Mentioned In |<<SEC_VIEW_VIEW-SECURITY,Security View>>, <<SEC_VIEW_VIEW-STATE-LIFECYCLE,State Lifecycle View>>, <<REF_REQ_REQ_EMG_070,REQ-EMG-070>>, <<REF_REQ_REQ_EMG_071,REQ-EMG-071>>, <<REF_REQ_REQ_EMG_072,REQ-EMG-072>>, <<REF_REQ_REQ_EMG_123,REQ-EMG-123>>, <<REF_REQ_REQ_EMG_135,REQ-EMG-135>>, <<REF_REQ_REQ_EMG_138,REQ-EMG-138>>, <<REF_REQ_REQ_EMG_177,REQ-EMG-177>>, <<REF_REQ_REQ_EMG_178,REQ-EMG-178>>, <<REF_REQ_REQ_EMG_264,REQ-EMG-264>>, <<REF_REQ_REQ_EMG_271,REQ-EMG-271>>, <<REF_REQ_REQ_EMG_275,REQ-EMG-275>>, <<REF_REQ_REQ_EMG_276,REQ-EMG-276>>, <<REF_REQ_REQ_EMG_286,REQ-EMG-286>>, <<REF_REQ_REQ_EMG_287,REQ-EMG-287>>, <<REF_REQ_REQ_EMG_289,REQ-EMG-289>>
+|Mentioned In |<<SEC_VIEW_VIEW-SECURITY,Security View>>, <<SEC_VIEW_VIEW-STATE-LIFECYCLE,State Lifecycle View>>, <<REF_REQ_REQ_EMG_070,REQ-EMG-070>>, <<REF_REQ_REQ_EMG_071,REQ-EMG-071>>, <<REF_REQ_REQ_EMG_072,REQ-EMG-072>>, <<REF_REQ_REQ_EMG_123,REQ-EMG-123>>, <<REF_REQ_REQ_EMG_135,REQ-EMG-135>>, <<REF_REQ_REQ_EMG_138,REQ-EMG-138>>, <<REF_REQ_REQ_EMG_177,REQ-EMG-177>>, <<REF_REQ_REQ_EMG_178,REQ-EMG-178>>, <<REF_REQ_REQ_EMG_264,REQ-EMG-264>>, <<REF_REQ_REQ_EMG_271,REQ-EMG-271>>, <<REF_REQ_REQ_EMG_275,REQ-EMG-275>>, <<REF_REQ_REQ_EMG_276,REQ-EMG-276>>, <<REF_REQ_REQ_EMG_286,REQ-EMG-286>>, <<REF_REQ_REQ_EMG_287,REQ-EMG-287>>, <<REF_REQ_REQ_EMG_289,REQ-EMG-289>>, <<REF_REQ_REQ_EMG_366,REQ-EMG-366>>
 |===
 [[REF_IDX-ENGMODEL_TERM_EVIDENCE]]
 [discrete]
@@ -81622,7 +81623,7 @@ The authored architecture model root that composes functional structure, relatio
 |Key |Value
 |Kind |Engineering Model Term
 |Name |model
-|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-SECURITY,Security View>>, <<REF_REQ_REQ_EMG_004,REQ-EMG-004>>, <<REF_REQ_REQ_EMG_014,REQ-EMG-014>>, <<REF_REQ_REQ_EMG_015,REQ-EMG-015>>, <<REF_REQ_REQ_EMG_020,REQ-EMG-020>>, <<REF_REQ_REQ_EMG_022,REQ-EMG-022>>, <<REF_REQ_REQ_EMG_027,REQ-EMG-027>>, <<REF_REQ_REQ_EMG_028,REQ-EMG-028>>, <<REF_REQ_REQ_EMG_030,REQ-EMG-030>>, <<REF_REQ_REQ_EMG_035,REQ-EMG-035>>, <<REF_REQ_REQ_EMG_039,REQ-EMG-039>>, <<REF_REQ_REQ_EMG_044,REQ-EMG-044>>, <<REF_REQ_REQ_EMG_046,REQ-EMG-046>>, <<REF_REQ_REQ_EMG_049,REQ-EMG-049>>, <<REF_REQ_REQ_EMG_051,REQ-EMG-051>>, <<REF_REQ_REQ_EMG_053,REQ-EMG-053>>, <<REF_REQ_REQ_EMG_058,REQ-EMG-058>>, <<REF_REQ_REQ_EMG_059,REQ-EMG-059>>, <<REF_REQ_REQ_EMG_062,REQ-EMG-062>>, <<REF_REQ_REQ_EMG_063,REQ-EMG-063>>, <<REF_REQ_REQ_EMG_066,REQ-EMG-066>>, <<REF_REQ_REQ_EMG_069,REQ-EMG-069>>, <<REF_REQ_REQ_EMG_073,REQ-EMG-073>>, <<REF_REQ_REQ_EMG_081,REQ-EMG-081>>, <<REF_REQ_REQ_EMG_082,REQ-EMG-082>>, <<REF_REQ_REQ_EMG_083,REQ-EMG-083>>, <<REF_REQ_REQ_EMG_085,REQ-EMG-085>>, <<REF_REQ_REQ_EMG_087,REQ-EMG-087>>, <<REF_REQ_REQ_EMG_089,REQ-EMG-089>>, <<REF_REQ_REQ_EMG_090,REQ-EMG-090>>, <<REF_REQ_REQ_EMG_093,REQ-EMG-093>>, <<REF_REQ_REQ_EMG_094,REQ-EMG-094>>, <<REF_REQ_REQ_EMG_097,REQ-EMG-097>>, <<REF_REQ_REQ_EMG_098,REQ-EMG-098>>, <<REF_REQ_REQ_EMG_100,REQ-EMG-100>>, <<REF_REQ_REQ_EMG_101,REQ-EMG-101>>, <<REF_REQ_REQ_EMG_104,REQ-EMG-104>>, <<REF_REQ_REQ_EMG_106,REQ-EMG-106>>, <<REF_REQ_REQ_EMG_107,REQ-EMG-107>>, <<REF_REQ_REQ_EMG_111,REQ-EMG-111>>, <<REF_REQ_REQ_EMG_113,REQ-EMG-113>>, <<REF_REQ_REQ_EMG_114,REQ-EMG-114>>, <<REF_REQ_REQ_EMG_115,REQ-EMG-115>>, <<REF_REQ_REQ_EMG_117,REQ-EMG-117>>, <<REF_REQ_REQ_EMG_118,REQ-EMG-118>>, <<REF_REQ_REQ_EMG_119,REQ-EMG-119>>, <<REF_REQ_REQ_EMG_120,REQ-EMG-120>>, <<REF_REQ_REQ_EMG_122,REQ-EMG-122>>, <<REF_REQ_REQ_EMG_123,REQ-EMG-123>>, <<REF_REQ_REQ_EMG_124,REQ-EMG-124>>, <<REF_REQ_REQ_EMG_125,REQ-EMG-125>>, <<REF_REQ_REQ_EMG_126,REQ-EMG-126>>, <<REF_REQ_REQ_EMG_127,REQ-EMG-127>>, <<REF_REQ_REQ_EMG_130,REQ-EMG-130>>, <<REF_REQ_REQ_EMG_132,REQ-EMG-132>>, <<REF_REQ_REQ_EMG_134,REQ-EMG-134>>, <<REF_REQ_REQ_EMG_137,REQ-EMG-137>>, <<REF_REQ_REQ_EMG_139,REQ-EMG-139>>, <<REF_REQ_REQ_EMG_140,REQ-EMG-140>>, <<REF_REQ_REQ_EMG_141,REQ-EMG-141>>, <<REF_REQ_REQ_EMG_142,REQ-EMG-142>>, <<REF_REQ_REQ_EMG_146,REQ-EMG-146>>, <<REF_REQ_REQ_EMG_148,REQ-EMG-148>>, <<REF_REQ_REQ_EMG_152,REQ-EMG-152>>, <<REF_REQ_REQ_EMG_153,REQ-EMG-153>>, <<REF_REQ_REQ_EMG_154,REQ-EMG-154>>, <<REF_REQ_REQ_EMG_158,REQ-EMG-158>>, <<REF_REQ_REQ_EMG_160,REQ-EMG-160>>, <<REF_REQ_REQ_EMG_162,REQ-EMG-162>>, <<REF_REQ_REQ_EMG_164,REQ-EMG-164>>, <<REF_REQ_REQ_EMG_165,REQ-EMG-165>>, <<REF_REQ_REQ_EMG_166,REQ-EMG-166>>, <<REF_REQ_REQ_EMG_167,REQ-EMG-167>>, <<REF_REQ_REQ_EMG_171,REQ-EMG-171>>, <<REF_REQ_REQ_EMG_172,REQ-EMG-172>>, <<REF_REQ_REQ_EMG_174,REQ-EMG-174>>, <<REF_REQ_REQ_EMG_175,REQ-EMG-175>>, <<REF_REQ_REQ_EMG_176,REQ-EMG-176>>, <<REF_REQ_REQ_EMG_178,REQ-EMG-178>>, <<REF_REQ_REQ_EMG_180,REQ-EMG-180>>, <<REF_REQ_REQ_EMG_182,REQ-EMG-182>>, <<REF_REQ_REQ_EMG_184,REQ-EMG-184>>, <<REF_REQ_REQ_EMG_186,REQ-EMG-186>>, <<REF_REQ_REQ_EMG_187,REQ-EMG-187>>, <<REF_REQ_REQ_EMG_188,REQ-EMG-188>>, <<REF_REQ_REQ_EMG_189,REQ-EMG-189>>, <<REF_REQ_REQ_EMG_190,REQ-EMG-190>>, <<REF_REQ_REQ_EMG_192,REQ-EMG-192>>, <<REF_REQ_REQ_EMG_194,REQ-EMG-194>>, <<REF_REQ_REQ_EMG_195,REQ-EMG-195>>, <<REF_REQ_REQ_EMG_197,REQ-EMG-197>>, <<REF_REQ_REQ_EMG_198,REQ-EMG-198>>, <<REF_REQ_REQ_EMG_199,REQ-EMG-199>>, <<REF_REQ_REQ_EMG_202,REQ-EMG-202>>, <<REF_REQ_REQ_EMG_206,REQ-EMG-206>>, <<REF_REQ_REQ_EMG_208,REQ-EMG-208>>, <<REF_REQ_REQ_EMG_211,REQ-EMG-211>>, <<REF_REQ_REQ_EMG_212,REQ-EMG-212>>, <<REF_REQ_REQ_EMG_213,REQ-EMG-213>>, <<REF_REQ_REQ_EMG_214,REQ-EMG-214>>, <<REF_REQ_REQ_EMG_215,REQ-EMG-215>>, <<REF_REQ_REQ_EMG_216,REQ-EMG-216>>, <<REF_REQ_REQ_EMG_217,REQ-EMG-217>>, <<REF_REQ_REQ_EMG_218,REQ-EMG-218>>, <<REF_REQ_REQ_EMG_225,REQ-EMG-225>>, <<REF_REQ_REQ_EMG_230,REQ-EMG-230>>, <<REF_REQ_REQ_EMG_231,REQ-EMG-231>>, <<REF_REQ_REQ_EMG_232,REQ-EMG-232>>, <<REF_REQ_REQ_EMG_233,REQ-EMG-233>>, <<REF_REQ_REQ_EMG_235,REQ-EMG-235>>, <<REF_REQ_REQ_EMG_237,REQ-EMG-237>>, <<REF_REQ_REQ_EMG_238,REQ-EMG-238>>, <<REF_REQ_REQ_EMG_239,REQ-EMG-239>>, <<REF_REQ_REQ_EMG_240,REQ-EMG-240>>, <<REF_REQ_REQ_EMG_242,REQ-EMG-242>>, <<REF_REQ_REQ_EMG_244,REQ-EMG-244>>, <<REF_REQ_REQ_EMG_245,REQ-EMG-245>>, <<REF_REQ_REQ_EMG_260,REQ-EMG-260>>, <<REF_REQ_REQ_EMG_261,REQ-EMG-261>>, <<REF_REQ_REQ_EMG_262,REQ-EMG-262>>, <<REF_REQ_REQ_EMG_264,REQ-EMG-264>>, <<REF_REQ_REQ_EMG_270,REQ-EMG-270>>, <<REF_REQ_REQ_EMG_274,REQ-EMG-274>>, <<REF_REQ_REQ_EMG_275,REQ-EMG-275>>, <<REF_REQ_REQ_EMG_277,REQ-EMG-277>>, <<REF_REQ_REQ_EMG_278,REQ-EMG-278>>, <<REF_REQ_REQ_EMG_279,REQ-EMG-279>>, <<REF_REQ_REQ_EMG_286,REQ-EMG-286>>, <<REF_REQ_REQ_EMG_291,REQ-EMG-291>>, <<REF_REQ_REQ_EMG_292,REQ-EMG-292>>, <<REF_REQ_REQ_EMG_293,REQ-EMG-293>>, <<REF_REQ_REQ_EMG_294,REQ-EMG-294>>, <<REF_REQ_REQ_EMG_296,REQ-EMG-296>>, <<REF_REQ_REQ_EMG_297,REQ-EMG-297>>, <<REF_REQ_REQ_EMG_299,REQ-EMG-299>>, <<REF_REQ_REQ_EMG_300,REQ-EMG-300>>, <<REF_REQ_REQ_EMG_301,REQ-EMG-301>>, <<REF_REQ_REQ_EMG_302,REQ-EMG-302>>, <<REF_REQ_REQ_EMG_303,REQ-EMG-303>>, <<REF_REQ_REQ_EMG_310,REQ-EMG-310>>, <<REF_REQ_REQ_EMG_311,REQ-EMG-311>>, <<REF_REQ_REQ_EMG_312,REQ-EMG-312>>, <<REF_REQ_REQ_EMG_314,REQ-EMG-314>>, <<REF_REQ_REQ_EMG_317,REQ-EMG-317>>, <<REF_REQ_REQ_EMG_322,REQ-EMG-322>>, <<REF_REQ_REQ_EMG_326,REQ-EMG-326>>, <<REF_REQ_REQ_EMG_328,REQ-EMG-328>>, <<REF_REQ_REQ_EMG_330,REQ-EMG-330>>, <<REF_REQ_REQ_EMG_334,REQ-EMG-334>>, <<REF_REQ_REQ_EMG_337,REQ-EMG-337>>, <<REF_REQ_REQ_EMG_340,REQ-EMG-340>>, <<REF_REQ_REQ_EMG_342,REQ-EMG-342>>, <<REF_REQ_REQ_EMG_344,REQ-EMG-344>>, <<REF_REQ_REQ_EMG_345,REQ-EMG-345>>, <<REF_REQ_REQ_EMG_347,REQ-EMG-347>>, <<REF_REQ_REQ_EMG_350,REQ-EMG-350>>, <<REF_REQ_REQ_EMG_352,REQ-EMG-352>>, <<REF_REQ_REQ_EMG_354,REQ-EMG-354>>, <<REF_REQ_REQ_EMG_358,REQ-EMG-358>>, <<REF_REQ_REQ_EMG_361,REQ-EMG-361>>, <<REF_REQ_REQ_EMG_362,REQ-EMG-362>>, <<REF_REQ_REQ_EMG_363,REQ-EMG-363>>, <<REF_REQ_REQ_EMG_364,REQ-EMG-364>>, <<REF_REQ_REQ_EMG_366,REQ-EMG-366>>, <<REF_VERIFY_VER_INF_TEST_AVIATION_TEST_ED811A,Aviation Test>>, <<REF_VERIFY_VER_INF_TEST_BEHAVIOR_LINKS_LOAD_TEST_5252D7,Behavior Links Load Test>>, <<REF_VERIFY_VER_INF_TEST_CODE_COVERAGE_TEST_C1AF3A,Code Coverage Test>>, <<REF_VERIFY_VER_INF_TEST_DEPLOYMENT_TEST_C45D14,Deployment Test>>, <<REF_VERIFY_VER_INF_TEST_DOCUMENTS_TEST_C6D7D7,Documents Test>>, <<REF_VERIFY_VER_INF_TEST_ELECTRONICS_DESIGNATOR_TEST_2E0203,Electronics Designator Test>>, <<REF_VERIFY_VER_INF_TEST_ENTERPRISE_FIELDS_TEST_272D13,Enterprise Fields Test>>, <<REF_VERIFY_VER_INF_TEST_ENTERPRISE_TEST_8FB27C,Enterprise Test>>, <<REF_VERIFY_VER_INF_TEST_ENTITIES_TEST_A339C3,Entities Test>>, <<REF_VERIFY_VER_INF_TEST_ENTITY_DIFF_TEST_72BDA0,Entity Diff Test>>, <<REF_VERIFY_VER_INF_TEST_EXTENSIONS_TEST_3F2340,Extensions Test>>, <<REF_VERIFY_VER_INF_TEST_FLOW_WAY_TEST_D241CE,Flow Way Test>>, <<REF_VERIFY_VER_INF_TEST_HEALTH_BASELINE_TEST_6C7156,Health Baseline Test>>, <<REF_VERIFY_VER_INF_TEST_HEALTH_TEST_73229A,Health Test>>, <<REF_VERIFY_VER_INF_TEST_LEGACY_STATE_TEST_DD6946,Legacy State Test>>, <<REF_VERIFY_VER_INF_TEST_LOAD_TEST_E1FF39,Load Test>>, <<REF_VERIFY_VER_INF_TEST_MACHINE_EXPR_TEST_369B14,Machine Expr Test>>, <<REF_VERIFY_VER_INF_TEST_MACHINE_TEST_A54F9F,Machine Test>>, <<REF_VERIFY_VER_INF_TEST_METAMODEL_INSTANCE_TEST_B31CD0,Metamodel Instance Test>>, <<REF_VERIFY_VER_INF_TEST_PROCESS_TEST_915C88,Process Test>>, <<REF_VERIFY_VER_INF_TEST_PROJECTION_TEST_56667B,Projection Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TEST_EB8F67,Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_REQUIREMENT_KIND_TEST_9F126F,Requirement Kind Test>>, <<REF_VERIFY_VER_INF_TEST_SCHEMA_ERRORS_TEST_1B1508,Schema Errors Test>>, <<REF_VERIFY_VER_INF_TEST_SCHEMA_TEST_21FC79,Schema Test>>, <<REF_VERIFY_VER_INF_TEST_SCHEMA_VERSION_REQUIRED_TEST_AC7296,Schema Version Required Test>>, <<REF_VERIFY_VER_INF_TEST_SEMANTIC_TEST_3E2CC0,Semantic Test>>, <<REF_VERIFY_VER_INF_TEST_STRATEGY_TEST_F245E8,Strategy Test>>, <<REF_VERIFY_VER_INF_TEST_WORKSPACE_TEST_F6AA18,Workspace Test>>
+|Mentioned In |<<SEC_VIEW_VIEW-ARCHITECTURE-INTENT,Architecture Intent View>>, <<SEC_VIEW_VIEW-SECURITY,Security View>>, <<REF_REQ_REQ_EMG_004,REQ-EMG-004>>, <<REF_REQ_REQ_EMG_014,REQ-EMG-014>>, <<REF_REQ_REQ_EMG_015,REQ-EMG-015>>, <<REF_REQ_REQ_EMG_020,REQ-EMG-020>>, <<REF_REQ_REQ_EMG_022,REQ-EMG-022>>, <<REF_REQ_REQ_EMG_027,REQ-EMG-027>>, <<REF_REQ_REQ_EMG_028,REQ-EMG-028>>, <<REF_REQ_REQ_EMG_030,REQ-EMG-030>>, <<REF_REQ_REQ_EMG_035,REQ-EMG-035>>, <<REF_REQ_REQ_EMG_039,REQ-EMG-039>>, <<REF_REQ_REQ_EMG_044,REQ-EMG-044>>, <<REF_REQ_REQ_EMG_046,REQ-EMG-046>>, <<REF_REQ_REQ_EMG_049,REQ-EMG-049>>, <<REF_REQ_REQ_EMG_051,REQ-EMG-051>>, <<REF_REQ_REQ_EMG_053,REQ-EMG-053>>, <<REF_REQ_REQ_EMG_058,REQ-EMG-058>>, <<REF_REQ_REQ_EMG_059,REQ-EMG-059>>, <<REF_REQ_REQ_EMG_062,REQ-EMG-062>>, <<REF_REQ_REQ_EMG_063,REQ-EMG-063>>, <<REF_REQ_REQ_EMG_066,REQ-EMG-066>>, <<REF_REQ_REQ_EMG_069,REQ-EMG-069>>, <<REF_REQ_REQ_EMG_073,REQ-EMG-073>>, <<REF_REQ_REQ_EMG_081,REQ-EMG-081>>, <<REF_REQ_REQ_EMG_082,REQ-EMG-082>>, <<REF_REQ_REQ_EMG_083,REQ-EMG-083>>, <<REF_REQ_REQ_EMG_085,REQ-EMG-085>>, <<REF_REQ_REQ_EMG_087,REQ-EMG-087>>, <<REF_REQ_REQ_EMG_089,REQ-EMG-089>>, <<REF_REQ_REQ_EMG_090,REQ-EMG-090>>, <<REF_REQ_REQ_EMG_093,REQ-EMG-093>>, <<REF_REQ_REQ_EMG_094,REQ-EMG-094>>, <<REF_REQ_REQ_EMG_097,REQ-EMG-097>>, <<REF_REQ_REQ_EMG_098,REQ-EMG-098>>, <<REF_REQ_REQ_EMG_100,REQ-EMG-100>>, <<REF_REQ_REQ_EMG_101,REQ-EMG-101>>, <<REF_REQ_REQ_EMG_104,REQ-EMG-104>>, <<REF_REQ_REQ_EMG_106,REQ-EMG-106>>, <<REF_REQ_REQ_EMG_107,REQ-EMG-107>>, <<REF_REQ_REQ_EMG_111,REQ-EMG-111>>, <<REF_REQ_REQ_EMG_113,REQ-EMG-113>>, <<REF_REQ_REQ_EMG_114,REQ-EMG-114>>, <<REF_REQ_REQ_EMG_115,REQ-EMG-115>>, <<REF_REQ_REQ_EMG_117,REQ-EMG-117>>, <<REF_REQ_REQ_EMG_118,REQ-EMG-118>>, <<REF_REQ_REQ_EMG_119,REQ-EMG-119>>, <<REF_REQ_REQ_EMG_120,REQ-EMG-120>>, <<REF_REQ_REQ_EMG_122,REQ-EMG-122>>, <<REF_REQ_REQ_EMG_123,REQ-EMG-123>>, <<REF_REQ_REQ_EMG_124,REQ-EMG-124>>, <<REF_REQ_REQ_EMG_125,REQ-EMG-125>>, <<REF_REQ_REQ_EMG_126,REQ-EMG-126>>, <<REF_REQ_REQ_EMG_127,REQ-EMG-127>>, <<REF_REQ_REQ_EMG_130,REQ-EMG-130>>, <<REF_REQ_REQ_EMG_132,REQ-EMG-132>>, <<REF_REQ_REQ_EMG_134,REQ-EMG-134>>, <<REF_REQ_REQ_EMG_137,REQ-EMG-137>>, <<REF_REQ_REQ_EMG_139,REQ-EMG-139>>, <<REF_REQ_REQ_EMG_140,REQ-EMG-140>>, <<REF_REQ_REQ_EMG_141,REQ-EMG-141>>, <<REF_REQ_REQ_EMG_142,REQ-EMG-142>>, <<REF_REQ_REQ_EMG_146,REQ-EMG-146>>, <<REF_REQ_REQ_EMG_148,REQ-EMG-148>>, <<REF_REQ_REQ_EMG_152,REQ-EMG-152>>, <<REF_REQ_REQ_EMG_153,REQ-EMG-153>>, <<REF_REQ_REQ_EMG_154,REQ-EMG-154>>, <<REF_REQ_REQ_EMG_158,REQ-EMG-158>>, <<REF_REQ_REQ_EMG_160,REQ-EMG-160>>, <<REF_REQ_REQ_EMG_162,REQ-EMG-162>>, <<REF_REQ_REQ_EMG_164,REQ-EMG-164>>, <<REF_REQ_REQ_EMG_165,REQ-EMG-165>>, <<REF_REQ_REQ_EMG_166,REQ-EMG-166>>, <<REF_REQ_REQ_EMG_167,REQ-EMG-167>>, <<REF_REQ_REQ_EMG_171,REQ-EMG-171>>, <<REF_REQ_REQ_EMG_172,REQ-EMG-172>>, <<REF_REQ_REQ_EMG_174,REQ-EMG-174>>, <<REF_REQ_REQ_EMG_175,REQ-EMG-175>>, <<REF_REQ_REQ_EMG_176,REQ-EMG-176>>, <<REF_REQ_REQ_EMG_178,REQ-EMG-178>>, <<REF_REQ_REQ_EMG_180,REQ-EMG-180>>, <<REF_REQ_REQ_EMG_182,REQ-EMG-182>>, <<REF_REQ_REQ_EMG_184,REQ-EMG-184>>, <<REF_REQ_REQ_EMG_186,REQ-EMG-186>>, <<REF_REQ_REQ_EMG_187,REQ-EMG-187>>, <<REF_REQ_REQ_EMG_188,REQ-EMG-188>>, <<REF_REQ_REQ_EMG_189,REQ-EMG-189>>, <<REF_REQ_REQ_EMG_190,REQ-EMG-190>>, <<REF_REQ_REQ_EMG_192,REQ-EMG-192>>, <<REF_REQ_REQ_EMG_194,REQ-EMG-194>>, <<REF_REQ_REQ_EMG_195,REQ-EMG-195>>, <<REF_REQ_REQ_EMG_197,REQ-EMG-197>>, <<REF_REQ_REQ_EMG_198,REQ-EMG-198>>, <<REF_REQ_REQ_EMG_199,REQ-EMG-199>>, <<REF_REQ_REQ_EMG_202,REQ-EMG-202>>, <<REF_REQ_REQ_EMG_206,REQ-EMG-206>>, <<REF_REQ_REQ_EMG_208,REQ-EMG-208>>, <<REF_REQ_REQ_EMG_211,REQ-EMG-211>>, <<REF_REQ_REQ_EMG_212,REQ-EMG-212>>, <<REF_REQ_REQ_EMG_213,REQ-EMG-213>>, <<REF_REQ_REQ_EMG_214,REQ-EMG-214>>, <<REF_REQ_REQ_EMG_215,REQ-EMG-215>>, <<REF_REQ_REQ_EMG_216,REQ-EMG-216>>, <<REF_REQ_REQ_EMG_217,REQ-EMG-217>>, <<REF_REQ_REQ_EMG_218,REQ-EMG-218>>, <<REF_REQ_REQ_EMG_225,REQ-EMG-225>>, <<REF_REQ_REQ_EMG_230,REQ-EMG-230>>, <<REF_REQ_REQ_EMG_231,REQ-EMG-231>>, <<REF_REQ_REQ_EMG_232,REQ-EMG-232>>, <<REF_REQ_REQ_EMG_233,REQ-EMG-233>>, <<REF_REQ_REQ_EMG_235,REQ-EMG-235>>, <<REF_REQ_REQ_EMG_237,REQ-EMG-237>>, <<REF_REQ_REQ_EMG_238,REQ-EMG-238>>, <<REF_REQ_REQ_EMG_239,REQ-EMG-239>>, <<REF_REQ_REQ_EMG_240,REQ-EMG-240>>, <<REF_REQ_REQ_EMG_242,REQ-EMG-242>>, <<REF_REQ_REQ_EMG_244,REQ-EMG-244>>, <<REF_REQ_REQ_EMG_245,REQ-EMG-245>>, <<REF_REQ_REQ_EMG_260,REQ-EMG-260>>, <<REF_REQ_REQ_EMG_261,REQ-EMG-261>>, <<REF_REQ_REQ_EMG_262,REQ-EMG-262>>, <<REF_REQ_REQ_EMG_264,REQ-EMG-264>>, <<REF_REQ_REQ_EMG_270,REQ-EMG-270>>, <<REF_REQ_REQ_EMG_274,REQ-EMG-274>>, <<REF_REQ_REQ_EMG_275,REQ-EMG-275>>, <<REF_REQ_REQ_EMG_277,REQ-EMG-277>>, <<REF_REQ_REQ_EMG_278,REQ-EMG-278>>, <<REF_REQ_REQ_EMG_279,REQ-EMG-279>>, <<REF_REQ_REQ_EMG_286,REQ-EMG-286>>, <<REF_REQ_REQ_EMG_291,REQ-EMG-291>>, <<REF_REQ_REQ_EMG_292,REQ-EMG-292>>, <<REF_REQ_REQ_EMG_293,REQ-EMG-293>>, <<REF_REQ_REQ_EMG_294,REQ-EMG-294>>, <<REF_REQ_REQ_EMG_296,REQ-EMG-296>>, <<REF_REQ_REQ_EMG_297,REQ-EMG-297>>, <<REF_REQ_REQ_EMG_299,REQ-EMG-299>>, <<REF_REQ_REQ_EMG_300,REQ-EMG-300>>, <<REF_REQ_REQ_EMG_301,REQ-EMG-301>>, <<REF_REQ_REQ_EMG_302,REQ-EMG-302>>, <<REF_REQ_REQ_EMG_303,REQ-EMG-303>>, <<REF_REQ_REQ_EMG_310,REQ-EMG-310>>, <<REF_REQ_REQ_EMG_311,REQ-EMG-311>>, <<REF_REQ_REQ_EMG_312,REQ-EMG-312>>, <<REF_REQ_REQ_EMG_314,REQ-EMG-314>>, <<REF_REQ_REQ_EMG_317,REQ-EMG-317>>, <<REF_REQ_REQ_EMG_322,REQ-EMG-322>>, <<REF_REQ_REQ_EMG_326,REQ-EMG-326>>, <<REF_REQ_REQ_EMG_328,REQ-EMG-328>>, <<REF_REQ_REQ_EMG_330,REQ-EMG-330>>, <<REF_REQ_REQ_EMG_334,REQ-EMG-334>>, <<REF_REQ_REQ_EMG_337,REQ-EMG-337>>, <<REF_REQ_REQ_EMG_340,REQ-EMG-340>>, <<REF_REQ_REQ_EMG_342,REQ-EMG-342>>, <<REF_REQ_REQ_EMG_344,REQ-EMG-344>>, <<REF_REQ_REQ_EMG_345,REQ-EMG-345>>, <<REF_REQ_REQ_EMG_347,REQ-EMG-347>>, <<REF_REQ_REQ_EMG_350,REQ-EMG-350>>, <<REF_REQ_REQ_EMG_352,REQ-EMG-352>>, <<REF_REQ_REQ_EMG_354,REQ-EMG-354>>, <<REF_REQ_REQ_EMG_358,REQ-EMG-358>>, <<REF_REQ_REQ_EMG_361,REQ-EMG-361>>, <<REF_REQ_REQ_EMG_362,REQ-EMG-362>>, <<REF_REQ_REQ_EMG_363,REQ-EMG-363>>, <<REF_REQ_REQ_EMG_364,REQ-EMG-364>>, <<REF_REQ_REQ_EMG_365,REQ-EMG-365>>, <<REF_REQ_REQ_EMG_366,REQ-EMG-366>>, <<REF_VERIFY_VER_INF_TEST_AVIATION_TEST_ED811A,Aviation Test>>, <<REF_VERIFY_VER_INF_TEST_BEHAVIOR_LINKS_LOAD_TEST_5252D7,Behavior Links Load Test>>, <<REF_VERIFY_VER_INF_TEST_CODE_COVERAGE_TEST_C1AF3A,Code Coverage Test>>, <<REF_VERIFY_VER_INF_TEST_DEPLOYMENT_TEST_C45D14,Deployment Test>>, <<REF_VERIFY_VER_INF_TEST_DOCUMENTS_TEST_C6D7D7,Documents Test>>, <<REF_VERIFY_VER_INF_TEST_ELECTRONICS_DESIGNATOR_TEST_2E0203,Electronics Designator Test>>, <<REF_VERIFY_VER_INF_TEST_ENTERPRISE_FIELDS_TEST_272D13,Enterprise Fields Test>>, <<REF_VERIFY_VER_INF_TEST_ENTERPRISE_TEST_8FB27C,Enterprise Test>>, <<REF_VERIFY_VER_INF_TEST_ENTITIES_TEST_A339C3,Entities Test>>, <<REF_VERIFY_VER_INF_TEST_ENTITY_DIFF_TEST_72BDA0,Entity Diff Test>>, <<REF_VERIFY_VER_INF_TEST_EXTENSIONS_TEST_3F2340,Extensions Test>>, <<REF_VERIFY_VER_INF_TEST_FLOW_WAY_TEST_D241CE,Flow Way Test>>, <<REF_VERIFY_VER_INF_TEST_HEALTH_BASELINE_TEST_6C7156,Health Baseline Test>>, <<REF_VERIFY_VER_INF_TEST_HEALTH_TEST_73229A,Health Test>>, <<REF_VERIFY_VER_INF_TEST_LEGACY_STATE_TEST_DD6946,Legacy State Test>>, <<REF_VERIFY_VER_INF_TEST_LOAD_TEST_E1FF39,Load Test>>, <<REF_VERIFY_VER_INF_TEST_MACHINE_EXPR_TEST_369B14,Machine Expr Test>>, <<REF_VERIFY_VER_INF_TEST_MACHINE_TEST_A54F9F,Machine Test>>, <<REF_VERIFY_VER_INF_TEST_METAMODEL_INSTANCE_TEST_B31CD0,Metamodel Instance Test>>, <<REF_VERIFY_VER_INF_TEST_PROCESS_TEST_915C88,Process Test>>, <<REF_VERIFY_VER_INF_TEST_PROJECTION_TEST_56667B,Projection Test>>, <<REF_VERIFY_VER_INF_TEST_REQLINKS_TEST_EB8F67,Reqlinks Test>>, <<REF_VERIFY_VER_INF_TEST_REQUIREMENT_KIND_TEST_9F126F,Requirement Kind Test>>, <<REF_VERIFY_VER_INF_TEST_SCHEMA_ERRORS_TEST_1B1508,Schema Errors Test>>, <<REF_VERIFY_VER_INF_TEST_SCHEMA_TEST_21FC79,Schema Test>>, <<REF_VERIFY_VER_INF_TEST_SCHEMA_VERSION_REQUIRED_TEST_AC7296,Schema Version Required Test>>, <<REF_VERIFY_VER_INF_TEST_SEMANTIC_TEST_3E2CC0,Semantic Test>>, <<REF_VERIFY_VER_INF_TEST_STRATEGY_TEST_F245E8,Strategy Test>>, <<REF_VERIFY_VER_INF_TEST_WORKSPACE_TEST_F6AA18,Workspace Test>>
 |===
 [[REF_IDX-ENGMODEL_TERM_OPEN_OTM_DOCUMENT]]
 [discrete]

@@ -46,5 +46,11 @@
   "find": "\twhen?:      #NonEmpty & =~\"\\\\S\"\n",
   "replace": "\twhen?:      #NonEmpty\n",
   "req": "REQ-EMG-362"
+ },
+ {
+  "file": "internal/model/flow_way.go",
+  "find": "\t*w = FlowWay{}\n\tdec := json.NewDecoder",
+  "replace": "\tdec := json.NewDecoder",
+  "req": "REQ-EMG-362"
  }
 ]

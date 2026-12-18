@@ -79,16 +79,16 @@
       "expected": { "verdict": "RED", "assertion": "TestAProjectPlacesComposedUnitsPerVariant" }
     },
     {
-      "file": "model_api.go",
+      "file": "api_placement.go",
       "find": "\treturn composed.Architecture.AuthoredArchitecture.Placements(variant)",
       "replace": "\treturn composed.Architecture.AuthoredArchitecture.Placements(\"\")",
       "command": ["go", "test", "-count=1", "-p", "1", ".", "./internal/model", "./internal/composition", "./internal/integration", "-run", "Placement|DefaultVariant|PlacesComposed|UnplacedUnit|UnitPlacements|ArchitectureDocument|ComposingProject"],
       "expected": { "verdict": "RED", "assertion": "TestUnitPlacementsAndFlowWaysOfTheFacade" }
     },
     {
-      "file": "model_api.go",
-      "find": "composed, err := composition.EnrichBundleFromComposition(bundle, \"architecture\")",
-      "replace": "composed, err := composition.EnrichBundleFromComposition(bundle, \"behavior\")",
+      "file": "api_placement.go",
+      "find": "return composition.BuildCompositionProjection(result).EnrichBundle(bundle, \"architecture\"), nil",
+      "replace": "return composition.BuildCompositionProjection(result).EnrichBundle(bundle, \"behavior\"), nil",
       "command": ["go", "test", "-count=1", "-p", "1", ".", "./internal/model", "./internal/composition", "./internal/integration", "-run", "Placement|DefaultVariant|PlacesComposed|UnplacedUnit|UnitPlacements|ArchitectureDocument|ComposingProject"],
       "expected": { "verdict": "RED", "assertion": "TestUnitPlacementsOfAComposingProject" }
     },
@@ -98,6 +98,34 @@
       "replace": "\tfor _, line := range r.named[namedKey(\"\", id)] {",
       "command": ["go", "test", "-count=1", "-p", "1", ".", "./internal/model", "./internal/composition", "./internal/integration", "-run", "Placement|DefaultVariant|PlacesComposed|UnplacedUnit|UnitPlacements|ArchitectureDocument|ComposingProject"],
       "expected": { "verdict": "RED", "assertion": "TestUnitPlacementsAndFlowWaysOfTheFacade" }
+    },
+    {
+      "file": "api_placement.go",
+      "find": "\toptions := ResolutionOptions{Lock: LockModeCheck}",
+      "replace": "\toptions := ResolutionOptions{}",
+      "command": ["go", "test", "-count=1", "-p", "1", ".", "./internal/model", "./internal/composition", "./internal/integration", "-run", "Placement|DefaultVariant|PlacesComposed|UnplacedUnit|UnitPlacements|ArchitectureDocument|ComposingProject"],
+      "expected": { "verdict": "RED", "assertion": "TestUnitPlacementsWritesNoLock" }
+    },
+    {
+      "file": "api_placement.go",
+      "find": "len(blocking), findingList(blocking))",
+      "replace": "len(blocking), \"see the diagnostics\")",
+      "command": ["go", "test", "-count=1", "-p", "1", ".", "./internal/model", "./internal/composition", "./internal/integration", "-run", "Placement|DefaultVariant|PlacesComposed|UnplacedUnit|UnitPlacements|ArchitectureDocument|ComposingProject"],
+      "expected": { "verdict": "RED", "assertion": "TestUnitPlacementsOfAFailingComposition" }
+    },
+    {
+      "file": "api_placement.go",
+      "find": "if blocking := blockingFindings(result.Diagnostics); len(blocking) > 0 {",
+      "replace": "if blocking := blockingFindings(result.Diagnostics); len(blocking) > 99 {",
+      "command": ["go", "test", "-count=1", "-p", "1", ".", "./internal/model", "./internal/composition", "./internal/integration", "-run", "Placement|DefaultVariant|PlacesComposed|UnplacedUnit|UnitPlacements|ArchitectureDocument|ComposingProject"],
+      "expected": { "verdict": "RED", "assertion": "TestUnitPlacementsOfAFailingComposition" }
+    },
+    {
+      "file": "internal/composition/composition_projection.go",
+      "find": "if selected[entity.Domain] && !entity.present(present) {",
+      "replace": "if selected[entity.Domain] {",
+      "command": ["go", "test", "-count=1", "-p", "1", ".", "./internal/model", "./internal/composition", "./internal/integration", "-run", "Placement|DefaultVariant|PlacesComposed|UnplacedUnit|UnitPlacements|ArchitectureDocument|ComposingProject"],
+      "expected": { "verdict": "RED", "assertion": "TestUnitPlacementsOfAnEnrichedBundle" }
     }
   ]
 }

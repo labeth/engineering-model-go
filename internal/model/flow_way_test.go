@@ -168,3 +168,20 @@ func TestFlowWaysRefuseAnUnknownShape(t *testing.T) {
 		}
 	}
 }
+
+// A way decoded from JSON into an element that held another way keeps
+// nothing of it: decoding {"to":"b","when":"led on"} into the otherwise way
+// to a, alone or as the element of a reused list, gives the way to b with
+// the condition led on and without otherwise.
+// TRLC-LINKS: REQ-EMG-362
+func TestAReusedFlowWayDecodesAfresh(t *testing.T) {
+	want := FlowWay{To: "b", When: "led on"}
+	way := FlowWay{To: "a", Otherwise: true}
+	if err := json.Unmarshal([]byte(`{"to":"b","when":"led on"}`), &way); err != nil || way != want {
+		t.Errorf("way = %+v, %v; want %+v", way, err, want)
+	}
+	ways := FlowNext{{To: "a", Otherwise: true}}
+	if err := json.Unmarshal([]byte(`[{"to":"b","when":"led on"}]`), &ways); err != nil || !reflect.DeepEqual(ways, FlowNext{want}) {
+		t.Errorf("ways = %+v, %v; want %+v", ways, err, FlowNext{want})
+	}
+}

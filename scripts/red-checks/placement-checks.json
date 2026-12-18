@@ -79,14 +79,20 @@
  },
  {
   "file": "internal/composition/composition.go",
-  "find": "\t\"place\", \"on\",\n",
+  "find": "\t\t{\"architecture.deployment\", a.Deployment},\n",
   "replace": "",
   "req": "REQ-EMG-366"
  },
  {
   "file": "internal/composition/composition.go",
-  "find": "\t\t{\"architecture.deployment\", a.Deployment},\n",
-  "replace": "",
+  "find": "var partReferenceFields = map[string][]string{\"architecture.deployment\": deploymentReferenceFields}",
+  "replace": "var partReferenceFields = map[string][]string{}",
+  "req": "REQ-EMG-366"
+ },
+ {
+  "file": "internal/composition/composition.go",
+  "find": "if !isReferenceField(tag) && !slices.Contains(w.fields, strings.ToLower(tag)) {",
+  "replace": "if !isReferenceField(tag) && !slices.Contains(deploymentReferenceFields, strings.ToLower(tag)) {",
   "req": "REQ-EMG-366"
  }
 ]

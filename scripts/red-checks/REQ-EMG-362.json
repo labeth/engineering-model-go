@@ -56,6 +56,13 @@
       "replace": "\twhen?:      #NonEmpty\n",
       "command": ["go", "test", "-count=1", "-p", "1", "./internal/model", ".", "-run", "FlowStepWays|FlowWay|UnitPlacementsAndFlowWays"],
       "expected": { "verdict": "RED", "assertion": "TestFlowWaySchemaRefusesAnIncompleteWay" }
+    },
+    {
+      "file": "internal/model/flow_way.go",
+      "find": "\t*w = FlowWay{}\n\tdec := json.NewDecoder",
+      "replace": "\tdec := json.NewDecoder",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/model", ".", "-run", "FlowStepWays|FlowWay|UnitPlacementsAndFlowWays"],
+      "expected": { "verdict": "RED", "assertion": "TestAReusedFlowWayDecodesAfresh" }
     }
   ]
 }

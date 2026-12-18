@@ -167,5 +167,5 @@ check layers.json ./internal/validate ./internal/model -run 'Deployment|Continuu
 # loaded composing project through the facade too.
 check placements.json . ./internal/model ./internal/composition ./internal/integration -run 'Placement|DefaultVariant|PlacesComposed|UnplacedUnit|UnitPlacements|ArchitectureDocument|ComposingProject'
 # REQ-EMG-366: the placement and variant checks, the alias:: entries left to the composition.
-check placement-checks.json ./internal/validate ./internal/composition ./internal/integration -run 'Deployment|UnpublishedPlacement|ComposingProject'
+check placement-checks.json ./internal/validate ./internal/composition ./internal/integration -run 'Deployment|UnpublishedPlacement|TransitionOnAnUnpublished|ComposingProject'
 exit $status
