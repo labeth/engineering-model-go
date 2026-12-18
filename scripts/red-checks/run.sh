@@ -15,7 +15,8 @@
 # extension document REQ-EMG-355 to REQ-EMG-359 (ADR-EMG-300 and ADR-EMG-302 to ADR-EMG-306), of the block
 # designators REQ-EMG-361 (ADR-EMG-333), of the conditions of the ways out of a flow step REQ-EMG-362 and
 # REQ-EMG-363 (ADR-EMG-334), of their flow view labels REQ-EMG-367 and of the stack layers, continuum tiers and
-# placements REQ-EMG-364 to REQ-EMG-366 (ADR-EMG-335).
+# placements REQ-EMG-364 to REQ-EMG-366 (ADR-EMG-335) and of the qualification document REQ-EMG-390 to REQ-EMG-400
+# (ADR-EMG-338).
 #
 # Every file here is a list of mutations of the engine's own source for red-check.mjs of engineering-flow: the
 # requirement the mutation is evidence for, the file, the text to find and the text to put in its place. A mutation is
@@ -168,4 +169,7 @@ check layers.json ./internal/validate ./internal/model -run 'Deployment|Continuu
 check placements.json . ./internal/model ./internal/composition ./internal/integration -run 'Placement|DefaultVariant|PlacesComposed|UnplacedUnit|UnitPlacements|ArchitectureDocument|ComposingProject'
 # REQ-EMG-366: the placement and variant checks, the alias:: entries left to the composition.
 check placement-checks.json ./internal/validate ./internal/composition ./internal/integration -run 'Deployment|UnpublishedPlacement|TransitionOnAnUnpublished|ComposingProject'
+# REQ-EMG-390 to REQ-EMG-400: the qualification document (ADR-EMG-338), its references, part fields, checks and matrix.
+check qualification.json ./internal/validate -run '^Test(TheQualification|Qualification|PartTemperature|TheHotEnd|AnItemIs|ARewritten|AnAccepted|ARequirementWith|ACondition|APartNotApproved|APartFrom|EvidenceAbove|EvidenceClassNeeds|APartExport|AProductExport|AResultNeeds|TheMatrixProposals|AnItemTakes|ReleaseManifestDigest|ThePartBoard)'
+check qualification-facade.json . -run 'TestQualificationMatrixOfTheFacade'
 exit $status

@@ -1,0 +1,12 @@
+{
+  "requirement": "REQ-EMG-397",
+  "checks": [
+    {
+      "file": "internal/validate/qualification_class.go",
+      "find": "\tif x.class == nil || !x.stored {\n",
+      "replace": "\tif x.class == nil {\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "^Test(TheQualification|Qualification|PartTemperature|TheHotEnd|AnItemIs|ARewritten|AnAccepted|ARequirementWith|ACondition|APartNotApproved|APartFrom|EvidenceAbove|EvidenceClassNeeds|APartExport|AProductExport|AResultNeeds|TheMatrixProposals|AnItemTakes|ReleaseManifestDigest|ThePartBoard)"],
+      "expected": { "verdict": "RED", "assertion": "TestTheQualificationExampleReportsEachCheck" }
+    }
+  ]
+}
