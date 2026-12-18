@@ -10,6 +10,13 @@
     },
     {
       "file": "internal/validate/deployment_rules.go",
+      "find": "return model.IsContinuumTier(v) || v == model.ContinuumWithUsers",
+      "replace": "return v == model.ContinuumWithUsers",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/model", "-run", "Deployment|ContinuumTiers|StackLayerRanks|ArchitectureDocument"],
+      "expected": { "verdict": "RED", "assertion": "TestDeploymentOfValidLayersAndPlacementsIsClean" }
+    },
+    {
+      "file": "internal/validate/deployment_rules.go",
       "find": "if v == \"\" || model.StackLayerRank(v) >= 0 {",
       "replace": "if v == \"\" || model.StackLayerRank(v) >= -1 {",
       "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/model", "-run", "Deployment|ContinuumTiers|StackLayerRanks|ArchitectureDocument"],
@@ -70,13 +77,6 @@
       "replace": "\tStackLayer       string   `yaml:\"-\" json:\",omitempty\"`",
       "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/model", "-run", "Deployment|ContinuumTiers|StackLayerRanks|ArchitectureDocument"],
       "expected": { "verdict": "RED", "assertion": "TestArchitectureDocumentTakesLayersAndDeployment" }
-    },
-    {
-      "file": "internal/validate/deployment_rules.go",
-      "find": "return model.IsContinuumTier(v) || v == model.ContinuumWithUsers",
-      "replace": "return v == model.ContinuumWithUsers",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/model", "-run", "Deployment|ContinuumTiers|StackLayerRanks|ArchitectureDocument"],
-      "expected": { "verdict": "RED", "assertion": "TestDeploymentOfValidLayersAndPlacementsIsClean" }
     }
   ]
 }

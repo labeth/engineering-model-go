@@ -934,8 +934,8 @@ the project: hosts state their `continuum`, and `architecture.deployment`
 places units, or every unit of a group, on hosts, outside a variant or per
 named variant (on-prem, cloud). A composing project places the units of the
 products it composes (`alias::FG-*`) on its own hosts;
-`engmodel.UnitPlacements(bundle, variant)` gives each unit's hosts, tiers and
-where the answer comes from (ADR-EMG-335).
+`engmodel.UnitPlacements(bundle, variant)` composes the bundle and gives each
+unit's hosts, tiers and where the answer comes from (ADR-EMG-335).
 
 ```yaml
 # product: architecture.functionalUnits

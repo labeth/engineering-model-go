@@ -4247,8 +4247,8 @@ decisions:
   decision: |-
     Each next entry of a flow step is a way out: a step ID, or {to, when} where when is a short label of the condition
     under which the way is taken, or {to, otherwise: true}, the way taken when no other condition of the step holds. A
-    way has when or otherwise, never both; the CUE schema (#FlowWay) refuses a way with neither, without to or with
-    another field. The Go model keeps the order: FlowStep.Next is a FlowNext of FlowWay {To, When, Otherwise}, with
+    way has when or otherwise, never both; the CUE schema (#FlowWay) refuses a way with neither, without to, with a
+    when that is empty or only spaces, or with another field. The Go model keeps the order: FlowStep.Next is a FlowNext of FlowWay {To, When, Otherwise}, with
     Steps() for the step IDs and Condition() and Conditional() for a way; YAML and JSON write a way without a condition
     as its step ID. A flow view labels each way with its condition (otherwise for the default way). Three rules make a
     fork readable: a condition on the one way out of a step is behavior.flow_condition_single_way (a warning at every
@@ -4261,6 +4261,7 @@ decisions:
   - 'A model written before the field reports nothing new at any tier: every rule fires only on a when or otherwise, so the codes are opt-in and need no rollout (rule 4 of engineRollouts). The JSON and YAML of a flow without conditions do not change.'
   - 'Breaking for a Go consumer: FlowStep.Next is FlowNext, not []string. A consumer reads the step IDs with Next.Steps() and the condition of each way from its FlowWay; a struct literal writes engmodel.NextSteps("a", "b"). The engineering tool reads the conditions to show and toggle the forks.'
   - 'A consumer that reads the raw YAML of next as a list of strings, rather than the Go model, sees an object for a conditioned way and has to read its to.'
+  - 'The same holds for every JSON consumer: the JSON of the model bundle (DO-MODEL-BUNDLE, as the Go API and the CLIs that write it give it) and the results of the MCP tools that return flows or entities (model.entity, model.list and the others that carry a flow step) write a way without a condition as its step ID and a conditioned way as {"to", "when"} or {"to", "otherwise": true}. A consumer that parses next as a list of strings keeps working on a model without conditions and has to accept the object once a model writes one; the change is in this compatibility policy rather than a new contract version because no existing document changes.'
   - 'An engine of v0.20.1 or older rejects a next entry that is an object (#FlowStep is closed), so a project moves its engine pin before it writes conditions; the authoring contract stays engineering-model.authoring.v12, its fieldTypes give next as list<string|object> of flowWay.'
   - 'The condition is a label, not an expression: nothing evaluates it, and the Quint and SysML exports, which do not read flows, are unchanged.'
 - id: ADR-EMG-335
@@ -4304,11 +4305,13 @@ decisions:
     service provider side, up to the internet edge) and central-dc. A product never states where a unit is deployed.
     Where things are is deployment data: a deployment target and a hardware item state their continuum, a hardware item
     its stackLayer (hardware or hal), and architecture.deployment holds placements {place: units or groups, on: hosts}
-    outside a variant and in named variants {id, title, default, placements}; a group places every unit of it, and a
+    outside a variant and in named variants {id, title, description, default, placements}; a group places every unit of it, and a
     composing project names alias::FU-* and alias::FG-* of a composed publication without the product changing. For a
     unit in a variant the first of these wins: a placement of the variant naming the unit, one naming its group, then
     outside a variant a placement, deployed_to relationship or hosts list naming the unit, then a placement naming its
-    group; without one the source is the default tier of the product, else none (engmodel.UnitPlacements). A
+    group; without one the source is the default tier of the product, else none. engmodel.UnitPlacements composes a
+    bundle with dependencies before it answers, as engdoc validates it, so the units, groups and hosts a dependency
+    publishes are placed with the layer and tiers their product gives them. A
     referenced element states its continuum, or with-users for a library or SDK that runs where its users run; a
     software interface names in carriedBy the hardware interfaces, buses or network links, that carry it. Errors at
     every tier: an unknown tier or layer (model.invalid_continuum, model.invalid_stack_layer), a carriedBy entry that is
@@ -4322,6 +4325,6 @@ decisions:
   - 'A model written before the fields reports nothing new at any tier: every rule fires only on a field new in this release, so the codes are opt-in and need no rollout (rule 4 of engineRollouts).'
   - 'A product repository adds the layer and the tiers of its units once; each project that composes it places the units on its own hosts in as many variants as it needs, with one line per group and a line per unit only where a unit goes elsewhere.'
   - 'The deployed_to relationships and the hosts lists keep their meaning and count as placements outside a variant, so a model that uses them gets answers from UnitPlacements without a change.'
-  - 'A placement can only name what the composition brings in: a unit of a dependency that its publication does not list is architecture.placement_unknown, so a product publishes the groups or units a project is to place.'
+  - 'A placement can only name what the composition brings in: an alias::ID of a unit, group or host that the publication of the dependency does not list is composition.unpublished_reference (place and on are reference fields), so a product publishes the groups or units a project is to place. The deployment rules leave an alias::ID the bundle does not have to the composition, so a bundle validated without its composition (ValidateBundle, model.diagnose) reports no false placement_unknown for the units of its dependencies.'
   - 'An engine of v0.20.1 or older rejects the fields (the architecture schema is closed), so a project moves its engine pin before it writes them; the authoring contract stays engineering-model.authoring.v12 (optional fields), with the vocabularies in its enums.'
   - 'Open for later: a network link element whose ends may be deployment targets (a device to a cloud region), and placements of interfaces or data objects.'

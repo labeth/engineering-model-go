@@ -260,7 +260,9 @@ func addCodeLiterals(codes map[string]bool, path string) error {
 }
 
 // notCodeLiterals are literals of the code form that are YAML paths of the
-// process, method and electronics documents, MCP tool names or enum keys of the authoring
+// process, method and electronics documents and of the architecture
+// deployment (the composition walks it for alias::ID references,
+// ADR-EMG-335), MCP tool names or enum keys of the authoring
 // rules (requirement.kind and requirement.evidence, ADR-EMG-275), not
 // diagnostic codes.
 var notCodeLiterals = map[string]bool{
@@ -270,7 +272,8 @@ var notCodeLiterals = map[string]bool{
 	"process.flow": true, "process.step": true, "process.criteria": true, "process.clauses": true, "process.coverage": true,
 	"electronics.boards": true, "electronics.blocks": true, "electronics.ports": true, "electronics.rails": true,
 	"electronics.constraints": true, "electronics.parts": true, "electronics.verifications": true, "electronics.mates": true,
-	"electronics.simulators": true,
+	"electronics.simulators":  true,
+	"architecture.deployment": true,
 }
 
 // documentFileName matches a literal of the code form that is a model or schema

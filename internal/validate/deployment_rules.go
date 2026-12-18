@@ -11,6 +11,7 @@ package validate
 import (
 	"fmt"
 	"slices"
+	"strconv"
 	"strings"
 
 	"github.com/labeth/engineering-model-go/internal/model"
@@ -185,7 +186,7 @@ func defaultTierDiagnostics(at valueAt, u model.FunctionalUnit) []Diagnostic {
 		return nil
 	}
 	return []Diagnostic{deploymentFinding(codePlacementNotDeployable, at.path+".defaultContinuum",
-		fmt.Sprintf("%s runs by default on %s, which is not in its deployableTo (%s)", at.owner, d, strings.Join(u.DeployableTo, ", ")))}
+		fmt.Sprintf("%s runs by default on %q, which is not in its deployableTo (%s)", at.owner, d, quotedList(trimmed(u.DeployableTo))))}
 }
 
 // deployable reports whether the unit can run on the tier: it states no
@@ -194,6 +195,17 @@ func defaultTierDiagnostics(at valueAt, u model.FunctionalUnit) []Diagnostic {
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func deployable(u model.FunctionalUnit, tier string) bool {
 	return len(u.DeployableTo) == 0 || slices.Contains(trimmed(u.DeployableTo), strings.TrimSpace(tier))
+}
+
+// quotedList is the values quoted and joined with commas.
+// TRLC-LINKS: REQ-EMG-364, REQ-EMG-366
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func quotedList(values []string) string {
+	quoted := make([]string, 0, len(values))
+	for _, v := range values {
+		quoted = append(quoted, strconv.Quote(v))
+	}
+	return strings.Join(quoted, ", ")
 }
 
 // trimmed is the values trimmed.
@@ -261,7 +273,7 @@ func hardwareItemValueDiagnostics(path string, h model.HardwareItem) []Diagnosti
 	diags = append(diags, layerFinding(at.field("stackLayer"), h.StackLayer)...)
 	if model.StackLayerRank(h.StackLayer) > model.StackLayerRank(model.StackLayerHAL) {
 		diags = append(diags, deploymentFinding(codeHardwareItemAboveHAL, path+".stackLayer",
-			fmt.Sprintf("%s has the stack layer %s, above hal: a hardware item is hardware or hal", at.owner, strings.TrimSpace(h.StackLayer))))
+			fmt.Sprintf("%s has the stack layer %q, above hal: a hardware item is hardware or hal", at.owner, strings.TrimSpace(h.StackLayer))))
 	}
 	return diags
 }
@@ -430,7 +442,11 @@ func (x placementIndex) lineDiagnostics(line model.PlacementLine) []Diagnostic {
 }
 
 // placeDiagnostics reports the place entries of one placement that name no
-// unit or group, and returns the units the others cover.
+// unit or group, and returns the units the others cover. An alias::ID the
+// bundle does not have is left to the composition: the composed bundle has
+// every unit and group a dependency publishes, and composition reports one
+// no publication shows (composition.unpublished_reference), so a bundle
+// validated without its composition reports no placement_unknown for it.
 // TRLC-LINKS: REQ-EMG-366
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func (x placementIndex) placeDiagnostics(line model.PlacementLine) ([]Diagnostic, []model.FunctionalUnit) {
@@ -438,7 +454,7 @@ func (x placementIndex) placeDiagnostics(line model.PlacementLine) ([]Diagnostic
 	var units []model.FunctionalUnit
 	for j, id := range line.Placement.Place {
 		covered, ok := x.covered(strings.TrimSpace(id))
-		if !ok {
+		if !ok && local(id) {
 			diags = append(diags, deploymentFinding(codePlacementUnknown, fmt.Sprintf("%s.place[%d]", line.Path, j),
 				fmt.Sprintf("the placement names %q, which is no functional unit or functional group of the model or its composition", strings.TrimSpace(id))))
 		}
@@ -448,11 +464,16 @@ func (x placementIndex) placeDiagnostics(line model.PlacementLine) ([]Diagnostic
 }
 
 // hostDiagnostics reports, at path, a host that is no deployment target or
-// hardware item, or the units that cannot run on its tier.
+// hardware item, or the units that cannot run on its tier; an alias::ID
+// host the bundle does not have is left to the composition, as in
+// placeDiagnostics.
 // TRLC-LINKS: REQ-EMG-366
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func (x placementIndex) hostDiagnostics(at string, units []model.FunctionalUnit, host string) []Diagnostic {
 	if _, ok := x.hosts[strings.TrimSpace(host)]; !ok {
+		if !local(host) {
+			return nil
+		}
 		return []Diagnostic{deploymentFinding(codePlacementHostUnknown, at,
 			fmt.Sprintf("the placement puts units on %q, which is no deployment target or hardware item of the model or its composition", strings.TrimSpace(host)))}
 	}
@@ -479,7 +500,7 @@ func (x placementIndex) tierDiagnostics(path string, units []model.FunctionalUni
 		return nil
 	}
 	return []Diagnostic{deploymentFinding(codePlacementNotDeployable, path,
-		fmt.Sprintf("%q is on the continuum tier %s, which is not in the deployableTo of %s", strings.TrimSpace(host), tier, strings.Join(outside, ", ")))}
+		fmt.Sprintf("%q is on the continuum tier %q, which is not in the deployableTo of %s", strings.TrimSpace(host), tier, quotedList(outside)))}
 }
 
 // deploymentRuleDocs describe the deployment codes for the generated
@@ -496,9 +517,9 @@ var deploymentRuleDocs = []RuleDoc{
 	{Code: codeInvalidCarrier, Severity: "error, every tier", At: "`…interfaces[i].carriedBy[j]`",
 		Rule: "a carriedBy entry of a software interface that names no hardware interface; a bus or a network link that carries the interface is a hardware interface, a network one with a busType such as ethernet or cellular (ADR-EMG-335)"},
 	{Code: codePlacementUnknown, Severity: "error, every tier", At: "`authoredArchitecture.deployment.placements[i].place[j]`, `…variants[i].placements[j].place[k]`",
-		Rule: "a placement that names no functional unit or functional group of the model or of its composition (alias::FU-*, alias::FG-* of a composed publication) (ADR-EMG-335)"},
+		Rule: "a placement that names no functional unit or functional group of the model or of its composition (alias::FU-*, alias::FG-* of a composed publication); an alias::ID that no publication of the dependency shows is composition.unpublished_reference instead (ADR-EMG-335)"},
 	{Code: codePlacementHostUnknown, Severity: "error, every tier", At: "`authoredArchitecture.deployment.placements[i].on[j]`, `…variants[i].placements[j].on[k]`",
-		Rule: "a placement that puts units on an ID that is no deployment target or hardware item of the model or of its composition (ADR-EMG-335)"},
+		Rule: "a placement that puts units on an ID that is no deployment target or hardware item of the model or of its composition; an alias::ID that no publication of the dependency shows is composition.unpublished_reference instead (ADR-EMG-335)"},
 	{Code: codePlacementNotDeployable, Severity: "warning, every tier", At: "`…placements[i].on[j]`, `…mappings[i].to`, `…hardwareItems[i].hosts[j]`, `…functionalUnits[i].defaultContinuum`",
 		Rule: "a unit placed, by a placement, a deployed_to relationship or a hosts list, on a host whose continuum tier is not in the unit's deployableTo, or whose defaultContinuum is not; a unit without deployableTo or a host without a tier is not asked (ADR-EMG-335)"},
 	{Code: codeVariantDuplicate, Severity: "error, every tier", At: "`authoredArchitecture.deployment.variants[i].id`",

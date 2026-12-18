@@ -1559,7 +1559,7 @@ type referencePart struct {
 // document once. The aggregate architecture also carries behavior,
 // assurance, compliance and views content; walking it whole would report one
 // reference under two field paths.
-// TRLC-LINKS: REQ-EMG-049, REQ-EMG-051, REQ-EMG-065
+// TRLC-LINKS: REQ-EMG-049, REQ-EMG-051, REQ-EMG-065, REQ-EMG-366
 func referenceRoots(bundle model.Bundle) []referencePart {
 	a := bundle.Architecture.AuthoredArchitecture
 	return []referencePart{
@@ -1572,6 +1572,7 @@ func referenceRoots(bundle model.Bundle) []referencePart {
 		{"architecture.deploymentTargets", a.DeploymentTargets},
 		{"architecture.hardwareItems", a.HardwareItems},
 		{"architecture.hardwareInterfaces", a.HardwareInterfaces},
+		{"architecture.deployment", a.Deployment},
 		{"architecture.contract", bundle.Architecture.Contract},
 		{"architecture.composition", bundle.Architecture.Composition},
 		{"architecture.semantics", bundle.Architecture.Semantics},
@@ -1695,6 +1696,9 @@ var referenceFields = []string{
 	"relatedcontrols", "attackvectors", "threatscenarios", "threats",
 	"from", "to", "target", "need", "by", "requirement", "appliesto", "members", "hosts", "roots",
 	"datain", "dataout", "next", "onerror",
+	// The units or groups a placement of the deployment places and the hosts
+	// it puts them on (ADR-EMG-335).
+	"place", "on",
 }
 
 // TRLC-LINKS: REQ-EMG-049, REQ-EMG-051, REQ-EMG-065

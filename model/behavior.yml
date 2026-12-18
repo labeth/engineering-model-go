@@ -1228,13 +1228,14 @@ behavior:
     - DO-ENTITY-INDEX
     - DO-TRACE-MATRIX
     - DO-CATALOG-USAGE
-    description: 'A Go consumer loads the model of a checkout, validates the bundle, lists its entities and, when it needs them, builds the trace matrix and lists the catalog usage. A model with dependencies is composed first (FLOW-GO-COMPOSE-AND-LINK) and the consumer validates the bundle enriched with the entities the dependencies publish. The calls run in the consumer process; the library authenticates and encrypts nothing.'
+    description: 'A Go consumer loads the model of a checkout, validates the bundle, lists its entities and, when it needs them, builds the trace matrix, lists the catalog usage and reads where each functional unit runs in a deployment variant. A model with dependencies is composed first (FLOW-GO-COMPOSE-AND-LINK) and the consumer validates the bundle enriched with the entities the dependencies publish. The calls run in the consumer process; the library authenticates and encrypts nothing.'
     entry:
     - load-bundle
     exits:
     - build-entity-index
     - build-trace-matrix
     - read-catalog-usage
+    - read-unit-placements
     steps:
     - id: load-bundle
       kind: integration_call
@@ -1300,6 +1301,20 @@ behavior:
       dataRefs:
       - DO-MODEL-BUNDLE
       - DO-CATALOG-USAGE
+      next:
+      - read-unit-placements
+      onError:
+      - report-read-error
+      optional: true
+    - id: read-unit-placements
+      kind: integration_call
+      ref: FU-MODEL-LOADER
+      sourceRef: ACT-GO-CONSUMER
+      destinationRef: FU-MODEL-LOADER
+      interfaceRef: IF-GO-MODEL-LOADING
+      action: 'UnitPlacements composes a bundle with dependencies and returns, for a deployment variant, the hosts, continuum tiers and source of the placement of each functional unit, the units of the dependencies included; a composition that does not resolve or a variant the deployment does not have is an error.'
+      dataRefs:
+      - DO-MODEL-BUNDLE
       onError:
       - report-read-error
       optional: true

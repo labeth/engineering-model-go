@@ -36,27 +36,15 @@
   "req": "REQ-EMG-362"
  },
  {
-  "file": "internal/view/project.go",
-  "find": "Condition: wayCondition(way)",
-  "replace": "Condition: \"\"",
-  "req": "REQ-EMG-362"
- },
- {
-  "file": "internal/view/project.go",
-  "find": "\t\treturn \"otherwise\"",
-  "replace": "\t\treturn \"\"",
-  "req": "REQ-EMG-362"
- },
- {
-  "file": "internal/render/mermaid/render.go",
-  "find": "\treturn label + \": \" + condition",
-  "replace": "\treturn label",
-  "req": "REQ-EMG-362"
- },
- {
   "file": "model_api.go",
   "find": "\treturn model.NextSteps(ids...)",
   "replace": "\treturn model.NextSteps(ids[:0]...)",
+  "req": "REQ-EMG-362"
+ },
+ {
+  "file": "internal/model/schema/behavior.cue",
+  "find": "\twhen?:      #NonEmpty & =~\"\\\\S\"\n",
+  "replace": "\twhen?:      #NonEmpty\n",
   "req": "REQ-EMG-362"
  }
 ]

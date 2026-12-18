@@ -94,8 +94,8 @@ func TestFlowWayConditionAndConditional(t *testing.T) {
 }
 
 // The schema takes a way as {to, when} or {to, otherwise: true} and refuses
-// both conditions on one way, a way with neither, a way without to and any
-// other field.
+// both conditions on one way, a way with neither, a way without to, a when
+// that is empty or only spaces and any other field.
 // TRLC-LINKS: REQ-EMG-362
 func TestFlowWaySchemaRefusesAnIncompleteWay(t *testing.T) {
 	for name, next := range map[string]string{
@@ -105,6 +105,7 @@ func TestFlowWaySchemaRefusesAnIncompleteWay(t *testing.T) {
 		"otherwise false":    `      - {to: led-switched, otherwise: false}`,
 		"another field":      `      - {to: led-switched, when: led on, guard: x}`,
 		"empty when":         `      - {to: led-switched, when: ""}`,
+		"blank when":         `      - {to: led-switched, when: "   "}`,
 	} {
 		if _, err := decodeBehavior(t, behaviorWithNext(next)); err == nil {
 			t.Errorf("%s: the schema accepts %s", name, strings.TrimSpace(next))

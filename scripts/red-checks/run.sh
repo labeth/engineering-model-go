@@ -14,8 +14,8 @@
 # REQ-EMG-330 and of the enterprise record fields, step groups and
 # extension document REQ-EMG-355 to REQ-EMG-359 (ADR-EMG-300 and ADR-EMG-302 to ADR-EMG-306), of the block
 # designators REQ-EMG-361 (ADR-EMG-333), of the conditions of the ways out of a flow step REQ-EMG-362 and
-# REQ-EMG-363 (ADR-EMG-334) and of the stack layers, continuum tiers and placements REQ-EMG-364 to REQ-EMG-366
-# (ADR-EMG-335).
+# REQ-EMG-363 (ADR-EMG-334), of their flow view labels REQ-EMG-367 and of the stack layers, continuum tiers and
+# placements REQ-EMG-364 to REQ-EMG-366 (ADR-EMG-335).
 #
 # Every file here is a list of mutations of the engine's own source for red-check.mjs of engineering-flow: the
 # requirement the mutation is evidence for, the file, the text to find and the text to put in its place. A mutation is
@@ -155,14 +155,17 @@ check release-manifest-size.json ./internal/electronics -run 'TestTheReleaseRefu
 # board filters of designator_unused, the port rule only on a board whose blocks state designators and its tier row,
 # the schematic check of the scanned board and the board of a port without one.
 check block-designators.json ./internal/validate ./internal/electronics ./internal/model -run 'Designator|PortConnector|ConnectorDesignator|PortResolves|PortBlock'
-# REQ-EMG-362: the ways out of a flow step, their condition through the loader, the Go API and the flowchart edge.
-check flow-ways.json ./internal/model ./internal/render/mermaid . -run 'FlowStepWays|FlowWay|RenderFlowLabels|UnitPlacementsAndFlowWays'
+# REQ-EMG-362: the ways out of a flow step and their condition through the schema, the loader and the Go API.
+check flow-ways.json ./internal/model . -run 'FlowStepWays|FlowWay|UnitPlacementsAndFlowWays'
+# REQ-EMG-367: the condition of each way as the label of its edge in a flow view.
+check flow-view-labels.json ./internal/render/mermaid -run 'RenderFlowLabels'
 # REQ-EMG-363: the condition checks of a fork (single way, duplicate, partial).
 check flow-conditions.json ./internal/validate -run 'FlowCondition'
 # REQ-EMG-364: the stack layer, continuum tier and carriedBy values and the hardware layer checks.
 check layers.json ./internal/validate ./internal/model -run 'Deployment|ContinuumTiers|StackLayerRanks|ArchitectureDocument'
-# REQ-EMG-365: the placement of each unit per variant with its source, a composed product's units included.
-check placements.json . ./internal/model ./internal/composition -run 'Placement|DefaultVariant|PlacesComposed|UnplacedUnit|UnitPlacements|ArchitectureDocument'
-# REQ-EMG-366: the placement and variant checks.
-check placement-checks.json ./internal/validate -run 'Deployment'
+# REQ-EMG-365: the placement of each unit per variant with its source, a composed product's units included, on a
+# loaded composing project through the facade too.
+check placements.json . ./internal/model ./internal/composition ./internal/integration -run 'Placement|DefaultVariant|PlacesComposed|UnplacedUnit|UnitPlacements|ArchitectureDocument|ComposingProject'
+# REQ-EMG-366: the placement and variant checks, the alias:: entries left to the composition.
+check placement-checks.json ./internal/validate ./internal/composition ./internal/integration -run 'Deployment|UnpublishedPlacement|ComposingProject'
 exit $status

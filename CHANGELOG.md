@@ -32,39 +32,47 @@ semantic versioning.
     connector to its block's `designators`. A board whose blocks state none is not asked.
 
 - **Flow steps state the condition of each way out, and units their layer, tiers and placement (ADR-EMG-334,
-  ADR-EMG-335, REQ-EMG-362 to REQ-EMG-366, all proposed).** Model fields for the views of the engineering tool; every
-  field is optional, a model without them reports nothing new at any tier, and every new code is opt-in on its field,
-  so none needs a rollout. The authoring contract stays `engineering-model.authoring.v12`, but an engine of v0.20.1 or
-  older rejects a model that writes them: move the engine pin first.
+  ADR-EMG-335, REQ-EMG-362 to REQ-EMG-367).** Model fields for the views of the engineering tool; every field is
+  optional, a model without them reports nothing new at any tier, and every new code is opt-in on its field, so none
+  needs a rollout. The authoring contract stays `engineering-model.authoring.v12`, but an engine of v0.20.1 or older
+  rejects a model that writes them: move the engine pin first. With the Go API change under Changed, the next release
+  is a minor one, v0.21.0.
   - *Conditions of a fork (ADR-EMG-334).* A `next` entry of a flow step is a step ID, as before, or a way with its
     condition: `{to: led-switched, when: led on or led off}`, or `{to: line-answered, otherwise: true}` for the way
-    taken when no other condition holds. **Breaking for Go consumers:** `FlowStep.Next` is a `FlowNext`
-    (`[]FlowWay{To, When, Otherwise}`); read the step IDs with `Next.Steps()`, write a literal with
-    `engmodel.NextSteps("a", "b")`. JSON and YAML write a way without a condition as its step ID, so the output of a
-    model without conditions is unchanged. A flow view labels each way with its condition. Three codes:
-    `behavior.flow_condition_single_way` (a warning: a condition on the one way out of a step),
-    `behavior.flow_condition_duplicate` (an error: two ways of a step with the same `when`, or two `otherwise`) and
-    `behavior.flow_condition_partial` (a warning: a way without a condition at a fork where another way has one).
+    taken when no other condition holds; a `when` that is empty or only spaces is refused. A flow view labels each
+    way with its condition. Three codes: `behavior.flow_condition_single_way` (a warning: a condition on the one way
+    out of a step), `behavior.flow_condition_duplicate` (an error: two ways of a step with the same `when`, or two
+    `otherwise`) and `behavior.flow_condition_partial` (a warning: a way without a condition at a fork where another
+    way has one).
   - *Layers and deployment (ADR-EMG-335).* A functional unit states what is intrinsic to the product: `stackLayer`
     (hardware, hal, os, middleware or application; the cloud side reads hardware, IaaS, PaaS, services, SaaS),
     `deployableTo` (the LF Edge continuum tiers it can run on: constrained-device, smart-device, on-prem-dc,
     access-edge, regional-edge, central-dc) and `defaultContinuum`. Where it runs is the deployment of the project:
     deployment targets and hardware items state their `continuum` (a hardware item also its `stackLayer`), and
     `architecture.deployment` holds `placements` (`{place: units or groups, on: hosts}`, one ID or a list) outside a
-    variant and in named `variants` (`{id, default, placements}`). A group places every unit of it, a composing
-    project places `alias::FU-*` and `alias::FG-*` on its own hosts, and the `deployed_to` relationships and `hosts`
-    lists count as placements outside a variant. `engmodel.UnitPlacements(bundle, variant)` gives each unit's hosts,
-    tiers and source (placement, default or none). A referenced element states its `continuum` or `with-users`; a
-    software interface names the hardware interfaces (buses or network links) that carry it in `carriedBy`. Errors:
+    variant and in named `variants` (`{id, title, description, default, placements}`). A group places every unit of
+    it, a composing project places `alias::FU-*` and `alias::FG-*` on its own hosts, and the `deployed_to`
+    relationships and `hosts` lists count as placements outside a variant. `engmodel.UnitPlacements(bundle, variant)`
+    composes a bundle with dependencies and gives each unit's hosts, tiers and source (placement, default or none),
+    the units of the dependencies included. A referenced element states its `continuum` or `with-users`; a software
+    interface names the hardware interfaces (buses or network links) that carry it in `carriedBy`. Errors:
     `model.invalid_continuum`, `model.invalid_stack_layer`, `model.invalid_interface_carrier`,
     `architecture.placement_unknown`, `architecture.placement_host_unknown`, `architecture.variant_duplicate` and
     `architecture.variant_default_multiple`. Warnings: `architecture.placement_not_deployable` (a unit placed outside
-    its `deployableTo`), `architecture.layer_hardware_unit` and `architecture.hardware_item_above_hal`.
+    its `deployableTo`), `architecture.layer_hardware_unit` and `architecture.hardware_item_above_hal`. A placement
+    of an `alias::` ID that no publication of the dependency shows is `composition.unpublished_reference`.
+
+### Changed
+
+- **Breaking for Go consumers: `FlowStep.Next` is a `FlowNext` (`[]FlowWay{To, When, Otherwise}`), not `[]string`
+  (ADR-EMG-334).** Read the step IDs with `Next.Steps()` and the condition of each way from its `FlowWay`
+  (`Condition()`, `Conditional()`); write a literal with `engmodel.NextSteps("a", "b")`. JSON and YAML write a way
+  without a condition as its step ID, so the output of a model without conditions is unchanged; a JSON consumer of
+  the bundle or of an MCP result sees `{"to", "when"}` or `{"to", "otherwise": true}` once a model writes a
+  condition.
 
 ### Model
 
-- ADR-EMG-334, ADR-EMG-335 and REQ-EMG-362 to REQ-EMG-366 are proposed: they wait for a person to accept the
-  decisions and approve the requirements, and for the review debt of the requirements to be recorded.
 - The repository owner accepted ADR-EMG-333 and approved REQ-EMG-361 on 2026-12-17 and reviewed pull request #74;
   REQ-EMG-361 is verified, with its linked tests and the RED checks of `scripts/red-checks/block-designators.json`
   (`engws status-suggest`).

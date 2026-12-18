@@ -78,7 +78,7 @@ func TestRenderStateLifecycleOfAMachine(t *testing.T) {
 // A flow view labels each way out of a fork with its condition, the default
 // way with otherwise and an async way with both; a way without a condition
 // keeps its plain arrow.
-// TRLC-LINKS: REQ-EMG-362
+// TRLC-LINKS: REQ-EMG-367
 func TestRenderFlowLabelsTheWaysOfAFork(t *testing.T) {
 	b := model.Bundle{Architecture: model.ArchitectureDocument{
 		AuthoredArchitecture: model.AuthoredArchitecture{

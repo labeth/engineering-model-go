@@ -337,7 +337,7 @@ func escapeComment(s string) string {
 
 // flowchartEdgeLabel is the compact label of an edge, with the condition of a
 // way out of a flow step after it (ADR-EMG-334).
-// TRLC-LINKS: REQ-EMG-052, REQ-EMG-362
+// TRLC-LINKS: REQ-EMG-052, REQ-EMG-367
 // ENGMODEL-LINKS: FU-VIEW-PROJECTION, FU-ASCIIDOC-GENERATOR
 func flowchartEdgeLabel(e view.Edge) string {
 	label := compactEdgeLabel(e.Type, e.Label)

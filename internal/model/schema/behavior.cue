@@ -9,12 +9,13 @@ package model
 
 // #FlowWay is one way out of a flow step that states its condition
 // (ADR-EMG-334): the step it leads to (to) and either when, a short label of
-// the condition under which the way is taken ("led on or led off"), or
+// the condition under which the way is taken ("led on or led off", not
+// blank), or
 // otherwise: true, the way taken when no other condition of the step holds.
 // A next entry written as a step ID is a way without a condition.
 #FlowWay: {
 	to:         #NonEmpty
-	when?:      #NonEmpty
+	when?:      #NonEmpty & =~"\\S"
 	otherwise?: true
 	if when != _|_ {
 		otherwise?: error("a way out of a flow step has when or otherwise: true, not both")

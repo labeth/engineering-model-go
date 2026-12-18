@@ -710,7 +710,7 @@ func (b *flowViewBuilder) addRefEdge(at flowStep, ref string, participants map[s
 
 // addWayEdges adds an edge of the type from the step to the step of each of
 // its ways out, with the condition of the way (ADR-EMG-334).
-// TRLC-LINKS: REQ-EMG-003, REQ-EMG-362
+// TRLC-LINKS: REQ-EMG-003, REQ-EMG-367
 // ENGMODEL-LINKS: FU-VIEW-PROJECTION
 func (b *flowViewBuilder) addWayEdges(at flowStep, ways model.FlowNext, edgeType string) {
 	for _, way := range ways {
@@ -720,7 +720,7 @@ func (b *flowViewBuilder) addWayEdges(at flowStep, ways model.FlowNext, edgeType
 
 // wayCondition is the condition label of a way out of a step: its when, or
 // otherwise for the default way, or "".
-// TRLC-LINKS: REQ-EMG-362
+// TRLC-LINKS: REQ-EMG-367
 // ENGMODEL-LINKS: FU-VIEW-PROJECTION
 func wayCondition(way model.FlowWay) string {
 	if c := way.Condition(); c != "" {

@@ -3,6 +3,7 @@ package engmodel
 
 import (
 	"github.com/labeth/engineering-model-go/internal/codescan"
+	"github.com/labeth/engineering-model-go/internal/composition"
 	"github.com/labeth/engineering-model-go/internal/model"
 )
 
@@ -308,21 +309,30 @@ const (
 // NextSteps is the ways out of a flow step to the steps, none with a
 // condition (ADR-EMG-334); FlowNext.Steps gives the steps of the ways and
 // each FlowWay its condition (When, Otherwise, Condition, Conditional).
-// ENGMODEL-LINKS: FU-MODEL-LOADER
+// ENGMODEL-LINKS: FU-MODEL-LOADER, IF-GO-MODEL-LOADING
 // TRLC-LINKS: REQ-EMG-362
 func NextSteps(ids ...string) FlowNext {
 	return model.NextSteps(ids...)
 }
 
 // UnitPlacements answers, for a deployment variant of the bundle ("" for
-// its default variant), where each functional unit runs, composed alias::
-// units included: its hosts with their continuum tiers and the source of the
-// answer, a placement of the project, the default tier of the product or
-// none (ADR-EMG-335). A variant the deployment does not have is an error.
-// ENGMODEL-LINKS: FU-MODEL-LOADER
+// its default variant), where each functional unit runs: its hosts with
+// their continuum tiers and the source of the answer, a placement of the
+// project, the default tier of the product or none (ADR-EMG-335). A bundle
+// with dependencies is composed first, with the workspace, lock and module
+// cache of the environment as engdoc does, so the units, groups
+// and hosts the dependencies publish are placed as alias::ID with the layer
+// and tiers their product gives them; a bundle the caller already enriched
+// is not enriched twice. A composition that does not resolve, or a variant
+// the deployment does not have, is an error.
+// ENGMODEL-LINKS: FU-MODEL-LOADER, FU-SYSTEM-COMPOSITION, IF-GO-MODEL-LOADING, DO-MODEL-BUNDLE
 // TRLC-LINKS: REQ-EMG-365
 func UnitPlacements(bundle Bundle, variant string) ([]UnitPlacement, error) {
-	return bundle.Architecture.AuthoredArchitecture.Placements(variant)
+	composed, err := composition.EnrichBundleFromComposition(bundle, "architecture")
+	if err != nil {
+		return nil, err
+	}
+	return composed.Architecture.AuthoredArchitecture.Placements(variant)
 }
 
 // RequirementKindOf returns the kind of a requirement: its trimmed kind, or

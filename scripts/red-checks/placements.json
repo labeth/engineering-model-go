@@ -31,8 +31,8 @@
  },
  {
   "file": "internal/model/deployment_resolve.go",
-  "find": "if indexOf(trimmedAll(h.Hosts), unit) >= 0 {",
-  "replace": "if indexOf(trimmedAll(h.Hosts), unit) > 0 {",
+  "find": "\t\tfor _, unit := range trimmedAll(h.Hosts) {\n\t\t\tr.base[unit]",
+  "replace": "\t\tfor _, unit := range trimmedAll(h.Hosts)[:0] {\n\t\t\tr.base[unit]",
   "req": "REQ-EMG-365"
  },
  {
@@ -67,8 +67,20 @@
  },
  {
   "file": "model_api.go",
-  "find": "\treturn bundle.Architecture.AuthoredArchitecture.Placements(variant)",
-  "replace": "\treturn bundle.Architecture.AuthoredArchitecture.Placements(\"\")",
+  "find": "\treturn composed.Architecture.AuthoredArchitecture.Placements(variant)",
+  "replace": "\treturn composed.Architecture.AuthoredArchitecture.Placements(\"\")",
+  "req": "REQ-EMG-365"
+ },
+ {
+  "file": "model_api.go",
+  "find": "composed, err := composition.EnrichBundleFromComposition(bundle, \"architecture\")",
+  "replace": "composed, err := composition.EnrichBundleFromComposition(bundle, \"behavior\")",
+  "req": "REQ-EMG-365"
+ },
+ {
+  "file": "internal/model/deployment_resolve.go",
+  "find": "\tfor _, line := range r.named[namedKey(variant, id)] {",
+  "replace": "\tfor _, line := range r.named[namedKey(\"\", id)] {",
   "req": "REQ-EMG-365"
  }
 ]

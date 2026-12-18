@@ -110,14 +110,16 @@ func TestDeploymentValuesAndLayers(t *testing.T) {
 }
 
 // A placement that names no unit or group, or puts units on no host, is an
-// error at the entry, outside a variant and in one; a host whose tier a covered unit cannot run on is a
+// error at the entry, outside a variant and in one; an alias::ID the bundle
+// does not have is left to the composition (a bundle validated without its
+// composition does not have the units of its dependencies); a host whose tier a covered unit cannot run on is a
 // warning at the host, for a placement, a deployed_to relationship and a
 // hosts list; a variant ID given twice and a second default variant are
 // errors.
 // TRLC-LINKS: REQ-EMG-366
 func TestDeploymentPlacementFindings(t *testing.T) {
 	b := layerBundle(&model.DeploymentModel{
-		Placements: []model.Placement{{Place: model.RefList{"FG-A", "robot::FG-GONE"}, On: model.RefList{"DEP-KIOSK", "DEP-NOWHERE"}}},
+		Placements: []model.Placement{{Place: model.RefList{"FG-A", "FG-GONE", "robot::FG-GONE"}, On: model.RefList{"DEP-KIOSK", "DEP-NOWHERE", "robot::DEP-GONE"}}},
 		Variants: []model.DeploymentVariant{
 			{ID: "cloud", Default: true, Placements: []model.Placement{{Place: model.RefList{"robot::FU-FLEET"}, On: model.RefList{"DEP-SITE"}}}},
 			{ID: "cloud", Default: true, Placements: []model.Placement{{Place: model.RefList{"FU-GONE"}, On: model.RefList{"HW-GONE"}}}},

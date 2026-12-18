@@ -110,6 +110,7 @@ func (w *FlowWay) UnmarshalJSON(data []byte) error {
 		*w = FlowWay{}
 		return json.Unmarshal(trimmed, &w.To)
 	}
+	*w = FlowWay{}
 	dec := json.NewDecoder(bytes.NewReader(data))
 	dec.DisallowUnknownFields()
 	return dec.Decode((*flowWayFields)(w))

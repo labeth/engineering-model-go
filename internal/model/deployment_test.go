@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"strings"
 	"testing"
 )
 
@@ -52,6 +53,36 @@ func TestPlacementPrecedence(t *testing.T) {
 	}
 	if !reflect.DeepEqual(ci, want) {
 		t.Errorf("variant ci:\n got %+v\nwant %+v", ci, want)
+	}
+}
+
+// Placements of no variant, or of the default variant by its ID with
+// spaces around it, are those of the default variant; a variant without a
+// placement of the unit gives the placement outside a variant; a variant
+// the deployment does not have is an error that names it.
+// TRLC-LINKS: REQ-EMG-365
+func TestPlacementsOfTheDefaultAndAnUnknownVariant(t *testing.T) {
+	a := AuthoredArchitecture{
+		FunctionalUnits:   []FunctionalUnit{{ID: "FU-A"}},
+		DeploymentTargets: []DeploymentTarget{{ID: "DEP-LAB", Continuum: "on-prem-dc"}, {ID: "DEP-CLOUD", Continuum: "central-dc"}},
+		Deployment: &DeploymentModel{
+			Placements: []Placement{{Place: RefList{"FU-A"}, On: RefList{"DEP-LAB"}}},
+			Variants: []DeploymentVariant{
+				{ID: "lab"},
+				{ID: "cloud", Default: true, Placements: []Placement{{Place: RefList{"FU-A"}, On: RefList{"DEP-CLOUD"}}}},
+			},
+		},
+	}
+	cloud := []UnitPlacement{{Unit: "FU-A", Hosts: []PlacedHost{{ID: "DEP-CLOUD", Continuum: "central-dc"}}, Continuum: []string{"central-dc"}, Source: "placement", Variant: "cloud", At: []string{"authoredArchitecture.deployment.variants[1].placements[0]"}}}
+	lab := []UnitPlacement{{Unit: "FU-A", Hosts: []PlacedHost{{ID: "DEP-LAB", Continuum: "on-prem-dc"}}, Continuum: []string{"on-prem-dc"}, Source: "placement", At: []string{"authoredArchitecture.deployment.placements[0]"}}}
+	for variant, want := range map[string][]UnitPlacement{"": cloud, " cloud ": cloud, "lab": lab} {
+		got, err := a.Placements(variant)
+		if err != nil || !reflect.DeepEqual(got, want) {
+			t.Errorf("Placements(%q) = %+v, %v; want %+v", variant, got, err, want)
+		}
+	}
+	if _, err := a.Placements("missing"); err == nil || !strings.Contains(err.Error(), `"missing"`) {
+		t.Errorf("Placements(missing) error = %v, want one that names the variant", err)
 	}
 }
 

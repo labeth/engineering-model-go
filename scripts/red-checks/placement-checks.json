@@ -7,8 +7,8 @@
  },
  {
   "file": "internal/validate/deployment_rules.go",
-  "find": "\t\tcovered, ok := x.covered(strings.TrimSpace(id))\n\t\tif !ok {",
-  "replace": "\t\tcovered, ok := x.covered(strings.TrimSpace(id))\n\t\tif false && !ok {",
+  "find": "\t\tif !ok && local(id) {",
+  "replace": "\t\tif false && !ok {",
   "req": "REQ-EMG-366"
  },
  {
@@ -63,6 +63,30 @@
   "file": "internal/validate/deployment_rules.go",
   "find": "\tif tier == \"\" {\n\t\treturn nil\n\t}",
   "replace": "\tif tier != \"x\" {\n\t\treturn nil\n\t}",
+  "req": "REQ-EMG-366"
+ },
+ {
+  "file": "internal/validate/deployment_rules.go",
+  "find": "\t\tif !ok && local(id) {",
+  "replace": "\t\tif !ok {",
+  "req": "REQ-EMG-366"
+ },
+ {
+  "file": "internal/validate/deployment_rules.go",
+  "find": "\t\tif !local(host) {\n\t\t\treturn nil",
+  "replace": "\t\tif false {\n\t\t\treturn nil",
+  "req": "REQ-EMG-366"
+ },
+ {
+  "file": "internal/composition/composition.go",
+  "find": "\t\"place\", \"on\",\n",
+  "replace": "",
+  "req": "REQ-EMG-366"
+ },
+ {
+  "file": "internal/composition/composition.go",
+  "find": "\t\t{\"architecture.deployment\", a.Deployment},\n",
+  "replace": "",
   "req": "REQ-EMG-366"
  }
 ]

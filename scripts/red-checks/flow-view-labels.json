@@ -1,0 +1,20 @@
+[
+ {
+  "file": "internal/view/project.go",
+  "find": "Condition: wayCondition(way)",
+  "replace": "Condition: \"\"",
+  "req": "REQ-EMG-367"
+ },
+ {
+  "file": "internal/view/project.go",
+  "find": "\t\treturn \"otherwise\"",
+  "replace": "\t\treturn \"\"",
+  "req": "REQ-EMG-367"
+ },
+ {
+  "file": "internal/render/mermaid/render.go",
+  "find": "\treturn label + \": \" + condition",
+  "replace": "\treturn label",
+  "req": "REQ-EMG-367"
+ }
+]

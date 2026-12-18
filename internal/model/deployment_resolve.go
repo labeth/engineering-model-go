@@ -131,7 +131,7 @@ func (a AuthoredArchitecture) Placements(variant string) ([]UnitPlacement, error
 	} else if !a.Deployment.hasVariant(variant) {
 		return nil, fmt.Errorf("the deployment has no variant %q", variant)
 	}
-	r := placementResolver{a: a, variant: variant, hosts: a.HostContinuum()}
+	r := newPlacementResolver(a, variant)
 	out := make([]UnitPlacement, 0, len(a.FunctionalUnits))
 	for _, u := range a.FunctionalUnits {
 		out = append(out, r.place(u))
@@ -139,11 +139,69 @@ func (a AuthoredArchitecture) Placements(variant string) ([]UnitPlacement, error
 	return out, nil
 }
 
-// placementResolver resolves the placement of units in one variant.
+// placementResolver resolves the placement of units in one variant. It
+// indexes the placements, deployed_to relationships and hosts lists once,
+// so resolving every unit reads each of them once.
 type placementResolver struct {
-	a       AuthoredArchitecture
 	variant string
 	hosts   map[string]string
+	// named holds the placements by variant ("" outside a variant) and the
+	// ID a place entry names.
+	named map[string][]PlacementLine
+	// base holds, by unit, the hosts its deployed_to relationships and the
+	// hosts lists of hardware items put it on.
+	base map[string][]placedBy
+}
+
+// placedBy is a host a relationship or hosts list puts a unit on, and the
+// path of that relationship or list.
+type placedBy struct {
+	at   string
+	host string
+}
+
+// newPlacementResolver indexes the architecture for resolving the variant.
+// TRLC-LINKS: REQ-EMG-365
+func newPlacementResolver(a AuthoredArchitecture, variant string) placementResolver {
+	r := placementResolver{variant: variant, hosts: a.HostContinuum(), named: map[string][]PlacementLine{}, base: map[string][]placedBy{}}
+	for _, line := range a.Deployment.Lines() {
+		for _, id := range trimmedAll(line.Placement.Place) {
+			key := namedKey(line.Variant, id)
+			r.named[key] = append(r.named[key], line)
+		}
+	}
+	r.indexDeployedTo(a.Mappings)
+	r.indexHostsLists(a.HardwareItems)
+	return r
+}
+
+// namedKey is the key of the placements of a variant that name an ID.
+// TRLC-LINKS: REQ-EMG-365
+func namedKey(variant, id string) string {
+	return variant + "\x00" + id
+}
+
+// indexDeployedTo indexes the targets of the deployed_to relationships by
+// the unit they deploy.
+// TRLC-LINKS: REQ-EMG-365
+func (r placementResolver) indexDeployedTo(mappings []Mapping) {
+	for i, m := range mappings {
+		if strings.TrimSpace(m.Type) == "deployed_to" {
+			unit := strings.TrimSpace(m.From)
+			r.base[unit] = append(r.base[unit], placedBy{at: fmt.Sprintf("authoredArchitecture.mappings[%d]", i), host: m.To})
+		}
+	}
+}
+
+// indexHostsLists indexes the hardware items by the units their hosts list
+// names.
+// TRLC-LINKS: REQ-EMG-365
+func (r placementResolver) indexHostsLists(items []HardwareItem) {
+	for i, h := range items {
+		for _, unit := range trimmedAll(h.Hosts) {
+			r.base[unit] = append(r.base[unit], placedBy{at: fmt.Sprintf("authoredArchitecture.hardwareItems[%d].hosts", i), host: h.ID})
+		}
+	}
 }
 
 // placementLevel is what one level of precedence puts a unit on.
@@ -231,10 +289,8 @@ func (r placementResolver) lines(variant, id string) placementLevel {
 	if id == "" {
 		return l
 	}
-	for _, line := range r.a.Deployment.Lines() {
-		if line.Variant == variant && line.Placement.Names(id) {
-			l.add(line.Path, line.Placement.On...)
-		}
+	for _, line := range r.named[namedKey(variant, id)] {
+		l.add(line.Path, line.Placement.On...)
 	}
 	return l
 }
@@ -245,29 +301,10 @@ func (r placementResolver) lines(variant, id string) placementLevel {
 // TRLC-LINKS: REQ-EMG-365
 func (r placementResolver) baseUnit(unit string) placementLevel {
 	l := r.lines("", unit)
-	r.addDeployedTo(&l, unit)
-	r.addHostsLists(&l, unit)
+	for _, b := range r.base[unit] {
+		l.add(b.at, b.host)
+	}
 	return l
-}
-
-// addDeployedTo adds the targets of the unit's deployed_to relationships.
-// TRLC-LINKS: REQ-EMG-365
-func (r placementResolver) addDeployedTo(l *placementLevel, unit string) {
-	for i, m := range r.a.Mappings {
-		if strings.TrimSpace(m.Type) == "deployed_to" && strings.TrimSpace(m.From) == unit {
-			l.add(fmt.Sprintf("authoredArchitecture.mappings[%d]", i), m.To)
-		}
-	}
-}
-
-// addHostsLists adds the hardware items whose hosts list names the unit.
-// TRLC-LINKS: REQ-EMG-365
-func (r placementResolver) addHostsLists(l *placementLevel, unit string) {
-	for i, h := range r.a.HardwareItems {
-		if indexOf(trimmedAll(h.Hosts), unit) >= 0 {
-			l.add(fmt.Sprintf("authoredArchitecture.hardwareItems[%d].hosts", i), h.ID)
-		}
-	}
 }
 
 // Names reports whether the placement names the ID in place.

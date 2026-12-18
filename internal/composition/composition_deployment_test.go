@@ -28,6 +28,18 @@ func fleetProduct() model.Bundle {
 // three hosts of its own and the deployment given.
 func composedProject(t *testing.T, deployment *model.DeploymentModel) model.AuthoredArchitecture {
 	t.Helper()
+	result := fleetComposition(t)
+	project := model.Bundle{}
+	project.Architecture.AuthoredArchitecture.DeploymentTargets = []model.DeploymentTarget{
+		{ID: "DEP-SITE-SERVER", Continuum: "on-prem-dc"}, {ID: "DEP-CLOUD-EU", Continuum: "central-dc"}, {ID: "DEP-KIOSK", Continuum: "smart-device"},
+	}
+	project.Architecture.AuthoredArchitecture.Deployment = deployment
+	return BuildCompositionProjection(result).EnrichBundle(project, "architecture").Architecture.AuthoredArchitecture
+}
+
+// fleetComposition is the composition of the fleet product as fleet::.
+func fleetComposition(t *testing.T) CompositionResult {
+	t.Helper()
 	product := fleetProduct()
 	visible, facets, diags := validatePublication(product, product.Manifest.Publications[0])
 	if len(diags) != 0 {
@@ -37,12 +49,7 @@ func composedProject(t *testing.T, deployment *model.DeploymentModel) model.Auth
 		{Dependency: "fleet", Publication: "public", ModulePath: product.Manifest.Module.Path, Version: product.Manifest.Module.Version, Bundle: product, PublishedIDs: visible, PublishedFacet: facets},
 	}}}
 	result.Provenance = provenanceOf("fleet", product, result.Root.Children[0])
-	project := model.Bundle{}
-	project.Architecture.AuthoredArchitecture.DeploymentTargets = []model.DeploymentTarget{
-		{ID: "DEP-SITE-SERVER", Continuum: "on-prem-dc"}, {ID: "DEP-CLOUD-EU", Continuum: "central-dc"}, {ID: "DEP-KIOSK", Continuum: "smart-device"},
-	}
-	project.Architecture.AuthoredArchitecture.Deployment = deployment
-	return BuildCompositionProjection(result).EnrichBundle(project, "architecture").Architecture.AuthoredArchitecture
+	return result
 }
 
 // A composing project places the units of a product it composes on its own
@@ -111,5 +118,31 @@ func TestAnUnplacedUnitTakesTheProductDefault(t *testing.T) {
 	}
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("got %+v\nwant %+v", got, want)
+	}
+}
+
+// A placement that names an alias::ID the dependency does not publish, as a
+// unit or group or as a host, is a composition.unpublished_reference at the
+// entry, in a variant and outside one; a published one is not.
+// TRLC-LINKS: REQ-EMG-366
+// ENGMODEL-LINKS: FU-SYSTEM-COMPOSITION
+func TestAnUnpublishedPlacementIsAnUnpublishedReference(t *testing.T) {
+	project := model.Bundle{}
+	project.Architecture.AuthoredArchitecture.Deployment = &model.DeploymentModel{
+		Placements: []model.Placement{{Place: model.RefList{"fleet::FU-FLEET-API"}, On: model.RefList{"fleet::DEP-HIDDEN"}}},
+		Variants: []model.DeploymentVariant{{ID: "cloud", Placements: []model.Placement{
+			{Place: model.RefList{"fleet::FG-FLEET", "fleet::FU-HIDDEN"}, On: model.RefList{"DEP-CLOUD-EU"}},
+		}}},
+	}
+	var got []string
+	for _, d := range QualifiedReferenceDiagnostics(project, fleetComposition(t)) {
+		got = append(got, d.Code+" "+d.Path)
+	}
+	want := []string{
+		"composition.unpublished_reference :architecture.deployment.placements[0].on[0]",
+		"composition.unpublished_reference :architecture.deployment.variants[0].placements[0].place[1]",
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("got %v\nwant %v", got, want)
 	}
 }
