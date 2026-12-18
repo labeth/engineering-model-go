@@ -83,19 +83,36 @@ func TestExtensionNamespaceDuplicate(t *testing.T) {
 	}
 }
 
-// Through Bundle the extension rules are in rollout at warn: a finding is a
-// warning in v0.20, and lifecycle.raise makes it an error.
-// Mutation: dropping the ExtensionDiagnostics line of appendPackageDiagnostics fails this test.
+// Through Bundle the extension rules are at enforce-new since v0.21
+// (warnings in v0.20): a finding is an error at every tier with maturity
+// enforce-new, and a located defers entry of an open POA&M item of the
+// project tier defers it to a warning.
+// Mutation: dropping the ExtensionDiagnostics line of appendPackageDiagnostics,
+// or keeping a rule at warn, fails this test.
 // TRLC-LINKS: REQ-EMG-359
-func TestExtensionRulesWarnInRollout(t *testing.T) {
+func TestExtensionRulesAreEnforcedForNewFindings(t *testing.T) {
 	b := libraryBundle(t)
 	b.Extensions.Extensions[0].Records["VS-ACME-NONE"] = 1
 	b.Extensions.Extensions = append(b.Extensions.Extensions, model.Extension{Namespace: "acme.display"})
-	if got := strings.Join(bundleCodes(b), " "); got != "extension.namespace_duplicate=warning extension.target_unknown=warning" {
+	if got := strings.Join(bundleCodes(b), " "); got != "extension.namespace_duplicate=error extension.target_unknown=error" {
 		t.Fatalf("codes = %q", got)
 	}
-	b.Manifest.Lifecycle.Raise = []string{codeExtensionTargetUnknown}
-	if got := strings.Join(bundleCodes(b), " "); got != "extension.namespace_duplicate=warning extension.target_unknown=error" {
-		t.Fatalf("raised codes = %q", got)
+	target := codesOf(ApplyTierPolicy(b, Bundle(b)), codeExtensionTargetUnknown)
+	if len(target) != 1 || target[0].Maturity != string(MaturityEnforceNew) || target[0].Location == "" {
+		t.Fatalf("target finding = %+v, want one at enforce-new with a location", target)
 	}
+	deferWith(&b, codeExtensionTargetUnknown, target[0].Location)
+	if deferred := codesOf(ApplyTierPolicy(b, Bundle(b)), codeExtensionTargetUnknown); !deferredBy(deferred, "POAM-A") {
+		t.Errorf("deferred target finding: %+v, want a warning deferred by POAM-A", deferred)
+	}
+	assertEnforceNewSince(t, "v0.21", codeExtensionTargetUnknown, codeExtensionNamespaceDuplicate)
+}
+
+// deferWith gives the bundle one open POA&M item of its tier, due in 2999,
+// that defers the finding of the code at the location.
+func deferWith(b *model.Bundle, code, location string) {
+	b.Architecture.AuthoredArchitecture.Risks = []model.Risk{{ID: "RISK-A", Title: "existing findings"}}
+	b.Architecture.AuthoredArchitecture.POAMItems = []model.POAMItem{{ID: "POAM-A", RiskRef: "RISK-A",
+		Milestone: "tier:" + b.Manifest.Lifecycle.Tier, DueDate: "2999-01-01", Status: "planned", Reason: "existing findings",
+		Defers: []model.POAMDefer{{Code: code, Path: location}}}}
 }

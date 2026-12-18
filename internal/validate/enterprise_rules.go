@@ -5,11 +5,11 @@ package validate
 // do not cover (ADR-EMG-295, ADR-EMG-296): the accountable owner a kind or a
 // level needs, set or inherited, and the fit of a link to a business
 // capability. Each code is tier keyed (rowOwnership: a warning at poc and
-// prototype, an error from mvp) and in rollout at warn first
-// (engineRollouts), so a module of reference data converted from another
-// system starts with a backlog, not a red build. The references themselves
-// (an owner that names nothing, a parent of another prefix) are the strategy
-// reference rules (strategy.go).
+// prototype, an error from mvp) and in rollout (engineRollouts: a warning in
+// v0.20, at enforce-new since v0.21), so a module of reference data converted
+// from another system starts with a backlog, not a red build. The references
+// themselves (an owner that names nothing, a parent of another prefix) are
+// the strategy reference rules (strategy.go).
 
 import (
 	"fmt"

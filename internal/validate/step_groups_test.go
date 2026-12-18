@@ -55,15 +55,27 @@ func processFindings(b model.Bundle) string {
 	return strings.Join(out, ", ")
 }
 
-// Through Bundle the unknown step group is in rollout at warn.
-// Mutation: dropping the process.step_group_unknown row of engineRollouts fails this test.
+// Through Bundle the unknown step group is at enforce-new since v0.21 (a
+// warning in v0.20): an error at every tier with maturity enforce-new, which
+// a located defers entry of an open POA&M item of the project tier defers to
+// a warning.
+// Mutation: dropping the process.step_group_unknown row of engineRollouts, or
+// keeping it at warn, fails this test.
 // TRLC-LINKS: REQ-EMG-357
-func TestProcessStepGroupWarnsInRollout(t *testing.T) {
+func TestProcessStepGroupIsEnforcedForNewFindings(t *testing.T) {
 	b := libraryBundle(t)
 	b.Process.Process.Flows = []model.ProcessFlow{{ID: "PROC-A", Title: "A", Version: "0.1.0", Owner: "roles::ROLE-ACME-CTO",
 		StepGroups: []model.StepGroup{{ID: "BUILD", Title: "Build"}},
 		Steps:      []model.ProcessStep{{ID: "S", Title: "S", Kind: "action", Group: "SHIP"}}}}
-	if got := strings.Join(bundleCodes(b), " "); got != "process.step_group_unknown=warning" {
+	if got := strings.Join(bundleCodes(b), " "); got != "process.step_group_unknown=error" {
 		t.Fatalf("codes = %q", got)
+	}
+	found := codesOf(ApplyTierPolicy(b, Bundle(b)), "process.step_group_unknown")
+	if len(found) != 1 || found[0].Maturity != string(MaturityEnforceNew) || found[0].Location == "" {
+		t.Fatalf("finding = %+v, want one at enforce-new with a location", found)
+	}
+	deferWith(&b, "process.step_group_unknown", found[0].Location)
+	if deferred := codesOf(ApplyTierPolicy(b, Bundle(b)), "process.step_group_unknown"); !deferredBy(deferred, "POAM-A") {
+		t.Errorf("deferred finding: %+v, want a warning deferred by POAM-A", deferred)
 	}
 }

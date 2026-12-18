@@ -111,7 +111,7 @@ check datamodel.json ./internal/datamodel -run 'TestReferenceChecksMatchTheValid
 # REQ-EMG-355 to REQ-EMG-359: the enterprise record fields and their references, process step groups and the
 # extension document (ADR-EMG-300 and ADR-EMG-302 to ADR-EMG-306).
 check ea-fields-model.json ./internal/model -run 'TestEnterpriseRecordFields|TestEnterpriseFieldReferences|TestLoadExtensionDocument|TestExtensionValuesPassThrough'
-check ea-fields-validate.json ./internal/validate -run 'TestProcessStepGroups|TestExtensionTargetUnknown|TestExtensionNamespaceDuplicate|TestExtensionRulesWarnInRollout'
+check ea-fields-validate.json ./internal/validate -run 'TestProcessStepGroups|TestExtensionTargetUnknown|TestExtensionNamespaceDuplicate|TestExtensionRulesAreEnforcedForNewFindings'
 check ea-fields-process.json ./internal/process -run 'TestDiffFlowStepGroupsAreMinor'
 # REQ-EMG-301 to REQ-EMG-304: the AI decides option of the acceptance checks (ADR-EMG-301).
 check ai-decides.json ./internal/validate -run 'TestAIDecides'

@@ -5,7 +5,7 @@
       "file": "internal/validate/process.go",
       "find": "\tc.checkStepGroups()\n",
       "replace": "",
-      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestProcessStepGroups|TestExtensionTargetUnknown|TestExtensionNamespaceDuplicate|TestExtensionRulesWarnInRollout"],
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "TestProcessStepGroups|TestExtensionTargetUnknown|TestExtensionNamespaceDuplicate|TestExtensionRulesAreEnforcedForNewFindings"],
       "expected": { "verdict": "RED", "assertion": "TestProcessStepGroups" }
     },
     {
