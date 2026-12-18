@@ -4393,6 +4393,98 @@ a hardware item above hal (architecture.hardware_item_above_hal).
 - An engine of v0.20.1 or older rejects the fields (the architecture schema is closed), so a project moves its engine pin before it writes them; the authoring contract stays engineering-model.authoring.v12 (optional fields), with the vocabularies in its enums.
 - Open for later: a network link element whose ends may be deployment targets (a device to a cloud region), and placements of interfaces or data objects.
 
+[[ADR-EMG-338]]
+== ADR-EMG-338: A qualification document of certification bases, environment profiles and a qualification matrix tied to configurations
+
+Status:: proposed
+Date:: 2026-12-18
+
+=== Context
+
+A hardware programme, above all a defence one, is judged on its qualification evidence as much as on its design.
+The engine can say that a design is consistent (ERC, DRC, rail budgets, part ratings), but not which environment,
+EMC and power standards apply to a product, what was shown on which revision, or what a change throws away. A
+person who reviews hardware that an AI agent designed needs those three answers, and an agent needs them to avoid
+choosing a 0 °C part for a -46 °C vehicle. The repository owner asked to prototype the qualification matrix view
+and to start the model changes it needs. A design study of what programmes require (environment, EMC, power
+quality, hardware assurance, parts, materials, workmanship, export control and configuration management) proposes
+the rule taken here: model the skeleton that design checks and change decisions read, and link everything else by
+system, reference, revision and checksum. It reuses what the engine has: #Standard catalogs of clause IDs and
+short titles of ours (never the text of a standard), #Obligation of class contract, the not-applicable-with-reason
+pattern of #ClauseNotApplicable, #InfoClass, #ExtRef, #XRef for a record of another environment, the release
+manifest sha256 of a board, the suspect pattern of the requirement links, #AcceptanceRecord and
+#HardwareItem.safetyLevel. A prototype of the matrix view, built in parallel, gave input that this decision takes:
+an item is a stable identity (requirements, condition, method and scope) with runs per configuration, since one
+configuration and status per item cannot show results by revision; the run statuses include
+passed_with_deviation; an item is scoped to a board or the product, and to a port for per-port EMC and power; a
+sensitivity family per item and an owner-accepted change-sensitivity table; a condition may span two clauses; a
+delta record keeps the person's disposition apart from what the engine computes; a part range has a source per
+bound; and a requirement whose item is suspect is not also reported as never qualified. Options considered for the
+place of the records: (a) a new optional qualification document (chosen: the records apply at the level of the
+line replaceable unit and span boards, enclosure and firmware, so they do not fit the board-centred electronics
+document); (b) fields of the electronics document (not chosen: a board is not what is qualified); (c) only links to
+the product life-cycle and test management systems (not chosen: no check could read them, and the model is the
+place a reviewer and an agent read). For the part temperature range: a tempRangeC on the part now, since the
+datasheet records of ADR-EMG-337 are not merged; it moves onto the datasheet operating values once they are. For
+the checks: warnings in v0.22, so a model that adopts the document fills its matrix before the rules bite. For the
+current configuration: the boards' revisions and release manifests come from the electronics document; the product
+revision, the firmware versions and the enclosure revision, which the model does not hold elsewhere, from a
+baseline on the certification basis. Proposed by the implementing agent; it needs the acceptance of a person.
+
+=== Decision
+
+documents.qualification (#QualificationDocument) holds ladders {infoClass, exportClass} (the organisation's
+classes, low to high), bases (CB-*), profiles (ENV-*), items (QI-*), deltas (DELTA-*) and sensitivity (SENS-*); each
+record carries #RecordCore (id, infoClass, title and the common fields). A certification basis names the product (a
+hardware item, normally kind lru, which contains the hardware items of its boards), the contract obligation
+(OBL-*), the domain, the authority, the standards with their editions and the profiles that tailor them, the safety
+standard and level, the workmanship class, the derating policy (DEC-*), the parts policy {decision, list,
+brokerAllowed}, the product's export determination {jurisdiction, class, basis vendor or trade_compliance, ref} and
+the baseline {revision, firmware [{unit, version}], enclosure}. A profile has kind environment, emc or power, its
+basis, appliesTo, phases and conditions {id local to the profile, clauses [STD-X/CLAUSE, local or alias::],
+procedure, category, phase, quantity {kind temperature (degC), altitude (m or ft) or supply_transient (V), min,
+max} only for what a check reads, levelRef (evidence, an xref when restricted) for everything else, requirements,
+ports (hardware interfaces with external: true), applicable, reason, decision}. An item names its condition,
+requirements, clause, method, board or product scope, port, family (else its clause's family in the catalog) and
+runs {configuration {item, revision, boards [{board, revision, manifest sha256}], firmware, enclosure, deviations,
+units}, status planned, claimed, passed, passed_with_deviation (with its deviation) or failed, by {kind person,
+agent or tool, who, role}, date, evidence [{what, extRef, path, sha256, xref, infoClass}], envelope, statement,
+toolResult (a tool's run only), acceptedBy}. The state suspect and carried over are never written: a run is current
+when nothing in the item's scope changed (product revision, firmware and enclosure against the baseline; each
+board's revision and the sha256 of the manifest.json of its release folder now; a board item its board only); the
+item takes the status of its last current run (carried over when only something outside its scope changed), else
+its last result carried over by a delta a person accepted (disposition unaffected, analysis or similarity), else it
+is suspect; without either it is planned. A part has tempRangeC {param tamb, tj or tcase, min, max, source,
+minSource, maxSource}, qualification {grade, standard, screening, approval {status, list, decision}, channel
+manufacturer, authorised, franchised or broker, finish} and export; a board has ambientMinC and internalRiseC; a
+standard clause has family. The rules: qualification.reference_unknown and qualification.result_unaccepted (a
+passed, passed_with_deviation or failed run without the complete acceptance of a person; an agent actor is
+acceptance.actor_not_person) are errors at every tier, opt-in on the new document; in rollout at warn in v0.22 with
+tier row WWWEE (export_pending and evidence_class_exceeds_model excepted), enforce-new planned for v0.23:
+part_temperature_outside_environment (a part range that does not cover the operating temperature of a basis plus
+the largest internal rise, with the derived envelope of the parts and the parts that limit it), item_suspect,
+requirement_unqualified (a requirement verified by test or analysis that no passing and no suspect item settles),
+condition_uncovered (an applicable condition no item names, or one tailored out without a reason),
+part_not_approved, part_source_unauthorised, evidence_class_exceeds_model (an error: a record, or evidence or a
+level reference with an extRef or a path, above the Information class line of DEC-INFO-CLASS on the ladder, or not
+on it), export_class_exceeds_product and export_pending (a warning at tier product and operational).
+engmodel.BuildQualificationMatrix gives the rows, runs, states, changes, the proposals of the accepted sensitivity
+rows and the derived envelopes for the matrix and coverage views. The cautions are part of the decision:
+restricted content (tailored levels, susceptibility results, platform data) is held only as an xref, never its
+content; the licensed text of a standard is never stored, only clause IDs and short titles of ours; no agent sets
+passed, passed_with_deviation or failed, nor determines an export class (a vendor's class is basis vendor, evidence
+only); and the model mirrors the record of qualified status (the product life-cycle system, the signed reports and
+the authority's acceptance) and is not that record.
+
+=== Consequences
+
+- A model that adopts the document sees in the warnings which parts do not fit its environment, which results a change made suspect and which requirements nothing qualifies, before anyone books a test; in v0.23 they become errors from tier product.
+- The suspect rule compares what the model holds; it does not know what a change touched, so every result in the scope of a changed configuration is suspect until it runs again or a person disposes of it in a delta. The finer change kinds (part substitution, layout, finish) and the proposals by them need the release manifest diff, planned next; the sensitivity table proposes by the coarse kinds (product_revision, board_revision, firmware, enclosure) until then.
+- The parts the temperature, approval and export rules read are the parts of the electronics document of the model; a model of several products whose boards carry different parts gets each basis compared with every part until the KiCad placement of each part is read per board.
+- An aggregation of qualification records can be more sensitive than any one of them; the engine cannot classify the document as a whole, only hold each record and piece of evidence at or below the class of the model. The classification function decides the class of a matrix.
+- An engine of v0.21.0 or older rejects the document and the new part, board, interface and clause fields (the schemas are closed), so a project moves its engine pin before it writes them; the authoring contract stays engineering-model.authoring.v12, and the JSON of a part, board or clause without the fields does not change.
+- Planned after this decision, from the design study and the prototype: the manifest diff into change kinds and the "what does this change invalidate" view, the protection-against-transient and derating checks on the datasheet values of ADR-EMG-337, part change notices, per-port applicability checks (an external interface without an EMC condition), board workmanship and materials, reliability inputs and the critical items list, and the export of the basis, the items and the deltas to Gemara and OSCAL.
+
 [[DEC-CODE-EXEMPT-MODEL-ONLY]]
 == DEC-CODE-EXEMPT-MODEL-ONLY: Eight machine elements are model-only and have no code site, so they are exempt from element to code coverage
 

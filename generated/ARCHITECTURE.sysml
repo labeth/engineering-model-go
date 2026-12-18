@@ -830,6 +830,12 @@ package 'engineering-model-go' {
     attribute 'ADR-EMG-335';
 
     @EngineeringElement {
+        sourceId = "ADR-EMG-338";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-338';
+
+    @EngineeringElement {
         sourceId = "AV-COMPOSED-MODEL-CONTENT";
         conceptKind = "engineering_extension";
     }
@@ -7858,6 +7864,105 @@ package 'engineering-model-go' {
     requirement def 'REQ-EMG-367' {
         attribute 'text' : 'String' = "When generation run is requested, the engineering model go shall label each way out of a flow step in a flow view with its condition.";
         attribute 'notes' : 'String' = "ADR-EMG-334. The view projection gives each edge of a way out of a step the condition of the way (view.Edge.Condition): its when, otherwise for the default way, or none; the Mermaid flowchart draws it as the edge label, after the kind of an async way (async: pressed), and a way without a condition keeps its plain arrow. engview and the other generators that draw flow views show the labels. No machine: a stateless projection of one view, with no mode or state; verified by TestRenderFlowLabelsTheWaysOfAFork. Proposed by the implementing agent; it needs the approval of a person. Approved by the repository owner on 2026-12-18, verbatim \"Approve all six (Recommended)\" in the supervising agent's question dialog on pull request #75; the owner reviewed the diff of pull request #75 at 49681c009c0d80e4d40371ff4f1b72f4d93632be (\"I've reviewed it\").";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-390";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-390' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall read the qualification document with its certification bases, environment profiles and their conditions, qualification items and their runs, deltas and sensitivity rows, and report each reference of the document that names no record of a kind its field takes.";
+        attribute 'notes' : 'String' = "ADR-EMG-338. documents.qualification (QualificationDocument, Bundle.Qualification) holds ladders, bases (CB-*), profiles (ENV-*), items (QI-*), deltas (DELTA-*) and sensitivity (SENS-*), each with #RecordCore; the IDs join the IDs of the model (model.duplicate_id) and the entity index, and the conditions of a profile stay fields of it (ENV-X/ID). The example is a valid model at its tier (no error), whose findings are the warnings of the rules in rollout. The schema requires by on a run, deviation on a passed_with_deviation run, a toolResult only on a tool run, degC for a temperature, sha256:<64 hex> for a manifest and the record prefixes, and refuses the derived state suspect. qualification.reference_unknown (an error at every tier, opt-in on the new document) at the field: a basis product (HW-*), obligation (OBL-*), derating and partsPolicy.decision (DEC-*), standards[].standard and safety.standard (STD-*), standards[].profile (ENV-*) and baseline.firmware[].unit (FU-*); a profile basis (CB-*) and appliesTo (HW-*, BRD-*, HWIF-*); a condition requirements, decision, clauses (STD-ID/CLAUSE of a standard of the model) and ports (an HWIF-* with external: true); an item condition (ENV-ID/CONDITION-ID), requirements, clause, board, port, similarTo and the item, boards and firmware units of each run configuration; a delta configuration and dispositions[].item. An alias::ID is left to the composition. engmodel.QualificationDiagnostics reports the findings of the document. No machine: a stateless reading and check of one document, with no mode or state; verified by TestTheQualificationDocumentReadsBack, TestTheQualificationSchemaRefusesBadRecords, TestQualificationReferencesResolve and TestQualificationMatrixOfTheFacade. Proposed by the implementing agent; it needs the approval of a person.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-391";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-391' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall read the operating temperature range, the qualification and the export determination of each part, the cold ambient and internal rise of each board, the external mark of each hardware interface and the sensitivity family of each standard clause.";
+        attribute 'notes' : 'String' = "ADR-EMG-338. A part has tempRangeC {param tamb, tj or tcase, min, max, source, minSource, maxSource} (PartTempRange.BoundSource gives the source of a bound: its own, else source), qualification {grade commercial, industrial, extended, automotive, military, space or uprated, standard, screening, approval {status preferred, approved, restricted, nonstandard, prohibited or pending, list, decision}, channel manufacturer, authorised, franchised or broker, finish} and export {jurisdiction, class, basis vendor or trade_compliance, ref}; its export class satisfies electronics.part_incomplete in place of exportClass, and an approval decision that names no decision is electronics.reference_unknown. A board has ambientMinC and internalRiseC (>= 0); a hardware interface external; a standard clause family, which an item without a family takes. The fields are omitted from YAML and JSON when unset. A tempRangeC moves onto the datasheet operating values of ADR-EMG-337 once they exist. No machine: a stateless reading of one document, with no mode or state; verified by TestTheQualificationDocumentReadsBack, TestTheQualificationSchemaRefusesBadRecords and TestAnItemTakesTheFamilyOfItsClause. Proposed by the implementing agent; it needs the approval of a person.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-392";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-392' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each part whose operating temperature range does not cover the operating temperature that the profiles of a certification basis ask for, with the derived temperature envelope of the parts.";
+        attribute 'notes' : 'String' = "ADR-EMG-338. qualification.part_temperature_outside_environment at electronics.parts[i].tempRangeC, once per part and basis, with a remedy: the applicable temperature conditions of phase operation or without a phase of the profiles of the basis give the low end (the lowest min) and the high end (the highest max, plus the largest internalRiseC of the boards), each with the conditions that set it; a part whose min is above the low end or whose max is below the high end is reported, naming its range, parameter and sources, the ends it misses and the derived envelope of the parts: the range every part with a tempRangeC covers and the parts that limit each end. A storage condition is not compared. In rollout at warn in v0.22 (engineRollouts, ADR-EMG-095) with tier row WWWEE, enforce-new planned for v0.23. No machine: a stateless check, with no mode or state; verified by TestPartTemperatureAgainstTheOperatingProfile and TestTheQualificationExampleReportsEachCheck. Proposed by the implementing agent; it needs the approval of a person.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-393";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-393' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each qualification item whose last result is on a configuration that changed in the scope of the item since it ran and that no delta accepted by a person carries over.";
+        attribute 'notes' : 'String' = "ADR-EMG-338. A run is current when nothing in the scope of its item changed: with no board, the product revision, the firmware version of each unit and the enclosure against the baseline of the basis, and every board of the configuration; with a board, that board only; a board changes when its revision differs from the board's revision or the manifest it pins differs from the sha256 (model.ReleaseManifestDigest) of the manifest.json of the board's release folder now, which must stay inside the model folder, be a regular file and be at most 16 MiB (none without a release or a readable manifest). The item takes the status of its last current run, carried over when only something outside its scope changed; without one, a delta whose acceptedBy is complete and names a person, with the disposition unaffected, analysis or similarity for the item and a configuration current in its scope (or none), carries its last result over; else the item is suspect; an item without a result is planned. qualification.item_suspect at qualification.items[i], naming each change, with a remedy; suspect is reported, never written. In rollout at warn in v0.22 with tier row WWWEE, enforce-new planned for v0.23. No machine: a stateless comparison of configurations, with no mode or state; verified by TestAnItemIsSuspectWhenItsConfigurationChanged, TestAnAcceptedDeltaCarriesAResultOver and TestReleaseManifestDigest. Proposed by the implementing agent; it needs the approval of a person.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-394";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-394' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each requirement under the qualification document with the verification method test or analysis that no qualification item passing or suspect on the current configuration settles.";
+        attribute 'notes' : 'String' = "ADR-EMG-338. qualification.requirement_unqualified at requirements[i] with a remedy: a requirement that an applicable condition or an item names, whose verificationMethods include test or analysis, none of whose items has the state passed or passed_with_deviation and none of which is suspect (a suspect item is qualification.item_suspect, so a requirement that was qualified is not reported twice); the message names each item with its state, or says that no item names it. In rollout at warn in v0.22 with tier row WWWEE, enforce-new planned for v0.23. No machine: a stateless check, with no mode or state; verified by TestARequirementWithNoPassingItemIsUnqualified, TestARequirementWithPlannedItemsIsUnqualified and TestTheQualificationExampleReportsEachCheck. Proposed by the implementing agent; it needs the approval of a person.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-395";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-395' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each applicable profile condition that no qualification item covers and each condition tailored out without a reason.";
+        attribute 'notes' : 'String' = "ADR-EMG-338. qualification.condition_uncovered with a remedy: at qualification.profiles[i].conditions[j], a condition without applicable: false that no item names in its condition; at .reason, a condition with applicable: false and no reason. In rollout at warn in v0.22 with tier row WWWEE, enforce-new planned for v0.23. No machine: a stateless check, with no mode or state; verified by TestAConditionNeitherCoveredNorTailoredOut. Proposed by the implementing agent; it needs the approval of a person.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-396";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-396' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report, for each certification basis, each part that is not approved against its parts policy and each part from a broker that the policy does not allow or no decision approves.";
+        attribute 'notes' : 'String' = "ADR-EMG-338. qualification.part_not_approved at electronics.parts[i].qualification.approval: an approval prohibited or pending, nonstandard without a decision, or none when the basis has a partsPolicy; qualification.part_source_unauthorised at electronics.parts[i].qualification.channel: the channel broker when the parts policy does not have brokerAllowed: true, or when the approval names no decision; each with the basis and a remedy. In rollout at warn in v0.22 with tier row WWWEE, enforce-new planned for v0.23. No machine: a stateless check, with no mode or state; verified by TestAPartNotApprovedOrFromAnUnauthorisedSource. Proposed by the implementing agent; it needs the approval of a person.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-397";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-397' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each qualification record, piece of evidence or level reference that the model holds above its own information class or with a class the ladder of the organisation does not list.";
+        attribute 'notes' : 'String' = "ADR-EMG-338. qualification.evidence_class_exceeds_model, an error at every tier, in rollout at warn in v0.22 (enforce-new planned for v0.23), with a remedy: with qualification.ladders.infoClass and the class of the line \"Information class: <level>\" of the DEC-INFO-CLASS decision, at the infoClass of a basis, profile, item, delta or sensitivity row, and at a piece of evidence of a run or a level reference that has an extRef or a path, whose infoClass.level is above the class of the model on the ladder, or not on it; an xref alone is existence only and is never reported. Without the ladder or the line nothing is compared. No machine: a stateless check, with no mode or state; verified by TestEvidenceAboveTheModelClass. Proposed by the implementing agent; it needs the approval of a person.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-398";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-398' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each part whose export class is above the export class of the product of a certification basis and, at tier product or operational, each product or part whose export class is still pending.";
+        attribute 'notes' : 'String' = "ADR-EMG-338. qualification.export_class_exceeds_product at electronics.parts[i] (tier row WWWEE): with qualification.ladders.exportClass, a part whose export.class (else exportClass) is above the export.class of the basis, both on the ladder; qualification.export_pending, a warning at tier product and operational, at qualification.bases[i].export for a basis without an export class or with pending or not-set, and at electronics.parts[i] for a part whose class is pending or not-set; each with a remedy. The engine never determines an export class: trade compliance does. Both in rollout at warn in v0.22, enforce-new planned for v0.23. No machine: a stateless check, with no mode or state; verified by TestAPartExportClassAgainstTheProduct. Proposed by the implementing agent; it needs the approval of a person.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-399";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-399' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each qualification run that records a passed, passed with deviation or failed result without the complete acceptance of a person.";
+        attribute 'notes' : 'String' = "ADR-EMG-338. qualification.result_unaccepted, an error at every tier (opt-in on the new document, no rollout), at qualification.items[i].runs[k].acceptedBy with a remedy, for a run with the status passed, passed_with_deviation or failed whose acceptedBy is missing or lacks actor, date, statement or decisionRef, or independence; an acceptedBy of a run, a delta or a sensitivity row whose actor names an AI model, a bot or an agent is acceptance.actor_not_person, and one that does not resolve model.invalid_acceptance (the rules of #AcceptanceRecord). A claimed or planned run needs none: claimed is what an agent writes. No tool of the engine writes acceptedBy. No machine: a stateless check, with no mode or state; verified by TestAResultNeedsTheAcceptanceOfAPerson and TestTheQualificationExampleReportsEachCheck. Proposed by the implementing agent; it needs the approval of a person.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-400";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-400' {
+        attribute 'text' : 'String' = "When go api call is received, the engineering model go shall give the qualification matrix of a model with each qualification item, its runs, its state on the current configuration, what changed since a suspect result, the dispositions the accepted sensitivity rows propose and the derived temperature envelope of each certification basis.";
+        attribute 'notes' : 'String' = "ADR-EMG-338. engmodel.BuildQualificationMatrix(bundle) (validate.BuildQualificationMatrix) gives QualificationMatrix {Rows, Envelopes}: a row per item in model order {Item, Path, Basis, Product, Condition, Clause (the first clause of its condition when it names none), Requirements, Method, Board, Port, Family (its own, else its clause's), State, CarriedOver, CarriedBy, Changes [{Kind product_revision, board_revision, firmware or enclosure, Text}], Proposals [{Sensitivity, Change, Qualifier, Disposition}] from the sensitivity rows accepted by a person whose change kind is among the changes and whose family is the item's, Runs [{Path, Status, By, Date, Configuration, Current, Changes, Evidence [{What, Ref (system:kind:ref@version, a path or xref:env/id), Pinned, Restricted}], ToolResult, AcceptedBy}]} and an envelope per basis (REQ-EMG-392). It reads the model and the release manifests, nothing else; a bundle without the document has an empty matrix. No machine: a stateless answer to one call, with no mode or state; verified by TestTheQualificationMatrix and TestQualificationMatrixOfTheFacade. Proposed by the implementing agent; it needs the approval of a person.";
     }
 
     @EngineeringElement {
