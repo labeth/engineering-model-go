@@ -3823,3 +3823,75 @@ requirements:
       - IF-CLI-ENGVIEW
       - DO-VIEW-DIAGRAM
     realizes: [CAP-EMG-PUBLICATION]
+  - id: REQ-EMG-368
+    status: proposed
+    text: 'When model check is requested, the engineering model go shall read the events each flow step raises.'
+    notes: 'ADR-EMG-336. A flow step has the optional raises, a list of event IDs (behavior.events or catalog.events) in the order the events happen; FlowStep.Raises in Go, a list of strings in the CUE schema (#FlowStep), omitted from YAML and JSON when empty, so a flow without raises encodes as before. The composition qualifies the raises of a composed flow with the alias of the dependency and drops an entry its publication does not show. The authoring contract types raises as list<string>. No machine: a stateless reading of one document, with no mode or state; verified by TestFlowStepReadsTheEventsItRaises, TestFlowStepRaisesSchemaTakesAListOfIDs, TestFlowStepRaisesEncodesOnlyWhenSet and TestComposedRaisesAreQualifiedAndCheckedByTheComposition. Proposed by the implementing agent; it needs the approval of a person.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a step writes raises: [EVT-SAMPLE-TAKEN, EVT-TEMP-HIGH], then the loaded step raises EVT-SAMPLE-TAKEN and EVT-TEMP-HIGH in that order, and a step without raises has none; raises: EVT-SAMPLE-TAKEN, raises: {event: EVT-SAMPLE-TAKEN} and raises: [7] are refused by the schema; the JSON of a step with raises holds "Raises":["EVT-SAMPLE-TAKEN"], and neither the JSON nor the YAML of a step without raises holds the field; a flow of the sensor dependency whose step raises EVT-SAMPLE-TAKEN, which the publication shows, and EVT-HIDDEN, which it does not, is composed with the raises sensor::EVT-SAMPLE-TAKEN only.'
+    appliesTo:
+      - FU-MODEL-LOADER
+      - FU-SYSTEM-COMPOSITION
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-AUTHORING]
+  - id: REQ-EMG-369
+    status: proposed
+    text: 'When model check is requested, the engineering model go shall report each event a flow step raises that is no behavior event and no catalog event.'
+    notes: 'ADR-EMG-336. behavior.raises_unknown_event, an error at every tier, at authoredArchitecture.flows[i].steps[j].raises[k] with a remedy; a blank entry is unknown too. An alias::EVT entry the bundle does not have is left to the composition, which reports one no selected publication shows as composition.unpublished_reference (raises is a reference field), so it is reported once; an imported alias:: flow is checked in its own model. In rollout at warn in v0.22 (engineRollouts, ADR-EMG-095): through Bundle a finding is a warning with maturity warn, an error when lifecycle.raise names the code; enforce-new planned for v0.23. No machine: a stateless check of one flow step, with no mode or state; verified by TestRaisesOfAnUnknownEventIsAnError, TestImportedFlowsRaiseButAreNotChecked, TestRaisesRulesAreAtWarnThroughBundle and TestComposedRaisesAreQualifiedAndCheckedByTheComposition. Proposed by the implementing agent; it needs the approval of a person.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a step raises EVT-START, EVT-TERM, EVT-GONE, a blank entry and robot::EVT-REMOTE, where EVT-START and EVT-TERM are behavior events, then behavior.raises_unknown_event, an error with a remedy, at authoredArchitecture.flows[0].steps[0].raises[2] and raises[3] and at no other entry; through Bundle the finding of EVT-GONE is a warning with maturity warn, and an error when lifecycle.raise names behavior.raises_unknown_event; a step of the imported flow robot::FLOW-R that raises EVT-GONE is no finding; a project step that raises sensor::EVT-SAMPLE-TAKEN and sensor::EVT-HIDDEN, of which the sensor publication shows only the first, gives only composition.unpublished_reference at :behavior.flows[0].steps[0].raises[1].'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - FU-SYSTEM-COMPOSITION
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-VALIDATION]
+  - id: REQ-EMG-370
+    status: proposed
+    text: 'When model check is requested, the engineering model go shall report each event a flow step raises that no machine transition is triggered by.'
+    notes: 'ADR-EMG-336. behavior.raised_event_unhandled, a warning at every tier, at authoredArchitecture.flows[i].steps[j].raises[k] with a remedy, for a behavior or catalog event that no transition of any machine, an imported one included, has as on; an unknown event is behavior.raises_unknown_event instead. A raises entry counts as a use of the event for behavior.event_unused. In rollout at warn in v0.22 (engineRollouts, ADR-EMG-095), enforce-new planned for v0.23. No machine: a stateless check of one flow step, with no mode or state; verified by TestARaisedEventNoTransitionHandlesIsAWarning. Proposed by the implementing agent; it needs the approval of a person.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a step raises EVT-START, EVT-TERM, the behavior event EVT-LOGGED and the catalog event EVT-SAMPLE, where transitions are on EVT-START and EVT-TERM only, then behavior.raised_event_unhandled, a warning with a remedy, at authoredArchitecture.flows[0].steps[0].raises[2] and raises[3] and at no other entry; EVT-LOGGED is then no behavior.event_unused, and in the same model without raises it is the one behavior.event_unused.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-VALIDATION]
+  - id: REQ-EMG-371
+    status: proposed
+    text: 'When model check is requested, the engineering model go shall report each machine transition that is triggered by an event no flow step raises, in a model whose flow steps raise events.'
+    notes: 'ADR-EMG-336. behavior.transition_unreached, a warning at every tier, at authoredArchitecture.machines[i].transitions[j].on with a remedy, only when a step of a local flow has a raises entry, so a model without raises is not asked. The raised events are those of every flow, an imported alias:: flow included; a transition without on and an imported alias:: machine are not asked. In rollout at warn in v0.22 (engineRollouts, ADR-EMG-095), enforce-new planned for v0.23. No machine: a stateless check of the transitions against the flows, with no mode or state; verified by TestATransitionNoStepRaisesTheEventOfIsAWarning and TestImportedFlowsRaiseButAreNotChecked. Proposed by the implementing agent; it needs the approval of a person.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the one step that raises anything raises EVT-START, and SM-RUN has TR-START on EVT-START, TR-TERM on EVT-TERM and TR-AUTO without on, and robot::SM-REMOTE has a transition on robot::EVT-REMOTE, then behavior.transition_unreached, a warning with a remedy, at authoredArchitecture.machines[0].transitions[1].on only; the same model without raises, a model whose step raises EVT-START and EVT-TERM, and a model whose local step raises EVT-START while the imported flow robot::FLOW-R raises EVT-TERM report no finding.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-VALIDATION]
+  - id: REQ-EMG-372
+    status: proposed
+    text: 'When go api call is received, the engineering model go shall give, for each step of a path through a flow, the state of each machine before and after the step and the transitions the events the step raises take.'
+    notes: 'ADR-EMG-336. engmodel.ReplayFlow(bundle, flowID, path) and AuthoredArchitecture.ReplayFlow take the step IDs of the path in order: the first an entry of the flow when it has entries, each next one a way out (next) or an onError step of the one before. Every machine starts at its initial state; for each event a step raises, in order, each machine takes the first transition in model order from its current state whose on is the event. Guards are not evaluated, effects not applied: a move gives event, machine, transition, from, to and the unevaluated guard. Findings per step: event_unhandled (no transition of any machine is on the event), event_ignored (the machine has a transition on the event, none from its current state, so it stays) and transition_ambiguous (several from the state, the first taken); a machine with no transition on the event does not take part. An unknown flow, an empty path, an unknown step, a first step that is no entry and a step that does not follow the one before are errors. The bundle is read only and not composed. No machine: a stateless answer to one call, with no mode or state of its own; verified by TestReplayFlowMovesTheMachinesStepByStep, TestReplayFlowFollowsAnErrorStepAndWritesNothing, TestReplayFlowRefusesAPathTheFlowDoesNotHave and TestReplayFlowAndFlowPathOfTheFacade. Proposed by the implementing agent; it needs the approval of a person.'
+    verificationMethods: [test]
+    verificationCriteria: 'When SM-ALARM (initial STATE-IDLE) has TR-ALARM-RAISE from STATE-IDLE to STATE-ALARM on EVT-TEMP-HIGH with the guard temperature >= threshold, TR-ALARM-ACK from STATE-ALARM to STATE-ACKED on EVT-ALARM-ACK and TR-ALARM-CLEAR from STATE-ACKED on EVT-TEMP-NORMAL, SM-LOG (initial STATE-LOGGING) has TR-LOG-HIGH-KEEP and TR-LOG-HIGH-FULL from STATE-LOGGING on EVT-TEMP-HIGH, and the path sample, alarm, ack, done raises EVT-SAMPLE-TAKEN, EVT-TEMP-HIGH, EVT-ALARM-ACK twice and nothing, then the machines start at STATE-IDLE and STATE-LOGGING; sample moves nothing with event_unhandled; alarm moves SM-ALARM by TR-ALARM-RAISE to STATE-ALARM with the unevaluated guard temperature >= threshold and SM-LOG by TR-LOG-HIGH-KEEP to STATE-LOGGING with transition_ambiguous; ack moves SM-ALARM by TR-ALARM-ACK to STATE-ACKED and gives event_ignored for the second EVT-ALARM-ACK in STATE-ACKED; done moves nothing; the onError path sample, alarm, fault ends with SM-ALARM in STATE-ALARM and event_ignored for EVT-TEMP-NORMAL, and leaves the model unchanged; FLOW-GONE, an empty path, the step gone, a path starting at alarm and the path sample, ack are errors; through the facade, the led step of the console flow moves SM-LED by TR-LED-ON from STATE-OFF to STATE-ON with the unevaluated guard command == on.'
+    appliesTo:
+      - FU-MODEL-LOADER
+      - IF-GO-MODEL-LOADING
+      - DO-MODEL-BUNDLE
+      - EVT-GO-API-CALL-RECEIVED
+      - FLOW-GO-READ-MODEL
+    realizes: [CAP-EMG-GO-API]
+  - id: REQ-EMG-373
+    status: proposed
+    text: 'When go api call is received, the engineering model go shall give the path through a flow that the ways chosen at its forks take.'
+    notes: 'ADR-EMG-336. engmodel.FlowPath(bundle, flowID, start, choices), AuthoredArchitecture.FlowPath and Flow.PathOf start at start, or at the one entry of the flow when start is "", and follow each step by its one way out, or by the way choices names for the step ID: the step a way leads to, the when of a way (trimmed, without case), FlowChoiceOtherwise ("otherwise") for the otherwise way, or an onError step; the path ends at a step without a way out. A fork without a choice, a choice that names no way of its step, a choice for a step the flow does not have, a start that is no entry, several entries without a start, an unknown flow and a path that comes back to a step are errors. No machine: a stateless answer to one call, with no mode or state; verified by TestFlowPathOfTheWaysChosenAtTheForks, TestFlowPathRefusesAnOpenOrUnknownChoice and TestReplayFlowAndFlowPathOfTheFacade. Proposed by the implementing agent; it needs the approval of a person.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the sample step has the ways {to: alarm, when: too hot} and {to: done, otherwise: true} and alarm the way ack and the onError step fault, then the choice TOO HOT gives sample, alarm, ack, done, otherwise gives sample, done, and alarm at sample with fault at alarm gives sample, alarm, fault; from the start sample with done chosen the path is sample, done; no choice at sample is an error that names the ways alarm, done, the choice too cold, a choice for the step gone, the start alarm, a flow with two entries and no start, the unknown flow FLOW-GONE and a flow whose steps a and b lead to each other are errors.'
+    appliesTo:
+      - FU-MODEL-LOADER
+      - IF-GO-MODEL-LOADING
+      - DO-MODEL-BUNDLE
+      - EVT-GO-API-CALL-RECEIVED
+      - FLOW-GO-READ-MODEL
+    realizes: [CAP-EMG-GO-API]

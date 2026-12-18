@@ -399,6 +399,7 @@ func (v *bundleValidator) appendPackageDiagnostics(asOf time.Time) {
 	v.diags = append(v.diags, append(behaviorDiagnostics(authored, b.Architecture.Semantics, v.requirementIDs()), interfaceDiagnostics(authored, v.kindByID)...)...)
 	v.diags = append(v.diags, catalogNameDiagnostics(b.Catalog.Catalog)...)
 	v.diags = append(v.diags, deploymentDiagnostics(authored)...)
+	v.diags = append(v.diags, raisesDiagnostics(authored, b.Catalog.Catalog.Events)...)
 	v.diags = append(v.diags, assuranceLinkDiagnostics(authored)...)
 	v.diags = append(v.diags, assuranceConsistencyDiagnostics(authored)...)
 	v.diags = append(v.diags, acceptanceDiagnostics(b)...)

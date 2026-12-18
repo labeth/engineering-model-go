@@ -55,7 +55,7 @@ func severityOf(d validate.RuleDoc, rows map[string]string) string {
 var remedyFuncs = []func(string) string{
 	validate.RequiredRemedy, validate.StrategyRemedy, validate.SupersedeRemedy, validate.EnterpriseRemedy,
 	validate.AccountabilityRemedy, validate.ExtensionRemedy, validate.ElectronicsRemedy, validate.FlowConditionRemedy,
-	validate.DeploymentRemedy,
+	validate.DeploymentRemedy, validate.RaisesRemedy,
 }
 
 // remedyOf returns the remedy the engine attaches to a code, if any.
