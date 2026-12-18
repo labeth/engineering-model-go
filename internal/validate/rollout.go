@@ -123,10 +123,10 @@ var engineRollouts = []RuleRollout{
 	{Code: "capability.fit_missing", Maturity: MaturityEnforceNew, Since: "v0.21",
 		Note: "a link to a business capability without fit (ADR-EMG-296); a warning in v0.20, at enforce-new since v0.21, enforce planned for v0.22"},
 	// The 14 rows above went from warn (v0.20) to enforce-new in v0.21; none
-	// is a core or gate code. No rule of v0.19 or earlier is below enforce. model.prefix_reserved (the
-	// prefix registry of the strategy documents, ADR-EMG-293), a warning in
-	// v0.17 and at enforce-new in v0.18, is enforced since v0.19 and listed
-	// in testdata/enforced-codes.txt. The electronics rules (ADR-EMG-310 to
+	// is a core or gate code. No rule of v0.19 or earlier is below enforce.
+	// model.prefix_reserved (the prefix registry of the strategy documents,
+	// ADR-EMG-293), a warning in v0.17 and at enforce-new in v0.18, is
+	// enforced since v0.19 and listed in testdata/enforced-codes.txt. The electronics rules (ADR-EMG-310 to
 	// ADR-EMG-331) fire only on a model with the electronics document, so
 	// they are opt-in codes and have no row.
 }

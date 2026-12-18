@@ -7,9 +7,9 @@ package validate
 // capability. Each code is tier keyed (rowOwnership: a warning at poc and
 // prototype, an error from mvp) and in rollout (engineRollouts: a warning in
 // v0.20, at enforce-new since v0.21), so a module of reference data converted
-// from another system starts with a backlog, not a red build. The references themselves
-// (an owner that names nothing, a parent of another prefix) are the strategy
-// reference rules (strategy.go).
+// from another system starts with a backlog, not a red build. The references
+// themselves (an owner that names nothing, a parent of another prefix) are
+// the strategy reference rules (strategy.go).
 
 import (
 	"fmt"

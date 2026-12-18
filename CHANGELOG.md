@@ -89,7 +89,9 @@ v0.20.1 or older rejects a model that writes them, so move the engine pin before
     `process.standard_edition_missing`, `process.flow_version_missing`, `process.flow_owner_missing`,
     `strategy.initiative_owner_missing`, `decision.draft` and `decision.draft_incomplete` (ADR-EMG-299). Fix a finding
     by naming the owner as a record ID (`ROLE-`, `ORG-`, `TEAM-`, `ACT-` or `STK-`), the `fit` of the link, the
-    standard's `edition`, the flow's `version` and `owner` or the initiative's `owner`, or by deciding the draft.
+    standard's `edition`, the flow's `version` and `owner` or the initiative's `owner`, or by writing the missing
+    date, context, decision text and consequences of a draft and then deciding it (a decided decision without them
+    is a core error).
   - Tier row WWWEE (an error at product and operational): `decision.superseded_by_missing` and
     `decision.supersede_unlinked` (ADR-EMG-298). Fix a finding by naming the successor in `supersededBy` and listing the
     superseded decision in the successor's `supersedes`.
@@ -110,14 +112,16 @@ v0.20.1 or older rejects a model that writes them, so move the engine pin before
   and reviewed pull request #75; REQ-EMG-362 to REQ-EMG-367 are verified, with their linked tests and the RED checks
   of `scripts/red-checks/REQ-EMG-362.json` to `REQ-EMG-367.json` (`engws status-suggest`).
 - The notes of REQ-EMG-347, REQ-EMG-348, REQ-EMG-352, REQ-EMG-354, REQ-EMG-357 and REQ-EMG-359 and the verification
-  criteria of REQ-EMG-354 (at mvp the accountability codes are errors) say the maturity of the promoted rules.
+  criteria of REQ-EMG-354, REQ-EMG-357 and REQ-EMG-359 say the maturity of the promoted rules (an error at the tier
+  severity that a located POA&M defers entry defers); these amendments are for the owner to review with this
+  release.
 
 ### Tests
 
 - The tests that held the `warn` stage of the promoted rules hold `enforce-new`: a finding is an error at its tier
   severity with `maturity: enforce-new`, and a located defers entry of an open POA&M item defers it to a warning
   (`TestEnterpriseRulesAreEnforcedForNewFindings`, `TestExtensionRulesAreEnforcedForNewFindings`,
-  `TestProcessStepGroupIsEnforcedForNewFindings`). The RED checks of REQ-EMG-357 and REQ-EMG-359 name the renamed test.
+  `TestProcessStepGroupIsEnforcedForNewFindings`, `TestAccountabilityRulesFollowTheTier`). The RED checks of REQ-EMG-357 and REQ-EMG-359 name the renamed test.
 
 ## [0.20.1] — 2026-12-15: `engws check` runs the node check wrapper
 
