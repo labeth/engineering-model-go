@@ -53,12 +53,10 @@ func TestRaisesOfAnUnknownEventIsAnError(t *testing.T) {
 }
 
 // A raised behavior or catalog event that no machine transition has as on
-// is behavior.raised_event_unhandled, a warning; a behavior event that only
-// a raises entry names is no behavior.event_unused.
+// is behavior.raised_event_unhandled, a warning.
 // TRLC-LINKS: REQ-EMG-370
 func TestARaisedEventNoTransitionHandlesIsAWarning(t *testing.T) {
-	b := raisesBundle("EVT-START", "EVT-TERM", "EVT-LOGGED", "EVT-SAMPLE")
-	got, remedies := raisesFindings(b)
+	got, remedies := raisesFindings(raisesBundle("EVT-START", "EVT-TERM", "EVT-LOGGED", "EVT-SAMPLE"))
 	want := []string{
 		"behavior.raised_event_unhandled warning authoredArchitecture.flows[0].steps[0].raises[2]",
 		"behavior.raised_event_unhandled warning authoredArchitecture.flows[0].steps[0].raises[3]",
@@ -66,13 +64,26 @@ func TestARaisedEventNoTransitionHandlesIsAWarning(t *testing.T) {
 	if !reflect.DeepEqual(got, want) || !remedies {
 		t.Errorf("findings = %v (remedies %v)\nwant %v", got, remedies, want)
 	}
-	for _, d := range Bundle(b) {
-		if d.Code == "behavior.event_unused" && strings.Contains(d.Message, "EVT-LOGGED") {
-			t.Errorf("a raised event is unused: %+v", d)
+}
+
+// A behavior event that only a raises entry names is no
+// behavior.event_unused; without the raises entry it is.
+// TRLC-LINKS: REQ-EMG-370
+func TestARaisedEventIsUsed(t *testing.T) {
+	unusedLogged := func(b model.Bundle) int {
+		n := 0
+		for _, d := range codesOf(Bundle(b), "behavior.event_unused") {
+			if strings.Contains(d.Message, `"EVT-LOGGED"`) {
+				n++
+			}
 		}
+		return n
 	}
-	if unused := codesOf(Bundle(raisesBundle()), "behavior.event_unused"); len(unused) != 1 || !strings.Contains(unused[0].Message, "EVT-LOGGED") {
-		t.Errorf("without raises, event_unused = %+v, want EVT-LOGGED", unused)
+	if n := unusedLogged(raisesBundle("EVT-START", "EVT-TERM", "EVT-LOGGED")); n != 0 {
+		t.Errorf("a raised event is unused %d times", n)
+	}
+	if n := unusedLogged(raisesBundle()); n != 1 {
+		t.Errorf("without raises, EVT-LOGGED is unused %d times, want 1", n)
 	}
 }
 

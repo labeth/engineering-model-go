@@ -9,27 +9,36 @@ import (
 // FlowChoiceOtherwise chooses the otherwise way of a fork in Flow.PathOf.
 const FlowChoiceOtherwise = "otherwise"
 
-// PathOf is the path through the flow that the ways chosen at its forks
-// give, the step IDs in order, for ReplayFlow (ADR-EMG-336). It starts at
-// start, or at the one entry of the flow when start is "", and follows each
-// step by its one way out; at a step with several ways out, and at any step
-// whose way the caller chooses, by the way choices names for the step ID:
-// the step a way leads to, the when of a way (compared trimmed and without
-// case), FlowChoiceOtherwise for the otherwise way, or an onError step. The
-// path ends at a step without a way out. A start that is no entry, a flow
-// with several entries and no start, an unknown step, a fork without a
-// choice, a choice that names no way of its step, a choice for a step the
-// flow does not have and a path that comes back to a step (give a loop as
-// step IDs to ReplayFlow) are errors.
+// FlowChoices are the choices that give a path through a flow (ADR-EMG-336):
+// the step it starts at ("" for the one entry of the flow) and, by step ID,
+// the way chosen at that step: the step a way leads to, the when of a way
+// (compared trimmed and without case), FlowChoiceOtherwise for the
+// otherwise way, or an onError step.
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 // TRLC-LINKS: REQ-EMG-373
-func (f Flow) PathOf(start string, choices map[string]string) ([]string, error) {
+type FlowChoices struct {
+	Start string            `json:"start,omitempty"`
+	Ways  map[string]string `json:"ways,omitempty"`
+}
+
+// PathOf is the path through the flow that the choices give, the step IDs
+// in order, for ReplayFlow (ADR-EMG-336). It starts at choices.Start, or at
+// the one entry of the flow, and follows each step by its one way out, or
+// by the way chosen for the step, which a step with several ways out
+// needs; the path ends at a step without a way out. A start that is no
+// entry, a flow with several entries and no start, an unknown step, a fork
+// without a choice, a choice that names no way of its step, a choice for a
+// step the flow does not have and a path that comes back to a step (give a
+// loop as step IDs to ReplayFlow) are errors.
+// ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
+// TRLC-LINKS: REQ-EMG-373
+func (f Flow) PathOf(choices FlowChoices) ([]string, error) {
 	byID := stepsByID(f)
-	chosen, err := trimmedChoices(f, byID, choices)
+	ways, err := trimmedChoices(f, byID, choices.Ways)
 	if err != nil {
 		return nil, err
 	}
-	id, err := pathStart(f, start)
+	id, err := pathStart(f, choices.Start)
 	if err != nil {
 		return nil, err
 	}
@@ -45,26 +54,26 @@ func (f Flow) PathOf(start string, choices map[string]string) ([]string, error) 
 		}
 		seen[id] = true
 		path = append(path, id)
-		if id, err = nextOnPath(f, s, chosen); err != nil {
+		if id, err = nextOnPath(f, s, ways); err != nil {
 			return nil, err
 		}
 	}
 	return path, nil
 }
 
-// trimmedChoices is the choices with trimmed step IDs and ways, the first
-// in sorted order of two keys that trim to one ID; a choice for a step the
-// flow does not have is an error.
+// trimmedChoices is the chosen ways with trimmed step IDs and ways, the
+// first in sorted order of two keys that trim to one ID; a choice for a
+// step the flow does not have is an error.
 // TRLC-LINKS: REQ-EMG-373
-func trimmedChoices(f Flow, byID map[string]FlowStep, choices map[string]string) (map[string]string, error) {
-	out := make(map[string]string, len(choices))
-	for _, k := range sortedKeys(choices) {
+func trimmedChoices(f Flow, byID map[string]FlowStep, ways map[string]string) (map[string]string, error) {
+	out := make(map[string]string, len(ways))
+	for _, k := range sortedKeys(ways) {
 		id := strings.TrimSpace(k)
 		if _, ok := byID[id]; !ok {
 			return nil, fmt.Errorf("a way is chosen for step %q, which is not a step of flow %q", id, f.ID)
 		}
 		if _, dup := out[id]; !dup {
-			out[id] = strings.TrimSpace(choices[k])
+			out[id] = strings.TrimSpace(ways[k])
 		}
 	}
 	return out, nil
@@ -89,9 +98,9 @@ func pathStart(f Flow, start string) (string, error) {
 // nextOnPath is the step after s on the path, or "" at a step without a way
 // out: the chosen way, else the one way out.
 // TRLC-LINKS: REQ-EMG-373
-func nextOnPath(f Flow, s FlowStep, choices map[string]string) (string, error) {
+func nextOnPath(f Flow, s FlowStep, ways map[string]string) (string, error) {
 	id := strings.TrimSpace(s.ID)
-	if choice, ok := choices[id]; ok {
+	if choice, ok := ways[id]; ok {
 		if to := wayOf(s, choice); to != "" {
 			return to, nil
 		}
@@ -107,19 +116,14 @@ func nextOnPath(f Flow, s FlowStep, choices map[string]string) (string, error) {
 }
 
 // wayOf is the step the choice leads to from s: a way out to it, the way
-// out whose when it is, the otherwise way for FlowChoiceOtherwise, or an
-// onError step; "" when it names none.
+// out whose condition it names, or an onError step; "" when it names none.
 // TRLC-LINKS: REQ-EMG-373
 func wayOf(s FlowStep, choice string) string {
-	for _, w := range s.Next {
-		if strings.TrimSpace(w.To) == choice {
-			return choice
-		}
+	if containsTrimmed(s.Next.Steps(), choice) {
+		return choice
 	}
-	for _, w := range s.Next {
-		if c := w.Condition(); (c != "" && strings.EqualFold(c, choice)) || (w.Otherwise && choice == FlowChoiceOtherwise) {
-			return strings.TrimSpace(w.To)
-		}
+	if to := wayByCondition(s.Next, choice); to != "" {
+		return to
 	}
 	if containsTrimmed(s.OnError, choice) {
 		return choice
@@ -127,14 +131,37 @@ func wayOf(s FlowStep, choice string) string {
 	return ""
 }
 
+// wayByCondition is the step of the first way whose when is the choice
+// (without case), or of the otherwise way for FlowChoiceOtherwise; "" when
+// no way has that condition.
+// TRLC-LINKS: REQ-EMG-373
+func wayByCondition(ways FlowNext, choice string) string {
+	for _, w := range ways {
+		if namesCondition(w, choice) {
+			return strings.TrimSpace(w.To)
+		}
+	}
+	return ""
+}
+
+// namesCondition reports whether the choice names the condition of the way.
+// TRLC-LINKS: REQ-EMG-373
+func namesCondition(w FlowWay, choice string) bool {
+	if w.Otherwise {
+		return choice == FlowChoiceOtherwise
+	}
+	c := w.Condition()
+	return c != "" && strings.EqualFold(c, choice)
+}
+
 // FlowPath is Flow.PathOf of the flow with the trimmed ID flowID; an
 // unknown flow is an error.
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 // TRLC-LINKS: REQ-EMG-373
-func (a AuthoredArchitecture) FlowPath(flowID, start string, choices map[string]string) ([]string, error) {
+func (a AuthoredArchitecture) FlowPath(flowID string, choices FlowChoices) ([]string, error) {
 	f, ok := a.flowByID(flowID)
 	if !ok {
 		return nil, fmt.Errorf("flow %q is not in the model", strings.TrimSpace(flowID))
 	}
-	return f.PathOf(start, choices)
+	return f.PathOf(choices)
 }

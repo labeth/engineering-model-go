@@ -4387,8 +4387,9 @@ decisions:
     every machine before and after it, the transitions taken (event, machine, transition, from, to and the unevaluated
     guard) and findings: event_unhandled (no transition of any machine is on the event), event_ignored (the machine has
     transitions on the event, none from its current state, so it stays) and transition_ambiguous (several from the state;
-    the first in model order is taken). Flow.PathOf(start, choices) and engmodel.FlowPath give the path of the ways
-    chosen at the forks, by the step a way leads to, its when, otherwise or an onError step. Both read the model only
+    the first in model order is taken). Flow.PathOf(choices) and engmodel.FlowPath(bundle, flowID, choices) give the
+    path of the ways chosen at the forks (FlowChoices {Start, Ways}), by the step a way leads to, its when, otherwise or
+    an onError step. Both read the model only
     and are deterministic.
   consequences:
   - 'A model without raises reports nothing new: every rule fires only on a raises entry, and transition_unreached only in a model that writes one. A project that adds raises sees the findings as warnings through v0.22; behavior.raises_unknown_event becomes an error at every tier when the rule is promoted to enforce-new, and lifecycle.raise makes it one earlier.'

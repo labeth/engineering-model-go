@@ -89,6 +89,7 @@ type (
 	Expected                    = model.Expected
 	Flow                        = model.Flow
 	FlowOutcomes                = model.FlowOutcomes
+	FlowChoices                 = model.FlowChoices
 	FlowNext                    = model.FlowNext
 	FlowReplay                  = model.FlowReplay
 	FlowReplayStep              = model.FlowReplayStep

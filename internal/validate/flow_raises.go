@@ -60,61 +60,76 @@ var raisesRuleDocs = []RuleDoc{
 // TRLC-LINKS: REQ-EMG-369, REQ-EMG-370, REQ-EMG-371
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func raisesDiagnostics(a model.AuthoredArchitecture, catalogEvents []model.CatalogEntry) []Diagnostic {
-	known := refSet{}
-	for _, e := range a.Events {
-		known.add(e.ID)
+	c := newRaisesChecker(a, catalogEvents)
+	var diags []Diagnostic
+	raisesAny := false
+	for i, f := range a.Flows {
+		if !strings.Contains(f.ID, "::") {
+			found, raises := c.flowDiagnostics(i, f)
+			diags, raisesAny = append(diags, found...), raisesAny || raises
+		}
 	}
-	for _, e := range catalogEvents {
-		known.add(e.ID)
-	}
-	handled := refSet{}
-	for _, m := range a.Machines {
-		handled.addTransitionEvents(m)
-	}
-	diags, raisesAny := raisesEntryDiagnostics(a.Flows, known, handled)
 	if !raisesAny {
 		return diags
 	}
 	return append(diags, unreachedTransitionDiagnostics(a, raisedEvents(a.Flows))...)
 }
 
-// raisesEntryDiagnostics reports each raises entry of a local flow that
-// names no known event, or a known event no transition handles, and
-// whether a local step raises anything.
+// raisesChecker checks raises entries against the known events (behavior
+// and catalog) and the events a transition is triggered by.
+type raisesChecker struct {
+	known, handled refSet
+}
+
+// newRaisesChecker knows the behavior and catalog events and the events the
+// transitions of every machine are triggered by.
 // TRLC-LINKS: REQ-EMG-369, REQ-EMG-370
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
-func raisesEntryDiagnostics(flows []model.Flow, known, handled refSet) ([]Diagnostic, bool) {
+func newRaisesChecker(a model.AuthoredArchitecture, catalogEvents []model.CatalogEntry) raisesChecker {
+	c := raisesChecker{known: refSet{}, handled: refSet{}}
+	for _, e := range a.Events {
+		c.known.add(e.ID)
+	}
+	for _, e := range catalogEvents {
+		c.known.add(e.ID)
+	}
+	for _, m := range a.Machines {
+		c.handled.addTransitionEvents(m)
+	}
+	return c
+}
+
+// flowDiagnostics reports the raises entries of the steps of flow i, and
+// whether a step of it raises anything.
+// TRLC-LINKS: REQ-EMG-369, REQ-EMG-370
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func (c raisesChecker) flowDiagnostics(i int, f model.Flow) ([]Diagnostic, bool) {
 	var diags []Diagnostic
 	raisesAny := false
-	for i, f := range flows {
-		if strings.Contains(f.ID, "::") {
-			continue
-		}
-		for j, s := range f.Steps {
-			raisesAny = raisesAny || len(s.Raises) > 0
-			for k, event := range s.Raises {
-				at := fmt.Sprintf("authoredArchitecture.flows[%d].steps[%d].raises[%d]", i, j, k)
-				diags = append(diags, raisesEntryDiagnostic(at, strings.TrimSpace(f.ID), strings.TrimSpace(s.ID), strings.TrimSpace(event), known, handled)...)
-			}
+	for j, s := range f.Steps {
+		raisesAny = raisesAny || len(s.Raises) > 0
+		name := fmt.Sprintf("flow %q step %q", strings.TrimSpace(f.ID), strings.TrimSpace(s.ID))
+		for k, event := range s.Raises {
+			at := fmt.Sprintf("authoredArchitecture.flows[%d].steps[%d].raises[%d]", i, j, k)
+			diags = append(diags, c.entryDiagnostics(at, name, strings.TrimSpace(event))...)
 		}
 	}
 	return diags, raisesAny
 }
 
-// raisesEntryDiagnostic reports one raises entry: an unknown event, unless
-// it is an alias:: entry the composition checks, or a known event that no
-// transition handles.
+// entryDiagnostics reports one raises entry of the step named name: an
+// unknown event, unless it is an alias:: entry the composition checks, or a
+// known event that no transition handles.
 // TRLC-LINKS: REQ-EMG-369, REQ-EMG-370
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
-func raisesEntryDiagnostic(at, flowID, stepID, event string, known, handled refSet) []Diagnostic {
-	name := fmt.Sprintf("flow %q step %q", flowID, stepID)
+func (c raisesChecker) entryDiagnostics(at, name, event string) []Diagnostic {
 	switch {
-	case !known[event] && strings.Contains(event, "::"):
+	case !c.known[event] && strings.Contains(event, "::"):
 		return nil
-	case !known[event]:
+	case !c.known[event]:
 		return []Diagnostic{raisesDiagnostic(codeRaisesUnknownEvent, at,
 			fmt.Sprintf("%s raises %q, which is no event of behavior.events or catalog.events", name, event))}
-	case !handled[event]:
+	case !c.handled[event]:
 		return []Diagnostic{raisesDiagnostic(codeRaisedEventUnhandled, at,
 			fmt.Sprintf("%s raises %q, which no machine transition has as on, so raising it moves no machine", name, event))}
 	}
@@ -136,20 +151,27 @@ func raisedEvents(flows []model.Flow) refSet {
 }
 
 // unreachedTransitionDiagnostics reports each transition of a local machine
-// whose on event no flow step raises; a transition without on is not asked.
+// whose on event no flow step raises.
 // TRLC-LINKS: REQ-EMG-371
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func unreachedTransitionDiagnostics(a model.AuthoredArchitecture, raised refSet) []Diagnostic {
 	var diags []Diagnostic
 	for i, m := range a.Machines {
-		if strings.Contains(m.ID, "::") {
-			continue
+		if !strings.Contains(m.ID, "::") {
+			diags = append(diags, unreachedInMachine(i, m, raised)...)
 		}
-		for j, t := range m.Transitions {
-			on := strings.TrimSpace(t.On)
-			if on == "" || raised[on] {
-				continue
-			}
+	}
+	return diags
+}
+
+// unreachedInMachine reports each transition of machine i whose on event no
+// flow step raises; a transition without on is not asked.
+// TRLC-LINKS: REQ-EMG-371
+// ENGMODEL-LINKS: FU-VALIDATION-ENGINE
+func unreachedInMachine(i int, m model.Machine, raised refSet) []Diagnostic {
+	var diags []Diagnostic
+	for j, t := range m.Transitions {
+		if on := strings.TrimSpace(t.On); on != "" && !raised[on] {
 			diags = append(diags, raisesDiagnostic(codeTransitionUnreached, fmt.Sprintf("authoredArchitecture.machines[%d].transitions[%d].on", i, j),
 				fmt.Sprintf("machine %q transition %q is triggered by %q, which no flow step raises", strings.TrimSpace(m.ID), strings.TrimSpace(t.ID), on)))
 		}

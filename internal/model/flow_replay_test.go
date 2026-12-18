@@ -77,16 +77,17 @@ func TestReplayFlowMovesTheMachinesStepByStep(t *testing.T) {
 // TRLC-LINKS: REQ-EMG-372
 func TestReplayFlowFollowsAnErrorStepAndWritesNothing(t *testing.T) {
 	a := replayArchitecture()
-	before := replayArchitecture()
 	got, err := a.ReplayFlow("FLOW-SAMPLE", []string{"sample", "alarm", "fault"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if last := got.Steps[2]; !reflect.DeepEqual(last.After, at("STATE-ALARM", "STATE-LOGGING")) || len(last.Moves) != 0 ||
-		len(last.Findings) != 1 || last.Findings[0].Kind != "event_ignored" || last.Findings[0].State != "STATE-ALARM" {
-		t.Errorf("fault step = %+v", last)
+	want := FlowReplayStep{Step: "fault", Raises: []string{"EVT-TEMP-NORMAL"}, Before: at("STATE-ALARM", "STATE-LOGGING"), After: at("STATE-ALARM", "STATE-LOGGING"),
+		Findings: []ReplayFinding{{Kind: "event_ignored", Step: "fault", Event: "EVT-TEMP-NORMAL", Machine: "SM-ALARM", State: "STATE-ALARM",
+			Message: `machine "SM-ALARM" has no transition from state "STATE-ALARM" on "EVT-TEMP-NORMAL", so it stays in "STATE-ALARM"`}}}
+	if !reflect.DeepEqual(got.Steps[2], want) {
+		t.Errorf("fault step = %+v\nwant %+v", got.Steps[2], want)
 	}
-	if !reflect.DeepEqual(a, before) {
+	if !reflect.DeepEqual(a, replayArchitecture()) {
 		t.Error("ReplayFlow changed the model")
 	}
 }
@@ -122,20 +123,18 @@ func TestReplayFlowRefusesAPathTheFlowDoesNotHave(t *testing.T) {
 func TestFlowPathOfTheWaysChosenAtTheForks(t *testing.T) {
 	f := replayArchitecture().Flows[0]
 	for _, c := range []struct {
-		choices map[string]string
+		choices FlowChoices
 		want    []string
 	}{
-		{map[string]string{"sample": "TOO HOT"}, []string{"sample", "alarm", "ack", "done"}},
-		{map[string]string{"sample": "otherwise"}, []string{"sample", "done"}},
-		{map[string]string{" sample ": "alarm", "alarm": "fault"}, []string{"sample", "alarm", "fault"}},
+		{FlowChoices{Ways: map[string]string{"sample": "TOO HOT"}}, []string{"sample", "alarm", "ack", "done"}},
+		{FlowChoices{Ways: map[string]string{"sample": "otherwise"}}, []string{"sample", "done"}},
+		{FlowChoices{Ways: map[string]string{" sample ": "alarm", "alarm": "fault"}}, []string{"sample", "alarm", "fault"}},
+		{FlowChoices{Start: "sample", Ways: map[string]string{"sample": "done"}}, []string{"sample", "done"}},
 	} {
-		got, err := f.PathOf("", c.choices)
+		got, err := f.PathOf(c.choices)
 		if err != nil || !reflect.DeepEqual(got, c.want) {
-			t.Errorf("PathOf(%v) = %v, %v, want %v", c.choices, got, err, c.want)
+			t.Errorf("PathOf(%+v) = %v, %v, want %v", c.choices, got, err, c.want)
 		}
-	}
-	if got, err := f.PathOf("sample", map[string]string{"sample": "done"}); err != nil || !reflect.DeepEqual(got, []string{"sample", "done"}) {
-		t.Errorf("PathOf from sample = %v, %v", got, err)
 	}
 }
 
@@ -149,20 +148,19 @@ func TestFlowPathRefusesAnOpenOrUnknownChoice(t *testing.T) {
 	twoEntries := Flow{ID: "FLOW-TWO", Entry: []string{"a", "b"}, Steps: []FlowStep{{ID: "a"}, {ID: "b"}}}
 	for _, c := range []struct {
 		flow    Flow
-		start   string
-		choices map[string]string
+		choices FlowChoices
 		want    string
 	}{
-		{f, "", nil, `step "sample" of flow "FLOW-SAMPLE" has 2 ways out; choose one of alarm, done`},
-		{f, "", map[string]string{"sample": "too cold"}, `the way "too cold" chosen at step "sample" of flow "FLOW-SAMPLE" is no way out and no onError step of it`},
-		{f, "", map[string]string{"sample": "too hot", "gone": "x"}, `a way is chosen for step "gone", which is not a step of flow "FLOW-SAMPLE"`},
-		{f, "alarm", nil, `step "alarm" is not an entry of flow "FLOW-SAMPLE"`},
-		{twoEntries, "", nil, `flow "FLOW-TWO" has 2 entries; name the step the path starts at`},
-		{loop, "", nil, `the path through flow "FLOW-LOOP" comes back to step "a"`},
+		{f, FlowChoices{}, `step "sample" of flow "FLOW-SAMPLE" has 2 ways out; choose one of alarm, done`},
+		{f, FlowChoices{Ways: map[string]string{"sample": "too cold"}}, `the way "too cold" chosen at step "sample" of flow "FLOW-SAMPLE" is no way out and no onError step of it`},
+		{f, FlowChoices{Ways: map[string]string{"sample": "too hot", "gone": "x"}}, `a way is chosen for step "gone", which is not a step of flow "FLOW-SAMPLE"`},
+		{f, FlowChoices{Start: "alarm"}, `step "alarm" is not an entry of flow "FLOW-SAMPLE"`},
+		{twoEntries, FlowChoices{}, `flow "FLOW-TWO" has 2 entries; name the step the path starts at`},
+		{loop, FlowChoices{}, `the path through flow "FLOW-LOOP" comes back to step "a"`},
 	} {
-		got, err := c.flow.PathOf(c.start, c.choices)
+		got, err := c.flow.PathOf(c.choices)
 		if err == nil || !strings.Contains(err.Error(), c.want) {
-			t.Errorf("PathOf(%q, %v) = %v, %v, want the error %q", c.start, c.choices, got, err, c.want)
+			t.Errorf("PathOf(%+v) = %v, %v, want the error %q", c.choices, got, err, c.want)
 		}
 	}
 }

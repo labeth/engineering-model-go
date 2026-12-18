@@ -147,7 +147,11 @@ func pathSteps(f Flow, path []string) ([]FlowStep, error) {
 		if !ok {
 			return nil, fmt.Errorf("step %q is not a step of flow %q", strings.TrimSpace(id), f.ID)
 		}
-		if err := followsProblem(f, out, s, i); err != nil {
+		err := entryProblem(f, s)
+		if i > 0 {
+			err = followProblem(f, out[i-1], s)
+		}
+		if err != nil {
 			return nil, err
 		}
 		out = append(out, s)
@@ -155,22 +159,25 @@ func pathSteps(f Flow, path []string) ([]FlowStep, error) {
 	return out, nil
 }
 
-// followsProblem is why step s cannot be step i of the path after the
-// steps before, or nil.
+// entryProblem is why step s cannot start a path through the flow, or nil:
+// a flow with entries starts at one of them.
 // TRLC-LINKS: REQ-EMG-372
-func followsProblem(f Flow, before []FlowStep, s FlowStep, i int) error {
-	id := strings.TrimSpace(s.ID)
-	if i == 0 {
-		if len(f.Entry) > 0 && !containsTrimmed(f.Entry, id) {
-			return fmt.Errorf("step %q is not an entry of flow %q", id, f.ID)
-		}
-		return nil
-	}
-	prev := before[i-1]
-	if !containsTrimmed(prev.Next.Steps(), id) && !containsTrimmed(prev.OnError, id) {
-		return fmt.Errorf("step %q does not follow step %q in flow %q: it is no way out and no onError step of it", id, strings.TrimSpace(prev.ID), f.ID)
+func entryProblem(f Flow, s FlowStep) error {
+	if id := strings.TrimSpace(s.ID); len(f.Entry) > 0 && !containsTrimmed(f.Entry, id) {
+		return fmt.Errorf("step %q is not an entry of flow %q", id, f.ID)
 	}
 	return nil
+}
+
+// followProblem is why step s cannot follow step prev on a path, or nil: it
+// follows as a way out or an onError step of prev.
+// TRLC-LINKS: REQ-EMG-372
+func followProblem(f Flow, prev, s FlowStep) error {
+	id := strings.TrimSpace(s.ID)
+	if containsTrimmed(prev.Next.Steps(), id) || containsTrimmed(prev.OnError, id) {
+		return nil
+	}
+	return fmt.Errorf("step %q does not follow step %q in flow %q: it is no way out and no onError step of it", id, strings.TrimSpace(prev.ID), f.ID)
 }
 
 // stepsByID indexes the steps of a flow by their trimmed ID; the first of
@@ -179,10 +186,9 @@ func followsProblem(f Flow, before []FlowStep, s FlowStep, i int) error {
 func stepsByID(f Flow) map[string]FlowStep {
 	out := make(map[string]FlowStep, len(f.Steps))
 	for _, s := range f.Steps {
-		if id := strings.TrimSpace(s.ID); id != "" {
-			if _, seen := out[id]; !seen {
-				out[id] = s
-			}
+		id := strings.TrimSpace(s.ID)
+		if _, seen := out[id]; id != "" && !seen {
+			out[id] = s
 		}
 	}
 	return out
@@ -222,13 +228,20 @@ func newMachineReplay(machines []Machine) *machineReplay {
 	r := &machineReplay{machines: machines, current: make([]string, len(machines)), handled: map[string]bool{}}
 	for i, m := range machines {
 		r.current[i] = strings.TrimSpace(m.Initial)
-		for _, t := range m.Transitions {
-			if on := strings.TrimSpace(t.On); on != "" {
-				r.handled[on] = true
-			}
-		}
+		r.addHandled(m)
 	}
 	return r
+}
+
+// addHandled records the events the transitions of a machine are
+// triggered by.
+// TRLC-LINKS: REQ-EMG-372
+func (r *machineReplay) addHandled(m Machine) {
+	for _, t := range m.Transitions {
+		if on := strings.TrimSpace(t.On); on != "" {
+			r.handled[on] = true
+		}
+	}
 }
 
 // snapshot is every machine in its current state, in model order.

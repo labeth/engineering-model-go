@@ -22,16 +22,15 @@ func ReplayFlow(bundle Bundle, flowID string, path []string) (FlowReplay, error)
 	return bundle.Architecture.AuthoredArchitecture.ReplayFlow(flowID, path)
 }
 
-// FlowPath is the path through the flow flowID that the ways chosen at its
-// forks give, for ReplayFlow (ADR-EMG-336): from start, or the one entry
-// of the flow when start is "", each step is followed by its one way out,
-// or by the way choices names for the step ID (the step a way leads to,
-// the when of a way, FlowChoiceOtherwise or an onError step), up to a step
-// without a way out. An unknown flow or step, a fork without a choice, a
-// choice that names no way and a path that comes back to a step are
-// errors.
+// FlowPath is the path through the flow flowID that the choices give, for
+// ReplayFlow (ADR-EMG-336): from choices.Start, or the one entry of the
+// flow, each step is followed by its one way out, or by the way
+// choices.Ways names for the step ID (the step a way leads to, the when of
+// a way, FlowChoiceOtherwise or an onError step), up to a step without a
+// way out. An unknown flow or step, a fork without a choice, a choice that
+// names no way and a path that comes back to a step are errors.
 // ENGMODEL-LINKS: FU-MODEL-LOADER, IF-GO-MODEL-LOADING, DO-MODEL-BUNDLE
 // TRLC-LINKS: REQ-EMG-373
-func FlowPath(bundle Bundle, flowID, start string, choices map[string]string) ([]string, error) {
-	return bundle.Architecture.AuthoredArchitecture.FlowPath(flowID, start, choices)
+func FlowPath(bundle Bundle, flowID string, choices FlowChoices) ([]string, error) {
+	return bundle.Architecture.AuthoredArchitecture.FlowPath(flowID, choices)
 }
