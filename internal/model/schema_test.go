@@ -203,7 +203,8 @@ func (m cueSchemaMatcher) matchStructFields(goType reflect.Type, cueFields map[s
 }
 
 // unwrapCUEType strips pointers and slices from the Go type, following slices
-// into the schema element.
+// into the schema element, and takes the struct of a disjunction such as a
+// flow step's next entry (a step ID or a way, ADR-EMG-334).
 func unwrapCUEType(goType reflect.Type, schema cue.Value) (reflect.Type, cue.Value) {
 	for goType.Kind() == reflect.Pointer || goType.Kind() == reflect.Slice {
 		if goType.Kind() == reflect.Slice {
@@ -211,7 +212,22 @@ func unwrapCUEType(goType reflect.Type, schema cue.Value) (reflect.Type, cue.Val
 		}
 		goType = goType.Elem()
 	}
-	return goType, schema
+	return goType, structDisjunct(schema)
+}
+
+// structDisjunct is the struct of a disjunction of a scalar and a struct, or
+// the schema itself.
+func structDisjunct(schema cue.Value) cue.Value {
+	op, args := schema.Expr()
+	if op != cue.OrOp {
+		return schema
+	}
+	for _, arg := range args {
+		if arg.IncompleteKind() == cue.StructKind {
+			return arg
+		}
+	}
+	return schema
 }
 
 // yamlFieldName is the YAML key of a struct field, or "-" when it has none.

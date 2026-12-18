@@ -162,7 +162,7 @@ flowchart LR
   class family_documents,family_vocabulary,family_strategy,family_enterprise,family_requirements,family_architecture,family_behavior,family_evidence,family_assurance,family_compliance,family_governance,family_process,family_composition,family_views,family_aviation,family_electronics family
 ```
 
-Each box is a family of record kinds. See the full data model, all 204 kinds and 933 links between them: [docs/data-model-full.md](docs/data-model-full.md).
+Each box is a family of record kinds. See the full data model, all 206 kinds and 941 links between them: [docs/data-model-full.md](docs/data-model-full.md).
 <!-- END GENERATED: data-model overview -->
 
 ### Vocabulary
@@ -874,19 +874,21 @@ flowchart LR
   architecture_architecture_interfaces["<b>Interface</b><br/>interfaces[] · IF-…"]
   architecture_architecture_referencedElements["<b>Referenced element</b><br/>referencedElements[] · REF-…"]
   catalog_catalog_dataTerms["<b>Data term</b><br/>dataTerms[] · DATA-…<br/><i>Vocabulary</i>"]
+  architecture_architecture_hardwareInterfaces["<b>Hardware interface</b><br/>hardwareInterfaces[] ·<br/>HWIF-…"]
   behavior_behavior_relationships["<b>Typed relationship</b><br/>relationships[]<br/><i>Behavior and formal<br/>verification</i>"]
   enterprise_dataDomains["<b>Data domain</b><br/>dataDomains[] · DD-…<br/>(required)<br/><i>Enterprise architecture</i>"]
   architecture_architecture_functionalUnits -->|"group"| architecture_architecture_functionalGroups
   architecture_architecture_interfaces -->|"owner"| architecture_architecture_functionalUnits
   architecture_architecture_interfaces -->|"owner"| architecture_architecture_referencedElements
   architecture_architecture_dataObjects -.->|"termRef (not checked)"| catalog_catalog_dataTerms
+  architecture_architecture_interfaces -->|"carriedBy"| architecture_architecture_hardwareInterfaces
   behavior_behavior_relationships -->|"from"| architecture_architecture_functionalUnits
   behavior_behavior_relationships -->|"from"| architecture_architecture_actors
   behavior_behavior_relationships -->|"to"| architecture_architecture_interfaces
   behavior_behavior_relationships -->|"to"| architecture_architecture_dataObjects
   architecture_architecture_dataObjects -->|"domain"| enterprise_dataDomains
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class catalog_catalog_dataTerms,behavior_behavior_relationships,enterprise_dataDomains other
+  class catalog_catalog_dataTerms,architecture_architecture_hardwareInterfaces,behavior_behavior_relationships,enterprise_dataDomains other
 ```
 <!-- END GENERATED: data-model architecture/structure -->
 
@@ -895,6 +897,8 @@ flowchart LR
 <!-- BEGIN GENERATED: data-model architecture/deployment -->
 ```mermaid
 flowchart LR
+  architecture_architecture_deployment_placements["<b>Placement</b><br/>placements[]"]
+  architecture_architecture_deployment_variants["<b>Deployment variant</b><br/>variants[]"]
   architecture_architecture_deploymentTargets["<b>Deployment target</b><br/>deploymentTargets[] · DEP-…"]
   architecture_architecture_hardwareInterfaces["<b>Hardware interface</b><br/>hardwareInterfaces[] ·<br/>HWIF-…"]
   architecture_architecture_hardwareItems["<b>Hardware item</b><br/>hardwareItems[] · HW-…"]
@@ -902,18 +906,51 @@ flowchart LR
   ANY_ELEMENT[["Any model element"]]
   architecture_architecture_interfaces["<b>Interface</b><br/>interfaces[] · IF-…"]
   architecture_architecture_dataObjects["<b>Data object</b><br/>dataObjects[] · DO-…"]
+  architecture_architecture_functionalGroups["<b>Functional group</b><br/>functionalGroups[] · FG-…"]
+  architecture_architecture_deployment_variants --o|"placements[]"| architecture_architecture_deployment_placements
   architecture_architecture_hardwareItems -->|"hosts"| architecture_architecture_functionalUnits
   architecture_architecture_hardwareItems -->|"hosts"| architecture_architecture_deploymentTargets
   architecture_architecture_hardwareItems -->|"hosts"| ANY_ELEMENT
   architecture_architecture_hardwareInterfaces -->|"from, to"| architecture_architecture_hardwareItems
   architecture_architecture_hardwareInterfaces -->|"softwareInterfaceRef"| architecture_architecture_interfaces
   architecture_architecture_hardwareInterfaces -->|"dataObjects"| architecture_architecture_dataObjects
+  architecture_architecture_deployment_placements -->|"place,<br/>architecture:architecture.<br/>deployment.variants.<br/>placements.place"| architecture_architecture_functionalUnits
+  architecture_architecture_deployment_placements -->|"place,<br/>architecture:architecture.<br/>deployment.variants.<br/>placements.place"| architecture_architecture_functionalGroups
+  architecture_architecture_deployment_placements -->|"on,<br/>architecture:architecture.<br/>deployment.variants.<br/>placements.on"| architecture_architecture_deploymentTargets
+  architecture_architecture_deployment_placements -->|"on,<br/>architecture:architecture.<br/>deployment.variants.<br/>placements.on"| architecture_architecture_hardwareItems
   classDef any fill:#ffffff,stroke:#888888,color:#444444
   class ANY_ELEMENT any
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class architecture_architecture_functionalUnits,architecture_architecture_interfaces,architecture_architecture_dataObjects other
+  class architecture_architecture_functionalUnits,architecture_architecture_interfaces,architecture_architecture_dataObjects,architecture_architecture_functionalGroups other
 ```
 <!-- END GENERATED: data-model architecture/deployment -->
+
+**Layers and placement.** A product states on each functional unit what is
+its own: `stackLayer` (hardware, hal, os, middleware or application), the
+continuum tiers it can run on (`deployableTo`: constrained-device,
+smart-device, on-prem-dc, access-edge, regional-edge, central-dc, the LF Edge
+continuum) and a `defaultContinuum`. Where a unit runs is the deployment of
+the project: hosts state their `continuum`, and `architecture.deployment`
+places units, or every unit of a group, on hosts, outside a variant or per
+named variant (on-prem, cloud). A composing project places the units of the
+products it composes (`alias::FG-*`) on its own hosts;
+`engmodel.UnitPlacements(bundle, variant)` composes the bundle and gives each
+unit's hosts, tiers and where the answer comes from (ADR-EMG-335).
+
+```yaml
+# product: architecture.functionalUnits
+- {id: FU-FLEET-API, group: FG-FLEET, stackLayer: application, deployableTo: [on-prem-dc, central-dc], defaultContinuum: central-dc}
+# project: architecture.deployment
+variants:
+- id: on-prem
+  default: true
+  placements:
+  - {place: fleet::FG-FLEET, on: DEP-SITE-SERVER}
+- id: cloud
+  placements:
+  - {place: fleet::FG-FLEET, on: DEP-CLOUD-EU}
+  - {place: fleet::FU-FLEET-UI, on: [DEP-KIOSK, DEP-CLOUD-EU]}
+```
 
 #### SysML v2 semantic content
 
@@ -989,6 +1026,20 @@ flowchart LR
   class requirements_requirements,architecture_architecture_actors,architecture_architecture_functionalUnits,architecture_architecture_dataObjects,assurance_assurance_threatScenarios,architecture_architecture_interfaces,assurance_assurance_trustBoundaries other
 ```
 <!-- END GENERATED: data-model behavior/flows -->
+
+**Conditions of a fork.** A `next` entry is a step ID or a way with its
+condition, so a reader of a fork sees which way is taken when (ADR-EMG-334):
+
+```yaml
+next:
+- {to: led-switched, when: led on or led off}
+- {to: button-read, when: button}
+- {to: line-answered, otherwise: true}
+```
+
+A condition on the one way out of a step is `flow_condition_single_way`, two
+ways with the same condition `flow_condition_duplicate`, and a way without a
+condition at a fork whose other ways have one `flow_condition_partial`.
 
 #### Typed relationships
 

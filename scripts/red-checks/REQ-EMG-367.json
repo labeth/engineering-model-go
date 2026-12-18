@@ -1,0 +1,26 @@
+{
+  "requirement": "REQ-EMG-367",
+  "checks": [
+    {
+      "file": "internal/view/project.go",
+      "find": "Condition: wayCondition(way)",
+      "replace": "Condition: \"\"",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/render/mermaid", "-run", "RenderFlowLabels"],
+      "expected": { "verdict": "RED", "assertion": "TestRenderFlowLabelsTheWaysOfAFork" }
+    },
+    {
+      "file": "internal/view/project.go",
+      "find": "\t\treturn \"otherwise\"",
+      "replace": "\t\treturn \"\"",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/render/mermaid", "-run", "RenderFlowLabels"],
+      "expected": { "verdict": "RED", "assertion": "TestRenderFlowLabelsTheWaysOfAFork" }
+    },
+    {
+      "file": "internal/render/mermaid/render.go",
+      "find": "\treturn label + \": \" + condition",
+      "replace": "\treturn label",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/render/mermaid", "-run", "RenderFlowLabels"],
+      "expected": { "verdict": "RED", "assertion": "TestRenderFlowLabelsTheWaysOfAFork" }
+    }
+  ]
+}

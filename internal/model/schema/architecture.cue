@@ -16,13 +16,34 @@ package model
 	tags?:        #StringList
 }
 
+// #FunctionalUnit is a unit of the system. What is intrinsic to the product
+// is on the unit (ADR-EMG-335): stackLayer is its layer, bottom to top
+// hardware, hal, os, middleware or application (the cloud side reads them
+// as hardware, infrastructure (IaaS), platform (PaaS), services and
+// applications (SaaS)); a driver is hal wherever it runs. deployableTo are
+// the continuum tiers the unit can run on and defaultContinuum the one it
+// runs on when no placement puts it on a host (#ContinuumTier). A product
+// never states where a unit is deployed: that is the deployment of the
+// project (#DeploymentModel). An unknown layer or tier is
+// model.invalid_stack_layer or model.invalid_continuum.
 #FunctionalUnit: {
-	id?:    string
-	name?:  string
-	group?: string
-	tags?:  #StringList
-	prose?: string
+	id?:               string
+	name?:             string
+	group?:            string
+	tags?:             #StringList
+	prose?:            string
+	stackLayer?:       #NonEmpty
+	deployableTo?:     [...#NonEmpty]
+	defaultContinuum?: #NonEmpty
 }
+
+// #ContinuumTier names a tier of the LF Edge continuum (2020), from the
+// device to the centralized data center: constrained-device, smart-device
+// and on-prem-dc (the user side of the last mile), access-edge and
+// regional-edge (the service provider side, up to the internet edge) and
+// central-dc. The value is checked by validation (model.invalid_continuum),
+// so an unknown one is a finding at its path.
+#ContinuumTier: #NonEmpty
 
 #ReferencedElement: {
 	id?:          string
@@ -34,6 +55,10 @@ package model
 	date?:        string
 	uri?:         string
 	publisher?:   string
+	// continuum is the continuum tier the external element runs on, or
+	// with-users for one that runs where its users run, such as a library
+	// or SDK (ADR-EMG-335).
+	continuum?: #ContinuumTier
 }
 
 #Mapping: {
@@ -50,6 +75,12 @@ package model
 	endpoint?:  string
 	schemaRef?: string
 	owner?:     string
+	// carriedBy names the hardware interfaces (HWIF-) that carry the
+	// interface, a bus or a network link (a hardware interface with a
+	// network busType such as ethernet or cellular), in order from its
+	// source; one that names no hardware interface is
+	// model.invalid_interface_carrier (ADR-EMG-335).
+	carriedBy?: [...#NonEmpty]
 }
 
 // #DataObject is a data object of the system. domain names the enterprise
@@ -79,6 +110,9 @@ package model
 	cluster?:     string
 	namespace?:   string
 	trustZone?:   string
+	// continuum is the continuum tier of the target (ADR-EMG-335): where a
+	// unit a placement puts on it runs.
+	continuum?: #ContinuumTier
 }
 
 // #HardwareItem is a physical item: its kind, part number, supplier, DO-254
@@ -93,6 +127,46 @@ package model
 	safetyLevel?: string
 	description?: string
 	hosts?:       #StringList
+	// continuum is the continuum tier of the item; stackLayer its stack
+	// layer, hardware or hal (one above hal is
+	// architecture.hardware_item_above_hal; ADR-EMG-335).
+	continuum?:  #ContinuumTier
+	stackLayer?: #NonEmpty
+}
+
+// #DeploymentModel is where a project deploys the units (ADR-EMG-335): the
+// placements outside a variant hold in every variant, and each named
+// variant (on-prem, cloud) adds its own, which win for the units they name.
+// The deployed_to relationships and the hosts of the hardware items are
+// placements outside a variant too. A composing project places the units of
+// the products it composes, alias::FU-* or alias::FG-*, on its own hosts.
+#DeploymentModel: {
+	placements?: [...#Placement]
+	variants?: [...#DeploymentVariant]
+}
+
+// #DeploymentVariant is a named deployment of the project; default marks
+// the one a reader gets when it names none (one at most:
+// architecture.variant_default_multiple; an ID given twice is
+// architecture.variant_duplicate).
+#DeploymentVariant: {
+	id:           #NonEmpty & =~"^[a-z][a-z0-9-]*$"
+	title?:       string
+	description?: string
+	default?:     bool
+	placements?: [...#Placement]
+}
+
+// #Placement puts units on hosts: place names functional units or
+// functional groups (a group places every unit of the group, a unit named
+// itself wins over its group), on deployment targets or hardware items;
+// each takes one ID or a list. A unit or group the model or its composition
+// does not have is architecture.placement_unknown, a host it does not have
+// architecture.placement_host_unknown, and a host whose continuum is not in
+// the deployableTo of a unit architecture.placement_not_deployable.
+#Placement: {
+	place: #NonEmpty | [#NonEmpty, ...#NonEmpty]
+	on:    #NonEmpty | [#NonEmpty, ...#NonEmpty]
 }
 
 // #HardwareInterface is a HW/SW interface contract (ICD/IRS) between two
@@ -149,6 +223,7 @@ package model
 	risks?: [...#Risk]
 	poamItems?: [...#POAMItem]
 	trustBoundaries?: [...#TrustBoundary]
+	deployment?:      #DeploymentModel
 	events?: [...#Event]
 	flows?: [...#Flow]
 	threatScenarios?: [...#ThreatScenario]
@@ -292,6 +367,7 @@ package model
 	contract?:            #ContractModel
 	composition?:         #InputComposition
 	semantics?:           #SemanticContent
+	deployment?:          #DeploymentModel
 }
 
 #ArchitectureInputDocument: {

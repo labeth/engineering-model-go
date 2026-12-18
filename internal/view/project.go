@@ -686,7 +686,7 @@ func (b *flowViewBuilder) addStepEdges(flowID string, flow model.Flow) map[strin
 		if step.Async {
 			edgeType = "flow_async"
 		}
-		b.addTargetEdges(at, step.Next, edgeType)
+		b.addWayEdges(at, step.Next, edgeType)
 		b.addTargetEdges(at, step.OnError, "flow_error")
 	}
 	return participants
@@ -706,6 +706,30 @@ func (b *flowViewBuilder) addRefEdge(at flowStep, ref string, participants map[s
 	b.addNode(refNode)
 	b.addEdge(Edge{From: at.nodeID, To: refNode.ID, Type: "flow_ref", Label: "flow_ref"})
 	participants[refNode.ID] = true
+}
+
+// addWayEdges adds an edge of the type from the step to the step of each of
+// its ways out, with the condition of the way (ADR-EMG-334).
+// TRLC-LINKS: REQ-EMG-003, REQ-EMG-367
+// ENGMODEL-LINKS: FU-VIEW-PROJECTION
+func (b *flowViewBuilder) addWayEdges(at flowStep, ways model.FlowNext, edgeType string) {
+	for _, way := range ways {
+		b.addEdge(Edge{From: at.nodeID, To: stepNodeID(at.flowID, strings.TrimSpace(way.To)), Type: edgeType, Label: edgeType, Condition: wayCondition(way)})
+	}
+}
+
+// wayCondition is the condition label of a way out of a step: its when, or
+// otherwise for the default way, or "".
+// TRLC-LINKS: REQ-EMG-367
+// ENGMODEL-LINKS: FU-VIEW-PROJECTION
+func wayCondition(way model.FlowWay) string {
+	if c := way.Condition(); c != "" {
+		return c
+	}
+	if way.Otherwise {
+		return "otherwise"
+	}
+	return ""
 }
 
 // addTargetEdges adds an edge of the type from the step to each of the steps of its flow.

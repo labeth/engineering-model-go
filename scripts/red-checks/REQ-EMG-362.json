@@ -1,0 +1,68 @@
+{
+  "requirement": "REQ-EMG-362",
+  "checks": [
+    {
+      "file": "internal/model/flow_way.go",
+      "find": "*w = FlowWay{To: node.Value}",
+      "replace": "*w = FlowWay{To: node.Value, Otherwise: true}",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/model", ".", "-run", "FlowStepWays|FlowWay|UnitPlacementsAndFlowWays"],
+      "expected": { "verdict": "RED", "assertion": "TestFlowStepWaysCarryTheirCondition" }
+    },
+    {
+      "file": "internal/model/flow_way.go",
+      "find": "\t\treturn json.Marshal(w.To)",
+      "replace": "\t\treturn json.Marshal(flowWayFields(w))",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/model", ".", "-run", "FlowStepWays|FlowWay|UnitPlacementsAndFlowWays"],
+      "expected": { "verdict": "RED", "assertion": "TestFlowWaysEncodeAsTheyAreWritten" }
+    },
+    {
+      "file": "internal/model/flow_way.go",
+      "find": "\t\treturn w.To, nil",
+      "replace": "\t\treturn flowWayFields(w), nil",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/model", ".", "-run", "FlowStepWays|FlowWay|UnitPlacementsAndFlowWays"],
+      "expected": { "verdict": "RED", "assertion": "TestFlowWaysEncodeAsTheyAreWrittenInYAML" }
+    },
+    {
+      "file": "internal/model/flow_way.go",
+      "find": "if key := node.Content[i].Value; key != \"to\" && key != \"when\" && key != \"otherwise\" {",
+      "replace": "if key := node.Content[i].Value; key == \"\" {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/model", ".", "-run", "FlowStepWays|FlowWay|UnitPlacementsAndFlowWays"],
+      "expected": { "verdict": "RED", "assertion": "TestFlowWaysRefuseAnUnknownShape" }
+    },
+    {
+      "file": "internal/model/schema/behavior.cue",
+      "find": "\t\totherwise!: true",
+      "replace": "\t\totherwise?: true",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/model", ".", "-run", "FlowStepWays|FlowWay|UnitPlacementsAndFlowWays"],
+      "expected": { "verdict": "RED", "assertion": "TestFlowWaySchemaRefusesAnIncompleteWay" }
+    },
+    {
+      "file": "internal/model/schema/behavior.cue",
+      "find": "\t\totherwise?: error(\"a way out of a flow step has when or otherwise: true, not both\")",
+      "replace": "\t\totherwise?: true",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/model", ".", "-run", "FlowStepWays|FlowWay|UnitPlacementsAndFlowWays"],
+      "expected": { "verdict": "RED", "assertion": "TestFlowWaySchemaRefusesAnIncompleteWay" }
+    },
+    {
+      "file": "model_api.go",
+      "find": "\treturn model.NextSteps(ids...)",
+      "replace": "\treturn model.NextSteps(ids[:0]...)",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/model", ".", "-run", "FlowStepWays|FlowWay|UnitPlacementsAndFlowWays"],
+      "expected": { "verdict": "RED", "assertion": "TestUnitPlacementsAndFlowWaysOfTheFacade" }
+    },
+    {
+      "file": "internal/model/schema/behavior.cue",
+      "find": "\twhen?:      #NonEmpty & =~\"\\\\S\"\n",
+      "replace": "\twhen?:      #NonEmpty\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/model", ".", "-run", "FlowStepWays|FlowWay|UnitPlacementsAndFlowWays"],
+      "expected": { "verdict": "RED", "assertion": "TestFlowWaySchemaRefusesAnIncompleteWay" }
+    },
+    {
+      "file": "internal/model/flow_way.go",
+      "find": "\t*w = FlowWay{}\n\tdec := json.NewDecoder",
+      "replace": "\tdec := json.NewDecoder",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/model", ".", "-run", "FlowStepWays|FlowWay|UnitPlacementsAndFlowWays"],
+      "expected": { "verdict": "RED", "assertion": "TestAReusedFlowWayDecodesAfresh" }
+    }
+  ]
+}

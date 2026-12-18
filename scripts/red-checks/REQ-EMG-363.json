@@ -1,0 +1,68 @@
+{
+  "requirement": "REQ-EMG-363",
+  "checks": [
+    {
+      "file": "internal/validate/behavior.go",
+      "find": "\tdiags = append(diags, flowConditionDiagnostics(a)...)\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "FlowCondition"],
+      "expected": { "verdict": "RED", "assertion": "TestFlowConditionsAtAFork" }
+    },
+    {
+      "file": "internal/validate/flow_conditions.go",
+      "find": "\tif len(s.Next) == 1 {",
+      "replace": "\tif len(s.Next) == 0 {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "FlowCondition"],
+      "expected": { "verdict": "RED", "assertion": "TestFlowConditionsAtAFork" }
+    },
+    {
+      "file": "internal/validate/flow_conditions.go",
+      "find": "\t\tseverity = SeverityError",
+      "replace": "\t\tseverity = SeverityWarning",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "FlowCondition"],
+      "expected": { "verdict": "RED", "assertion": "TestFlowConditionsAtAFork" }
+    },
+    {
+      "file": "internal/validate/flow_conditions.go",
+      "find": "strings.ToLower(strings.Join(strings.Fields(c), \" \"))",
+      "replace": "c",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "FlowCondition"],
+      "expected": { "verdict": "RED", "assertion": "TestFlowConditionsAtAFork" }
+    },
+    {
+      "file": "internal/validate/flow_conditions.go",
+      "find": "\t\treturn \"otherwise\"",
+      "replace": "\t\treturn \"\"",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "FlowCondition"],
+      "expected": { "verdict": "RED", "assertion": "TestFlowConditionsAtAFork" }
+    },
+    {
+      "file": "internal/validate/flow_conditions.go",
+      "find": "\t\tif !w.Conditional() {\n\t\t\tdiags = append(diags, flowConditionDiagnostic(codeFlowConditionPartial",
+      "replace": "\t\tif w.Conditional() {\n\t\t\tdiags = append(diags, flowConditionDiagnostic(codeFlowConditionPartial",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "FlowCondition"],
+      "expected": { "verdict": "RED", "assertion": "TestFlowConditionsAtAFork" }
+    },
+    {
+      "file": "internal/validate/flow_conditions.go",
+      "find": "\tif conditioned == 0 || conditioned == len(ways) {",
+      "replace": "\tif conditioned == 0 || conditioned > 0 {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "FlowCondition"],
+      "expected": { "verdict": "RED", "assertion": "TestFlowConditionsAtAFork" }
+    },
+    {
+      "file": "internal/validate/flow_conditions.go",
+      "find": "\t\tif strings.Contains(f.ID, \"::\") {",
+      "replace": "\t\tif strings.Contains(f.ID, \":::\") {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "FlowCondition"],
+      "expected": { "verdict": "RED", "assertion": "TestFlowConditionsOfAReadableForkAreNoFinding" }
+    },
+    {
+      "file": "internal/validate/flow_conditions.go",
+      "find": "Message: message, Remedy: flowConditionRemedies[code]}",
+      "replace": "Message: message}",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "FlowCondition"],
+      "expected": { "verdict": "RED", "assertion": "TestFlowConditionsAtAFork" }
+    }
+  ]
+}

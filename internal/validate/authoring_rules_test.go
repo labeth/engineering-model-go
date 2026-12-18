@@ -288,6 +288,8 @@ func TestAuthoringRulesGiveFieldTypes(t *testing.T) {
 		{"flow", "steps", "list<object> of flowStep"},
 		{"flowStep", "boundaryCrossing", "bool"},
 		{"flowStep", "ref", "string"},
+		{"flowStep", "next", "list<string|object> of flowWay"},
+		{"flowWay", "otherwise", "bool"},
 		{"reqLink", "pinned", "object of reqLinkPin"},
 	} {
 		if got := fieldTypeText(rules, c.kind, c.field); got != c.want {

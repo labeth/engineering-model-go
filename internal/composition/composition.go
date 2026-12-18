@@ -1543,6 +1543,7 @@ func publishedByAlias(children []*ComposedSystem, alias, id string) bool {
 func validateQualifiedReferences(bundle model.Bundle, children []*ComposedSystem, path string) []validate.Diagnostic {
 	walker := &referenceWalker{children: children, path: path, seen: map[string]bool{}}
 	for _, part := range referenceRoots(bundle) {
+		walker.fields = partReferenceFields[part.path]
 		walker.walk(reflect.ValueOf(part.value), part.path)
 	}
 	return walker.diags
@@ -1555,11 +1556,15 @@ type referencePart struct {
 	value any
 }
 
+// partReferenceFields are, by the path of a part, the field names, lower
+// case, that hold references in that part only.
+var partReferenceFields = map[string][]string{"architecture.deployment": deploymentReferenceFields}
+
 // referenceRoots lists the parts of the bundle to walk, each authored
 // document once. The aggregate architecture also carries behavior,
 // assurance, compliance and views content; walking it whole would report one
 // reference under two field paths.
-// TRLC-LINKS: REQ-EMG-049, REQ-EMG-051, REQ-EMG-065
+// TRLC-LINKS: REQ-EMG-049, REQ-EMG-051, REQ-EMG-065, REQ-EMG-366
 func referenceRoots(bundle model.Bundle) []referencePart {
 	a := bundle.Architecture.AuthoredArchitecture
 	return []referencePart{
@@ -1572,6 +1577,7 @@ func referenceRoots(bundle model.Bundle) []referencePart {
 		{"architecture.deploymentTargets", a.DeploymentTargets},
 		{"architecture.hardwareItems", a.HardwareItems},
 		{"architecture.hardwareInterfaces", a.HardwareInterfaces},
+		{"architecture.deployment", a.Deployment},
 		{"architecture.contract", bundle.Architecture.Contract},
 		{"architecture.composition", bundle.Architecture.Composition},
 		{"architecture.semantics", bundle.Architecture.Semantics},
@@ -1589,6 +1595,9 @@ type referenceWalker struct {
 	path     string
 	seen     map[string]bool
 	diags    []validate.Diagnostic
+	// fields are the reference fields of the part being walked beyond
+	// referenceFields.
+	fields []string
 }
 
 // check reports a qualified reference no selected publication makes visible.
@@ -1653,7 +1662,7 @@ func (w *referenceWalker) walkStruct(value reflect.Value, fieldPath string) {
 // references and reports whether it was one.
 // TRLC-LINKS: REQ-EMG-049, REQ-EMG-051, REQ-EMG-065
 func (w *referenceWalker) checkReferenceField(field reflect.Value, tag, fieldPath string) bool {
-	if !isReferenceField(tag) {
+	if !isReferenceField(tag) && !slices.Contains(w.fields, strings.ToLower(tag)) {
 		return false
 	}
 	switch {
@@ -1696,6 +1705,13 @@ var referenceFields = []string{
 	"from", "to", "target", "need", "by", "requirement", "appliesto", "members", "hosts", "roots",
 	"datain", "dataout", "next", "onerror",
 }
+
+// deploymentReferenceFields are the reference fields of the deployment
+// only: the units or groups a placement places and the hosts it puts them
+// on (ADR-EMG-335). They are not reference fields elsewhere, where on is
+// the event of a machine transition, which the machine checks report, or a
+// date.
+var deploymentReferenceFields = []string{"place", "on"}
 
 // TRLC-LINKS: REQ-EMG-049, REQ-EMG-051, REQ-EMG-065
 func isReferenceField(tag string) bool {

@@ -318,12 +318,14 @@ One requirement. Besides id and text it may declare title, category, rationale, 
 |---|---|---|---|
 | Actor | `architecture: architecture.actors[]` | ACT-… | - |
 | Data object | `architecture: architecture.dataObjects[]` | DO-… | `termRef` → Data term (not checked)<br>`domain` → Data domain (checked) |
+| Placement | `architecture: architecture.deployment.placements[]`, `architecture: architecture.deployment.variants[].placements[]` | - | `place` → Functional unit, Functional group (checked)<br>`on` → Deployment target, Hardware item (checked)<br>`architecture:architecture.deployment.variants.placements.place` → Functional unit, Functional group (checked)<br>`architecture:architecture.deployment.variants.placements.on` → Deployment target, Hardware item (checked) |
+| Deployment variant | `architecture: architecture.deployment.variants[]` | - | - |
 | Deployment target | `architecture: architecture.deploymentTargets[]` | DEP-… | - |
 | Functional group | `architecture: architecture.functionalGroups[]` | FG-… | - |
 | Functional unit | `architecture: architecture.functionalUnits[]` | FU-… | `group` → Functional group (checked) |
 | Hardware interface | `architecture: architecture.hardwareInterfaces[]` | HWIF-… | `from` → Hardware item (checked)<br>`to` → Hardware item (checked)<br>`softwareInterfaceRef` → Interface (checked)<br>`dataObjects` → Data object (checked) |
 | Hardware item | `architecture: architecture.hardwareItems[]` | HW-… | `hosts` → Functional unit, Deployment target, any model element (checked) |
-| Interface | `architecture: architecture.interfaces[]` | IF-… | `owner` → Functional unit, Referenced element (checked) |
+| Interface | `architecture: architecture.interfaces[]` | IF-… | `owner` → Functional unit, Referenced element (checked)<br>`carriedBy` → Hardware interface (checked) |
 | Referenced element | `architecture: architecture.referencedElements[]` | REF-… | - |
 | Semantic element | `architecture: architecture.semantics.elements[]` | - | `owner` → Semantic element, any model element (checked)<br>`typeRef` → Semantic element, any model element (not checked)<br>`specializes` → Semantic element, any model element (not checked)<br>`subsets` → Semantic element, any model element (not checked)<br>`redefines` → Semantic element, any model element (not checked)<br>`references` → Semantic element, any model element (checked) |
 | Semantic import | `architecture: architecture.semantics.imports[]` | - | - |
@@ -337,6 +339,24 @@ An actor of the architecture; kind says whether it is a person (or a role people
 
 A data object of the system. domain names the enterprise data domain it belongs to (DD-, the enterprise document, local or alias::DD-; ADR-EMG-294).
 
+### Placement
+
+Puts units on hosts: place names functional units or functional groups (a group places every unit of the group, a unit named itself wins over its group), on deployment targets or hardware items; each takes one ID or a list. A unit or group the model or its composition does not have is architecture.placement_unknown, a host it does not have architecture.placement_host_unknown, and a host whose continuum is not in the deployableTo of a unit architecture.placement_not_deployable.
+
+### Deployment variant
+
+A named deployment of the project; default marks the one a reader gets when it names none (one at most: architecture.variant_default_multiple; an ID given twice is architecture.variant_duplicate).
+
+### Deployment target
+
+| Field | Meaning |
+|---|---|
+| `continuum` | continuum is the continuum tier of the target (ADR-EMG-335): where a unit a placement puts on it runs. |
+
+### Functional unit
+
+A unit of the system. What is intrinsic to the product is on the unit (ADR-EMG-335): stackLayer is its layer, bottom to top hardware, hal, os, middleware or application (the cloud side reads them as hardware, infrastructure (IaaS), platform (PaaS), services and applications (SaaS)); a driver is hal wherever it runs. deployableTo are the continuum tiers the unit can run on and defaultContinuum the one it runs on when no placement puts it on a host (#ContinuumTier). A product never states where a unit is deployed: that is the deployment of the project (#DeploymentModel). An unknown layer or tier is model.invalid_stack_layer or model.invalid_continuum.
+
 ### Hardware interface
 
 A HW/SW interface contract (ICD/IRS) between two hardware items over a bus (busType, for example arinc429, can, spi, i2c, ethernet or cellular), optionally realizing a software interface.
@@ -349,6 +369,22 @@ A HW/SW interface contract (ICD/IRS) between two hardware items over a bus (busT
 ### Hardware item
 
 A physical item: its kind, part number, supplier, DO-254 design assurance level (safetyLevel) and the software it hosts. engdoc renders HW/SW interface views from hardware items and interfaces.
+
+| Field | Meaning |
+|---|---|
+| `continuum` | continuum is the continuum tier of the item; stackLayer its stack layer, hardware or hal (one above hal is architecture.hardware_item_above_hal; ADR-EMG-335). |
+
+### Interface
+
+| Field | Meaning |
+|---|---|
+| `carriedBy` | carriedBy names the hardware interfaces (HWIF-) that carry the interface, a bus or a network link (a hardware interface with a network busType such as ethernet or cellular), in order from its source; one that names no hardware interface is model.invalid_interface_carrier (ADR-EMG-335). |
+
+### Referenced element
+
+| Field | Meaning |
+|---|---|
+| `continuum` | continuum is the continuum tier the external element runs on, or with-users for one that runs where its users run, such as a library or SDK (ADR-EMG-335). |
 
 ## Behavior and formal verification
 
@@ -375,7 +411,7 @@ A physical item: its kind, part number, supplier, DO-254 design assurance level 
 
 ### Flow step
 
-One ordered step of a flow: id, ref, kind and action, the data it takes and gives (dataIn, dataOut), the steps that follow (next) or handle its failure (onError), and whether it is async or optional. A step with boundaryCrossing and no onError is behavior.flow_step_no_onerror.
+One ordered step of a flow: id, ref, kind and action, the data it takes and gives (dataIn, dataOut), the steps that follow (next) or handle its failure (onError), and whether it is async or optional. A step with boundaryCrossing and no onError is behavior.flow_step_no_onerror. Each next entry is a way out: a step ID, or a #FlowWay that names the step and its condition (when) or marks the default way (otherwise). A condition on the one way out of a step is behavior.flow_condition_single_way, two ways of a step with the same condition behavior.flow_condition_duplicate, and a step whose ways have a condition but one of them has none (other than one otherwise way) behavior.flow_condition_partial.
 
 ### State machine
 

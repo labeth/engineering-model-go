@@ -144,6 +144,11 @@ func eref(field string, to ...string) refSpec {
 	return noProbe(ref(field, Checked, to...), checkedByElectronics)
 }
 
+// checkedByPlacements is why the placements of the deployment are not
+// probed here: no example model has a deployment, and the deployment rules
+// test probes each field (ADR-EMG-335).
+const checkedByPlacements = "checked by validate.Bundle (architecture.placement_unknown, architecture.placement_host_unknown); probed outside a variant and in a variant by TestDeploymentPlacementFindings in internal/validate"
+
 // checkedByTrace is why the code coverage exemptions are not probed.
 const checkedByTrace = "checked by the trace (internal/trace, code.exemption_invalid and code.exemption_unjustified), not by validate.Bundle"
 
@@ -179,6 +184,11 @@ var systemRefs = []refSpec{
 	ref("architecture:architecture.hardwareInterfaces[].to", Checked, kHW),
 	ref("architecture:architecture.hardwareInterfaces[].softwareInterfaceRef", Checked, kIF),
 	ref("architecture:architecture.hardwareInterfaces[].dataObjects", Checked, kDO),
+	ref(kIF+".carriedBy", Checked, kHWIF),
+	noProbe(ref("architecture:architecture.deployment.placements[].place", Checked, kFU, kFG), checkedByPlacements),
+	noProbe(ref("architecture:architecture.deployment.placements[].on", Checked, kDEP, kHW), checkedByPlacements),
+	noProbe(ref("architecture:architecture.deployment.variants[].placements[].place", Checked, kFU, kFG), checkedByPlacements),
+	noProbe(ref("architecture:architecture.deployment.variants[].placements[].on", Checked, kDEP, kHW), checkedByPlacements),
 	ref(kSEMEL+".owner", Checked, kSEMEL, AnyElement),
 	ref(kSEMEL+".typeRef", Convention, kSEMEL, AnyElement),
 	ref("architecture:architecture.semantics.relationships[].source", Checked, kSEMEL, AnyElement),

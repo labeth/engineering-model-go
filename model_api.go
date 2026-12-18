@@ -66,7 +66,9 @@ type (
 	Decision                    = model.Decision
 	DecisionsDocument           = model.DecisionsDocument
 	DependencyGuide             = model.DependencyGuide
+	DeploymentModel             = model.DeploymentModel
 	DeploymentTarget            = model.DeploymentTarget
+	DeploymentVariant           = model.DeploymentVariant
 	DesignDocument              = model.DesignDocument
 	DesignFunctionalGroup       = model.DesignFunctionalGroup
 	DesignFunctionalUnit        = model.DesignFunctionalUnit
@@ -87,7 +89,9 @@ type (
 	Expected                    = model.Expected
 	Flow                        = model.Flow
 	FlowOutcomes                = model.FlowOutcomes
+	FlowNext                    = model.FlowNext
 	FlowStep                    = model.FlowStep
+	FlowWay                     = model.FlowWay
 	FunctionalGroup             = model.FunctionalGroup
 	FunctionalUnit              = model.FunctionalUnit
 	GuidanceLink                = model.GuidanceLink
@@ -115,6 +119,9 @@ type (
 	PartSubstitution            = model.PartSubstitution
 	PartThermal                 = model.PartThermal
 	PinPair                     = model.PinPair
+	PlacedHost                  = model.PlacedHost
+	Placement                   = model.Placement
+	PlacementLine               = model.PlacementLine
 	RailSupply                  = model.RailSupply
 	ReportWaiver                = model.ReportWaiver
 	SimulationMeasure           = model.SimulationMeasure
@@ -221,6 +228,7 @@ type (
 	UncoveredDisposition        = model.UncoveredDisposition
 	VerificationExecution       = model.VerificationExecution
 	VerificationProcedure       = model.VerificationProcedure
+	UnitPlacement               = model.UnitPlacement
 	View                        = model.View
 	ViewsDocument               = model.ViewsDocument
 	WorkspaceDocument           = model.WorkspaceDocument
@@ -249,6 +257,28 @@ const (
 	ReqLinkAccepted = model.ReqLinkAccepted
 )
 
+// Continuum tiers (deploymentTargets, hardwareItems and referencedElements
+// continuum, functionalUnits deployableTo and defaultContinuum), stack layers
+// (functionalUnits and hardwareItems stackLayer) and the sources of a unit's
+// placement (UnitPlacements), ADR-EMG-335.
+const (
+	ContinuumConstrainedDevice = model.ContinuumConstrainedDevice
+	ContinuumSmartDevice       = model.ContinuumSmartDevice
+	ContinuumOnPremDC          = model.ContinuumOnPremDC
+	ContinuumAccessEdge        = model.ContinuumAccessEdge
+	ContinuumRegionalEdge      = model.ContinuumRegionalEdge
+	ContinuumCentralDC         = model.ContinuumCentralDC
+	ContinuumWithUsers         = model.ContinuumWithUsers
+	StackLayerHardware         = model.StackLayerHardware
+	StackLayerHAL              = model.StackLayerHAL
+	StackLayerOS               = model.StackLayerOS
+	StackLayerMiddleware       = model.StackLayerMiddleware
+	StackLayerApplication      = model.StackLayerApplication
+	PlacementSourcePlacement   = model.PlacementSourcePlacement
+	PlacementSourceDefault     = model.PlacementSourceDefault
+	PlacementSourceNone        = model.PlacementSourceNone
+)
+
 // Life-cycle tiers (engmod.yml lifecycle.tier) in ascending rank, and the
 // assurance bundles (lifecycle.bundles).
 const (
@@ -274,6 +304,15 @@ const (
 	RequirementEvidenceTranslationValidation = model.RequirementEvidenceTranslationValidation
 	RequirementEvidenceAnalysis              = model.RequirementEvidenceAnalysis
 )
+
+// NextSteps is the ways out of a flow step to the steps, none with a
+// condition (ADR-EMG-334); FlowNext.Steps gives the steps of the ways and
+// each FlowWay its condition (When, Otherwise, Condition, Conditional).
+// ENGMODEL-LINKS: FU-MODEL-LOADER, IF-GO-MODEL-LOADING
+// TRLC-LINKS: REQ-EMG-362
+func NextSteps(ids ...string) FlowNext {
+	return model.NextSteps(ids...)
+}
 
 // RequirementKindOf returns the kind of a requirement: its trimmed kind, or
 // RequirementKindReaction when it writes none.

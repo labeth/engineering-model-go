@@ -1,0 +1,56 @@
+[
+ {
+  "file": "internal/validate/behavior.go",
+  "find": "\tdiags = append(diags, flowConditionDiagnostics(a)...)\n",
+  "replace": "",
+  "req": "REQ-EMG-363"
+ },
+ {
+  "file": "internal/validate/flow_conditions.go",
+  "find": "\tif len(s.Next) == 1 {",
+  "replace": "\tif len(s.Next) == 0 {",
+  "req": "REQ-EMG-363"
+ },
+ {
+  "file": "internal/validate/flow_conditions.go",
+  "find": "\t\tseverity = SeverityError",
+  "replace": "\t\tseverity = SeverityWarning",
+  "req": "REQ-EMG-363"
+ },
+ {
+  "file": "internal/validate/flow_conditions.go",
+  "find": "strings.ToLower(strings.Join(strings.Fields(c), \" \"))",
+  "replace": "c",
+  "req": "REQ-EMG-363"
+ },
+ {
+  "file": "internal/validate/flow_conditions.go",
+  "find": "\t\treturn \"otherwise\"",
+  "replace": "\t\treturn \"\"",
+  "req": "REQ-EMG-363"
+ },
+ {
+  "file": "internal/validate/flow_conditions.go",
+  "find": "\t\tif !w.Conditional() {\n\t\t\tdiags = append(diags, flowConditionDiagnostic(codeFlowConditionPartial",
+  "replace": "\t\tif w.Conditional() {\n\t\t\tdiags = append(diags, flowConditionDiagnostic(codeFlowConditionPartial",
+  "req": "REQ-EMG-363"
+ },
+ {
+  "file": "internal/validate/flow_conditions.go",
+  "find": "\tif conditioned == 0 || conditioned == len(ways) {",
+  "replace": "\tif conditioned == 0 || conditioned > 0 {",
+  "req": "REQ-EMG-363"
+ },
+ {
+  "file": "internal/validate/flow_conditions.go",
+  "find": "\t\tif strings.Contains(f.ID, \"::\") {",
+  "replace": "\t\tif strings.Contains(f.ID, \":::\") {",
+  "req": "REQ-EMG-363"
+ },
+ {
+  "file": "internal/validate/flow_conditions.go",
+  "find": "Message: message, Remedy: flowConditionRemedies[code]}",
+  "replace": "Message: message}",
+  "req": "REQ-EMG-363"
+ }
+]

@@ -1,0 +1,68 @@
+[
+ {
+  "file": "internal/validate/validate.go",
+  "find": "\tv.diags = append(v.diags, deploymentDiagnostics(authored)...)\n",
+  "replace": "",
+  "req": "REQ-EMG-364"
+ },
+ {
+  "file": "internal/validate/deployment_rules.go",
+  "find": "return model.IsContinuumTier(v) || v == model.ContinuumWithUsers",
+  "replace": "return v == model.ContinuumWithUsers",
+  "req": "REQ-EMG-364"
+ },
+ {
+  "file": "internal/validate/deployment_rules.go",
+  "find": "if v == \"\" || model.StackLayerRank(v) >= 0 {",
+  "replace": "if v == \"\" || model.StackLayerRank(v) >= -1 {",
+  "req": "REQ-EMG-364"
+ },
+ {
+  "file": "internal/validate/deployment_rules.go",
+  "find": "\tfor i, u := range units {\n\t\tif local(u.ID) {",
+  "replace": "\tfor i, u := range units {\n\t\tif !local(u.ID) {",
+  "req": "REQ-EMG-364"
+ },
+ {
+  "file": "internal/validate/deployment_rules.go",
+  "find": "strings.TrimSpace(u.StackLayer) == model.StackLayerHardware {",
+  "replace": "strings.TrimSpace(u.StackLayer) == model.StackLayerHAL {",
+  "req": "REQ-EMG-364"
+ },
+ {
+  "file": "internal/validate/deployment_rules.go",
+  "find": "> model.StackLayerRank(model.StackLayerHAL) {",
+  "replace": "> model.StackLayerRank(model.StackLayerOS) {",
+  "req": "REQ-EMG-364"
+ },
+ {
+  "file": "internal/validate/deployment_rules.go",
+  "find": "if !carriers[strings.TrimSpace(c)] {",
+  "replace": "if carriers[strings.TrimSpace(c)] {",
+  "req": "REQ-EMG-364"
+ },
+ {
+  "file": "internal/validate/deployment_rules.go",
+  "find": "\tdiags = append(diags, tierFinding(at.field(\"defaultContinuum\"), u.DefaultContinuum)...)\n",
+  "replace": "",
+  "req": "REQ-EMG-364"
+ },
+ {
+  "file": "internal/validate/deployment_rules.go",
+  "find": "\tfor i, t := range targets {\n\t\tif local(t.ID) {",
+  "replace": "\tfor i, t := range targets {\n\t\tif !local(t.ID) {",
+  "req": "REQ-EMG-364"
+ },
+ {
+  "file": "internal/model/deployment.go",
+  "find": "\tContinuumAccessEdge, ContinuumRegionalEdge, ContinuumCentralDC,\n",
+  "replace": "\tContinuumAccessEdge, ContinuumRegionalEdge,\n",
+  "req": "REQ-EMG-364"
+ },
+ {
+  "file": "internal/model/types.go",
+  "find": "\tStackLayer       string   `yaml:\"stackLayer,omitempty\" json:\",omitempty\"`",
+  "replace": "\tStackLayer       string   `yaml:\"-\" json:\",omitempty\"`",
+  "req": "REQ-EMG-364"
+ }
+]

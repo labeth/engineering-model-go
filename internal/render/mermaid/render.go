@@ -74,7 +74,7 @@ func renderFlowchart(v view.ProjectedView) string {
 	edgeLines := make([]edgeLine, 0, len(edges))
 	for _, e := range edges {
 		edgeLines = append(edgeLines, edgeLine{
-			From: mermaidID(e.From), Label: escapeLabel(compactEdgeLabel(e.Type, e.Label)), To: mermaidID(e.To),
+			From: mermaidID(e.From), Label: escapeLabel(flowchartEdgeLabel(e)), To: mermaidID(e.To),
 		})
 	}
 	data := diagramTemplateData{
@@ -333,6 +333,22 @@ func escapeComment(s string) string {
 		return "-"
 	}
 	return s
+}
+
+// flowchartEdgeLabel is the compact label of an edge, with the condition of a
+// way out of a flow step after it (ADR-EMG-334).
+// TRLC-LINKS: REQ-EMG-052, REQ-EMG-367
+// ENGMODEL-LINKS: FU-VIEW-PROJECTION, FU-ASCIIDOC-GENERATOR
+func flowchartEdgeLabel(e view.Edge) string {
+	label := compactEdgeLabel(e.Type, e.Label)
+	condition := strings.TrimSpace(e.Condition)
+	switch {
+	case condition == "":
+		return label
+	case label == "":
+		return condition
+	}
+	return label + ": " + condition
 }
 
 // TRLC-LINKS: REQ-EMG-003
