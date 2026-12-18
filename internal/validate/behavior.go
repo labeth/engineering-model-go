@@ -19,14 +19,17 @@ import (
 //     leads to from the machine's initial state.
 //   - behavior.flow_step_no_onerror: a flow step with boundaryCrossing: true
 //     and no onError target.
+//   - the conditions of the ways out of a flow step (flowConditionDiagnostics,
+//     ADR-EMG-334).
 //
 // Imported alias::ID entities belong to their own model and are skipped.
 // requirements holds the IDs of the model's requirements, for invariant links.
-// TRLC-LINKS: REQ-EMG-070, REQ-EMG-138, REQ-EMG-140
+// TRLC-LINKS: REQ-EMG-070, REQ-EMG-138, REQ-EMG-140, REQ-EMG-363
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func behaviorDiagnostics(a model.AuthoredArchitecture, semantics model.SemanticContent, requirements map[string]bool) []Diagnostic {
 	diags := eventUnusedDiagnostics(a, usedEventRefs(a, semantics))
 	diags = append(diags, flowStepOnErrorDiagnostics(a)...)
+	diags = append(diags, flowConditionDiagnostics(a)...)
 	return append(diags, machineDiagnostics(a, requirements)...)
 }
 

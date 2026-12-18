@@ -94,6 +94,15 @@ var enumTables = map[string]map[string]bool{
 	"actor.kind":                             setOf(model.ActorKinds),
 	"requirement.kind":                       setOf(model.RequirementKinds),
 	"requirement.evidence":                   setOf(model.RequirementEvidenceKinds),
+	// The stack layers and continuum tiers (ADR-EMG-335); a referenced
+	// element may also be with-users.
+	"functionalUnit.stackLayer":       setOf(model.StackLayers),
+	"functionalUnit.deployableTo":     setOf(model.ContinuumTiers),
+	"functionalUnit.defaultContinuum": setOf(model.ContinuumTiers),
+	"hardwareItem.stackLayer":         setOf(model.StackLayers),
+	"hardwareItem.continuum":          setOf(model.ContinuumTiers),
+	"deploymentTarget.continuum":      setOf(model.ContinuumTiers),
+	"referencedElement.continuum":     setOf(append([]string{model.ContinuumWithUsers}, model.ContinuumTiers...)),
 }
 
 // allowedTiers and allowedBundles are the lifecycle vocabularies.
@@ -137,6 +146,8 @@ var authoringFieldRules = []string{
 	"Code scope: the module root is scanned minus git-ignored files, nested modules and inferenceHints.exclude. exclude entries are relative to the module root: dir, dir/, dir/* or dir/** each leave the whole directory out, ./dir is the same, a file path leaves that file out, and a glob with * ? [...] matches within one path segment (*.gen.go); an absolute path, .., ** other than a trailing /** and a malformed glob are model.invalid_exclude_pattern (error). The MCP code tools use the same scope.",
 	"Publications: a manifest publications entry has an id and the sections architecture, behavior, assurance, compliance, requirements, views, process, method, strategy, enterprise and governance (publicationSections), each a list of stable IDs from that document; process lists flows (with their steps), roles, tools, artifact types, standards (with their clauses) and phases, method lists method bindings (ADR-EMG-264), strategy lists strategy records (ADR-EMG-293), and enterprise and governance list their records, a value stream with its stages and a policy with its clauses (ADR-EMG-294). Decisions cannot be published, so a consumer cannot reference alias::DEC-*; keep a shared decision in the repository that owns it and quote it in the consumer.",
 	"A flow step with boundaryCrossing: true needs trustBoundaryRef naming an existing trust boundary (error model.missing_flow_boundary_ref), and should name an onError step (warning behavior.flow_step_no_onerror).",
+	"Layers and deployment (ADR-EMG-335): what is intrinsic to a product is on its functionalUnit: stackLayer (hardware, hal, os, middleware or application, bottom to top; the cloud side reads them as hardware, IaaS, PaaS, services and SaaS; a driver is hal wherever it runs), deployableTo (the continuum tiers it can run on) and defaultContinuum (the tier it runs on when nothing places it). The continuum tiers are constrained-device, smart-device, on-prem-dc, access-edge, regional-edge and central-dc (LF Edge, device to data center). A product never states where it is deployed: the continuum is on the host (deploymentTarget.continuum, hardwareItem.continuum), and the project that deploys the units writes architecture.deployment {placements, variants [{id (lowercase), title, default, placements}]}, each placement {place: unit or group IDs (a group places every unit of it, a unit named itself wins over its group), on: deployment target or hardware item IDs}, one ID or a list each. Placements outside a variant, the deployed_to relationships and the hosts lists hold in every variant; a variant's own win. A composing project places alias::FU-* and alias::FG-* of a composed publication on its own hosts. A referenced element states continuum, or with-users for a library or SDK that runs where its users run; a software interface names the hardware interfaces (buses or network links, a network one with a busType such as ethernet or cellular) that carry it in carriedBy. An unknown tier or layer is model.invalid_continuum or model.invalid_stack_layer, a carriedBy entry that is no hardware interface model.invalid_interface_carrier, a placement of an unknown unit or group architecture.placement_unknown and on an unknown host architecture.placement_host_unknown, a variant ID given twice architecture.variant_duplicate and a second default variant architecture.variant_default_multiple (errors); a unit placed on a host, or defaulting to a tier, outside its deployableTo is architecture.placement_not_deployable, a functional unit of layer hardware architecture.layer_hardware_unit and a hardware item above hal architecture.hardware_item_above_hal (warnings).",
+	"Conditions of a fork (ADR-EMG-334): each flowStep next entry is a way out, a step ID or a flowWay object {to, when} (when: a short label of the condition under which the way is taken, for example led on or led off) or {to, otherwise: true} (the way taken when no other condition of the step holds); a way has when or otherwise, never both. A condition on the one way out of a step is behavior.flow_condition_single_way (warning); two ways of a step with the same when (compared without case and with runs of spaces as one) or two otherwise ways are behavior.flow_condition_duplicate (error); at a step with several ways where one has when or otherwise, a way with neither is behavior.flow_condition_partial (warning). Write the condition in when instead of in the action text of the next step.",
 	"behavior.event_unused counts as a use of an event: the on of a machine transition; the source, target or a triggers entry of an architecture.semantics.relationships entry; the sourceRef or destinationRef of a flow; and the ref, sourceRef or destinationRef of a flow step. Flow or step properties, descriptions and other prose do not count.",
 	"Kani proofs (ADR-EMG-252): a Rust function with #[kani::proof] or #[kani::proof_for_contract(f)] (also through #[cfg_attr(kani, ..)]) is a harness, verification of kind proof, never implementation; put // TRLC-LINKS: REQ-... directly above it as above a test, state its property with assert! or kani::assert and show the code under proof is reached with kani::cover!, and bound its loops with #[kani::unwind(N)]. Items under #[cfg(kani)] or in a #![cfg(kani)] scope are test-only; kani::requires, ensures and modifies of a production function are its contracts. A requirement a harness links is proof-linked; it is proved (analysis evidence) only by a row of generated/kani/results.json (engkani record --model engmod.yml --crate <dir> --log <cargo kani output>) whose sha256 of the crate sources is current and whose verdict is successful, and only when the harness states a property and the run is not vacuous (result vacuous otherwise). Rules, at warn in v0.14, at enforce-new in v0.15 and enforced from v0.16: verification.proof_unrecorded, proof_stale, proof_failed (the record), proof_missing (a requirement with analysis realized in Rust that no harness links; a machine invariant does not count), proof_vacuous (no assertion or cover, or an unsatisfiable cover or unreachable own assertion in the run), proof_unbounded (a loop without a stated bound), proof_stub_unreasoned (a #[kani::stub] without a soundness comment on its line or the line above), proof_unsafe_unproved (an unsafe fn of a crate with harnesses that no harness reaches) and proof_contract_unchecked (contracts that no proof_for_contract checks).",
 	"Requirement kinds (ADR-EMG-275; the fields are commented in internal/model/schema/requirements.cue and listed in docs/data-model.md, the Quint checks in the package documentation of internal/export/quint): the EARS text stays the source and optional fields say what property a requirement states. kind is reaction (the default when absent: one reaction a machine transition or appliesTo element models), invariant (holds in every state; behavior.requirement_unmodeled unless a machine invariant lists the requirement in its requirements, appliesTo does not count), bounded-response (needs deadline), liveness (eventually; checked in verify mode only) or relational (two runs; exempt from behavior.requirement_unmodeled, needs evidence). forEach names a catalog term the requirement quantifies over; deadline {bound: a positive number, unit: a catalog term ID, clock: an Integer machine variable, MACHINE-ID.variable or the name of the one machine variable that has it}; until and after name a catalog or behavior event (the end of the While scope, the event that has to happen first); evidence lists test, translation-validation or analysis (requirement.evidence, checked by the schema). Diagnostics, enforced since v0.18 (warnings in v0.16, at enforce-new in v0.17) with tier row WWWEE, errors at product and operational unless a located POA&M defers entry defers them (as for every tier-keyed code): requirement.kind_unknown, requirement.deadline_missing, requirement.deadline_invalid, requirement.order_unresolved (until or after), requirement.foreach_unresolved, requirement.relational_evidence_missing and requirement.kind_mismatch_hint (a requirement without kind whose text says always, never, shall not, eventually or within; an explicit kind, reaction included, answers it). An alias::ID reference is not resolved locally.",
@@ -178,11 +189,15 @@ var fieldSetTypes = map[string]any{
 	"dataObject":          model.DataObject{},
 	"decision":            model.Decision{},
 	"dependency":          model.ManifestDependency{},
+	"deploymentModel":     model.DeploymentModel{},
 	"deploymentTarget":    model.DeploymentTarget{},
+	"deploymentVariant":   model.DeploymentVariant{},
 	"event":               model.Event{},
 	"evidence":            model.RiskEvidence{},
 	"flow":                model.Flow{},
 	"flowStep":            model.FlowStep{},
+	"flowWay":             model.FlowWay{},
+	"placement":           model.Placement{},
 	"functionalGroup":     model.FunctionalGroup{},
 	"functionalUnit":      model.FunctionalUnit{},
 	"hardwareInterface":   model.HardwareInterface{},
@@ -292,14 +307,18 @@ var scalarYAMLTypes = map[reflect.Kind]string{
 }
 
 // yamlType returns the YAML type name of a strict-decoding Go field type and,
-// for a struct element, the fieldSets kind of that struct.
-// TRLC-LINKS: REQ-EMG-115
+// for a struct element, the fieldSets kind of that struct. A way out of a
+// flow step is a step ID or an object (string|object, ADR-EMG-334).
+// TRLC-LINKS: REQ-EMG-115, REQ-EMG-362
 func yamlType(t reflect.Type, kinds map[reflect.Type]string) (string, string) {
 	for t.Kind() == reflect.Pointer {
 		t = t.Elem()
 	}
 	if name, ok := scalarYAMLTypes[t.Kind()]; ok {
 		return name, ""
+	}
+	if t == reflect.TypeOf(model.FlowWay{}) {
+		return "string|object", kinds[t]
 	}
 	switch t.Kind() {
 	case reflect.Struct:

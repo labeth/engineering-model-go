@@ -109,8 +109,8 @@ func TestBuild_InteractionFlowProjection(t *testing.T) {
 				Title: "Input flow",
 				Entry: []string{"submit"},
 				Steps: []model.FlowStep{
-					{ID: "submit", Kind: "user_action", Ref: "ACT-A", Action: "Submit", Next: []string{"ingest"}},
-					{ID: "ingest", Kind: "system_action", Ref: "IF-A", Action: "Ingest", DataOut: []string{"selection"}, Next: []string{"store"}, OnError: []string{"store"}, Async: true},
+					{ID: "submit", Kind: "user_action", Ref: "ACT-A", Action: "Submit", Next: model.NextSteps("ingest")},
+					{ID: "ingest", Kind: "system_action", Ref: "IF-A", Action: "Ingest", DataOut: []string{"selection"}, Next: model.NextSteps("store"), OnError: []string{"store"}, Async: true},
 					{ID: "store", Kind: "data_move", Ref: "DO-A", Action: "Store"},
 				},
 			}},
@@ -139,7 +139,7 @@ func TestBuild_InteractionFlowRespectsIncludeMappings(t *testing.T) {
 				Title: "Input flow",
 				Entry: []string{"submit"},
 				Steps: []model.FlowStep{
-					{ID: "submit", Kind: "user_action", Ref: "ACT-A", Action: "Submit", Next: []string{"process"}},
+					{ID: "submit", Kind: "user_action", Ref: "ACT-A", Action: "Submit", Next: model.NextSteps("process")},
 					{ID: "process", Kind: "system_action", Ref: "FU-A", Action: "Process", OnError: []string{"submit"}},
 				},
 			}},

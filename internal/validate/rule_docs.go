@@ -18,10 +18,12 @@ type RuleDoc struct {
 // coverage, requirement kind and strategy diagnostics, in the order the
 // reference shows them. The severity by tier, the core codes and the remedies come from the
 // tier policy, CoreCodes and the remedy tables, not from here.
-// TRLC-LINKS: REQ-EMG-125, REQ-EMG-292, REQ-EMG-294
+// TRLC-LINKS: REQ-EMG-125, REQ-EMG-292, REQ-EMG-294, REQ-EMG-363, REQ-EMG-364, REQ-EMG-365
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE, DO-MODEL-AUTHORING-CONTRACT
 func RuleDocs() []RuleDoc {
-	return append(append([]RuleDoc(nil), ruleDocs...), electronicsRuleDocs...)
+	out := append(append([]RuleDoc(nil), ruleDocs...), flowConditionRuleDocs...)
+	out = append(out, deploymentRuleDocs...)
+	return append(out, electronicsRuleDocs...)
 }
 
 // ruleDocs is the one table of rule descriptions. Warnings do not fail

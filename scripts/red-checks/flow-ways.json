@@ -1,0 +1,62 @@
+[
+ {
+  "file": "internal/model/flow_way.go",
+  "find": "*w = FlowWay{To: node.Value}",
+  "replace": "*w = FlowWay{To: node.Value, Otherwise: true}",
+  "req": "REQ-EMG-362"
+ },
+ {
+  "file": "internal/model/flow_way.go",
+  "find": "\t\treturn json.Marshal(w.To)",
+  "replace": "\t\treturn json.Marshal(flowWayFields(w))",
+  "req": "REQ-EMG-362"
+ },
+ {
+  "file": "internal/model/flow_way.go",
+  "find": "\t\treturn w.To, nil",
+  "replace": "\t\treturn flowWayFields(w), nil",
+  "req": "REQ-EMG-362"
+ },
+ {
+  "file": "internal/model/flow_way.go",
+  "find": "if key := node.Content[i].Value; key != \"to\" && key != \"when\" && key != \"otherwise\" {",
+  "replace": "if key := node.Content[i].Value; key == \"\" {",
+  "req": "REQ-EMG-362"
+ },
+ {
+  "file": "internal/model/schema/behavior.cue",
+  "find": "\t\totherwise!: true",
+  "replace": "\t\totherwise?: true",
+  "req": "REQ-EMG-362"
+ },
+ {
+  "file": "internal/model/schema/behavior.cue",
+  "find": "\t\totherwise?: error(\"a way out of a flow step has when or otherwise: true, not both\")",
+  "replace": "\t\totherwise?: true",
+  "req": "REQ-EMG-362"
+ },
+ {
+  "file": "internal/view/project.go",
+  "find": "Condition: wayCondition(way)",
+  "replace": "Condition: \"\"",
+  "req": "REQ-EMG-362"
+ },
+ {
+  "file": "internal/view/project.go",
+  "find": "\t\treturn \"otherwise\"",
+  "replace": "\t\treturn \"\"",
+  "req": "REQ-EMG-362"
+ },
+ {
+  "file": "internal/render/mermaid/render.go",
+  "find": "\treturn label + \": \" + condition",
+  "replace": "\treturn label",
+  "req": "REQ-EMG-362"
+ },
+ {
+  "file": "model_api.go",
+  "find": "\treturn model.NextSteps(ids...)",
+  "replace": "\treturn model.NextSteps(ids[:0]...)",
+  "req": "REQ-EMG-362"
+ }
+]

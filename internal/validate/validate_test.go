@@ -282,8 +282,8 @@ func TestBundleValidation_InteractionFlowValid(t *testing.T) {
 			Entry: []string{"user-submit"},
 			Exits: []string{"state-saved"},
 			Steps: []model.FlowStep{
-				{ID: "user-submit", Kind: "user_action", Ref: "ACT-A", Action: "Submit selection", DataIn: []string{"input_selection"}, Next: []string{"api-ingest"}},
-				{ID: "api-ingest", Kind: "system_action", Ref: "IF-A", Action: "Validate and ingest", DataOut: []string{"normalized_selection"}, Next: []string{"state-saved"}},
+				{ID: "user-submit", Kind: "user_action", Ref: "ACT-A", Action: "Submit selection", DataIn: []string{"input_selection"}, Next: model.NextSteps("api-ingest")},
+				{ID: "api-ingest", Kind: "system_action", Ref: "IF-A", Action: "Validate and ingest", DataOut: []string{"normalized_selection"}, Next: model.NextSteps("state-saved")},
 				{ID: "state-saved", Kind: "data_move", Ref: "DO-A", Action: "Persist selection"},
 			},
 		}},
@@ -304,7 +304,7 @@ func TestBundleValidation_InteractionFlowInvalid(t *testing.T) {
 			Title: "Broken flow",
 			Entry: []string{"missing-step"},
 			Steps: []model.FlowStep{
-				{ID: "step-1", Kind: "invalid-kind", Ref: "MISSING-ID", Next: []string{"step-2"}},
+				{ID: "step-1", Kind: "invalid-kind", Ref: "MISSING-ID", Next: model.NextSteps("step-2")},
 				{ID: "step-1", Kind: "system_action", Ref: "FU-A"},
 			},
 		}},
@@ -470,8 +470,8 @@ func webhookIngressFlow() model.Flow {
 		Entry:          []string{"receive"},
 		Exits:          []string{"persist"},
 		Steps: []model.FlowStep{
-			{ID: "receive", Kind: "external_interaction", FlowType: "interaction", Direction: "inbound", Frequency: "realtime", SourceRef: "IF-A", DestinationRef: "FU-A", Ref: "IF-A", InterfaceRef: "IF-A", Next: []string{"verify"}},
-			{ID: "verify", Kind: "security_check", FlowType: "security", Direction: "internal", Frequency: "realtime", SourceRef: "FU-A", DestinationRef: "DATA-A", Ref: "FU-A", DataRefs: []string{"DATA-A"}, BoundaryCrossing: true, TrustBoundaryRef: "TB-A", EncryptionInTransit: "tls1.3", Authentication: "hmac", Next: []string{"persist"}},
+			{ID: "receive", Kind: "external_interaction", FlowType: "interaction", Direction: "inbound", Frequency: "realtime", SourceRef: "IF-A", DestinationRef: "FU-A", Ref: "IF-A", InterfaceRef: "IF-A", Next: model.NextSteps("verify")},
+			{ID: "verify", Kind: "security_check", FlowType: "security", Direction: "internal", Frequency: "realtime", SourceRef: "FU-A", DestinationRef: "DATA-A", Ref: "FU-A", DataRefs: []string{"DATA-A"}, BoundaryCrossing: true, TrustBoundaryRef: "TB-A", EncryptionInTransit: "tls1.3", Authentication: "hmac", Next: model.NextSteps("persist")},
 			{ID: "persist", Kind: "data_move", FlowType: "data", Ref: "DATA-A"},
 		},
 	}

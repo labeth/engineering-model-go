@@ -4265,6 +4265,123 @@ every port. A board whose blocks state none is not asked, and a port without a b
 - A board-only footprint (a mounting hole or fiducial) has no symbol, so stating its designator is electronics.designator_block_mismatch.
 - An engine of v0.20.1 or older rejects a model that writes designators (#Block is closed), so a project moves its engine pin before it uses the field; the authoring contract stays engineering-model.authoring.v12 (an optional field).
 
+[[ADR-EMG-334]]
+== ADR-EMG-334: A way out of a flow step states the condition under which it is taken
+
+Status:: proposed
+Date:: 2026-12-18
+
+=== Context
+
+A flow step names the steps that follow it in next, a list of step IDs. At a fork the model does not say which way is
+taken when: the condition lives only in the action text of the next step ("For led on or led off, the LED driver
+switches the status LED"), so a viewer that shows the forks of a flow, and lets a reader toggle or preset the
+conditions to follow one path, has to parse prose. The repository owner asked for the process view of the
+engineering tool to show, at each fork, which condition leads which way, and to toggle and preset them. Options
+considered: (a) a next entry is a step ID or an object {to, when}, with {to, otherwise: true} for the default way
+(chosen: one list keeps the order and the fork in one place, every existing model stays valid, and the scalar or
+object form follows the RefList precedent of serves and of the value stage entry); (b) a separate branches list
+beside next, as the process document has for a decision or checkpoint, {label, next} (not chosen for behavior
+flows: the step of each way is written twice, next and branches drift apart, and a check has to hold them equal);
+(c) a map from the next step to its condition (not chosen: a map loses the order of the ways and cannot say which
+way is the default); (d) a condition on the target step (not chosen: a step reached from two forks has two
+conditions). On the Go side, FlowStep.Next becomes a FlowNext ([]FlowWay) instead of keeping []string with a second
+field filled in a custom decoder (not chosen: two lists for one fact, and a struct literal could set one without the
+other). Proposed by the implementing agent; it needs the acceptance of a person.
+
+=== Decision
+
+Each next entry of a flow step is a way out: a step ID, or {to, when} where when is a short label of the condition
+under which the way is taken, or {to, otherwise: true}, the way taken when no other condition of the step holds. A
+way has when or otherwise, never both; the CUE schema (#FlowWay) refuses a way with neither, without to or with
+another field. The Go model keeps the order: FlowStep.Next is a FlowNext of FlowWay {To, When, Otherwise}, with
+Steps() for the step IDs and Condition() and Conditional() for a way; YAML and JSON write a way without a condition
+as its step ID. A flow view labels each way with its condition (otherwise for the default way). Three rules make a
+fork readable: a condition on the one way out of a step is behavior.flow_condition_single_way (a warning at every
+tier); two ways of a step with the same when (compared trimmed, without case and with runs of spaces as one), or
+two otherwise ways, are behavior.flow_condition_duplicate (an error at every tier, since the fork does not say which
+way is taken); at a step with several ways where one has when or otherwise, a way with neither is
+behavior.flow_condition_partial (a warning at every tier); every way with a when and at most one otherwise way is
+no finding. onError stays a list of step IDs.
+
+=== Consequences
+
+- A model written before the field reports nothing new at any tier: every rule fires only on a when or otherwise, so the codes are opt-in and need no rollout (rule 4 of engineRollouts). The JSON and YAML of a flow without conditions do not change.
+- Breaking for a Go consumer: FlowStep.Next is FlowNext, not []string. A consumer reads the step IDs with Next.Steps() and the condition of each way from its FlowWay; a struct literal writes engmodel.NextSteps("a", "b"). The engineering tool reads the conditions to show and toggle the forks.
+- A consumer that reads the raw YAML of next as a list of strings, rather than the Go model, sees an object for a conditioned way and has to read its to.
+- An engine of v0.20.1 or older rejects a next entry that is an object (#FlowStep is closed), so a project moves its engine pin before it writes conditions; the authoring contract stays engineering-model.authoring.v12, its fieldTypes give next as list<string|object> of flowWay.
+- The condition is a label, not an expression: nothing evaluates it, and the Quint and SysML exports, which do not read flows, are unchanged.
+
+[[ADR-EMG-335]]
+== ADR-EMG-335: A product states the layer and possible tiers of a unit; a project places units on hosts, per deployment variant
+
+Status:: proposed
+Date:: 2026-12-18
+
+=== Context
+
+A layers view puts each element on the LF Edge continuum, left to right from the constrained device to the
+centralized data center, and on a stack layer, bottom to top from hardware to application. The model has no field
+for either. The repository owner said to update the model where needed to show it, and then, verbatim: "the data
+might need to be different per project so a product would not really know this and then a project instanciates
+this for there need and something something migh end up in smart and sometimes in cloud depending on the project
+needs how do we handle that efficently?" What the engine already has: deployment targets and hardware items as
+hosts, the deployed_to relationship (unit to deployment target) and the hosts list of a hardware item, both of which
+already put one unit on several hosts (a developer machine and a CI runner); composition, which brings the
+published units of a dependency into a project as alias::FU-* with their group alias::FG-*; and hardware
+interfaces, the buses between hardware items, which carry a software interface through softwareInterfaceRef. What
+it lacks: the tier of a host, the layer of a unit, the tiers a unit can run on, a way for a project to place many
+units in few lines, and named deployment variants. Options considered for the tier: (a) a continuum field on the
+host, deployment target or hardware item, and the tiers a unit can run on on the unit (chosen: where a unit runs is
+deployment data of the project, what it can run on is a fact of the product); (b) the tier on the unit (not chosen:
+the same unit runs on a smart device in one project and in a cloud in another). For the placement: (a) a deployment
+section of the architecture document with placements outside a variant and per variant, a placement naming units
+or groups and hosts (chosen, with the deployed_to relationships and hosts lists counted as placements outside a
+variant, so the existing mechanism keeps working and is extended rather than duplicated); (b) a variant field on
+the deployed_to relationship (not chosen: a relationship names one unit, so a project of many units writes many
+lines, and a typed relationship gains a field only one type uses); (c) one deployment document per variant (not
+chosen: what all variants share is written in each). For the network link: the schema has no network link element;
+the smallest addition is carriedBy on a software interface, naming the hardware interfaces that carry it, since a
+network link between two hardware items is a hardware interface with a network busType (ethernet, cellular) and
+softwareInterfaceRef names only one interface per link (a dedicated network link element with deployment target
+ends is left for later). The field name stackLayer, not layer, keeps the free-form layer of a referenced element
+apart; continuum, not tier, keeps the life-cycle tier apart. Proposed by the implementing agent; it needs the
+acceptance of a person.
+
+=== Decision
+
+What is intrinsic to the product is on its functional unit: stackLayer, one of hardware, hal, os, middleware and
+application (bottom to top; the cloud side reads them as hardware, infrastructure (IaaS), platform (PaaS), services
+and applications (SaaS); a driver is hal wherever it runs); deployableTo, the continuum tiers it can run on; and
+defaultContinuum, the tier it runs on when nothing places it. The continuum tiers are those of LF Edge (2020):
+constrained-device, smart-device, on-prem-dc (the user side of the last mile), access-edge, regional-edge (the
+service provider side, up to the internet edge) and central-dc. A product never states where a unit is deployed.
+Where things are is deployment data: a deployment target and a hardware item state their continuum, a hardware item
+its stackLayer (hardware or hal), and architecture.deployment holds placements {place: units or groups, on: hosts}
+outside a variant and in named variants {id, title, default, placements}; a group places every unit of it, and a
+composing project names alias::FU-* and alias::FG-* of a composed publication without the product changing. For a
+unit in a variant the first of these wins: a placement of the variant naming the unit, one naming its group, then
+outside a variant a placement, deployed_to relationship or hosts list naming the unit, then a placement naming its
+group; without one the source is the default tier of the product, else none (engmodel.UnitPlacements). A
+referenced element states its continuum, or with-users for a library or SDK that runs where its users run; a
+software interface names in carriedBy the hardware interfaces, buses or network links, that carry it. Errors at
+every tier: an unknown tier or layer (model.invalid_continuum, model.invalid_stack_layer), a carriedBy entry that is
+no hardware interface (model.invalid_interface_carrier), a placement of an unknown unit or group
+(architecture.placement_unknown) or on an unknown host (architecture.placement_host_unknown), a variant ID given
+twice (architecture.variant_duplicate) and a second default variant (architecture.variant_default_multiple).
+Warnings at every tier: a unit placed on a host, or defaulting to a tier, outside its deployableTo
+(architecture.placement_not_deployable), a functional unit of layer hardware (architecture.layer_hardware_unit) and
+a hardware item above hal (architecture.hardware_item_above_hal).
+
+=== Consequences
+
+- A model written before the fields reports nothing new at any tier: every rule fires only on a field new in this release, so the codes are opt-in and need no rollout (rule 4 of engineRollouts).
+- A product repository adds the layer and the tiers of its units once; each project that composes it places the units on its own hosts in as many variants as it needs, with one line per group and a line per unit only where a unit goes elsewhere.
+- The deployed_to relationships and the hosts lists keep their meaning and count as placements outside a variant, so a model that uses them gets answers from UnitPlacements without a change.
+- A placement can only name what the composition brings in: a unit of a dependency that its publication does not list is architecture.placement_unknown, so a product publishes the groups or units a project is to place.
+- An engine of v0.20.1 or older rejects the fields (the architecture schema is closed), so a project moves its engine pin before it writes them; the authoring contract stays engineering-model.authoring.v12 (optional fields), with the vocabularies in its enums.
+- Open for later: a network link element whose ends may be deployment targets (a device to a cloud region), and placements of interfaces or data objects.
+
 [[DEC-CODE-EXEMPT-MODEL-ONLY]]
 == DEC-CODE-EXEMPT-MODEL-ONLY: Eight machine elements are model-only and have no code site, so they are exempt from element to code coverage
 

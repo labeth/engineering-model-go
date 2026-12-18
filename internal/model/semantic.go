@@ -912,7 +912,7 @@ func (p *semanticProjector) projectFlowStep(stepPath, flowID string, step FlowSt
 	if step.SourceRef != "" && step.DestinationRef != "" {
 		p.addRelationship(relationshipSpec{path: stepPath + ".transfer", kind: RelationshipTransfer, sourceType: "step_transfer", source: step.SourceRef, target: step.DestinationRef, owner: step.ID, value: step})
 	}
-	for _, next := range step.Next {
+	for _, next := range step.Next.Steps() {
 		p.addRelationship(relationshipSpec{path: stepPath + ".next", kind: RelationshipSuccession, sourceType: "flow_next", source: step.ID, target: next, owner: flowID, value: step})
 	}
 	for _, next := range step.OnError {

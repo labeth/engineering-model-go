@@ -412,6 +412,13 @@ type FunctionalUnit struct {
 	Group string   `yaml:"group"`
 	Tags  []string `yaml:"tags"`
 	Prose string   `yaml:"prose"`
+	// StackLayer, DeployableTo and DefaultContinuum are intrinsic to the
+	// product (ADR-EMG-335): the stack layer of the unit, the continuum tiers
+	// it can run on and the tier it runs on when no placement puts it on a
+	// host. Where it is deployed is the deployment of a project.
+	StackLayer       string   `yaml:"stackLayer,omitempty" json:",omitempty"`
+	DeployableTo     []string `yaml:"deployableTo,omitempty" json:",omitempty"`
+	DefaultContinuum string   `yaml:"defaultContinuum,omitempty" json:",omitempty"`
 }
 
 // Actor is an actor of the architecture. Kind, optional, says what it is:
@@ -455,6 +462,9 @@ type ReferencedElement struct {
 	Date        string `yaml:"date"`
 	URI         string `yaml:"uri"`
 	Publisher   string `yaml:"publisher"`
+	// Continuum is the continuum tier the external element runs on, or
+	// with-users for one that runs where its users run (ADR-EMG-335).
+	Continuum string `yaml:"continuum,omitempty" json:",omitempty"`
 }
 
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
@@ -473,6 +483,9 @@ type Interface struct {
 	Endpoint  string `yaml:"endpoint"`
 	SchemaRef string `yaml:"schemaRef"`
 	Owner     string `yaml:"owner"`
+	// CarriedBy are the hardware interfaces, buses or network links, that
+	// carry the interface, in order from its source (ADR-EMG-335).
+	CarriedBy []string `yaml:"carriedBy,omitempty" json:",omitempty"`
 }
 
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
@@ -503,6 +516,8 @@ type DeploymentTarget struct {
 	Cluster     string `yaml:"cluster"`
 	Namespace   string `yaml:"namespace"`
 	TrustZone   string `yaml:"trustZone"`
+	// Continuum is the continuum tier of the target (ADR-EMG-335).
+	Continuum string `yaml:"continuum,omitempty" json:",omitempty"`
 }
 
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL, CTRL-TRACEABILITY-COVERAGE
@@ -681,6 +696,9 @@ type Event struct {
 	Requirements []string `yaml:"requirements" json:",omitempty"`
 }
 
+// FlowStep is one step of a flow. Next are the ways out of the step, each a
+// step ID or a step with its condition (ADR-EMG-334); Next.Steps() gives the
+// step IDs.
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type FlowStep struct {
 	ID                  string   `yaml:"id"`
@@ -703,7 +721,7 @@ type FlowStep struct {
 	Authentication      string   `yaml:"authentication"`
 	EncryptionInTransit string   `yaml:"encryptionInTransit"`
 	IntegrityProtection string   `yaml:"integrityProtection"`
-	Next                []string `yaml:"next"`
+	Next                FlowNext `yaml:"next"`
 	OnError             []string `yaml:"onError"`
 	Async               bool     `yaml:"async"`
 	Optional            bool     `yaml:"optional"`
@@ -875,6 +893,8 @@ type AuthoredArchitecture struct {
 	ThreatMitigations    []ThreatMitigation    `yaml:"threatMitigations"`
 	ControlVerifications []ControlVerification `yaml:"controlVerifications"`
 	Mappings             []Mapping             `yaml:"mappings"`
+	// Deployment is the deployment of the project (ADR-EMG-335).
+	Deployment *DeploymentModel `yaml:"deployment,omitempty" json:",omitempty"`
 }
 
 // ArchitectureInput owns schema-v2 structural architecture declarations.
@@ -891,6 +911,8 @@ type ArchitectureInput struct {
 	Contract           ContractModel       `yaml:"contract"`
 	Composition        InputComposition    `yaml:"composition"`
 	Semantics          SemanticContent     `yaml:"semantics"`
+	// Deployment places units on hosts (ADR-EMG-335).
+	Deployment *DeploymentModel `yaml:"deployment,omitempty" json:",omitempty"`
 }
 
 // InputComposition references manifest dependencies and their selected publications.
@@ -1181,6 +1203,10 @@ type HardwareItem struct {
 	SafetyLevel string   `yaml:"safetyLevel"` // DO-254 design assurance level (optional)
 	Description string   `yaml:"description"`
 	Hosts       []string `yaml:"hosts"` // functional unit or subsystem ids hosted on this item
+	// Continuum is the continuum tier of the item and StackLayer its stack
+	// layer, hardware or hal (ADR-EMG-335).
+	Continuum  string `yaml:"continuum,omitempty" json:",omitempty"`
+	StackLayer string `yaml:"stackLayer,omitempty" json:",omitempty"`
 }
 
 // HardwareInterface represents a physical connection between hardware items (ICD/IRS data).

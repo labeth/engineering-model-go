@@ -21,6 +21,9 @@ type Edge struct {
 	Label    string
 	ItemRef  string
 	Sequence int
+	// Condition is the condition of the way out of a flow step the edge
+	// shows: its when, otherwise, or "" (ADR-EMG-334).
+	Condition string
 }
 
 // TRLC-LINKS: REQ-EMG-003

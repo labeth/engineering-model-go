@@ -3749,3 +3749,63 @@ requirements:
       - EVT-MODEL-CHECK-REQUESTED
       - FLOW-MODEL-CHECK
     realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-362
+    status: proposed
+    text: 'When model check is requested, the engineering model go shall read each next entry of a flow step as a way out with the step it leads to and its condition.'
+    notes: 'ADR-EMG-334 (proposed). A next entry is a step ID, as before, or {to, when} with a short condition label, or {to, otherwise: true} for the way taken when no other condition holds; the schema (#FlowWay) takes when or otherwise, never both, and nothing else. FlowStep.Next is a FlowNext ([]FlowWay, a breaking change for a Go consumer, which reads the step IDs with Next.Steps() and each condition with FlowWay.When, Otherwise, Condition and Conditional; engmodel.NextSteps builds ways without conditions). YAML and JSON write a way without a condition as its step ID, so the output of a model without conditions does not change. A flow view draws each way with its condition as the edge label (otherwise for the default way). The authoring contract types next as list<string|object> of flowWay. Proposed by the implementing agent; it needs the approval of a person.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a step has the ways {to: led-switched, when: led on or led off}, {to: line-answered, otherwise: true} and line-answered, then the loaded ways keep that order, Steps() is led-switched, line-answered, line-answered and only the third has no condition; a way with when and otherwise, with neither, without to, with otherwise false, with an empty when or with another field is refused by the schema; the ways encode in JSON as ["a",{"to":"b","when":"led on"},{"to":"c","otherwise":true}] and in YAML as a step ID and two objects, and read back the same; a flow view labels the arrow of each way with its condition, otherwise or async: pressed, and a way without one keeps its plain arrow.'
+    appliesTo:
+      - FU-MODEL-LOADER
+      - FU-VIEW-PROJECTION
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-AUTHORING]
+  - id: REQ-EMG-363
+    status: proposed
+    text: 'When model check is requested, the engineering model go shall report each condition on the one way out of a flow step, each repeated condition of the ways out of a flow step and each way without a condition at a flow step whose other ways have one.'
+    notes: 'ADR-EMG-334 (proposed). behavior.flow_condition_single_way (a warning at every tier): a when or otherwise on the one way out of a step. behavior.flow_condition_duplicate (an error at every tier): a way whose when an earlier way of the step states (trimmed, without case, runs of spaces as one), or a second otherwise way. behavior.flow_condition_partial (a warning at every tier): at a step with several ways out of which one has when or otherwise, each way with neither; every way with a when and at most one otherwise way is no finding. Reported at authoredArchitecture.flows[i].steps[j].next[k] with a remedy; an imported alias:: flow is checked in its own model. Each fires only on a when or otherwise, so they are opt-in codes and need no rollout. Proposed by the implementing agent; it needs the approval of a person.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the one way out of a step has a when or is otherwise, then behavior.flow_condition_single_way, a warning at next[0]; when two ways state led on or led off and " LED  on or led OFF ", then behavior.flow_condition_duplicate, an error at next[1], and when two ways are otherwise, an error at the second; when one of three ways has a when and the others are step IDs, then behavior.flow_condition_partial, a warning at next[0] and next[2], and when one way is otherwise and the other a step ID, a warning at the step ID; every way with a when, all but one otherwise way, no condition, one plain way, two different conditions and an imported alias:: flow are no finding; each finding has a remedy.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-VALIDATION]
+  - id: REQ-EMG-364
+    status: proposed
+    text: 'When model check is requested, the engineering model go shall report each stack layer or continuum tier outside its vocabulary, each functional unit of the hardware layer, each hardware item above the hal layer and each interface carrier that is no hardware interface.'
+    notes: 'ADR-EMG-335 (proposed). A functional unit states stackLayer, deployableTo and defaultContinuum; a hardware item continuum and stackLayer; a deployment target and a referenced element continuum (a referenced element also with-users); a software interface carriedBy, the hardware interfaces (buses or network links) that carry it. The stack layers are hardware, hal, os, middleware and application (model.StackLayers, bottom to top; the cloud side reads hardware, IaaS, PaaS, services, SaaS); the continuum tiers the LF Edge ones constrained-device, smart-device, on-prem-dc, access-edge, regional-edge and central-dc (model.ContinuumTiers). model.invalid_stack_layer, model.invalid_continuum and model.invalid_interface_carrier are errors at every tier; architecture.layer_hardware_unit and architecture.hardware_item_above_hal warnings at every tier. An imported alias:: entity is checked in its own model. Each fires only on a field new in this release, so they are opt-in codes and need no rollout. Proposed by the implementing agent; it needs the approval of a person.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a unit has the layer saas, the tier cloud in deployableTo and the default with-users, a deployment target the tier edge, a hardware item the tier with-users and a referenced element the tier users, then model.invalid_stack_layer and model.invalid_continuum at each of those fields; when a unit has the layer hardware, then architecture.layer_hardware_unit, and when a hardware item has the layer os, then architecture.hardware_item_above_hal, both warnings; when an interface names in carriedBy a hardware interface and IF-OTHER, then model.invalid_interface_carrier at the second; a referenced element with with-users, valid values and an imported unit with an unknown layer are no finding; the tiers and layers read back from the architecture document as written.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - FU-MODEL-LOADER
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-MODEL-VALIDATION]
+  - id: REQ-EMG-365
+    status: proposed
+    text: 'When go api call is received, the engineering model go shall give, for a deployment variant, the hosts, the continuum tiers and the source of the placement of each functional unit.'
+    notes: 'ADR-EMG-335 (proposed). engmodel.UnitPlacements(bundle, variant) and AuthoredArchitecture.Placements(variant): "" is the default variant, or the placements outside a variant when none is default; an unknown variant is an error. For each functional unit, composed alias:: units included, the first that puts it on a host wins: a placement of the variant naming the unit, one of the variant naming its group, outside a variant a placement, deployed_to relationship or hosts list naming the unit, then a placement naming its group. Without one the source is default (the defaultContinuum of the product) or none. Each answer gives the hosts with their continuum, the distinct tiers, the variant whose placement applies and the paths of the placements. Proposed by the implementing agent; it needs the approval of a person.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a project composes the fleet product and places fleet::FG-FLEET on DEP-SITE-SERVER in the default variant on-prem and on DEP-CLOUD-EU in the variant cloud, where fleet::FU-FLEET-UI is placed on DEP-KIOSK and DEP-CLOUD-EU, then without a variant both units are on DEP-SITE-SERVER (on-prem-dc) from the on-prem placement, and in cloud the API is on DEP-CLOUD-EU (central-dc) and the UI on DEP-KIOSK and DEP-CLOUD-EU (smart-device, central-dc); without placements the API has the source default with central-dc and the UI none; an unknown variant is an error; outside a variant the deployed_to relationships, a hosts list and a group placement place three units in that order of precedence, and in a variant the group placement of the variant wins over them.'
+    appliesTo:
+      - FU-MODEL-LOADER
+      - FU-SYSTEM-COMPOSITION
+      - EVT-GO-API-CALL-RECEIVED
+      - FLOW-GO-READ-MODEL
+    realizes: [CAP-EMG-GO-API]
+  - id: REQ-EMG-366
+    status: proposed
+    text: 'When model check is requested, the engineering model go shall report each placement of an unknown unit, group or host, each unit placed outside its deployable tiers and each deployment variant given twice or as a second default.'
+    notes: 'ADR-EMG-335 (proposed). architecture.placement_unknown (an entry of place that is no functional unit or group of the model or its composition), architecture.placement_host_unknown (an entry of on that is no deployment target or hardware item), architecture.variant_duplicate and architecture.variant_default_multiple are errors at every tier; architecture.placement_not_deployable is a warning at every tier, at the host of a placement, deployed_to relationship or hosts list whose tier a placed unit does not list in deployableTo, and at a defaultContinuum outside it. A unit without deployableTo or a host without a tier is not asked. Each fires only on a field new in this release, so they are opt-in codes and need no rollout. Proposed by the implementing agent; it needs the approval of a person.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a placement names FG-A and robot::FG-GONE on DEP-KIOSK and DEP-NOWHERE, then architecture.placement_unknown at place[1] and architecture.placement_host_unknown at on[1], errors, and architecture.placement_not_deployable at on[0], a warning, since the smart-device kiosk is not in the deployableTo of FU-A; when a variant places robot::FU-FLEET (central-dc only) on the on-prem-dc site, a deployed_to relationship puts FU-A on the kiosk and the MCU hosts FU-A, then the warning at each; when two variants are cloud and both default, then architecture.variant_duplicate and architecture.variant_default_multiple at the second; a valid deployment with a composed group in a default variant and a model without the fields report no finding.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - FU-SYSTEM-COMPOSITION
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-SYSTEM-COMPOSITION]

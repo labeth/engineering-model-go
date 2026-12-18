@@ -497,8 +497,8 @@ func TestBehaviorEventUnusedWarnsAtTheEvent(t *testing.T) {
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func TestBehaviorFlowStepBoundaryCrossingWithoutOnErrorWarns(t *testing.T) {
 	flow := model.Flow{ID: "FLOW-A", Title: "A", Kind: "data", Entry: []string{"local"}, Steps: []model.FlowStep{
-		{ID: "local", Ref: "FU-A", Next: []string{"send"}},
-		{ID: "send", Ref: "FU-A", BoundaryCrossing: true, TrustBoundaryRef: "TB-A", Next: []string{"guarded"}},
+		{ID: "local", Ref: "FU-A", Next: model.NextSteps("send")},
+		{ID: "send", Ref: "FU-A", BoundaryCrossing: true, TrustBoundaryRef: "TB-A", Next: model.NextSteps("guarded")},
 		{ID: "guarded", Ref: "FU-A", BoundaryCrossing: true, TrustBoundaryRef: "TB-A", OnError: []string{"local"}},
 	}}
 	got := behaviorDiags(behaviorTestBundle(nil, []model.Flow{flow}), "behavior.flow_step_no_onerror")

@@ -94,10 +94,29 @@ var optInCodes = map[string]string{
 	// The designator rules (ADR-EMG-333) fire only on the designators field
 	// of a block, new in this release: a board none of whose blocks states
 	// designators reports none of them.
-	"electronics.designator_duplicate":        "electronics.blocks[].designators",
-	"electronics.designator_unused":           "electronics.blocks[].designators",
-	"electronics.port_designator_unowned":     "electronics.blocks[].designators",
-	"electronics.designator_block_mismatch":   "electronics.blocks[].designators",
+	"electronics.designator_duplicate":      "electronics.blocks[].designators",
+	"electronics.designator_unused":         "electronics.blocks[].designators",
+	"electronics.port_designator_unowned":   "electronics.blocks[].designators",
+	"electronics.designator_block_mismatch": "electronics.blocks[].designators",
+	// The flow condition rules (ADR-EMG-334) fire only on a next entry with
+	// when or otherwise, new in this release: a flow whose next entries are
+	// step IDs reports none of them.
+	"behavior.flow_condition_single_way": "behavior.flows[].steps[].next[].when, .otherwise",
+	"behavior.flow_condition_duplicate":  "behavior.flows[].steps[].next[].when, .otherwise",
+	"behavior.flow_condition_partial":    "behavior.flows[].steps[].next[].when, .otherwise",
+	// The layer, tier and placement rules (ADR-EMG-335) fire only on the
+	// stackLayer, deployableTo, defaultContinuum, continuum, carriedBy and
+	// deployment fields, new in this release.
+	"model.invalid_continuum":                 "continuum, deployableTo, defaultContinuum",
+	"model.invalid_stack_layer":               "functionalUnits[].stackLayer, hardwareItems[].stackLayer",
+	"model.invalid_interface_carrier":         "interfaces[].carriedBy",
+	"architecture.layer_hardware_unit":        "functionalUnits[].stackLayer",
+	"architecture.hardware_item_above_hal":    "hardwareItems[].stackLayer",
+	"architecture.placement_unknown":          "architecture.deployment",
+	"architecture.placement_host_unknown":     "architecture.deployment",
+	"architecture.placement_not_deployable":   "functionalUnits[].deployableTo",
+	"architecture.variant_duplicate":          "architecture.deployment",
+	"architecture.variant_default_multiple":   "architecture.deployment",
 	"method.step_unknown":                     "documents.method",
 	"process.accepted_by_missing":             "documents.process",
 	"process.artifact_type_unknown":           "documents.process",

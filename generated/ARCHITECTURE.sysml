@@ -818,6 +818,18 @@ package 'engineering-model-go' {
     attribute 'ADR-EMG-333';
 
     @EngineeringElement {
+        sourceId = "ADR-EMG-334";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-334';
+
+    @EngineeringElement {
+        sourceId = "ADR-EMG-335";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-335';
+
+    @EngineeringElement {
         sourceId = "AV-COMPOSED-MODEL-CONTENT";
         conceptKind = "engineering_extension";
     }
@@ -7792,6 +7804,51 @@ package 'engineering-model-go' {
     requirement def 'REQ-EMG-361' {
         attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each reference designator that two blocks of one board state, each block designator that the read schematic of its board does not put in that block, each connector designator that no port of its board names and, on a board whose blocks state designators, each port whose connector no block of the board states.";
         attribute 'notes' : 'String' = "ADR-EMG-333. A block may state the reference designators of the parts it owns on its board (electronics.blocks[].designators, optional, a list because one block owns several parts), and the Go model gives the block of a designator (ElectronicsModel.BlockOfDesignator, Block.HasDesignator) and of a port connector (ElectronicsModel.PortBlock, through ElectronicsModel.PortBoard: a port without a board resolves only in a model of one board). electronics.designator_duplicate (an error at every tier): a designator that an earlier block of the board, or the same block, states. electronics.designator_block_mismatch (an error at every tier, read from the schematic): a designator that is no symbol of the board or whose symbol is in another block. electronics.designator_unused (a warning at every tier): a connector designator (J, P or CN, model.IsConnectorDesignator) that no port of the board names; an IC or a passive needs no port. electronics.port_designator_unowned (tier row WWWEE): a port whose connector no block of its board states, on a board where a block states designators; a board whose blocks state none is not asked. A port without a board counts for every board when designator_unused looks for a port, and resolves to a block only in a model of one board. The lists may be partial: a designator that BlockOfDesignator does not find may still be in a block of the schematic. Each fires only on the new designators field, so they are opt-in codes and need no rollout. Proposed by the implementing agent. Approved by the repository owner (@labeth, role owner) on 2026-12-17, verbatim: \"Approve (Recommended)\", the answer the owner chose in the supervising agent's question dialog on decision 2 of pull request #74 (the question and its answer labels written by the agent). Human review by the repository owner (@labeth, role owner) on 2026-12-17 of pull request #74 at head 89a2c6b, verbatim: \"its reviewed\"; the commits after that head add only these records, the red checks of scripts/red-checks/block-designators.json and regenerated files.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-362";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-362' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall read each next entry of a flow step as a way out with the step it leads to and its condition.";
+        attribute 'notes' : 'String' = "ADR-EMG-334 (proposed). A next entry is a step ID, as before, or {to, when} with a short condition label, or {to, otherwise: true} for the way taken when no other condition holds; the schema (#FlowWay) takes when or otherwise, never both, and nothing else. FlowStep.Next is a FlowNext ([]FlowWay, a breaking change for a Go consumer, which reads the step IDs with Next.Steps() and each condition with FlowWay.When, Otherwise, Condition and Conditional; engmodel.NextSteps builds ways without conditions). YAML and JSON write a way without a condition as its step ID, so the output of a model without conditions does not change. A flow view draws each way with its condition as the edge label (otherwise for the default way). The authoring contract types next as list<string|object> of flowWay. Proposed by the implementing agent; it needs the approval of a person.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-363";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-363' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each condition on the one way out of a flow step, each repeated condition of the ways out of a flow step and each way without a condition at a flow step whose other ways have one.";
+        attribute 'notes' : 'String' = "ADR-EMG-334 (proposed). behavior.flow_condition_single_way (a warning at every tier): a when or otherwise on the one way out of a step. behavior.flow_condition_duplicate (an error at every tier): a way whose when an earlier way of the step states (trimmed, without case, runs of spaces as one), or a second otherwise way. behavior.flow_condition_partial (a warning at every tier): at a step with several ways out of which one has when or otherwise, each way with neither; every way with a when and at most one otherwise way is no finding. Reported at authoredArchitecture.flows[i].steps[j].next[k] with a remedy; an imported alias:: flow is checked in its own model. Each fires only on a when or otherwise, so they are opt-in codes and need no rollout. Proposed by the implementing agent; it needs the approval of a person.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-364";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-364' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each stack layer or continuum tier outside its vocabulary, each functional unit of the hardware layer, each hardware item above the hal layer and each interface carrier that is no hardware interface.";
+        attribute 'notes' : 'String' = "ADR-EMG-335 (proposed). A functional unit states stackLayer, deployableTo and defaultContinuum; a hardware item continuum and stackLayer; a deployment target and a referenced element continuum (a referenced element also with-users); a software interface carriedBy, the hardware interfaces (buses or network links) that carry it. The stack layers are hardware, hal, os, middleware and application (model.StackLayers, bottom to top; the cloud side reads hardware, IaaS, PaaS, services, SaaS); the continuum tiers the LF Edge ones constrained-device, smart-device, on-prem-dc, access-edge, regional-edge and central-dc (model.ContinuumTiers). model.invalid_stack_layer, model.invalid_continuum and model.invalid_interface_carrier are errors at every tier; architecture.layer_hardware_unit and architecture.hardware_item_above_hal warnings at every tier. An imported alias:: entity is checked in its own model. Each fires only on a field new in this release, so they are opt-in codes and need no rollout. Proposed by the implementing agent; it needs the approval of a person.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-365";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-365' {
+        attribute 'text' : 'String' = "When go api call is received, the engineering model go shall give, for a deployment variant, the hosts, the continuum tiers and the source of the placement of each functional unit.";
+        attribute 'notes' : 'String' = "ADR-EMG-335 (proposed). engmodel.UnitPlacements(bundle, variant) and AuthoredArchitecture.Placements(variant): \"\" is the default variant, or the placements outside a variant when none is default; an unknown variant is an error. For each functional unit, composed alias:: units included, the first that puts it on a host wins: a placement of the variant naming the unit, one of the variant naming its group, outside a variant a placement, deployed_to relationship or hosts list naming the unit, then a placement naming its group. Without one the source is default (the defaultContinuum of the product) or none. Each answer gives the hosts with their continuum, the distinct tiers, the variant whose placement applies and the paths of the placements. Proposed by the implementing agent; it needs the approval of a person.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-366";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-366' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each placement of an unknown unit, group or host, each unit placed outside its deployable tiers and each deployment variant given twice or as a second default.";
+        attribute 'notes' : 'String' = "ADR-EMG-335 (proposed). architecture.placement_unknown (an entry of place that is no functional unit or group of the model or its composition), architecture.placement_host_unknown (an entry of on that is no deployment target or hardware item), architecture.variant_duplicate and architecture.variant_default_multiple are errors at every tier; architecture.placement_not_deployable is a warning at every tier, at the host of a placement, deployed_to relationship or hosts list whose tier a placed unit does not list in deployableTo, and at a defaultContinuum outside it. A unit without deployableTo or a host without a tier is not asked. Each fires only on a field new in this release, so they are opt-in codes and need no rollout. Proposed by the implementing agent; it needs the approval of a person.";
     }
 
     @EngineeringElement {

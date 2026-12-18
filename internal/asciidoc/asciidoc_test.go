@@ -423,8 +423,8 @@ func TestGenerateAsciiDoc_InteractionFlowViewAndReferences(t *testing.T) {
 				Entry: []string{"submit"},
 				Exits: []string{"ack"},
 				Steps: []model.FlowStep{
-					{ID: "submit", Kind: "user_action", Ref: "ACT-A", Action: "Submit input", Next: []string{"call-api"}},
-					{ID: "call-api", Kind: "system_action", Ref: "IF-A", Action: "Call API", Async: true, Next: []string{"ack"}},
+					{ID: "submit", Kind: "user_action", Ref: "ACT-A", Action: "Submit input", Next: model.NextSteps("call-api")},
+					{ID: "call-api", Kind: "system_action", Ref: "IF-A", Action: "Call API", Async: true, Next: model.NextSteps("ack")},
 					{ID: "ack", Kind: "system_action", Ref: "FU-A", Action: "Acknowledge"},
 				},
 			}},

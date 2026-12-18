@@ -281,6 +281,7 @@ func authoredFromDocuments(input ArchitectureInput, behavior BehaviorDocument, a
 		Interfaces: input.Interfaces, DataObjects: input.DataObjects,
 		DeploymentTargets: input.DeploymentTargets, HardwareItems: input.HardwareItems,
 		HardwareInterfaces: input.HardwareInterfaces,
+		Deployment:         input.Deployment,
 		Events:             behavior.Behavior.Events,
 		Flows:              behavior.Behavior.Flows, Mappings: behavior.Behavior.Relationships,
 		Machines:      behavior.Behavior.Machines,

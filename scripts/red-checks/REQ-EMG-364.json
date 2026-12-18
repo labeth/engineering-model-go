@@ -1,0 +1,82 @@
+{
+  "requirement": "REQ-EMG-364",
+  "checks": [
+    {
+      "file": "internal/validate/validate.go",
+      "find": "\tv.diags = append(v.diags, deploymentDiagnostics(authored)...)\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/model", "-run", "Deployment|ContinuumTiers|StackLayerRanks|ArchitectureDocument"],
+      "expected": { "verdict": "RED", "assertion": "TestDeploymentValuesAndLayers" }
+    },
+    {
+      "file": "internal/validate/deployment_rules.go",
+      "find": "if v == \"\" || model.StackLayerRank(v) >= 0 {",
+      "replace": "if v == \"\" || model.StackLayerRank(v) >= -1 {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/model", "-run", "Deployment|ContinuumTiers|StackLayerRanks|ArchitectureDocument"],
+      "expected": { "verdict": "RED", "assertion": "TestDeploymentValuesAndLayers" }
+    },
+    {
+      "file": "internal/validate/deployment_rules.go",
+      "find": "\tfor i, u := range units {\n\t\tif local(u.ID) {",
+      "replace": "\tfor i, u := range units {\n\t\tif !local(u.ID) {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/model", "-run", "Deployment|ContinuumTiers|StackLayerRanks|ArchitectureDocument"],
+      "expected": { "verdict": "RED", "assertion": "TestDeploymentValuesAndLayers" }
+    },
+    {
+      "file": "internal/validate/deployment_rules.go",
+      "find": "strings.TrimSpace(u.StackLayer) == model.StackLayerHardware {",
+      "replace": "strings.TrimSpace(u.StackLayer) == model.StackLayerHAL {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/model", "-run", "Deployment|ContinuumTiers|StackLayerRanks|ArchitectureDocument"],
+      "expected": { "verdict": "RED", "assertion": "TestDeploymentValuesAndLayers" }
+    },
+    {
+      "file": "internal/validate/deployment_rules.go",
+      "find": "> model.StackLayerRank(model.StackLayerHAL) {",
+      "replace": "> model.StackLayerRank(model.StackLayerOS) {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/model", "-run", "Deployment|ContinuumTiers|StackLayerRanks|ArchitectureDocument"],
+      "expected": { "verdict": "RED", "assertion": "TestDeploymentValuesAndLayers" }
+    },
+    {
+      "file": "internal/validate/deployment_rules.go",
+      "find": "if !carriers[strings.TrimSpace(c)] {",
+      "replace": "if carriers[strings.TrimSpace(c)] {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/model", "-run", "Deployment|ContinuumTiers|StackLayerRanks|ArchitectureDocument"],
+      "expected": { "verdict": "RED", "assertion": "TestDeploymentValuesAndLayers" }
+    },
+    {
+      "file": "internal/validate/deployment_rules.go",
+      "find": "\tdiags = append(diags, tierFinding(at.field(\"defaultContinuum\"), u.DefaultContinuum)...)\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/model", "-run", "Deployment|ContinuumTiers|StackLayerRanks|ArchitectureDocument"],
+      "expected": { "verdict": "RED", "assertion": "TestDeploymentValuesAndLayers" }
+    },
+    {
+      "file": "internal/validate/deployment_rules.go",
+      "find": "\tfor i, t := range targets {\n\t\tif local(t.ID) {",
+      "replace": "\tfor i, t := range targets {\n\t\tif !local(t.ID) {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/model", "-run", "Deployment|ContinuumTiers|StackLayerRanks|ArchitectureDocument"],
+      "expected": { "verdict": "RED", "assertion": "TestDeploymentValuesAndLayers" }
+    },
+    {
+      "file": "internal/model/deployment.go",
+      "find": "\tContinuumAccessEdge, ContinuumRegionalEdge, ContinuumCentralDC,\n",
+      "replace": "\tContinuumAccessEdge, ContinuumRegionalEdge,\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/model", "-run", "Deployment|ContinuumTiers|StackLayerRanks|ArchitectureDocument"],
+      "expected": { "verdict": "RED", "assertion": "TestDeploymentOfValidLayersAndPlacementsIsClean" }
+    },
+    {
+      "file": "internal/model/types.go",
+      "find": "\tStackLayer       string   `yaml:\"stackLayer,omitempty\" json:\",omitempty\"`",
+      "replace": "\tStackLayer       string   `yaml:\"-\" json:\",omitempty\"`",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/model", "-run", "Deployment|ContinuumTiers|StackLayerRanks|ArchitectureDocument"],
+      "expected": { "verdict": "RED", "assertion": "TestArchitectureDocumentTakesLayersAndDeployment" }
+    },
+    {
+      "file": "internal/validate/deployment_rules.go",
+      "find": "return model.IsContinuumTier(v) || v == model.ContinuumWithUsers",
+      "replace": "return v == model.ContinuumWithUsers",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/model", "-run", "Deployment|ContinuumTiers|StackLayerRanks|ArchitectureDocument"],
+      "expected": { "verdict": "RED", "assertion": "TestDeploymentOfValidLayersAndPlacementsIsClean" }
+    }
+  ]
+}

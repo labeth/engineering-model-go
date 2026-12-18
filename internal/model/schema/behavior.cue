@@ -7,10 +7,34 @@ package model
 	requirements?: #StringList
 }
 
+// #FlowWay is one way out of a flow step that states its condition
+// (ADR-EMG-334): the step it leads to (to) and either when, a short label of
+// the condition under which the way is taken ("led on or led off"), or
+// otherwise: true, the way taken when no other condition of the step holds.
+// A next entry written as a step ID is a way without a condition.
+#FlowWay: {
+	to:         #NonEmpty
+	when?:      #NonEmpty
+	otherwise?: true
+	if when != _|_ {
+		otherwise?: error("a way out of a flow step has when or otherwise: true, not both")
+	}
+	if when == _|_ {
+		otherwise!: true
+	}
+}
+
 // #FlowStep is one ordered step of a flow: id, ref, kind and action, the data
 // it takes and gives (dataIn, dataOut), the steps that follow (next) or
 // handle its failure (onError), and whether it is async or optional. A step
 // with boundaryCrossing and no onError is behavior.flow_step_no_onerror.
+// Each next entry is a way out: a step ID, or a #FlowWay that names the
+// step and its condition (when) or marks the default way (otherwise). A
+// condition on the one way out of a step is
+// behavior.flow_condition_single_way, two ways of a step with the same
+// condition behavior.flow_condition_duplicate, and a step whose ways have a
+// condition but one of them has none (other than one otherwise way)
+// behavior.flow_condition_partial.
 #FlowStep: {
 	id?:                  string
 	ref?:                 string
@@ -32,7 +56,7 @@ package model
 	authentication?:      string
 	encryptionInTransit?: string
 	integrityProtection?: string
-	next?:                #StringList
+	next?:                [...(string | #FlowWay)]
 	onError?:             #StringList
 	async?:               bool
 	optional?:            bool

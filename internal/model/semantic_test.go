@@ -161,7 +161,7 @@ func transferSuccessionFixtureBundle() Bundle {
 			Flows: []Flow{{
 				ID: "FLOW-A", SourceRef: "FU-A", DestinationRef: "FU-B", DataRefs: []string{"DO-A"},
 				Steps: []FlowStep{
-					{ID: "STEP-A", Ref: "FU-A", DataOut: []string{"DO-A"}, Next: []string{"STEP-B"}},
+					{ID: "STEP-A", Ref: "FU-A", DataOut: []string{"DO-A"}, Next: NextSteps("STEP-B")},
 					{ID: "STEP-B", Ref: "FU-B", DataIn: []string{"DO-A"}},
 				},
 			}},
