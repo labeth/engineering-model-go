@@ -3823,3 +3823,61 @@ requirements:
       - IF-CLI-ENGVIEW
       - DO-VIEW-DIAGRAM
     realizes: [CAP-EMG-PUBLICATION]
+  - id: REQ-EMG-374
+    status: proposed
+    text: 'When model check is requested, the engineering model go shall read the datasheet and the other documents of each part and the source of each datasheet-derived value group of the part.'
+    notes: 'ADR-EMG-337. A part has the optional datasheet {url, revision, date, title} and documents [{id, url, revision, date, title}] (Part.Datasheet, Part.Documents, PartDocument); a supply pin entry, thermal, regulator and i2c have the optional source (SupplyPin.Source, PartThermal.Source, PartRegulator.Source, I2CAddress.Source, a *ValueSource): exactly one of datasheet: true, doc, measured and assumed, with page (a positive integer), section and table only beside datasheet or doc (ValueSource.Kind gives datasheet, doc, measured, assumed or none). url is an http or https URL or a model-relative path without a leading slash, a .. segment, a backslash or a colon; date is YYYY-MM-DD. The fields are omitted from YAML and JSON when unset, so a part without them encodes as before. A doc that names no document of its part and a measured that names no electronics verification are electronics.reference_unknown (an error at every tier). No machine: a stateless reading of one document, with no mode or state; verified by TestPartReadsItsDatasheetDocumentsAndSources, TestPartDatasheetSchemaRefusesABadDocumentOrSource, TestPartDatasheetFieldsEncodeOnlyWhenSet and TestAValueSourceNamesADocumentOfItsPartAndAVerification. Proposed by the implementing agent; it needs the approval of a person.'
+    verificationMethods: [test]
+    verificationCriteria: 'When a part writes datasheet {url: https://example.com/datasheets/temp-i2c-01.pdf, revision: B, date: 2023-11-20, title: TEMP-I2C-01 digital temperature sensor}, documents [{id: appnote, url: datasheets/temp-i2c-appnote.pdf}], a supply pin VDD with source {datasheet: true, page: 2, table: Recommended operating conditions}, i2c with source {doc: appnote, section: Address selection}, thermal with source {measured: VER-NODE-BRINGUP} and regulator with source {assumed: no ground current in the datasheet}, then the loaded part has each value and the kinds datasheet, doc, measured and assumed, and a part without them has no datasheet, no documents and the kind none; a url ftp://example.com/x.pdf, /abs/x.pdf, ../x.pdf or C:/x.pdf, a date 2023-11-2, a documents entry without id, a source with datasheet: true and doc, a source datasheet: false, an empty source, a measured source with page and a page 0 are refused by the schema; neither the JSON nor the YAML of a part without them holds datasheet, documents or source; in the fixture, a source doc: gone and a source measured: VER-GONE are electronics.reference_unknown at electronics.parts[0].thermal.source.doc and electronics.parts[0].regulator.source.measured, and measured: VER-NODE-BRINGUP is no finding.'
+    appliesTo:
+      - FU-MODEL-LOADER
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-375
+    status: proposed
+    text: 'When model check is requested, the engineering model go shall report each part without a datasheet that has a supply pin, thermal or regulator value group that no other document, measurement or assumption is the source of.'
+    notes: 'ADR-EMG-337. electronics.datasheet_missing, a warning at every tier, at electronics.parts[i] with a remedy, once per part, naming the groups (supplyPins[j], thermal, regulator) whose source is none or datasheet: true; a group with a doc, measured or assumed source needs no datasheet, and i2c alone does not ask for one. In rollout at warn in v0.22 (engineRollouts, ADR-EMG-095): through Bundle a finding is a warning with maturity warn; enforce-new planned for v0.23. No machine: a stateless check of one part, with no mode or state; verified by TestAPartWithLimitsButNoDatasheetIsAWarning and TestDatasheetRulesAreAtWarnThroughBundle. Proposed by the implementing agent; it needs the approval of a person.'
+    verificationMethods: [test]
+    verificationCriteria: 'When PART-REG of the fixture has no datasheet, then electronics.datasheet_missing, a warning with a remedy, at electronics.parts[0] naming supplyPins[0] and regulator and not thermal, whose source is a doc; when PART-TEMP has no datasheet, then the finding at electronics.parts[1] names supplyPins[0]; PART-EEPROM, without a datasheet and with an assumed supply pin, a part with only i2c and the fixture as committed report none; through Bundle the finding is a warning with maturity warn.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-376
+    status: proposed
+    text: 'When model check is requested, the engineering model go shall report each datasheet-derived value group of a part with a datasheet that states no source.'
+    notes: 'ADR-EMG-337. electronics.value_unsourced, a warning at every tier, at electronics.parts[i].supplyPins[j], .thermal, .regulator or .i2c with a remedy, only for a part with a datasheet, so a model that names no datasheet is not asked. In rollout at warn in v0.22 (engineRollouts, ADR-EMG-095), enforce-new planned for v0.23. No machine: a stateless check of one part, with no mode or state; verified by TestAValueOfAPartWithADatasheetNeedsASource and TestDatasheetRulesAreAtWarnThroughBundle. Proposed by the implementing agent; it needs the approval of a person.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the fixture PART-REG has a second supply pin VCTRL without a source and its regulator and thermal sources are removed, and PART-TEMP its i2c source, then electronics.value_unsourced, a warning with a remedy, at electronics.parts[0].supplyPins[1], electronics.parts[0].regulator, electronics.parts[0].thermal and electronics.parts[1].i2c and at no other path; PART-EEPROM, without a datasheet and with an unsourced i2c, is no finding; through Bundle the finding is a warning with maturity warn.'
+    appliesTo:
+      - FU-VALIDATION-ENGINE
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-377
+    status: proposed
+    text: 'When model check is requested, the engineering model go shall report each schematic symbol whose datasheet differs from the datasheet of the part with its part number.'
+    notes: 'ADR-EMG-337. electronics.datasheet_mismatch, a warning at every tier, at the symbol with a remedy, read where the KiCad checks read the schematic: a symbol whose MPN is the mpn of its part (the part its EM_PART names, else the part with that mpn, compared without case) and whose Datasheet property, trimmed, is not empty or ~ and is not the part''s datasheet url. A URL compares as written, trimmed; a local path compares as a cleaned path, the KiCad value from the project folder (the folder of the board''s root schematic, also for ${KIPRJMOD}) and the model value from the folder of engmod.yml. A part without datasheet, a symbol without MPN or Datasheet and a symbol whose EM_PART part has another mpn (electronics.part_mismatch) are not asked. In rollout at warn in v0.22 (engineRollouts, ADR-EMG-095), enforce-new planned for v0.23. No machine: a stateless comparison of a schematic with the model, with no mode or state; verified by TestASymbolDatasheetOtherThanItsPartsIsAWarning and TestALocalDatasheetComparesAsAPath. Proposed by the implementing agent; it needs the approval of a person.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the fixture symbol U2, with MPN TEMP-I2C-01 and EM_PART PART-TEMP, has the Datasheet https://example.com/datasheets/temp-i2c-01-rev-a.pdf and PART-TEMP the datasheet url https://example.com/datasheets/temp-i2c-01.pdf, then electronics.datasheet_mismatch, a warning with a remedy, at the symbol of U2, naming both URLs, and no other finding; the same with EM_PART removed from U2 gives the same finding; the committed fixture, whose U2 has the part''s URL, a Datasheet ~, an empty Datasheet and PART-TEMP without datasheet give none; with PART-TEMP at datasheets/temp-i2c-01.pdf, a Datasheet ${KIPRJMOD}/../datasheets/temp-i2c-01.pdf or ../datasheets/temp-i2c-01.pdf is no finding and ../datasheets/temp-i2c-02.pdf is the finding.'
+    appliesTo:
+      - FU-ELECTRONICS-CHECKS
+      - EVT-MODEL-CHECK-REQUESTED
+      - FLOW-MODEL-CHECK
+    realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-378
+    status: proposed
+    text: 'When go api call is received, the engineering model go shall give each datasheet-derived value group of each part with the kind of its source and the document it names.'
+    notes: 'ADR-EMG-337. engmodel.PartValueSources(bundle), ElectronicsModel.PartValueSources and Part.ValueSources give a PartValueSource per value group in model order (each supply pin entry, then thermal, regulator and i2c): Part, Path (electronics.parts[i].supplyPins[j] and so on; Part.ValueSources gives the path below the part), Group, Pin (of a supply pin), Kind (datasheet, doc, measured, assumed or none), Source and Document (the part''s datasheet for datasheet, the first document with the doc id for doc, else nil). A part without value groups gives none. They read the model only. No machine: a stateless answer to one call, with no mode or state; verified by TestPartValueSourcesListEachGroupWithItsSource and TestPartValueSourcesOfTheFacade. Proposed by the implementing agent; it needs the approval of a person.'
+    verificationMethods: [test]
+    verificationCriteria: 'When the fixture is loaded, then PartValueSources gives in order PART-REG supplyPins[0] VIN datasheet with the document https://example.com/datasheets/ldo-3v3-ex.pdf, PART-REG thermal doc with the document https://example.com/appnotes/sot-223-thermal.pdf, PART-REG regulator datasheet, PART-TEMP supplyPins[0] VDD datasheet with https://example.com/datasheets/temp-i2c-01.pdf, PART-TEMP i2c datasheet, PART-EEPROM supplyPins[0] VDD assumed without a document and PART-EEPROM i2c none, at electronics.parts[0].supplyPins[0] to electronics.parts[2].i2c; a doc source that names no document has the kind doc and no document, a datasheet source of a part without datasheet the kind datasheet and no document, and a part without value groups gives no row; through the facade the fixture gives the same seven rows.'
+    appliesTo:
+      - FU-MODEL-LOADER
+      - IF-GO-MODEL-LOADING
+      - DO-MODEL-BUNDLE
+      - EVT-GO-API-CALL-RECEIVED
+      - FLOW-GO-READ-MODEL
+    realizes: [CAP-EMG-GO-API]
