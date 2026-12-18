@@ -36142,7 +36142,7 @@ flowchart TB
   CODE_REQ_EMG_001_MODEL_TYPES_GO["model/types.go: 6"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_001_MODEL_TYPES_GO
   REQC_REQ_EMG_001 -->|code trace| CODE_REQ_EMG_001_MODEL_TYPES_GO
-  CODE_REQ_EMG_001_MODEL_API_GO["model_api.go: 363"]:::code_element
+  CODE_REQ_EMG_001_MODEL_API_GO["model_api.go: 364"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_001_MODEL_API_GO
   REQC_REQ_EMG_001 -->|code trace| CODE_REQ_EMG_001_MODEL_API_GO
   FU_FU_OSCAL_EXPORTER["OSCAL Exporter"]:::functional_unit
@@ -38929,7 +38929,7 @@ flowchart TB
   CODE_REQ_EMG_035_MODEL_SCHEMA_GO["model/schema.go: 34, 130, 185, 201"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_035_MODEL_SCHEMA_GO
   REQC_REQ_EMG_035 -->|code trace| CODE_REQ_EMG_035_MODEL_SCHEMA_GO
-  CODE_REQ_EMG_035_MODEL_API_GO["model_api.go: 391, 399, 407, 415, 422"]:::code_element
+  CODE_REQ_EMG_035_MODEL_API_GO["model_api.go: 392, 400, 408, 416, 423"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_035_MODEL_API_GO
   REQC_REQ_EMG_035 -->|code trace| CODE_REQ_EMG_035_MODEL_API_GO
   CODE_REQ_EMG_035_PROJECTION_GO["projection.go: 16, 26, 51, 76, 91, 98, 105, 112, 127, 139"]:::code_element
@@ -39873,7 +39873,7 @@ flowchart TB
   CODE_REQ_EMG_044_MODEL_TYPES_GO["model/types.go: 155, 196, 332, 941, 1018, 1039, 1046, 1053, 1090, 1107, 1116"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_044_MODEL_TYPES_GO
   REQC_REQ_EMG_044 -->|code trace| CODE_REQ_EMG_044_MODEL_TYPES_GO
-  CODE_REQ_EMG_044_MODEL_API_GO["model_api.go: 363, 391, 430"]:::code_element
+  CODE_REQ_EMG_044_MODEL_API_GO["model_api.go: 364, 392, 431"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_044_MODEL_API_GO
   REQC_REQ_EMG_044 -->|code trace| CODE_REQ_EMG_044_MODEL_API_GO
   CODE_REQ_EMG_044_PROJECTION_GO["projection.go: 26"]:::code_element
@@ -39981,7 +39981,7 @@ flowchart TB
   CODE_REQ_EMG_045_MODEL_AUTHORING_GO["model/authoring.go: 171, 189, 212, 257, 262"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_045_MODEL_AUTHORING_GO
   REQC_REQ_EMG_045 -->|code trace| CODE_REQ_EMG_045_MODEL_AUTHORING_GO
-  CODE_REQ_EMG_045_MODEL_API_GO["model_api.go: 430"]:::code_element
+  CODE_REQ_EMG_045_MODEL_API_GO["model_api.go: 431"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_045_MODEL_API_GO
   REQC_REQ_EMG_045 -->|code trace| CODE_REQ_EMG_045_MODEL_API_GO
   VERC_VER_INF_TEST_AUTHORING_RULES_TEST_1EA88F["VER-INF-TEST-AUTHORING_RULES_TEST-1EA88F (not-run)"]:::verification
@@ -40057,7 +40057,7 @@ flowchart TB
   CODE_REQ_EMG_046_MODEL_TYPES_GO["model/types.go: 155, 332, 941, 1018, 1039, 1046, 1053, 1090, 1107, 1116"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_046_MODEL_TYPES_GO
   REQC_REQ_EMG_046 -->|code trace| CODE_REQ_EMG_046_MODEL_TYPES_GO
-  CODE_REQ_EMG_046_MODEL_API_GO["model_api.go: 363, 391"]:::code_element
+  CODE_REQ_EMG_046_MODEL_API_GO["model_api.go: 364, 392"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_046_MODEL_API_GO
   REQC_REQ_EMG_046 -->|code trace| CODE_REQ_EMG_046_MODEL_API_GO
   CODE_REQ_EMG_046_PROJECTION_GO["projection.go: 26"]:::code_element
@@ -40166,7 +40166,7 @@ flowchart TB
   CODE_REQ_EMG_047_MODEL_TYPES_GO["model/types.go: 196, 207, 216, 332, 1280"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_047_MODEL_TYPES_GO
   REQC_REQ_EMG_047 -->|code trace| CODE_REQ_EMG_047_MODEL_TYPES_GO
-  CODE_REQ_EMG_047_MODEL_API_GO["model_api.go: 430"]:::code_element
+  CODE_REQ_EMG_047_MODEL_API_GO["model_api.go: 431"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_047_MODEL_API_GO
   REQC_REQ_EMG_047 -->|code trace| CODE_REQ_EMG_047_MODEL_API_GO
   CODE_REQ_EMG_047_SUBSYSTEM_GO["subsystem.go: 16"]:::code_element
@@ -40274,7 +40274,7 @@ flowchart TB
   CODE_REQ_EMG_048_MODEL_AUTHORING_GO["model/authoring.go: 171, 212"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_048_MODEL_AUTHORING_GO
   REQC_REQ_EMG_048 -->|code trace| CODE_REQ_EMG_048_MODEL_AUTHORING_GO
-  CODE_REQ_EMG_048_MODEL_API_GO["model_api.go: 430, 437, 445, 453"]:::code_element
+  CODE_REQ_EMG_048_MODEL_API_GO["model_api.go: 431, 438, 446, 454"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_048_MODEL_API_GO
   REQC_REQ_EMG_048 -->|code trace| CODE_REQ_EMG_048_MODEL_API_GO
   CODE_REQ_EMG_048_WORKSPACE_GO["workspace.go: 19, 53, 74, 93, 113, 134, 149, 192, 204"]:::code_element
@@ -40624,7 +40624,7 @@ flowchart TB
   CODE_REQ_EMG_051_MODEL_TYPES_GO["model/types.go: 207, 216, 332, 1280, 1307"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_051_MODEL_TYPES_GO
   REQC_REQ_EMG_051 -->|code trace| CODE_REQ_EMG_051_MODEL_TYPES_GO
-  CODE_REQ_EMG_051_MODEL_API_GO["model_api.go: 363, 460, 467"]:::code_element
+  CODE_REQ_EMG_051_MODEL_API_GO["model_api.go: 364, 461, 468"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_051_MODEL_API_GO
   REQC_REQ_EMG_051 -->|code trace| CODE_REQ_EMG_051_MODEL_API_GO
   CODE_REQ_EMG_051_SUBSYSTEM_GO["subsystem.go: 32, 47"]:::code_element
@@ -40819,7 +40819,7 @@ flowchart TB
   CODE_REQ_EMG_053_MODEL_SCHEMA_GO["model/schema.go: 34"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_053_MODEL_SCHEMA_GO
   REQC_REQ_EMG_053 -->|code trace| CODE_REQ_EMG_053_MODEL_SCHEMA_GO
-  CODE_REQ_EMG_053_MODEL_API_GO["model_api.go: 363, 430"]:::code_element
+  CODE_REQ_EMG_053_MODEL_API_GO["model_api.go: 364, 431"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_053_MODEL_API_GO
   REQC_REQ_EMG_053 -->|code trace| CODE_REQ_EMG_053_MODEL_API_GO
   FU_FU_VALIDATION_ENGINE["Validation Engine"]:::functional_unit
@@ -41505,7 +41505,7 @@ flowchart TB
   REQC_REQ_EMG_063 -->|applies_to| FU_FU_MODEL_LOADER
   RTC_FU_MODEL_LOADER_RUNTIME["Model Loader runtime (inferred)"]:::runtime_element
   FU_FU_MODEL_LOADER -->|runtime evidence| RTC_FU_MODEL_LOADER_RUNTIME
-  CODE_REQ_EMG_063_MODEL_API_GO["model_api.go: 453"]:::code_element
+  CODE_REQ_EMG_063_MODEL_API_GO["model_api.go: 454"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_063_MODEL_API_GO
   REQC_REQ_EMG_063 -->|code trace| CODE_REQ_EMG_063_MODEL_API_GO
   CODE_REQ_EMG_063_WORKSPACE_GO["workspace.go: 74, 93, 113, 134, 149"]:::code_element
@@ -43221,7 +43221,7 @@ flowchart TB
   CODE_REQ_EMG_090_MODEL_REQLINKS_GO["model/reqlinks.go: 66"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_090_MODEL_REQLINKS_GO
   REQC_REQ_EMG_090 -->|code trace| CODE_REQ_EMG_090_MODEL_REQLINKS_GO
-  CODE_REQ_EMG_090_MODEL_API_GO["model_api.go: 350"]:::code_element
+  CODE_REQ_EMG_090_MODEL_API_GO["model_api.go: 351"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_090_MODEL_API_GO
   REQC_REQ_EMG_090 -->|code trace| CODE_REQ_EMG_090_MODEL_API_GO
   FU_FU_VALIDATION_ENGINE["Validation Engine"]:::functional_unit
@@ -45519,7 +45519,7 @@ flowchart TB
   CODE_REQ_EMG_124_MODEL_LIFECYCLE_GO["model/lifecycle.go: 34, 45, 60, 75"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_124_MODEL_LIFECYCLE_GO
   REQC_REQ_EMG_124 -->|code trace| CODE_REQ_EMG_124_MODEL_LIFECYCLE_GO
-  CODE_REQ_EMG_124_MODEL_API_GO["model_api.go: 342"]:::code_element
+  CODE_REQ_EMG_124_MODEL_API_GO["model_api.go: 343"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_124_MODEL_API_GO
   REQC_REQ_EMG_124 -->|code trace| CODE_REQ_EMG_124_MODEL_API_GO
   FU_FU_VALIDATION_ENGINE["Validation Engine"]:::functional_unit
@@ -51072,7 +51072,7 @@ flowchart TB
   CODE_REQ_EMG_194_API_DIFF_GO["api_diff.go: 70"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_194_API_DIFF_GO
   REQC_REQ_EMG_194 -->|code trace| CODE_REQ_EMG_194_API_DIFF_GO
-  CODE_REQ_EMG_194_MODEL_API_GO["model_api.go: 363"]:::code_element
+  CODE_REQ_EMG_194_MODEL_API_GO["model_api.go: 364"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_194_MODEL_API_GO
   REQC_REQ_EMG_194 -->|code trace| CODE_REQ_EMG_194_MODEL_API_GO
   FU_SM_GO_BUNDLE_SESSION["Go Bundle Session"]:::functional_unit
@@ -51736,7 +51736,7 @@ flowchart TB
   CODE_REQ_EMG_206_API_DIFF_GO["api_diff.go: 70"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_206_API_DIFF_GO
   REQC_REQ_EMG_206 -->|code trace| CODE_REQ_EMG_206_API_DIFF_GO
-  CODE_REQ_EMG_206_MODEL_API_GO["model_api.go: 363"]:::code_element
+  CODE_REQ_EMG_206_MODEL_API_GO["model_api.go: 364"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_206_MODEL_API_GO
   REQC_REQ_EMG_206 -->|code trace| CODE_REQ_EMG_206_MODEL_API_GO
   FU_SM_GO_BUNDLE_SESSION["Go Bundle Session"]:::functional_unit
@@ -52496,7 +52496,7 @@ flowchart TB
   CODE_REQ_EMG_217_MODEL_NORMALIZE_GO["model/normalize.go: 27, 46, 75, 91, 105, 119, 145, 166, 179, 198, 215, 225"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_217_MODEL_NORMALIZE_GO
   REQC_REQ_EMG_217 -->|code trace| CODE_REQ_EMG_217_MODEL_NORMALIZE_GO
-  CODE_REQ_EMG_217_MODEL_API_GO["model_api.go: 374, 383"]:::code_element
+  CODE_REQ_EMG_217_MODEL_API_GO["model_api.go: 375, 384"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_217_MODEL_API_GO
   REQC_REQ_EMG_217 -->|code trace| CODE_REQ_EMG_217_MODEL_API_GO
   FU_IF_CLI_ENGWS["engws CLI"]:::functional_unit
@@ -54995,7 +54995,7 @@ flowchart TB
   REQC_REQ_EMG_262 -->|applies_to| FU_FU_MODEL_LOADER
   RTC_FU_MODEL_LOADER_RUNTIME["Model Loader runtime (inferred)"]:::runtime_element
   FU_FU_MODEL_LOADER -->|runtime evidence| RTC_FU_MODEL_LOADER_RUNTIME
-  CODE_REQ_EMG_262_MODEL_API_GO["model_api.go: 363"]:::code_element
+  CODE_REQ_EMG_262_MODEL_API_GO["model_api.go: 364"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_262_MODEL_API_GO
   REQC_REQ_EMG_262 -->|code trace| CODE_REQ_EMG_262_MODEL_API_GO
   FU_FU_VALIDATION_ENGINE["Validation Engine"]:::functional_unit
@@ -55860,7 +55860,7 @@ flowchart TB
   CODE_REQ_EMG_275_MODEL_REQUIREMENT_KIND_GO["model/requirement_kind.go: 62, 85, 95, 118, 140, 155"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_275_MODEL_REQUIREMENT_KIND_GO
   REQC_REQ_EMG_275 -->|code trace| CODE_REQ_EMG_275_MODEL_REQUIREMENT_KIND_GO
-  CODE_REQ_EMG_275_MODEL_API_GO["model_api.go: 335"]:::code_element
+  CODE_REQ_EMG_275_MODEL_API_GO["model_api.go: 336"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_275_MODEL_API_GO
   REQC_REQ_EMG_275 -->|code trace| CODE_REQ_EMG_275_MODEL_API_GO
   VERC_VER_INF_TEST_REQUIREMENT_KIND_TEST_9F126F["VER-INF-TEST-REQUIREMENT_KIND_TEST-9F126F (not-run)"]:::verification
@@ -61215,7 +61215,7 @@ flowchart TB
   CODE_REQ_EMG_362_FLOW_WAY_GO["flow_way.go: 21, 30, 37, 47, 57, 64, 71, 89, 99, 108"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_362_FLOW_WAY_GO
   REQC_REQ_EMG_362 -->|code trace| CODE_REQ_EMG_362_FLOW_WAY_GO
-  CODE_REQ_EMG_362_MODEL_API_GO["model_api.go: 327"]:::code_element
+  CODE_REQ_EMG_362_MODEL_API_GO["model_api.go: 328"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_362_MODEL_API_GO
   REQC_REQ_EMG_362 -->|code trace| CODE_REQ_EMG_362_MODEL_API_GO
   FU_FU_VALIDATION_ENGINE["Validation Engine"]:::functional_unit
@@ -61692,7 +61692,7 @@ flowchart TB
   REQC_REQ_EMG_369 -->|applies_to| FU_FU_VALIDATION_ENGINE
   RTC_FU_VALIDATION_ENGINE_RUNTIME["Validation Engine runtime (inferred)"]:::runtime_element
   FU_FU_VALIDATION_ENGINE -->|runtime evidence| RTC_FU_VALIDATION_ENGINE_RUNTIME
-  CODE_REQ_EMG_369_FLOW_RAISES_GO["flow_raises.go: 39, 62, 86, 109, 164"]:::code_element
+  CODE_REQ_EMG_369_FLOW_RAISES_GO["flow_raises.go: 39, 62, 88, 106, 125, 186"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_369_FLOW_RAISES_GO
   REQC_REQ_EMG_369 -->|code trace| CODE_REQ_EMG_369_FLOW_RAISES_GO
   CODE_REQ_EMG_369_RULE_DOCS_GO["rule_docs.go: 23"]:::code_element
@@ -61704,7 +61704,7 @@ flowchart TB
   VERC_VER_INF_TEST_COMPOSITION_RAISES_TEST_D855DD --->|implemented_by| VERCODE_REQ_EMG_369_VER_INF_TEST_COMPOSITION_RAISES_TEST_D855DD_COMPOSITION_RAISES_TEST_GO
   VERC_VER_INF_TEST_FLOW_RAISES_TEST_A21542["VER-INF-TEST-FLOW_RAISES_TEST-A21542 (not-run)"]:::verification
   VERC_VER_INF_TEST_FLOW_RAISES_TEST_A21542 -->|verifies| REQC_REQ_EMG_369
-  VERCODE_REQ_EMG_369_VER_INF_TEST_FLOW_RAISES_TEST_A21542_FLOW_RAISES_TEST_GO["flow_raises_test.go: 44, 59, 84, 106, 121"]:::code_element
+  VERCODE_REQ_EMG_369_VER_INF_TEST_FLOW_RAISES_TEST_A21542_FLOW_RAISES_TEST_GO["flow_raises_test.go: 44, 58, 72, 95, 117, 132"]:::code_element
   VERC_VER_INF_TEST_FLOW_RAISES_TEST_A21542 --->|implemented_by| VERCODE_REQ_EMG_369_VER_INF_TEST_FLOW_RAISES_TEST_A21542_FLOW_RAISES_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -61734,7 +61734,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report each <<REF_IDX-ENGMODEL_TERM_EVENT,event>> a <<REF_IDX-ENGMODEL_TERM_FLOW_STEP,flow step>> raises that no machine transition is triggered by.
 
 
-NOTE: ADR-EMG-336. behavior.raised_event_unhandled, a warning at every tier, at authoredArchitecture.flows[i].steps[j].raises[k] with a remedy, for a behavior or <<REF_IDX-ENGMODEL_TERM_CATALOG,catalog>> <<REF_IDX-ENGMODEL_TERM_EVENT,event>> that no transition of any machine, an imported one included, has as on; an unknown <<REF_IDX-ENGMODEL_TERM_EVENT,event>> is behavior.raises_unknown_event instead. A raises entry counts as a use of the <<REF_IDX-ENGMODEL_TERM_EVENT,event>> for behavior.event_unused. In rollout at warn in v0.22 (engineRollouts, ADR-EMG-095), enforce-new planned for v0.23. No machine: a stateless check of one <<REF_IDX-ENGMODEL_TERM_FLOW_STEP,flow step>>, with no mode or <<REF_IDX-ENGMODEL_TERM_STATE,state>>; verified by TestARaisedEventNoTransitionHandlesIsAWarning. Proposed by the implementing agent; it needs the approval of a person.
+NOTE: ADR-EMG-336. behavior.raised_event_unhandled, a warning at every tier, at authoredArchitecture.flows[i].steps[j].raises[k] with a remedy, for a behavior or <<REF_IDX-ENGMODEL_TERM_CATALOG,catalog>> <<REF_IDX-ENGMODEL_TERM_EVENT,event>> that no transition of any machine, an imported one included, has as on; an unknown <<REF_IDX-ENGMODEL_TERM_EVENT,event>> is behavior.raises_unknown_event instead. A raises entry counts as a use of the <<REF_IDX-ENGMODEL_TERM_EVENT,event>> for behavior.event_unused. In rollout at warn in v0.22 (engineRollouts, ADR-EMG-095), enforce-new planned for v0.23. No machine: a stateless check of one <<REF_IDX-ENGMODEL_TERM_FLOW_STEP,flow step>>, with no mode or <<REF_IDX-ENGMODEL_TERM_STATE,state>>; verified by TestARaisedEventNoTransitionHandlesIsAWarning and TestARaisedEventIsUsed. Proposed by the implementing agent; it needs the approval of a person.
 
 
 
@@ -61758,7 +61758,7 @@ flowchart TB
   CODE_REQ_EMG_370_BEHAVIOR_GO["behavior.go: 80"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_370_BEHAVIOR_GO
   REQC_REQ_EMG_370 -->|code trace| CODE_REQ_EMG_370_BEHAVIOR_GO
-  CODE_REQ_EMG_370_FLOW_RAISES_GO["flow_raises.go: 39, 62, 86, 109, 164"]:::code_element
+  CODE_REQ_EMG_370_FLOW_RAISES_GO["flow_raises.go: 39, 62, 88, 106, 125, 186"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_370_FLOW_RAISES_GO
   REQC_REQ_EMG_370 -->|code trace| CODE_REQ_EMG_370_FLOW_RAISES_GO
   CODE_REQ_EMG_370_RULE_DOCS_GO["rule_docs.go: 23"]:::code_element
@@ -61766,7 +61766,7 @@ flowchart TB
   REQC_REQ_EMG_370 -->|code trace| CODE_REQ_EMG_370_RULE_DOCS_GO
   VERC_VER_INF_TEST_FLOW_RAISES_TEST_A21542["VER-INF-TEST-FLOW_RAISES_TEST-A21542 (not-run)"]:::verification
   VERC_VER_INF_TEST_FLOW_RAISES_TEST_A21542 -->|verifies| REQC_REQ_EMG_370
-  VERCODE_REQ_EMG_370_VER_INF_TEST_FLOW_RAISES_TEST_A21542_FLOW_RAISES_TEST_GO["flow_raises_test.go: 44, 59, 84, 106, 121"]:::code_element
+  VERCODE_REQ_EMG_370_VER_INF_TEST_FLOW_RAISES_TEST_A21542_FLOW_RAISES_TEST_GO["flow_raises_test.go: 44, 58, 72, 95, 117, 132"]:::code_element
   VERC_VER_INF_TEST_FLOW_RAISES_TEST_A21542 --->|implemented_by| VERCODE_REQ_EMG_370_VER_INF_TEST_FLOW_RAISES_TEST_A21542_FLOW_RAISES_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -61817,7 +61817,7 @@ flowchart TB
   REQC_REQ_EMG_371 -->|applies_to| FU_FU_VALIDATION_ENGINE
   RTC_FU_VALIDATION_ENGINE_RUNTIME["Validation Engine runtime (inferred)"]:::runtime_element
   FU_FU_VALIDATION_ENGINE -->|runtime evidence| RTC_FU_VALIDATION_ENGINE_RUNTIME
-  CODE_REQ_EMG_371_FLOW_RAISES_GO["flow_raises.go: 39, 62, 128, 142, 164"]:::code_element
+  CODE_REQ_EMG_371_FLOW_RAISES_GO["flow_raises.go: 39, 62, 143, 157, 171, 186"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_371_FLOW_RAISES_GO
   REQC_REQ_EMG_371 -->|code trace| CODE_REQ_EMG_371_FLOW_RAISES_GO
   CODE_REQ_EMG_371_RULE_DOCS_GO["rule_docs.go: 23"]:::code_element
@@ -61825,7 +61825,7 @@ flowchart TB
   REQC_REQ_EMG_371 -->|code trace| CODE_REQ_EMG_371_RULE_DOCS_GO
   VERC_VER_INF_TEST_FLOW_RAISES_TEST_A21542["VER-INF-TEST-FLOW_RAISES_TEST-A21542 (not-run)"]:::verification
   VERC_VER_INF_TEST_FLOW_RAISES_TEST_A21542 -->|verifies| REQC_REQ_EMG_371
-  VERCODE_REQ_EMG_371_VER_INF_TEST_FLOW_RAISES_TEST_A21542_FLOW_RAISES_TEST_GO["flow_raises_test.go: 44, 59, 84, 106, 121"]:::code_element
+  VERCODE_REQ_EMG_371_VER_INF_TEST_FLOW_RAISES_TEST_A21542_FLOW_RAISES_TEST_GO["flow_raises_test.go: 44, 58, 72, 95, 117, 132"]:::code_element
   VERC_VER_INF_TEST_FLOW_RAISES_TEST_A21542 --->|implemented_by| VERCODE_REQ_EMG_371_VER_INF_TEST_FLOW_RAISES_TEST_A21542_FLOW_RAISES_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -61855,7 +61855,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_GO_API_CALL_RECEIVED,go api call is received>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall give the replay of the machines along a path through a <<REF_IDX-ENGMODEL_TERM_FLOW,flow>> with the machine <<REF_IDX-ENGMODEL_TERM_STATE,states>> before each step, the <<REF_IDX-ENGMODEL_TERM_STATE,states>> after it and the transitions its raised <<REF_IDX-ENGMODEL_TERM_EVENT,events>> take.
 
 
-NOTE: ADR-EMG-336. <<REF_IDX-CATALOG_ENGMODEL,engmodel>>.ReplayFlow(bundle, flowID, path) and AuthoredArchitecture.ReplayFlow take the step IDs of the path in order: the first an entry of the <<REF_IDX-ENGMODEL_TERM_FLOW,flow>> when it has entries, each next one a way out (next) or an onError step of the one before. Every machine starts at its initial <<REF_IDX-ENGMODEL_TERM_STATE,state>>; for each <<REF_IDX-ENGMODEL_TERM_EVENT,event>> a step raises, in order, each machine takes the first transition in <<REF_IDX-ENGMODEL_TERM_MODEL,model>> order from its current <<REF_IDX-ENGMODEL_TERM_STATE,state>> whose on is the <<REF_IDX-ENGMODEL_TERM_EVENT,event>>. Guards are not evaluated, effects not applied: a move gives <<REF_IDX-ENGMODEL_TERM_EVENT,event>>, machine, transition, from, to and the unevaluated guard. Findings per step: event_unhandled (no transition of any machine is on the <<REF_IDX-ENGMODEL_TERM_EVENT,event>>), event_ignored (the machine has a transition on the <<REF_IDX-ENGMODEL_TERM_EVENT,event>>, none from its current <<REF_IDX-ENGMODEL_TERM_STATE,state>>, so it stays) and transition_ambiguous (several from the <<REF_IDX-ENGMODEL_TERM_STATE,state>>, the first taken); a machine with no transition on the <<REF_IDX-ENGMODEL_TERM_EVENT,event>> does not take part. An unknown <<REF_IDX-ENGMODEL_TERM_FLOW,flow>>, an empty path, an unknown step, a first step that is no entry and a step that does not follow the one before are errors. The bundle is read only and not composed. No machine: a stateless answer to one call, with no mode or <<REF_IDX-ENGMODEL_TERM_STATE,state>> of its own; verified by TestReplayFlowMovesTheMachinesStepByStep, TestReplayFlowFollowsAnErrorStepAndWritesNothing, TestReplayFlowRefusesAPathTheFlowDoesNotHave and TestReplayFlowAndFlowPathOfTheFacade. Proposed by the implementing agent; it needs the approval of a person.
+NOTE: ADR-EMG-336. <<REF_IDX-CATALOG_ENGMODEL,engmodel>>.ReplayFlow(bundle, flowID, path) and AuthoredArchitecture.ReplayFlow take the step IDs of the path in order: the first an entry of the <<REF_IDX-ENGMODEL_TERM_FLOW,flow>> when it has entries, each next one a way out (next) or an onError step of the one before. Every machine starts at its initial <<REF_IDX-ENGMODEL_TERM_STATE,state>>; for each <<REF_IDX-ENGMODEL_TERM_EVENT,event>> a step raises, in order, each machine takes the first transition in <<REF_IDX-ENGMODEL_TERM_MODEL,model>> order from its current <<REF_IDX-ENGMODEL_TERM_STATE,state>> whose on is the <<REF_IDX-ENGMODEL_TERM_EVENT,event>>. Guards are not evaluated, effects not applied: a move gives <<REF_IDX-ENGMODEL_TERM_EVENT,event>>, machine, transition, from, to and the unevaluated guard. Findings per step: event_unhandled (no transition of any machine is on the <<REF_IDX-ENGMODEL_TERM_EVENT,event>>), event_ignored (the machine has a transition on the <<REF_IDX-ENGMODEL_TERM_EVENT,event>>, none from its current <<REF_IDX-ENGMODEL_TERM_STATE,state>>, so it stays) and transition_ambiguous (several from the <<REF_IDX-ENGMODEL_TERM_STATE,state>>, the first taken); a machine with no transition on the <<REF_IDX-ENGMODEL_TERM_EVENT,event>> does not take part. An unknown <<REF_IDX-ENGMODEL_TERM_FLOW,flow>>, an empty path, an unknown step, a first step that is no entry and a step that does not follow the one before are errors. The bundle is read only and not composed. No machine: a stateless answer to one call, with no mode or <<REF_IDX-ENGMODEL_TERM_STATE,state>> of its own; verified by TestReplayFlowMovesTheMachinesStepByStep, TestReplayFlowFollowsAnErrorStepAndWritesNothing, TestReplayFlowRefusesAPathTheFlowDoesNotHave and TestReplayFlowOfTheFacade. Proposed by the implementing agent; it needs the approval of a person.
 
 
 
@@ -61881,18 +61881,18 @@ flowchart TB
   CODE_REQ_EMG_372_API_FLOW_REPLAY_GO["api_flow_replay.go: 21"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_372_API_FLOW_REPLAY_GO
   REQC_REQ_EMG_372 -->|code trace| CODE_REQ_EMG_372_API_FLOW_REPLAY_GO
-  CODE_REQ_EMG_372_FLOW_REPLAY_GO["flow_replay.go: 39, 49, 59, 73, 87, 106, 125, 139, 161, 179, 193, 204, 221, 236, 246, 259, 274, 298"]:::code_element
+  CODE_REQ_EMG_372_FLOW_REPLAY_GO["flow_replay.go: 39, 49, 59, 73, 87, 106, 125, 139, 165, 175, 186, 199, 210, 227, 239, 249, 259, 272, 287, 311"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_372_FLOW_REPLAY_GO
   REQC_REQ_EMG_372 -->|code trace| CODE_REQ_EMG_372_FLOW_REPLAY_GO
   FU_IF_GO_MODEL_LOADING["Go API model loading"]:::functional_unit
   REQC_REQ_EMG_372 -->|applies_to| FU_IF_GO_MODEL_LOADING
   VERC_VER_INF_TEST_API_FLOW_REPLAY_TEST_22EBE4["VER-INF-TEST-API_FLOW_REPLAY_TEST-22EBE4 (not-run)"]:::verification
   VERC_VER_INF_TEST_API_FLOW_REPLAY_TEST_22EBE4 -->|verifies| REQC_REQ_EMG_372
-  VERCODE_REQ_EMG_372_VER_INF_TEST_API_FLOW_REPLAY_TEST_22EBE4_API_FLOW_REPLAY_TEST_GO["api_flow_replay_test.go: 32"]:::code_element
+  VERCODE_REQ_EMG_372_VER_INF_TEST_API_FLOW_REPLAY_TEST_22EBE4_API_FLOW_REPLAY_TEST_GO["api_flow_replay_test.go: 32, 53"]:::code_element
   VERC_VER_INF_TEST_API_FLOW_REPLAY_TEST_22EBE4 --->|implemented_by| VERCODE_REQ_EMG_372_VER_INF_TEST_API_FLOW_REPLAY_TEST_22EBE4_API_FLOW_REPLAY_TEST_GO
   VERC_VER_INF_TEST_FLOW_REPLAY_TEST_566F16["VER-INF-TEST-FLOW_REPLAY_TEST-566F16 (not-run)"]:::verification
   VERC_VER_INF_TEST_FLOW_REPLAY_TEST_566F16 -->|verifies| REQC_REQ_EMG_372
-  VERCODE_REQ_EMG_372_VER_INF_TEST_FLOW_REPLAY_TEST_566F16_FLOW_REPLAY_TEST_GO["flow_replay_test.go: 48, 78, 98, 122, 146"]:::code_element
+  VERCODE_REQ_EMG_372_VER_INF_TEST_FLOW_REPLAY_TEST_566F16_FLOW_REPLAY_TEST_GO["flow_replay_test.go: 48, 78, 99, 123, 145"]:::code_element
   VERC_VER_INF_TEST_FLOW_REPLAY_TEST_566F16 --->|implemented_by| VERCODE_REQ_EMG_372_VER_INF_TEST_FLOW_REPLAY_TEST_566F16_FLOW_REPLAY_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -61922,7 +61922,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_GO_API_CALL_RECEIVED,go api call is received>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall give the path through a <<REF_IDX-ENGMODEL_TERM_FLOW,flow>> that the ways chosen at its forks take.
 
 
-NOTE: ADR-EMG-336. <<REF_IDX-CATALOG_ENGMODEL,engmodel>>.FlowPath(bundle, flowID, start, choices), AuthoredArchitecture.FlowPath and <<REF_IDX-ENGMODEL_TERM_FLOW,Flow>>.PathOf start at start, or at the one entry of the <<REF_IDX-ENGMODEL_TERM_FLOW,flow>> when start is "", and follow each step by its one way out, or by the way choices names for the step ID: the step a way leads to, the when of a way (trimmed, without case), FlowChoiceOtherwise ("otherwise") for the otherwise way, or an onError step; the path ends at a step without a way out. A fork without a choice, a choice that names no way of its step, a choice for a step the <<REF_IDX-ENGMODEL_TERM_FLOW,flow>> does not have, a start that is no entry, several entries without a start, an unknown <<REF_IDX-ENGMODEL_TERM_FLOW,flow>> and a path that comes back to a step are errors. No machine: a stateless answer to one call, with no mode or <<REF_IDX-ENGMODEL_TERM_STATE,state>>; verified by TestFlowPathOfTheWaysChosenAtTheForks, TestFlowPathRefusesAnOpenOrUnknownChoice and TestReplayFlowAndFlowPathOfTheFacade. Proposed by the implementing agent; it needs the approval of a person.
+NOTE: ADR-EMG-336. <<REF_IDX-CATALOG_ENGMODEL,engmodel>>.FlowPath(bundle, flowID, choices), AuthoredArchitecture.FlowPath and <<REF_IDX-ENGMODEL_TERM_FLOW,Flow>>.PathOf take FlowChoices {Start, Ways}: they start at Start, or at the one entry of the <<REF_IDX-ENGMODEL_TERM_FLOW,flow>> when Start is "", and follow each step by its one way out, or by the way Ways names for the step ID: the step a way leads to, the when of a way (trimmed, without case), FlowChoiceOtherwise ("otherwise") for the otherwise way, or an onError step; the path ends at a step without a way out. A fork without a choice, a choice that names no way of its step, a choice for a step the <<REF_IDX-ENGMODEL_TERM_FLOW,flow>> does not have, a start that is no entry, several entries without a start, an unknown <<REF_IDX-ENGMODEL_TERM_FLOW,flow>> and a path that comes back to a step are errors. No machine: a stateless answer to one call, with no mode or <<REF_IDX-ENGMODEL_TERM_STATE,state>>; verified by TestFlowPathOfTheWaysChosenAtTheForks, TestFlowPathRefusesAnOpenOrUnknownChoice and TestFlowPathOfTheFacade. Proposed by the implementing agent; it needs the approval of a person.
 
 
 
@@ -61945,21 +61945,21 @@ flowchart TB
   REQC_REQ_EMG_373 -->|applies_to| FU_FU_MODEL_LOADER
   RTC_FU_MODEL_LOADER_RUNTIME["Model Loader runtime (inferred)"]:::runtime_element
   FU_FU_MODEL_LOADER -->|runtime evidence| RTC_FU_MODEL_LOADER_RUNTIME
-  CODE_REQ_EMG_373_API_FLOW_REPLAY_GO["api_flow_replay.go: 35"]:::code_element
+  CODE_REQ_EMG_373_API_FLOW_REPLAY_GO["api_flow_replay.go: 34"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_373_API_FLOW_REPLAY_GO
   REQC_REQ_EMG_373 -->|code trace| CODE_REQ_EMG_373_API_FLOW_REPLAY_GO
-  CODE_REQ_EMG_373_FLOW_PATH_GO["flow_path.go: 26, 59, 76, 92, 113, 134"]:::code_element
+  CODE_REQ_EMG_373_FLOW_PATH_GO["flow_path.go: 19, 35, 68, 85, 101, 121, 138, 149, 161"]:::code_element
   RTC_FU_MODEL_LOADER_RUNTIME --->|implemented_by| CODE_REQ_EMG_373_FLOW_PATH_GO
   REQC_REQ_EMG_373 -->|code trace| CODE_REQ_EMG_373_FLOW_PATH_GO
   FU_IF_GO_MODEL_LOADING["Go API model loading"]:::functional_unit
   REQC_REQ_EMG_373 -->|applies_to| FU_IF_GO_MODEL_LOADING
   VERC_VER_INF_TEST_API_FLOW_REPLAY_TEST_22EBE4["VER-INF-TEST-API_FLOW_REPLAY_TEST-22EBE4 (not-run)"]:::verification
   VERC_VER_INF_TEST_API_FLOW_REPLAY_TEST_22EBE4 -->|verifies| REQC_REQ_EMG_373
-  VERCODE_REQ_EMG_373_VER_INF_TEST_API_FLOW_REPLAY_TEST_22EBE4_API_FLOW_REPLAY_TEST_GO["api_flow_replay_test.go: 32"]:::code_element
+  VERCODE_REQ_EMG_373_VER_INF_TEST_API_FLOW_REPLAY_TEST_22EBE4_API_FLOW_REPLAY_TEST_GO["api_flow_replay_test.go: 32, 53"]:::code_element
   VERC_VER_INF_TEST_API_FLOW_REPLAY_TEST_22EBE4 --->|implemented_by| VERCODE_REQ_EMG_373_VER_INF_TEST_API_FLOW_REPLAY_TEST_22EBE4_API_FLOW_REPLAY_TEST_GO
   VERC_VER_INF_TEST_FLOW_REPLAY_TEST_566F16["VER-INF-TEST-FLOW_REPLAY_TEST-566F16 (not-run)"]:::verification
   VERC_VER_INF_TEST_FLOW_REPLAY_TEST_566F16 -->|verifies| REQC_REQ_EMG_373
-  VERCODE_REQ_EMG_373_VER_INF_TEST_FLOW_REPLAY_TEST_566F16_FLOW_REPLAY_TEST_GO["flow_replay_test.go: 48, 78, 98, 122, 146"]:::code_element
+  VERCODE_REQ_EMG_373_VER_INF_TEST_FLOW_REPLAY_TEST_566F16_FLOW_REPLAY_TEST_GO["flow_replay_test.go: 48, 78, 99, 123, 145"]:::code_element
   VERC_VER_INF_TEST_FLOW_REPLAY_TEST_566F16 --->|implemented_by| VERCODE_REQ_EMG_373_VER_INF_TEST_FLOW_REPLAY_TEST_566F16_FLOW_REPLAY_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -62499,7 +62499,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |test
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_372,REQ-EMG-372>>, <<REF_IDX-REQ_REQ_EMG_373,REQ-EMG-373>>
-|Test Code Elements |api_flow_replay_test.go:32
+|Test Code Elements |api_flow_replay_test.go:32, 53
 |Derived Functional Owners |<<REF_IDX-DO_DO_MODEL_BUNDLE,DO-MODEL-BUNDLE>>, <<REF_IDX-CATALOG_EVT_GO_API_CALL_RECEIVED,EVT-GO-API-CALL-RECEIVED>>, <<REF_IDX-FLOW_FLOW_GO_READ_MODEL,FLOW-GO-READ-MODEL>>, <<REF_IDX-CATALOG_FU_MODEL_LOADER,FU-MODEL-LOADER>>, <<REF_IDX-IF_IF_GO_MODEL_LOADING,IF-GO-MODEL-LOADING>>
 |Result Summary |not-run:2
 |Evidence |api_flow_replay_test.go
@@ -65099,7 +65099,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |test
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_369,REQ-EMG-369>>, <<REF_IDX-REQ_REQ_EMG_370,REQ-EMG-370>>, <<REF_IDX-REQ_REQ_EMG_371,REQ-EMG-371>>
-|Test Code Elements |flow_raises_test.go:44, 59, 84, 106, 121
+|Test Code Elements |flow_raises_test.go:44, 58, 72, 95, 117, 132
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-CATALOG_FU_SYSTEM_COMPOSITION,FU-SYSTEM-COMPOSITION>>, <<REF_IDX-CATALOG_FU_VALIDATION_ENGINE,FU-VALIDATION-ENGINE>>
 |Result Summary |not-run:3
 |Evidence |internal/validate/flow_raises_test.go
@@ -65139,7 +65139,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |test
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_372,REQ-EMG-372>>, <<REF_IDX-REQ_REQ_EMG_373,REQ-EMG-373>>
-|Test Code Elements |flow_replay_test.go:48, 78, 98, 122, 146
+|Test Code Elements |flow_replay_test.go:48, 78, 99, 123, 145
 |Derived Functional Owners |<<REF_IDX-DO_DO_MODEL_BUNDLE,DO-MODEL-BUNDLE>>, <<REF_IDX-CATALOG_EVT_GO_API_CALL_RECEIVED,EVT-GO-API-CALL-RECEIVED>>, <<REF_IDX-FLOW_FLOW_GO_READ_MODEL,FLOW-GO-READ-MODEL>>, <<REF_IDX-CATALOG_FU_MODEL_LOADER,FU-MODEL-LOADER>>, <<REF_IDX-IF_IF_GO_MODEL_LOADING,IF-GO-MODEL-LOADING>>
 |Result Summary |not-run:2
 |Evidence |internal/<<REF_IDX-ENGMODEL_TERM_MODEL,model>>/flow_replay_test.go

@@ -4441,8 +4441,9 @@ from its current state whose on is the event, without evaluating guards. Each st
 every machine before and after it, the transitions taken (event, machine, transition, from, to and the unevaluated
 guard) and findings: event_unhandled (no transition of any machine is on the event), event_ignored (the machine has
 transitions on the event, none from its current state, so it stays) and transition_ambiguous (several from the state;
-the first in model order is taken). Flow.PathOf(start, choices) and engmodel.FlowPath give the path of the ways
-chosen at the forks, by the step a way leads to, its when, otherwise or an onError step. Both read the model only
+the first in model order is taken). Flow.PathOf(choices) and engmodel.FlowPath(bundle, flowID, choices) give the
+path of the ways chosen at the forks (FlowChoices {Start, Ways}), by the step a way leads to, its when, otherwise or
+an onError step. Both read the model only
 and are deterministic.
 
 === Consequences
