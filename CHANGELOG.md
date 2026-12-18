@@ -6,6 +6,15 @@ semantic versioning.
 
 ## [Unreleased]
 
+## [0.21.0] — 2026-12-18: conditions of flow ways, stack layers and placements, block designators
+
+A minor release, breaking for Go consumers and for a model with findings of the rules it promotes. `FlowStep.Next` is
+a list of ways, `FlowNext` (ADR-EMG-334): read the step IDs with `Next.Steps()`. The 14 rules at `warn` since v0.20 are at
+`enforce-new` (ADR-EMG-095): fix their findings, or defer the ones that exist with a located POA&M defers entry, before
+moving an engine pin to v0.21.0. The authoring contract stays `engineering-model.authoring.v12`; the new fields
+(designators, conditions of flow ways, stack layers, continuum tiers and placements) are optional, and an engine of
+v0.20.1 or older rejects a model that writes them, so move the engine pin before a model uses them.
+
 ### Added
 
 - **A block states the reference designators of the parts it owns (ADR-EMG-333, REQ-EMG-361).** The
@@ -35,8 +44,8 @@ semantic versioning.
   ADR-EMG-335, REQ-EMG-362 to REQ-EMG-367).** Model fields for the views of the engineering tool; every field is
   optional, a model without them reports nothing new at any tier, and every new code is opt-in on its field, so none
   needs a rollout. The authoring contract stays `engineering-model.authoring.v12`, but an engine of v0.20.1 or older
-  rejects a model that writes them: move the engine pin first. With the Go API change under Changed, the next release
-  is a minor one, v0.21.0.
+  rejects a model that writes them: move the engine pin first. With the Go API change under Changed, this is a minor
+  release.
   - *Conditions of a fork (ADR-EMG-334).* A `next` entry of a flow step is a step ID, as before, or a way with its
     condition: `{to: led-switched, when: led on or led off}`, or `{to: line-answered, otherwise: true}` for the way
     taken when no other condition holds; a `when` that is empty or only spaces is refused. A flow view labels each
@@ -71,6 +80,26 @@ semantic versioning.
   without a condition as its step ID, so the output of a model without conditions is unchanged; a JSON consumer of
   the bundle or of an MCP result sees `{"to", "when"}` or `{"to", "otherwise": true}` once a model writes a
   condition.
+- **Breaking: the 14 rules at `warn` since v0.20 are at `enforce-new` (ADR-EMG-095).** As the v0.20 notes planned,
+  they go from `warn` to `enforce-new`; none is a core or a non-deferrable code, so none goes straight to `enforce`. A
+  finding now has its tier severity, and a rule without a tier row is an error at every tier, unless a located POA&M
+  defers entry defers it. Findings carry `maturity: enforce-new`, and `enforce` is planned for v0.22.
+  - Tier row WWEEE (a warning at poc and prototype, an error from mvp): `ownership.owner_missing`,
+    `ownership.owner_unresolved` and `capability.fit_missing` (ADR-EMG-295, ADR-EMG-296), and
+    `process.standard_edition_missing`, `process.flow_version_missing`, `process.flow_owner_missing`,
+    `strategy.initiative_owner_missing`, `decision.draft` and `decision.draft_incomplete` (ADR-EMG-299). Fix a finding
+    by naming the owner as a record ID (`ROLE-`, `ORG-`, `TEAM-`, `ACT-` or `STK-`), the `fit` of the link, the
+    standard's `edition`, the flow's `version` and `owner` or the initiative's `owner`, or by deciding the draft.
+  - Tier row WWWEE (an error at product and operational): `decision.superseded_by_missing` and
+    `decision.supersede_unlinked` (ADR-EMG-298). Fix a finding by naming the successor in `supersededBy` and listing the
+    superseded decision in the successor's `supersedes`.
+  - No tier row, an error at every tier: `process.step_group_unknown` (ADR-EMG-305), `extension.target_unknown` and
+    `extension.namespace_duplicate` (ADR-EMG-300). Fix a finding by naming a step group of the flow or adding it, by
+    keying the extension data by an ID of the module, or by merging the two extensions of the namespace.
+
+  Defer a finding that existed before with a `defers` entry `{code: <code>, path: <the location of the finding>}` (or
+  `ref: <an item ID on the location>`) of an open POA&M item with milestone `tier:<project tier>`, a `reason` and a
+  `dueDate`; a growing deferred set needs a `health.policyDecision`.
 
 ### Model
 
@@ -80,6 +109,15 @@ semantic versioning.
 - The repository owner accepted ADR-EMG-334 and ADR-EMG-335 and approved REQ-EMG-362 to REQ-EMG-367 on 2026-12-18
   and reviewed pull request #75; REQ-EMG-362 to REQ-EMG-367 are verified, with their linked tests and the RED checks
   of `scripts/red-checks/REQ-EMG-362.json` to `REQ-EMG-367.json` (`engws status-suggest`).
+- The notes of REQ-EMG-347, REQ-EMG-348, REQ-EMG-352, REQ-EMG-354, REQ-EMG-357 and REQ-EMG-359 and the verification
+  criteria of REQ-EMG-354 (at mvp the accountability codes are errors) say the maturity of the promoted rules.
+
+### Tests
+
+- The tests that held the `warn` stage of the promoted rules hold `enforce-new`: a finding is an error at its tier
+  severity with `maturity: enforce-new`, and a located defers entry of an open POA&M item defers it to a warning
+  (`TestEnterpriseRulesAreEnforcedForNewFindings`, `TestExtensionRulesAreEnforcedForNewFindings`,
+  `TestProcessStepGroupIsEnforcedForNewFindings`). The RED checks of REQ-EMG-357 and REQ-EMG-359 name the renamed test.
 
 ## [0.20.1] — 2026-12-15: `engws check` runs the node check wrapper
 

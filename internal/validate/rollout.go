@@ -81,45 +81,49 @@ type RuleRollout struct {
 var engineRollouts = []RuleRollout{
 	// The owner and fit rules of the enterprise and governance records
 	// (ADR-EMG-295, ADR-EMG-296): warnings in v0.20, so a module of reference
-	// data converted from another system can clean up first; tier row WWEEE
-	// once promoted.
-	{Code: "ownership.owner_missing", Maturity: MaturityWarn, Since: "v0.20",
-		Note: "an enterprise or governance record whose kind or level needs an owner and has none, set or inherited (ADR-EMG-295); a warning in v0.20, enforce-new planned for v0.21"},
-	{Code: "ownership.owner_unresolved", Maturity: MaturityWarn, Since: "v0.20",
-		Note: "an owner of an enterprise or governance record written as text, not as a record ID (ADR-EMG-295); a warning in v0.20, enforce-new planned for v0.21"},
+	// data converted from another system could clean up first; at
+	// enforce-new since v0.21 with tier row WWEEE.
+	{Code: "ownership.owner_missing", Maturity: MaturityEnforceNew, Since: "v0.21",
+		Note: "an enterprise or governance record whose kind or level needs an owner and has none, set or inherited (ADR-EMG-295); a warning in v0.20, at enforce-new since v0.21, enforce planned for v0.22"},
+	{Code: "ownership.owner_unresolved", Maturity: MaturityEnforceNew, Since: "v0.21",
+		Note: "an owner of an enterprise or governance record written as text, not as a record ID (ADR-EMG-295); a warning in v0.20, at enforce-new since v0.21, enforce planned for v0.22"},
 	// The supersede chain of the decisions (ADR-EMG-298): released models
-	// hold superseded decisions whose successor only the text names.
-	{Code: "decision.superseded_by_missing", Maturity: MaturityWarn, Since: "v0.20",
-		Note: "a superseded decision without supersededBy (ADR-EMG-298); a warning in v0.20, enforce-new planned for v0.21"},
-	{Code: "decision.supersede_unlinked", Maturity: MaturityWarn, Since: "v0.20",
-		Note: "a supersededBy that names no decision, or one that does not name it back in supersedes (ADR-EMG-298); a warning in v0.20, enforce-new planned for v0.21"},
+	// hold superseded decisions whose successor only the text names; tier
+	// row WWWEE.
+	{Code: "decision.superseded_by_missing", Maturity: MaturityEnforceNew, Since: "v0.21",
+		Note: "a superseded decision without supersededBy (ADR-EMG-298); a warning in v0.20, at enforce-new since v0.21, enforce planned for v0.22"},
+	{Code: "decision.supersede_unlinked", Maturity: MaturityEnforceNew, Since: "v0.21",
+		Note: "a supersededBy that names no decision, or one that does not name it back in supersedes (ADR-EMG-298); a warning in v0.20, at enforce-new since v0.21, enforce planned for v0.22"},
 	// The accountability fields the schema no longer requires (ADR-EMG-299):
-	// new codes, at warn first; process.decider_missing keeps its error at
-	// mvp and above by its new tier row, so it needs no rollout.
-	{Code: "process.standard_edition_missing", Maturity: MaturityWarn, Since: "v0.20",
-		Note: "a standard without edition, which the schema required before (ADR-EMG-299); a warning in v0.20, enforce-new planned for v0.21"},
-	{Code: "process.flow_version_missing", Maturity: MaturityWarn, Since: "v0.20",
-		Note: "a flow without version, which the schema required before (ADR-EMG-299); a warning in v0.20, enforce-new planned for v0.21"},
-	{Code: "process.flow_owner_missing", Maturity: MaturityWarn, Since: "v0.20",
-		Note: "a flow without owner, which the schema required before (ADR-EMG-299); a warning in v0.20, enforce-new planned for v0.21"},
-	{Code: "strategy.initiative_owner_missing", Maturity: MaturityWarn, Since: "v0.20",
-		Note: "an initiative without owner, which the schema required before (ADR-EMG-299); a warning in v0.20, enforce-new planned for v0.21"},
-	{Code: "decision.draft", Maturity: MaturityWarn, Since: "v0.20",
-		Note: "a decision with status draft, which was model.invalid_decision_status before (ADR-EMG-299); a warning in v0.20, enforce-new planned for v0.21"},
-	{Code: "decision.draft_incomplete", Maturity: MaturityWarn, Since: "v0.20",
-		Note: "a draft decision without date, context, decision text or consequences, which were core errors before (ADR-EMG-299); a warning in v0.20, enforce-new planned for v0.21"},
+	// new codes, at warn in v0.20 and enforce-new since v0.21 with tier row
+	// WWEEE; process.decider_missing keeps its error at mvp and above by its
+	// new tier row, so it needs no rollout.
+	{Code: "process.standard_edition_missing", Maturity: MaturityEnforceNew, Since: "v0.21",
+		Note: "a standard without edition, which the schema required before (ADR-EMG-299); a warning in v0.20, at enforce-new since v0.21, enforce planned for v0.22"},
+	{Code: "process.flow_version_missing", Maturity: MaturityEnforceNew, Since: "v0.21",
+		Note: "a flow without version, which the schema required before (ADR-EMG-299); a warning in v0.20, at enforce-new since v0.21, enforce planned for v0.22"},
+	{Code: "process.flow_owner_missing", Maturity: MaturityEnforceNew, Since: "v0.21",
+		Note: "a flow without owner, which the schema required before (ADR-EMG-299); a warning in v0.20, at enforce-new since v0.21, enforce planned for v0.22"},
+	{Code: "strategy.initiative_owner_missing", Maturity: MaturityEnforceNew, Since: "v0.21",
+		Note: "an initiative without owner, which the schema required before (ADR-EMG-299); a warning in v0.20, at enforce-new since v0.21, enforce planned for v0.22"},
+	{Code: "decision.draft", Maturity: MaturityEnforceNew, Since: "v0.21",
+		Note: "a decision with status draft, which was model.invalid_decision_status before (ADR-EMG-299); a warning in v0.20, at enforce-new since v0.21, enforce planned for v0.22"},
+	{Code: "decision.draft_incomplete", Maturity: MaturityEnforceNew, Since: "v0.21",
+		Note: "a draft decision without date, context, decision text or consequences, which were core errors before (ADR-EMG-299); a warning in v0.20, at enforce-new since v0.21, enforce planned for v0.22"},
 	// The step groups of a flow (ADR-EMG-305) and the extension document
-	// (ADR-EMG-300): new codes on new fields, at warn first like the codes
-	// of ADR-EMG-299; no tier row, so an error at every tier once promoted.
-	{Code: "process.step_group_unknown", Maturity: MaturityWarn, Since: "v0.20",
-		Note: "a step whose group names no step group of its flow (ADR-EMG-305); a warning in v0.20, enforce-new planned for v0.21"},
-	{Code: "extension.target_unknown", Maturity: MaturityWarn, Since: "v0.20",
-		Note: "an extension records key that names no entity of the module (ADR-EMG-300); a warning in v0.20, enforce-new planned for v0.21"},
-	{Code: "extension.namespace_duplicate", Maturity: MaturityWarn, Since: "v0.20",
-		Note: "an extension namespace given twice in a module (ADR-EMG-300); a warning in v0.20, enforce-new planned for v0.21"},
-	{Code: "capability.fit_missing", Maturity: MaturityWarn, Since: "v0.20",
-		Note: "a link to a business capability without fit (ADR-EMG-296); a warning in v0.20, enforce-new planned for v0.21"},
-	// No rule of v0.19 or earlier is below enforce. model.prefix_reserved (the
+	// (ADR-EMG-300): new codes on new fields, at warn in v0.20 like the codes
+	// of ADR-EMG-299; no tier row, so at enforce-new since v0.21 an error at
+	// every tier unless a POA&M defers entry defers the finding.
+	{Code: "process.step_group_unknown", Maturity: MaturityEnforceNew, Since: "v0.21",
+		Note: "a step whose group names no step group of its flow (ADR-EMG-305); a warning in v0.20, at enforce-new since v0.21, enforce planned for v0.22"},
+	{Code: "extension.target_unknown", Maturity: MaturityEnforceNew, Since: "v0.21",
+		Note: "an extension records key that names no entity of the module (ADR-EMG-300); a warning in v0.20, at enforce-new since v0.21, enforce planned for v0.22"},
+	{Code: "extension.namespace_duplicate", Maturity: MaturityEnforceNew, Since: "v0.21",
+		Note: "an extension namespace given twice in a module (ADR-EMG-300); a warning in v0.20, at enforce-new since v0.21, enforce planned for v0.22"},
+	{Code: "capability.fit_missing", Maturity: MaturityEnforceNew, Since: "v0.21",
+		Note: "a link to a business capability without fit (ADR-EMG-296); a warning in v0.20, at enforce-new since v0.21, enforce planned for v0.22"},
+	// The 14 rows above went from warn (v0.20) to enforce-new in v0.21; none
+	// is a core or gate code. No rule of v0.19 or earlier is below enforce. model.prefix_reserved (the
 	// prefix registry of the strategy documents, ADR-EMG-293), a warning in
 	// v0.17 and at enforce-new in v0.18, is enforced since v0.19 and listed
 	// in testdata/enforced-codes.txt. The electronics rules (ADR-EMG-310 to

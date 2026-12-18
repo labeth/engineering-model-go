@@ -85,12 +85,13 @@ const (
 	// the owners and fits of the enterprise and governance records
 	// (ADR-EMG-295, ADR-EMG-296), so a module of reference data converted from
 	// another system starts at prototype with a backlog and has to clean it
-	// before it reaches mvp. The rules are in rollout at warn first
-	// (engineRollouts).
+	// before it reaches mvp. The rules were in rollout at warn in v0.20 and
+	// are at enforce-new since v0.21 (engineRollouts).
 	rowOwnership = "WWEEE"
 	// rowDecisionChain is a warning up to mvp and an error at product and
 	// operational: a superseded decision whose successor the record does not
-	// name (ADR-EMG-298). In rollout at warn first (engineRollouts).
+	// name (ADR-EMG-298). At warn in v0.20 and at enforce-new since v0.21
+	// (engineRollouts).
 	rowDecisionChain = "WWWEE"
 )
 

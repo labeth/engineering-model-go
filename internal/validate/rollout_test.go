@@ -211,7 +211,7 @@ func TestAuthoringRulesListTheRollouts(t *testing.T) {
 	for _, r := range AuthoringRules().RuleRollouts {
 		codes = append(codes, r.Code+"="+string(r.Maturity))
 	}
-	if got := strings.Join(codes, ","); got != "capability.fit_missing=warn,decision.draft=warn,decision.draft_incomplete=warn,decision.supersede_unlinked=warn,decision.superseded_by_missing=warn,extension.namespace_duplicate=warn,extension.target_unknown=warn,ownership.owner_missing=warn,ownership.owner_unresolved=warn,process.flow_owner_missing=warn,process.flow_version_missing=warn,process.standard_edition_missing=warn,process.step_group_unknown=warn,strategy.initiative_owner_missing=warn" {
+	if got := strings.Join(codes, ","); got != "capability.fit_missing=enforce-new,decision.draft=enforce-new,decision.draft_incomplete=enforce-new,decision.supersede_unlinked=enforce-new,decision.superseded_by_missing=enforce-new,extension.namespace_duplicate=enforce-new,extension.target_unknown=enforce-new,ownership.owner_missing=enforce-new,ownership.owner_unresolved=enforce-new,process.flow_owner_missing=enforce-new,process.flow_version_missing=enforce-new,process.standard_edition_missing=enforce-new,process.step_group_unknown=enforce-new,strategy.initiative_owner_missing=enforce-new" {
 		t.Fatalf("AuthoringRules().RuleRollouts = %s", got)
 	}
 }

@@ -123,46 +123,87 @@ func TestEnterpriseRulesReportTheirMutation(t *testing.T) {
 	}
 }
 
-// The owner, fit and supersede rules are tier keyed and in rollout at warn:
-// at prototype every finding is a warning, and lifecycle.raise makes it an
-// error before the release that promotes it; the owner rule names the
+// The owner, fit and supersede rules are tier keyed and at enforce-new since
+// v0.21 (warnings in v0.20): at prototype every finding is a warning by its
+// tier row and carries maturity enforce-new, and lifecycle.raise makes it an
+// error; at mvp the owner and fit rules (WWEEE) are errors and the supersede
+// rule (WWWEE) a warning, and a located defers entry of an open POA&M item of
+// the tier defers an owner finding to a warning. The owner rule names the
 // capability whose parents have no owner and the remedy.
-// Mutation: dropping the ownership.owner_missing row of engineRollouts fails this test.
+// Mutation: dropping the ownership.owner_missing row of engineRollouts, or
+// keeping it at warn (a warning at mvp), fails this test.
 // TRLC-LINKS: REQ-EMG-347, REQ-EMG-348, REQ-EMG-352
-func TestEnterpriseRulesWarnInRollout(t *testing.T) {
-	b := libraryBundle(t)
-	b.Enterprise.BusinessCapabilities[2].Parent = ""
-	b.TraceLinks.TraceLinks = []model.TraceLink{{ID: "LNK-A", Type: "supports", From: "APP-ACME-CI", To: "BCAP-ACME-SOFTWARE-DELIVERY", Status: "claimed"}}
-	b.Decisions.Decisions[1].SupersededBy = ""
+func TestEnterpriseRulesAreEnforcedForNewFindings(t *testing.T) {
+	b := enterpriseFindingsBundle(t)
 	for _, d := range ApplyTierPolicy(b, Bundle(b)) {
-		assertWarnFinding(t, d)
+		assertEnforceNewFinding(t, d)
 	}
 	b.Manifest.Lifecycle.Raise = []string{codeOwnerMissing, codeFitMissing, codeSupersededByMissing}
 	if got := strings.Join(bundleCodes(b), " "); got != "capability.fit_missing=error decision.superseded_by_missing=error ownership.owner_missing=error strategy.link_claimed_only=warning" {
 		t.Fatalf("raised codes = %q", got)
 	}
-	assertWarnSince(t, "v0.20", codeOwnerMissing, codeOwnerUnresolved, codeFitMissing, codeSupersededByMissing, codeSupersedeUnlinked)
+	b = enterpriseFindingsBundle(t)
+	b.Manifest.Lifecycle.Tier = model.TierMVP
+	if got := codesWithout(b, "lifecycle.tier_decision_mismatch"); got != "capability.fit_missing=error decision.superseded_by_missing=warning ownership.owner_missing=error strategy.link_claimed_only=warning" {
+		t.Fatalf("codes at mvp = %q", got)
+	}
+	owner := codesOf(ApplyTierPolicy(b, Bundle(b)), codeOwnerMissing)
+	if len(owner) != 1 || owner[0].Location == "" {
+		t.Fatalf("owner finding at mvp = %+v, want one with a location", owner)
+	}
+	deferWith(&b, codeOwnerMissing, owner[0].Location)
+	if deferred := codesOf(ApplyTierPolicy(b, Bundle(b)), codeOwnerMissing); !deferredBy(deferred, "POAM-A") {
+		t.Errorf("deferred owner finding at mvp: %+v, want a warning deferred by POAM-A", deferred)
+	}
+	assertEnforceNewSince(t, "v0.21", codeOwnerMissing, codeOwnerUnresolved, codeFitMissing, codeSupersededByMissing, codeSupersedeUnlinked)
 }
 
-// assertWarnFinding requires a warning, and for the owner rule the message
-// that names the capability whose parents have no owner and a remedy.
-func assertWarnFinding(t *testing.T, d Diagnostic) {
+// enterpriseFindingsBundle is the library with a business capability whose
+// parents have no owner, a link to a business capability without fit and a
+// superseded decision without its successor.
+func enterpriseFindingsBundle(t *testing.T) model.Bundle {
+	t.Helper()
+	b := libraryBundle(t)
+	b.Enterprise.BusinessCapabilities[2].Parent = ""
+	b.TraceLinks.TraceLinks = []model.TraceLink{{ID: "LNK-A", Type: "supports", From: "APP-ACME-CI", To: "BCAP-ACME-SOFTWARE-DELIVERY", Status: "claimed"}}
+	b.Decisions.Decisions[1].SupersededBy = ""
+	return b
+}
+
+// codesWithout is bundleCodes without the findings of one code.
+func codesWithout(b model.Bundle, skip string) string {
+	var out []string
+	for _, c := range bundleCodes(b) {
+		if !strings.HasPrefix(c, skip+"=") {
+			out = append(out, c)
+		}
+	}
+	return strings.Join(out, " ")
+}
+
+// assertEnforceNewFinding requires a warning at prototype that carries
+// maturity enforce-new for a rule in rollout, and for the owner rule the
+// message that names the capability whose parents have no owner and a remedy.
+func assertEnforceNewFinding(t *testing.T, d Diagnostic) {
 	t.Helper()
 	if d.Severity != SeverityWarning {
-		t.Errorf("%s is %s at prototype in rollout, want warning", d.Code, d.Severity)
+		t.Errorf("%s is %s at prototype, want warning", d.Code, d.Severity)
+	}
+	if _, inRollout := rolloutIndex(nil)[d.Code]; inRollout && d.Maturity != string(MaturityEnforceNew) {
+		t.Errorf("%s has maturity %q, want enforce-new", d.Code, d.Maturity)
 	}
 	if d.Code == codeOwnerMissing && (!strings.Contains(d.Message, "BCAP-ACME-RELEASE-MANAGEMENT has no parent with an owner") || d.Remedy == "") {
 		t.Errorf("owner finding = %+v", d)
 	}
 }
 
-// assertWarnSince requires each code in the rollout table at warn since the
-// release.
-func assertWarnSince(t *testing.T, since string, codes ...string) {
+// assertEnforceNewSince requires each code in the rollout table at
+// enforce-new since the release.
+func assertEnforceNewSince(t *testing.T, since string, codes ...string) {
 	t.Helper()
 	for _, code := range codes {
-		if r, ok := rolloutIndex(nil)[code]; !ok || r.Maturity != MaturityWarn || r.Since != since {
-			t.Errorf("%s rollout = %+v, want warn since %s", code, r, since)
+		if r, ok := rolloutIndex(nil)[code]; !ok || r.Maturity != MaturityEnforceNew || r.Since != since {
+			t.Errorf("%s rollout = %+v, want enforce-new since %s", code, r, since)
 		}
 	}
 }
