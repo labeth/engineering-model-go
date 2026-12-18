@@ -4268,8 +4268,10 @@ every port. A board whose blocks state none is not asked, and a port without a b
 [[ADR-EMG-334]]
 == ADR-EMG-334: A way out of a flow step states the condition under which it is taken
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-18
+Accepted by:: @labeth, on 2026-12-18, role owner, independence author
+Acceptance statement:: The repository owner, 2026-12-18, verbatim: "Accept (Recommended)", the answer the owner chose in the supervising agent's question dialog on decision 1 of pull request #75, whether to accept ADR-EMG-334 with the breaking change of FlowStep.Next to a list of ways (the question and its answer labels written by the agent). Recorded by the supervising agent on the owner's instruction.
 
 === Context
 
@@ -4287,7 +4289,7 @@ flows: the step of each way is written twice, next and branches drift apart, and
 way is the default); (d) a condition on the target step (not chosen: a step reached from two forks has two
 conditions). On the Go side, FlowStep.Next becomes a FlowNext ([]FlowWay) instead of keeping []string with a second
 field filled in a custom decoder (not chosen: two lists for one fact, and a struct literal could set one without the
-other). Proposed by the implementing agent; it needs the acceptance of a person.
+other). Proposed by the implementing agent and accepted by the repository owner on 2026-12-18 (acceptedBy).
 
 === Decision
 
@@ -4316,8 +4318,10 @@ no finding. onError stays a list of step IDs.
 [[ADR-EMG-335]]
 == ADR-EMG-335: A product states the layer and possible tiers of a unit; a project places units on hosts, per deployment variant
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-18
+Accepted by:: @labeth, on 2026-12-18, role owner, independence author
+Acceptance statement:: The repository owner, 2026-12-18, verbatim: "Accept (Recommended)", the answer the owner chose in the supervising agent's question dialog on decision 2 of pull request #75, whether to accept ADR-EMG-335 (the question and its answer labels written by the agent). Recorded by the supervising agent on the owner's instruction.
 
 === Context
 
@@ -4346,8 +4350,8 @@ the smallest addition is carriedBy on a software interface, naming the hardware 
 network link between two hardware items is a hardware interface with a network busType (ethernet, cellular) and
 softwareInterfaceRef names only one interface per link (a dedicated network link element with deployment target
 ends is left for later). The field name stackLayer, not layer, keeps the free-form layer of a referenced element
-apart; continuum, not tier, keeps the life-cycle tier apart. Proposed by the implementing agent; it needs the
-acceptance of a person.
+apart; continuum, not tier, keeps the life-cycle tier apart. Proposed by the implementing agent and accepted by the
+repository owner on 2026-12-18 (acceptedBy).
 
 === Decision
 

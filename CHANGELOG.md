@@ -77,6 +77,9 @@ semantic versioning.
 - The repository owner accepted ADR-EMG-333 and approved REQ-EMG-361 on 2026-12-17 and reviewed pull request #74;
   REQ-EMG-361 is verified, with its linked tests and the RED checks of `scripts/red-checks/block-designators.json`
   (`engws status-suggest`).
+- The repository owner accepted ADR-EMG-334 and ADR-EMG-335 and approved REQ-EMG-362 to REQ-EMG-367 on 2026-12-18
+  and reviewed pull request #75; REQ-EMG-362 to REQ-EMG-367 are verified, with their linked tests and the RED checks
+  of `scripts/red-checks/REQ-EMG-362.json` to `REQ-EMG-367.json` (`engws status-suggest`).
 
 ## [0.20.1] — 2026-12-15: `engws check` runs the node check wrapper
 
