@@ -1,0 +1,30 @@
+schemaVersion: 3
+module:
+  path: models.example.com/products/logger-unit@v0
+  version: v0.1.0
+  modelId: example-logger-unit
+  title: Example temperature logger unit
+  introduction: A fictitious line replaceable unit for a ground vehicle, with its certification basis, its environment, EMC and power profiles and its qualification matrix.
+  kind: system
+documents:
+  catalog: [model/catalog.yml]
+  requirements: [model/requirements.yml]
+  architecture: [model/architecture.yml]
+  behavior: [model/behavior.yml]
+  assurance: [model/assurance.yml]
+  compliance: [model/compliance.yml]
+  views: [model/views.yml]
+  decisions: [model/decisions.yml]
+  governance: [model/governance.yml]
+  electronics: [model/electronics.yml]
+  qualification: [model/qualification.yml]
+requirementLinks: guided
+dependencies:
+- {alias: quals, path: models.example.com/standards/qualification@v0, version: v0.1.0, publications: [catalog]}
+publications:
+- id: public
+  architecture: [HW-LOGGER-UNIT]
+lifecycle:
+  tier: prototype
+  bundles: [foundation]
+  tierDecision: DEC-TIER-PROTOTYPE

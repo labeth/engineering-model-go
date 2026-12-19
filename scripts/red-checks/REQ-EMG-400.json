@@ -1,0 +1,26 @@
+{
+  "requirement": "REQ-EMG-400",
+  "checks": [
+    {
+      "file": "internal/validate/qualification_config.go",
+      "find": "\treturn kinds[s.Change] && m.acceptedByPerson(s.AcceptedBy)\n",
+      "replace": "\treturn kinds[s.Change]\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "^Test(TheQualification|Qualification|PartTemperature|TheHotEnd|AnItemIs|ARewritten|AnAccepted|ARequirementWith|ACondition|APartNotApproved|APartFrom|EvidenceAbove|EvidenceClassNeeds|APartExport|AProductExport|AResultNeeds|TheMatrixProposals|AnItemTakes|ReleaseManifestDigest|ThePartBoard)"],
+      "expected": { "verdict": "RED", "assertion": "TestTheMatrixProposalsAndAnEmptyMatrix" }
+    },
+    {
+      "file": "internal/validate/qualification_matrix.go",
+      "find": "\t\tout.Pinned = strings.TrimSpace(e.ExtRef.Version) != \"\" || e.SHA256 != \"\"\n",
+      "replace": "\t\tout.Pinned = false\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "^Test(TheQualification|Qualification|PartTemperature|TheHotEnd|AnItemIs|ARewritten|AnAccepted|ARequirementWith|ACondition|APartNotApproved|APartFrom|EvidenceAbove|EvidenceClassNeeds|APartExport|AProductExport|AResultNeeds|TheMatrixProposals|AnItemTakes|ReleaseManifestDigest|ThePartBoard)"],
+      "expected": { "verdict": "RED", "assertion": "TestTheQualificationMatrix" }
+    },
+    {
+      "file": "api_qualification.go",
+      "find": "\treturn validate.BuildQualificationMatrix(b)\n",
+      "replace": "\tm := validate.BuildQualificationMatrix(b)\n\tm.Rows = m.Rows[1:]\n\treturn m\n",
+      "command": ["go", "test", "-count=1", "-p", "1", ".", "-run", "TestQualificationMatrixOfTheFacade"],
+      "expected": { "verdict": "RED", "assertion": "TestQualificationMatrixOfTheFacade" }
+    }
+  ]
+}

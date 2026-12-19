@@ -161,7 +161,7 @@ const localStandardOnly = "checked against the standard when the model defines i
 // the enterprise and governance documents (enterpriseRefs). A field
 // that may name any element lists AnyElement; the kinds before it are the
 // ones it names most.
-var refTable = append(append(systemRefs, strategyRefs()...), enterpriseRefs()...)
+var refTable = append(append(append(systemRefs, strategyRefs()...), enterpriseRefs()...), qualificationRefs()...)
 
 // systemRefs are the reference fields of the system, process, composition,
 // views and aviation documents.

@@ -1,0 +1,20 @@
+schemaVersion: 3
+module:
+  path: models.example.com/standards/qualification@v0
+  version: v0.1.0
+  modelId: example-qualification-standards
+  title: Example shared catalogs of environmental, EMC and power-quality standards
+  introduction: Clause IDs and short titles of our own of the methods and tests a qualification profile names; never the text of a standard.
+  kind: process
+documents:
+  catalog: [model/catalog.yml]
+  decisions: [model/decisions.yml]
+  process: [model/process.yml]
+dependencies: []
+publications:
+- id: catalog
+  process: [STD-MIL-STD-810H, STD-MIL-STD-461G, STD-MIL-STD-1275E, STD-IEC-60068-2]
+lifecycle:
+  tier: prototype
+  bundles: [foundation]
+  tierDecision: DEC-TIER-PROTOTYPE

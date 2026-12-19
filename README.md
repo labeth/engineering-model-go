@@ -84,6 +84,7 @@ flowchart LR
   family_views["<b>Views and documents</b>"]
   family_aviation["<b>Airborne evidence</b>"]
   family_electronics["<b>Electronics</b>"]
+  family_qualification["<b>Hardware qualification</b>"]
   family_composition -->|"contains"| family_documents
   family_documents -->|"contains"| family_architecture
   family_documents -->|"contains"| family_composition
@@ -99,6 +100,7 @@ flowchart LR
   family_composition -->|"contains"| family_governance
   family_documents -->|"contains"| family_enterprise
   family_documents -->|"contains"| family_process
+  family_documents -->|"contains"| family_qualification
   family_documents -->|"contains"| family_views
   family_requirements -->|"kind, after, deadline.clock<br/>+1 more"| family_behavior
   family_requirements -->|"appliesTo, sourceRefs"| family_architecture
@@ -152,6 +154,12 @@ flowchart LR
   family_process -->|"owner"| family_strategy
   family_process -->|"owner"| family_architecture
   family_process -->|"uses"| family_requirements
+  family_qualification -->|"appliesTo, conditions.ports,<br/>configuration.item +2 more"| family_architecture
+  family_qualification -->|"obligation"| family_enterprise
+  family_qualification -->|"conditions.decision,<br/>derating,<br/>partsPolicy.decision"| family_governance
+  family_qualification -->|"standards.standard"| family_process
+  family_qualification -->|"appliesTo, board"| family_electronics
+  family_qualification -->|"conditions.requirements,<br/>requirements"| family_requirements
   family_evidence -->|"ENGMODEL-OWNER-UNIT"| family_architecture
   family_evidence -->|"TRLC-LINKS (implements),<br/>TRLC-LINKS (proves),<br/>TRLC-LINKS (verifies) +1<br/>more"| family_requirements
   family_evidence -->|"reads"| family_behavior
@@ -160,10 +168,10 @@ flowchart LR
   family_vocabulary -->|"same ID"| family_assurance
   family_vocabulary -->|"same ID"| family_behavior
   classDef family fill:#fff4d6,stroke:#9a6700,stroke-width:2px,color:#1a1a1a
-  class family_documents,family_vocabulary,family_strategy,family_enterprise,family_requirements,family_architecture,family_behavior,family_evidence,family_assurance,family_compliance,family_governance,family_process,family_composition,family_views,family_aviation,family_electronics family
+  class family_documents,family_vocabulary,family_strategy,family_enterprise,family_requirements,family_architecture,family_behavior,family_evidence,family_assurance,family_compliance,family_governance,family_process,family_composition,family_views,family_aviation,family_electronics,family_qualification family
 ```
 
-Each box is a family of record kinds. See the full data model, all 207 kinds and 944 links between them: [docs/data-model-full.md](docs/data-model-full.md).
+Each box is a family of record kinds. See the full data model, all 213 kinds and 968 links between them: [docs/data-model-full.md](docs/data-model-full.md).
 <!-- END GENERATED: data-model overview -->
 
 ### Vocabulary
@@ -1385,6 +1393,8 @@ flowchart LR
   enterprise_orgUnits["<b>Org unit</b><br/>orgUnits[] · ORG-…<br/>(required)<br/><i>Enterprise architecture</i>"]
   capacity_teams["<b>Team</b><br/>teams[] · TEAM-… (required)<br/><i>Strategy</i>"]
   needs_stakeholders["<b>Stakeholder</b><br/>stakeholders[] · STK-…<br/>(required)<br/><i>Strategy</i>"]
+  qualification_qualification_bases["<b>Certification basis</b><br/>bases[] · CB-… (required)<br/><i>Hardware qualification</i>"]
+  qualification_qualification_profiles["<b>Environment profile</b><br/>profiles[] · ENV-…<br/>(required)<br/><i>Hardware qualification</i>"]
   file_engmod_yml --o|"codeCoverage.exempt[]"| engmod_yml_codeCoverage_exempt
   file_engmod_yml --o|"health"| engmod_yml_health
   file_engmod_yml --o|"lifecycle"| engmod_yml_lifecycle
@@ -1407,10 +1417,12 @@ flowchart LR
   decisions_decisions -->|"authority.decider"| capacity_teams
   decisions_decisions -->|"authority.decider"| needs_stakeholders
   decisions_decisions -.->|"supersedes (not checked)"| decisions_decisions
+  qualification_qualification_bases -->|"derating,<br/>partsPolicy.decision"| decisions_decisions
+  qualification_qualification_profiles -->|"conditions.decision"| decisions_decisions
   classDef any fill:#ffffff,stroke:#888888,color:#444444
   class ANY_ELEMENT any
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class file_engmod_yml,assurance_assurance_threatScenarios,assurance_assurance_risks,architecture_architecture_actors,electronics_electronics_constraints,electronics_electronics_parts,strategy_strategies,governance_decisionLevels,process_process_roles,enterprise_orgUnits,capacity_teams,needs_stakeholders other
+  class file_engmod_yml,assurance_assurance_threatScenarios,assurance_assurance_risks,architecture_architecture_actors,electronics_electronics_constraints,electronics_electronics_parts,strategy_strategies,governance_decisionLevels,process_process_roles,enterprise_orgUnits,capacity_teams,needs_stakeholders,qualification_qualification_bases,qualification_qualification_profiles other
 ```
 <!-- END GENERATED: data-model governance/governance -->
 
@@ -1776,6 +1788,8 @@ flowchart LR
   electronics_electronics_verifications["<b>Electronics verification</b><br/>verifications[] · VER-…<br/>(required)"]
   electronics_electronics_parts["<b>Part</b><br/>parts[] · PART-… (required)"]
   electronics_electronics_simulators["<b>Board simulator</b><br/>simulators[] · SIM-…<br/>(required)"]
+  qualification_qualification_profiles["<b>Environment profile</b><br/>profiles[] · ENV-…<br/>(required)<br/><i>Hardware qualification</i>"]
+  qualification_qualification_items["<b>Qualification item</b><br/>items[] · QI-… (required)<br/><i>Hardware qualification</i>"]
   architecture_architecture_hardwareInterfaces -->|"from, to"| architecture_architecture_hardwareItems
   electronics_electronics_boards -->|"hardwareItem"| architecture_architecture_hardwareItems
   electronics_electronics_blocks -->|"board"| electronics_electronics_boards
@@ -1792,8 +1806,10 @@ flowchart LR
   electronics_electronics_mates -->|"interface"| architecture_architecture_hardwareInterfaces
   electronics_electronics_mates -->|"a.board, b.board"| electronics_electronics_boards
   electronics_electronics_simulators -->|"board"| electronics_electronics_boards
+  qualification_qualification_profiles -->|"appliesTo"| electronics_electronics_boards
+  qualification_qualification_items -->|"board"| electronics_electronics_boards
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class architecture_architecture_hardwareInterfaces,architecture_architecture_hardwareItems,architecture_architecture_functionalUnits,requirements_requirements,electronics_electronics_verifications,electronics_electronics_parts,electronics_electronics_simulators other
+  class architecture_architecture_hardwareInterfaces,architecture_architecture_hardwareItems,architecture_architecture_functionalUnits,requirements_requirements,electronics_electronics_verifications,electronics_electronics_parts,electronics_electronics_simulators,qualification_qualification_profiles,qualification_qualification_items other
 ```
 <!-- END GENERATED: data-model electronics/boards -->
 
@@ -2040,6 +2056,136 @@ warnings at mvp and errors from product. An unpinned tool is a warning up
 to mvp and an error from product. An unknown marker is an error at every
 tier. The trace matrix has one row per simulator (`simulators`), with the
 parts it covers and the markers or configuration file that record it.
+
+### Hardware qualification
+
+An optional qualification document (`documents.qualification`, ADR-EMG-338)
+says what a product must be qualified to and what was shown on which
+configuration. It holds the skeleton that the design checks and change
+decisions read, and links the rest by document number, revision and
+checksum. The model is not the record of qualified status: the record is
+the product life-cycle system, the signed reports and the authority's
+acceptance; the model mirrors them so that design work and review see the
+status.
+
+- A certification basis (`CB-`) per product: the hardware item (normally of
+  `kind: lru`, which `contains` the hardware items of its boards), the
+  contract obligation, the domain, the authority, the standards with their
+  editions (`#Standard` catalogs of clause IDs and short titles of ours,
+  never the text, often a shared module: `quals::STD-MIL-STD-810H`), the
+  safety level, the workmanship class, the derating and parts policies, the
+  product's export determination and its current `baseline` (product
+  revision, firmware versions).
+- Environment, EMC and power profiles (`ENV-`) with conditions per standard
+  clause (`ENV-X/TEMP-OP-LOW`): the procedure, category, phase and the
+  requirements derived from it. A number is held only for a quantity a check
+  reads (temperature, altitude, supply transients); a tailored level is a
+  `levelRef` to its document, an `xref` when it is restricted. A condition
+  tailored out has `notApplicable` with its reason.
+- Qualification items (`QI-`), one row of the matrix each: the condition and
+  requirements, the method, the configuration it ran on (product revision,
+  each board's revision and release manifest sha256, firmware versions), the
+  evidence pinned by revision, and the state `not-started`, `claimed` (what
+  an agent writes), `passed` or `failed` (only with a person's `acceptedBy`)
+  or `tailored-out` (with a reason). `suspect` is never written: the engine
+  derives it when the configuration an item names is no longer the current
+  one.
+
+A part takes `tempRangeC` (its operating range and where it was read; it
+moves onto the datasheet operating values of ADR-EMG-337), `qualification`
+(grade, standard, screening, approval, source channel, finish) and a
+structured `export`; a hardware interface that leaves the product takes
+`external: true`, and an EMC or power condition names it in `ports`.
+
+#### Certification basis and profiles
+
+<!-- BEGIN GENERATED: data-model qualification/basis -->
+```mermaid
+flowchart LR
+  qualification_qualification_bases["<b>Certification basis</b><br/>bases[] · CB-… (required)"]
+  qualification_qualification_profiles["<b>Environment profile</b><br/>profiles[] · ENV-…<br/>(required)"]
+  doc_qualification["<b>Qualification document</b><br/>qualification"]
+  architecture_architecture_hardwareItems["<b>Hardware item</b><br/>hardwareItems[] · HW-…<br/><i>Architecture</i>"]
+  governance_obligations["<b>Obligation</b><br/>obligations[] · OBL-…<br/>(required)<br/><i>Enterprise architecture</i>"]
+  decisions_decisions["<b>Decision</b><br/>decisions[] · ADR-…, DEC-…<br/><i>Decisions and governance</i>"]
+  process_process_standards["<b>Standard</b><br/>standards[] · STD-…<br/>(required)<br/><i>Process and method</i>"]
+  electronics_electronics_boards["<b>Board</b><br/>boards[] · BRD-… (required)<br/><i>Electronics</i>"]
+  architecture_architecture_hardwareInterfaces["<b>Hardware interface</b><br/>hardwareInterfaces[] ·<br/>HWIF-…<br/><i>Architecture</i>"]
+  requirements_requirements["<b>Requirement</b><br/>requirements[] · REQ-…<br/><i>Needs and requirements</i>"]
+  doc_qualification --o|"qualification.bases[]"| qualification_qualification_bases
+  doc_qualification --o|"qualification.profiles[]"| qualification_qualification_profiles
+  qualification_qualification_bases -->|"product"| architecture_architecture_hardwareItems
+  qualification_qualification_bases -->|"obligation"| governance_obligations
+  qualification_qualification_bases -->|"derating,<br/>partsPolicy.decision"| decisions_decisions
+  qualification_qualification_bases -->|"standards.standard"| process_process_standards
+  qualification_qualification_bases -->|"standards.profile"| qualification_qualification_profiles
+  qualification_qualification_profiles -->|"basis"| qualification_qualification_bases
+  qualification_qualification_profiles -->|"appliesTo"| architecture_architecture_hardwareItems
+  qualification_qualification_profiles -->|"appliesTo"| electronics_electronics_boards
+  qualification_qualification_profiles -->|"appliesTo, conditions.ports"| architecture_architecture_hardwareInterfaces
+  qualification_qualification_profiles -->|"conditions.requirements"| requirements_requirements
+  qualification_qualification_profiles -->|"conditions.decision"| decisions_decisions
+  classDef other fill:#eeeeee,stroke:#888888,color:#222222
+  class doc_qualification,architecture_architecture_hardwareItems,governance_obligations,decisions_decisions,process_process_standards,electronics_electronics_boards,architecture_architecture_hardwareInterfaces,requirements_requirements other
+```
+<!-- END GENERATED: data-model qualification/basis -->
+
+#### Qualification matrix
+
+<!-- BEGIN GENERATED: data-model qualification/matrix -->
+```mermaid
+flowchart LR
+  qualification_qualification_deltas["<b>Qualification delta</b><br/>deltas[] · DELTA-…<br/>(required)"]
+  qualification_qualification_items["<b>Qualification item</b><br/>items[] · QI-… (required)"]
+  qualification_qualification_items_runs["<b>Qualification run</b><br/>runs[]"]
+  qualification_qualification_profiles["<b>Environment profile</b><br/>profiles[] · ENV-…<br/>(required)"]
+  requirements_requirements["<b>Requirement</b><br/>requirements[] · REQ-…<br/><i>Needs and requirements</i>"]
+  electronics_electronics_boards["<b>Board</b><br/>boards[] · BRD-… (required)<br/><i>Electronics</i>"]
+  architecture_architecture_hardwareInterfaces["<b>Hardware interface</b><br/>hardwareInterfaces[] ·<br/>HWIF-…<br/><i>Architecture</i>"]
+  architecture_architecture_hardwareItems["<b>Hardware item</b><br/>hardwareItems[] · HW-…<br/><i>Architecture</i>"]
+  qualification_qualification_items --o|"runs[]"| qualification_qualification_items_runs
+  qualification_qualification_items -->|"condition"| qualification_qualification_profiles
+  qualification_qualification_items -->|"requirements"| requirements_requirements
+  qualification_qualification_items -->|"board"| electronics_electronics_boards
+  qualification_qualification_items -->|"port"| architecture_architecture_hardwareInterfaces
+  qualification_qualification_items -->|"similarTo"| qualification_qualification_items
+  qualification_qualification_items_runs -->|"configuration.item"| architecture_architecture_hardwareItems
+  qualification_qualification_deltas -->|"dispositions.item"| qualification_qualification_items
+  classDef other fill:#eeeeee,stroke:#888888,color:#222222
+  class qualification_qualification_profiles,requirements_requirements,electronics_electronics_boards,architecture_architecture_hardwareInterfaces,architecture_architecture_hardwareItems other
+```
+<!-- END GENERATED: data-model qualification/matrix -->
+
+The checks report (each at warn in v0.22; a warning up to mvp and an error
+from product once promoted, unless noted):
+
+- a part whose temperature range does not cover the operating temperature
+  of a profile, with the derived envelope of the parts ("0 to 85 °C, limited
+  by PART-LDO (low) and PART-MCU (high)": `part_temperature_outside_environment`);
+- a claimed, passed or failed item whose configuration differs from the
+  current one (`item_suspect`), with what changed;
+- a requirement verified by test or analysis with no item passed on the
+  current configuration (`requirement_unqualified`);
+- a condition neither covered by an item nor tailored out
+  (`condition_uncovered`);
+- a part not approved or bought from a broker the policy does not allow
+  (`part_not_approved`, `part_source_unauthorised`);
+- a record or piece of evidence held above the model's information class
+  (the `Information class:` line of DEC-INFO-CLASS, ordered by
+  `qualification.ladders.infoClass`) instead of as an `xref`
+  (`evidence_class_exceeds_model`, an error at every tier);
+- a part's export class above the product's (`ladders.exportClass`) and, at
+  tier product, an export class still pending (`export_class_exceeds_product`,
+  `export_pending`, a warning: trade compliance determines it).
+
+A reference that names nothing (`qualification.reference_unknown`) and a
+passed or failed item without the acceptance of a person
+(`qualification.result_unaccepted`, `acceptance.actor_not_person`) are errors
+at every tier. `engmodel.BuildQualificationMatrix` gives the rows with their state
+on the current configuration and the derived envelopes, for the matrix and
+coverage views. `examples/qualification` holds a small qualified unit and a
+shared module of standard catalogs (MIL-STD-810H, MIL-STD-461G,
+MIL-STD-1275E, IEC 60068-2) with clause IDs only.
 
 ## A larger ecosystem
 

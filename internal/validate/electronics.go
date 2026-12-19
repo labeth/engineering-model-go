@@ -455,13 +455,14 @@ func (c *electronicsChecker) checkParts() {
 	}
 }
 
-// missingPartFields are the identity fields a part leaves out; once a board
-// has a layout, a part needs its footprint and value too.
-// TRLC-LINKS: REQ-EMG-318, REQ-EMG-326
+// missingPartFields are the identity fields a part leaves out (a
+// structured export determination gives the export class, ADR-EMG-338);
+// once a board has a layout, a part needs its footprint and value too.
+// TRLC-LINKS: REQ-EMG-318, REQ-EMG-326, REQ-EMG-391
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func missingPartFields(p model.Part, layout bool) []string {
 	var missing []string
-	fields := []struct{ name, value string }{{"mpn", p.MPN}, {"manufacturer", p.Manufacturer}, {"lifecycle", p.Lifecycle}, {"exportClass", p.ExportClass}}
+	fields := []struct{ name, value string }{{"mpn", p.MPN}, {"manufacturer", p.Manufacturer}, {"lifecycle", p.Lifecycle}, {"exportClass", partExportClass(p)}}
 	if layout {
 		fields = append(fields, struct{ name, value string }{"footprint", p.Footprint}, struct{ name, value string }{"value", p.Value})
 	}

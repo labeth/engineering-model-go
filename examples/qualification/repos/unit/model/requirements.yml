@@ -1,0 +1,42 @@
+schemaVersion: 3
+lintRun:
+  id: logger-unit-lint
+  mode: strict
+  commaAsAnd: true
+  catalogRef: ./catalog.yml
+requirements:
+- id: REQ-LGU-001
+  text: The temperature logger unit shall operate in ambient air from -46 degC to 49 degC.
+  verificationMethods: [test]
+  verificationCriteria: The unit meets its functional check at -46 degC and at 49 degC by MIL-STD-810H methods 502.7 and 501.7, procedure II.
+  appliesTo: [HW-LOGGER-UNIT]
+- id: REQ-LGU-002
+  text: The temperature logger unit shall survive storage in ambient air from -51 degC to 71 degC.
+  verificationMethods: [test]
+  verificationCriteria: The unit meets its functional check after storage at -51 degC and at 71 degC.
+  appliesTo: [HW-LOGGER-UNIT]
+- id: REQ-LGU-003
+  text: The temperature logger unit shall operate under the vibration of the tailored specification.
+  verificationMethods: [test]
+  verificationCriteria: The unit meets its functional check during vibration by MIL-STD-810H method 514.8 at the levels of the tailored specification.
+  appliesTo: [HW-LOGGER-UNIT]
+- id: REQ-LGU-004
+  text: The temperature logger unit shall limit the conducted emissions on its 28 V supply input.
+  verificationMethods: [test]
+  verificationCriteria: The emissions stay below the MIL-STD-461G CE102 limit of the platform.
+  appliesTo: [HW-LOGGER-UNIT]
+- id: REQ-LGU-005
+  text: The temperature logger unit shall operate in the radiated electric field of the tailored specification.
+  verificationMethods: [test]
+  verificationCriteria: The unit meets its functional check during MIL-STD-461G RS103 at the tailored field strengths.
+  appliesTo: [HW-LOGGER-UNIT]
+- id: REQ-LGU-006
+  text: The temperature logger unit shall withstand the voltage surges of its 28 V supply input.
+  verificationMethods: [analysis, test]
+  verificationCriteria: The input protection holds the surges of MIL-STD-1275E without damage.
+  appliesTo: [HW-LOGGER-UNIT]
+- id: REQ-LGU-007
+  text: The temperature logger unit shall operate in the humidity of the tailored specification.
+  verificationMethods: [test]
+  verificationCriteria: The unit meets its functional check after MIL-STD-810H method 507.6.
+  appliesTo: [HW-LOGGER-UNIT]

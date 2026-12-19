@@ -1,0 +1,19 @@
+{
+  "requirement": "REQ-EMG-398",
+  "checks": [
+    {
+      "file": "internal/validate/qualification_class.go",
+      "find": "\treturn product > 0 && rank(x.ladder, class) > product\n",
+      "replace": "\treturn product > 0 && rank(x.ladder, class) >= product\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "^Test(TheQualification|Qualification|PartTemperature|TheHotEnd|AnItemIs|ARewritten|AnAccepted|ARequirementWith|ACondition|APartNotApproved|APartFrom|EvidenceAbove|EvidenceClassNeeds|APartExport|AProductExport|AResultNeeds|TheMatrixProposals|AnItemTakes|ReleaseManifestDigest|ThePartBoard)"],
+      "expected": { "verdict": "RED", "assertion": "TestTheQualificationExampleReportsEachCheck" }
+    },
+    {
+      "file": "internal/validate/qualification_class.go",
+      "find": "\tatProduct := ok && tier >= model.TierRank(model.TierProduct)\n",
+      "replace": "\tatProduct := ok && tier > model.TierRank(model.TierProduct)\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "^Test(TheQualification|Qualification|PartTemperature|TheHotEnd|AnItemIs|ARewritten|AnAccepted|ARequirementWith|ACondition|APartNotApproved|APartFrom|EvidenceAbove|EvidenceClassNeeds|APartExport|AProductExport|AResultNeeds|TheMatrixProposals|AnItemTakes|ReleaseManifestDigest|ThePartBoard)"],
+      "expected": { "verdict": "RED", "assertion": "TestAPartExportClassAgainstTheProduct" }
+    }
+  ]
+}

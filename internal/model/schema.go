@@ -166,6 +166,7 @@ var cueSchemaNames = map[reflect.Type]string{
 	reflect.TypeOf((*WorkspaceDocument)(nil)):         "WorkspaceDocument",
 	reflect.TypeOf((*AviationDocument)(nil)):          "AviationDocument",
 	reflect.TypeOf((*ElectronicsDocument)(nil)):       "ElectronicsDocument",
+	reflect.TypeOf((*QualificationDocument)(nil)):     "QualificationDocument",
 	reflect.TypeOf((*ReqLinksDocument)(nil)):          "ReqLinksDocument",
 	reflect.TypeOf((*ProcessDocument)(nil)):           "ProcessDocument",
 	reflect.TypeOf((*MethodDocument)(nil)):            "MethodDocument",

@@ -1,0 +1,14 @@
+schemaVersion: 3
+catalog:
+  systems:
+  - id: SYS-LOGGER-UNIT
+    name: temperature logger unit
+    definition: The fictitious line replaceable unit that samples and logs a temperature in a ground vehicle.
+  functionalGroups:
+  - id: FG-LOGGER
+    name: logging
+    definition: The functions of the logger unit.
+  functionalUnits:
+  - id: FU-LOGGER-FW
+    name: logger firmware
+    definition: The firmware image of the main board.

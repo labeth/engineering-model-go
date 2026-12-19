@@ -411,6 +411,7 @@ func (v *bundleValidator) appendPackageDiagnostics(asOf time.Time) {
 	v.diags = append(v.diags, ProcessDiagnostics(b)...)
 	v.diags = append(v.diags, StrategyDiagnostics(b)...)
 	v.diags = append(v.diags, ElectronicsDiagnostics(b)...)
+	v.diags = append(v.diags, QualificationDiagnostics(b)...)
 	v.diags = append(v.diags, EnterpriseDiagnostics(b)...)
 	v.diags = append(v.diags, SupersedeDiagnostics(b)...)
 	v.diags = append(v.diags, AccountabilityDiagnostics(b)...)

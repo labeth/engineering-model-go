@@ -4815,6 +4815,557 @@
   "decisions": "effb1c6805d685e9ae7e1d614e1c2009f1d10ba2b353e2dbb11463e5f92985c5",
   "matrix": "c540cd1678d4f9df9f6302a5d1ec27854a098e9416d399c9a242171d8301349b"
  },
+ "examples/qualification/repos/standards/engmod.yml": {
+  "tier": "prototype",
+  "bundles": [
+   "foundation"
+  ],
+  "validate": null,
+  "generate": [
+   {
+    "code": "verification.no_artifacts_found",
+    "severity": "warning",
+    "message": "no verification artifacts found under inferred tests/ or test-results/ directories",
+    "path": "\u003croot\u003e/examples/qualification/repos/standards"
+   }
+  ],
+  "trace": [
+   {
+    "code": "verification.no_artifacts_found",
+    "severity": "warning",
+    "message": "no verification artifacts found under inferred tests/ or test-results/ directories",
+    "path": "\u003croot\u003e/examples/qualification/repos/standards"
+   }
+  ],
+  "document": "467ff5c31e365aee4f3280952ac1d59912ef74eee92f4e6b1fdd240851e78215",
+  "decisions": "8cb73b731c8bd1f0a64ca3eb4f9aaedb73fc4a9b050e77689f8faef45beb929d",
+  "matrix": "53d9b92c838ceae686f3ab5103fb89616417adb31772b9a6b85666ec5ec416fe"
+ },
+ "examples/qualification/repos/unit/engmod.yml": {
+  "tier": "prototype",
+  "bundles": [
+   "foundation"
+  ],
+  "validate": [
+   {
+    "code": "qualification.part_not_approved",
+    "severity": "warning",
+    "message": "part PART-LDO is nonstandard without the decision that approves it (CB-LGU)",
+    "path": "electronics.parts[0].qualification.approval",
+    "requiredFrom": "product",
+    "remedy": "record the part's approval against the approved parts list (qualification.approval {status, list}), the decision that approves a nonstandard part, or choose an approved part",
+    "maturity": "warn",
+    "location": "electronics.parts[PART-LDO].qualification.approval"
+   },
+   {
+    "code": "qualification.part_temperature_outside_environment",
+    "severity": "warning",
+    "message": "part PART-LDO is rated 0 to 125 °C (tj, LDO-EX-33 datasheet rev C, page 2, recommended operating conditions) and does not cover the low end -46 °C (ENV-LGU-CLIMATIC/TEMP-OP-LOW) that CB-LGU asks for; the derived envelope of HW-LOGGER-UNIT is 0 to 85 °C, limited by PART-LDO (low) and PART-RADIO (high)",
+    "path": "electronics.parts[0].tempRangeC",
+    "requiredFrom": "product",
+    "remedy": "choose a part whose operating range covers the profile (an industrial, automotive or military grade), record the analysis or uprating that justifies it, or tailor the condition out with a reason if the environment does not apply",
+    "maturity": "warn",
+    "location": "electronics.parts[PART-LDO].tempRangeC"
+   },
+   {
+    "code": "qualification.part_source_unauthorised",
+    "severity": "warning",
+    "message": "part PART-SENSOR comes from a broker, which the parts policy does not allow (CB-LGU)",
+    "path": "electronics.parts[2].qualification.channel",
+    "requiredFrom": "product",
+    "remedy": "buy the part from its manufacturer or an authorised or franchised distributor, or record the decision that approves the broker part with its counterfeit-avoidance evidence in a basis whose parts policy allows brokers",
+    "maturity": "warn",
+    "location": "electronics.parts[PART-SENSOR].qualification.channel"
+   },
+   {
+    "code": "qualification.export_class_exceeds_product",
+    "severity": "warning",
+    "message": "part PART-RADIO has the export class dual-use, above the class uncontrolled of product HW-LOGGER-UNIT (CB-LGU); a part with a higher control can raise the product's: ask trade compliance",
+    "path": "electronics.parts[3]",
+    "requiredFrom": "product",
+    "remedy": "ask trade compliance to determine the product's class with the part, or choose a part with a lower control; the engine never determines a class",
+    "maturity": "warn",
+    "location": "electronics.parts[PART-RADIO]"
+   },
+   {
+    "code": "ownership.owner_missing",
+    "severity": "warning",
+    "message": "OBL-CONTRACT-LGU has no owner; its kind needs one accountable owner",
+    "path": "governance.obligations[0]",
+    "requiredFrom": "mvp",
+    "remedy": "name the one accountable owner (owner: a ROLE-, ORG-, TEAM-, ACT- or STK- record, local or alias::ID); a business capability below level 2 inherits the owner of its parent, so name the owner there; rule ownership.owner_missing is enforced for new findings since v0.21; a finding that existed before can be deferred by a defers entry {code: ownership.owner_missing, path: governance.obligations[OBL-CONTRACT-LGU]} of an open POA\u0026M item with milestone tier:\u003cproject tier\u003e and a dueDate, which grows the deferred set and needs a health.policyDecision",
+    "maturity": "enforce-new",
+    "location": "governance.obligations[OBL-CONTRACT-LGU]"
+   },
+   {
+    "code": "qualification.item_suspect",
+    "severity": "warning",
+    "message": "qualification item QI-TEMP-OP-HIGH was qualified on a configuration that is no longer the current one (product revision A, now B; FU-LOGGER-FW firmware v0.4.0, now v0.5.0; BRD-MAIN revision A, now B; BRD-MAIN release manifest sha256:111111111111, now sha256:a20085d7196e); it is suspect until it runs on the current configuration or a person disposes of it in an accepted delta",
+    "path": "qualification.items[0]",
+    "requiredFrom": "product",
+    "remedy": "run the item again on the current configuration and record the new configuration and result, or, when a person shows the change does not affect it, have that person record the item on the current configuration with their acceptance",
+    "maturity": "warn",
+    "location": "qualification.items[QI-TEMP-OP-HIGH]"
+   },
+   {
+    "code": "qualification.evidence_class_exceeds_model",
+    "severity": "warning",
+    "message": "evidence of QI-CE102 has the information class CC, above the class CR of the model (DEC-INFO-CLASS); hold it as an xref {env, id} to the environment that holds it, never its content",
+    "path": "qualification.items[4].runs[0].evidence[0]",
+    "remedy": "replace the content with an xref {env, id} to the environment that holds it at its class (existence only), or ask the classification function to confirm a lower class",
+    "maturity": "warn",
+    "location": "qualification.items[QI-CE102].runs[0].evidence[0]"
+   },
+   {
+    "code": "qualification.condition_uncovered",
+    "severity": "warning",
+    "message": "condition ENV-LGU-CLIMATIC/HUMIDITY is neither covered by a qualification item nor tailored out",
+    "path": "qualification.profiles[0].conditions[4]",
+    "requiredFrom": "product",
+    "remedy": "add a qualification item whose condition names it, or tailor the condition out: notApplicable {reason, decision}",
+    "maturity": "warn",
+    "location": "qualification.profiles[ENV-LGU-CLIMATIC].conditions[HUMIDITY]"
+   },
+   {
+    "code": "lifecycle.requirement_unverified",
+    "severity": "warning",
+    "message": "requirement \"REQ-LGU-001\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
+    "path": "requirements[0].status",
+    "deferred": true,
+    "requiredFrom": "operational"
+   },
+   {
+    "code": "lifecycle.requirement_unverified",
+    "severity": "warning",
+    "message": "requirement \"REQ-LGU-002\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
+    "path": "requirements[1].status",
+    "deferred": true,
+    "requiredFrom": "operational"
+   },
+   {
+    "code": "lifecycle.requirement_unverified",
+    "severity": "warning",
+    "message": "requirement \"REQ-LGU-003\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
+    "path": "requirements[2].status",
+    "deferred": true,
+    "requiredFrom": "operational"
+   },
+   {
+    "code": "lifecycle.requirement_unverified",
+    "severity": "warning",
+    "message": "requirement \"REQ-LGU-004\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
+    "path": "requirements[3].status",
+    "deferred": true,
+    "requiredFrom": "operational"
+   },
+   {
+    "code": "lifecycle.requirement_unverified",
+    "severity": "warning",
+    "message": "requirement \"REQ-LGU-005\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
+    "path": "requirements[4].status",
+    "deferred": true,
+    "requiredFrom": "operational"
+   },
+   {
+    "code": "qualification.requirement_unqualified",
+    "severity": "warning",
+    "message": "requirement REQ-LGU-006 (analysis, test) has no qualification item that passes on the current configuration: its items are QI-SURGE claimed",
+    "path": "requirements[5]",
+    "requiredFrom": "product",
+    "remedy": "add a qualification item that names the requirement and record its result on the current configuration, or tailor its condition out with a reason",
+    "maturity": "warn",
+    "location": "requirements[REQ-LGU-006]"
+   },
+   {
+    "code": "lifecycle.requirement_unverified",
+    "severity": "warning",
+    "message": "requirement \"REQ-LGU-006\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
+    "path": "requirements[5].status",
+    "deferred": true,
+    "requiredFrom": "operational"
+   },
+   {
+    "code": "qualification.requirement_unqualified",
+    "severity": "warning",
+    "message": "requirement REQ-LGU-007 (test) has no qualification item that passes on the current configuration: no qualification item names it",
+    "path": "requirements[6]",
+    "requiredFrom": "product",
+    "remedy": "add a qualification item that names the requirement and record its result on the current configuration, or tailor its condition out with a reason",
+    "maturity": "warn",
+    "location": "requirements[REQ-LGU-007]"
+   },
+   {
+    "code": "lifecycle.requirement_unverified",
+    "severity": "warning",
+    "message": "requirement \"REQ-LGU-007\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
+    "path": "requirements[6].status",
+    "deferred": true,
+    "requiredFrom": "operational"
+   }
+  ],
+  "generate": [
+   {
+    "code": "verification.no_artifacts_found",
+    "severity": "warning",
+    "message": "no verification artifacts found under inferred tests/ or test-results/ directories",
+    "path": "\u003croot\u003e/examples/qualification/repos/unit"
+   },
+   {
+    "code": "composition.lock_check_skipped",
+    "severity": "warning",
+    "message": "workspace replacements active; the committed engmod.lock.yml is checked only with ENGMOD_WORK=off",
+    "path": "\u003croot\u003e/examples/qualification/repos/unit/engmod.lock.yml"
+   },
+   {
+    "code": "electronics.simulator_missing",
+    "severity": "warning",
+    "message": "board BRD-MAIN has no simulator: declare a firmware emulator or a host board model in electronics.simulators",
+    "path": "electronics.boards[0]",
+    "deferred": true,
+    "requiredFrom": "product",
+    "remedy": "declare a simulator of the board in electronics.simulators: a firmware emulator (an external tool such as Renode with its platform file, or emulator code of the project) or a host board model"
+   },
+   {
+    "code": "electronics.netlist_missing",
+    "severity": "warning",
+    "message": "board \"BRD-MAIN\" names no netlist, so the port, interface net, rail, supply voltage and I2C bus checks do not run",
+    "path": "electronics.boards[0].netlist",
+    "remedy": "export the netlist (kicad-cli sch export netlist --format kicadxml -o \u003cboard\u003e.net.xml \u003croot\u003e.kicad_sch) and name it in the board's netlist"
+   },
+   {
+    "code": "electronics.simulator_missing",
+    "severity": "warning",
+    "message": "board BRD-SENSOR has no simulator: declare a firmware emulator or a host board model in electronics.simulators",
+    "path": "electronics.boards[1]",
+    "deferred": true,
+    "requiredFrom": "product",
+    "remedy": "declare a simulator of the board in electronics.simulators: a firmware emulator (an external tool such as Renode with its platform file, or emulator code of the project) or a host board model"
+   },
+   {
+    "code": "electronics.netlist_missing",
+    "severity": "warning",
+    "message": "board \"BRD-SENSOR\" names no netlist, so the port, interface net, rail, supply voltage and I2C bus checks do not run",
+    "path": "electronics.boards[1].netlist",
+    "remedy": "export the netlist (kicad-cli sch export netlist --format kicadxml -o \u003cboard\u003e.net.xml \u003croot\u003e.kicad_sch) and name it in the board's netlist"
+   },
+   {
+    "code": "qualification.part_not_approved",
+    "severity": "warning",
+    "message": "part PART-LDO is nonstandard without the decision that approves it (CB-LGU)",
+    "path": "electronics.parts[0].qualification.approval",
+    "requiredFrom": "product",
+    "remedy": "record the part's approval against the approved parts list (qualification.approval {status, list}), the decision that approves a nonstandard part, or choose an approved part",
+    "maturity": "warn",
+    "location": "electronics.parts[PART-LDO].qualification.approval"
+   },
+   {
+    "code": "qualification.part_temperature_outside_environment",
+    "severity": "warning",
+    "message": "part PART-LDO is rated 0 to 125 °C (tj, LDO-EX-33 datasheet rev C, page 2, recommended operating conditions) and does not cover the low end -46 °C (ENV-LGU-CLIMATIC/TEMP-OP-LOW) that CB-LGU asks for; the derived envelope of HW-LOGGER-UNIT is 0 to 85 °C, limited by PART-LDO (low) and PART-RADIO (high)",
+    "path": "electronics.parts[0].tempRangeC",
+    "requiredFrom": "product",
+    "remedy": "choose a part whose operating range covers the profile (an industrial, automotive or military grade), record the analysis or uprating that justifies it, or tailor the condition out with a reason if the environment does not apply",
+    "maturity": "warn",
+    "location": "electronics.parts[PART-LDO].tempRangeC"
+   },
+   {
+    "code": "qualification.part_source_unauthorised",
+    "severity": "warning",
+    "message": "part PART-SENSOR comes from a broker, which the parts policy does not allow (CB-LGU)",
+    "path": "electronics.parts[2].qualification.channel",
+    "requiredFrom": "product",
+    "remedy": "buy the part from its manufacturer or an authorised or franchised distributor, or record the decision that approves the broker part with its counterfeit-avoidance evidence in a basis whose parts policy allows brokers",
+    "maturity": "warn",
+    "location": "electronics.parts[PART-SENSOR].qualification.channel"
+   },
+   {
+    "code": "qualification.export_class_exceeds_product",
+    "severity": "warning",
+    "message": "part PART-RADIO has the export class dual-use, above the class uncontrolled of product HW-LOGGER-UNIT (CB-LGU); a part with a higher control can raise the product's: ask trade compliance",
+    "path": "electronics.parts[3]",
+    "requiredFrom": "product",
+    "remedy": "ask trade compliance to determine the product's class with the part, or choose a part with a lower control; the engine never determines a class",
+    "maturity": "warn",
+    "location": "electronics.parts[PART-RADIO]"
+   },
+   {
+    "code": "ownership.owner_missing",
+    "severity": "warning",
+    "message": "OBL-CONTRACT-LGU has no owner; its kind needs one accountable owner",
+    "path": "governance.obligations[0]",
+    "requiredFrom": "mvp",
+    "remedy": "name the one accountable owner (owner: a ROLE-, ORG-, TEAM-, ACT- or STK- record, local or alias::ID); a business capability below level 2 inherits the owner of its parent, so name the owner there; rule ownership.owner_missing is enforced for new findings since v0.21; a finding that existed before can be deferred by a defers entry {code: ownership.owner_missing, path: governance.obligations[OBL-CONTRACT-LGU]} of an open POA\u0026M item with milestone tier:\u003cproject tier\u003e and a dueDate, which grows the deferred set and needs a health.policyDecision",
+    "maturity": "enforce-new",
+    "location": "governance.obligations[OBL-CONTRACT-LGU]"
+   },
+   {
+    "code": "qualification.item_suspect",
+    "severity": "warning",
+    "message": "qualification item QI-TEMP-OP-HIGH was qualified on a configuration that is no longer the current one (product revision A, now B; FU-LOGGER-FW firmware v0.4.0, now v0.5.0; BRD-MAIN revision A, now B; BRD-MAIN release manifest sha256:111111111111, now sha256:a20085d7196e); it is suspect until it runs on the current configuration or a person disposes of it in an accepted delta",
+    "path": "qualification.items[0]",
+    "requiredFrom": "product",
+    "remedy": "run the item again on the current configuration and record the new configuration and result, or, when a person shows the change does not affect it, have that person record the item on the current configuration with their acceptance",
+    "maturity": "warn",
+    "location": "qualification.items[QI-TEMP-OP-HIGH]"
+   },
+   {
+    "code": "qualification.evidence_class_exceeds_model",
+    "severity": "warning",
+    "message": "evidence of QI-CE102 has the information class CC, above the class CR of the model (DEC-INFO-CLASS); hold it as an xref {env, id} to the environment that holds it, never its content",
+    "path": "qualification.items[4].runs[0].evidence[0]",
+    "remedy": "replace the content with an xref {env, id} to the environment that holds it at its class (existence only), or ask the classification function to confirm a lower class",
+    "maturity": "warn",
+    "location": "qualification.items[QI-CE102].runs[0].evidence[0]"
+   },
+   {
+    "code": "qualification.condition_uncovered",
+    "severity": "warning",
+    "message": "condition ENV-LGU-CLIMATIC/HUMIDITY is neither covered by a qualification item nor tailored out",
+    "path": "qualification.profiles[0].conditions[4]",
+    "requiredFrom": "product",
+    "remedy": "add a qualification item whose condition names it, or tailor the condition out: notApplicable {reason, decision}",
+    "maturity": "warn",
+    "location": "qualification.profiles[ENV-LGU-CLIMATIC].conditions[HUMIDITY]"
+   },
+   {
+    "code": "lifecycle.requirement_unverified",
+    "severity": "warning",
+    "message": "requirement \"REQ-LGU-001\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
+    "path": "requirements[0].status",
+    "deferred": true,
+    "requiredFrom": "operational"
+   },
+   {
+    "code": "lifecycle.requirement_unverified",
+    "severity": "warning",
+    "message": "requirement \"REQ-LGU-002\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
+    "path": "requirements[1].status",
+    "deferred": true,
+    "requiredFrom": "operational"
+   },
+   {
+    "code": "lifecycle.requirement_unverified",
+    "severity": "warning",
+    "message": "requirement \"REQ-LGU-003\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
+    "path": "requirements[2].status",
+    "deferred": true,
+    "requiredFrom": "operational"
+   },
+   {
+    "code": "lifecycle.requirement_unverified",
+    "severity": "warning",
+    "message": "requirement \"REQ-LGU-004\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
+    "path": "requirements[3].status",
+    "deferred": true,
+    "requiredFrom": "operational"
+   },
+   {
+    "code": "lifecycle.requirement_unverified",
+    "severity": "warning",
+    "message": "requirement \"REQ-LGU-005\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
+    "path": "requirements[4].status",
+    "deferred": true,
+    "requiredFrom": "operational"
+   },
+   {
+    "code": "qualification.requirement_unqualified",
+    "severity": "warning",
+    "message": "requirement REQ-LGU-006 (analysis, test) has no qualification item that passes on the current configuration: its items are QI-SURGE claimed",
+    "path": "requirements[5]",
+    "requiredFrom": "product",
+    "remedy": "add a qualification item that names the requirement and record its result on the current configuration, or tailor its condition out with a reason",
+    "maturity": "warn",
+    "location": "requirements[REQ-LGU-006]"
+   },
+   {
+    "code": "lifecycle.requirement_unverified",
+    "severity": "warning",
+    "message": "requirement \"REQ-LGU-006\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
+    "path": "requirements[5].status",
+    "deferred": true,
+    "requiredFrom": "operational"
+   },
+   {
+    "code": "qualification.requirement_unqualified",
+    "severity": "warning",
+    "message": "requirement REQ-LGU-007 (test) has no qualification item that passes on the current configuration: no qualification item names it",
+    "path": "requirements[6]",
+    "requiredFrom": "product",
+    "remedy": "add a qualification item that names the requirement and record its result on the current configuration, or tailor its condition out with a reason",
+    "maturity": "warn",
+    "location": "requirements[REQ-LGU-007]"
+   },
+   {
+    "code": "lifecycle.requirement_unverified",
+    "severity": "warning",
+    "message": "requirement \"REQ-LGU-007\" has status \"unset\", not verified; record verified once its verification passed (engws status-suggest)",
+    "path": "requirements[6].status",
+    "deferred": true,
+    "requiredFrom": "operational"
+   },
+   {
+    "code": "requirement.orphan",
+    "severity": "warning",
+    "message": "requirement REQ-LGU-001 is traced by no code or verification",
+    "path": "requirements[REQ-LGU-001]",
+    "deferred": true,
+    "requiredFrom": "product"
+   },
+   {
+    "code": "requirement.orphan",
+    "severity": "warning",
+    "message": "requirement REQ-LGU-002 is traced by no code or verification",
+    "path": "requirements[REQ-LGU-002]",
+    "deferred": true,
+    "requiredFrom": "product"
+   },
+   {
+    "code": "requirement.orphan",
+    "severity": "warning",
+    "message": "requirement REQ-LGU-003 is traced by no code or verification",
+    "path": "requirements[REQ-LGU-003]",
+    "deferred": true,
+    "requiredFrom": "product"
+   },
+   {
+    "code": "requirement.orphan",
+    "severity": "warning",
+    "message": "requirement REQ-LGU-004 is traced by no code or verification",
+    "path": "requirements[REQ-LGU-004]",
+    "deferred": true,
+    "requiredFrom": "product"
+   },
+   {
+    "code": "requirement.orphan",
+    "severity": "warning",
+    "message": "requirement REQ-LGU-005 is traced by no code or verification",
+    "path": "requirements[REQ-LGU-005]",
+    "deferred": true,
+    "requiredFrom": "product"
+   },
+   {
+    "code": "requirement.orphan",
+    "severity": "warning",
+    "message": "requirement REQ-LGU-006 is traced by no code or verification",
+    "path": "requirements[REQ-LGU-006]",
+    "deferred": true,
+    "requiredFrom": "product"
+   },
+   {
+    "code": "requirement.orphan",
+    "severity": "warning",
+    "message": "requirement REQ-LGU-007 is traced by no code or verification",
+    "path": "requirements[REQ-LGU-007]",
+    "deferred": true,
+    "requiredFrom": "product"
+   }
+  ],
+  "trace": [
+   {
+    "code": "verification.no_artifacts_found",
+    "severity": "warning",
+    "message": "no verification artifacts found under inferred tests/ or test-results/ directories",
+    "path": "\u003croot\u003e/examples/qualification/repos/unit"
+   },
+   {
+    "code": "composition.lock_check_skipped",
+    "severity": "warning",
+    "message": "workspace replacements active; the committed engmod.lock.yml is checked only with ENGMOD_WORK=off",
+    "path": "\u003croot\u003e/examples/qualification/repos/unit/engmod.lock.yml"
+   },
+   {
+    "code": "electronics.simulator_missing",
+    "severity": "warning",
+    "message": "board BRD-MAIN has no simulator: declare a firmware emulator or a host board model in electronics.simulators",
+    "path": "electronics.boards[0]",
+    "deferred": true,
+    "requiredFrom": "product",
+    "remedy": "declare a simulator of the board in electronics.simulators: a firmware emulator (an external tool such as Renode with its platform file, or emulator code of the project) or a host board model"
+   },
+   {
+    "code": "electronics.netlist_missing",
+    "severity": "warning",
+    "message": "board \"BRD-MAIN\" names no netlist, so the port, interface net, rail, supply voltage and I2C bus checks do not run",
+    "path": "electronics.boards[0].netlist",
+    "remedy": "export the netlist (kicad-cli sch export netlist --format kicadxml -o \u003cboard\u003e.net.xml \u003croot\u003e.kicad_sch) and name it in the board's netlist"
+   },
+   {
+    "code": "electronics.simulator_missing",
+    "severity": "warning",
+    "message": "board BRD-SENSOR has no simulator: declare a firmware emulator or a host board model in electronics.simulators",
+    "path": "electronics.boards[1]",
+    "deferred": true,
+    "requiredFrom": "product",
+    "remedy": "declare a simulator of the board in electronics.simulators: a firmware emulator (an external tool such as Renode with its platform file, or emulator code of the project) or a host board model"
+   },
+   {
+    "code": "electronics.netlist_missing",
+    "severity": "warning",
+    "message": "board \"BRD-SENSOR\" names no netlist, so the port, interface net, rail, supply voltage and I2C bus checks do not run",
+    "path": "electronics.boards[1].netlist",
+    "remedy": "export the netlist (kicad-cli sch export netlist --format kicadxml -o \u003cboard\u003e.net.xml \u003croot\u003e.kicad_sch) and name it in the board's netlist"
+   },
+   {
+    "code": "requirement.orphan",
+    "severity": "warning",
+    "message": "requirement REQ-LGU-001 is traced by no code or verification",
+    "path": "requirements[REQ-LGU-001]",
+    "deferred": true,
+    "requiredFrom": "product"
+   },
+   {
+    "code": "requirement.orphan",
+    "severity": "warning",
+    "message": "requirement REQ-LGU-002 is traced by no code or verification",
+    "path": "requirements[REQ-LGU-002]",
+    "deferred": true,
+    "requiredFrom": "product"
+   },
+   {
+    "code": "requirement.orphan",
+    "severity": "warning",
+    "message": "requirement REQ-LGU-003 is traced by no code or verification",
+    "path": "requirements[REQ-LGU-003]",
+    "deferred": true,
+    "requiredFrom": "product"
+   },
+   {
+    "code": "requirement.orphan",
+    "severity": "warning",
+    "message": "requirement REQ-LGU-004 is traced by no code or verification",
+    "path": "requirements[REQ-LGU-004]",
+    "deferred": true,
+    "requiredFrom": "product"
+   },
+   {
+    "code": "requirement.orphan",
+    "severity": "warning",
+    "message": "requirement REQ-LGU-005 is traced by no code or verification",
+    "path": "requirements[REQ-LGU-005]",
+    "deferred": true,
+    "requiredFrom": "product"
+   },
+   {
+    "code": "requirement.orphan",
+    "severity": "warning",
+    "message": "requirement REQ-LGU-006 is traced by no code or verification",
+    "path": "requirements[REQ-LGU-006]",
+    "deferred": true,
+    "requiredFrom": "product"
+   },
+   {
+    "code": "requirement.orphan",
+    "severity": "warning",
+    "message": "requirement REQ-LGU-007 is traced by no code or verification",
+    "path": "requirements[REQ-LGU-007]",
+    "deferred": true,
+    "requiredFrom": "product"
+   }
+  ],
+  "document": "32afac78dcf9805283a450fc3d5d29c210289a4f0682faeb3090a5e27d06be4c",
+  "decisions": "b1372ff6f318592b3f5cdffb0fe764a9bf078ec8604940a2d4b0faea399113a0",
+  "matrix": "1bb01f6d4e38164fae6905b73e4badd25eec388e39e9b3f6c9cd8fd7bf2469a7"
+ },
  "examples/requirement-links/repos/child-a/engmod.yml": {
   "tier": "mvp",
   "bundles": [

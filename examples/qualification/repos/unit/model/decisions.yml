@@ -1,0 +1,49 @@
+schemaVersion: 3
+decisions:
+- id: DEC-TIER-PROTOTYPE
+  title: The logger unit example runs at the prototype tier with the foundation bundle
+  status: accepted
+  date: 2026-12-18
+  acceptedBy:
+    actor: "@example-owner"
+    date: "2026-12-18"
+    statement: Accepted by the owner of the example.
+    role: owner
+    independence: author
+  context: The qualification example states one tier so that the required lifecycle switches are met.
+  decision: |-
+    Tier: prototype
+    Bundles: foundation
+    The example declares lifecycle tier prototype.
+  consequences:
+  - The tier rules of prototype key the severity of the findings of the example.
+- id: DEC-INFO-CLASS
+  title: Information class of the example
+  status: accepted
+  date: 2026-12-18
+  acceptedBy:
+    actor: "@example-owner"
+    date: "2026-12-18"
+    statement: Accepted by the owner of the example.
+    role: owner
+    independence: author
+  context: The example holds only public default levels of the standards and fictitious records.
+  decision: |-
+    Information class: CR (the example's own ladder is CU, CR, CC, XC)
+    Export-control category: not set
+  consequences:
+  - Evidence above CR is held as an xref, existence only.
+- id: DEC-TAILOR-LGU
+  title: Tailoring of the climatic methods of the logger unit
+  status: accepted
+  date: 2026-12-18
+  acceptedBy:
+    actor: "@example-owner"
+    date: "2026-12-18"
+    statement: Accepted by the owner of the example.
+    role: owner
+    independence: author
+  context: The unit is installed inside the crew compartment.
+  decision: Salt fog is not applicable to the logger unit; the crew compartment is not exposed to salt spray.
+  consequences:
+  - The salt fog condition is tailored out with this decision.

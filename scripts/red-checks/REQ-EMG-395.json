@@ -1,0 +1,12 @@
+{
+  "requirement": "REQ-EMG-395",
+  "checks": [
+    {
+      "file": "internal/validate/qualification_rows.go",
+      "find": "\t\tcase cond.Applicable() && !covered[key]:\n",
+      "replace": "\t\tcase cond.Applicable() && covered[key]:\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "^Test(TheQualification|Qualification|PartTemperature|TheHotEnd|AnItemIs|ARewritten|AnAccepted|ARequirementWith|ACondition|APartNotApproved|APartFrom|EvidenceAbove|EvidenceClassNeeds|APartExport|AProductExport|AResultNeeds|TheMatrixProposals|AnItemTakes|ReleaseManifestDigest|ThePartBoard)"],
+      "expected": { "verdict": "RED", "assertion": "TestTheQualificationExampleReportsEachCheck" }
+    }
+  ]
+}

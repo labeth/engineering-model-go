@@ -1,0 +1,36 @@
+schemaVersion: 3
+architecture:
+  functionalGroups:
+  - id: FG-LOGGER
+    name: Logging
+    description: The functions of the logger unit.
+  functionalUnits:
+  - id: FU-LOGGER-FW
+    name: Logger firmware
+    group: FG-LOGGER
+    prose: Samples the temperature and logs it; its version is part of the qualified configuration.
+  hardwareItems:
+  - {id: HW-LOGGER-UNIT, name: Temperature logger unit, kind: lru, partNumber: LGU-100}
+  - {id: HW-MAIN-BOARD, name: Main board, kind: board, hosts: [FU-LOGGER-FW]}
+  - {id: HW-SENSOR-BOARD, name: Sensor board, kind: board}
+  hardwareInterfaces:
+  - id: HWIF-VEHICLE-28V
+    name: Vehicle 28 V DC supply input
+    busType: power
+    from: HW-LOGGER-UNIT
+    to: HW-MAIN-BOARD
+    direction: in
+    external: true
+  - id: HWIF-VEHICLE-CAN
+    name: Vehicle CAN bus
+    busType: can
+    from: HW-LOGGER-UNIT
+    to: HW-MAIN-BOARD
+    direction: bidirectional
+    external: true
+  - id: HWIF-SENSOR-LINK
+    name: Board-to-board sensor link
+    busType: i2c
+    from: HW-MAIN-BOARD
+    to: HW-SENSOR-BOARD
+    direction: bidirectional

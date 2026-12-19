@@ -77,6 +77,7 @@ var documentNames = map[string]string{
 	"#CapacityDocument":          "capacity",
 	"#TraceLinksDocument":        "traceLinks",
 	"#ElectronicsDocument":       "electronics",
+	"#QualificationDocument":     "qualification",
 	"#EnterpriseDocument":        "enterprise",
 	"#GovernanceDocument":        "governance",
 	"#ExtensionDocument":         "extensions",
@@ -156,7 +157,7 @@ func (w *shapeWalker) walkStruct(v cue.Value, at fieldSite) {
 		return
 	}
 	for it.Next() {
-		name := strings.TrimSuffix(it.Selector().String(), "?")
+		name := strings.TrimRight(it.Selector().String(), "?!")
 		if name == "schemaVersion" {
 			continue
 		}
@@ -237,7 +238,7 @@ func scalarFields(v cue.Value) (fields, lists []string) {
 		if _, _, record := recordElement(it.Value()); record {
 			continue
 		}
-		name := strings.TrimSuffix(it.Selector().String(), "?")
+		name := strings.TrimRight(it.Selector().String(), "?!")
 		fields = append(fields, name)
 		if it.Value().IncompleteKind() == cue.ListKind {
 			lists = append(lists, name)
@@ -257,7 +258,7 @@ func enumFields(v cue.Value) map[string][]string {
 	out := map[string][]string{}
 	for it.Next() {
 		if values := stringEnum(it.Value()); len(values) > 0 {
-			out[strings.TrimSuffix(it.Selector().String(), "?")] = values
+			out[strings.TrimRight(it.Selector().String(), "?!")] = values
 		}
 	}
 	return out
@@ -290,7 +291,7 @@ func idPattern(v cue.Value) string {
 		return ""
 	}
 	for it.Next() {
-		if strings.TrimSuffix(it.Selector().String(), "?") == "id" {
+		if strings.TrimRight(it.Selector().String(), "?!") == "id" {
 			return regexOf(it.Value(), 4)
 		}
 	}
@@ -386,7 +387,7 @@ func fieldDocs(v cue.Value) map[string]string {
 	out := map[string]string{}
 	for it.Next() {
 		if doc := docText(it.Value()); doc != "" {
-			out[strings.TrimSuffix(it.Selector().String(), "?")] = doc
+			out[strings.TrimRight(it.Selector().String(), "?!")] = doc
 		}
 	}
 	return out

@@ -1,0 +1,14 @@
+[
+ {
+  "file": "api_qualification.go",
+  "find": "\treturn validate.QualificationDiagnostics(b)\n",
+  "replace": "\treturn nil\n",
+  "req": "REQ-EMG-390"
+ },
+ {
+  "file": "api_qualification.go",
+  "find": "\treturn validate.BuildQualificationMatrix(b)\n",
+  "replace": "\tm := validate.BuildQualificationMatrix(b)\n\tm.Rows = m.Rows[1:]\n\treturn m\n",
+  "req": "REQ-EMG-400"
+ }
+]

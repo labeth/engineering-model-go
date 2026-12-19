@@ -1,0 +1,33 @@
+{
+  "requirement": "REQ-EMG-390",
+  "checks": [
+    {
+      "file": "internal/validate/validate.go",
+      "find": "\tv.diags = append(v.diags, QualificationDiagnostics(b)...)\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "^Test(TheQualification|Qualification|PartTemperature|TheHotEnd|AnItemIs|ARewritten|AnAccepted|ARequirementWith|ACondition|APartNotApproved|APartFrom|EvidenceAbove|EvidenceClassNeeds|APartExport|AProductExport|AResultNeeds|TheMatrixProposals|AnItemTakes|ReleaseManifestDigest|ThePartBoard)"],
+      "expected": { "verdict": "RED", "assertion": "TestTheQualificationExampleReportsEachCheck" }
+    },
+    {
+      "file": "internal/model/load.go",
+      "find": "{\"qualification\", &b.Qualification}, ",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "^Test(TheQualification|Qualification|PartTemperature|TheHotEnd|AnItemIs|ARewritten|AnAccepted|ARequirementWith|ACondition|APartNotApproved|APartFrom|EvidenceAbove|EvidenceClassNeeds|APartExport|AProductExport|AResultNeeds|TheMatrixProposals|AnItemTakes|ReleaseManifestDigest|ThePartBoard)"],
+      "expected": { "verdict": "RED", "assertion": "TestTheQualificationExampleReportsEachCheck" }
+    },
+    {
+      "file": "api_qualification.go",
+      "find": "\treturn validate.QualificationDiagnostics(b)\n",
+      "replace": "\treturn nil\n",
+      "command": ["go", "test", "-count=1", "-p", "1", ".", "-run", "TestQualificationMatrixOfTheFacade"],
+      "expected": { "verdict": "RED", "assertion": "TestQualificationMatrixOfTheFacade" }
+    },
+    {
+      "file": "internal/validate/qualification_refs.go",
+      "find": "\tcase !hwif.External:\n",
+      "replace": "\tcase hwif.External:\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "^Test(TheQualification|Qualification|PartTemperature|TheHotEnd|AnItemIs|ARewritten|AnAccepted|ARequirementWith|ACondition|APartNotApproved|APartFrom|EvidenceAbove|EvidenceClassNeeds|APartExport|AProductExport|AResultNeeds|TheMatrixProposals|AnItemTakes|ReleaseManifestDigest|ThePartBoard)"],
+      "expected": { "verdict": "RED", "assertion": "TestTheQualificationExampleReportsEachCheck" }
+    }
+  ]
+}

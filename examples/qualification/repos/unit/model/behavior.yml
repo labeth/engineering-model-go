@@ -1,0 +1,6 @@
+schemaVersion: 3
+behavior:
+  relationships:
+  - {type: contains, from: FG-LOGGER, to: FU-LOGGER-FW}
+  - {type: contains, from: HW-LOGGER-UNIT, to: HW-MAIN-BOARD}
+  - {type: contains, from: HW-LOGGER-UNIT, to: HW-SENSOR-BOARD}

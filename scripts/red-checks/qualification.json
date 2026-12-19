@@ -1,0 +1,128 @@
+[
+ {
+  "file": "internal/validate/validate.go",
+  "find": "\tv.diags = append(v.diags, QualificationDiagnostics(b)...)\n",
+  "replace": "",
+  "req": "REQ-EMG-390"
+ },
+ {
+  "file": "internal/model/load.go",
+  "find": "{\"qualification\", &b.Qualification}, ",
+  "replace": "",
+  "req": "REQ-EMG-390"
+ },
+ {
+  "file": "internal/validate/qualification_refs.go",
+  "find": "\tcase !hwif.External:\n",
+  "replace": "\tcase hwif.External:\n",
+  "req": "REQ-EMG-390"
+ },
+ {
+  "file": "internal/model/qualification.go",
+  "find": "\tif own != \"\" {\n",
+  "replace": "\tif own == \"x\" {\n",
+  "req": "REQ-EMG-391"
+ },
+ {
+  "file": "internal/model/schema/electronics.cue",
+  "find": "\tinternalRiseC?: number & >=0\n",
+  "replace": "\tinternalRiseC?: number\n",
+  "req": "REQ-EMG-391"
+ },
+ {
+  "file": "internal/validate/qualification_matrix.go",
+  "find": "\tr.Family = orText(strings.TrimSpace(it.Family), clauseFamily(m.b, r.Clause))\n",
+  "replace": "\tr.Family = strings.TrimSpace(it.Family)\n",
+  "req": "REQ-EMG-391"
+ },
+ {
+  "file": "internal/validate/qualification_parts.go",
+  "find": "if env.RequiredMinC != nil && r.Min > *env.RequiredMinC {",
+  "replace": "if env.RequiredMinC != nil && r.Min > *env.RequiredMinC+100 {",
+  "req": "REQ-EMG-392"
+ },
+ {
+  "file": "internal/validate/qualification_parts.go",
+  "find": "\t\thot += *env.InternalRiseC\n",
+  "replace": "\t\thot += 0\n",
+  "req": "REQ-EMG-392"
+ },
+ {
+  "file": "internal/validate/qualification_matrix.go",
+  "find": "\tr.State, r.Changes = model.QualSuspect, r.Runs[k].Changes\n",
+  "replace": "\tr.State, r.Changes = model.QualPassed, r.Runs[k].Changes\n",
+  "req": "REQ-EMG-393"
+ },
+ {
+  "file": "internal/validate/qualification_config.go",
+  "find": "if now := m.digest(*board); pinned != \"\" && now != pinned {",
+  "replace": "if now := m.digest(*board); pinned != \"\" && now == \"\" {",
+  "req": "REQ-EMG-393"
+ },
+ {
+  "file": "internal/validate/qualification_config.go",
+  "find": "\t\tif !m.acceptedByPerson(d.AcceptedBy) || !carriesItem(d, item) {\n",
+  "replace": "\t\tif !carriesItem(d, item) {\n",
+  "req": "REQ-EMG-393"
+ },
+ {
+  "file": "internal/validate/qualification_rows.go",
+  "find": "\t\tif model.IsPass(r.State) || r.State == model.QualSuspect {\n",
+  "replace": "\t\tif model.IsPass(r.State) {\n",
+  "req": "REQ-EMG-394"
+ },
+ {
+  "file": "internal/validate/qualification_rows.go",
+  "find": "\t\tcase cond.Applicable() && !covered[key]:\n",
+  "replace": "\t\tcase cond.Applicable() && covered[key]:\n",
+  "req": "REQ-EMG-395"
+ },
+ {
+  "file": "internal/validate/qualification_parts.go",
+  "find": "\tif policy == nil || !policy.BrokerAllowed {\n",
+  "replace": "\tif policy == nil {\n",
+  "req": "REQ-EMG-396"
+ },
+ {
+  "file": "internal/validate/qualification_parts.go",
+  "find": "\tcase a.Status == \"nonstandard\" && strings.TrimSpace(a.Decision) == \"\":\n",
+  "replace": "\tcase a.Status == \"nonstandard\" && strings.TrimSpace(a.Decision) == \"x\":\n",
+  "req": "REQ-EMG-396"
+ },
+ {
+  "file": "internal/validate/qualification_class.go",
+  "find": "\tif x.class == nil || !x.stored {\n",
+  "replace": "\tif x.class == nil {\n",
+  "req": "REQ-EMG-397"
+ },
+ {
+  "file": "internal/validate/qualification_class.go",
+  "find": "\treturn product > 0 && rank(x.ladder, class) > product\n",
+  "replace": "\treturn product > 0 && rank(x.ladder, class) >= product\n",
+  "req": "REQ-EMG-398"
+ },
+ {
+  "file": "internal/validate/qualification_class.go",
+  "find": "\tatProduct := ok && tier >= model.TierRank(model.TierProduct)\n",
+  "replace": "\tatProduct := ok && tier > model.TierRank(model.TierProduct)\n",
+  "req": "REQ-EMG-398"
+ },
+ {
+  "file": "internal/validate/qualification.go",
+  "find": "\t\tc.checkRunResult(path, it.ID, run)\n",
+  "replace": "",
+  "req": "REQ-EMG-399"
+ },
+ {
+  "file": "internal/validate/qualification_config.go",
+  "find": "\treturn kinds[s.Change] && m.acceptedByPerson(s.AcceptedBy)\n",
+  "replace": "\treturn kinds[s.Change]\n",
+  "req": "REQ-EMG-400"
+ },
+ {
+  "file": "internal/validate/qualification_matrix.go",
+  "find": "\t\tout.Pinned = strings.TrimSpace(e.ExtRef.Version) != \"\" || e.SHA256 != \"\"\n",
+  "replace": "\t\tout.Pinned = false\n",
+  "req": "REQ-EMG-400"
+ }
+]
