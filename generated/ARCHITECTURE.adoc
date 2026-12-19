@@ -54159,7 +54159,7 @@ flowchart TB
   CODE_REQ_EMG_220_AUTHORING_RULES_GO["authoring_rules.go: 410"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_220_AUTHORING_RULES_GO
   REQC_REQ_EMG_220 -->|code trace| CODE_REQ_EMG_220_AUTHORING_RULES_GO
-  CODE_REQ_EMG_220_ROLLOUT_GO["rollout.go: 183, 192, 214, 247, 291"]:::code_element
+  CODE_REQ_EMG_220_ROLLOUT_GO["rollout.go: 144, 153, 175, 208, 252"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_220_ROLLOUT_GO
   REQC_REQ_EMG_220 -->|code trace| CODE_REQ_EMG_220_ROLLOUT_GO
   CODE_REQ_EMG_220_TIER_POLICY_GO["tier_policy.go: 532, 576, 601, 620"]:::code_element
@@ -54227,7 +54227,7 @@ flowchart TB
   CODE_REQ_EMG_221_LOCATION_GO["location.go: 42, 52, 71, 77, 96, 119, 138, 148, 161, 170, 181, 194, 213"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_221_LOCATION_GO
   REQC_REQ_EMG_221 -->|code trace| CODE_REQ_EMG_221_LOCATION_GO
-  CODE_REQ_EMG_221_ROLLOUT_GO["rollout.go: 214, 247, 265, 276, 291"]:::code_element
+  CODE_REQ_EMG_221_ROLLOUT_GO["rollout.go: 175, 208, 226, 237, 252"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_221_ROLLOUT_GO
   REQC_REQ_EMG_221 -->|code trace| CODE_REQ_EMG_221_ROLLOUT_GO
   CODE_REQ_EMG_221_TIER_POLICY_GO["tier_policy.go: 532, 576, 676"]:::code_element
@@ -55678,7 +55678,7 @@ flowchart TB
   REQC_REQ_EMG_249 -->|applies_to| FU_FU_VALIDATION_ENGINE
   RTC_FU_VALIDATION_ENGINE_RUNTIME["Validation Engine runtime (inferred)"]:::runtime_element
   FU_FU_VALIDATION_ENGINE -->|runtime evidence| RTC_FU_VALIDATION_ENGINE_RUNTIME
-  CODE_REQ_EMG_249_ROLLOUT_GO["rollout.go: 214, 235"]:::code_element
+  CODE_REQ_EMG_249_ROLLOUT_GO["rollout.go: 175, 196"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_249_ROLLOUT_GO
   REQC_REQ_EMG_249 -->|code trace| CODE_REQ_EMG_249_ROLLOUT_GO
   VERC_VER_INF_TEST_ROLLOUT_TEST_734E6D["VER-INF-TEST-ROLLOUT_TEST-734E6D (not-run)"]:::verification
@@ -61689,7 +61689,7 @@ flowchart TB
   REQC_REQ_EMG_345 -->|code trace| CODE_REQ_EMG_345_VALIDATE_STRATEGY_GO
   VERC_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939["VER-INF-TEST-ENTERPRISE_RULES_TEST-D5E939 (not-run)"]:::verification
   VERC_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939 -->|verifies| REQC_REQ_EMG_345
-  VERCODE_REQ_EMG_345_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939_ENTERPRISE_RULES_TEST_GO["enterprise_rules_test.go: 39, 113, 136, 215, 233, 265, 286, 363"]:::code_element
+  VERCODE_REQ_EMG_345_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939_ENTERPRISE_RULES_TEST_GO["enterprise_rules_test.go: 39, 113, 134, 167, 240, 258, 290, 313, 391"]:::code_element
   VERC_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939 --->|implemented_by| VERCODE_REQ_EMG_345_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939_ENTERPRISE_RULES_TEST_GO
   VERC_VER_INF_TEST_ENTERPRISE_TEST_8FB27C["VER-INF-TEST-ENTERPRISE_TEST-8FB27C (not-run)"]:::verification
   VERC_VER_INF_TEST_ENTERPRISE_TEST_8FB27C -->|verifies| REQC_REQ_EMG_345
@@ -61786,7 +61786,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report each enterprise or governance record that needs an owner without one of its own or of a parent.
 
 
-NOTE: ADR-EMG-295. ownership.owner_missing: a business capability of level 1 or 2, a value stream, an application, an obligation, a principle, a policy, a guardrail or a standard of origin organisation has no owner; a business capability below level 2 inherits the owner of its parent and is missing only when no parent up the chain has one (a parent of a dependency is judged in its own <<REF_IDX-ENGMODEL_TERM_MODEL,model>>). ownership.owner_unresolved: an owner written as text instead of an ID. Tier row WWEEE; a warning in v0.20 and at enforce-new since v0.21 (ADR-EMG-095).
+NOTE: ADR-EMG-295. ownership.owner_missing: a business capability of level 1 or 2, a value stream, an application, an obligation, a principle, a policy, a guardrail or a standard of origin organisation has no owner; a business capability below level 2 inherits the owner of its parent and is missing only when no parent up the chain has one (a parent of a dependency is judged in its own <<REF_IDX-ENGMODEL_TERM_MODEL,model>>). ownership.owner_unresolved: an owner written as text instead of an ID. Tier row WWEEE; a warning in v0.20, at enforce-new in v0.21 and enforced since v0.22 (ADR-EMG-095). Amended on 2026-12-19 by the v0.22.0 release (ADR-EMG-095): the notes and the verification criteria say the enforce stage of the promoted rules. Approved by the repository owner on 2026-12-19, verbatim "start form the bottom and release everythgin and use the new release as you go up and merge all pr and approve anything your recommedn", then "you have my pre approval for doing anythign you need in my name accepted to merge the prs and release the new versions", the owner's instruction to the supervising agent to release the engine and merge its pull requests, approving what the agent recommends; the agent recommends approving this amendment of the v0.22.0 release. Recorded by the supervising agent on the owner's instruction.
 
 
 
@@ -61812,7 +61812,7 @@ flowchart TB
   REQC_REQ_EMG_347 -->|code trace| CODE_REQ_EMG_347_ENTERPRISE_RULES_GO
   VERC_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939["VER-INF-TEST-ENTERPRISE_RULES_TEST-D5E939 (not-run)"]:::verification
   VERC_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939 -->|verifies| REQC_REQ_EMG_347
-  VERCODE_REQ_EMG_347_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939_ENTERPRISE_RULES_TEST_GO["enterprise_rules_test.go: 39, 113, 136, 215, 233, 265, 286, 363"]:::code_element
+  VERCODE_REQ_EMG_347_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939_ENTERPRISE_RULES_TEST_GO["enterprise_rules_test.go: 39, 113, 134, 167, 240, 258, 290, 313, 391"]:::code_element
   VERC_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939 --->|implemented_by| VERCODE_REQ_EMG_347_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939_ENTERPRISE_RULES_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -61842,7 +61842,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report each trace link to a business capability that <<REF_IDX-ENGMODEL_TERM_STATE,states>> no fit.
 
 
-NOTE: ADR-EMG-296. capability.fit_missing: a trace link whose to is a BCAP- record, local or alias::BCAP-, has no fit (direct or partial). A link to any other kind needs none; an objective target needs a fit by the schema; a capability an application supports may say a fit but needs none, because an application portfolio maps thousands of applications without one. Tier row WWEEE; a warning in v0.20 and at enforce-new since v0.21 (ADR-EMG-095).
+NOTE: ADR-EMG-296. capability.fit_missing: a trace link whose to is a BCAP- record, local or alias::BCAP-, has no fit (direct or partial). A link to any other kind needs none; an objective target needs a fit by the schema; a capability an application supports may say a fit but needs none, because an application portfolio maps thousands of applications without one. Tier row WWEEE; a warning in v0.20, at enforce-new in v0.21 and enforced since v0.22 (ADR-EMG-095). Amended on 2026-12-19 by the v0.22.0 release (ADR-EMG-095): the notes say the enforce stage of the promoted rules. Approved by the repository owner on 2026-12-19, verbatim "start form the bottom and release everythgin and use the new release as you go up and merge all pr and approve anything your recommedn", then "you have my pre approval for doing anythign you need in my name accepted to merge the prs and release the new versions", the owner's instruction to the supervising agent to release the engine and merge its pull requests, approving what the agent recommends; the agent recommends approving this amendment of the v0.22.0 release. Recorded by the supervising agent on the owner's instruction.
 
 
 
@@ -61868,7 +61868,7 @@ flowchart TB
   REQC_REQ_EMG_348 -->|code trace| CODE_REQ_EMG_348_ENTERPRISE_RULES_GO
   VERC_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939["VER-INF-TEST-ENTERPRISE_RULES_TEST-D5E939 (not-run)"]:::verification
   VERC_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939 -->|verifies| REQC_REQ_EMG_348
-  VERCODE_REQ_EMG_348_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939_ENTERPRISE_RULES_TEST_GO["enterprise_rules_test.go: 39, 113, 136, 215, 233, 265, 286, 363"]:::code_element
+  VERCODE_REQ_EMG_348_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939_ENTERPRISE_RULES_TEST_GO["enterprise_rules_test.go: 39, 113, 134, 167, 240, 258, 290, 313, 391"]:::code_element
   VERC_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939 --->|implemented_by| VERCODE_REQ_EMG_348_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939_ENTERPRISE_RULES_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -61935,7 +61935,7 @@ flowchart TB
   VERC_VER_INF_TEST_COMPOSITION_ENTERPRISE_TEST_2F688D --->|implemented_by| VERCODE_REQ_EMG_349_VER_INF_TEST_COMPOSITION_ENTERPRISE_TEST_2F688D_COMPOSITION_ENTERPRISE_TEST_GO
   VERC_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939["VER-INF-TEST-ENTERPRISE_RULES_TEST-D5E939 (not-run)"]:::verification
   VERC_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939 -->|verifies| REQC_REQ_EMG_349
-  VERCODE_REQ_EMG_349_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939_ENTERPRISE_RULES_TEST_GO["enterprise_rules_test.go: 39, 113, 136, 215, 233, 265, 286, 363"]:::code_element
+  VERCODE_REQ_EMG_349_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939_ENTERPRISE_RULES_TEST_GO["enterprise_rules_test.go: 39, 113, 134, 167, 240, 258, 290, 313, 391"]:::code_element
   VERC_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939 --->|implemented_by| VERCODE_REQ_EMG_349_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939_ENTERPRISE_RULES_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -62099,7 +62099,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall warn about each superseded decision that names no successor or whose successor does not name it back.
 
 
-NOTE: ADR-EMG-298. #Decision gains supersedes (a list of decisions) and supersededBy (one decision). decision.superseded_by_missing: a decision with status superseded has no supersededBy. decision.supersede_unlinked: the supersededBy names no local decision, or that decision does not list it in supersedes; a successor of a dependency (alias::) is judged in its own <<REF_IDX-ENGMODEL_TERM_MODEL,model>>. Tier row WWWEE; a warning in v0.20 and at enforce-new since v0.21 (ADR-EMG-095). The decisions of this repository record the chain of ADR-EMG-030.
+NOTE: ADR-EMG-298. #Decision gains supersedes (a list of decisions) and supersededBy (one decision). decision.superseded_by_missing: a decision with status superseded has no supersededBy. decision.supersede_unlinked: the supersededBy names no local decision, or that decision does not list it in supersedes; a successor of a dependency (alias::) is judged in its own <<REF_IDX-ENGMODEL_TERM_MODEL,model>>. Tier row WWWEE; a warning in v0.20, at enforce-new in v0.21 and enforced since v0.22 (ADR-EMG-095). The decisions of this repository record the chain of ADR-EMG-030. Amended on 2026-12-19 by the v0.22.0 release (ADR-EMG-095): the notes say the enforce stage of the promoted rules. Approved by the repository owner on 2026-12-19, verbatim "start form the bottom and release everythgin and use the new release as you go up and merge all pr and approve anything your recommedn", then "you have my pre approval for doing anythign you need in my name accepted to merge the prs and release the new versions", the owner's instruction to the supervising agent to release the engine and merge its pull requests, approving what the agent recommends; the agent recommends approving this amendment of the v0.22.0 release. Recorded by the supervising agent on the owner's instruction.
 
 
 
@@ -62120,12 +62120,12 @@ flowchart TB
   REQC_REQ_EMG_352 -->|applies_to| FU_FU_VALIDATION_ENGINE
   RTC_FU_VALIDATION_ENGINE_RUNTIME["Validation Engine runtime (inferred)"]:::runtime_element
   FU_FU_VALIDATION_ENGINE -->|runtime evidence| RTC_FU_VALIDATION_ENGINE_RUNTIME
-  CODE_REQ_EMG_352_DECISION_SUPERSEDE_GO["decision_supersede.go: 37, 60, 79"]:::code_element
+  CODE_REQ_EMG_352_DECISION_SUPERSEDE_GO["decision_supersede.go: 38, 61, 80"]:::code_element
   RTC_FU_VALIDATION_ENGINE_RUNTIME --->|implemented_by| CODE_REQ_EMG_352_DECISION_SUPERSEDE_GO
   REQC_REQ_EMG_352 -->|code trace| CODE_REQ_EMG_352_DECISION_SUPERSEDE_GO
   VERC_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939["VER-INF-TEST-ENTERPRISE_RULES_TEST-D5E939 (not-run)"]:::verification
   VERC_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939 -->|verifies| REQC_REQ_EMG_352
-  VERCODE_REQ_EMG_352_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939_ENTERPRISE_RULES_TEST_GO["enterprise_rules_test.go: 39, 113, 136, 215, 233, 265, 286, 363"]:::code_element
+  VERCODE_REQ_EMG_352_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939_ENTERPRISE_RULES_TEST_GO["enterprise_rules_test.go: 39, 113, 134, 167, 240, 258, 290, 313, 391"]:::code_element
   VERC_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939 --->|implemented_by| VERCODE_REQ_EMG_352_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939_ENTERPRISE_RULES_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -62219,7 +62219,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report each missing accountability field at the severity of the tier of the <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.
 
 
-NOTE: ADR-EMG-299. The schema no longer requires a standard edition, a <<REF_IDX-ENGMODEL_TERM_FLOW,flow>> version or owner or an initiative owner; their absence is process.standard_edition_missing, process.flow_version_missing, process.flow_owner_missing and strategy.initiative_owner_missing. A decision with status draft is decision.draft, and its missing date, context, text or consequences decision.draft_incomplete, instead of the core errors <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.invalid_decision_status and <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.missing_decision_*. process.decider_missing gains a tier row. All have tier row WWEEE (a warning at poc and prototype, an error from mvp); the new codes were warnings in v0.20 and are at enforce-new since v0.21 (ADR-EMG-095). A decision of another status without its text is still a core error.
+NOTE: ADR-EMG-299. The schema no longer requires a standard edition, a <<REF_IDX-ENGMODEL_TERM_FLOW,flow>> version or owner or an initiative owner; their absence is process.standard_edition_missing, process.flow_version_missing, process.flow_owner_missing and strategy.initiative_owner_missing. A decision with status draft is decision.draft, and its missing date, context, text or consequences decision.draft_incomplete, instead of the core errors <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.invalid_decision_status and <<REF_IDX-ENGMODEL_TERM_MODEL,model>>.missing_decision_*. process.decider_missing gains a tier row. All have tier row WWEEE (a warning at poc and prototype, an error from mvp); the new codes were warnings in v0.20, at enforce-new in v0.21 and are enforced since v0.22 (ADR-EMG-095). A decision of another status without its text is still a core error. Amended on 2026-12-19 by the v0.22.0 release (ADR-EMG-095): the notes and the verification criteria say the enforce stage of the promoted rules. Approved by the repository owner on 2026-12-19, verbatim "start form the bottom and release everythgin and use the new release as you go up and merge all pr and approve anything your recommedn", then "you have my pre approval for doing anythign you need in my name accepted to merge the prs and release the new versions", the owner's instruction to the supervising agent to release the engine and merge its pull requests, approving what the agent recommends; the agent recommends approving this amendment of the v0.22.0 release. Recorded by the supervising agent on the owner's instruction.
 
 
 
@@ -62248,7 +62248,7 @@ flowchart TB
   REQC_REQ_EMG_354 -->|code trace| CODE_REQ_EMG_354_REQUIRED_FIELDS_GO
   VERC_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939["VER-INF-TEST-ENTERPRISE_RULES_TEST-D5E939 (not-run)"]:::verification
   VERC_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939 -->|verifies| REQC_REQ_EMG_354
-  VERCODE_REQ_EMG_354_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939_ENTERPRISE_RULES_TEST_GO["enterprise_rules_test.go: 39, 113, 136, 215, 233, 265, 286, 363"]:::code_element
+  VERCODE_REQ_EMG_354_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939_ENTERPRISE_RULES_TEST_GO["enterprise_rules_test.go: 39, 113, 134, 167, 240, 258, 290, 313, 391"]:::code_element
   VERC_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939 --->|implemented_by| VERCODE_REQ_EMG_354_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939_ENTERPRISE_RULES_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -62366,7 +62366,7 @@ flowchart TB
   VERC_VER_INF_TEST_ENTERPRISE_FIELDS_TEST_272D13 --->|implemented_by| VERCODE_REQ_EMG_356_VER_INF_TEST_ENTERPRISE_FIELDS_TEST_272D13_ENTERPRISE_FIELDS_TEST_GO
   VERC_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939["VER-INF-TEST-ENTERPRISE_RULES_TEST-D5E939 (not-run)"]:::verification
   VERC_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939 -->|verifies| REQC_REQ_EMG_356
-  VERCODE_REQ_EMG_356_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939_ENTERPRISE_RULES_TEST_GO["enterprise_rules_test.go: 39, 113, 136, 215, 233, 265, 286, 363"]:::code_element
+  VERCODE_REQ_EMG_356_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939_ENTERPRISE_RULES_TEST_GO["enterprise_rules_test.go: 39, 113, 134, 167, 240, 258, 290, 313, 391"]:::code_element
   VERC_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939 --->|implemented_by| VERCODE_REQ_EMG_356_VER_INF_TEST_ENTERPRISE_RULES_TEST_D5E939_ENTERPRISE_RULES_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -62396,7 +62396,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report each process step whose group names no step group of its <<REF_IDX-ENGMODEL_TERM_FLOW,flow>>.
 
 
-NOTE: ADR-EMG-305. A <<REF_IDX-ENGMODEL_TERM_FLOW,flow>> gains stepGroups (id local to the <<REF_IDX-ENGMODEL_TERM_FLOW,flow>>, title, when) and a step group. process.step_group_unknown at process.flows[i].steps[j].group; a step group ID given twice in a <<REF_IDX-ENGMODEL_TERM_FLOW,flow>> is process.duplicate_id. A step group added, removed or changed, and a step that moves to another group, are MINOR changes of the <<REF_IDX-ENGMODEL_TERM_FLOW,flow>> version. process.step_group_unknown was a warning in v0.20 and is at enforce-new since v0.21 (ADR-EMG-095).
+NOTE: ADR-EMG-305. A <<REF_IDX-ENGMODEL_TERM_FLOW,flow>> gains stepGroups (id local to the <<REF_IDX-ENGMODEL_TERM_FLOW,flow>>, title, when) and a step group. process.step_group_unknown at process.flows[i].steps[j].group; a step group ID given twice in a <<REF_IDX-ENGMODEL_TERM_FLOW,flow>> is process.duplicate_id. A step group added, removed or changed, and a step that moves to another group, are MINOR changes of the <<REF_IDX-ENGMODEL_TERM_FLOW,flow>> version. process.step_group_unknown was a warning in v0.20, at enforce-new in v0.21 and is enforced since v0.22 (ADR-EMG-095): no tier row, so an error at every tier that no POA&M defers entry defers. Amended on 2026-12-19 by the v0.22.0 release (ADR-EMG-095): the notes and the verification criteria say the enforce stage of the promoted rules. Approved by the repository owner on 2026-12-19, verbatim "start form the bottom and release everythgin and use the new release as you go up and merge all pr and approve anything your recommedn", then "you have my pre approval for doing anythign you need in my name accepted to merge the prs and release the new versions", the owner's instruction to the supervising agent to release the engine and merge its pull requests, approving what the agent recommends; the agent recommends approving this amendment of the v0.22.0 release. Recorded by the supervising agent on the owner's instruction.
 
 
 
@@ -62439,7 +62439,7 @@ flowchart TB
   VERC_VER_INF_TEST_DIFF_TEST_47970D --->|implemented_by| VERCODE_REQ_EMG_357_VER_INF_TEST_DIFF_TEST_47970D_DIFF_TEST_GO
   VERC_VER_INF_TEST_STEP_GROUPS_TEST_C9B32B["VER-INF-TEST-STEP_GROUPS_TEST-C9B32B (not-run)"]:::verification
   VERC_VER_INF_TEST_STEP_GROUPS_TEST_C9B32B -->|verifies| REQC_REQ_EMG_357
-  VERCODE_REQ_EMG_357_VER_INF_TEST_STEP_GROUPS_TEST_C9B32B_STEP_GROUPS_TEST_GO["step_groups_test.go: 27, 65"]:::code_element
+  VERCODE_REQ_EMG_357_VER_INF_TEST_STEP_GROUPS_TEST_C9B32B_STEP_GROUPS_TEST_GO["step_groups_test.go: 27, 66"]:::code_element
   VERC_VER_INF_TEST_STEP_GROUPS_TEST_C9B32B --->|implemented_by| VERCODE_REQ_EMG_357_VER_INF_TEST_STEP_GROUPS_TEST_C9B32B_STEP_GROUPS_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -62531,7 +62531,7 @@ classDef unknown fill:#ffffff,stroke:#adb5bd,stroke-width:1px,color:#4f5b62;
 When <<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,model check is requested>>, the <<REF_IDX-CATALOG_SYS_ENGINEERING_MODEL_GO,engineering model go>> shall report each extension records key that names no entity of the module and each extension namespace given twice.
 
 
-NOTE: ADR-EMG-300. extension.target_unknown: a records key that names no record of a record document, no part of one (VS-X/STAGE, POL-X/1), no process definition or step and no other entity with a stable ID of this module; a key with alias:: names none. extension.namespace_duplicate: a namespace an earlier extension of the module gives. Nothing else of an extension is checked. Both were warnings in v0.20 and are at enforce-new since v0.21 (ADR-EMG-095); no tier row, so an error at every tier unless a located POA&M defers entry defers the finding.
+NOTE: ADR-EMG-300. extension.target_unknown: a records key that names no record of a record document, no part of one (VS-X/STAGE, POL-X/1), no process definition or step and no other entity with a stable ID of this module; a key with alias:: names none. extension.namespace_duplicate: a namespace an earlier extension of the module gives. Nothing else of an extension is checked. Both were warnings in v0.20, at enforce-new in v0.21 and are enforced since v0.22 (ADR-EMG-095); no tier row, so an error at every tier that no POA&M defers entry defers. Amended on 2026-12-19 by the v0.22.0 release (ADR-EMG-095): the notes and the verification criteria say the enforce stage of the promoted rules. Approved by the repository owner on 2026-12-19, verbatim "start form the bottom and release everythgin and use the new release as you go up and merge all pr and approve anything your recommedn", then "you have my pre approval for doing anythign you need in my name accepted to merge the prs and release the new versions", the owner's instruction to the supervising agent to release the engine and merge its pull requests, approving what the agent recommends; the agent recommends approving this amendment of the v0.22.0 release. Recorded by the supervising agent on the owner's instruction.
 
 
 
@@ -62557,7 +62557,7 @@ flowchart TB
   REQC_REQ_EMG_359 -->|code trace| CODE_REQ_EMG_359_EXTENSION_RULES_GO
   VERC_VER_INF_TEST_EXTENSION_RULES_TEST_87693A["VER-INF-TEST-EXTENSION_RULES_TEST-87693A (not-run)"]:::verification
   VERC_VER_INF_TEST_EXTENSION_RULES_TEST_87693A -->|verifies| REQC_REQ_EMG_359
-  VERCODE_REQ_EMG_359_VER_INF_TEST_EXTENSION_RULES_TEST_87693A_EXTENSION_RULES_TEST_GO["extension_rules_test.go: 26, 48, 70, 93"]:::code_element
+  VERCODE_REQ_EMG_359_VER_INF_TEST_EXTENSION_RULES_TEST_87693A_EXTENSION_RULES_TEST_GO["extension_rules_test.go: 26, 48, 70, 94"]:::code_element
   VERC_VER_INF_TEST_EXTENSION_RULES_TEST_87693A --->|implemented_by| VERCODE_REQ_EMG_359_VER_INF_TEST_EXTENSION_RULES_TEST_87693A_EXTENSION_RULES_TEST_GO
 classDef system_boundary fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
 classDef functional_group fill:#e8f5e9,stroke:#1b5e20,stroke-width:1px,color:#1b5e20;
@@ -67573,7 +67573,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |test
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_345,REQ-EMG-345>>, <<REF_IDX-REQ_REQ_EMG_347,REQ-EMG-347>>, <<REF_IDX-REQ_REQ_EMG_348,REQ-EMG-348>>, <<REF_IDX-REQ_REQ_EMG_349,REQ-EMG-349>>, <<REF_IDX-REQ_REQ_EMG_352,REQ-EMG-352>>, <<REF_IDX-REQ_REQ_EMG_354,REQ-EMG-354>>, <<REF_IDX-REQ_REQ_EMG_356,REQ-EMG-356>>
-|Test Code Elements |enterprise_rules_test.go:39, 113, 136, 215, 233, 265, 286, 363
+|Test Code Elements |enterprise_rules_test.go:39, 113, 134, 167, 240, 258, 290, 313, 391
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-CATALOG_FU_MODEL_LOADER,FU-MODEL-LOADER>>, <<REF_IDX-CATALOG_FU_SYSTEM_COMPOSITION,FU-SYSTEM-COMPOSITION>>, <<REF_IDX-CATALOG_FU_VALIDATION_ENGINE,FU-VALIDATION-ENGINE>>
 |Result Summary |not-run:7
 |Evidence |internal/validate/enterprise_rules_test.go
@@ -67713,7 +67713,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |test
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_359,REQ-EMG-359>>
-|Test Code Elements |extension_rules_test.go:26, 48, 70, 93
+|Test Code Elements |extension_rules_test.go:26, 48, 70, 94
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-CATALOG_FU_VALIDATION_ENGINE,FU-VALIDATION-ENGINE>>
 |Result Summary |not-run:1
 |Evidence |internal/validate/extension_rules_test.go
@@ -71853,7 +71853,7 @@ What this section shows: verification checks inferred from test artifacts, linke
 |Kind |test
 |Status |not-run
 |Verifies Requirements |<<REF_IDX-REQ_REQ_EMG_357,REQ-EMG-357>>
-|Test Code Elements |step_groups_test.go:27, 65
+|Test Code Elements |step_groups_test.go:27, 66
 |Derived Functional Owners |<<REF_IDX-CATALOG_EVT_MODEL_CHECK_REQUESTED,EVT-MODEL-CHECK-REQUESTED>>, <<REF_IDX-FLOW_FLOW_MODEL_CHECK,FLOW-MODEL-CHECK>>, <<REF_IDX-CATALOG_FU_PROCESS_EXPORTER,FU-PROCESS-EXPORTER>>, <<REF_IDX-CATALOG_FU_VALIDATION_ENGINE,FU-VALIDATION-ENGINE>>
 |Result Summary |not-run:1
 |Evidence |internal/validate/step_groups_test.go
