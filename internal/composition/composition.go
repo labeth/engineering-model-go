@@ -1703,7 +1703,7 @@ var referenceFields = []string{
 	"group", "owner", "responsiblerole", "responsibleroles", "targets", "triggers", "namespace", "inheritedfrom",
 	"relatedcontrols", "attackvectors", "threatscenarios", "threats",
 	"from", "to", "target", "need", "by", "requirement", "appliesto", "members", "hosts", "roots",
-	"datain", "dataout", "next", "onerror",
+	"datain", "dataout", "next", "onerror", "raises",
 }
 
 // deploymentReferenceFields are the reference fields of the deployment

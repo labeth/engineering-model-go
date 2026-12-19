@@ -89,7 +89,10 @@ type (
 	Expected                    = model.Expected
 	Flow                        = model.Flow
 	FlowOutcomes                = model.FlowOutcomes
+	FlowChoices                 = model.FlowChoices
 	FlowNext                    = model.FlowNext
+	FlowReplay                  = model.FlowReplay
+	FlowReplayStep              = model.FlowReplayStep
 	FlowStep                    = model.FlowStep
 	FlowWay                     = model.FlowWay
 	FunctionalGroup             = model.FunctionalGroup
@@ -130,8 +133,10 @@ type (
 	LintRun                     = model.LintRun
 	LintWaiver                  = model.LintWaiver
 	Machine                     = model.Machine
+	MachineAt                   = model.MachineAt
 	MachineGuide                = model.MachineGuide
 	MachineInvariant            = model.MachineInvariant
+	MachineMove                 = model.MachineMove
 	MachineOperatorDoc          = model.MachineOperatorDoc
 	MachineState                = model.MachineState
 	MachineTransition           = model.MachineTransition
@@ -174,6 +179,7 @@ type (
 	Rail                        = model.Rail
 	RailLoad                    = model.RailLoad
 	ReferencedElement           = model.ReferencedElement
+	ReplayFinding               = model.ReplayFinding
 	ReqLink                     = model.ReqLink
 	ReqLinkPin                  = model.ReqLinkPin
 	ReqLinksDocument            = model.ReqLinksDocument
@@ -277,6 +283,15 @@ const (
 	PlacementSourcePlacement   = model.PlacementSourcePlacement
 	PlacementSourceDefault     = model.PlacementSourceDefault
 	PlacementSourceNone        = model.PlacementSourceNone
+)
+
+// The kinds of a ReplayFinding of ReplayFlow, and the choice of the
+// otherwise way of a fork in FlowPath (ADR-EMG-336).
+const (
+	ReplayEventUnhandled      = model.ReplayEventUnhandled
+	ReplayEventIgnored        = model.ReplayEventIgnored
+	ReplayTransitionAmbiguous = model.ReplayTransitionAmbiguous
+	FlowChoiceOtherwise       = model.FlowChoiceOtherwise
 )
 
 // Life-cycle tiers (engmod.yml lifecycle.tier) in ascending rank, and the

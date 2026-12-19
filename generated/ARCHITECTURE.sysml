@@ -830,6 +830,12 @@ package 'engineering-model-go' {
     attribute 'ADR-EMG-335';
 
     @EngineeringElement {
+        sourceId = "ADR-EMG-336";
+        conceptKind = "engineering_extension";
+    }
+    attribute 'ADR-EMG-336';
+
+    @EngineeringElement {
         sourceId = "AV-COMPOSED-MODEL-CONTENT";
         conceptKind = "engineering_extension";
     }
@@ -7861,6 +7867,60 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
+        sourceId = "REQ-EMG-368";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-368' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall read the events each flow step raises.";
+        attribute 'notes' : 'String' = "ADR-EMG-336. A flow step has the optional raises, a list of event IDs (behavior.events or catalog.events) in the order the events happen; FlowStep.Raises in Go, a list of strings in the CUE schema (#FlowStep), omitted from YAML and JSON when empty, so a flow without raises encodes as before. The composition qualifies the raises of a composed flow with the alias of the dependency and drops an entry its publication does not show. The authoring contract types raises as list<string>. No machine: a stateless reading of one document, with no mode or state; verified by TestFlowStepReadsTheEventsItRaises, TestFlowStepRaisesSchemaTakesAListOfIDs, TestFlowStepRaisesEncodesOnlyWhenSet and TestComposedRaisesAreQualifiedAndCheckedByTheComposition. Proposed by the implementing agent; it needs the approval of a person. Approved by the repository owner on 2026-12-19, verbatim \"start form the bottom and release everythgin and use the new release as you go up and merge all pr and approve anything your recommedn\", then \"i will accept your recommendations\" and \"you can record teh approval in my name\", the owner's instruction to the supervising agent, which recommends approving REQ-EMG-368 to REQ-EMG-373 of pull request #77; the owner reviewed the diff of pull request #77 at 2a98af4480ebcf459571ba4d40e7c2c8ca7606ea (\"Yes, I've reviewed them\", the owner's answer to the supervising agent's question \"Merging needs a person to have reviewed each merged diff; AI reviews don't count. Have you reviewed the diffs of engine #77, #78 and #79, engineering-flow #92 and architecture-tool #1 to #9?\"); the commits after that head add only these records and regenerated files.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-369";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-369' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each event a flow step raises that names no declared event.";
+        attribute 'notes' : 'String' = "ADR-EMG-336. A declared event is one of behavior.events or catalog.events. behavior.raises_unknown_event, an error at every tier, at authoredArchitecture.flows[i].steps[j].raises[k] with a remedy; a blank entry is unknown too. An alias::EVT entry the bundle does not have is left to the composition, which reports one no selected publication shows as composition.unpublished_reference (raises is a reference field), so it is reported once; an imported alias:: flow is checked in its own model. In rollout at warn in v0.22 (engineRollouts, ADR-EMG-095): through Bundle a finding is a warning with maturity warn, an error when lifecycle.raise names the code; enforce-new planned for v0.23. No machine: a stateless check of one flow step, with no mode or state; verified by TestRaisesOfAnUnknownEventIsAnError, TestImportedFlowsRaiseButAreNotChecked, TestRaisesRulesAreAtWarnThroughBundle and TestComposedRaisesAreQualifiedAndCheckedByTheComposition. Proposed by the implementing agent; it needs the approval of a person. Approved by the repository owner on 2026-12-19, verbatim \"start form the bottom and release everythgin and use the new release as you go up and merge all pr and approve anything your recommedn\", then \"i will accept your recommendations\" and \"you can record teh approval in my name\", the owner's instruction to the supervising agent, which recommends approving REQ-EMG-368 to REQ-EMG-373 of pull request #77; the owner reviewed the diff of pull request #77 at 2a98af4480ebcf459571ba4d40e7c2c8ca7606ea (\"Yes, I've reviewed them\", the owner's answer to the supervising agent's question \"Merging needs a person to have reviewed each merged diff; AI reviews don't count. Have you reviewed the diffs of engine #77, #78 and #79, engineering-flow #92 and architecture-tool #1 to #9?\"); the commits after that head add only these records and regenerated files.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-370";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-370' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each event a flow step raises that no machine transition is triggered by.";
+        attribute 'notes' : 'String' = "ADR-EMG-336. behavior.raised_event_unhandled, a warning at every tier, at authoredArchitecture.flows[i].steps[j].raises[k] with a remedy, for a behavior or catalog event that no transition of any machine, an imported one included, has as on; an unknown event is behavior.raises_unknown_event instead. A raises entry counts as a use of the event for behavior.event_unused. In rollout at warn in v0.22 (engineRollouts, ADR-EMG-095), enforce-new planned for v0.23. No machine: a stateless check of one flow step, with no mode or state; verified by TestARaisedEventNoTransitionHandlesIsAWarning and TestARaisedEventIsUsed. Proposed by the implementing agent; it needs the approval of a person. Approved by the repository owner on 2026-12-19, verbatim \"start form the bottom and release everythgin and use the new release as you go up and merge all pr and approve anything your recommedn\", then \"i will accept your recommendations\" and \"you can record teh approval in my name\", the owner's instruction to the supervising agent, which recommends approving REQ-EMG-368 to REQ-EMG-373 of pull request #77; the owner reviewed the diff of pull request #77 at 2a98af4480ebcf459571ba4d40e7c2c8ca7606ea (\"Yes, I've reviewed them\", the owner's answer to the supervising agent's question \"Merging needs a person to have reviewed each merged diff; AI reviews don't count. Have you reviewed the diffs of engine #77, #78 and #79, engineering-flow #92 and architecture-tool #1 to #9?\"); the commits after that head add only these records and regenerated files.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-371";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-371' {
+        attribute 'text' : 'String' = "When model check is requested, the engineering model go shall report each machine transition whose event no flow step raises in a model with raised events.";
+        attribute 'notes' : 'String' = "ADR-EMG-336. behavior.transition_unreached, a warning at every tier, at authoredArchitecture.machines[i].transitions[j].on with a remedy, only when a step of a local flow has a raises entry, so a model without raises is not asked. The raised events are those of every flow, an imported alias:: flow included; a transition without on and an imported alias:: machine are not asked. In rollout at warn in v0.22 (engineRollouts, ADR-EMG-095), enforce-new planned for v0.23. No machine: a stateless check of the transitions against the flows, with no mode or state; verified by TestATransitionNoStepRaisesTheEventOfIsAWarning and TestImportedFlowsRaiseButAreNotChecked. Proposed by the implementing agent; it needs the approval of a person. Approved by the repository owner on 2026-12-19, verbatim \"start form the bottom and release everythgin and use the new release as you go up and merge all pr and approve anything your recommedn\", then \"i will accept your recommendations\" and \"you can record teh approval in my name\", the owner's instruction to the supervising agent, which recommends approving REQ-EMG-368 to REQ-EMG-373 of pull request #77; the owner reviewed the diff of pull request #77 at 2a98af4480ebcf459571ba4d40e7c2c8ca7606ea (\"Yes, I've reviewed them\", the owner's answer to the supervising agent's question \"Merging needs a person to have reviewed each merged diff; AI reviews don't count. Have you reviewed the diffs of engine #77, #78 and #79, engineering-flow #92 and architecture-tool #1 to #9?\"); the commits after that head add only these records and regenerated files.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-372";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-372' {
+        attribute 'text' : 'String' = "When go api call is received, the engineering model go shall give the replay of the machines along a path through a flow with the machine states before each step, the states after it and the transitions its raised events take.";
+        attribute 'notes' : 'String' = "ADR-EMG-336. engmodel.ReplayFlow(bundle, flowID, path) and AuthoredArchitecture.ReplayFlow take the step IDs of the path in order: the first an entry of the flow when it has entries, each next one a way out (next) or an onError step of the one before. Every machine starts at its initial state; for each event a step raises, in order, each machine takes the first transition in model order from its current state whose on is the event. Guards are not evaluated, effects not applied: a move gives event, machine, transition, from, to and the unevaluated guard. Findings per step: event_unhandled (no transition of any machine is on the event), event_ignored (the machine has a transition on the event, none from its current state, so it stays) and transition_ambiguous (several from the state, the first taken); a machine with no transition on the event does not take part. An unknown flow, an empty path, an unknown step, a first step that is no entry and a step that does not follow the one before are errors. The bundle is read only and not composed. No machine: a stateless answer to one call, with no mode or state of its own; verified by TestReplayFlowMovesTheMachinesStepByStep, TestReplayFlowFollowsAnErrorStepAndWritesNothing, TestReplayFlowRefusesAPathTheFlowDoesNotHave and TestReplayFlowOfTheFacade. Proposed by the implementing agent; it needs the approval of a person. Approved by the repository owner on 2026-12-19, verbatim \"start form the bottom and release everythgin and use the new release as you go up and merge all pr and approve anything your recommedn\", then \"i will accept your recommendations\" and \"you can record teh approval in my name\", the owner's instruction to the supervising agent, which recommends approving REQ-EMG-368 to REQ-EMG-373 of pull request #77; the owner reviewed the diff of pull request #77 at 2a98af4480ebcf459571ba4d40e7c2c8ca7606ea (\"Yes, I've reviewed them\", the owner's answer to the supervising agent's question \"Merging needs a person to have reviewed each merged diff; AI reviews don't count. Have you reviewed the diffs of engine #77, #78 and #79, engineering-flow #92 and architecture-tool #1 to #9?\"); the commits after that head add only these records and regenerated files.";
+    }
+
+    @EngineeringElement {
+        sourceId = "REQ-EMG-373";
+        conceptKind = "requirement_definition";
+    }
+    requirement def 'REQ-EMG-373' {
+        attribute 'text' : 'String' = "When go api call is received, the engineering model go shall give the path through a flow that the ways chosen at its forks take.";
+        attribute 'notes' : 'String' = "ADR-EMG-336. engmodel.FlowPath(bundle, flowID, choices), AuthoredArchitecture.FlowPath and Flow.PathOf take FlowChoices {Start, Ways}: they start at Start, or at the one entry of the flow when Start is \"\", and follow each step by its one way out, or by the way Ways names for the step ID: the step a way leads to, the when of a way (trimmed, without case), FlowChoiceOtherwise (\"otherwise\") for the otherwise way, or an onError step; the path ends at a step without a way out. A fork without a choice, a choice that names no way of its step, a choice for a step the flow does not have, a start that is no entry, several entries without a start, an unknown flow and a path that comes back to a step are errors. No machine: a stateless answer to one call, with no mode or state; verified by TestFlowPathOfTheWaysChosenAtTheForks, TestFlowPathRefusesAnOpenOrUnknownChoice and TestFlowPathOfTheFacade. Proposed by the implementing agent; it needs the approval of a person. Approved by the repository owner on 2026-12-19, verbatim \"start form the bottom and release everythgin and use the new release as you go up and merge all pr and approve anything your recommedn\", then \"i will accept your recommendations\" and \"you can record teh approval in my name\", the owner's instruction to the supervising agent, which recommends approving REQ-EMG-368 to REQ-EMG-373 of pull request #77; the owner reviewed the diff of pull request #77 at 2a98af4480ebcf459571ba4d40e7c2c8ca7606ea (\"Yes, I've reviewed them\", the owner's answer to the supervising agent's question \"Merging needs a person to have reviewed each merged diff; AI reviews don't count. Have you reviewed the diffs of engine #77, #78 and #79, engineering-flow #92 and architecture-tool #1 to #9?\"); the commits after that head add only these records and regenerated files.";
+    }
+
+    @EngineeringElement {
         sourceId = "RISK-AI-DECIDES";
         conceptKind = "engineering_extension";
     }
@@ -9415,6 +9475,14 @@ package 'engineering-model-go' {
     }
 
     @EngineeringElement {
+        sourceId = "replay-flow";
+        conceptKind = "action_usage";
+    }
+    action 'replay-flow' : EngineeringAction {
+        inout item 'item_DO_MODEL_BUNDLE' : 'DO-MODEL-BUNDLE';
+    }
+
+    @EngineeringElement {
         sourceId = "report-compare-error";
         conceptKind = "action_usage";
     }
@@ -9741,6 +9809,13 @@ package 'engineering-model-go' {
         relationshipKind = "flow_error";
     }
     succession 'REL-045CC32FBF47B199' first 'list-code-declarations' then 'report-lookup-error';
+
+    @EngineeringRelationship {
+        sourceId = "REL-04788BA441F1EB08";
+        conceptKind = "dependency";
+        relationshipKind = "flow_ref";
+    }
+    dependency 'REL-04788BA441F1EB08' from 'replay-flow' to 'FU-MODEL-LOADER';
 
     @EngineeringRelationship {
         sourceId = "REL-0496C49FE2EC209E";
@@ -10221,6 +10296,13 @@ package 'engineering-model-go' {
         part 'FU-SYSTEM-COMPOSITION' : EngineeringPart { port pIn : EngineeringPort; }
         flow 'REL-2C1233E92CA89E3D' from 'ACT-GO-CONSUMER'.pOut to 'FU-SYSTEM-COMPOSITION'.pIn;
     }
+
+    @EngineeringRelationship {
+        sourceId = "REL-2D2A6E87570B08D0";
+        conceptKind = "succession";
+        relationshipKind = "flow_next";
+    }
+    succession 'REL-2D2A6E87570B08D0' first 'read-unit-placements' then 'replay-flow';
 
     @EngineeringRelationship {
         sourceId = "REL-2EAD296790C31C25";
@@ -10992,6 +11074,13 @@ package 'engineering-model-go' {
     succession 'REL-7AA33DA291EB7A90' first 'check-acceptance' then 'refuse-acceptance';
 
     @EngineeringRelationship {
+        sourceId = "REL-7AF891A900D06ED9";
+        conceptKind = "succession";
+        relationshipKind = "flow_error";
+    }
+    succession 'REL-7AF891A900D06ED9' first 'replay-flow' then 'report-read-error';
+
+    @EngineeringRelationship {
         sourceId = "REL-7B08FBE9D1D21732";
         conceptKind = "transfer";
         relationshipKind = "flow_transfer";
@@ -11108,6 +11197,17 @@ package 'engineering-model-go' {
         part 'ACT-IMPLEMENTATION-ENGINEER' : EngineeringPart { port pOut : EngineeringPort; }
         part 'FU-CLI-ORCHESTRATION' : EngineeringPart { port pIn : EngineeringPort; }
         flow 'REL-82A111E1D914A0F9' from 'ACT-IMPLEMENTATION-ENGINEER'.pOut to 'FU-CLI-ORCHESTRATION'.pIn;
+    }
+
+    @EngineeringRelationship {
+        sourceId = "REL-854260436BB1F2AD";
+        conceptKind = "transfer";
+        relationshipKind = "step_transfer";
+    }
+    part def 'REL-854260436BB1F2AD-context' {
+        part 'ACT-GO-CONSUMER' : EngineeringPart { port pOut : EngineeringPort; }
+        part 'FU-MODEL-LOADER' : EngineeringPart { port pIn : EngineeringPort; }
+        flow 'REL-854260436BB1F2AD' from 'ACT-GO-CONSUMER'.pOut to 'FU-MODEL-LOADER'.pIn;
     }
 
     @EngineeringRelationship {

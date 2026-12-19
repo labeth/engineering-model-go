@@ -13,7 +13,7 @@ import (
 //
 //   - behavior.event_unused: an authored behavior event that no machine
 //     transition names in on, no semantic transition lists as a trigger and no
-//     semantic relationship, flow or flow step references. Catalog-only events
+//     semantic relationship, flow or flow step references or raises. Catalog-only events
 //     are EARS vocabulary and are covered by catalog.term_unreferenced.
 //   - behavior.state_unreachable: a machine state that no path of transitions
 //     leads to from the machine's initial state.
@@ -73,13 +73,15 @@ func (s refSet) addTransitionEvents(m model.Machine) {
 	}
 }
 
-// addFlowRefs adds the source, destination and step references of a flow.
-// TRLC-LINKS: REQ-EMG-070, REQ-EMG-138, REQ-EMG-140
+// addFlowRefs adds the source, destination and step references of a flow
+// and the events its steps raise (ADR-EMG-336).
+// TRLC-LINKS: REQ-EMG-070, REQ-EMG-138, REQ-EMG-140, REQ-EMG-370
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func (s refSet) addFlowRefs(f model.Flow) {
 	s.add(f.SourceRef, f.DestinationRef)
 	for _, st := range f.Steps {
 		s.add(st.Ref, st.SourceRef, st.DestinationRef)
+		s.add(st.Raises...)
 	}
 }
 

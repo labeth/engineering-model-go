@@ -1,0 +1,61 @@
+{
+  "requirement": "REQ-EMG-369",
+  "checks": [
+    {
+      "file": "internal/validate/validate.go",
+      "find": "\tv.diags = append(v.diags, raisesDiagnostics(authored, b.Catalog.Catalog.Events)...)\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "-run", "Raise|TransitionNoStep|ImportedFlows|ComposedRaises|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestRaisesRulesAreAtWarnThroughBundle" }
+    },
+    {
+      "file": "internal/validate/flow_raises.go",
+      "find": "\tcase !c.known[event] && strings.Contains(event, \"::\"):\n\t\treturn nil\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "-run", "Raise|TransitionNoStep|ImportedFlows|ComposedRaises|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestRaisesOfAnUnknownEventIsAnError" }
+    },
+    {
+      "file": "internal/validate/flow_raises.go",
+      "find": "\t\tseverity = SeverityError",
+      "replace": "\t\tseverity = SeverityWarning",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "-run", "Raise|TransitionNoStep|ImportedFlows|ComposedRaises|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestRaisesOfAnUnknownEventIsAnError" }
+    },
+    {
+      "file": "internal/validate/flow_raises.go",
+      "find": "\t\tif !strings.Contains(f.ID, \"::\") {",
+      "replace": "\t\tif f.ID != \"\" {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "-run", "Raise|TransitionNoStep|ImportedFlows|ComposedRaises|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestImportedFlowsRaiseButAreNotChecked" }
+    },
+    {
+      "file": "internal/validate/flow_raises.go",
+      "find": "\tcodeRaisesUnknownEvent:   \"name in raises an event of behavior.events or catalog.events, or declare the event there\",\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "-run", "Raise|TransitionNoStep|ImportedFlows|ComposedRaises|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestRaisesOfAnUnknownEventIsAnError" }
+    },
+    {
+      "file": "internal/validate/rollout.go",
+      "find": "\t{Code: \"behavior.raises_unknown_event\", Maturity: MaturityWarn, Since: \"v0.22\",",
+      "replace": "\t{Code: \"behavior.raises_unknown_event_gone\", Maturity: MaturityWarn, Since: \"v0.22\",",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "-run", "Raise|TransitionNoStep|ImportedFlows|ComposedRaises|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestRaisesRulesAreAtWarnThroughBundle" }
+    },
+    {
+      "file": "internal/validate/flow_raises.go",
+      "find": "\tfor _, e := range catalogEvents {\n\t\tc.known.add(e.ID)\n\t}\n",
+      "replace": "\t_ = catalogEvents\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "-run", "Raise|TransitionNoStep|ImportedFlows|ComposedRaises|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestARaisedEventNoTransitionHandlesIsAWarning" }
+    },
+    {
+      "file": "internal/composition/composition.go",
+      "find": "\"datain\", \"dataout\", \"next\", \"onerror\", \"raises\",",
+      "replace": "\"datain\", \"dataout\", \"next\", \"onerror\",",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "-run", "Raise|TransitionNoStep|ImportedFlows|ComposedRaises|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestComposedRaisesAreQualifiedAndCheckedByTheComposition" }
+    }
+  ]
+}

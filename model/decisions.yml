@@ -4344,3 +4344,62 @@ decisions:
   - 'A placement can only name what the composition brings in: an alias::ID of a unit, group or host that the publication of the dependency does not list is composition.unpublished_reference (place and on are reference fields of the deployment only), so a product publishes the groups or units a project is to place. The deployment rules leave an alias::ID the bundle does not have to the composition, so a bundle validated without its composition (ValidateBundle, model.diagnose) reports no false placement_unknown for the units of its dependencies.'
   - 'An engine of v0.20.1 or older rejects the fields (the architecture schema is closed), so a project moves its engine pin before it writes them; the authoring contract stays engineering-model.authoring.v12 (optional fields), with the vocabularies in its enums.'
   - 'Open for later: a network link element whose ends may be deployment targets (a device to a cloud region), and placements of interfaces or data objects.'
+- id: ADR-EMG-336
+  title: A flow step states the events it raises, so the machines can be replayed along a flow
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-19"
+    statement: 'The repository owner, 2026-12-19, verbatim: "start form the bottom and release everythgin and use the new release as you go up and merge all pr and approve anything your recommedn", then "i will accept your recommendations" and "you can record teh approval in my name", the owner''s instruction to the supervising agent to release the engine and merge its open pull requests, approving what the agent recommends; the agent recommends accepting ADR-EMG-336 of pull request #77. Recorded by the supervising agent on the owner''s instruction.'
+    role: owner
+    independence: author
+  date: 2026-12-18
+  context: |-
+    A flow step says what happens (action, sourceRef, destinationRef, interfaceRef, dataRefs) and which steps follow
+    (next, onError), and a machine transition says which event triggers it (on). Nothing links the two: the model does not
+    say which event a step raises, so a viewer that plays a scenario step by step cannot move the state machines with it,
+    and a reader cannot see that a transition is never triggered by any flow or that a step raises an event no machine
+    reacts to. The repository owner asked to add the field, so that state machines animate while a scenario plays.
+    Options considered: (a) a raises list on the flow step, of event IDs (chosen: the step is where the event happens, a
+    list covers the step that raises two events, usually one, and the IDs are the ones a transition already names in
+    on); (b) the event in the ref of the step, which may already name an event (not chosen: ref names what performs the
+    step, and a step performed by a unit that raises an event would need two refs); (c) a triggers list on the
+    transition naming flow steps (not chosen: a transition is triggered by an event wherever it is raised, and one event
+    raised by several steps of several flows would be listed on every transition it triggers); (d) a semantic
+    relationship from the step to the event (not chosen: it is far from the step a reader edits, and the replay would have
+    to read relationships). For the events a step may raise: the behavior events, which a transition's on has to name,
+    and the catalog events, which are the EARS vocabulary of the requirements (chosen: a catalog-only event a step raises
+    is a fact about the scenario even when no machine handles it yet, which behavior.raised_event_unhandled says). For the
+    replay: a pure helper of the Go model that takes the step IDs of a path, with a second helper that gives the path of
+    the ways chosen at the forks (chosen: a viewer picks the ways, a test or a script gives the steps), instead of a tool
+    that runs the flow (not chosen: nothing in the model is executable; guards are source strings the replay does not
+    evaluate). Proposed by the implementing agent and accepted by the repository owner on 2026-12-19 (acceptedBy).
+  decision: |-
+    A flow step has the optional field raises, a list of event IDs (behavior.events or catalog.events), in the order
+    the events happen; FlowStep.Raises in Go, omitted from YAML and JSON when empty. The composition qualifies the
+    raises of a composed flow with the alias, and an alias::EVT entry of a project step is a reference field the
+    composition checks (composition.unpublished_reference); a raises entry counts as a use of the event for
+    behavior.event_unused. Three rules: a raises entry that names no behavior or catalog event, a blank one included, is
+    behavior.raises_unknown_event (an error at every tier; an alias:: entry the bundle does not have is left to the
+    composition); a raised event that no machine transition has as on is behavior.raised_event_unhandled (a warning at
+    every tier); in a model one of whose local flow steps has a raises entry, a transition of a local machine whose on no
+    flow step raises is behavior.transition_unreached (a warning at every tier; a transition without on is not asked).
+    The three start at warn in v0.22 under the release convention of engineRollouts (ADR-EMG-095), as the step groups
+    of ADR-EMG-305 did, and the next minor release promotes them. The Go model replays the machines along a path:
+    AuthoredArchitecture.ReplayFlow(flowID, path), engmodel.ReplayFlow(bundle, flowID, path), takes the step IDs in
+    order (the first an entry when the flow has entries, each next one a way out or an onError step of the one before),
+    starts every machine at its initial state and, for each event a step raises, takes in each machine the transition
+    from its current state whose on is the event, without evaluating guards. Each step of the answer gives the state of
+    every machine before and after it, the transitions taken (event, machine, transition, from, to and the unevaluated
+    guard) and findings: event_unhandled (no transition of any machine is on the event), event_ignored (the machine has
+    transitions on the event, none from its current state, so it stays) and transition_ambiguous (several from the state;
+    the first in model order is taken). Flow.PathOf(choices) and engmodel.FlowPath(bundle, flowID, choices) give the
+    path of the ways chosen at the forks (FlowChoices {Start, Ways}), by the step a way leads to, its when, otherwise or
+    an onError step. Both read the model only
+    and are deterministic.
+  consequences:
+  - 'A model without raises reports nothing new: every rule fires only on a raises entry, and transition_unreached only in a model that writes one. A project that adds raises sees the findings as warnings through v0.22; behavior.raises_unknown_event becomes an error at every tier when the rule is promoted to enforce-new, and lifecycle.raise makes it one earlier.'
+  - 'A project that writes raises in one flow is asked about every transition of its machines: either every event that triggers a transition is raised by some step of some flow, or the warning names the transitions no scenario reaches. That is the point of the rule; a project that is not there yet keeps its raises in one flow and lives with the warnings, or defers them after the promotion.'
+  - 'An engine of v0.21.0 or older rejects a step with raises (#FlowStep is closed), so a project moves its engine pin before it writes the field; the authoring contract stays engineering-model.authoring.v12 (an optional field), and the JSON of a flow without raises does not change.'
+  - 'The replay is not an execution: guards are not evaluated, effects are not applied and variables keep their initial values, so the replayed state is the one the events lead to when every guard of a taken transition holds. A viewer shows the unevaluated guard with the move and the findings beside the step. Loops are replayed only when the path names their steps; FlowPath refuses a path that comes back to a step.'
+  - 'The Quint and SysML exports and the flow views are unchanged; drawing the raised events in a flow view, and a model server tool for the replay, are open for later.'
