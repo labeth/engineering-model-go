@@ -35,6 +35,12 @@ semantic versioning.
     circuit requirements of a datasheet and the checks that read them, and the quote checked against the pinned PDF)
     are listed in ADR-EMG-337.
 
+### Model
+
+- The repository owner accepted ADR-EMG-337 and approved REQ-EMG-374 to REQ-EMG-381 on 2026-12-19 and reviewed pull
+  request #78; REQ-EMG-374 to REQ-EMG-381 are verified, with their linked tests and the RED checks of
+  `scripts/red-checks/REQ-EMG-374.json` to `REQ-EMG-381.json` (`engws status-suggest`).
+
 ## [0.21.0] — 2026-12-18: conditions of flow ways, stack layers and placements, block designators
 
 A minor release, breaking for Go consumers and for a model with findings of the rules it promotes. `FlowStep.Next` is

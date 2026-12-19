@@ -4346,7 +4346,13 @@ decisions:
   - 'Open for later: a network link element whose ends may be deployment targets (a device to a cloud region), and placements of interfaces or data objects.'
 - id: ADR-EMG-337
   title: Datasheet records, and a source on each datasheet-derived value that says where it was read and who read it
-  status: proposed
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-19"
+    statement: 'The repository owner, 2026-12-19, verbatim: "start form the bottom and release everythgin and use the new release as you go up and merge all pr and approve anything your recommedn", then "i will accept your recommendations" and "you can record teh approval in my name", the owner''s instruction to the supervising agent to release the engine and merge its open pull requests, approving what the agent recommends; the agent recommends accepting ADR-EMG-337 of pull request #78. Recorded by the supervising agent on the owner''s instruction.'
+    role: owner
+    independence: author
   date: 2026-12-18
   context: |-
     A part of the electronics document carries values read from its datasheet: the rated voltage of its supply pins
@@ -4371,7 +4377,7 @@ decisions:
     is the assumed one; a measurement is planned with the evidence states below). For the checks: warnings, so a model
     that does not write the fields yet is asked but not failed, and the unsourced-value check only for a part that
     names its datasheet, so an existing model is not flooded with one warning per value. Proposed by the implementing
-    agent; it needs the acceptance of a person.
+    agent and accepted by the repository owner on 2026-12-19 (acceptedBy).
   decision: |-
     The electronics document has the optional datasheets, records {id (DS-*), kind (datasheet, errata,
     reference_manual, app_note, standard or tool_export), title, manufacturer, number, revision, date (YYYY-MM-DD),

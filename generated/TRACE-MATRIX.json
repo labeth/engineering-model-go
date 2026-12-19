@@ -858,32 +858,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERACTORSANDVECTORS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 102
+          "line": 103
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERASSETS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCOMPLIANCEANDVIEWIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 242
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCONTROLSRISKSPOAM",
           "path": "internal/validate/bundle_ids.go",
-          "line": 158
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERDECISIONSREQUIREMENTSGROUPS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 74
+          "line": 75
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTEREVENTSANDFLOWS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 206
+          "line": 207
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERIDS",
@@ -893,32 +893,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERINTERFACES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 126
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERMACHINES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 187
+          "line": 188
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERREFERENCEDELEMENTS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 115
+          "line": 116
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTHREATIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 219
+          "line": 220
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 174
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERUNITS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 89
+          "line": 90
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-REQUIREMENTS-GO--CHECKAPPLIESTO",
@@ -1268,7 +1268,7 @@
         {
           "symbol": "CODE-MODEL-API-GO--LOADBUNDLE",
           "path": "model_api.go",
-          "line": 349
+          "line": 370
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--DEDUPEDIAGNOSTICS",
@@ -6469,17 +6469,17 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AUTHORING-RULES-GO--AUTHORINGRULES",
           "path": "internal/validate/authoring_rules.go",
-          "line": 408
+          "line": 409
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AUTHORING-RULES-GO--PAIRSOFTYPE",
           "path": "internal/validate/authoring_rules.go",
-          "line": 443
+          "line": 444
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AUTHORING-RULES-GO--RELATIONSHIPPAIRS",
           "path": "internal/validate/authoring_rules.go",
-          "line": 423
+          "line": 424
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
@@ -6654,32 +6654,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERACTORSANDVECTORS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 102
+          "line": 103
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERASSETS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCOMPLIANCEANDVIEWIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 242
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCONTROLSRISKSPOAM",
           "path": "internal/validate/bundle_ids.go",
-          "line": 158
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERDECISIONSREQUIREMENTSGROUPS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 74
+          "line": 75
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTEREVENTSANDFLOWS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 206
+          "line": 207
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERIDS",
@@ -6689,32 +6689,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERINTERFACES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 126
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERMACHINES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 187
+          "line": 188
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERREFERENCEDELEMENTS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 115
+          "line": 116
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTHREATIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 219
+          "line": 220
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 174
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERUNITS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 89
+          "line": 90
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-REQUIREMENTS-GO--CHECKAPPLIESTO",
@@ -9054,32 +9054,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERACTORSANDVECTORS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 102
+          "line": 103
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERASSETS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCOMPLIANCEANDVIEWIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 242
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCONTROLSRISKSPOAM",
           "path": "internal/validate/bundle_ids.go",
-          "line": 158
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERDECISIONSREQUIREMENTSGROUPS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 74
+          "line": 75
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTEREVENTSANDFLOWS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 206
+          "line": 207
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERIDS",
@@ -9089,32 +9089,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERINTERFACES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 126
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERMACHINES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 187
+          "line": 188
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERREFERENCEDELEMENTS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 115
+          "line": 116
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTHREATIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 219
+          "line": 220
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 174
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERUNITS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 89
+          "line": 90
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-REQUIREMENTS-GO--CHECKAPPLIESTO",
@@ -15148,32 +15148,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERACTORSANDVECTORS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 102
+          "line": 103
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERASSETS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCOMPLIANCEANDVIEWIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 242
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCONTROLSRISKSPOAM",
           "path": "internal/validate/bundle_ids.go",
-          "line": 158
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERDECISIONSREQUIREMENTSGROUPS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 74
+          "line": 75
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTEREVENTSANDFLOWS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 206
+          "line": 207
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERIDS",
@@ -15183,32 +15183,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERINTERFACES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 126
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERMACHINES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 187
+          "line": 188
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERREFERENCEDELEMENTS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 115
+          "line": 116
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTHREATIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 219
+          "line": 220
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 174
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERUNITS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 89
+          "line": 90
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-REQUIREMENTS-GO--CHECKAPPLIESTO",
@@ -15518,27 +15518,27 @@
         {
           "symbol": "CODE-MODEL-API-GO--HASSEMANTICERRORS",
           "path": "model_api.go",
-          "line": 408
+          "line": 429
         },
         {
           "symbol": "CODE-MODEL-API-GO--LOADCANONICALBUNDLE",
           "path": "model_api.go",
-          "line": 377
+          "line": 398
         },
         {
           "symbol": "CODE-MODEL-API-GO--NEWCANONICALBUNDLE",
           "path": "model_api.go",
-          "line": 385
+          "line": 406
         },
         {
           "symbol": "CODE-MODEL-API-GO--PROJECTSEMANTICMODEL",
           "path": "model_api.go",
-          "line": 393
+          "line": 414
         },
         {
           "symbol": "CODE-MODEL-API-GO--VALIDATESEMANTICMODEL",
           "path": "model_api.go",
-          "line": 401
+          "line": 422
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--VALIDATEBUNDLE",
@@ -16915,32 +16915,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERACTORSANDVECTORS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 102
+          "line": 103
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERASSETS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCOMPLIANCEANDVIEWIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 242
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCONTROLSRISKSPOAM",
           "path": "internal/validate/bundle_ids.go",
-          "line": 158
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERDECISIONSREQUIREMENTSGROUPS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 74
+          "line": 75
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTEREVENTSANDFLOWS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 206
+          "line": 207
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERIDS",
@@ -16950,32 +16950,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERINTERFACES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 126
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERMACHINES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 187
+          "line": 188
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERREFERENCEDELEMENTS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 115
+          "line": 116
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTHREATIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 219
+          "line": 220
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 174
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERUNITS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 89
+          "line": 90
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-REQUIREMENTS-GO--CHECKAPPLIESTO",
@@ -17285,22 +17285,22 @@
         {
           "symbol": "CODE-MODEL-API-GO--HASSEMANTICERRORS",
           "path": "model_api.go",
-          "line": 408
+          "line": 429
         },
         {
           "symbol": "CODE-MODEL-API-GO--LOADCANONICALBUNDLE",
           "path": "model_api.go",
-          "line": 377
+          "line": 398
         },
         {
           "symbol": "CODE-MODEL-API-GO--NEWCANONICALBUNDLE",
           "path": "model_api.go",
-          "line": 385
+          "line": 406
         },
         {
           "symbol": "CODE-MODEL-API-GO--VALIDATESEMANTICMODEL",
           "path": "model_api.go",
-          "line": 401
+          "line": 422
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--VALIDATEBUNDLE",
@@ -17911,32 +17911,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERACTORSANDVECTORS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 102
+          "line": 103
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERASSETS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCOMPLIANCEANDVIEWIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 242
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCONTROLSRISKSPOAM",
           "path": "internal/validate/bundle_ids.go",
-          "line": 158
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERDECISIONSREQUIREMENTSGROUPS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 74
+          "line": 75
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTEREVENTSANDFLOWS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 206
+          "line": 207
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERIDS",
@@ -17946,32 +17946,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERINTERFACES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 126
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERMACHINES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 187
+          "line": 188
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERREFERENCEDELEMENTS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 115
+          "line": 116
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTHREATIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 219
+          "line": 220
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 174
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERUNITS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 89
+          "line": 90
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-REQUIREMENTS-GO--CHECKAPPLIESTO",
@@ -18276,7 +18276,7 @@
         {
           "symbol": "CODE-MODEL-API-GO--VALIDATESEMANTICMODEL",
           "path": "model_api.go",
-          "line": 401
+          "line": 422
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--VALIDATEBUNDLE",
@@ -20124,32 +20124,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERACTORSANDVECTORS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 102
+          "line": 103
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERASSETS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCOMPLIANCEANDVIEWIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 242
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCONTROLSRISKSPOAM",
           "path": "internal/validate/bundle_ids.go",
-          "line": 158
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERDECISIONSREQUIREMENTSGROUPS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 74
+          "line": 75
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTEREVENTSANDFLOWS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 206
+          "line": 207
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERIDS",
@@ -20159,32 +20159,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERINTERFACES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 126
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERMACHINES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 187
+          "line": 188
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERREFERENCEDELEMENTS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 115
+          "line": 116
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTHREATIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 219
+          "line": 220
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 174
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERUNITS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 89
+          "line": 90
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-REQUIREMENTS-GO--CHECKAPPLIESTO",
@@ -20865,32 +20865,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERACTORSANDVECTORS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 102
+          "line": 103
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERASSETS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCOMPLIANCEANDVIEWIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 242
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCONTROLSRISKSPOAM",
           "path": "internal/validate/bundle_ids.go",
-          "line": 158
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERDECISIONSREQUIREMENTSGROUPS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 74
+          "line": 75
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTEREVENTSANDFLOWS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 206
+          "line": 207
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERIDS",
@@ -20900,32 +20900,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERINTERFACES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 126
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERMACHINES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 187
+          "line": 188
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERREFERENCEDELEMENTS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 115
+          "line": 116
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTHREATIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 219
+          "line": 220
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 174
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERUNITS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 89
+          "line": 90
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-REQUIREMENTS-GO--CHECKAPPLIESTO",
@@ -21464,17 +21464,17 @@
         {
           "symbol": "CODE-MODEL-API-GO--BUILDAUTHORINGCONTRACT",
           "path": "model_api.go",
-          "line": 416
+          "line": 437
         },
         {
           "symbol": "CODE-MODEL-API-GO--LOADBUNDLE",
           "path": "model_api.go",
-          "line": 349
+          "line": 370
         },
         {
           "symbol": "CODE-MODEL-API-GO--LOADCANONICALBUNDLE",
           "path": "model_api.go",
-          "line": 377
+          "line": 398
         }
       ],
       "verifications": [
@@ -21919,27 +21919,27 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AUTHORING-RULES-GO--AUTHORINGRULES",
           "path": "internal/validate/authoring_rules.go",
-          "line": 408
+          "line": 409
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AUTHORING-RULES-GO--PAIRSOFTYPE",
           "path": "internal/validate/authoring_rules.go",
-          "line": 443
+          "line": 444
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AUTHORING-RULES-GO--RELATIONSHIPPAIRS",
           "path": "internal/validate/authoring_rules.go",
-          "line": 423
+          "line": 424
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AUTHORING-RULES-GO--SORTEDKEYS",
           "path": "internal/validate/authoring_rules.go",
-          "line": 455
+          "line": 456
         },
         {
           "symbol": "CODE-MODEL-API-GO--BUILDAUTHORINGCONTRACT",
           "path": "model_api.go",
-          "line": 416
+          "line": 437
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--AUTHORINGRULES",
@@ -22147,12 +22147,12 @@
         {
           "symbol": "CODE-MODEL-API-GO--LOADBUNDLE",
           "path": "model_api.go",
-          "line": 349
+          "line": 370
         },
         {
           "symbol": "CODE-MODEL-API-GO--LOADCANONICALBUNDLE",
           "path": "model_api.go",
-          "line": 377
+          "line": 398
         }
       ],
       "verifications": [
@@ -22588,7 +22588,7 @@
         {
           "symbol": "CODE-MODEL-API-GO--BUILDAUTHORINGCONTRACT",
           "path": "model_api.go",
-          "line": 416
+          "line": 437
         }
       ],
       "verifications": [
@@ -22844,22 +22844,22 @@
         {
           "symbol": "CODE-MODEL-API-GO--BUILDAUTHORINGCONTRACT",
           "path": "model_api.go",
-          "line": 416
+          "line": 437
         },
         {
           "symbol": "CODE-MODEL-API-GO--FINDWORKSPACE",
           "path": "model_api.go",
-          "line": 431
+          "line": 452
         },
         {
           "symbol": "CODE-MODEL-API-GO--FINDWORKSPACEWITH",
           "path": "model_api.go",
-          "line": 439
+          "line": 460
         },
         {
           "symbol": "CODE-MODEL-API-GO--LOADWORKSPACE",
           "path": "model_api.go",
-          "line": 423
+          "line": 444
         }
       ],
       "verifications": [
@@ -23482,32 +23482,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERACTORSANDVECTORS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 102
+          "line": 103
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERASSETS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCOMPLIANCEANDVIEWIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 242
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCONTROLSRISKSPOAM",
           "path": "internal/validate/bundle_ids.go",
-          "line": 158
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERDECISIONSREQUIREMENTSGROUPS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 74
+          "line": 75
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTEREVENTSANDFLOWS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 206
+          "line": 207
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERIDS",
@@ -23517,32 +23517,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERINTERFACES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 126
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERMACHINES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 187
+          "line": 188
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERREFERENCEDELEMENTS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 115
+          "line": 116
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTHREATIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 219
+          "line": 220
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 174
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERUNITS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 89
+          "line": 90
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-REQUIREMENTS-GO--CHECKAPPLIESTO",
@@ -23847,27 +23847,27 @@
         {
           "symbol": "CODE-MODEL-API-GO--BUILDAUTHORINGCONTRACT",
           "path": "model_api.go",
-          "line": 416
+          "line": 437
         },
         {
           "symbol": "CODE-MODEL-API-GO--LOADBUNDLE",
           "path": "model_api.go",
-          "line": 349
+          "line": 370
         },
         {
           "symbol": "CODE-MODEL-API-GO--LOADWORKSPACE",
           "path": "model_api.go",
-          "line": 423
+          "line": 444
         },
         {
           "symbol": "CODE-MODEL-API-GO--PARSEQUALIFIEDREFERENCE",
           "path": "model_api.go",
-          "line": 453
+          "line": 474
         },
         {
           "symbol": "CODE-MODEL-API-GO--QUALIFYREFERENCE",
           "path": "model_api.go",
-          "line": 446
+          "line": 467
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--VALIDATEBUNDLE",
@@ -24949,17 +24949,17 @@
         {
           "symbol": "CODE-MODEL-API-GO--LOADBUNDLE",
           "path": "model_api.go",
-          "line": 349
+          "line": 370
         },
         {
           "symbol": "CODE-MODEL-API-GO--PARSEQUALIFIEDREFERENCE",
           "path": "model_api.go",
-          "line": 453
+          "line": 474
         },
         {
           "symbol": "CODE-MODEL-API-GO--QUALIFYREFERENCE",
           "path": "model_api.go",
-          "line": 446
+          "line": 467
         }
       ],
       "verifications": [
@@ -25364,12 +25364,12 @@
         {
           "symbol": "CODE-MODEL-API-GO--BUILDAUTHORINGCONTRACT",
           "path": "model_api.go",
-          "line": 416
+          "line": 437
         },
         {
           "symbol": "CODE-MODEL-API-GO--LOADBUNDLE",
           "path": "model_api.go",
-          "line": 349
+          "line": 370
         }
       ],
       "verifications": [
@@ -25706,7 +25706,7 @@
         {
           "symbol": "CODE-MODEL-API-GO--LOADBUNDLE",
           "path": "model_api.go",
-          "line": 349
+          "line": 370
         }
       ],
       "verifications": [
@@ -26813,7 +26813,7 @@
         {
           "symbol": "CODE-MODEL-API-GO--FINDWORKSPACEWITH",
           "path": "model_api.go",
-          "line": 439
+          "line": 460
         }
       ],
       "verifications": [
@@ -27950,32 +27950,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERACTORSANDVECTORS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 102
+          "line": 103
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERASSETS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCOMPLIANCEANDVIEWIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 242
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCONTROLSRISKSPOAM",
           "path": "internal/validate/bundle_ids.go",
-          "line": 158
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERDECISIONSREQUIREMENTSGROUPS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 74
+          "line": 75
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTEREVENTSANDFLOWS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 206
+          "line": 207
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERIDS",
@@ -27985,32 +27985,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERINTERFACES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 126
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERMACHINES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 187
+          "line": 188
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERREFERENCEDELEMENTS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 115
+          "line": 116
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTHREATIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 219
+          "line": 220
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 174
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERUNITS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 89
+          "line": 90
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-REQUIREMENTS-GO--CHECKAPPLIESTO",
@@ -30744,32 +30744,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERACTORSANDVECTORS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 102
+          "line": 103
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERASSETS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCOMPLIANCEANDVIEWIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 242
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCONTROLSRISKSPOAM",
           "path": "internal/validate/bundle_ids.go",
-          "line": 158
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERDECISIONSREQUIREMENTSGROUPS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 74
+          "line": 75
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTEREVENTSANDFLOWS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 206
+          "line": 207
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERIDS",
@@ -30779,32 +30779,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERINTERFACES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 126
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERMACHINES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 187
+          "line": 188
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERREFERENCEDELEMENTS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 115
+          "line": 116
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTHREATIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 219
+          "line": 220
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 174
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERUNITS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 89
+          "line": 90
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-REQUIREMENTS-GO--CHECKAPPLIESTO",
@@ -31789,7 +31789,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AUTHORING-RULES-GO--AUTHORINGRULES",
           "path": "internal/validate/authoring_rules.go",
-          "line": 408
+          "line": 409
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
@@ -31964,32 +31964,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERACTORSANDVECTORS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 102
+          "line": 103
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERASSETS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCOMPLIANCEANDVIEWIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 242
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCONTROLSRISKSPOAM",
           "path": "internal/validate/bundle_ids.go",
-          "line": 158
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERDECISIONSREQUIREMENTSGROUPS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 74
+          "line": 75
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTEREVENTSANDFLOWS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 206
+          "line": 207
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERIDS",
@@ -31999,32 +31999,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERINTERFACES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 126
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERMACHINES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 187
+          "line": 188
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERREFERENCEDELEMENTS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 115
+          "line": 116
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTHREATIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 219
+          "line": 220
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 174
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERUNITS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 89
+          "line": 90
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-REQUIREMENTS-GO--CHECKAPPLIESTO",
@@ -32439,7 +32439,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AUTHORING-RULES-GO--AUTHORINGRULES",
           "path": "internal/validate/authoring_rules.go",
-          "line": 408
+          "line": 409
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
@@ -32614,32 +32614,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERACTORSANDVECTORS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 102
+          "line": 103
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERASSETS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCOMPLIANCEANDVIEWIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 242
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCONTROLSRISKSPOAM",
           "path": "internal/validate/bundle_ids.go",
-          "line": 158
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERDECISIONSREQUIREMENTSGROUPS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 74
+          "line": 75
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTEREVENTSANDFLOWS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 206
+          "line": 207
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERIDS",
@@ -32649,32 +32649,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERINTERFACES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 126
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERMACHINES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 187
+          "line": 188
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERREFERENCEDELEMENTS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 115
+          "line": 116
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTHREATIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 219
+          "line": 220
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 174
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERUNITS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 89
+          "line": 90
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-REQUIREMENTS-GO--CHECKAPPLIESTO",
@@ -33382,7 +33382,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AUTHORING-RULES-GO--AUTHORINGRULES",
           "path": "internal/validate/authoring_rules.go",
-          "line": 408
+          "line": 409
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
@@ -33557,32 +33557,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERACTORSANDVECTORS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 102
+          "line": 103
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERASSETS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCOMPLIANCEANDVIEWIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 242
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCONTROLSRISKSPOAM",
           "path": "internal/validate/bundle_ids.go",
-          "line": 158
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERDECISIONSREQUIREMENTSGROUPS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 74
+          "line": 75
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTEREVENTSANDFLOWS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 206
+          "line": 207
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERIDS",
@@ -33592,32 +33592,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERINTERFACES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 126
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERMACHINES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 187
+          "line": 188
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERREFERENCEDELEMENTS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 115
+          "line": 116
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTHREATIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 219
+          "line": 220
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 174
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERUNITS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 89
+          "line": 90
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-REQUIREMENTS-GO--CHECKAPPLIESTO",
@@ -34043,22 +34043,22 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AUTHORING-RULES-GO--AUTHORINGRULES",
           "path": "internal/validate/authoring_rules.go",
-          "line": 408
+          "line": 409
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AUTHORING-RULES-GO--FIELDSETS",
           "path": "internal/validate/authoring_rules.go",
-          "line": 292
+          "line": 293
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AUTHORING-RULES-GO--PUBLICATIONSECTIONS",
           "path": "internal/validate/authoring_rules.go",
-          "line": 265
+          "line": 266
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AUTHORING-RULES-GO--YAMLFIELDS",
           "path": "internal/validate/authoring_rules.go",
-          "line": 278
+          "line": 279
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--AUTHORINGRULES",
@@ -34506,32 +34506,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERACTORSANDVECTORS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 102
+          "line": 103
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERASSETS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCOMPLIANCEANDVIEWIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 242
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCONTROLSRISKSPOAM",
           "path": "internal/validate/bundle_ids.go",
-          "line": 158
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERDECISIONSREQUIREMENTSGROUPS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 74
+          "line": 75
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTEREVENTSANDFLOWS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 206
+          "line": 207
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERIDS",
@@ -34541,32 +34541,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERINTERFACES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 126
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERMACHINES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 187
+          "line": 188
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERREFERENCEDELEMENTS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 115
+          "line": 116
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTHREATIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 219
+          "line": 220
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 174
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERUNITS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 89
+          "line": 90
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-REQUIREMENTS-GO--CHECKAPPLIESTO",
@@ -34956,7 +34956,7 @@
         {
           "symbol": "CODE-MODEL-API-GO--REQUIREMENTLINKMODE",
           "path": "model_api.go",
-          "line": 336
+          "line": 357
         }
       ],
       "verifications": [
@@ -35540,32 +35540,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERACTORSANDVECTORS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 102
+          "line": 103
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERASSETS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCOMPLIANCEANDVIEWIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 242
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCONTROLSRISKSPOAM",
           "path": "internal/validate/bundle_ids.go",
-          "line": 158
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERDECISIONSREQUIREMENTSGROUPS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 74
+          "line": 75
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTEREVENTSANDFLOWS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 206
+          "line": 207
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERIDS",
@@ -35575,32 +35575,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERINTERFACES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 126
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERMACHINES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 187
+          "line": 188
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERREFERENCEDELEMENTS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 115
+          "line": 116
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTHREATIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 219
+          "line": 220
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 174
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERUNITS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 89
+          "line": 90
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-REQUIREMENTS-GO--CHECKAPPLIESTO",
@@ -36468,7 +36468,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AUTHORING-RULES-GO--AUTHORINGRULES",
           "path": "internal/validate/authoring_rules.go",
-          "line": 408
+          "line": 409
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-REQLINKS-GO--CHECKASSUMPTIONS",
@@ -39754,32 +39754,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AUTHORING-RULES-GO--FIELDSETKINDS",
           "path": "internal/validate/authoring_rules.go",
-          "line": 354
+          "line": 355
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AUTHORING-RULES-GO--FIELDTYPES",
           "path": "internal/validate/authoring_rules.go",
-          "line": 341
+          "line": 342
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AUTHORING-RULES-GO--ISEVIDENCESTRUCT",
           "path": "internal/validate/authoring_rules.go",
-          "line": 384
+          "line": 385
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AUTHORING-RULES-GO--MARKEVIDENCEFIELDS",
           "path": "internal/validate/authoring_rules.go",
-          "line": 369
+          "line": 370
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AUTHORING-RULES-GO--TYPEDFIELDS",
           "path": "internal/validate/authoring_rules.go",
-          "line": 391
+          "line": 392
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AUTHORING-RULES-GO--YAMLTYPE",
           "path": "internal/validate/authoring_rules.go",
-          "line": 313
+          "line": 314
         }
       ],
       "verifications": [
@@ -40583,7 +40583,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AUTHORING-RULES-GO--AUTHORINGRULES",
           "path": "internal/validate/authoring_rules.go",
-          "line": 408
+          "line": 409
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-ARCHITECTURE-GO--CHECKCOMPLIANCECONTROLIDS",
@@ -40758,32 +40758,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERACTORSANDVECTORS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 102
+          "line": 103
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERASSETS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCOMPLIANCEANDVIEWIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 242
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCONTROLSRISKSPOAM",
           "path": "internal/validate/bundle_ids.go",
-          "line": 158
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERDECISIONSREQUIREMENTSGROUPS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 74
+          "line": 75
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTEREVENTSANDFLOWS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 206
+          "line": 207
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERIDS",
@@ -40793,32 +40793,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERINTERFACES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 126
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERMACHINES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 187
+          "line": 188
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERREFERENCEDELEMENTS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 115
+          "line": 116
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTHREATIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 219
+          "line": 220
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 174
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERUNITS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 89
+          "line": 90
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-REQUIREMENTS-GO--CHECKAPPLIESTO",
@@ -41238,7 +41238,7 @@
         {
           "symbol": "CODE-MODEL-API-GO--TIERRANK",
           "path": "model_api.go",
-          "line": 328
+          "line": 349
         },
         {
           "symbol": "CODE-VALIDATE-API-GO--EFFECTIVETIER",
@@ -41521,7 +41521,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AUTHORING-RULES-GO--AUTHORINGRULES",
           "path": "internal/validate/authoring_rules.go",
-          "line": 408
+          "line": 409
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-DIAGNOSTIC-GO--ESCAPECONTROL",
@@ -42092,32 +42092,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERACTORSANDVECTORS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 102
+          "line": 103
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERASSETS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCOMPLIANCEANDVIEWIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 242
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCONTROLSRISKSPOAM",
           "path": "internal/validate/bundle_ids.go",
-          "line": 158
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERDECISIONSREQUIREMENTSGROUPS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 74
+          "line": 75
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTEREVENTSANDFLOWS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 206
+          "line": 207
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERIDS",
@@ -42127,32 +42127,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERINTERFACES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 126
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERMACHINES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 187
+          "line": 188
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERREFERENCEDELEMENTS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 115
+          "line": 116
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTHREATIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 219
+          "line": 220
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 174
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERUNITS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 89
+          "line": 90
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-REQUIREMENTS-GO--CHECKAPPLIESTO",
@@ -42839,32 +42839,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERACTORSANDVECTORS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 102
+          "line": 103
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERASSETS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCOMPLIANCEANDVIEWIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 242
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCONTROLSRISKSPOAM",
           "path": "internal/validate/bundle_ids.go",
-          "line": 158
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERDECISIONSREQUIREMENTSGROUPS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 74
+          "line": 75
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTEREVENTSANDFLOWS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 206
+          "line": 207
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERIDS",
@@ -42874,32 +42874,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERINTERFACES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 126
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERMACHINES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 187
+          "line": 188
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERREFERENCEDELEMENTS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 115
+          "line": 116
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTHREATIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 219
+          "line": 220
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 174
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERUNITS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 89
+          "line": 90
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-REQUIREMENTS-GO--CHECKAPPLIESTO",
@@ -43715,7 +43715,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AUTHORING-RULES-GO--AUTHORINGRULES",
           "path": "internal/validate/authoring_rules.go",
-          "line": 408
+          "line": 409
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AUTHORING-RULES-GO--SETOF",
@@ -44020,32 +44020,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERACTORSANDVECTORS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 102
+          "line": 103
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERASSETS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCOMPLIANCEANDVIEWIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 242
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCONTROLSRISKSPOAM",
           "path": "internal/validate/bundle_ids.go",
-          "line": 158
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERDECISIONSREQUIREMENTSGROUPS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 74
+          "line": 75
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTEREVENTSANDFLOWS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 206
+          "line": 207
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERIDS",
@@ -44055,32 +44055,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERINTERFACES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 126
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERMACHINES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 187
+          "line": 188
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERREFERENCEDELEMENTS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 115
+          "line": 116
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTHREATIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 219
+          "line": 220
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 174
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERUNITS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 89
+          "line": 90
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-REQUIREMENTS-GO--CHECKAPPLIESTO",
@@ -44590,32 +44590,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERACTORSANDVECTORS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 102
+          "line": 103
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERASSETS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCOMPLIANCEANDVIEWIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 242
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCONTROLSRISKSPOAM",
           "path": "internal/validate/bundle_ids.go",
-          "line": 158
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERDECISIONSREQUIREMENTSGROUPS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 74
+          "line": 75
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTEREVENTSANDFLOWS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 206
+          "line": 207
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERIDS",
@@ -44625,32 +44625,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERINTERFACES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 126
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERMACHINES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 187
+          "line": 188
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERREFERENCEDELEMENTS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 115
+          "line": 116
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTHREATIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 219
+          "line": 220
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 174
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERUNITS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 89
+          "line": 90
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-REQUIREMENTS-GO--CHECKAPPLIESTO",
@@ -46076,32 +46076,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERACTORSANDVECTORS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 102
+          "line": 103
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERASSETS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCOMPLIANCEANDVIEWIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 242
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCONTROLSRISKSPOAM",
           "path": "internal/validate/bundle_ids.go",
-          "line": 158
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERDECISIONSREQUIREMENTSGROUPS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 74
+          "line": 75
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTEREVENTSANDFLOWS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 206
+          "line": 207
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERIDS",
@@ -46111,32 +46111,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERINTERFACES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 126
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERMACHINES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 187
+          "line": 188
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERREFERENCEDELEMENTS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 115
+          "line": 116
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTHREATIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 219
+          "line": 220
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 174
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERUNITS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 89
+          "line": 90
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-REQUIREMENTS-GO--CHECKAPPLIESTO",
@@ -46828,32 +46828,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERACTORSANDVECTORS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 102
+          "line": 103
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERASSETS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 139
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCOMPLIANCEANDVIEWIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 242
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERCONTROLSRISKSPOAM",
           "path": "internal/validate/bundle_ids.go",
-          "line": 158
+          "line": 159
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERDECISIONSREQUIREMENTSGROUPS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 74
+          "line": 75
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTEREVENTSANDFLOWS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 206
+          "line": 207
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERIDS",
@@ -46863,32 +46863,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERINTERFACES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 126
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERMACHINES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 187
+          "line": 188
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERREFERENCEDELEMENTS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 115
+          "line": 116
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTHREATIDS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 219
+          "line": 220
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERTRUSTBOUNDARIES",
           "path": "internal/validate/bundle_ids.go",
-          "line": 174
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERUNITS",
           "path": "internal/validate/bundle_ids.go",
-          "line": 89
+          "line": 90
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-REQUIREMENTS-GO--CHECKAPPLIESTO",
@@ -56337,17 +56337,17 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--ADD",
           "path": "internal/model/entities.go",
-          "line": 291
+          "line": 292
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--BUILDENTITYINDEX",
           "path": "internal/model/entities.go",
-          "line": 135
+          "line": 136
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--ENTITYITEMS",
           "path": "internal/model/entities.go",
-          "line": 242
+          "line": 243
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--FIND",
@@ -56357,122 +56357,122 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--HASID",
           "path": "internal/model/entities.go",
-          "line": 258
+          "line": 259
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--ISENTITYLIST",
           "path": "internal/model/entities.go",
-          "line": 265
+          "line": 266
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--JOIN",
           "path": "internal/model/entities.go",
-          "line": 312
+          "line": 313
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--KEEPRELATIONSHIPS",
           "path": "internal/model/entities.go",
-          "line": 373
+          "line": 374
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--KINDFOR",
           "path": "internal/model/entities.go",
-          "line": 451
+          "line": 452
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--KINDIN",
           "path": "internal/model/entities.go",
-          "line": 467
+          "line": 468
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--KNOWN",
           "path": "internal/model/entities.go",
-          "line": 382
+          "line": 383
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--LINK",
           "path": "internal/model/entities.go",
-          "line": 415
+          "line": 416
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--REFERENCELESS",
           "path": "internal/model/entities.go",
-          "line": 398
+          "line": 399
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--REFERENCES",
           "path": "internal/model/entities.go",
-          "line": 354
+          "line": 355
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--RELATIONSHIPOF",
           "path": "internal/model/entities.go",
-          "line": 339
+          "line": 340
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--RELATIONSHIPS",
           "path": "internal/model/entities.go",
-          "line": 328
+          "line": 329
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--SCAN",
           "path": "internal/model/entities.go",
-          "line": 422
+          "line": 423
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--SCANFIELDS",
           "path": "internal/model/entities.go",
-          "line": 364
+          "line": 365
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--SCANSTRING",
           "path": "internal/model/entities.go",
-          "line": 440
+          "line": 441
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--SINGULAR",
           "path": "internal/model/entities.go",
-          "line": 499
+          "line": 500
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--SNAKE",
           "path": "internal/model/entities.go",
-          "line": 486
+          "line": 487
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--SORTEDKEYS",
           "path": "internal/model/entities.go",
-          "line": 510
+          "line": 511
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--SORTEDREFERENCES",
           "path": "internal/model/entities.go",
-          "line": 388
+          "line": 389
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--SPLITENTITYFIELDS",
           "path": "internal/model/entities.go",
-          "line": 276
+          "line": 277
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--TITLEOF",
           "path": "internal/model/entities.go",
-          "line": 475
+          "line": 476
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--WALK",
           "path": "internal/model/entities.go",
-          "line": 205
+          "line": 206
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--WALKLIST",
           "path": "internal/model/entities.go",
-          "line": 227
+          "line": 228
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--WALKMAP",
           "path": "internal/model/entities.go",
-          "line": 215
+          "line": 216
         }
       ],
       "verifications": [
@@ -57016,7 +57016,7 @@
         {
           "symbol": "CODE-MODEL-API-GO--LOADBUNDLE",
           "path": "model_api.go",
-          "line": 349
+          "line": 370
         }
       ],
       "verifications": [
@@ -57379,7 +57379,7 @@
         {
           "symbol": "CODE-MODEL-API-GO--LOADBUNDLE",
           "path": "model_api.go",
-          "line": 349
+          "line": 370
         }
       ],
       "verifications": [
@@ -58592,12 +58592,12 @@
         {
           "symbol": "CODE-MODEL-API-GO--CANONICALMODEL",
           "path": "model_api.go",
-          "line": 360
+          "line": 381
         },
         {
           "symbol": "CODE-MODEL-API-GO--WRITEMERGEDMODEL",
           "path": "model_api.go",
-          "line": 369
+          "line": 390
         }
       ],
       "verifications": [
@@ -58640,32 +58640,32 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AUTHORING-RULES-GO--AUTHORINGRULES",
           "path": "internal/validate/authoring_rules.go",
-          "line": 408
+          "line": 409
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--APPLYMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 201
+          "line": 213
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--APPLYTIERPOLICYWITH",
           "path": "internal/validate/rollout.go",
-          "line": 245
+          "line": 257
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--ROLLOUTINDEX",
           "path": "internal/validate/rollout.go",
-          "line": 146
+          "line": 158
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--RULEROLLOUTS",
           "path": "internal/validate/rollout.go",
-          "line": 137
+          "line": 149
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--WITHROLLOUTMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 168
+          "line": 180
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLY",
@@ -58799,27 +58799,27 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--APPLYMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 201
+          "line": 213
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--APPLYTIERPOLICYWITH",
           "path": "internal/validate/rollout.go",
-          "line": 245
+          "line": 257
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--ENFORCENEWHINT",
           "path": "internal/validate/rollout.go",
-          "line": 219
+          "line": 231
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--WITHENFORCENEWHINT",
           "path": "internal/validate/rollout.go",
-          "line": 230
+          "line": 242
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--WITHROLLOUTMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 168
+          "line": 180
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYDEFER",
@@ -59667,52 +59667,52 @@
         {
           "symbol": "CODE-INTERNAL-MCP-PATCH-ACCEPTANCE-GO--ACCEPTANCEWRITEPROBLEM",
           "path": "internal/mcp/patch_acceptance.go",
-          "line": 32
+          "line": 34
         },
         {
           "symbol": "CODE-INTERNAL-MCP-PATCH-ACCEPTANCE-GO--ANYENTRY",
           "path": "internal/mcp/patch_acceptance.go",
-          "line": 111
+          "line": 113
         },
         {
           "symbol": "CODE-INTERNAL-MCP-PATCH-ACCEPTANCE-GO--CARRIESACCEPTANCE",
           "path": "internal/mcp/patch_acceptance.go",
-          "line": 95
+          "line": 97
         },
         {
           "symbol": "CODE-INTERNAL-MCP-PATCH-ACCEPTANCE-GO--CARRIESACCEPTINGVALUE",
           "path": "internal/mcp/patch_acceptance.go",
-          "line": 104
+          "line": 106
         },
         {
           "symbol": "CODE-INTERNAL-MCP-PATCH-ACCEPTANCE-GO--ISACCEPTANCEFIELD",
           "path": "internal/mcp/patch_acceptance.go",
-          "line": 68
+          "line": 70
         },
         {
           "symbol": "CODE-INTERNAL-MCP-PATCH-ACCEPTANCE-GO--ISACCEPTINGVALUE",
           "path": "internal/mcp/patch_acceptance.go",
-          "line": 85
+          "line": 87
         },
         {
           "symbol": "CODE-INTERNAL-MCP-PATCH-ACCEPTANCE-GO--MAPHASENTRY",
           "path": "internal/mcp/patch_acceptance.go",
-          "line": 124
+          "line": 126
         },
         {
           "symbol": "CODE-INTERNAL-MCP-PATCH-ACCEPTANCE-GO--OPACCEPTANCEPROBLEM",
           "path": "internal/mcp/patch_acceptance.go",
-          "line": 45
+          "line": 47
         },
         {
           "symbol": "CODE-INTERNAL-MCP-PATCH-ACCEPTANCE-GO--SETSACCEPTED",
           "path": "internal/mcp/patch_acceptance.go",
-          "line": 76
+          "line": 78
         },
         {
           "symbol": "CODE-INTERNAL-MCP-PATCH-ACCEPTANCE-GO--WRITESRECORD",
           "path": "internal/mcp/patch_acceptance.go",
-          "line": 62
+          "line": 64
         },
         {
           "symbol": "CODE-INTERNAL-MCP-PATCH-GO--MODELPATCH",
@@ -60044,12 +60044,12 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--DEFERSINBUNDLE",
           "path": "internal/validate/rollout.go",
-          "line": 189
+          "line": 201
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--WITHROLLOUTMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 168
+          "line": 180
         }
       ],
       "verifications": [
@@ -61385,7 +61385,7 @@
         {
           "symbol": "CODE-MODEL-API-GO--LOADBUNDLE",
           "path": "model_api.go",
-          "line": 349
+          "line": 370
         }
       ],
       "verifications": [
@@ -63442,7 +63442,7 @@
         {
           "symbol": "CODE-MODEL-API-GO--REQUIREMENTKINDOF",
           "path": "model_api.go",
-          "line": 321
+          "line": 342
         }
       ],
       "verifications": [
@@ -64943,22 +64943,22 @@
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-REFS-GO--ALLREFERENCES",
           "path": "internal/datamodel/refs.go",
-          "line": 438
+          "line": 441
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-REFS-GO--NOPROBE",
           "path": "internal/datamodel/refs.go",
-          "line": 130
+          "line": 131
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-REFS-GO--PROBE",
           "path": "internal/datamodel/refs.go",
-          "line": 123
+          "line": 124
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-REFS-GO--REF",
           "path": "internal/datamodel/refs.go",
-          "line": 117
+          "line": 118
         },
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-SCHEMA-GO--DEFINITIONDOC",
@@ -66040,17 +66040,17 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--ADDOPTIONALDOCUMENTS",
           "path": "internal/model/entities.go",
-          "line": 175
+          "line": 176
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--KINDIN",
           "path": "internal/model/entities.go",
-          "line": 467
+          "line": 468
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--TRACELINKS",
           "path": "internal/model/entities.go",
-          "line": 188
+          "line": 189
         }
       ],
       "verifications": [
@@ -66369,17 +66369,17 @@
         {
           "symbol": "CODE-INTERNAL-DATAMODEL-REFS-GO--EREF",
           "path": "internal/datamodel/refs.go",
-          "line": 143
+          "line": 144
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BLOCK",
           "path": "internal/model/electronics.go",
-          "line": 259
+          "line": 260
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BOARD",
           "path": "internal/model/electronics.go",
-          "line": 53
+          "line": 54
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--ELECTRONICSDOCUMENT",
@@ -66394,37 +66394,37 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--ELECTRONICSVERIFICATION",
           "path": "internal/model/electronics.go",
-          "line": 599
+          "line": 610
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--LAYOUTCONSTRAINT",
           "path": "internal/model/electronics.go",
-          "line": 499
+          "line": 500
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--NETCLASS",
           "path": "internal/model/electronics.go",
-          "line": 486
+          "line": 487
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PART",
           "path": "internal/model/electronics.go",
-          "line": 519
+          "line": 522
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PORT",
           "path": "internal/model/electronics.go",
-          "line": 380
+          "line": 381
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--RAIL",
           "path": "internal/model/electronics.go",
-          "line": 401
+          "line": 402
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--ADDOPTIONALDOCUMENTS",
           "path": "internal/model/entities.go",
-          "line": 175
+          "line": 176
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-LOAD-GO--OPTIONALSLOTS",
@@ -66444,7 +66444,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--IDSOF",
           "path": "internal/validate/bundle_ids.go",
-          "line": 63
+          "line": 64
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERELECTRONICS",
@@ -66459,27 +66459,27 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ADD",
           "path": "internal/validate/electronics.go",
-          "line": 171
+          "line": 173
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ADDELECTRONICSKINDS",
           "path": "internal/validate/electronics.go",
-          "line": 98
+          "line": 99
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--BOARDANDBLOCKREFS",
           "path": "internal/validate/electronics.go",
-          "line": 205
+          "line": 208
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKREFERENCE",
           "path": "internal/validate/electronics.go",
-          "line": 149
+          "line": 151
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKREFERENCES",
           "path": "internal/validate/electronics.go",
-          "line": 138
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ELECTRONICSDIAGNOSTICS",
@@ -66489,37 +66489,37 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ELECTRONICSKINDS",
           "path": "internal/validate/electronics.go",
-          "line": 68
+          "line": 69
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--MANYREF",
           "path": "internal/validate/electronics.go",
-          "line": 130
+          "line": 132
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ONEREF",
           "path": "internal/validate/electronics.go",
-          "line": 123
+          "line": 125
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--OPTIONALREF",
           "path": "internal/validate/electronics.go",
-          "line": 262
+          "line": 265
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--PARTANDVERIFICATIONREFS",
           "path": "internal/validate/electronics.go",
-          "line": 244
+          "line": 247
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--RAILANDPORTREFS",
           "path": "internal/validate/electronics.go",
-          "line": 221
+          "line": 224
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--REFERENCES",
           "path": "internal/validate/electronics.go",
-          "line": 179
+          "line": 181
         }
       ],
       "verifications": [
@@ -66578,7 +66578,7 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-CODES-GO--SEVERITYOF",
           "path": "internal/electronics/codes.go",
-          "line": 80
+          "line": 85
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-NETS-GO--CHECKNETLISTFRESH",
@@ -66613,37 +66613,37 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--ABS",
           "path": "internal/electronics/scan.go",
-          "line": 261
+          "line": 262
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--NEWINDEX",
           "path": "internal/electronics/scan.go",
-          "line": 81
+          "line": 82
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--READ",
           "path": "internal/electronics/scan.go",
-          "line": 226
+          "line": 227
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--READNETLIST",
           "path": "internal/electronics/scan.go",
-          "line": 244
+          "line": 245
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--REPORT",
           "path": "internal/electronics/scan.go",
-          "line": 203
+          "line": 204
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--RUN",
           "path": "internal/electronics/scan.go",
-          "line": 163
+          "line": 164
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--SCAN",
           "path": "internal/electronics/scan.go",
-          "line": 125
+          "line": 126
         },
         {
           "symbol": "CODE-INTERNAL-KICAD-NETLIST-GO--FIELDMAP",
@@ -66883,12 +66883,12 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BOARD",
           "path": "internal/model/electronics.go",
-          "line": 53
+          "line": 54
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-RULES-GO--ELECTRONICSREMEDY",
           "path": "internal/validate/electronics_rules.go",
-          "line": 81
+          "line": 86
         }
       ],
       "verifications": [
@@ -66946,7 +66946,7 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-OWNERSHIP-GO--CHECKSYMBOLS",
           "path": "internal/electronics/ownership.go",
-          "line": 132
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-OWNERSHIP-GO--SHEETBLOCK",
@@ -66956,27 +66956,27 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-OWNERSHIP-GO--SYMBOLBLOCK",
           "path": "internal/electronics/ownership.go",
-          "line": 147
+          "line": 149
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--SCAN",
           "path": "internal/electronics/scan.go",
-          "line": 125
+          "line": 126
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BLOCK",
           "path": "internal/model/electronics.go",
-          "line": 259
+          "line": 260
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--NORMALIZESHEETPATH",
           "path": "internal/model/electronics.go",
-          "line": 361
+          "line": 362
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--SHEETPATH",
           "path": "internal/model/electronics.go",
-          "line": 353
+          "line": 354
         }
       ],
       "verifications": [
@@ -67015,12 +67015,12 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-OWNERSHIP-GO--CHECKSYMBOLLINKS",
           "path": "internal/electronics/ownership.go",
-          "line": 163
+          "line": 165
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-OWNERSHIP-GO--CHECKSYMBOLS",
           "path": "internal/electronics/ownership.go",
-          "line": 132
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-OWNERSHIP-GO--LINK",
@@ -67035,22 +67035,22 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-OWNERSHIP-GO--SYMBOLBLOCK",
           "path": "internal/electronics/ownership.go",
-          "line": 147
+          "line": 149
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--SCAN",
           "path": "internal/electronics/scan.go",
-          "line": 125
+          "line": 126
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--SPLITLIST",
           "path": "internal/electronics/scan.go",
-          "line": 268
+          "line": 269
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BLOCK",
           "path": "internal/model/electronics.go",
-          "line": 259
+          "line": 260
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERELECTRONICS",
@@ -67060,27 +67060,27 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--BOARDANDBLOCKREFS",
           "path": "internal/validate/electronics.go",
-          "line": 205
+          "line": 208
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKREFERENCE",
           "path": "internal/validate/electronics.go",
-          "line": 149
+          "line": 151
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKREFERENCES",
           "path": "internal/validate/electronics.go",
-          "line": 138
+          "line": 140
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ELECTRONICSKINDS",
           "path": "internal/validate/electronics.go",
-          "line": 68
+          "line": 69
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--REFERENCES",
           "path": "internal/validate/electronics.go",
-          "line": 179
+          "line": 181
         }
       ],
       "verifications": [
@@ -67170,42 +67170,42 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--SCAN",
           "path": "internal/electronics/scan.go",
-          "line": 125
+          "line": 126
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--HARDWARESIGNAL",
           "path": "internal/model/electronics.go",
-          "line": 723
+          "line": 734
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PORT",
           "path": "internal/model/electronics.go",
-          "line": 380
+          "line": 381
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--SIGNAL",
           "path": "internal/model/electronics.go",
-          "line": 732
+          "line": 743
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKCARRIEDSIGNALS",
           "path": "internal/validate/electronics.go",
-          "line": 334
+          "line": 337
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKINTERFACESIGNALS",
           "path": "internal/validate/electronics.go",
-          "line": 346
+          "line": 349
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKPORTS",
           "path": "internal/validate/electronics.go",
-          "line": 285
+          "line": 288
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKPORTSIGNAL",
           "path": "internal/validate/electronics.go",
-          "line": 304
+          "line": 307
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ELECTRONICSDIAGNOSTICS",
@@ -67215,17 +67215,17 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--HARDWAREINTERFACES",
           "path": "internal/validate/electronics.go",
-          "line": 272
+          "line": 275
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--RAILANDPORTREFS",
           "path": "internal/validate/electronics.go",
-          "line": 221
+          "line": 224
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--SIGNALNAMES",
           "path": "internal/validate/electronics.go",
-          "line": 319
+          "line": 322
         }
       ],
       "verifications": [
@@ -67271,42 +67271,42 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--RAILON",
           "path": "internal/electronics/scan.go",
-          "line": 105
+          "line": 106
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--SCAN",
           "path": "internal/electronics/scan.go",
-          "line": 125
+          "line": 126
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--GROUNDS",
           "path": "internal/model/electronics.go",
-          "line": 244
+          "line": 245
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--MARGIN",
           "path": "internal/model/electronics.go",
-          "line": 458
+          "line": 459
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--RAIL",
           "path": "internal/model/electronics.go",
-          "line": 401
+          "line": 402
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--RAILLOAD",
           "path": "internal/model/electronics.go",
-          "line": 477
+          "line": 478
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKRAILBUDGET",
           "path": "internal/validate/electronics.go",
-          "line": 377
+          "line": 380
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKRAILS",
           "path": "internal/validate/electronics.go",
-          "line": 359
+          "line": 362
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ELECTRONICSDIAGNOSTICS",
@@ -67316,12 +67316,12 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--NUM",
           "path": "internal/validate/electronics.go",
-          "line": 390
+          "line": 393
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--RAILANDPORTREFS",
           "path": "internal/validate/electronics.go",
-          "line": 221
+          "line": 224
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-POWER-GO--OWN",
@@ -67387,32 +67387,32 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--SCAN",
           "path": "internal/electronics/scan.go",
-          "line": 125
+          "line": 126
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BAND",
           "path": "internal/model/electronics.go",
-          "line": 469
+          "line": 470
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BOUNDED",
           "path": "internal/model/electronics.go",
-          "line": 755
+          "line": 766
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PART",
           "path": "internal/model/electronics.go",
-          "line": 519
+          "line": 522
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--REQUIREMENTQUANTITY",
           "path": "internal/model/electronics.go",
-          "line": 745
+          "line": 756
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--SUPPLYPIN",
           "path": "internal/model/electronics.go",
-          "line": 580
+          "line": 588
         },
         {
           "symbol": "CODE-INTERNAL-REQLINT-REQUIREMENT-MODELING-GO--KINDEXEMPT",
@@ -67422,12 +67422,12 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKRAILREQUIREMENT",
           "path": "internal/validate/electronics.go",
-          "line": 398
+          "line": 401
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKRAILS",
           "path": "internal/validate/electronics.go",
-          "line": 359
+          "line": 362
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ELECTRONICSDIAGNOSTICS",
@@ -67437,12 +67437,12 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--LIMITS",
           "path": "internal/validate/electronics.go",
-          "line": 427
+          "line": 430
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--OUTSIDE",
           "path": "internal/validate/electronics.go",
-          "line": 418
+          "line": 421
         }
       ],
       "verifications": [
@@ -67483,27 +67483,27 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--SCAN",
           "path": "internal/electronics/scan.go",
-          "line": 125
+          "line": 126
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--I2CADDRESS",
           "path": "internal/model/electronics.go",
-          "line": 589
+          "line": 599
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PART",
           "path": "internal/model/electronics.go",
-          "line": 519
+          "line": 522
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKPARTADDRESS",
           "path": "internal/validate/electronics.go",
-          "line": 477
+          "line": 480
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKPARTS",
           "path": "internal/validate/electronics.go",
-          "line": 442
+          "line": 445
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ELECTRONICSDIAGNOSTICS",
@@ -67513,7 +67513,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--PARTANDVERIFICATIONREFS",
           "path": "internal/validate/electronics.go",
-          "line": 244
+          "line": 247
         }
       ],
       "verifications": [
@@ -67545,27 +67545,27 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-OWNERSHIP-GO--CHECKSYMBOLPART",
           "path": "internal/electronics/ownership.go",
-          "line": 175
+          "line": 177
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-OWNERSHIP-GO--CHECKSYMBOLS",
           "path": "internal/electronics/ownership.go",
-          "line": 132
+          "line": 133
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--SCAN",
           "path": "internal/electronics/scan.go",
-          "line": 125
+          "line": 126
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PART",
           "path": "internal/model/electronics.go",
-          "line": 519
+          "line": 522
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKPARTS",
           "path": "internal/validate/electronics.go",
-          "line": 442
+          "line": 445
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ELECTRONICSDIAGNOSTICS",
@@ -67575,7 +67575,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--MISSINGPARTFIELDS",
           "path": "internal/validate/electronics.go",
-          "line": 459
+          "line": 462
         }
       ],
       "verifications": [
@@ -67691,37 +67691,37 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--SCAN",
           "path": "internal/electronics/scan.go",
-          "line": 125
+          "line": 126
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--ELECTRONICSOUTPUTS",
           "path": "internal/model/electronics.go",
-          "line": 707
+          "line": 718
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--LAYOUTCONSTRAINT",
           "path": "internal/model/electronics.go",
-          "line": 499
+          "line": 500
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--NETCLASS",
           "path": "internal/model/electronics.go",
-          "line": 486
+          "line": 487
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKCONSTRAINTS",
           "path": "internal/validate/electronics.go",
-          "line": 494
+          "line": 497
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKNETCLASSPATTERNS",
           "path": "internal/validate/electronics.go",
-          "line": 508
+          "line": 511
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CONSTRAINTUNITPROBLEM",
           "path": "internal/validate/electronics.go",
-          "line": 522
+          "line": 525
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ELECTRONICSDIAGNOSTICS",
@@ -67890,7 +67890,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--ELECTRONICSVERIFICATION",
           "path": "internal/model/electronics.go",
-          "line": 599
+          "line": 610
         },
         {
           "symbol": "CODE-INTERNAL-TRACE-INTERFACES-GO--CODEREFOF",
@@ -67900,7 +67900,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--PARTANDVERIFICATIONREFS",
           "path": "internal/validate/electronics.go",
-          "line": 244
+          "line": 247
         }
       ],
       "verifications": [
@@ -68056,12 +68056,12 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--SCAN",
           "path": "internal/electronics/scan.go",
-          "line": 125
+          "line": 126
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--ELECTRONICSOUTPUTS",
           "path": "internal/model/electronics.go",
-          "line": 707
+          "line": 718
         }
       ],
       "verifications": [
@@ -68234,22 +68234,22 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--CHECKDESIGNPACKAGE",
           "path": "internal/electronics/scan.go",
-          "line": 190
+          "line": 191
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--OPTIONALFILE",
           "path": "internal/electronics/scan.go",
-          "line": 215
+          "line": 216
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--RUN",
           "path": "internal/electronics/scan.go",
-          "line": 163
+          "line": 164
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--SCAN",
           "path": "internal/electronics/scan.go",
-          "line": 125
+          "line": 126
         },
         {
           "symbol": "CODE-INTERNAL-KICAD-NETLIST-GO--COMPONENT",
@@ -68339,7 +68339,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BOARD",
           "path": "internal/model/electronics.go",
-          "line": 53
+          "line": 54
         }
       ],
       "verifications": [
@@ -68365,7 +68365,7 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-CODES-GO--SEVERITYOF",
           "path": "internal/electronics/codes.go",
-          "line": 80
+          "line": 85
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-DRC-GO--CHECKDRC",
@@ -68400,12 +68400,12 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--CHECKDESIGNPACKAGE",
           "path": "internal/electronics/scan.go",
-          "line": 190
+          "line": 191
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--SCAN",
           "path": "internal/electronics/scan.go",
-          "line": 125
+          "line": 126
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-TRACE-GO--REPORTSTATUS",
@@ -68430,7 +68430,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--REPORTWAIVER",
           "path": "internal/model/electronics.go",
-          "line": 635
+          "line": 646
         }
       ],
       "verifications": [
@@ -68495,12 +68495,12 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--CHECKDESIGNPACKAGE",
           "path": "internal/electronics/scan.go",
-          "line": 190
+          "line": 191
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--SCAN",
           "path": "internal/electronics/scan.go",
-          "line": 125
+          "line": 126
         },
         {
           "symbol": "CODE-INTERNAL-KICAD-REPORT-GO--CLASS",
@@ -68520,7 +68520,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PROJECTFILE",
           "path": "internal/model/electronics.go",
-          "line": 90
+          "line": 91
         }
       ],
       "verifications": [
@@ -68545,17 +68545,17 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--ENDOFLIFE",
           "path": "internal/model/electronics.go",
-          "line": 540
+          "line": 545
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PART",
           "path": "internal/model/electronics.go",
-          "line": 519
+          "line": 522
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PARTALTERNATE",
           "path": "internal/model/electronics.go",
-          "line": 552
+          "line": 557
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-DESIGN-GO--CHECKPARTLIFECYCLE",
@@ -68580,7 +68580,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--MISSINGPARTFIELDS",
           "path": "internal/validate/electronics.go",
-          "line": 459
+          "line": 462
         }
       ],
       "verifications": [
@@ -68715,12 +68715,12 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--CHECKDESIGNPACKAGE",
           "path": "internal/electronics/scan.go",
-          "line": 190
+          "line": 191
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--SCAN",
           "path": "internal/electronics/scan.go",
-          "line": 125
+          "line": 126
         },
         {
           "symbol": "CODE-INTERNAL-KICAD-BOM-GO--DNPCELL",
@@ -68775,7 +68775,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BOMFILE",
           "path": "internal/model/electronics.go",
-          "line": 116
+          "line": 117
         }
       ],
       "verifications": [
@@ -68865,12 +68865,12 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--CHECKDESIGNPACKAGE",
           "path": "internal/electronics/scan.go",
-          "line": 190
+          "line": 191
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--SCAN",
           "path": "internal/electronics/scan.go",
-          "line": 125
+          "line": 126
         },
         {
           "symbol": "CODE-INTERNAL-KICAD-BOM-GO--DNPCELL",
@@ -68890,17 +68890,17 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--ALLVARIANTS",
           "path": "internal/model/electronics.go",
-          "line": 105
+          "line": 106
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BOARDVARIANT",
           "path": "internal/model/electronics.go",
-          "line": 136
+          "line": 137
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PARTSUBSTITUTION",
           "path": "internal/model/electronics.go",
-          "line": 147
+          "line": 148
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-DESIGN-GO--CHECKVARIANTNAMES",
@@ -69137,12 +69137,12 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--CHECKDESIGNPACKAGE",
           "path": "internal/electronics/scan.go",
-          "line": 190
+          "line": 191
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--SCAN",
           "path": "internal/electronics/scan.go",
-          "line": 125
+          "line": 126
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-TRACE-GO--RELEASESTATUS",
@@ -69152,22 +69152,22 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BOARDRELEASE",
           "path": "internal/model/electronics.go",
-          "line": 180
+          "line": 181
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--RELEASED",
           "path": "internal/model/electronics.go",
-          "line": 126
+          "line": 127
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--REPORTWAIVER",
           "path": "internal/model/electronics.go",
-          "line": 635
+          "line": 646
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--REQUIRED",
           "path": "internal/model/electronics.go",
-          "line": 189
+          "line": 190
         }
       ],
       "verifications": [
@@ -69564,27 +69564,27 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--AMBIENT",
           "path": "internal/model/electronics.go",
-          "line": 79
+          "line": 80
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--EFFICIENCY",
           "path": "internal/model/electronics.go",
-          "line": 442
+          "line": 443
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PARTREGULATOR",
           "path": "internal/model/electronics.go",
-          "line": 571
+          "line": 577
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PARTTHERMAL",
           "path": "internal/model/electronics.go",
-          "line": 562
+          "line": 567
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--RAILSUPPLY",
           "path": "internal/model/electronics.go",
-          "line": 426
+          "line": 427
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-DESIGN-GO--DESIGNREFS",
@@ -69599,7 +69599,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--CHECKRAILBUDGET",
           "path": "internal/validate/electronics.go",
-          "line": 377
+          "line": 380
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ELECTRONICSDIAGNOSTICS",
@@ -69809,12 +69809,12 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--RUN",
           "path": "internal/electronics/scan.go",
-          "line": 163
+          "line": 164
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--SCAN",
           "path": "internal/electronics/scan.go",
-          "line": 125
+          "line": 126
         },
         {
           "symbol": "CODE-INTERNAL-KICAD-BOM-GO--REFPREFIX",
@@ -69829,7 +69829,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--ISCONNECTORDESIGNATOR",
           "path": "internal/model/electronics.go",
-          "line": 314
+          "line": 315
         }
       ],
       "verifications": [
@@ -69869,7 +69869,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--SIMULATIONMEASURE",
           "path": "internal/model/electronics.go",
-          "line": 624
+          "line": 635
         }
       ],
       "verifications": [
@@ -69924,32 +69924,32 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--RAILON",
           "path": "internal/electronics/scan.go",
-          "line": 105
+          "line": 106
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--SCAN",
           "path": "internal/electronics/scan.go",
-          "line": 125
+          "line": 126
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BOARDMATE",
           "path": "internal/model/electronics.go",
-          "line": 201
+          "line": 202
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--MATEDPIN",
           "path": "internal/model/electronics.go",
-          "line": 229
+          "line": 230
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--MATEEND",
           "path": "internal/model/electronics.go",
-          "line": 212
+          "line": 213
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PINPAIR",
           "path": "internal/model/electronics.go",
-          "line": 220
+          "line": 221
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-DESIGN-GO--ADDMATE",
@@ -70210,7 +70210,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--ELECTRONICSOUTPUTS",
           "path": "internal/model/electronics.go",
-          "line": 707
+          "line": 718
         },
         {
           "symbol": "CODE-INTERNAL-TRACE-INTERFACES-DATA-GO--FOREIGNMARKER",
@@ -70559,7 +70559,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--ELECTRONICSOUTPUTS",
           "path": "internal/model/electronics.go",
-          "line": 707
+          "line": 718
         }
       ],
       "verifications": [
@@ -70593,12 +70593,12 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BOARDSIMULATOR",
           "path": "internal/model/electronics.go",
-          "line": 666
+          "line": 677
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--EXTERNAL",
           "path": "internal/model/electronics.go",
-          "line": 683
+          "line": 694
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ELECTRONICSDIAGNOSTICS",
@@ -70608,7 +70608,7 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--SIMULATORREFS",
           "path": "internal/validate/electronics.go",
-          "line": 192
+          "line": 195
         }
       ],
       "verifications": [
@@ -70737,7 +70737,7 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-CODES-GO--SEVERITYOF",
           "path": "internal/electronics/codes.go",
-          "line": 80
+          "line": 85
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SIMULATOR-PARTS-GO--ACTIVEIC",
@@ -70822,7 +70822,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PART",
           "path": "internal/model/electronics.go",
-          "line": 519
+          "line": 522
         }
       ],
       "verifications": [
@@ -70854,7 +70854,7 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-CODES-GO--SEVERITYOF",
           "path": "internal/electronics/codes.go",
-          "line": 80
+          "line": 85
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SIMULATORS-GO--CHECKCONFIG",
@@ -70879,7 +70879,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--SIMULATORTOOL",
           "path": "internal/model/electronics.go",
-          "line": 692
+          "line": 703
         }
       ],
       "verifications": [
@@ -71427,7 +71427,7 @@
         {
           "symbol": "CODE-INTERNAL-MODEL-ENTITIES-GO--ADDOPTIONALDOCUMENTS",
           "path": "internal/model/entities.go",
-          "line": 175
+          "line": 176
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-STRATEGY-GO--RECORD",
@@ -71883,57 +71883,57 @@
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-OWNERSHIP-GO--BLOCKLABEL",
           "path": "internal/electronics/ownership.go",
-          "line": 222
+          "line": 224
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-OWNERSHIP-GO--CHECKDESIGNATOR",
           "path": "internal/electronics/ownership.go",
-          "line": 209
+          "line": 211
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-OWNERSHIP-GO--CHECKDESIGNATORS",
           "path": "internal/electronics/ownership.go",
-          "line": 194
+          "line": 196
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--RUN",
           "path": "internal/electronics/scan.go",
-          "line": 163
+          "line": 164
         },
         {
           "symbol": "CODE-INTERNAL-ELECTRONICS-SCAN-GO--SCAN",
           "path": "internal/electronics/scan.go",
-          "line": 125
+          "line": 126
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BLOCK",
           "path": "internal/model/electronics.go",
-          "line": 259
+          "line": 260
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--BLOCKOFDESIGNATOR",
           "path": "internal/model/electronics.go",
-          "line": 296
+          "line": 297
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--HASDESIGNATOR",
           "path": "internal/model/electronics.go",
-          "line": 275
+          "line": 276
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--ISCONNECTORDESIGNATOR",
           "path": "internal/model/electronics.go",
-          "line": 314
+          "line": 315
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PORTBLOCK",
           "path": "internal/model/electronics.go",
-          "line": 341
+          "line": 342
         },
         {
           "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PORTBOARD",
           "path": "internal/model/electronics.go",
-          "line": 327
+          "line": 328
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-DESIGNATORS-GO--CHECK",
@@ -72035,12 +72035,12 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-AUTHORING-RULES-GO--YAMLTYPE",
           "path": "internal/validate/authoring_rules.go",
-          "line": 313
+          "line": 314
         },
         {
           "symbol": "CODE-MODEL-API-GO--NEXTSTEPS",
           "path": "model_api.go",
-          "line": 313
+          "line": 334
         }
       ],
       "verifications": [
@@ -72590,6 +72590,471 @@
       "parents": [
         "CAP-EMG-PUBLICATION"
       ]
+    },
+    {
+      "id": "REQ-EMG-374",
+      "text": "When model check is requested, the engineering model go shall read the datasheet records of the electronics document, the datasheet and other documents of each part and the source of each datasheet-derived value group of the part.",
+      "units": [
+        "EVT-MODEL-CHECK-REQUESTED",
+        "FLOW-MODEL-CHECK",
+        "FU-MODEL-LOADER",
+        "FU-VALIDATION-ENGINE"
+      ],
+      "code": [
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-DATASHEET-GO--DATASHEET",
+          "path": "internal/model/electronics_datasheet.go",
+          "line": 132
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-DATASHEET-GO--DATASHEET",
+          "path": "internal/model/electronics_datasheet.go",
+          "line": 26
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-DATASHEET-GO--SOURCEDOC",
+          "path": "internal/model/electronics_datasheet.go",
+          "line": 119
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-DATASHEET-GO--VALUESOURCE",
+          "path": "internal/model/electronics_datasheet.go",
+          "line": 50
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-DATASHEET-GO--VALUEVERIFIED",
+          "path": "internal/model/electronics_datasheet.go",
+          "line": 68
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--I2CADDRESS",
+          "path": "internal/model/electronics.go",
+          "line": 599
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PART",
+          "path": "internal/model/electronics.go",
+          "line": 522
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PARTREGULATOR",
+          "path": "internal/model/electronics.go",
+          "line": 577
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--PARTTHERMAL",
+          "path": "internal/model/electronics.go",
+          "line": 567
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-GO--SUPPLYPIN",
+          "path": "internal/model/electronics.go",
+          "line": 588
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-BUNDLE-IDS-GO--REGISTERELECTRONICS",
+          "path": "internal/validate/bundle_ids.go",
+          "line": 36
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-DATASHEETS-GO--DATASHEETREFS",
+          "path": "internal/validate/electronics_datasheets.go",
+          "line": 31
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-DATASHEETS-GO--SOURCEDOCREFS",
+          "path": "internal/validate/electronics_datasheets.go",
+          "line": 45
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ADDELECTRONICSKINDS",
+          "path": "internal/validate/electronics.go",
+          "line": 99
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ELECTRONICSDIAGNOSTICS",
+          "path": "internal/validate/electronics.go",
+          "line": 45
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--REFERENCES",
+          "path": "internal/validate/electronics.go",
+          "line": 181
+        }
+      ],
+      "verifications": [
+        "VER-INF-TEST-ELECTRONICS_DATASHEETS_TEST-31A202",
+        "VER-INF-TEST-ELECTRONICS_DATASHEET_TEST-9448D1"
+      ],
+      "result": "not-run",
+      "status": "implemented",
+      "parents": [
+        "CAP-EMG-ELECTRONICS"
+      ]
+    },
+    {
+      "id": "REQ-EMG-375",
+      "text": "When model check is requested, the engineering model go shall report each part without a datasheet that has a supply pin, thermal or regulator value group whose source names no document.",
+      "units": [
+        "EVT-MODEL-CHECK-REQUESTED",
+        "FLOW-MODEL-CHECK",
+        "FU-VALIDATION-ENGINE"
+      ],
+      "code": [
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-DATASHEETS-GO--CHECKDATASHEETMISSING",
+          "path": "internal/validate/electronics_datasheets.go",
+          "line": 88
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-DATASHEETS-GO--CHECKDATASHEETS",
+          "path": "internal/validate/electronics_datasheets.go",
+          "line": 58
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ELECTRONICSDIAGNOSTICS",
+          "path": "internal/validate/electronics.go",
+          "line": 45
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-RULE-DOCS-GO--RULEDOCS",
+          "path": "internal/validate/rule_docs.go",
+          "line": 23
+        }
+      ],
+      "verifications": [
+        "VER-INF-TEST-ELECTRONICS_DATASHEETS_TEST-31A202"
+      ],
+      "result": "not-run",
+      "status": "implemented",
+      "parents": [
+        "CAP-EMG-ELECTRONICS"
+      ]
+    },
+    {
+      "id": "REQ-EMG-376",
+      "text": "When model check is requested, the engineering model go shall report each datasheet-derived value group of a part with a datasheet that states no source.",
+      "units": [
+        "EVT-MODEL-CHECK-REQUESTED",
+        "FLOW-MODEL-CHECK",
+        "FU-VALIDATION-ENGINE"
+      ],
+      "code": [
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-DATASHEETS-GO--CHECKDATASHEETS",
+          "path": "internal/validate/electronics_datasheets.go",
+          "line": 58
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-DATASHEETS-GO--CHECKVALUEUNSOURCED",
+          "path": "internal/validate/electronics_datasheets.go",
+          "line": 122
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ELECTRONICSDIAGNOSTICS",
+          "path": "internal/validate/electronics.go",
+          "line": 45
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-RULE-DOCS-GO--RULEDOCS",
+          "path": "internal/validate/rule_docs.go",
+          "line": 23
+        }
+      ],
+      "verifications": [
+        "VER-INF-TEST-ELECTRONICS_DATASHEETS_TEST-31A202"
+      ],
+      "result": "not-run",
+      "status": "implemented",
+      "parents": [
+        "CAP-EMG-ELECTRONICS"
+      ]
+    },
+    {
+      "id": "REQ-EMG-377",
+      "text": "When model check is requested, the engineering model go shall report each part whose part number its datasheet does not cover and each schematic symbol whose datasheet differs from the datasheet of the part with its part number.",
+      "units": [
+        "EVT-MODEL-CHECK-REQUESTED",
+        "FLOW-MODEL-CHECK",
+        "FU-ELECTRONICS-CHECKS",
+        "FU-VALIDATION-ENGINE"
+      ],
+      "code": [
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-CODES-GO--SEVERITYOF",
+          "path": "internal/electronics/codes.go",
+          "line": 85
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-DATASHEETS-GO--CHECKSYMBOLDATASHEET",
+          "path": "internal/electronics/datasheets.go",
+          "line": 25
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-DATASHEETS-GO--DATASHEETPLACES",
+          "path": "internal/electronics/datasheets.go",
+          "line": 91
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-DATASHEETS-GO--KICADPATH",
+          "path": "internal/electronics/datasheets.go",
+          "line": 79
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-DATASHEETS-GO--NAMESDATASHEET",
+          "path": "internal/electronics/datasheets.go",
+          "line": 67
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-DATASHEETS-GO--SYMBOLPART",
+          "path": "internal/electronics/datasheets.go",
+          "line": 46
+        },
+        {
+          "symbol": "CODE-INTERNAL-ELECTRONICS-OWNERSHIP-GO--CHECKSYMBOLS",
+          "path": "internal/electronics/ownership.go",
+          "line": 133
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-DATASHEET-GO--COVERPATTERN",
+          "path": "internal/model/electronics_datasheet.go",
+          "line": 162
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-DATASHEET-GO--COVERSMPN",
+          "path": "internal/model/electronics_datasheet.go",
+          "line": 147
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-DATASHEETS-GO--CHECKDATASHEETCOVERS",
+          "path": "internal/validate/electronics_datasheets.go",
+          "line": 109
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-DATASHEETS-GO--CHECKDATASHEETS",
+          "path": "internal/validate/electronics_datasheets.go",
+          "line": 58
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ELECTRONICSDIAGNOSTICS",
+          "path": "internal/validate/electronics.go",
+          "line": 45
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-RULE-DOCS-GO--RULEDOCS",
+          "path": "internal/validate/rule_docs.go",
+          "line": 23
+        }
+      ],
+      "verifications": [
+        "VER-INF-TEST-DATASHEETS_TEST-EC02FC",
+        "VER-INF-TEST-ELECTRONICS_DATASHEETS_TEST-31A202"
+      ],
+      "result": "not-run",
+      "status": "implemented",
+      "parents": [
+        "CAP-EMG-ELECTRONICS"
+      ]
+    },
+    {
+      "id": "REQ-EMG-378",
+      "text": "When go api call is received, the engineering model go shall give each datasheet-derived value group of each part with its source, the datasheet record the source names and the evidence of the source.",
+      "units": [
+        "DO-MODEL-BUNDLE",
+        "EVT-GO-API-CALL-RECEIVED",
+        "FLOW-GO-READ-MODEL",
+        "FU-MODEL-LOADER",
+        "IF-GO-MODEL-LOADING"
+      ],
+      "code": [
+        {
+          "symbol": "CODE-API-PART-DATASHEETS-GO--PARTVALUESOURCES",
+          "path": "api_part_datasheets.go",
+          "line": 15
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-DATASHEET-GO--DATASHEET",
+          "path": "internal/model/electronics_datasheet.go",
+          "line": 132
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-DATASHEET-GO--EVIDENCE",
+          "path": "internal/model/electronics_datasheet.go",
+          "line": 105
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-DATASHEET-GO--PARTVALUESOURCE",
+          "path": "internal/model/electronics_datasheet.go",
+          "line": 177
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-DATASHEET-GO--PARTVALUESOURCES",
+          "path": "internal/model/electronics_datasheet.go",
+          "line": 225
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-DATASHEET-GO--RESOLVED",
+          "path": "internal/model/electronics_datasheet.go",
+          "line": 239
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-DATASHEET-GO--SOURCEDOC",
+          "path": "internal/model/electronics_datasheet.go",
+          "line": 119
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-DATASHEET-GO--VALUESOURCE",
+          "path": "internal/model/electronics_datasheet.go",
+          "line": 216
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-DATASHEET-GO--VALUESOURCES",
+          "path": "internal/model/electronics_datasheet.go",
+          "line": 194
+        }
+      ],
+      "verifications": [
+        "VER-INF-TEST-API_PART_DATASHEETS_TEST-EBB285",
+        "VER-INF-TEST-ELECTRONICS_DATASHEET_TEST-9448D1"
+      ],
+      "result": "not-run",
+      "status": "implemented",
+      "parents": [
+        "CAP-EMG-GO-API"
+      ]
+    },
+    {
+      "id": "REQ-EMG-379",
+      "text": "When model check is requested, the engineering model go shall report each datasheet value source that an AI agent extracted from the text of a page without a quote of the row.",
+      "units": [
+        "EVT-MODEL-CHECK-REQUESTED",
+        "FLOW-MODEL-CHECK",
+        "FU-VALIDATION-ENGINE"
+      ],
+      "code": [
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-DATASHEETS-GO--CHECKDATASHEETS",
+          "path": "internal/validate/electronics_datasheets.go",
+          "line": 58
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-DATASHEETS-GO--CHECKSOURCEQUOTE",
+          "path": "internal/validate/electronics_datasheets.go",
+          "line": 134
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-DATASHEETS-GO--NEEDSQUOTE",
+          "path": "internal/validate/electronics_datasheets.go",
+          "line": 147
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ELECTRONICSDIAGNOSTICS",
+          "path": "internal/validate/electronics.go",
+          "line": 45
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-RULE-DOCS-GO--RULEDOCS",
+          "path": "internal/validate/rule_docs.go",
+          "line": 23
+        }
+      ],
+      "verifications": [
+        "VER-INF-TEST-ELECTRONICS_DATASHEETS_TEST-31A202"
+      ],
+      "result": "not-run",
+      "status": "implemented",
+      "parents": [
+        "CAP-EMG-ELECTRONICS"
+      ]
+    },
+    {
+      "id": "REQ-EMG-380",
+      "text": "When model check is requested, the engineering model go shall report each datasheet value source that an agent, a bot or a tool is recorded to have verified.",
+      "units": [
+        "EVT-MODEL-CHECK-REQUESTED",
+        "FLOW-MODEL-CHECK",
+        "FU-VALIDATION-ENGINE"
+      ],
+      "code": [
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-DATASHEET-GO--VALUEVERIFIED",
+          "path": "internal/model/electronics_datasheet.go",
+          "line": 68
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-DATASHEETS-GO--CHECKDATASHEETS",
+          "path": "internal/validate/electronics_datasheets.go",
+          "line": 58
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-DATASHEETS-GO--CHECKSOURCEVERIFIER",
+          "path": "internal/validate/electronics_datasheets.go",
+          "line": 158
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-ELECTRONICS-GO--ELECTRONICSDIAGNOSTICS",
+          "path": "internal/validate/electronics.go",
+          "line": 45
+        },
+        {
+          "symbol": "CODE-INTERNAL-VALIDATE-RULE-DOCS-GO--RULEDOCS",
+          "path": "internal/validate/rule_docs.go",
+          "line": 23
+        }
+      ],
+      "verifications": [
+        "VER-INF-TEST-ELECTRONICS_DATASHEETS_TEST-31A202"
+      ],
+      "result": "not-run",
+      "status": "implemented",
+      "parents": [
+        "CAP-EMG-ELECTRONICS"
+      ]
+    },
+    {
+      "id": "REQ-EMG-381",
+      "text": "While mcp server is enabled, when mcp tool call is received, the engineering model go shall refuse each model entity edit that records the verification of a datasheet value.",
+      "units": [
+        "EVT-MCP-TOOL-CALL-RECEIVED",
+        "FLOW-MCP-TOOL-CALL",
+        "FU-MCP-SERVER",
+        "FU-MODEL-CHANGE"
+      ],
+      "code": [
+        {
+          "symbol": "CODE-INTERNAL-MCP-PATCH-ACCEPTANCE-GO--ACCEPTANCEWRITEPROBLEM",
+          "path": "internal/mcp/patch_acceptance.go",
+          "line": 34
+        },
+        {
+          "symbol": "CODE-INTERNAL-MCP-PATCH-VERIFIED-GO--ISVERIFIEDFIELD",
+          "path": "internal/mcp/patch_verified.go",
+          "line": 45
+        },
+        {
+          "symbol": "CODE-INTERNAL-MCP-PATCH-VERIFIED-GO--VERIFICATIONWRITEPROBLEM",
+          "path": "internal/mcp/patch_verified.go",
+          "line": 25
+        },
+        {
+          "symbol": "CODE-INTERNAL-MCP-PATCH-VERIFIED-GO--WRITESVERIFICATION",
+          "path": "internal/mcp/patch_verified.go",
+          "line": 38
+        },
+        {
+          "symbol": "CODE-INTERNAL-MODEL-ELECTRONICS-DATASHEET-GO--VALUEVERIFIED",
+          "path": "internal/model/electronics_datasheet.go",
+          "line": 68
+        }
+      ],
+      "verifications": [
+        "VER-INF-TEST-PATCH_VERIFIED_TEST-A59AA4"
+      ],
+      "result": "not-run",
+      "status": "implemented",
+      "parents": [
+        "CAP-EMG-MCP-INTEGRATION"
+      ]
     }
   ],
   "danglingLinks": null,
@@ -72599,10 +73064,10 @@
     "REQ-EMG-184"
   ],
   "summary": {
-    "requirements": 345,
-    "implemented": 336,
-    "tested": 329,
-    "testLinked": 329,
+    "requirements": 353,
+    "implemented": 344,
+    "tested": 337,
+    "testLinked": 337,
     "passed": 13,
     "delegated": 0,
     "orphan": 3,
