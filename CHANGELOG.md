@@ -9,7 +9,7 @@ semantic versioning.
 ### Added
 
 - **Datasheet records, and a source on each datasheet-derived value of a part (ADR-EMG-337, REQ-EMG-374 to
-  REQ-EMG-380).** The electronics document gains the optional `datasheets`, records `DS-*` of the documents part
+  REQ-EMG-381).** The electronics document gains the optional `datasheets`, records `DS-*` of the documents part
   values come from (`kind` datasheet, errata, reference_manual, app_note, standard or tool_export; `title`,
   `manufacturer`, `number`, `revision`, `date`, `url` and/or `file`, `sha256`, `covers`). A part names its
   `datasheet` and `docs`; each `supplyPins` entry, `thermal`, `regulator` and `i2c` takes the optional `source`

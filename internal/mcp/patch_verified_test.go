@@ -14,7 +14,7 @@ import (
 // set, append or remove under verified, and a value that carries one, are
 // refused and nothing is written; unsetting verified withdraws the claim
 // and is not refused as a verification (ADR-EMG-337).
-// TRLC-LINKS: REQ-EMG-380
+// TRLC-LINKS: REQ-EMG-381
 func TestModelPatchNeverRecordsAVerification(t *testing.T) {
 	dir := filepath.Dir(testutil.ElectronicsFixture(t))
 	s := initializedServerAt(t, dir)

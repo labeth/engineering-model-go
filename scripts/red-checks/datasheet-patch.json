@@ -3,12 +3,12 @@
   "file": "internal/mcp/patch_acceptance.go",
   "find": "\treturn verificationWriteProblem(req)\n}",
   "replace": "\treturn nil\n}",
-  "req": "REQ-EMG-380"
+  "req": "REQ-EMG-381"
  },
  {
   "file": "internal/mcp/patch_verified.go",
   "find": "\treturn slices.ContainsFunc(op.path, isVerifiedField) || anyEntry(op.value, func(key string, _ any) bool { return isVerifiedField(key) })",
   "replace": "\treturn slices.ContainsFunc(op.path, isVerifiedField)",
-  "req": "REQ-EMG-380"
+  "req": "REQ-EMG-381"
  }
 ]

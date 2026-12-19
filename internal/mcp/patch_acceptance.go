@@ -29,7 +29,7 @@ var acceptingValues = map[string]string{"status": "accepted", "response": "accep
 // document on disk, and a value may hold a nested item, so no entity is exempt.
 // A person's verification of a datasheet value is refused the same way
 // (verificationWriteProblem, ADR-EMG-337).
-// TRLC-LINKS: REQ-EMG-242, REQ-EMG-380
+// TRLC-LINKS: REQ-EMG-242, REQ-EMG-381
 // ENGMODEL-LINKS: FU-MCP-SERVER, CTRL-ACCEPTANCE-RECORD-CHECK, CTRL-STRICT-MCP-INPUT-SCHEMA
 func acceptanceWriteProblem(req patchRequest) error {
 	for _, op := range req.ops {

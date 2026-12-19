@@ -63,7 +63,7 @@ type ValueSource struct {
 // ValueVerified is the person who checked a source's values against the
 // page, and the date (YYYY-MM-DD). Only a person sets it; no tool of the
 // engine writes it.
-// TRLC-LINKS: REQ-EMG-374, REQ-EMG-380
+// TRLC-LINKS: REQ-EMG-374, REQ-EMG-380, REQ-EMG-381
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
 type ValueVerified struct {
 	By string `yaml:"by" json:"by"`

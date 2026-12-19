@@ -20,7 +20,7 @@ const verifiedField = "verified"
 // verificationWriteProblem returns why a model.patch request would record a
 // verification, or nil: a set, append or remove under verified, or a value
 // that carries a verified key at any depth.
-// TRLC-LINKS: REQ-EMG-380
+// TRLC-LINKS: REQ-EMG-381
 // ENGMODEL-LINKS: FU-MCP-SERVER, CTRL-ACCEPTANCE-RECORD-CHECK
 func verificationWriteProblem(req patchRequest) error {
 	for _, op := range req.ops {
@@ -33,14 +33,14 @@ func verificationWriteProblem(req patchRequest) error {
 
 // writesVerification reports whether an operation writes under verified or
 // carries a verified key in its value.
-// TRLC-LINKS: REQ-EMG-380
+// TRLC-LINKS: REQ-EMG-381
 // ENGMODEL-LINKS: FU-MCP-SERVER
 func writesVerification(op patchOp) bool {
 	return slices.ContainsFunc(op.path, isVerifiedField) || anyEntry(op.value, func(key string, _ any) bool { return isVerifiedField(key) })
 }
 
 // isVerifiedField reports whether a field path segment or key is verified.
-// TRLC-LINKS: REQ-EMG-380
+// TRLC-LINKS: REQ-EMG-381
 // ENGMODEL-LINKS: FU-MCP-SERVER
 func isVerifiedField(segment string) bool {
 	return strings.EqualFold(segment, verifiedField)

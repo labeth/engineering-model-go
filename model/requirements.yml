@@ -3895,13 +3895,24 @@ requirements:
     realizes: [CAP-EMG-ELECTRONICS]
   - id: REQ-EMG-380
     status: proposed
-    text: 'When model check is requested, the engineering model go shall report each datasheet value source that an agent, a bot or a tool is recorded to have verified, and model patch shall never write that a datasheet value was verified.'
-    notes: 'ADR-EMG-337. electronics.source_verified_not_person, an error at every tier, at electronics.parts[i].<group>.source.verified.by with a remedy: a verified.by that AcceptanceRefs.NotPerson names (an AI model id, a provider/model id, a bot account, an engineering-flow agent, an ACT-* actor of kind agent or system or with an agent or model word), the actor rules of acceptance.actor_not_person; it fires only on the new verified field, so it is an opt-in code without a rollout. model.patch refuses a set, append or remove whose path has a verified segment or whose value carries a verified key at any depth (verificationWriteProblem), whatever the entity, and writes nothing; an unset is allowed. No machine: a stateless check of one source and of one request, with no mode or state; verified by TestOnlyAPersonVerifiesAValue and TestModelPatchNeverRecordsAVerification. Proposed by the implementing agent; it needs the approval of a person.'
+    text: 'When model check is requested, the engineering model go shall report each datasheet value source that an agent, a bot or a tool is recorded to have verified.'
+    notes: 'ADR-EMG-337. electronics.source_verified_not_person, an error at every tier, at electronics.parts[i].<group>.source.verified.by with a remedy: a verified.by that AcceptanceRefs.NotPerson names (an AI model id, a provider/model id, a bot account, an engineering-flow agent, an ACT-* actor of kind agent or system or with an agent or model word), the actor rules of acceptance.actor_not_person; it fires only on the new verified field, so it is an opt-in code without a rollout. No machine: a stateless check of one source, with no mode or state; verified by TestOnlyAPersonVerifiesAValue. The refusal of model patch to write a verification was part of this requirement and is now REQ-EMG-381 (split by the supervising agent on 2026-12-19: one shall per requirement, ears.multiple_shall). Proposed by the implementing agent; it needs the approval of a person.'
     verificationMethods: [test]
-    verificationCriteria: 'When the verified.by of the PART-REG supply pin source is claude-opus-4, renovate[bot], @ef-implementer or openai/gpt-5, then electronics.source_verified_not_person, an error with a remedy, at electronics.parts[0].supplyPins[0].source.verified.by only, and @hw-reviewer and Jane Doe are no finding; model.patch with a set of i2c.source.verified on PART-TEMP, a set of thermal.source.verified.by on PART-REG, a set of i2c.source to a value with verified and an append to supplyPins of an entry whose source has verified is each refused with only a person verifies a datasheet value and the electronics document is unchanged, and an unset of supplyPins of PART-REG is not refused as a verification.'
+    verificationCriteria: 'When the verified.by of the PART-REG supply pin source is claude-opus-4, renovate[bot], @ef-implementer or openai/gpt-5, then electronics.source_verified_not_person, an error with a remedy, at electronics.parts[0].supplyPins[0].source.verified.by only, and @hw-reviewer and Jane Doe are no finding.'
     appliesTo:
       - FU-VALIDATION-ENGINE
-      - FU-MCP-SERVER
       - EVT-MODEL-CHECK-REQUESTED
       - FLOW-MODEL-CHECK
     realizes: [CAP-EMG-ELECTRONICS]
+  - id: REQ-EMG-381
+    status: proposed
+    text: While mcp server is enabled, when mcp tool call is received, the engineering model go shall refuse each model entity edit that records the verification of a datasheet value.
+    notes: 'ADR-EMG-337. Split from REQ-EMG-380 by the supervising agent on 2026-12-19 (one shall per requirement, ears.multiple_shall), in the pattern of REQ-EMG-242. model.patch refuses a set, append or remove whose path has a verified segment or whose value carries a verified key at any depth (verificationWriteProblem), whatever the entity, and writes nothing; an unset is allowed, as it withdraws the claim. No machine: a stateless check of one request, with no mode or state; verified by TestModelPatchNeverRecordsAVerification. Proposed by the implementing agent; it needs the approval of a person.'
+    verificationMethods: [test]
+    verificationCriteria: 'When model.patch is called with a set of i2c.source.verified on PART-TEMP, a set of thermal.source.verified.by on PART-REG, a set of i2c.source to a value with verified and an append to supplyPins of an entry whose source has verified, then each is refused with only a person verifies a datasheet value and the electronics document is unchanged, and an unset of supplyPins of PART-REG is not refused as a verification.'
+    appliesTo:
+      - FU-MCP-SERVER
+      - FU-MODEL-CHANGE
+      - EVT-MCP-TOOL-CALL-RECEIVED
+      - FLOW-MCP-TOOL-CALL
+    realizes: [CAP-EMG-MCP-INTEGRATION]
