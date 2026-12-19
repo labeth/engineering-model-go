@@ -700,8 +700,11 @@ type Event struct {
 
 // FlowStep is one step of a flow. Next are the ways out of the step, each a
 // step ID or a step with its condition (ADR-EMG-334); Next.Steps() gives the
-// step IDs.
+// step IDs. Raises are the events the step raises when it happens
+// (ADR-EMG-336), the events that drive the transitions of the machines while
+// the flow plays (AuthoredArchitecture.ReplayFlow).
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL
+// TRLC-LINKS: REQ-EMG-368
 type FlowStep struct {
 	ID                  string   `yaml:"id"`
 	Ref                 string   `yaml:"ref"`
@@ -727,6 +730,9 @@ type FlowStep struct {
 	OnError             []string `yaml:"onError"`
 	Async               bool     `yaml:"async"`
 	Optional            bool     `yaml:"optional"`
+	// Raises are the behavior or catalog events (EVT-*) the step raises; the
+	// JSON omits an empty list, so a flow without raises encodes as before.
+	Raises []string `yaml:"raises,omitempty" json:",omitempty"`
 }
 
 // ENGMODEL-LINKS: FU-MODEL-LOADER, DO-ARCHITECTURE-MODEL

@@ -1,0 +1,33 @@
+{
+  "requirement": "REQ-EMG-370",
+  "checks": [
+    {
+      "file": "internal/validate/flow_raises.go",
+      "find": "\tcase !c.handled[event]:",
+      "replace": "\tcase c.handled[event] && false:",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "-run", "Raise|TransitionNoStep|ImportedFlows|ComposedRaises|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestARaisedEventNoTransitionHandlesIsAWarning" }
+    },
+    {
+      "file": "internal/validate/flow_raises.go",
+      "find": "\t\tc.handled.addTransitionEvents(m)",
+      "replace": "\t\tc.handled.add(m.ID)",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "-run", "Raise|TransitionNoStep|ImportedFlows|ComposedRaises|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestRaisesOfAnUnknownEventIsAnError" }
+    },
+    {
+      "file": "internal/validate/behavior.go",
+      "find": "\t\ts.add(st.Raises...)\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "-run", "Raise|TransitionNoStep|ImportedFlows|ComposedRaises|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestARaisedEventIsUsed" }
+    },
+    {
+      "file": "internal/validate/flow_raises.go",
+      "find": "\tcodeRaisedEventUnhandled: \"add a machine transition with on: the event where the event changes a state, or remove the event from raises when no machine reacts to it\",\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "-run", "Raise|TransitionNoStep|ImportedFlows|ComposedRaises|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestARaisedEventNoTransitionHandlesIsAWarning" }
+    }
+  ]
+}

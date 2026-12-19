@@ -1,0 +1,47 @@
+{
+  "requirement": "REQ-EMG-371",
+  "checks": [
+    {
+      "file": "internal/validate/flow_raises.go",
+      "find": "\tif !raisesAny {\n\t\treturn diags\n\t}\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "-run", "Raise|TransitionNoStep|ImportedFlows|ComposedRaises|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestATransitionNoStepRaisesTheEventOfIsAWarning" }
+    },
+    {
+      "file": "internal/validate/flow_raises.go",
+      "find": "on != \"\" && !raised[on] {",
+      "replace": "!raised[on] {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "-run", "Raise|TransitionNoStep|ImportedFlows|ComposedRaises|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestATransitionNoStepRaisesTheEventOfIsAWarning" }
+    },
+    {
+      "file": "internal/validate/flow_raises.go",
+      "find": "\t\tif !strings.Contains(m.ID, \"::\") {",
+      "replace": "\t\tif m.ID != \"\" {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "-run", "Raise|TransitionNoStep|ImportedFlows|ComposedRaises|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestATransitionNoStepRaisesTheEventOfIsAWarning" }
+    },
+    {
+      "file": "internal/validate/flow_raises.go",
+      "find": "\t\t\traised.add(s.Raises...)",
+      "replace": "\t\t\traised.add(s.ID)",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "-run", "Raise|TransitionNoStep|ImportedFlows|ComposedRaises|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestRaisesOfAnUnknownEventIsAnError" }
+    },
+    {
+      "file": "internal/validate/flow_raises.go",
+      "find": "\t\traisesAny = raisesAny || len(s.Raises) > 0",
+      "replace": "\t\traisesAny = raisesAny && len(s.Raises) > 0",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "-run", "Raise|TransitionNoStep|ImportedFlows|ComposedRaises|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestATransitionNoStepRaisesTheEventOfIsAWarning" }
+    },
+    {
+      "file": "internal/validate/flow_raises.go",
+      "find": "\tcodeTransitionUnreached:  \"add the event to the raises of the flow step that raises it, or remove the transition when nothing raises its event\",\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "./internal/composition", "-run", "Raise|TransitionNoStep|ImportedFlows|ComposedRaises|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestATransitionNoStepRaisesTheEventOfIsAWarning" }
+    }
+  ]
+}

@@ -36,6 +36,13 @@ package model
 // condition behavior.flow_condition_duplicate, and a step whose ways have a
 // condition but one of them has none (other than one otherwise way)
 // behavior.flow_condition_partial.
+// raises lists the events the step raises when it happens (ADR-EMG-336),
+// each a behavior or catalog event ID: the events that drive the transitions
+// of the machines (a transition's on) while the flow plays. An entry that
+// names no event is behavior.raises_unknown_event, a raised event no machine
+// transition has as on behavior.raised_event_unhandled, and a transition on
+// an event no flow step raises behavior.transition_unreached (only in a
+// model with a raises entry).
 #FlowStep: {
 	id?:                  string
 	ref?:                 string
@@ -61,6 +68,7 @@ package model
 	onError?:             #StringList
 	async?:               bool
 	optional?:            bool
+	raises?:              #StringList
 }
 
 #Flow: {

@@ -8,6 +8,33 @@ semantic versioning.
 
 ### Added
 
+- **A flow step states the events it raises, and the machines can be replayed along a flow (ADR-EMG-336,
+  REQ-EMG-368 to REQ-EMG-373).** A flow step gains the optional `raises` list, the events (`EVT-*`, of
+  `behavior.events` or `catalog.events`) that happen with the step, usually one, in the order they happen
+  (`FlowStep.Raises`; omitted from YAML and JSON when empty, so the output of a model without it does not change).
+  The composition qualifies the raises of a composed flow with the alias and checks an `alias::EVT` entry of a
+  project step (`composition.unpublished_reference`); a raises entry counts as a use of the event for
+  `behavior.event_unused`. The authoring contract stays `engineering-model.authoring.v12`, but an engine of v0.21.0
+  or older rejects a step with `raises`: move the engine pin before a model writes it.
+  - *Replay (Go API).* `engmodel.ReplayFlow(bundle, flowID, path)` starts every machine at its initial state and,
+    for each event a step of the path raises, takes in each machine the transition from its current state whose
+    `on` is the event. Each step gives the state of every machine before and after it, the transitions taken (event,
+    machine, transition, from, to and the guard, which is not evaluated) and findings: `event_unhandled` (no
+    transition of any machine is on the event), `event_ignored` (the machine has transitions on the event, none from
+    its current state) and `transition_ambiguous` (several from the state; the first in model order is taken).
+    `engmodel.FlowPath(bundle, flowID, FlowChoices{Start, Ways})` gives the path of the ways chosen at the forks (the
+    step a way leads to, its `when`, `otherwise` or an onError step). Both read the model only.
+  - *Rules, at `warn` in v0.22* (`engineRollouts`, ADR-EMG-095; enforce-new planned for v0.23; list a code in
+    `lifecycle.raise` to have it at its own severity now). Each fires only on a raises entry, so a model without
+    raises reports nothing new:
+    - `behavior.raises_unknown_event`, an error at every tier once promoted: a raises entry that names no behavior
+      or catalog event. Name a declared event, or declare it.
+    - `behavior.raised_event_unhandled`, a warning: a raised event that no machine transition has as `on`. Add the
+      transition, or drop the event from raises when no machine reacts to it.
+    - `behavior.transition_unreached`, a warning, only in a model one of whose flow steps has a raises entry: a
+      transition whose `on` event no flow step raises. Raise the event in the step where it happens, or remove the
+      transition.
+
 - **Hardware qualification: certification bases, profiles and a qualification matrix tied to configurations
   (ADR-EMG-338, REQ-EMG-390 to REQ-EMG-400).** The optional `qualification` document (`documents.qualification`)
   holds `ladders` {`infoClass`, `exportClass`} (the organisation's classes, low to high), certification bases
@@ -47,6 +74,9 @@ semantic versioning.
 
 ### Model
 
+- The repository owner accepted ADR-EMG-336 and approved REQ-EMG-368 to REQ-EMG-373 on 2026-12-19 and reviewed pull
+  request #77; REQ-EMG-368 to REQ-EMG-373 are verified, with their linked tests and the RED checks of
+  `scripts/red-checks/REQ-EMG-368.json` to `REQ-EMG-373.json` (`engws status-suggest`).
 - The repository owner accepted ADR-EMG-338 and approved REQ-EMG-390 to REQ-EMG-400 on 2026-12-19 and reviewed pull
   request #79; REQ-EMG-390 to REQ-EMG-400 are verified, with their linked tests and the RED checks of
   `scripts/red-checks/REQ-EMG-390.json` to `REQ-EMG-400.json` (`engws status-suggest`).

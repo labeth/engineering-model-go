@@ -1,0 +1,33 @@
+{
+  "requirement": "REQ-EMG-368",
+  "checks": [
+    {
+      "file": "internal/model/types.go",
+      "find": "\tRaises []string `yaml:\"raises,omitempty\" json:\",omitempty\"`",
+      "replace": "\tRaises []string `yaml:\"-\" json:\",omitempty\"`",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/model", "./internal/composition", "-run", "Raises|ComposedRaises"],
+      "expected": { "verdict": "RED", "assertion": "TestFlowStepReadsTheEventsItRaises" }
+    },
+    {
+      "file": "internal/model/types.go",
+      "find": "\tRaises []string `yaml:\"raises,omitempty\" json:\",omitempty\"`",
+      "replace": "\tRaises []string `yaml:\"raises,omitempty\"`",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/model", "./internal/composition", "-run", "Raises|ComposedRaises"],
+      "expected": { "verdict": "RED", "assertion": "TestFlowStepRaisesEncodesOnlyWhenSet" }
+    },
+    {
+      "file": "internal/model/schema/behavior.cue",
+      "find": "\traises?:              #StringList",
+      "replace": "\traises?:              _",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/model", "./internal/composition", "-run", "Raises|ComposedRaises"],
+      "expected": { "verdict": "RED", "assertion": "TestFlowStepRaisesSchemaTakesAListOfIDs" }
+    },
+    {
+      "file": "internal/composition/composition_projection.go",
+      "find": "\tstep.Raises = entity.QualifyList(step.Raises)\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/model", "./internal/composition", "-run", "Raises|ComposedRaises"],
+      "expected": { "verdict": "RED", "assertion": "TestComposedRaisesAreQualifiedAndCheckedByTheComposition" }
+    }
+  ]
+}

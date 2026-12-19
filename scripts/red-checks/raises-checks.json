@@ -1,0 +1,110 @@
+[
+ {
+  "file": "internal/validate/validate.go",
+  "find": "\tv.diags = append(v.diags, raisesDiagnostics(authored, b.Catalog.Catalog.Events)...)\n",
+  "replace": "",
+  "req": "REQ-EMG-369"
+ },
+ {
+  "file": "internal/validate/flow_raises.go",
+  "find": "\tcase !c.known[event] && strings.Contains(event, \"::\"):\n\t\treturn nil\n",
+  "replace": "",
+  "req": "REQ-EMG-369"
+ },
+ {
+  "file": "internal/validate/flow_raises.go",
+  "find": "\t\tseverity = SeverityError",
+  "replace": "\t\tseverity = SeverityWarning",
+  "req": "REQ-EMG-369"
+ },
+ {
+  "file": "internal/validate/flow_raises.go",
+  "find": "\t\tif !strings.Contains(f.ID, \"::\") {",
+  "replace": "\t\tif f.ID != \"\" {",
+  "req": "REQ-EMG-369"
+ },
+ {
+  "file": "internal/validate/flow_raises.go",
+  "find": "\tcodeRaisesUnknownEvent:   \"name in raises an event of behavior.events or catalog.events, or declare the event there\",\n",
+  "replace": "",
+  "req": "REQ-EMG-369"
+ },
+ {
+  "file": "internal/validate/rollout.go",
+  "find": "\t{Code: \"behavior.raises_unknown_event\", Maturity: MaturityWarn, Since: \"v0.22\",",
+  "replace": "\t{Code: \"behavior.raises_unknown_event_gone\", Maturity: MaturityWarn, Since: \"v0.22\",",
+  "req": "REQ-EMG-369"
+ },
+ {
+  "file": "internal/validate/flow_raises.go",
+  "find": "\tfor _, e := range catalogEvents {\n\t\tc.known.add(e.ID)\n\t}\n",
+  "replace": "\t_ = catalogEvents\n",
+  "req": "REQ-EMG-369"
+ },
+ {
+  "file": "internal/composition/composition.go",
+  "find": "\"datain\", \"dataout\", \"next\", \"onerror\", \"raises\",",
+  "replace": "\"datain\", \"dataout\", \"next\", \"onerror\",",
+  "req": "REQ-EMG-369"
+ },
+ {
+  "file": "internal/validate/flow_raises.go",
+  "find": "\tcase !c.handled[event]:",
+  "replace": "\tcase c.handled[event] && false:",
+  "req": "REQ-EMG-370"
+ },
+ {
+  "file": "internal/validate/flow_raises.go",
+  "find": "\t\tc.handled.addTransitionEvents(m)",
+  "replace": "\t\tc.handled.add(m.ID)",
+  "req": "REQ-EMG-370"
+ },
+ {
+  "file": "internal/validate/behavior.go",
+  "find": "\t\ts.add(st.Raises...)\n",
+  "replace": "",
+  "req": "REQ-EMG-370"
+ },
+ {
+  "file": "internal/validate/flow_raises.go",
+  "find": "\tcodeRaisedEventUnhandled: \"add a machine transition with on: the event where the event changes a state, or remove the event from raises when no machine reacts to it\",\n",
+  "replace": "",
+  "req": "REQ-EMG-370"
+ },
+ {
+  "file": "internal/validate/flow_raises.go",
+  "find": "\tif !raisesAny {\n\t\treturn diags\n\t}\n",
+  "replace": "",
+  "req": "REQ-EMG-371"
+ },
+ {
+  "file": "internal/validate/flow_raises.go",
+  "find": "on != \"\" && !raised[on] {",
+  "replace": "!raised[on] {",
+  "req": "REQ-EMG-371"
+ },
+ {
+  "file": "internal/validate/flow_raises.go",
+  "find": "\t\tif !strings.Contains(m.ID, \"::\") {",
+  "replace": "\t\tif m.ID != \"\" {",
+  "req": "REQ-EMG-371"
+ },
+ {
+  "file": "internal/validate/flow_raises.go",
+  "find": "\t\t\traised.add(s.Raises...)",
+  "replace": "\t\t\traised.add(s.ID)",
+  "req": "REQ-EMG-371"
+ },
+ {
+  "file": "internal/validate/flow_raises.go",
+  "find": "\t\traisesAny = raisesAny || len(s.Raises) > 0",
+  "replace": "\t\traisesAny = raisesAny && len(s.Raises) > 0",
+  "req": "REQ-EMG-371"
+ },
+ {
+  "file": "internal/validate/flow_raises.go",
+  "find": "\tcodeTransitionUnreached:  \"add the event to the raises of the flow step that raises it, or remove the transition when nothing raises its event\",\n",
+  "replace": "",
+  "req": "REQ-EMG-371"
+ }
+]

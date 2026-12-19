@@ -15,8 +15,9 @@
 # extension document REQ-EMG-355 to REQ-EMG-359 (ADR-EMG-300 and ADR-EMG-302 to ADR-EMG-306), of the block
 # designators REQ-EMG-361 (ADR-EMG-333), of the conditions of the ways out of a flow step REQ-EMG-362 and
 # REQ-EMG-363 (ADR-EMG-334), of their flow view labels REQ-EMG-367 and of the stack layers, continuum tiers and
-# placements REQ-EMG-364 to REQ-EMG-366 (ADR-EMG-335) and of the qualification document REQ-EMG-390 to REQ-EMG-400
-# (ADR-EMG-338).
+# placements REQ-EMG-364 to REQ-EMG-366 (ADR-EMG-335), of the events a flow step raises, their checks and the replay
+# of the machines along a flow REQ-EMG-368 to REQ-EMG-373 (ADR-EMG-336) and of the qualification document REQ-EMG-390 to
+# REQ-EMG-400 (ADR-EMG-338).
 #
 # Every file here is a list of mutations of the engine's own source for red-check.mjs of engineering-flow: the
 # requirement the mutation is evidence for, the file, the text to find and the text to put in its place. A mutation is
@@ -169,6 +170,14 @@ check layers.json ./internal/validate ./internal/model -run 'Deployment|Continuu
 check placements.json . ./internal/model ./internal/composition ./internal/integration -run 'Placement|DefaultVariant|PlacesComposed|UnplacedUnit|UnitPlacements|ArchitectureDocument|ComposingProject'
 # REQ-EMG-366: the placement and variant checks, the alias:: entries left to the composition.
 check placement-checks.json ./internal/validate ./internal/composition ./internal/integration -run 'Deployment|UnpublishedPlacement|TransitionOnAnUnpublished|ComposingProject'
+# REQ-EMG-368: the raises of a flow step through the schema, the loader, the encoders and the composition.
+check flow-raises.json ./internal/model ./internal/composition -run 'Raises|ComposedRaises'
+# REQ-EMG-369 to REQ-EMG-371: the unknown, unhandled and unreached checks, their rollout and the alias:: entries left to
+# the composition.
+check raises-checks.json ./internal/validate ./internal/composition -run 'Raise|TransitionNoStep|ImportedFlows|ComposedRaises|EveryNewRule'
+# REQ-EMG-372 and REQ-EMG-373: the replay of the machines along a path and the path of the ways chosen at the forks,
+# through the facade too.
+check flow-replay.json . ./internal/model -run 'ReplayFlow|FlowPath'
 # REQ-EMG-390 to REQ-EMG-400: the qualification document (ADR-EMG-338), its references, part fields, checks and matrix.
 check qualification.json ./internal/validate -run '^Test(TheQualification|Qualification|PartTemperature|TheHotEnd|AnItemIs|ARewritten|AnAccepted|ARequirementWith|ACondition|APartNotApproved|APartFrom|EvidenceAbove|EvidenceClassNeeds|APartExport|AProductExport|AResultNeeds|TheMatrixProposals|AnItemTakes|ReleaseManifestDigest|ThePartBoard)'
 check qualification-facade.json . -run 'TestQualificationMatrixOfTheFacade'

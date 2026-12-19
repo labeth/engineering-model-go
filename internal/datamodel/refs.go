@@ -219,6 +219,7 @@ var systemRefs = []refSpec{
 	ref(kSTEP+".trustBoundaryRef", Checked, kTB),
 	ref(kSTEP+".next", Checked, kSTEP),
 	ref(kSTEP+".onError", Checked, kSTEP),
+	ref(kSTEP+".raises", Checked, kEVT, kCATEVT),
 	ref("behavior:behavior.relationships[].from", Checked, kFU, kACT, kAV, kSTATE, AnyElement),
 	ref("behavior:behavior.relationships[].to", Checked, kIF, kDO, kCTRL, kTB, AnyElement),
 	ref(kSM+".owner", Checked, kFU),
