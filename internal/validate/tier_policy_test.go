@@ -212,7 +212,7 @@ func assertSafetyNotLower(t *testing.T, r TierRule) {
 }
 
 // codeLiteral finds diagnostic code literals in Go source.
-var codeLiteral = regexp.MustCompile(`"((?:model|code|composition|link|risk|acceptance|decision|requirement|verification|threat|behavior|contract|lifecycle|aviation|health|lint|gemara|catalog|architecture|process|method|strategy|statement|coherence|ownership|capability|electronics|extension)\.[a-z_.]+)"`)
+var codeLiteral = regexp.MustCompile(`"((?:model|code|composition|link|risk|acceptance|decision|requirement|verification|threat|behavior|contract|lifecycle|aviation|health|lint|gemara|catalog|architecture|process|method|strategy|statement|coherence|ownership|capability|electronics|extension|qualification)\.[a-z_.]+)"`)
 
 // emittedCodes returns every code literal in the module's non-test Go
 // source.
@@ -272,8 +272,9 @@ var notCodeLiterals = map[string]bool{
 	"process.flow": true, "process.step": true, "process.criteria": true, "process.clauses": true, "process.coverage": true,
 	"electronics.boards": true, "electronics.blocks": true, "electronics.ports": true, "electronics.rails": true,
 	"electronics.constraints": true, "electronics.parts": true, "electronics.verifications": true, "electronics.mates": true,
-	"electronics.simulators":  true,
+	"electronics.simulators": true, "electronics.datasheets": true,
 	"architecture.deployment": true,
+	"qualification.bases":     true, "qualification.profiles": true, "qualification.items": true, "qualification.deltas": true, "qualification.sensitivity": true,
 }
 
 // documentFileName matches a literal of the code form that is a model or schema

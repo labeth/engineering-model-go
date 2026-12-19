@@ -1,0 +1,71 @@
+schemaVersion: 3
+# The fictitious boards of the logger unit. The schematics are empty
+# placeholders: the example shows the qualification records, not a design.
+electronics:
+  boards:
+  - id: BRD-MAIN
+    name: Main board
+    hardwareItem: HW-MAIN-BOARD
+    schematic: hardware/main.kicad_sch
+    revision: B
+    ambientC: 64
+    ambientMinC: -46
+    internalRiseC: 15
+    release: {status: draft, dir: release/BRD-MAIN/B}
+  - id: BRD-SENSOR
+    name: Sensor board
+    hardwareItem: HW-SENSOR-BOARD
+    schematic: hardware/sensor.kicad_sch
+    revision: A
+    release: {status: draft, dir: release/BRD-SENSOR/A}
+  parts:
+  - id: PART-LDO
+    mpn: LDO-EX-33
+    manufacturer: Example Semiconductors
+    lifecycle: active
+    tempRangeC: {param: tj, min: 0, max: 125, source: "LDO-EX-33 datasheet rev C, page 2, recommended operating conditions"}
+    qualification:
+      grade: commercial
+      approval: {status: nonstandard, list: {system: plm, kind: ppsl, ref: PPSL-LGU, version: "3"}}
+      channel: authorised
+      finish: matte Sn
+    export: {jurisdiction: eu-dual-use, class: uncontrolled, basis: vendor}
+  - id: PART-MCU
+    mpn: MCU-EX-32-EP
+    manufacturer: Example Semiconductors
+    lifecycle: active
+    tempRangeC: {param: tamb, min: -55, max: 105, minSource: "MCU-EX-32 datasheet rev F, page 1", maxSource: "MCU-EX-32-EP addendum rev A, page 3"}
+    qualification:
+      grade: military
+      standard: enhanced product
+      approval: {status: approved, list: {system: plm, kind: ppsl, ref: PPSL-LGU, version: "3"}}
+      channel: franchised
+    export: {jurisdiction: eu-dual-use, class: uncontrolled, basis: vendor}
+  - id: PART-SENSOR
+    mpn: TEMP-EX-112
+    manufacturer: Example Sensors
+    lifecycle: active
+    tempRangeC: {min: -55, max: 125, source: "TEMP-EX-112 datasheet rev B, page 1"}
+    qualification:
+      grade: military
+      approval: {status: approved, list: {system: plm, kind: ppsl, ref: PPSL-LGU, version: "3"}}
+      channel: broker
+    export: {jurisdiction: eu-dual-use, class: uncontrolled, basis: vendor}
+  - id: PART-RADIO
+    mpn: RADIO-EX-24
+    manufacturer: Example Radio
+    lifecycle: active
+    tempRangeC: {min: -55, max: 85, source: "RADIO-EX-24 datasheet rev D, page 4"}
+    qualification:
+      grade: extended
+      approval: {status: approved, list: {system: plm, kind: ppsl, ref: PPSL-LGU, version: "3"}}
+      channel: authorised
+    export: {jurisdiction: eu-dual-use, class: dual-use, basis: vendor}
+  - id: PART-CAP
+    mpn: CAP-EX-100U
+    manufacturer: Example Passives
+    lifecycle: active
+    exportClass: pending
+    qualification:
+      approval: {status: preferred, list: {system: plm, kind: ppsl, ref: PPSL-LGU, version: "3"}}
+      channel: authorised

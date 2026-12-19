@@ -1,0 +1,19 @@
+{
+  "requirement": "REQ-EMG-381",
+  "checks": [
+    {
+      "file": "internal/mcp/patch_verified.go",
+      "find": "\treturn slices.ContainsFunc(op.path, isVerifiedField) || anyEntry(op.value, func(key string, _ any) bool { return isVerifiedField(key) })",
+      "replace": "\treturn slices.ContainsFunc(op.path, isVerifiedField)",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/mcp", "-run", "TestModelPatchNeverRecordsAVerification"],
+      "expected": { "verdict": "RED", "assertion": "TestModelPatchNeverRecordsAVerification" }
+    },
+    {
+      "file": "internal/mcp/patch_acceptance.go",
+      "find": "\treturn verificationWriteProblem(req)\n}",
+      "replace": "\treturn nil\n}",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/mcp", "-run", "TestModelPatchNeverRecordsAVerification"],
+      "expected": { "verdict": "RED", "assertion": "TestModelPatchNeverRecordsAVerification" }
+    }
+  ]
+}

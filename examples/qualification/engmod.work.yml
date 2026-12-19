@@ -1,0 +1,6 @@
+schemaVersion: 3
+replacements:
+- module: models.example.com/standards/qualification@v0
+  path: ./repos/standards
+- module: models.example.com/products/logger-unit@v0
+  path: ./repos/unit

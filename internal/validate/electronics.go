@@ -40,7 +40,7 @@ type electronicsChecker struct {
 
 // ElectronicsDiagnostics reports the findings of the electronics document
 // of b that the model alone decides.
-// TRLC-LINKS: REQ-EMG-310, REQ-EMG-314, REQ-EMG-315, REQ-EMG-316, REQ-EMG-317, REQ-EMG-318, REQ-EMG-319, REQ-EMG-326, REQ-EMG-328, REQ-EMG-331, REQ-EMG-334, REQ-EMG-335, REQ-EMG-339, REQ-EMG-361
+// TRLC-LINKS: REQ-EMG-310, REQ-EMG-314, REQ-EMG-315, REQ-EMG-316, REQ-EMG-317, REQ-EMG-318, REQ-EMG-319, REQ-EMG-326, REQ-EMG-328, REQ-EMG-331, REQ-EMG-334, REQ-EMG-335, REQ-EMG-339, REQ-EMG-361, REQ-EMG-374, REQ-EMG-375, REQ-EMG-376, REQ-EMG-377, REQ-EMG-379, REQ-EMG-380
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE, FU-ELECTRONICS-CHECKS
 func ElectronicsDiagnostics(b model.Bundle) []Diagnostic {
 	if !b.Sources.Has(electronicsDocumentKey) {
@@ -57,6 +57,7 @@ func ElectronicsDiagnostics(b model.Bundle) []Diagnostic {
 	c.checkVariants()
 	c.checkMates()
 	c.checkDesignators()
+	c.checkDatasheets()
 	return c.diags
 }
 
@@ -93,7 +94,7 @@ func ElectronicsKinds(b model.Bundle) map[string]string {
 }
 
 // addElectronicsKinds adds the records of the electronics document.
-// TRLC-LINKS: REQ-EMG-310
+// TRLC-LINKS: REQ-EMG-310, REQ-EMG-374
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func addElectronicsKinds(e model.ElectronicsModel, add func(kind string, ids ...string)) {
 	add("board", idsOf(e.Boards, func(x model.Board) string { return x.ID })...)
@@ -106,6 +107,7 @@ func addElectronicsKinds(e model.ElectronicsModel, add func(kind string, ids ...
 	add("electronics_verification", idsOf(e.Verifications, func(x model.ElectronicsVerification) string { return x.ID })...)
 	add("board_mate", idsOf(e.Mates, func(x model.BoardMate) string { return x.ID })...)
 	add("board_simulator", idsOf(e.Simulators, func(x model.BoardSimulator) string { return x.ID })...)
+	add("datasheet", idsOf(e.Datasheets, func(x model.Datasheet) string { return x.ID })...)
 }
 
 // electronicsRef is one reference field of an electronics record: its path,
@@ -174,7 +176,7 @@ func (c *electronicsChecker) add(d Diagnostic) {
 }
 
 // references lists the reference fields of the document.
-// TRLC-LINKS: REQ-EMG-310, REQ-EMG-313
+// TRLC-LINKS: REQ-EMG-310, REQ-EMG-313, REQ-EMG-374
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func (c *electronicsChecker) references() []electronicsRef {
 	var refs []electronicsRef
@@ -182,6 +184,7 @@ func (c *electronicsChecker) references() []electronicsRef {
 	refs = append(refs, c.railAndPortRefs()...)
 	refs = append(refs, c.designRefs()...)
 	refs = append(refs, c.simulatorRefs()...)
+	refs = append(refs, c.datasheetRefs()...)
 	return append(refs, c.partAndVerificationRefs()...)
 }
 
@@ -452,13 +455,14 @@ func (c *electronicsChecker) checkParts() {
 	}
 }
 
-// missingPartFields are the identity fields a part leaves out; once a board
-// has a layout, a part needs its footprint and value too.
-// TRLC-LINKS: REQ-EMG-318, REQ-EMG-326
+// missingPartFields are the identity fields a part leaves out (a
+// structured export determination gives the export class, ADR-EMG-338);
+// once a board has a layout, a part needs its footprint and value too.
+// TRLC-LINKS: REQ-EMG-318, REQ-EMG-326, REQ-EMG-391
 // ENGMODEL-LINKS: FU-VALIDATION-ENGINE
 func missingPartFields(p model.Part, layout bool) []string {
 	var missing []string
-	fields := []struct{ name, value string }{{"mpn", p.MPN}, {"manufacturer", p.Manufacturer}, {"lifecycle", p.Lifecycle}, {"exportClass", p.ExportClass}}
+	fields := []struct{ name, value string }{{"mpn", p.MPN}, {"manufacturer", p.Manufacturer}, {"lifecycle", p.Lifecycle}, {"exportClass", partExportClass(p)}}
 	if layout {
 		fields = append(fields, struct{ name, value string }{"footprint", p.Footprint}, struct{ name, value string }{"value", p.Value})
 	}

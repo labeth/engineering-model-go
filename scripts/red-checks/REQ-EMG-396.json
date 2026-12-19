@@ -1,0 +1,19 @@
+{
+  "requirement": "REQ-EMG-396",
+  "checks": [
+    {
+      "file": "internal/validate/qualification_parts.go",
+      "find": "\tif policy == nil || !policy.BrokerAllowed {\n",
+      "replace": "\tif policy == nil {\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "^Test(TheQualification|Qualification|PartTemperature|TheHotEnd|AnItemIs|ARewritten|AnAccepted|ARequirementWith|ACondition|APartNotApproved|APartFrom|EvidenceAbove|EvidenceClassNeeds|APartExport|AProductExport|AResultNeeds|TheMatrixProposals|AnItemTakes|ReleaseManifestDigest|ThePartBoard)"],
+      "expected": { "verdict": "RED", "assertion": "TestAPartFromAnUnauthorisedSource" }
+    },
+    {
+      "file": "internal/validate/qualification_parts.go",
+      "find": "\tcase a.Status == \"nonstandard\" && strings.TrimSpace(a.Decision) == \"\":\n",
+      "replace": "\tcase a.Status == \"nonstandard\" && strings.TrimSpace(a.Decision) == \"x\":\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "^Test(TheQualification|Qualification|PartTemperature|TheHotEnd|AnItemIs|ARewritten|AnAccepted|ARequirementWith|ACondition|APartNotApproved|APartFrom|EvidenceAbove|EvidenceClassNeeds|APartExport|AProductExport|AResultNeeds|TheMatrixProposals|AnItemTakes|ReleaseManifestDigest|ThePartBoard)"],
+      "expected": { "verdict": "RED", "assertion": "TestTheQualificationExampleReportsEachCheck" }
+    }
+  ]
+}

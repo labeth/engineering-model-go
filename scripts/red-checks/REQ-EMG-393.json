@@ -1,0 +1,26 @@
+{
+  "requirement": "REQ-EMG-393",
+  "checks": [
+    {
+      "file": "internal/validate/qualification_matrix.go",
+      "find": "\tr.State, r.Changes = model.QualSuspect, r.Runs[k].Changes\n",
+      "replace": "\tr.State, r.Changes = model.QualPassed, r.Runs[k].Changes\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "^Test(TheQualification|Qualification|PartTemperature|TheHotEnd|AnItemIs|ARewritten|AnAccepted|ARequirementWith|ACondition|APartNotApproved|APartFrom|EvidenceAbove|EvidenceClassNeeds|APartExport|AProductExport|AResultNeeds|TheMatrixProposals|AnItemTakes|ReleaseManifestDigest|ThePartBoard)"],
+      "expected": { "verdict": "RED", "assertion": "TestTheQualificationExampleReportsEachCheck" }
+    },
+    {
+      "file": "internal/validate/qualification_config.go",
+      "find": "if now := m.digest(*board); pinned != \"\" && now != pinned {",
+      "replace": "if now := m.digest(*board); pinned != \"\" && now == \"\" {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "^Test(TheQualification|Qualification|PartTemperature|TheHotEnd|AnItemIs|ARewritten|AnAccepted|ARequirementWith|ACondition|APartNotApproved|APartFrom|EvidenceAbove|EvidenceClassNeeds|APartExport|AProductExport|AResultNeeds|TheMatrixProposals|AnItemTakes|ReleaseManifestDigest|ThePartBoard)"],
+      "expected": { "verdict": "RED", "assertion": "TestAnItemIsSuspectWhenItsConfigurationChanged" }
+    },
+    {
+      "file": "internal/validate/qualification_config.go",
+      "find": "\t\tif !m.acceptedByPerson(d.AcceptedBy) || !carriesItem(d, item) {\n",
+      "replace": "\t\tif !carriesItem(d, item) {\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "^Test(TheQualification|Qualification|PartTemperature|TheHotEnd|AnItemIs|ARewritten|AnAccepted|ARequirementWith|ACondition|APartNotApproved|APartFrom|EvidenceAbove|EvidenceClassNeeds|APartExport|AProductExport|AResultNeeds|TheMatrixProposals|AnItemTakes|ReleaseManifestDigest|ThePartBoard)"],
+      "expected": { "verdict": "RED", "assertion": "TestAnAcceptedDeltaCarriesAResultOver" }
+    }
+  ]
+}

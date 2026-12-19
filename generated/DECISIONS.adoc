@@ -4456,6 +4456,172 @@ and are deterministic.
 - The replay is not an execution: guards are not evaluated, effects are not applied and variables keep their initial values, so the replayed state is the one the events lead to when every guard of a taken transition holds. A viewer shows the unevaluated guard with the move and the findings beside the step. Loops are replayed only when the path names their steps; FlowPath refuses a path that comes back to a step.
 - The Quint and SysML exports and the flow views are unchanged; drawing the raised events in a flow view, and a model server tool for the replay, are open for later.
 
+[[ADR-EMG-337]]
+== ADR-EMG-337: Datasheet records, and a source on each datasheet-derived value that says where it was read and who read it
+
+Status:: accepted
+Date:: 2026-12-18
+Accepted by:: @labeth, on 2026-12-19, role owner, independence author
+Acceptance statement:: The repository owner, 2026-12-19, verbatim: "start form the bottom and release everythgin and use the new release as you go up and merge all pr and approve anything your recommedn", then "i will accept your recommendations" and "you can record teh approval in my name", the owner's instruction to the supervising agent to release the engine and merge its open pull requests, approving what the agent recommends; the agent recommends accepting ADR-EMG-337 of pull request #78. Recorded by the supervising agent on the owner's instruction.
+
+=== Context
+
+A part of the electronics document carries values read from its datasheet: the rated voltage of its supply pins
+(minV, maxV), its thermal data (thetaJA, maxTjC), its regulator data (dropoutV, quiescentA) and its I2C address. The
+power, thermal and bus checks rely on them, but nothing in the model says which document they come from, where in
+it, or whether a person, an AI agent or a tool read them: the datasheet link lives only in the Datasheet property of
+the KiCad symbols. A person who reviews a hardware design that an AI agent made cannot tell a value the agent read
+from one it guessed, and has to search the datasheet for each number. The repository owner asked to add the
+datasheet field to the engine. A design study of what datasheets hold and what a reviewer needs from them (its
+sections 4.2, 5, 7 and 8) proposes the record and source shape taken here as its first step. Options considered for
+the document: (a) a datasheet record (DS-*) in the electronics document, referenced by ID from the part and from
+each source (chosen: one datasheet or application note is shared by several parts and is pinned once, with its
+revision, its file and hash, and the MPNs it covers, so a check can tell a part from another revision's document);
+(b) a datasheet object or URL on each part (not chosen: the shared documents are repeated, and a source on a value
+cannot name an errata sheet or application note other than the part's own); (c) the KiCad Datasheet property only
+(not chosen: it is the gap; the model is read without KiCad). For the source: an optional source on each value group
+(a supply pin entry, thermal, regulator, i2c) rather than on each number (chosen: the numbers of a group sit in one
+row or table, and the existing fields stay valid as they are). The source names the record (the part's datasheet by
+default), the PDF page index (not the printed page number, a common error of a reader), the table or figure, the row
+and its verbatim quote, whether the value was read off a graph, who extracted it (a person, an AI agent or a tool)
+and the person who verified it. Not chosen for now: a measured or assumed kind of source (a value without a source
+is the assumed one; a measurement is planned with the evidence states below). For the checks: warnings, so a model
+that does not write the fields yet is asked but not failed, and the unsourced-value check only for a part that
+names its datasheet, so an existing model is not flooded with one warning per value. Proposed by the implementing
+agent and accepted by the repository owner on 2026-12-19 (acceptedBy).
+
+=== Decision
+
+The electronics document has the optional datasheets, records {id (DS-*), kind (datasheet, errata,
+reference_manual, app_note, standard or tool_export), title, manufacturer, number, revision, date (YYYY-MM-DD),
+url (http or https), file (a path relative to the folder of engmod.yml that stays inside it), sha256 (64 lowercase
+hexadecimal digits), covers (the MPNs or ordering-code patterns it covers, * and ? as wildcards), description};
+id, kind, title and revision are required, and a url or a file. A part has the optional datasheet (a DS-* record)
+and docs (more DS-* records: errata, application notes). Each supply pin entry, thermal, regulator and i2c has the
+optional source {doc (a DS-* record, the part's datasheet when absent), page (the 1-based PDF page index, required
+unless a tool extracted the values), label (the printed page number when it differs), ref (the table or figure),
+row, quote (the row text verbatim), fromGraph, by (human, ai or tool, required), agent (the model or tool and
+version), verified {by, on}}. A datasheet, docs entry or source doc that names no datasheet record is
+electronics.reference_unknown; the DS-* IDs join the model's IDs. Only a person sets verified: a verified.by that
+is an AI model id, a provider/model id, a bot account, an engineering-flow agent or an agent or system actor is
+electronics.source_verified_not_person (an error at every tier, opt-in on the new field), and no tool of the engine
+writes it. Four warnings at every tier, in rollout at warn since v0.22 (engineRollouts, ADR-EMG-095), enforce-new
+planned for v0.23: electronics.datasheet_missing, a part without datasheet that has supply pin, thermal or regulator
+values whose source names no doc; electronics.value_unsourced, a value group of a part with a datasheet without a
+source; electronics.datasheet_mismatch, a part whose datasheet record lists covers that its mpn matches none of, or,
+read with the schematic, a symbol whose MPN is its part's (the part of its EM_PART, else the part with the MPN) and
+whose Datasheet property (not empty or ~) names neither the url nor the file of the part's datasheet record (a URL
+compares as written; a path from the project folder, ${KIPRJMOD}, with the file from the model folder); and
+electronics.source_quote_missing, a source an AI agent extracted from text (not fromGraph) without a quote. The Go
+model gives ElectronicsModel.Datasheets and Datasheet(id), Datasheet.CoversMPN, Part.Datasheet, Part.Docs, the
+Source of each group (ValueSource, ValueVerified) and Part.SourceDoc, and Part.ValueSources,
+ElectronicsModel.PartValueSources and engmodel.PartValueSources: each value group of each part with its path, its
+source, the datasheet record it names and its evidence, verified (a tool extracted it, or a person verified it),
+unverified (a person or an AI agent extracted it and nobody verified it) or assumed (no source); they read the model
+only.
+
+=== Consequences
+
+- A model of v0.21 whose parts carry supply pin, thermal or regulator values reports electronics.datasheet_missing once per such part, a warning, until it names the datasheet or a doc in each source; it reports no value_unsourced until it names a datasheet. A reviewer sees in the warnings which numbers nobody claims to have read, and in PartValueSources which ones nobody has verified.
+- The source says where a value was read; the engine does not open the PDF yet, so a quote that is not on the page, a wrong page or a misread number passes. The planned quote check reads the text of the page of the pinned file (its sha256) and compares the normalized quote; until then a person compares, and the page and quote make it a lookup instead of a search.
+- An engine of v0.21.0 or older rejects a document with datasheets or a part or value group with the new fields (the schema is closed), so a project moves its engine pin before it writes them; the authoring contract stays engineering-model.authoring.v12 (optional fields), and the JSON of a part without them does not change, nor does the hash of its record in a release manifest.
+- A local file is not checked for existence or against its sha256 yet: a model may name a file it does not commit (a datasheet it may not redistribute), and the check of the pinned file is planned with the quote check. Footprint and value of a part are not datasheet values and have no source.
+- Planned after this decision, from the design study (sections 4.1 to 4.4, 5 and 8): phase 1b, the split of a part's values into absoluteMax, operating and characteristics with min, typ and max, their conditions and a basis on the existing shorthands, the requires list of what the datasheet asks of the circuit, the board environment and the rail band and its source, and the checks 1 and 4 to 15 of its section 5 (the quote on the pinned page, absolute maximum exceeded, temperature range, a condition-aware dropout, rail tolerance unbacked, regulator capacitors, capacitor derating, protection rating, bus speed, part specification against a requirement, single source and unsourced loads) with the evidence state of each check result and the info diagnostic of passes on unverified inputs; phase 2, its checks 16 to 22 (I/O levels, LED current, resistor power, mode budgets, a generic thermal check, connector current and the circuit requirements); later, its checks 23 to 26.
+
+[[ADR-EMG-338]]
+== ADR-EMG-338: A qualification document of certification bases, environment profiles and a qualification matrix tied to configurations
+
+Status:: accepted
+Date:: 2026-12-18
+Accepted by:: @labeth, on 2026-12-19, role owner, independence author
+Acceptance statement:: The repository owner, 2026-12-19, verbatim: "start form the bottom and release everythgin and use the new release as you go up and merge all pr and approve anything your recommedn", then "i will accept your recommendations" and "you can record teh approval in my name", the owner's instruction to the supervising agent to release the engine and merge its open pull requests, approving what the agent recommends; the agent recommends accepting ADR-EMG-338 of pull request #79. Recorded by the supervising agent on the owner's instruction.
+
+=== Context
+
+A hardware programme, above all a defence one, is judged on its qualification evidence as much as on its design.
+The engine can say that a design is consistent (ERC, DRC, rail budgets, part ratings), but not which environment,
+EMC and power standards apply to a product, what was shown on which revision, or what a change throws away. A
+person who reviews hardware that an AI agent designed needs those three answers, and an agent needs them to avoid
+choosing a 0 °C part for a -46 °C vehicle. The repository owner asked to prototype the qualification matrix view
+and to start the model changes it needs. A design study of what programmes require (environment, EMC, power
+quality, hardware assurance, parts, materials, workmanship, export control and configuration management) proposes
+the rule taken here: model the skeleton that design checks and change decisions read, and link everything else by
+system, reference, revision and checksum. It reuses what the engine has: #Standard catalogs of clause IDs and
+short titles of ours (never the text of a standard), #Obligation of class contract, the not-applicable-with-reason
+pattern of #ClauseNotApplicable, #InfoClass, #ExtRef, #XRef for a record of another environment, the release
+manifest sha256 of a board, the suspect pattern of the requirement links, #AcceptanceRecord and
+#HardwareItem.safetyLevel. A prototype of the matrix view, built in parallel, gave input that this decision takes:
+an item is a stable identity (requirements, condition, method and scope) with runs per configuration, since one
+configuration and status per item cannot show results by revision; the run statuses include
+passed_with_deviation; an item is scoped to a board or the product, and to a port for per-port EMC and power; a
+sensitivity family per item and an owner-accepted change-sensitivity table; a condition may span two clauses; a
+delta record keeps the person's disposition apart from what the engine computes; a part range has a source per
+bound; and a requirement whose item is suspect is not also reported as never qualified. Options considered for the
+place of the records: (a) a new optional qualification document (chosen: the records apply at the level of the
+line replaceable unit and span boards, enclosure and firmware, so they do not fit the board-centred electronics
+document); (b) fields of the electronics document (not chosen: a board is not what is qualified); (c) only links to
+the product life-cycle and test management systems (not chosen: no check could read them, and the model is the
+place a reviewer and an agent read). For the part temperature range: a tempRangeC on the part now, since the
+datasheet records of ADR-EMG-337 are not merged; it moves onto the datasheet operating values once they are. For
+the checks: warnings in v0.22, so a model that adopts the document fills its matrix before the rules bite. For the
+current configuration: the boards' revisions and release manifests come from the electronics document; the product
+revision, the firmware versions and the enclosure revision, which the model does not hold elsewhere, from a
+baseline on the certification basis. Proposed by the implementing agent and accepted by the repository owner on 2026-12-19 (acceptedBy).
+
+=== Decision
+
+documents.qualification (#QualificationDocument) holds ladders {infoClass, exportClass} (the organisation's
+classes, low to high), bases (CB-*), profiles (ENV-*), items (QI-*), deltas (DELTA-*) and sensitivity (SENS-*); each
+record carries #RecordCore (id, infoClass, title and the common fields). A certification basis names the product (a
+hardware item, normally kind lru, which contains the hardware items of its boards), the contract obligation
+(OBL-*), the domain, the authority, the standards with their editions and the profiles that tailor them, the safety
+standard and level, the workmanship class, the derating policy (DEC-*), the parts policy {decision, list,
+brokerAllowed}, the product's export determination {jurisdiction, class, basis vendor or trade_compliance, ref} and
+the baseline {revision, firmware [{unit, version}], enclosure}. A profile has kind environment, emc or power, its
+basis, appliesTo, phases and conditions {id local to the profile, clauses [STD-X/CLAUSE, local or alias::],
+procedure, category, phase, quantity {kind temperature (degC), altitude (m or ft) or supply_transient (V), min,
+max} only for what a check reads, levelRef (evidence, an xref when restricted) for everything else, requirements,
+ports (hardware interfaces with external: true), applicable, reason, decision}. An item names its condition,
+requirements, clause, method, board or product scope, port, family (else its clause's family in the catalog) and
+runs {configuration {item, revision, boards [{board, revision, manifest sha256}], firmware, enclosure, deviations,
+units}, status planned, claimed, passed, passed_with_deviation (with its deviation) or failed, by {kind person,
+agent or tool, who, role}, date, evidence [{what, extRef, path, sha256, xref, infoClass}], envelope, statement,
+toolResult (a tool's run only), acceptedBy}. The state suspect and carried over are never written: a run is current
+when nothing in the item's scope changed (product revision, firmware and enclosure against the baseline; each
+board's revision and the sha256 of the manifest.json of its release folder now; a board item its board only); the
+item takes the status of its last current run (carried over when only something outside its scope changed), else
+its last result carried over by a delta a person accepted (disposition unaffected, analysis or similarity), else it
+is suspect; without either it is planned. A part has tempRangeC {param tamb, tj or tcase, min, max, source,
+minSource, maxSource}, qualification {grade, standard, screening, approval {status, list, decision}, channel
+manufacturer, authorised, franchised or broker, finish} and export; a board has ambientMinC and internalRiseC; a
+standard clause has family. The rules: qualification.reference_unknown and qualification.result_unaccepted (a
+passed, passed_with_deviation or failed run without the complete acceptance of a person; an agent actor is
+acceptance.actor_not_person) are errors at every tier, opt-in on the new document; in rollout at warn in v0.22 with
+tier row WWWEE (export_pending and evidence_class_exceeds_model excepted), enforce-new planned for v0.23:
+part_temperature_outside_environment (a part range that does not cover the operating temperature of a basis plus
+the largest internal rise, with the derived envelope of the parts and the parts that limit it), item_suspect,
+requirement_unqualified (a requirement verified by test or analysis that no passing and no suspect item settles),
+condition_uncovered (an applicable condition no item names, or one tailored out without a reason),
+part_not_approved, part_source_unauthorised, evidence_class_exceeds_model (an error: a record, or evidence or a
+level reference with an extRef or a path, above the Information class line of DEC-INFO-CLASS on the ladder, or not
+on it), export_class_exceeds_product and export_pending (a warning at tier product and operational).
+engmodel.BuildQualificationMatrix gives the rows, runs, states, changes, the proposals of the accepted sensitivity
+rows and the derived envelopes for the matrix and coverage views. The cautions are part of the decision:
+restricted content (tailored levels, susceptibility results, platform data) is held only as an xref, never its
+content; the licensed text of a standard is never stored, only clause IDs and short titles of ours; no agent sets
+passed, passed_with_deviation or failed, nor determines an export class (a vendor's class is basis vendor, evidence
+only); and the model mirrors the record of qualified status (the product life-cycle system, the signed reports and
+the authority's acceptance) and is not that record.
+
+=== Consequences
+
+- A model that adopts the document sees in the warnings which parts do not fit its environment, which results a change made suspect and which requirements nothing qualifies, before anyone books a test; in v0.23 they become errors from tier product.
+- The suspect rule compares what the model holds; it does not know what a change touched, so every result in the scope of a changed configuration is suspect until it runs again or a person disposes of it in a delta. The finer change kinds (part substitution, layout, finish) and the proposals by them need the release manifest diff, planned next; the sensitivity table proposes by the coarse kinds (product_revision, board_revision, firmware, enclosure) until then.
+- The parts the temperature, approval and export rules read are the parts of the electronics document of the model; a model of several products whose boards carry different parts gets each basis compared with every part until the KiCad placement of each part is read per board.
+- An aggregation of qualification records can be more sensitive than any one of them; the engine cannot classify the document as a whole, only hold each record and piece of evidence at or below the class of the model. The classification function decides the class of a matrix.
+- An engine of v0.21.0 or older rejects the document and the new part, board, interface and clause fields (the schemas are closed), so a project moves its engine pin before it writes them; the authoring contract stays engineering-model.authoring.v12, and the JSON of a part, board or clause without the fields does not change.
+- Planned after this decision, from the design study and the prototype: the manifest diff into change kinds and the "what does this change invalidate" view, the protection-against-transient and derating checks on the datasheet values of ADR-EMG-337, part change notices, per-port applicability checks (an external interface without an EMC condition), board workmanship and materials, reliability inputs and the critical items list, and the export of the basis, the items and the deltas to Gemara and OSCAL.
+
 [[DEC-CODE-EXEMPT-MODEL-ONLY]]
 == DEC-CODE-EXEMPT-MODEL-ONLY: Eight machine elements are model-only and have no code site, so they are exempt from element to code coverage
 

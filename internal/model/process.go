@@ -152,6 +152,9 @@ type StandardClause struct {
 	Title    string `yaml:"title"`
 	Group    string `yaml:"group,omitempty"`
 	Previous string `yaml:"previous,omitempty"`
+	// Family is the sensitivity family of the clause, which a qualification
+	// item of the clause takes when it names none (ADR-EMG-338).
+	Family string `yaml:"family,omitempty" json:",omitempty"`
 }
 
 // StandardApplicability is a statement of applicability of one standard:

@@ -1,0 +1,80 @@
+[
+ {
+  "file": "internal/validate/electronics.go",
+  "find": "\trefs = append(refs, c.datasheetRefs()...)\n",
+  "replace": "",
+  "req": "REQ-EMG-374"
+ },
+ {
+  "file": "internal/validate/bundle_ids.go",
+  "find": "\t\t{\"datasheet\", \"electronics.datasheets\", idsOf(e.Datasheets, func(x model.Datasheet) string { return x.ID })},\n",
+  "replace": "",
+  "req": "REQ-EMG-374"
+ },
+ {
+  "file": "internal/validate/electronics_datasheets.go",
+  "find": "\t\tc.checkDatasheetMissing(at, p)\n",
+  "replace": "",
+  "req": "REQ-EMG-375"
+ },
+ {
+  "file": "internal/validate/electronics_datasheets.go",
+  "find": "\t\tif limitGroups[v.Group] && v.Doc == \"\" {",
+  "replace": "\t\tif limitGroups[v.Group] {",
+  "req": "REQ-EMG-375"
+ },
+ {
+  "file": "internal/validate/rollout.go",
+  "find": "\t{Code: \"electronics.datasheet_missing\", Maturity: MaturityWarn, Since: \"v0.22\",",
+  "replace": "\t{Code: \"electronics.datasheet_missing\", Maturity: MaturityEnforceNew, Since: \"v0.22\",",
+  "req": "REQ-EMG-375"
+ },
+ {
+  "file": "internal/validate/electronics_datasheets.go",
+  "find": "\t\t\tc.checkValueUnsourced(g)\n",
+  "replace": "",
+  "req": "REQ-EMG-376"
+ },
+ {
+  "file": "internal/validate/electronics_datasheets.go",
+  "find": "\tif g.value.Source != nil || strings.TrimSpace(g.part.Datasheet) == \"\" {",
+  "replace": "\tif g.value.Source != nil {",
+  "req": "REQ-EMG-376"
+ },
+ {
+  "file": "internal/validate/electronics_datasheets.go",
+  "find": "\t\tc.checkDatasheetCovers(at, p)\n",
+  "replace": "",
+  "req": "REQ-EMG-377"
+ },
+ {
+  "file": "internal/model/electronics_datasheet.go",
+  "find": "`\\*`, \".*\"",
+  "replace": "`\\*`, \"[^/]*\"",
+  "req": "REQ-EMG-377"
+ },
+ {
+  "file": "internal/validate/electronics_datasheets.go",
+  "find": "\t\t\tc.checkSourceQuote(g)\n",
+  "replace": "",
+  "req": "REQ-EMG-379"
+ },
+ {
+  "file": "internal/validate/electronics_datasheets.go",
+  "find": "\tif s == nil || s.FromGraph {",
+  "replace": "\tif s == nil {",
+  "req": "REQ-EMG-379"
+ },
+ {
+  "file": "internal/validate/electronics_datasheets.go",
+  "find": "\t\t\tc.checkSourceVerifier(g, people)\n",
+  "replace": "\t\t\t_ = people\n",
+  "req": "REQ-EMG-380"
+ },
+ {
+  "file": "internal/validate/electronics_datasheets.go",
+  "find": "\tif why := people.NotPerson(s.Verified.By); why != \"\" {",
+  "replace": "\tif why := \"\"; why != \"\" {",
+  "req": "REQ-EMG-380"
+ }
+]

@@ -1,0 +1,33 @@
+{
+  "requirement": "REQ-EMG-374",
+  "checks": [
+    {
+      "file": "internal/model/schema/electronics.cue",
+      "find": "\t\tpage!: int & >=1\n",
+      "replace": "\t\tpage?: int & >=1\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/model", ".", "-run", "PartReads|ValueGroups|PartDatasheet|ValueSourceSchema|PartValueSources"],
+      "expected": { "verdict": "RED", "assertion": "TestValueSourceSchemaRefusesAnIncompleteSource" }
+    },
+    {
+      "file": "internal/model/electronics.go",
+      "find": "Datasheet         string          `yaml:\"datasheet,omitempty\"",
+      "replace": "Datasheet         string          `yaml:\"-\"",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/model", ".", "-run", "PartReads|ValueGroups|PartDatasheet|ValueSourceSchema|PartValueSources"],
+      "expected": { "verdict": "RED", "assertion": "TestPartReadsItsDatasheetDocumentsAndSources" }
+    },
+    {
+      "file": "internal/validate/electronics.go",
+      "find": "\trefs = append(refs, c.datasheetRefs()...)\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "ValueSourceNames|PartWithLimits|ValueOfAPart|PartOutside|AIExtracted|OnlyAPerson|DatasheetRules|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestAValueSourceNamesADatasheetRecord" }
+    },
+    {
+      "file": "internal/validate/bundle_ids.go",
+      "find": "\t\t{\"datasheet\", \"electronics.datasheets\", idsOf(e.Datasheets, func(x model.Datasheet) string { return x.ID })},\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "ValueSourceNames|PartWithLimits|ValueOfAPart|PartOutside|AIExtracted|OnlyAPerson|DatasheetRules|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestAValueSourceNamesADatasheetRecord" }
+    }
+  ]
+}

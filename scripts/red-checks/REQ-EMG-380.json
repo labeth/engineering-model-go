@@ -1,0 +1,33 @@
+{
+  "requirement": "REQ-EMG-380",
+  "checks": [
+    {
+      "file": "internal/validate/electronics_datasheets.go",
+      "find": "\tif why := people.NotPerson(s.Verified.By); why != \"\" {",
+      "replace": "\tif why := \"\"; why != \"\" {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "ValueSourceNames|PartWithLimits|ValueOfAPart|PartOutside|AIExtracted|OnlyAPerson|DatasheetRules|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestOnlyAPersonVerifiesAValue" }
+    },
+    {
+      "file": "internal/validate/electronics_datasheets.go",
+      "find": "\t\t\tc.checkSourceVerifier(g, people)\n",
+      "replace": "\t\t\t_ = people\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "ValueSourceNames|PartWithLimits|ValueOfAPart|PartOutside|AIExtracted|OnlyAPerson|DatasheetRules|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestOnlyAPersonVerifiesAValue" }
+    },
+    {
+      "file": "internal/validate/electronics_datasheets.go",
+      "find": "\t\t\tc.checkSourceVerifier(g, people)\n",
+      "replace": "\t\t\t_ = people\n",
+      "command": ["go", "test", "-count=1", "./internal/validate", "-run", "ValueSourceNames|PartWithLimits|ValueOfAPart|PartOutside|AIExtracted|OnlyAPerson|DatasheetRules|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestOnlyAPersonVerifiesAValue" }
+    },
+    {
+      "file": "internal/validate/electronics_datasheets.go",
+      "find": "\tif why := people.NotPerson(s.Verified.By); why != \"\" {",
+      "replace": "\tif why := \"\"; why != \"\" {",
+      "command": ["go", "test", "-count=1", "./internal/validate", "-run", "ValueSourceNames|PartWithLimits|ValueOfAPart|PartOutside|AIExtracted|OnlyAPerson|DatasheetRules|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestOnlyAPersonVerifiesAValue" }
+    }
+  ]
+}

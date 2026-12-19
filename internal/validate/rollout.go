@@ -134,7 +134,41 @@ var engineRollouts = []RuleRollout{
 		Note: "a raised event that no machine transition has as on (ADR-EMG-336); a warning in v0.22, enforce-new planned for v0.23"},
 	{Code: "behavior.transition_unreached", Maturity: MaturityWarn, Since: "v0.22",
 		Note: "a transition whose on event no flow step raises, in a model with raises (ADR-EMG-336); a warning in v0.22, enforce-new planned for v0.23"},
-	// The 14 rows above the raises rules went from warn (v0.20) to enforce-new in v0.21; none
+	// The datasheet rules (ADR-EMG-337) start at warn in v0.22: a model of
+	// v0.21 with parts that carry supply pin, thermal or regulator values
+	// gets datasheet_missing for each, and the other three fire on the new
+	// datasheet fields. All four stay warnings once promoted.
+	{Code: "electronics.datasheet_missing", Maturity: MaturityWarn, Since: "v0.22",
+		Note: "a part with supply pin, thermal or regulator values and no datasheet (ADR-EMG-337); a warning in v0.22, enforce-new planned for v0.23"},
+	{Code: "electronics.value_unsourced", Maturity: MaturityWarn, Since: "v0.22",
+		Note: "a value group of a part with a datasheet without a source (ADR-EMG-337); a warning in v0.22, enforce-new planned for v0.23"},
+	{Code: "electronics.datasheet_mismatch", Maturity: MaturityWarn, Since: "v0.22",
+		Note: "a part outside the covers of its datasheet, or a symbol whose Datasheet is not its part's (ADR-EMG-337); a warning in v0.22, enforce-new planned for v0.23"},
+	{Code: "electronics.source_quote_missing", Maturity: MaturityWarn, Since: "v0.22",
+		Note: "a value an AI agent read from a page without its quote (ADR-EMG-337); a warning in v0.22, enforce-new planned for v0.23"},
+	// The qualification rules (ADR-EMG-338) start at warn in v0.22: a model
+	// that adopts the qualification document fills its matrix with warnings
+	// first; qualification.reference_unknown and result_unaccepted are opt-in
+	// errors from the start.
+	{Code: "qualification.part_temperature_outside_environment", Maturity: MaturityWarn, Since: "v0.22",
+		Note: "a part whose operating temperature range does not cover the operating temperature of a profile of its basis (ADR-EMG-338); a warning in v0.22, enforce-new planned for v0.23"},
+	{Code: "qualification.item_suspect", Maturity: MaturityWarn, Since: "v0.22",
+		Note: "a claimed, passed or failed qualification item whose configuration differs from the current one (ADR-EMG-338); a warning in v0.22, enforce-new planned for v0.23"},
+	{Code: "qualification.requirement_unqualified", Maturity: MaturityWarn, Since: "v0.22",
+		Note: "a requirement under a basis, verified by test or analysis, with no item passed on the current configuration (ADR-EMG-338); a warning in v0.22, enforce-new planned for v0.23"},
+	{Code: "qualification.condition_uncovered", Maturity: MaturityWarn, Since: "v0.22",
+		Note: "a profile condition neither covered by a qualification item nor tailored out (ADR-EMG-338); a warning in v0.22, enforce-new planned for v0.23"},
+	{Code: "qualification.part_not_approved", Maturity: MaturityWarn, Since: "v0.22",
+		Note: "a part not approved against the approved parts list of a basis (ADR-EMG-338); a warning in v0.22, enforce-new planned for v0.23"},
+	{Code: "qualification.part_source_unauthorised", Maturity: MaturityWarn, Since: "v0.22",
+		Note: "a part from a broker that the parts policy does not allow or no decision approves (ADR-EMG-338); a warning in v0.22, enforce-new planned for v0.23"},
+	{Code: "qualification.evidence_class_exceeds_model", Maturity: MaturityWarn, Since: "v0.22",
+		Note: "a record or piece of evidence held in the model above its information class (ADR-EMG-338); a warning in v0.22, enforce-new planned for v0.23"},
+	{Code: "qualification.export_class_exceeds_product", Maturity: MaturityWarn, Since: "v0.22",
+		Note: "a part whose export class is above the product's (ADR-EMG-338); a warning in v0.22, enforce-new planned for v0.23"},
+	{Code: "qualification.export_pending", Maturity: MaturityWarn, Since: "v0.22",
+		Note: "a product or part export class still pending at tier product (ADR-EMG-338); a warning in v0.22, enforce-new planned for v0.23"},
+	// The 14 rows above the raises, datasheet and qualification rules went from warn (v0.20) to enforce-new in v0.21; none
 	// is a core or gate code. No rule of v0.19 or earlier is below enforce.
 	// model.prefix_reserved (the prefix registry of the strategy documents,
 	// ADR-EMG-293), a warning in v0.17 and at enforce-new in v0.18, is

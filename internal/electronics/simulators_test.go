@@ -107,7 +107,7 @@ func TestAFirmwareVisiblePartNoSimulatorCoversIsUncovered(t *testing.T) {
 	if diags, _ := simulatorFindings(t, markers, hidden); len(diags) != 0 {
 		t.Errorf("a part with firmwareVisible: false is asked:\n%s", lines(diags))
 	}
-	shown := edit(electronicsFile, "    regulator: {dropoutV: 1.1, quiescentA: 0.005}\n", "    regulator: {dropoutV: 1.1, quiescentA: 0.005}\n    firmwareVisible: true\n")
+	shown := edit(electronicsFile, "    regulator: {dropoutV: 1.1, quiescentA: 0.005, source: {page: 5, ref: Table 6.5 Electrical characteristics, row: Dropout voltage at 1 A, by: human}}\n", "    regulator: {dropoutV: 1.1, quiescentA: 0.005, source: {page: 5, ref: Table 6.5 Electrical characteristics, row: Dropout voltage at 1 A, by: human}}\n    firmwareVisible: true\n")
 	diags, _ = simulatorFindings(t, fixtureMarkers(), shown)
 	expectSimulator(t, diags, finding{CodeSimulatorPartUncovered, "hardware/power.kicad_sch:32", "part U1 (PART-REG)", validate.SeverityWarning})
 }
@@ -135,7 +135,7 @@ func strippedInterfaces() []mutation {
 	return []mutation{
 		edit(sensorSheetFile, `(property "EM_IF" "HWIF-HOST-I2C"`, `(property "EM_NOTE" "HWIF-HOST-I2C"`),
 		edit(sensorSheetFile, `(property "EM_IF" "HWIF-HOST-I2C"`, `(property "EM_NOTE" "HWIF-HOST-I2C"`),
-		edit(electronicsFile, "    i2c: {interface: HWIF-HOST-I2C, address: 0x48}\n", ""),
+		edit(electronicsFile, "    i2c: {interface: HWIF-HOST-I2C, address: 0x48, source: {page: 9, ref: Table 7.1 Address pin connections, row: ADD0 to GND, quote: \"GND 1001000 (48h)\", by: ai, agent: example-model 1.0}}\n", ""),
 		edit(electronicsFile, "    i2c: {interface: HWIF-HOST-I2C, address: 0x50}\n", ""),
 	}
 }

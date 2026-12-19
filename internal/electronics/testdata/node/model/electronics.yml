@@ -100,10 +100,12 @@ electronics:
     value: LDO 3.3 V
     lifecycle: active
     exportClass: EAR99
+    datasheet: DS-LDO-3V3-EX
+    docs: [DS-SOT223-THERMAL]
     supplyPins:
-    - {pin: VIN, minV: 4.0, maxV: 6.0}
-    regulator: {dropoutV: 1.1, quiescentA: 0.005}
-    thermal: {thetaJA: 60, maxTjC: 125}
+    - {pin: VIN, minV: 4.0, maxV: 6.0, source: {page: 3, ref: Table 6.3 Recommended operating conditions, row: Input voltage, quote: "VIN Input voltage 4.0 6.0 V", by: ai, agent: example-model 1.0, verified: {by: "@hw-reviewer", on: "2024-04-02"}}}
+    regulator: {dropoutV: 1.1, quiescentA: 0.005, source: {page: 5, ref: Table 6.5 Electrical characteristics, row: Dropout voltage at 1 A, by: human}}
+    thermal: {thetaJA: 60, maxTjC: 125, source: {doc: DS-SOT223-THERMAL, page: 4, ref: Figure 3 Junction-to-ambient resistance on a 2-layer board, fromGraph: true, by: ai, agent: example-model 1.0}}
   - id: PART-TEMP
     mpn: TEMP-I2C-01
     manufacturer: Example Semiconductors
@@ -111,9 +113,10 @@ electronics:
     value: Temperature sensor
     lifecycle: active
     exportClass: EAR99
+    datasheet: DS-TEMP-I2C-01
     supplyPins:
-    - {pin: VDD, minV: 1.4, maxV: 3.6}
-    i2c: {interface: HWIF-HOST-I2C, address: 0x48}
+    - {pin: VDD, minV: 1.4, maxV: 3.6, source: {page: 2, ref: Table 6.3 Recommended operating conditions, row: Supply voltage, quote: "VDD Supply voltage 1.4 3.6 V", by: ai, agent: example-model 1.0}}
+    i2c: {interface: HWIF-HOST-I2C, address: 0x48, source: {page: 9, ref: Table 7.1 Address pin connections, row: ADD0 to GND, quote: "GND 1001000 (48h)", by: ai, agent: example-model 1.0}}
   - id: PART-EEPROM
     mpn: EEPROM-I2C-02
     manufacturer: Example Memories
@@ -124,8 +127,41 @@ electronics:
     - {mpn: EEPROM-I2C-02B, manufacturer: Other Memories}
     exportClass: EAR99
     supplyPins:
-    - {pin: VDD, minV: 1.7, maxV: 3.6}
+    - {pin: VDD, minV: 1.7, maxV: 3.6, source: {doc: DS-EEPROM-FAMILY, page: 6, ref: Table 4 Operating conditions, by: human}}
     i2c: {interface: HWIF-HOST-I2C, address: 0x50}
+  datasheets:
+  - id: DS-LDO-3V3-EX
+    kind: datasheet
+    title: LDO-3V3-EX 1 A low-dropout regulator
+    manufacturer: Example Semiconductors
+    number: EXS-1001
+    revision: C
+    date: "2024-03-01"
+    url: https://example.com/datasheets/ldo-3v3-ex.pdf
+    covers: [LDO-3V3-EX*]
+  - id: DS-SOT223-THERMAL
+    kind: app_note
+    title: Thermal design of SOT-223 regulators
+    manufacturer: Example Semiconductors
+    revision: "1"
+    url: https://example.com/appnotes/sot-223-thermal.pdf
+  - id: DS-TEMP-I2C-01
+    kind: datasheet
+    title: TEMP-I2C-01 digital temperature sensor
+    manufacturer: Example Semiconductors
+    number: EXS-2001
+    revision: B
+    date: "2023-11-20"
+    url: https://example.com/datasheets/temp-i2c-01.pdf
+    covers: [TEMP-I2C-01]
+  - id: DS-EEPROM-FAMILY
+    kind: datasheet
+    title: EEPROM-I2C-0x serial EEPROM family
+    manufacturer: Example Memories
+    revision: A
+    url: https://example.com/datasheets/eeprom-i2c-family.pdf
+    covers: [EEPROM-I2C-0*]
+    description: The family datasheet; no datasheet of the EEPROM-I2C-02 revision is on file, so the part names none and its supply pin cites this one.
   verifications:
   - id: VER-NODE-NETLIST
     kind: netlist

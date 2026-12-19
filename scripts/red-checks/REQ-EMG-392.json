@@ -1,0 +1,19 @@
+{
+  "requirement": "REQ-EMG-392",
+  "checks": [
+    {
+      "file": "internal/validate/qualification_parts.go",
+      "find": "if env.RequiredMinC != nil && r.Min > *env.RequiredMinC {",
+      "replace": "if env.RequiredMinC != nil && r.Min > *env.RequiredMinC+100 {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "^Test(TheQualification|Qualification|PartTemperature|TheHotEnd|AnItemIs|ARewritten|AnAccepted|ARequirementWith|ACondition|APartNotApproved|APartFrom|EvidenceAbove|EvidenceClassNeeds|APartExport|AProductExport|AResultNeeds|TheMatrixProposals|AnItemTakes|ReleaseManifestDigest|ThePartBoard)"],
+      "expected": { "verdict": "RED", "assertion": "TestTheQualificationExampleReportsEachCheck" }
+    },
+    {
+      "file": "internal/validate/qualification_parts.go",
+      "find": "\t\thot += *env.InternalRiseC\n",
+      "replace": "\t\thot += 0\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "^Test(TheQualification|Qualification|PartTemperature|TheHotEnd|AnItemIs|ARewritten|AnAccepted|ARequirementWith|ACondition|APartNotApproved|APartFrom|EvidenceAbove|EvidenceClassNeeds|APartExport|AProductExport|AResultNeeds|TheMatrixProposals|AnItemTakes|ReleaseManifestDigest|ThePartBoard)"],
+      "expected": { "verdict": "RED", "assertion": "TestTheHotEndIncludesTheInternalRise" }
+    }
+  ]
+}

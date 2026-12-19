@@ -126,8 +126,9 @@ func blockPath(i int) string {
 
 // checkSymbols gives every symbol its block and checks its markers: a
 // symbol of no block is an orphan, a marker must resolve, the MPN must be
-// the part's and a symbol with an MPN needs its Manufacturer.
-// TRLC-LINKS: REQ-EMG-312, REQ-EMG-313, REQ-EMG-318
+// the part's, a symbol with an MPN needs its Manufacturer and its Datasheet
+// is its part's.
+// TRLC-LINKS: REQ-EMG-312, REQ-EMG-313, REQ-EMG-318, REQ-EMG-377
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
 func (c *checker) checkSymbols() {
 	c.scan.SymbolBlock = map[string]string{}
@@ -138,6 +139,7 @@ func (c *checker) checkSymbols() {
 		c.scan.SymbolBlock[s.Reference] = c.symbolBlock(s)
 		c.checkSymbolLinks(s)
 		c.checkSymbolPart(s)
+		c.checkSymbolDatasheet(s)
 	}
 }
 

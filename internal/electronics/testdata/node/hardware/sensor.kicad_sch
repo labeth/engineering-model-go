@@ -48,7 +48,7 @@
 		(property "Value" "Temperature sensor" (at 76.2 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "EM_PART" "PART-TEMP" (at 76.2 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "EM_IF" "HWIF-HOST-I2C" (at 76.2 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "MPN" "TEMP-I2C-01" (at 76.2 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "TEMP-I2C-01" (at 76.2 76.2 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "https://example.com/datasheets/temp-i2c-01.pdf" (at 76.2 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Manufacturer" "Example Semiconductors" (at 76.2 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "c50c40aa-e687-5e44-8012-ce2fa98cb49d"))
 		(pin "2" (uuid "f827e979-5e13-5386-8eda-87883d29c464"))

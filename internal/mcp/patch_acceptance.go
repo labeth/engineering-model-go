@@ -27,7 +27,9 @@ var acceptingValues = map[string]string{"status": "accepted", "response": "accep
 // field to accept at any depth, and a value that carries such a field. It
 // does not depend on the kind of the entity: the loaded model may predate the
 // document on disk, and a value may hold a nested item, so no entity is exempt.
-// TRLC-LINKS: REQ-EMG-242
+// A person's verification of a datasheet value is refused the same way
+// (verificationWriteProblem, ADR-EMG-337).
+// TRLC-LINKS: REQ-EMG-242, REQ-EMG-381
 // ENGMODEL-LINKS: FU-MCP-SERVER, CTRL-ACCEPTANCE-RECORD-CHECK, CTRL-STRICT-MCP-INPUT-SCHEMA
 func acceptanceWriteProblem(req patchRequest) error {
 	for _, op := range req.ops {
@@ -35,7 +37,7 @@ func acceptanceWriteProblem(req patchRequest) error {
 			return err
 		}
 	}
-	return nil
+	return verificationWriteProblem(req)
 }
 
 // opAcceptanceProblem returns why one operation on the entity id records an

@@ -118,7 +118,7 @@ func loadBundle(manifestPath string, published bool) (Bundle, error) {
 // TRLC-LINKS: REQ-EMG-053, REQ-EMG-263, REQ-EMG-293, REQ-EMG-310, REQ-EMG-344, REQ-EMG-358
 func optionalSlots(b *Bundle) []documentSlot {
 	return []documentSlot{
-		{"electronics", &b.Electronics}, {"reqLinks", &b.ReqLinks}, {"process", &b.Process}, {"method", &b.Method},
+		{"electronics", &b.Electronics}, {"qualification", &b.Qualification}, {"reqLinks", &b.ReqLinks}, {"process", &b.Process}, {"method", &b.Method},
 		{"needs", &b.Needs}, {"intelligence", &b.Intelligence}, {"strategy", &b.Strategy},
 		{"measures", &b.Measures}, {"roadmap", &b.Roadmap}, {"capacity", &b.Capacity},
 		{"traceLinks", &b.TraceLinks},

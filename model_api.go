@@ -63,6 +63,7 @@ type (
 	ControlVerificationEvidence = model.ControlVerificationEvidence
 	CriterionCheck              = model.CriterionCheck
 	DataObject                  = model.DataObject
+	Datasheet                   = model.Datasheet
 	Decision                    = model.Decision
 	DecisionsDocument           = model.DecisionsDocument
 	DependencyGuide             = model.DependencyGuide
@@ -121,6 +122,7 @@ type (
 	PartRegulator               = model.PartRegulator
 	PartSubstitution            = model.PartSubstitution
 	PartThermal                 = model.PartThermal
+	PartValueSource             = model.PartValueSource
 	PinPair                     = model.PinPair
 	PlacedHost                  = model.PlacedHost
 	Placement                   = model.Placement
@@ -235,6 +237,9 @@ type (
 	VerificationExecution       = model.VerificationExecution
 	VerificationProcedure       = model.VerificationProcedure
 	UnitPlacement               = model.UnitPlacement
+	ValueSource                 = model.ValueSource
+	ValueEvidence               = model.ValueEvidence
+	ValueVerified               = model.ValueVerified
 	View                        = model.View
 	ViewsDocument               = model.ViewsDocument
 	WorkspaceDocument           = model.WorkspaceDocument
@@ -292,6 +297,22 @@ const (
 	ReplayEventIgnored        = model.ReplayEventIgnored
 	ReplayTransitionAmbiguous = model.ReplayTransitionAmbiguous
 	FlowChoiceOtherwise       = model.FlowChoiceOtherwise
+)
+
+// The extractors of the source of a part's value group (ValueSource.By),
+// the evidence of a value group (ValueSource.Evidence, PartValueSource) and
+// the value groups, ADR-EMG-337.
+const (
+	SourceByHuman           = model.SourceByHuman
+	SourceByAI              = model.SourceByAI
+	SourceByTool            = model.SourceByTool
+	ValueEvidenceVerified   = model.ValueEvidenceVerified
+	ValueEvidenceUnverified = model.ValueEvidenceUnverified
+	ValueEvidenceAssumed    = model.ValueEvidenceAssumed
+	ValueGroupSupplyPin     = model.ValueGroupSupplyPin
+	ValueGroupThermal       = model.ValueGroupThermal
+	ValueGroupRegulator     = model.ValueGroupRegulator
+	ValueGroupI2C           = model.ValueGroupI2C
 )
 
 // Life-cycle tiers (engmod.yml lifecycle.tier) in ascending rank, and the

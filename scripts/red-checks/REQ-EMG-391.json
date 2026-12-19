@@ -1,0 +1,26 @@
+{
+  "requirement": "REQ-EMG-391",
+  "checks": [
+    {
+      "file": "internal/model/schema/electronics.cue",
+      "find": "\tinternalRiseC?: number & >=0\n",
+      "replace": "\tinternalRiseC?: number\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "^Test(TheQualification|Qualification|PartTemperature|TheHotEnd|AnItemIs|ARewritten|AnAccepted|ARequirementWith|ACondition|APartNotApproved|APartFrom|EvidenceAbove|EvidenceClassNeeds|APartExport|AProductExport|AResultNeeds|TheMatrixProposals|AnItemTakes|ReleaseManifestDigest|ThePartBoard)"],
+      "expected": { "verdict": "RED", "assertion": "TestTheQualificationSchemaRefusesBadRecords" }
+    },
+    {
+      "file": "internal/validate/qualification_matrix.go",
+      "find": "\tr.Family = orText(strings.TrimSpace(it.Family), clauseFamily(m.b, r.Clause))\n",
+      "replace": "\tr.Family = strings.TrimSpace(it.Family)\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "^Test(TheQualification|Qualification|PartTemperature|TheHotEnd|AnItemIs|ARewritten|AnAccepted|ARequirementWith|ACondition|APartNotApproved|APartFrom|EvidenceAbove|EvidenceClassNeeds|APartExport|AProductExport|AResultNeeds|TheMatrixProposals|AnItemTakes|ReleaseManifestDigest|ThePartBoard)"],
+      "expected": { "verdict": "RED", "assertion": "TestAnItemTakesTheFamilyOfItsClause" }
+    },
+    {
+      "file": "internal/model/qualification.go",
+      "find": "\tif own != \"\" {\n",
+      "replace": "\tif own == \"x\" {\n",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "^Test(TheQualification|Qualification|PartTemperature|TheHotEnd|AnItemIs|ARewritten|AnAccepted|ARequirementWith|ACondition|APartNotApproved|APartFrom|EvidenceAbove|EvidenceClassNeeds|APartExport|AProductExport|AResultNeeds|TheMatrixProposals|AnItemTakes|ReleaseManifestDigest|ThePartBoard)"],
+      "expected": { "verdict": "RED", "assertion": "TestThePartBoardAndInterfaceFieldsReadBack" }
+    }
+  ]
+}

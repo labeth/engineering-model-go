@@ -1,0 +1,8 @@
+schemaVersion: 3
+obligations:
+- id: OBL-CONTRACT-LGU
+  infoClass: {level: CR}
+  title: The customer specification of the logger unit
+  statement: Qualify the logger unit to the environment, EMC and power requirements of the customer's tailored specification.
+  class: contract
+  catalog: quals::STD-MIL-STD-810H

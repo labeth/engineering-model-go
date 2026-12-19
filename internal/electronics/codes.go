@@ -25,6 +25,9 @@ const (
 	// CodeDesignatorBlockMismatch is a designator a block states that the
 	// schematic lacks or puts in another block (ADR-EMG-333).
 	CodeDesignatorBlockMismatch = "electronics.designator_block_mismatch"
+	// CodeDatasheetMismatch is a symbol whose Datasheet property is not its
+	// part's datasheet record (ADR-EMG-337).
+	CodeDatasheetMismatch = "electronics.datasheet_mismatch"
 )
 
 // The codes of the design package checks (ADR-EMG-323 to ADR-EMG-327).
@@ -68,14 +71,16 @@ var warningCodes = map[string]bool{
 	CodeNetlistMissing: true, CodeSymbolPartIncomplete: true, CodeDRCReportMissing: true,
 	CodeDRCWarning: true, CodeConnectorPinUnmapped: true,
 	CodeSimulatorMissing: true, CodeSimulatorPartUncovered: true, CodeSimulatorExternalUnpinned: true,
+	CodeDatasheetMismatch: true,
 }
 
 // severityOf is the severity of a code: the missing netlist and DRC
 // report, an incomplete symbol part, a DRC warning, an unmapped connector
 // pin, a board without a simulator, a part no simulator covers and an
-// unpinned simulator tool are warnings, every other finding an error; the
-// tier policy keys the simulator codes (ADR-EMG-330).
-// TRLC-LINKS: REQ-EMG-311, REQ-EMG-324, REQ-EMG-341, REQ-EMG-342
+// unpinned simulator tool and a symbol datasheet other than its part's are
+// warnings, every other finding an error; the tier policy keys the
+// simulator codes (ADR-EMG-330).
+// TRLC-LINKS: REQ-EMG-311, REQ-EMG-324, REQ-EMG-341, REQ-EMG-342, REQ-EMG-377
 // ENGMODEL-LINKS: FU-ELECTRONICS-CHECKS
 func severityOf(code string) validate.Severity {
 	if warningCodes[code] {

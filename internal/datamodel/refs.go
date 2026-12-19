@@ -108,6 +108,7 @@ const (
 	kRAIL   = "electronics:electronics.rails[]"
 	kNC     = "electronics:electronics.netClasses[]"
 	kPART   = "electronics:electronics.parts[]"
+	kDS     = "electronics:electronics.datasheets[]"
 	kCATDAT = "catalog:catalog.dataTerms[]"
 	kCATEVT = "catalog:catalog.events[]"
 )
@@ -160,7 +161,7 @@ const localStandardOnly = "checked against the standard when the model defines i
 // the enterprise and governance documents (enterpriseRefs). A field
 // that may name any element lists AnyElement; the kinds before it are the
 // ones it names most.
-var refTable = append(append(systemRefs, strategyRefs()...), enterpriseRefs()...)
+var refTable = append(append(append(systemRefs, strategyRefs()...), enterpriseRefs()...), qualificationRefs()...)
 
 // systemRefs are the reference fields of the system, process, composition,
 // views and aviation documents.
@@ -428,6 +429,8 @@ var systemRefs = []refSpec{
 	eref("electronics:electronics.mates[].b.board", kBRD),
 	eref("electronics:electronics.simulators[].board", kBRD),
 	eref("electronics:electronics.simulators[].unit", kFU),
+	eref(kPART+".datasheet", kDS),
+	eref(kPART+".docs", kDS),
 }
 
 // notReferences lists the schema fields that hold a string equal to some

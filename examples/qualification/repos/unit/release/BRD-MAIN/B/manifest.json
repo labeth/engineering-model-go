@@ -1,0 +1,10 @@
+{
+  "format": "engkicad-release/2",
+  "board": "BRD-MAIN",
+  "revision": "B",
+  "kicadVersion": "9.0",
+  "elements": [],
+  "variants": [],
+  "sources": [],
+  "files": []
+}

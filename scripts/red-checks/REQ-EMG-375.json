@@ -1,0 +1,26 @@
+{
+  "requirement": "REQ-EMG-375",
+  "checks": [
+    {
+      "file": "internal/validate/electronics_datasheets.go",
+      "find": "\t\tc.checkDatasheetMissing(at, p)\n",
+      "replace": "",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "ValueSourceNames|PartWithLimits|ValueOfAPart|PartOutside|AIExtracted|OnlyAPerson|DatasheetRules|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestAPartWithLimitsButNoDatasheetIsAWarning" }
+    },
+    {
+      "file": "internal/validate/electronics_datasheets.go",
+      "find": "\t\tif limitGroups[v.Group] && v.Doc == \"\" {",
+      "replace": "\t\tif limitGroups[v.Group] {",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "ValueSourceNames|PartWithLimits|ValueOfAPart|PartOutside|AIExtracted|OnlyAPerson|DatasheetRules|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestAPartWithLimitsButNoDatasheetIsAWarning" }
+    },
+    {
+      "file": "internal/validate/rollout.go",
+      "find": "\t{Code: \"electronics.datasheet_missing\", Maturity: MaturityWarn, Since: \"v0.22\",",
+      "replace": "\t{Code: \"electronics.datasheet_missing\", Maturity: MaturityEnforceNew, Since: \"v0.22\",",
+      "command": ["go", "test", "-count=1", "-p", "1", "./internal/validate", "-run", "ValueSourceNames|PartWithLimits|ValueOfAPart|PartOutside|AIExtracted|OnlyAPerson|DatasheetRules|EveryNewRule"],
+      "expected": { "verdict": "RED", "assertion": "TestDatasheetRulesAreAtWarnThroughBundle" }
+    }
+  ]
+}

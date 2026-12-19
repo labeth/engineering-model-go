@@ -35,11 +35,81 @@ semantic versioning.
       transition whose `on` event no flow step raises. Raise the event in the step where it happens, or remove the
       transition.
 
+- **Datasheet records, and a source on each datasheet-derived value of a part (ADR-EMG-337, REQ-EMG-374 to
+  REQ-EMG-381).** The electronics document gains the optional `datasheets`, records `DS-*` of the documents part
+  values come from (`kind` datasheet, errata, reference_manual, app_note, standard or tool_export; `title`,
+  `manufacturer`, `number`, `revision`, `date`, `url` and/or `file`, `sha256`, `covers`). A part names its
+  `datasheet` and `docs`; each `supplyPins` entry, `thermal`, `regulator` and `i2c` takes the optional `source`
+  {`doc` (default the part's datasheet), `page` (the PDF page index), `label`, `ref`, `row`, `quote`, `fromGraph`,
+  `by` (human, ai or tool), `agent`, `verified` {`by`, `on`}}. The existing fields keep their meaning, and the JSON of
+  a part without the new fields does not change. The authoring contract stays `engineering-model.authoring.v12`, but
+  an engine of v0.21.0 or older rejects the fields: move the engine pin before a model writes them.
+  - *Go API.* `ElectronicsModel.Datasheets`, `Datasheet`, `Part.Datasheet`, `Part.Docs`, `ValueSource`,
+    `ValueVerified` and `engmodel.PartValueSources(bundle)`: each value group of each part with its path, source, the
+    record it names and its evidence (`verified`: a tool's source or one a person verified; `unverified`; `assumed`:
+    no source). It reads the model only.
+  - *Rules, at `warn` in v0.22* (`engineRollouts`, ADR-EMG-095; enforce-new planned for v0.23), all warnings:
+    - `electronics.datasheet_missing`: a part without `datasheet` with supply pin, thermal or regulator values whose
+      source names no doc. A model of v0.21 with such parts reports one per part: name the datasheet record.
+    - `electronics.value_unsourced`: a value group of a part with a datasheet without a source.
+    - `electronics.datasheet_mismatch`: a part whose datasheet's `covers` its `mpn` matches none of, or, read with
+      the schematic, a symbol whose `Datasheet` property names neither the `url` nor the `file` of its part's record.
+    - `electronics.source_quote_missing`: a source with `by: ai`, not `fromGraph`, without a `quote`.
+  - *Only a person verifies a value.* `electronics.source_verified_not_person`, an error at every tier on the new
+    `verified` field (opt-in, no rollout): a `verified.by` that is an AI model, a bot, an agent login or an agent
+    actor. `model.patch` refuses to write `verified` at any depth.
+  - The planned next steps (the operating, absolute-maximum and characteristics values with their conditions, the
+    circuit requirements of a datasheet and the checks that read them, and the quote checked against the pinned PDF)
+    are listed in ADR-EMG-337.
+
+- **Hardware qualification: certification bases, profiles and a qualification matrix tied to configurations
+  (ADR-EMG-338, REQ-EMG-390 to REQ-EMG-400).** The optional `qualification` document (`documents.qualification`)
+  holds `ladders` {`infoClass`, `exportClass`} (the organisation's classes, low to high), certification bases
+  `CB-*` (the product, normally a hardware item of `kind: lru`; obligation, domain, authority, standards with editions
+  and profiles, safety, workmanship, derating and parts policies, export determination and the current `baseline`
+  {revision, firmware, enclosure}), profiles `ENV-*` (environment, emc or power, with conditions per standard clause:
+  procedure, category, phase, a `quantity` only for a temperature, altitude or supply transient a check reads, a
+  `levelRef` for everything else, `ports`, `applicable: false` with a `reason`), qualification items `QI-*` (a stable
+  identity of requirements, condition, method, `board` or product scope, `port` and sensitivity `family`, with `runs`
+  per configuration: `status` planned, claimed, passed, passed_with_deviation or failed, `by` {person, agent or tool},
+  evidence pinned by revision, `acceptedBy`), deltas `DELTA-*` (a person's disposition of suspect items) and
+  `sensitivity` rows `SENS-*` that an owner accepts. Suspect and carried over are derived, never written: a run is
+  current when nothing in its item's scope changed since it ran (the product revision, firmware and enclosure
+  against the baseline; each board's revision and the sha256 of its release `manifest.json`). A part takes
+  `tempRangeC` {param, min, max, source, minSource, maxSource} (it moves onto the datasheet operating values of
+  ADR-EMG-337 once they exist), `qualification` {grade, standard, screening, approval, channel, finish} and a
+  structured `export`; a board `ambientMinC` and `internalRiseC`; a hardware interface `external`; a standard clause
+  `family`. The authoring contract stays `engineering-model.authoring.v12`, but an engine of v0.21.0 or older rejects
+  the document and the fields: move the engine pin before a model writes them. `examples/qualification` holds a
+  small qualified unit and a shared module of standard catalogs (clause IDs and short titles of our own only).
+  - *Go API.* `engmodel.BuildQualificationMatrix(bundle)`: each item with its runs, its state on the current
+    configuration, what changed since a suspect result, the dispositions the accepted sensitivity rows propose, and
+    the derived temperature envelope of each basis; `engmodel.QualificationDiagnostics(bundle)`.
+  - *Rules, opt-in on the new document, errors at every tier:* `qualification.reference_unknown` (a field that names
+    no record of a kind it takes) and `qualification.result_unaccepted` (a passed, passed_with_deviation or failed
+    run without the complete acceptance of a person; an agent actor is `acceptance.actor_not_person`).
+  - *Rules, at `warn` in v0.22* (`engineRollouts`, ADR-EMG-095; enforce-new planned for v0.23; tier row WWWEE unless
+    noted): `qualification.part_temperature_outside_environment` (a part range that does not cover the operating
+    temperature of a basis plus the internal rise, with the derived envelope and the parts that limit it),
+    `qualification.item_suspect`, `qualification.requirement_unqualified` (a requirement verified by test or analysis
+    that no passing and no suspect item settles), `qualification.condition_uncovered`,
+    `qualification.part_not_approved`, `qualification.part_source_unauthorised`,
+    `qualification.evidence_class_exceeds_model` (an error at every tier: content above the `Information class:` of
+    DEC-INFO-CLASS held in the model instead of as an `xref`), `qualification.export_class_exceeds_product` and
+    `qualification.export_pending` (a warning at tier product and operational). A model without the document
+    reports nothing new.
+
 ### Model
 
 - The repository owner accepted ADR-EMG-336 and approved REQ-EMG-368 to REQ-EMG-373 on 2026-12-19 and reviewed pull
   request #77; REQ-EMG-368 to REQ-EMG-373 are verified, with their linked tests and the RED checks of
   `scripts/red-checks/REQ-EMG-368.json` to `REQ-EMG-373.json` (`engws status-suggest`).
+- The repository owner accepted ADR-EMG-337 and approved REQ-EMG-374 to REQ-EMG-381 on 2026-12-19 and reviewed pull
+  request #78; REQ-EMG-374 to REQ-EMG-381 are verified, with their linked tests and the RED checks of
+  `scripts/red-checks/REQ-EMG-374.json` to `REQ-EMG-381.json` (`engws status-suggest`).
+- The repository owner accepted ADR-EMG-338 and approved REQ-EMG-390 to REQ-EMG-400 on 2026-12-19 and reviewed pull
+  request #79; REQ-EMG-390 to REQ-EMG-400 are verified, with their linked tests and the RED checks of
+  `scripts/red-checks/REQ-EMG-390.json` to `REQ-EMG-400.json` (`engws status-suggest`).
 
 ## [0.21.0] — 2026-12-18: conditions of flow ways, stack layers and placements, block designators
 

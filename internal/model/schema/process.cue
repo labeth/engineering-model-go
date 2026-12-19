@@ -129,6 +129,10 @@ package model
 	group?: string
 	// previous names the clause of the previous edition.
 	previous?: #ClauseID
+	// family is the sensitivity family of the clause (emc-conducted,
+	// thermal, mechanical, ...), which a qualification item of the clause
+	// takes when it names none (ADR-EMG-338).
+	family?: #NonEmpty
 }
 
 // #Standard is a standards catalog of one edition: a normative document

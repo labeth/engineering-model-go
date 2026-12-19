@@ -22,6 +22,7 @@ resolves. Derived kinds are found or produced by the tools, not written in YAML.
 | Decisions document | `engmod.yml: documents.decisions` | - | - |
 | Aviation document | `engmod.yml: documents.aviation` | - | - |
 | Electronics document | `engmod.yml: documents.electronics` | - | - |
+| Qualification document | `engmod.yml: documents.qualification` | - | - |
 | Req links document | `engmod.yml: documents.reqLinks` | - | - |
 | Process document | `engmod.yml: documents.process` | - | - |
 | Method document | `engmod.yml: documents.method` | - | - |
@@ -365,10 +366,11 @@ A HW/SW interface contract (ICD/IRS) between two hardware items over a bus (busT
 |---|---|
 | `speedHz` | speedHz is the bus speed; signals are the signals of the interface and the KiCad net each is on (ADR-EMG-310). The ports of the electronics document place them on connector pins. |
 | `dataObjects` | dataObjects are the data objects the interface carries (ADR-EMG-328). |
+| `external` | external marks an interface that leaves the product (a port of the line replaceable unit), to which the EMC and power conditions of a qualification profile apply (ADR-EMG-338). |
 
 ### Hardware item
 
-A physical item: its kind, part number, supplier, DO-254 design assurance level (safetyLevel) and the software it hosts. engdoc renders HW/SW interface views from hardware items and interfaces.
+A physical item: its kind (board, processor, lru for a line replaceable unit that a certification basis qualifies, ADR-EMG-338, and others), part number, supplier, DO-254 design assurance level (safetyLevel) and the software it hosts. engdoc renders HW/SW interface views from hardware items and interfaces.
 
 | Field | Meaning |
 |---|---|
@@ -621,6 +623,7 @@ A clause of a standard by its own ID and a short title of ours, never the text o
 | Field | Meaning |
 |---|---|
 | `previous` | previous names the clause of the previous edition. |
+| `family` | family is the sensitivity family of the clause (emc-conducted, thermal, mechanical, ...), which a qualification item of the clause takes when it names none (ADR-EMG-338). |
 
 ### Tool
 
@@ -810,9 +813,10 @@ One projected view of the model. View IDs are free-form.
 | Block | `electronics: electronics.blocks[]` | BLK-… *required* | `board` → Board (checked)<br>`realizes` → Functional unit, Hardware item (checked)<br>`requirements` → Requirement (checked) |
 | Board | `electronics: electronics.boards[]` | BRD-… *required* | `hardwareItem` → Hardware item (checked) |
 | Layout constraint | `electronics: electronics.constraints[]` | CON-… *required* | `netClass` → Net class (checked)<br>`reasons` → Requirement, Decision (checked) |
+| Datasheet | `electronics: electronics.datasheets[]` | DS-… *required* | - |
 | Board mate | `electronics: electronics.mates[]` | MATE-… *required* | `interface` → Hardware interface (checked)<br>`a.board` → Board (checked)<br>`b.board` → Board (checked) |
 | Net class | `electronics: electronics.netClasses[]` | NC-… *required* | - |
-| Part | `electronics: electronics.parts[]` | PART-… *required* | `i2c.interface` → Hardware interface (checked)<br>`lifecycleDecision` → Decision (checked) |
+| Part | `electronics: electronics.parts[]` | PART-… *required* | `i2c.interface` → Hardware interface (checked)<br>`lifecycleDecision` → Decision (checked)<br>`datasheet` → Datasheet (checked)<br>`docs` → Datasheet (checked) |
 | Port | `electronics: electronics.ports[]` | PORT-… *required* | `interface` → Hardware interface (checked)<br>`board` → Board (checked) |
 | Rail | `electronics: electronics.rails[]` | RAIL-… *required* | `source` → Block (checked)<br>`loads.block` → Block (checked)<br>`board` → Board (checked)<br>`supply.from` → Rail (checked)<br>`supply.part` → Part (checked) |
 | Board simulator | `electronics: electronics.simulators[]` | SIM-… *required* | `board` → Board (checked)<br>`unit` → Functional unit (checked) |
@@ -826,9 +830,17 @@ A functional block: one hierarchical sheet, by its sheet path of sheet names fro
 
 A printed circuit board: its root schematic sheet and the XML netlist kicad-cli exports from it (kicad-cli sch export netlist --format kicadxml), the only source of nets. Without a netlist the net checks do not run (electronics.netlist_missing). groundNets count as ground for the power pin check (default GND). The design package fields (ADR-EMG-323): revision (the title block rev of the schematic and the board file), pcb (the .kicad_pcb), project (the .kicad_pro with the net classes; default the schematic's), rules (the generated .kicad_dru of this board, next to the project), bom (the kicad-cli BOM export per variant, {variant} in the path), ambientC (the ambient temperature of the thermal estimate, default 25), the assembly variants and the release package.
 
+| Field | Meaning |
+|---|---|
+| `ambientMinC` | ambientMinC is the cold end of the board's ambient and internalRiseC the rise of the air inside the enclosure over the outside, which the part temperature check adds to the hot end of a profile (ADR-EMG-338). |
+
 ### Layout constraint
 
 A layout rule on a net class, with the requirements or decisions it exists for (a constraint without one is electronics.constraint_unreasoned). engkicad rules writes it to the .kicad_dru file of generate.kicadRules as a rule on A.NetName matching the class pattern; bound defaults to min (max for length, skew and via_count). The units are those KiCad 10 rules accept: mm, mil, in, and ps for a length or skew in time; via_count takes none (electronics.constraint_invalid).
+
+### Datasheet
+
+A document the values of parts come from (ADR-EMG-337): a datasheet, an errata sheet, a reference manual, an application note, a standard or a tool export, by its id (DS-*), with the title, maker, document number and revision as printed and the date of that revision (YYYY-MM-DD). url is where it is published (http or https), file the path of a pinned copy relative to the folder of engmod.yml (inside it; a local path is not checked for a file) and sha256 the hash of that copy; a datasheet has a url or a file. covers lists the MPNs or ordering-code patterns (* and ? wildcards, compared without case) it covers; a part whose datasheet covers another MPN is electronics.datasheet_mismatch.
 
 ### Board mate
 
@@ -840,7 +852,7 @@ A class of nets by a KiCad wildcard pattern over net names (* and ?) and its vol
 
 ### Part
 
-A part that matters: its identity (mpn, manufacturer), life cycle, export class, rated supply voltage per pin name and I2C address. The four identity fields are asked by electronics.part_incomplete, so a part can be listed before they are known. The design package fields (ADR-EMG-323): footprint (the KiCad footprint library ID the symbols and the board use), value, alternates (second sources), lifecycleDecision (the accepted decision that keeps an eol or obsolete part, electronics.part_eol), thermal (thetaJA and maxTjC of the thermal estimate) and regulator (dropoutV and quiescentA of a regulator).
+A part that matters: its identity (mpn, manufacturer), life cycle, export class, rated supply voltage per pin name and I2C address. The four identity fields are asked by electronics.part_incomplete, so a part can be listed before they are known. The design package fields (ADR-EMG-323): footprint (the KiCad footprint library ID the symbols and the board use), value, alternates (second sources), lifecycleDecision (the accepted decision that keeps an eol or obsolete part, electronics.part_eol), thermal (thetaJA and maxTjC of the thermal estimate) and regulator (dropoutV and quiescentA of a regulator). The datasheet fields (ADR-EMG-337): datasheet (the datasheet record DS-* of the part) and docs (the other records its values come from, such as errata and application notes); each supply pin entry, thermal, regulator and i2c has an optional source (#ValueSource) that says where its values were read. A part with supply pin, thermal or regulator values but no datasheet, other than values whose source names a doc, is electronics.datasheet_missing; a value group of a part with a datasheet without a source is electronics.value_unsourced.
 
 | Field | Meaning |
 |---|---|
@@ -861,3 +873,33 @@ A simulator of a board (ADR-EMG-329 to ADR-EMG-331). kind is its level: firmware
 ### Electronics verification
 
 A verification of a board: kind erc or drc (the evidence is the kicad-cli JSON report; passed without a violation of severity error), netlist (passed when the KiCad checks of the board report no error), simulation, test or inspection (the evidence is a result file of the usual formats). It verifies its requirements like a test does. Kind release is the design package of its board: passed when the release checks report no error (ADR-EMG-324). A simulation with a measure reads the .meas value of that name from its ngspice output and passes within min..max. waivers accept ERC or DRC violations of a type for a reason.
+
+## Hardware qualification
+
+| Kind | Where | ID prefix | References |
+|---|---|---|---|
+| Certification basis | `qualification: qualification.bases[]` | CB-… *required* | `product` → Hardware item (checked)<br>`obligation` → Obligation (checked)<br>`derating` → Decision (checked)<br>`partsPolicy.decision` → Decision (checked)<br>`standards.standard` → Standard (checked)<br>`standards.profile` → Environment profile (checked) |
+| Qualification delta | `qualification: qualification.deltas[]` | DELTA-… *required* | `dispositions.item` → Qualification item (checked) |
+| Qualification item | `qualification: qualification.items[]` | QI-… *required* | `condition` → Environment profile (checked)<br>`requirements` → Requirement (checked)<br>`board` → Board (checked)<br>`port` → Hardware interface (checked)<br>`similarTo` → Qualification item (checked) |
+| Qualification run | `qualification: qualification.items[].runs[]` | - | `configuration.item` → Hardware item (checked) |
+| Environment profile | `qualification: qualification.profiles[]` | ENV-… *required* | `basis` → Certification basis (checked)<br>`appliesTo` → Hardware item, Board, Hardware interface (checked)<br>`conditions.requirements` → Requirement (checked)<br>`conditions.ports` → Hardware interface (checked)<br>`conditions.decision` → Decision (checked) |
+
+### Certification basis
+
+What a product must be qualified to, and for whom: the product (a hardware item, normally of kind lru), the contract obligation (OBL-* of class contract), the domain (ground_vehicle, naval, airborne, ground_fixed, man_portable, munition, space or the organisation's own word), the authority that accepts, the standards with their editions (each a STD-* catalog, local or alias::, and the profile that tailors it), the safety standard and level, the workmanship class, the derating policy (a DEC-* decision), the parts policy, the product's export determination and the current baseline of the product: its revision and the firmware version of each unit, which the configurations of the items are compared with (the boards' current revisions and release manifests come from the electronics document).
+
+### Qualification delta
+
+How a person disposed of the items a change made suspect: the change proposal (its reference and class in the system that holds it), the configuration the change led to, and per item the disposition (unaffected, analysis or similarity carry its last result over to that configuration; retest leaves it suspect) with its rationale and evidence. The changes and the proposed dispositions are computed by the engine and never stored here. Only a delta that a person accepted (acceptedBy) carries results over.
+
+### Qualification item
+
+One row of the qualification matrix, a stable identity: the condition (ENV-X/ID) and requirements it closes, the clause (the condition's first when absent), the method, its scope (a board, BRD-*, whose changes alone make it suspect, else the whole product; a port, an external HWIF-*, for a per-port EMC or power item), its sensitivity family (emc-conducted, thermal, mechanical, ...; else the family of its clause in the standard catalog) and the runs on the configurations it was run on, in order. An item without runs is planned.
+
+### Qualification run
+
+One run of an item on a configuration: its status, who ran or recorded it (a person, an agent or a tool, with their role), the date, the evidence pinned by revision, the deviation of a passed_with_deviation run (with its request for deviation or waiver), the levels actually reached (envelope, for a later similarity argument), the statement of what was shown, the result a tool gave for engine-run evidence (toolResult, a tool's run only) and, for passed, passed_with_deviation and failed, the acceptance of the person who set it (qualification.result_unaccepted without it).
+
+### Environment profile
+
+An environment, EMC or power profile of a basis: the hardware items, boards or hardware interfaces it applies to, the life-cycle phases and the conditions per standard clause.
