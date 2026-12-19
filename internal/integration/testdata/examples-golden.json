@@ -4893,9 +4893,7 @@
     "message": "OBL-CONTRACT-LGU has no owner; its kind needs one accountable owner",
     "path": "governance.obligations[0]",
     "requiredFrom": "mvp",
-    "remedy": "name the one accountable owner (owner: a ROLE-, ORG-, TEAM-, ACT- or STK- record, local or alias::ID); a business capability below level 2 inherits the owner of its parent, so name the owner there; rule ownership.owner_missing is enforced for new findings since v0.21; a finding that existed before can be deferred by a defers entry {code: ownership.owner_missing, path: governance.obligations[OBL-CONTRACT-LGU]} of an open POA\u0026M item with milestone tier:\u003cproject tier\u003e and a dueDate, which grows the deferred set and needs a health.policyDecision",
-    "maturity": "enforce-new",
-    "location": "governance.obligations[OBL-CONTRACT-LGU]"
+    "remedy": "name the one accountable owner (owner: a ROLE-, ORG-, TEAM-, ACT- or STK- record, local or alias::ID); a business capability below level 2 inherits the owner of its parent, so name the owner there"
    },
    {
     "code": "qualification.item_suspect",
@@ -5094,9 +5092,7 @@
     "message": "OBL-CONTRACT-LGU has no owner; its kind needs one accountable owner",
     "path": "governance.obligations[0]",
     "requiredFrom": "mvp",
-    "remedy": "name the one accountable owner (owner: a ROLE-, ORG-, TEAM-, ACT- or STK- record, local or alias::ID); a business capability below level 2 inherits the owner of its parent, so name the owner there; rule ownership.owner_missing is enforced for new findings since v0.21; a finding that existed before can be deferred by a defers entry {code: ownership.owner_missing, path: governance.obligations[OBL-CONTRACT-LGU]} of an open POA\u0026M item with milestone tier:\u003cproject tier\u003e and a dueDate, which grows the deferred set and needs a health.policyDecision",
-    "maturity": "enforce-new",
-    "location": "governance.obligations[OBL-CONTRACT-LGU]"
+    "remedy": "name the one accountable owner (owner: a ROLE-, ORG-, TEAM-, ACT- or STK- record, local or alias::ID); a business capability below level 2 inherits the owner of its parent, so name the owner there"
    },
    {
     "code": "qualification.item_suspect",

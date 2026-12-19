@@ -83,36 +83,54 @@ func TestExtensionNamespaceDuplicate(t *testing.T) {
 	}
 }
 
-// Through Bundle the extension rules are at enforce-new since v0.21
-// (warnings in v0.20): a finding is an error at every tier with maturity
-// enforce-new, and a located defers entry of an open POA&M item of the
-// project tier defers it to a warning.
+// Through Bundle the extension rules are enforced since v0.22 (warnings in
+// v0.20, at enforce-new in v0.21): a finding is an error at every tier with
+// no maturity, and a defers entry of an open POA&M item of the project tier
+// that names it no longer defers it, because the rules have no tier row.
 // Mutation: dropping the ExtensionDiagnostics line of appendPackageDiagnostics,
-// or keeping a rule at warn, fails this test.
+// or putting a rule back in engineRollouts (a warning at warn, a finding with
+// maturity at enforce-new), fails this test.
 // TRLC-LINKS: REQ-EMG-359
-func TestExtensionRulesAreEnforcedForNewFindings(t *testing.T) {
+func TestExtensionRulesAreEnforced(t *testing.T) {
 	b := libraryBundle(t)
 	b.Extensions.Extensions[0].Records["VS-ACME-NONE"] = 1
 	b.Extensions.Extensions = append(b.Extensions.Extensions, model.Extension{Namespace: "acme.display"})
 	if got := strings.Join(bundleCodes(b), " "); got != "extension.namespace_duplicate=error extension.target_unknown=error" {
 		t.Fatalf("codes = %q", got)
 	}
-	target := codesOf(ApplyTierPolicy(b, Bundle(b)), codeExtensionTargetUnknown)
-	if len(target) != 1 || target[0].Maturity != string(MaturityEnforceNew) || target[0].Location == "" {
-		t.Fatalf("target finding = %+v, want one at enforce-new with a location", target)
+	requireEnforcedError(t, codeExtensionNamespaceDuplicate, codesOf(ApplyTierPolicy(b, Bundle(b)), codeExtensionNamespaceDuplicate))
+	assertNotDeferred(t, b, codeExtensionTargetUnknown)
+	assertEnforced(t, codeExtensionTargetUnknown, codeExtensionNamespaceDuplicate)
+}
+
+// assertNotDeferred requires one enforced error of the untiered code with a
+// path, which a defers entry of an open POA&M item of the tier that names
+// the path does not defer.
+func assertNotDeferred(t *testing.T, b model.Bundle, code string) {
+	t.Helper()
+	found := codesOf(ApplyTierPolicy(b, Bundle(b)), code)
+	requireEnforcedError(t, code, found)
+	deferWith(&b, code, found[0].Path)
+	requireEnforcedError(t, code+" with a defers entry", codesOf(ApplyTierPolicy(b, Bundle(b)), code))
+}
+
+// requireEnforcedError requires one finding with a path that is an error,
+// not deferred and with no maturity.
+func requireEnforcedError(t *testing.T, what string, found []Diagnostic) {
+	t.Helper()
+	if len(found) != 1 || found[0].Path == "" {
+		t.Fatalf("%s = %+v, want one finding with a path", what, found)
 	}
-	deferWith(&b, codeExtensionTargetUnknown, target[0].Location)
-	if deferred := codesOf(ApplyTierPolicy(b, Bundle(b)), codeExtensionTargetUnknown); !deferredBy(deferred, "POAM-A") {
-		t.Errorf("deferred target finding: %+v, want a warning deferred by POAM-A", deferred)
+	if d := found[0]; d.Severity != SeverityError || d.Deferred || d.Maturity != "" {
+		t.Fatalf("%s = %+v, want an enforced error that is not deferred", what, d)
 	}
-	assertEnforceNewSince(t, "v0.21", codeExtensionTargetUnknown, codeExtensionNamespaceDuplicate)
 }
 
 // deferWith gives the bundle one open POA&M item of its tier, due in 2999,
-// that defers the finding of the code at the location.
-func deferWith(b *model.Bundle, code, location string) {
+// with a defers entry that names the finding of the code at the path.
+func deferWith(b *model.Bundle, code, path string) {
 	b.Architecture.AuthoredArchitecture.Risks = []model.Risk{{ID: "RISK-A", Title: "existing findings"}}
 	b.Architecture.AuthoredArchitecture.POAMItems = []model.POAMItem{{ID: "POAM-A", RiskRef: "RISK-A",
 		Milestone: "tier:" + b.Manifest.Lifecycle.Tier, DueDate: "2999-01-01", Status: "planned", Reason: "existing findings",
-		Defers: []model.POAMDefer{{Code: code, Path: location}}}}
+		Defers: []model.POAMDefer{{Code: code, Path: path}}}}
 }

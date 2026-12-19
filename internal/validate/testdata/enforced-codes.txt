@@ -95,6 +95,7 @@ behavior.transition_no_trigger
 behavior.transition_nondeterministic
 behavior.transition_unknown_event
 behavior.transition_unlinked
+capability.fit_missing
 catalog.missing_description
 catalog.name_has_operator
 catalog.term_unreferenced
@@ -167,7 +168,13 @@ contract.requires
 contract.semver_too_small
 contract.unrealized
 decision.acceptance_unrecorded
+decision.draft
+decision.draft_incomplete
 decision.status
+decision.supersede_unlinked
+decision.superseded_by_missing
+extension.namespace_duplicate
+extension.target_unknown
 gemara.control_needs_review
 gemara.enforcement_unjustified
 gemara.lexicon
@@ -418,6 +425,12 @@ model.unknown_view_entity_kind
 model.unknown_view_kind
 model.unknown_view_mapping_type
 model.unsupported_schema_version
+ownership.owner_missing
+ownership.owner_unresolved
+process.flow_owner_missing
+process.flow_version_missing
+process.standard_edition_missing
+process.step_group_unknown
 requirement.deadline_invalid
 requirement.deadline_missing
 requirement.duplicate_id
@@ -443,6 +456,7 @@ risk.level
 risk.response
 risk.severity_inconsistent
 risk.status
+strategy.initiative_owner_missing
 threat.attack_vector_missing
 threat.verification_missing
 verification.benchmark_only
