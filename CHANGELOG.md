@@ -6,6 +6,15 @@ semantic versioning.
 
 ## [Unreleased]
 
+## [0.22.0] — 2026-12-19: flow step raises and replay, datasheet records, hardware qualification
+
+A minor release, breaking for a model whose POA&M defers entries defer findings of the three untiered rules it promotes.
+The 14 rules at `enforce-new` since v0.21 are enforced (ADR-EMG-095): a finding of `process.step_group_unknown`,
+`extension.target_unknown` or `extension.namespace_duplicate` that a POA&M defers entry deferred in v0.21 is an error, so
+fix those findings before moving an engine pin to v0.22.0. The authoring contract stays `engineering-model.authoring.v12`;
+the new fields (raises, datasheets and value sources, the qualification document) are optional, and an engine of v0.21.0
+or older rejects a model that writes them, so move the engine pin before a model uses them.
+
 ### Added
 
 - **A flow step states the events it raises, and the machines can be replayed along a flow (ADR-EMG-336,
@@ -99,6 +108,30 @@ semantic versioning.
     `qualification.export_pending` (a warning at tier product and operational). A model without the document
     reports nothing new.
 
+### Changed
+
+- **Breaking: the 14 rules at `enforce-new` since v0.21 are enforced (ADR-EMG-095).** As the v0.21 notes planned,
+  they left the rollout table and are listed in `testdata/enforced-codes.txt`. Findings no longer carry
+  `maturity: enforce-new` or a `location`, and their remedy no longer names a defers entry; the rollout table
+  (`ruleRollouts` of the authoring contract) holds only the rules of v0.22.
+  - Tier row WWEEE (a warning at poc and prototype, an error from mvp): `ownership.owner_missing`,
+    `ownership.owner_unresolved` and `capability.fit_missing` (ADR-EMG-295, ADR-EMG-296), and
+    `process.standard_edition_missing`, `process.flow_version_missing`, `process.flow_owner_missing`,
+    `strategy.initiative_owner_missing`, `decision.draft` and `decision.draft_incomplete` (ADR-EMG-299). Fix a finding
+    as the v0.21 notes say: name the owner as a record ID, the `fit` of the link, the standard's `edition`, the flow's
+    `version` and `owner` or the initiative's `owner`, or write the missing parts of a draft and then decide it.
+  - Tier row WWWEE (an error at product and operational): `decision.superseded_by_missing` and
+    `decision.supersede_unlinked` (ADR-EMG-298). Fix a finding by naming the successor in `supersededBy` and listing the
+    superseded decision in the successor's `supersedes`.
+  - For these 11 tier-keyed rules nothing changes for a project that moves its pin: a finding keeps its tier severity,
+    and a `defers` entry of an open POA&M item of the project tier still defers it to a warning, as for every tier-keyed
+    code.
+  - No tier row, an error at every tier: `process.step_group_unknown` (ADR-EMG-305), `extension.target_unknown` and
+    `extension.namespace_duplicate` (ADR-EMG-300). A POA&M `defers` entry no longer defers a finding of them: an entry
+    `{code: extension.target_unknown, path: …}` that deferred one in v0.21 now defers nothing, and the finding is an
+    error. Fix a finding by naming a step group of the flow or adding it, by keying the extension data by an ID of the
+    module, or by merging the two extensions of the namespace, then remove the entry.
+
 ### Model
 
 - The repository owner accepted ADR-EMG-336 and approved REQ-EMG-368 to REQ-EMG-373 on 2026-12-19 and reviewed pull
@@ -110,6 +143,20 @@ semantic versioning.
 - The repository owner accepted ADR-EMG-338 and approved REQ-EMG-390 to REQ-EMG-400 on 2026-12-19 and reviewed pull
   request #79; REQ-EMG-390 to REQ-EMG-400 are verified, with their linked tests and the RED checks of
   `scripts/red-checks/REQ-EMG-390.json` to `REQ-EMG-400.json` (`engws status-suggest`).
+- The notes of REQ-EMG-347, REQ-EMG-348, REQ-EMG-352, REQ-EMG-354, REQ-EMG-357 and REQ-EMG-359 and the verification
+  criteria of REQ-EMG-347, REQ-EMG-354, REQ-EMG-357 and REQ-EMG-359 say the enforce stage of the promoted rules (a
+  tier-keyed finding that a POA&M defers entry defers to a warning, an untiered one an error that none defers); the
+  repository owner approved these amendments on 2026-12-19, recorded in the notes.
+
+### Tests
+
+- The tests that held the `enforce-new` stage of the promoted rules hold `enforce`: no rollout row, the code listed in
+  `testdata/enforced-codes.txt`, findings without maturity, a defers entry that defers a tier-keyed finding and does
+  not defer an untiered one (`TestEnterpriseRulesAreEnforced`, `TestAccountabilityRulesFollowTheTier`,
+  `TestExtensionRulesAreEnforced`, `TestProcessStepGroupIsEnforced`). `TestEnforcedEnterpriseRulesCarryNoMaturity`
+  runs each library case of an enforced rule at mvp, so `ownership.owner_unresolved`, `decision.supersede_unlinked` and
+  `strategy.initiative_owner_missing` are held by a behaviour test and not only by the table. The RED checks of REQ-EMG-357 and REQ-EMG-359 name
+  the renamed test.
 
 ## [0.21.0] — 2026-12-18: conditions of flow ways, stack layers and placements, block designators
 

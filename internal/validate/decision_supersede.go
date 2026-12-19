@@ -4,9 +4,10 @@ package validate
 // The supersede chain of the decisions (ADR-EMG-298): a decision with status
 // superseded names the decision that replaced it in supersededBy, and that
 // decision lists it in supersedes, so the chain is data, not prose. Both
-// codes are tier keyed (rowDecisionChain) and in rollout (engineRollouts):
-// a warning in v0.20 and at enforce-new since v0.21, because released models
-// already hold superseded decisions whose successor only the text names.
+// codes are tier keyed (rowDecisionChain) and were in rollout
+// (engineRollouts), because released models already hold superseded
+// decisions whose successor only the text names: a warning in v0.20, at
+// enforce-new in v0.21 and enforced since v0.22.
 
 import (
 	"fmt"

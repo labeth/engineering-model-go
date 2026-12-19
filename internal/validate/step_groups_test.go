@@ -55,14 +55,15 @@ func processFindings(b model.Bundle) string {
 	return strings.Join(out, ", ")
 }
 
-// Through Bundle the unknown step group is at enforce-new since v0.21 (a
-// warning in v0.20): an error at every tier with maturity enforce-new, which
-// a located defers entry of an open POA&M item of the project tier defers to
-// a warning.
-// Mutation: dropping the process.step_group_unknown row of engineRollouts, or
-// keeping it at warn, fails this test.
+// Through Bundle the unknown step group is enforced since v0.22 (a warning in
+// v0.20, at enforce-new in v0.21): an error at every tier with no maturity,
+// which a defers entry of an open POA&M item of the project tier no longer
+// defers, because the rule has no tier row.
+// Mutation: putting the process.step_group_unknown row back in
+// engineRollouts, at warn (a warning) or at enforce-new (a finding with
+// maturity), fails this test.
 // TRLC-LINKS: REQ-EMG-357
-func TestProcessStepGroupIsEnforcedForNewFindings(t *testing.T) {
+func TestProcessStepGroupIsEnforced(t *testing.T) {
 	b := libraryBundle(t)
 	b.Process.Process.Flows = []model.ProcessFlow{{ID: "PROC-A", Title: "A", Version: "0.1.0", Owner: "roles::ROLE-ACME-CTO",
 		StepGroups: []model.StepGroup{{ID: "BUILD", Title: "Build"}},
@@ -70,12 +71,6 @@ func TestProcessStepGroupIsEnforcedForNewFindings(t *testing.T) {
 	if got := strings.Join(bundleCodes(b), " "); got != "process.step_group_unknown=error" {
 		t.Fatalf("codes = %q", got)
 	}
-	found := codesOf(ApplyTierPolicy(b, Bundle(b)), "process.step_group_unknown")
-	if len(found) != 1 || found[0].Maturity != string(MaturityEnforceNew) || found[0].Location == "" {
-		t.Fatalf("finding = %+v, want one at enforce-new with a location", found)
-	}
-	deferWith(&b, "process.step_group_unknown", found[0].Location)
-	if deferred := codesOf(ApplyTierPolicy(b, Bundle(b)), "process.step_group_unknown"); !deferredBy(deferred, "POAM-A") {
-		t.Errorf("deferred finding: %+v, want a warning deferred by POAM-A", deferred)
-	}
+	assertNotDeferred(t, b, "process.step_group_unknown")
+	assertEnforced(t, "process.step_group_unknown")
 }

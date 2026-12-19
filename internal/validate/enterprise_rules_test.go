@@ -123,20 +123,51 @@ func TestEnterpriseRulesReportTheirMutation(t *testing.T) {
 	}
 }
 
-// The owner, fit and supersede rules are tier keyed and at enforce-new since
-// v0.21 (warnings in v0.20): at prototype every finding is a warning by its
-// tier row and carries maturity enforce-new, and lifecycle.raise makes it an
+// Each case of an enforced rule, the 14 promoted in v0.22 among them, is
+// reported at mvp with no maturity, so no row of the rollout table stages it:
+// ownership.owner_unresolved, decision.supersede_unlinked and
+// strategy.initiative_owner_missing are held here and not only by the table.
+// Mutation: putting the ownership.owner_unresolved,
+// decision.supersede_unlinked or strategy.initiative_owner_missing row back
+// in engineRollouts, at warn or at enforce-new, fails this test.
+// TRLC-LINKS: REQ-EMG-347, REQ-EMG-352, REQ-EMG-354
+func TestEnforcedEnterpriseRulesCarryNoMaturity(t *testing.T) {
+	enforced := enforcedCodes(t)
+	for _, tc := range enterpriseRuleCases {
+		if !enforced[tc.code] {
+			continue
+		}
+		b := libraryBundle(t)
+		tc.mutate(&b)
+		b.Manifest.Lifecycle.Tier = model.TierMVP
+		assertFoundWithoutMaturity(t, tc.name, codesOf(ApplyTierPolicy(b, Bundle(b)), tc.code))
+	}
+}
+
+// assertFoundWithoutMaturity requires a finding, with no maturity.
+func assertFoundWithoutMaturity(t *testing.T, name string, found []Diagnostic) {
+	t.Helper()
+	if len(found) == 0 || found[0].Maturity != "" {
+		t.Errorf("%s at mvp: %+v, want a finding with no maturity", name, found)
+	}
+}
+
+// The owner, fit and supersede rules are tier keyed and enforced since v0.22
+// (warnings in v0.20, at enforce-new in v0.21): at prototype every finding is
+// a warning by its tier row with no maturity, and lifecycle.raise makes it an
 // error; at mvp the owner and fit rules (WWEEE) are errors and the supersede
-// rule (WWWEE) a warning, and a located defers entry of an open POA&M item of
-// the tier defers an owner finding to a warning. The owner rule names the
-// capability whose parents have no owner and the remedy.
-// Mutation: dropping the ownership.owner_missing row of engineRollouts, or
-// keeping it at warn (a warning at mvp), fails this test.
+// rule (WWWEE) a warning, and a defers entry of an open POA&M item of the
+// tier defers an owner finding to a warning, as for every tier-keyed code.
+// The owner rule names the capability whose parents have no owner and the
+// remedy.
+// Mutation: putting the ownership.owner_missing row back in engineRollouts,
+// at warn (a warning at mvp) or at enforce-new (a finding with maturity),
+// fails this test.
 // TRLC-LINKS: REQ-EMG-347, REQ-EMG-348, REQ-EMG-352
-func TestEnterpriseRulesAreEnforcedForNewFindings(t *testing.T) {
+func TestEnterpriseRulesAreEnforced(t *testing.T) {
 	b := enterpriseFindingsBundle(t)
 	for _, d := range ApplyTierPolicy(b, Bundle(b)) {
-		assertEnforceNewFinding(t, d)
+		assertEnforcedFinding(t, d)
 	}
 	b.Manifest.Lifecycle.Raise = []string{codeOwnerMissing, codeFitMissing, codeSupersededByMissing}
 	if got := strings.Join(bundleCodes(b), " "); got != "capability.fit_missing=error decision.superseded_by_missing=error ownership.owner_missing=error strategy.link_claimed_only=warning" {
@@ -147,15 +178,8 @@ func TestEnterpriseRulesAreEnforcedForNewFindings(t *testing.T) {
 	if got := codesWithout(b, "lifecycle.tier_decision_mismatch"); got != "capability.fit_missing=error decision.superseded_by_missing=warning ownership.owner_missing=error strategy.link_claimed_only=warning" {
 		t.Fatalf("codes at mvp = %q", got)
 	}
-	owner := codesOf(ApplyTierPolicy(b, Bundle(b)), codeOwnerMissing)
-	if len(owner) != 1 || owner[0].Location == "" {
-		t.Fatalf("owner finding at mvp = %+v, want one with a location", owner)
-	}
-	deferWith(&b, codeOwnerMissing, owner[0].Location)
-	if deferred := codesOf(ApplyTierPolicy(b, Bundle(b)), codeOwnerMissing); !deferredBy(deferred, "POAM-A") {
-		t.Errorf("deferred owner finding at mvp: %+v, want a warning deferred by POAM-A", deferred)
-	}
-	assertEnforceNewSince(t, "v0.21", codeOwnerMissing, codeOwnerUnresolved, codeFitMissing, codeSupersededByMissing, codeSupersedeUnlinked)
+	assertDeferredByPath(t, b, codeOwnerMissing)
+	assertEnforced(t, codeOwnerMissing, codeOwnerUnresolved, codeFitMissing, codeSupersededByMissing, codeSupersedeUnlinked)
 }
 
 // enterpriseFindingsBundle is the library with a business capability whose
@@ -181,29 +205,30 @@ func codesWithout(b model.Bundle, skip string) string {
 	return strings.Join(out, " ")
 }
 
-// assertEnforceNewFinding requires a warning at prototype that carries
-// maturity enforce-new for a rule in rollout, and for the owner rule the
-// message that names the capability whose parents have no owner and a remedy.
-func assertEnforceNewFinding(t *testing.T, d Diagnostic) {
+// assertEnforcedFinding requires a warning at prototype with no maturity,
+// and for the owner rule the message that names the capability whose parents
+// have no owner and a remedy.
+func assertEnforcedFinding(t *testing.T, d Diagnostic) {
 	t.Helper()
 	if d.Severity != SeverityWarning {
 		t.Errorf("%s is %s at prototype, want warning", d.Code, d.Severity)
 	}
-	if _, inRollout := rolloutIndex(nil)[d.Code]; inRollout && d.Maturity != string(MaturityEnforceNew) {
-		t.Errorf("%s has maturity %q, want enforce-new", d.Code, d.Maturity)
+	if d.Maturity != "" {
+		t.Errorf("%s has maturity %q, want none (enforced)", d.Code, d.Maturity)
 	}
 	if d.Code == codeOwnerMissing && (!strings.Contains(d.Message, "BCAP-ACME-RELEASE-MANAGEMENT has no parent with an owner") || d.Remedy == "") {
 		t.Errorf("owner finding = %+v", d)
 	}
 }
 
-// assertEnforceNewSince requires each code in the rollout table at
-// enforce-new since the release.
-func assertEnforceNewSince(t *testing.T, since string, codes ...string) {
+// assertEnforced requires each code to be enforced: no row of the rollout
+// table, and listed in testdata/enforced-codes.txt.
+func assertEnforced(t *testing.T, codes ...string) {
 	t.Helper()
+	enforced := enforcedCodes(t)
 	for _, code := range codes {
-		if r, ok := rolloutIndex(nil)[code]; !ok || r.Maturity != MaturityEnforceNew || r.Since != since {
-			t.Errorf("%s rollout = %+v, want enforce-new since %s", code, r, since)
+		if r, ok := rolloutIndex(nil)[code]; ok || !enforced[code] {
+			t.Errorf("%s rollout = %+v, listed enforced %v, want enforced (no row, listed)", code, r, enforced[code])
 		}
 	}
 }
@@ -276,12 +301,14 @@ func TestRecordFieldsOfSystemModelsAreChecked(t *testing.T) {
 // version or owner, a decision step without a Decide role and a standard
 // without edition are warnings, so a converted module loads and checks; at
 // mvp they are errors, as the schema errors and core errors they replace
-// were, and the codes in rollout carry maturity enforce-new (since v0.21, a
-// warning in v0.20), so a located defers entry of an open POA&M item of the
-// tier defers one to a warning. A decision of another status without its
-// text stays a core error.
-// Mutation: making decision.draft_incomplete a core code, or keeping an
-// accountability rule at warn (a warning at mvp), fails this test.
+// were, with no maturity (enforced since v0.22; a warning in v0.20 and at
+// enforce-new in v0.21), and a defers entry of an open POA&M item of the
+// tier defers one to a warning, as for every tier-keyed code. A decision of
+// another status without its text stays a core error.
+// Mutation: making decision.draft_incomplete a core code, or putting the row
+// of an accountability rule the bundle triggers back in engineRollouts (at
+// warn a warning at mvp, at enforce-new a finding with maturity), fails this
+// test.
 // TRLC-LINKS: REQ-EMG-354
 func TestAccountabilityRulesFollowTheTier(t *testing.T) {
 	b := accountabilityBundle(t)
@@ -293,7 +320,8 @@ func TestAccountabilityRulesFollowTheTier(t *testing.T) {
 		}
 	}
 	b.Manifest.Lifecycle.Tier = model.TierMVP
-	assertDeferredAtEnforceNew(t, b, "process.flow_version_missing")
+	assertDeferredByPath(t, b, "process.flow_version_missing")
+	assertEnforced(t, "decision.draft", "decision.draft_incomplete", "process.flow_owner_missing", "process.flow_version_missing", "process.standard_edition_missing", "strategy.initiative_owner_missing")
 	b = accountabilityBundle(t)
 	b.Manifest.Lifecycle.Tier = model.TierPrototype
 	b.Decisions.Decisions[2].Status = "accepted"
@@ -302,16 +330,16 @@ func TestAccountabilityRulesFollowTheTier(t *testing.T) {
 	}
 }
 
-// assertDeferredAtEnforceNew requires one finding of the code with a
-// location, and that a located defers entry of an open POA&M item of the
-// tier defers it to a warning.
-func assertDeferredAtEnforceNew(t *testing.T, b model.Bundle, code string) {
+// assertDeferredByPath requires one finding of the code with a path, and
+// that a defers entry of an open POA&M item of the tier that names the path
+// defers it to a warning.
+func assertDeferredByPath(t *testing.T, b model.Bundle, code string) {
 	t.Helper()
 	found := codesOf(ApplyTierPolicy(b, Bundle(b)), code)
-	if len(found) != 1 || found[0].Location == "" {
-		t.Fatalf("%s at %s = %+v, want one finding with a location", code, b.Manifest.Lifecycle.Tier, found)
+	if len(found) != 1 || found[0].Path == "" {
+		t.Fatalf("%s at %s = %+v, want one finding with a path", code, b.Manifest.Lifecycle.Tier, found)
 	}
-	deferWith(&b, code, found[0].Location)
+	deferWith(&b, code, found[0].Path)
 	if deferred := codesOf(ApplyTierPolicy(b, Bundle(b)), code); !deferredBy(deferred, "POAM-A") {
 		t.Errorf("deferred %s at %s: %+v, want a warning deferred by POAM-A", code, b.Manifest.Lifecycle.Tier, deferred)
 	}
@@ -333,7 +361,7 @@ func accountabilityBundle(t *testing.T) model.Bundle {
 
 // accountabilityCodes returns the sorted codes of the bundle, the tier
 // decision aside, and checks each has the severity of its row at the tier
-// and, for a rule in rollout, maturity enforce-new.
+// and no maturity (enforced).
 func accountabilityCodes(t *testing.T, b model.Bundle, severity Severity) string {
 	t.Helper()
 	var codes []string
@@ -345,8 +373,8 @@ func accountabilityCodes(t *testing.T, b model.Bundle, severity Severity) string
 		if d.Severity != severity {
 			t.Errorf("%s at %s is %s, want %s", d.Code, b.Manifest.Lifecycle.Tier, d.Severity, severity)
 		}
-		if _, inRollout := rolloutIndex(nil)[d.Code]; inRollout && d.Maturity != string(MaturityEnforceNew) {
-			t.Errorf("%s has maturity %q, want enforce-new", d.Code, d.Maturity)
+		if d.Maturity != "" {
+			t.Errorf("%s has maturity %q, want none (enforced)", d.Code, d.Maturity)
 		}
 	}
 	sort.Strings(codes)

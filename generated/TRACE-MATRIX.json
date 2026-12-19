@@ -58645,27 +58645,27 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--APPLYMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 247
+          "line": 208
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--APPLYTIERPOLICYWITH",
           "path": "internal/validate/rollout.go",
-          "line": 291
+          "line": 252
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--ROLLOUTINDEX",
           "path": "internal/validate/rollout.go",
-          "line": 192
+          "line": 153
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--RULEROLLOUTS",
           "path": "internal/validate/rollout.go",
-          "line": 183
+          "line": 144
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--WITHROLLOUTMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 214
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLY",
@@ -58799,27 +58799,27 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--APPLYMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 247
+          "line": 208
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--APPLYTIERPOLICYWITH",
           "path": "internal/validate/rollout.go",
-          "line": 291
+          "line": 252
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--ENFORCENEWHINT",
           "path": "internal/validate/rollout.go",
-          "line": 265
+          "line": 226
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--WITHENFORCENEWHINT",
           "path": "internal/validate/rollout.go",
-          "line": 276
+          "line": 237
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--WITHROLLOUTMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 214
+          "line": 175
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-TIER-POLICY-GO--APPLYDEFER",
@@ -60044,12 +60044,12 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--DEFERSINBUNDLE",
           "path": "internal/validate/rollout.go",
-          "line": 235
+          "line": 196
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-ROLLOUT-GO--WITHROLLOUTMATURITY",
           "path": "internal/validate/rollout.go",
-          "line": 214
+          "line": 175
         }
       ],
       "verifications": [
@@ -71502,17 +71502,17 @@
         {
           "symbol": "CODE-INTERNAL-VALIDATE-DECISION-SUPERSEDE-GO--CHECK",
           "path": "internal/validate/decision_supersede.go",
-          "line": 60
+          "line": 61
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-DECISION-SUPERSEDE-GO--SUPERSEDEDIAGNOSTICS",
           "path": "internal/validate/decision_supersede.go",
-          "line": 37
+          "line": 38
         },
         {
           "symbol": "CODE-INTERNAL-VALIDATE-DECISION-SUPERSEDE-GO--SUPERSEDEREMEDY",
           "path": "internal/validate/decision_supersede.go",
-          "line": 79
+          "line": 80
         }
       ],
       "verifications": [
