@@ -1,0 +1,26 @@
+[
+ {
+  "file": "internal/model/types.go",
+  "find": "\tRaises []string `yaml:\"raises,omitempty\" json:\",omitempty\"`",
+  "replace": "\tRaises []string `yaml:\"-\" json:\",omitempty\"`",
+  "req": "REQ-EMG-368"
+ },
+ {
+  "file": "internal/model/types.go",
+  "find": "\tRaises []string `yaml:\"raises,omitempty\" json:\",omitempty\"`",
+  "replace": "\tRaises []string `yaml:\"raises,omitempty\"`",
+  "req": "REQ-EMG-368"
+ },
+ {
+  "file": "internal/model/schema/behavior.cue",
+  "find": "\traises?:              #StringList",
+  "replace": "\traises?:              _",
+  "req": "REQ-EMG-368"
+ },
+ {
+  "file": "internal/composition/composition_projection.go",
+  "find": "\tstep.Raises = entity.QualifyList(step.Raises)\n",
+  "replace": "",
+  "req": "REQ-EMG-368"
+ }
+]

@@ -108,6 +108,7 @@ flowchart LR
   family_behavior -->|"requirements, pass or fail<br/>per requirement"| family_requirements
   family_behavior -->|"dataRefs, from, sourceRef +7<br/>more"| family_architecture
   family_behavior -->|"to, from, threats +1 more"| family_assurance
+  family_behavior -->|"raises"| family_vocabulary
   family_assurance -->|"owner, acceptedBy.actor,<br/>appliesTo +3 more"| family_architecture
   family_assurance -->|"flowRefs"| family_behavior
   family_assurance -->|"acceptedBy.decisionRef"| family_governance
@@ -162,7 +163,7 @@ flowchart LR
   class family_documents,family_vocabulary,family_strategy,family_enterprise,family_requirements,family_architecture,family_behavior,family_evidence,family_assurance,family_compliance,family_governance,family_process,family_composition,family_views,family_aviation,family_electronics family
 ```
 
-Each box is a family of record kinds. See the full data model, all 207 kinds and 943 links between them: [docs/data-model-full.md](docs/data-model-full.md).
+Each box is a family of record kinds. See the full data model, all 207 kinds and 944 links between them: [docs/data-model-full.md](docs/data-model-full.md).
 <!-- END GENERATED: data-model overview -->
 
 ### Vocabulary
@@ -200,6 +201,7 @@ flowchart LR
   requirements_requirements["<b>Requirement</b><br/>requirements[] · REQ-…<br/><i>Needs and requirements</i>"]
   ANY_TERM[["Any catalog term"]]
   architecture_architecture_dataObjects["<b>Data object</b><br/>dataObjects[] · DO-…<br/><i>Architecture</i>"]
+  behavior_behavior_flows_steps["<b>Flow step</b><br/>steps[]<br/><i>Behavior and formal<br/>verification</i>"]
   architecture_architecture_functionalGroups["<b>Functional group</b><br/>functionalGroups[] · FG-…<br/><i>Architecture</i>"]
   architecture_architecture_functionalUnits["<b>Functional unit</b><br/>functionalUnits[] · FU-…<br/><i>Architecture</i>"]
   architecture_architecture_referencedElements["<b>Referenced element</b><br/>referencedElements[] · REF-…<br/><i>Architecture</i>"]
@@ -222,6 +224,7 @@ flowchart LR
   requirements_requirements -->|"forEach, deadline.unit"| ANY_TERM
   requirements_requirements -->|"until, after"| catalog_catalog_events
   architecture_architecture_dataObjects -.->|"termRef (not checked)"| catalog_catalog_dataTerms
+  behavior_behavior_flows_steps -->|"raises"| catalog_catalog_events
   requirements_requirements -->|"text names terms (EARS lint)"| ANY_TERM
   catalog_catalog_functionalGroups -.-|"same ID"| architecture_architecture_functionalGroups
   catalog_catalog_functionalUnits -.-|"same ID"| architecture_architecture_functionalUnits
@@ -233,7 +236,7 @@ flowchart LR
   classDef any fill:#ffffff,stroke:#888888,color:#444444
   class ANY_TERM any
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class doc_catalog,requirements_requirements,architecture_architecture_dataObjects,architecture_architecture_functionalGroups,architecture_architecture_functionalUnits,architecture_architecture_referencedElements,architecture_architecture_actors,assurance_assurance_attackVectors,behavior_behavior_events,behavior_behavior_machines_states other
+  class doc_catalog,requirements_requirements,architecture_architecture_dataObjects,behavior_behavior_flows_steps,architecture_architecture_functionalGroups,architecture_architecture_functionalUnits,architecture_architecture_referencedElements,architecture_architecture_actors,assurance_assurance_attackVectors,behavior_behavior_events,behavior_behavior_machines_states other
 ```
 <!-- END GENERATED: data-model vocabulary/terms -->
 
@@ -1004,6 +1007,7 @@ flowchart LR
   assurance_assurance_threatScenarios["<b>Threat scenario</b><br/>threatScenarios[] · TS-…<br/><i>Assurance and security</i>"]
   architecture_architecture_interfaces["<b>Interface</b><br/>interfaces[] · IF-…<br/><i>Architecture</i>"]
   assurance_assurance_trustBoundaries["<b>Trust boundary</b><br/>trustBoundaries[] · TB-…<br/><i>Assurance and security</i>"]
+  catalog_catalog_events["<b>Event term</b><br/>events[] · EVT-…<br/><i>Vocabulary</i>"]
   behavior_behavior_flows --o|"steps[]"| behavior_behavior_flows_steps
   behavior_behavior_events -->|"requirements"| requirements_requirements
   behavior_behavior_flows -->|"sourceRef"| architecture_architecture_actors
@@ -1013,17 +1017,18 @@ flowchart LR
   behavior_behavior_flows -->|"threats"| assurance_assurance_threatScenarios
   behavior_behavior_flows -->|"entry, exits"| behavior_behavior_flows_steps
   behavior_behavior_flows_steps -->|"ref"| architecture_architecture_functionalUnits
-  behavior_behavior_flows_steps -->|"ref"| behavior_behavior_events
+  behavior_behavior_flows_steps -->|"ref, raises"| behavior_behavior_events
   behavior_behavior_flows_steps -->|"ref, sourceRef,<br/>destinationRef"| ANY_ELEMENT
   behavior_behavior_flows_steps -->|"interfaceRef"| architecture_architecture_interfaces
   behavior_behavior_flows_steps -->|"dataRefs"| architecture_architecture_dataObjects
   behavior_behavior_flows_steps -.->|"dataIn, dataOut (not<br/>checked)"| architecture_architecture_dataObjects
   behavior_behavior_flows_steps -->|"trustBoundaryRef"| assurance_assurance_trustBoundaries
   behavior_behavior_flows_steps -->|"next, onError"| behavior_behavior_flows_steps
+  behavior_behavior_flows_steps -->|"raises"| catalog_catalog_events
   classDef any fill:#ffffff,stroke:#888888,color:#444444
   class ANY_ELEMENT any
   classDef other fill:#eeeeee,stroke:#888888,color:#222222
-  class requirements_requirements,architecture_architecture_actors,architecture_architecture_functionalUnits,architecture_architecture_dataObjects,assurance_assurance_threatScenarios,architecture_architecture_interfaces,assurance_assurance_trustBoundaries other
+  class requirements_requirements,architecture_architecture_actors,architecture_architecture_functionalUnits,architecture_architecture_dataObjects,assurance_assurance_threatScenarios,architecture_architecture_interfaces,assurance_assurance_trustBoundaries,catalog_catalog_events other
 ```
 <!-- END GENERATED: data-model behavior/flows -->
 
@@ -1040,6 +1045,26 @@ next:
 A condition on the one way out of a step is `flow_condition_single_way`, two
 ways with the same condition `flow_condition_duplicate`, and a way without a
 condition at a fork whose other ways have one `flow_condition_partial`.
+
+**Events a step raises.** A step lists in `raises` the events (`EVT-*`, of
+`behavior.events` or `catalog.events`) that happen with it, so the state
+machines can follow a scenario (ADR-EMG-336):
+
+```yaml
+- id: alarm
+  ref: FU-ALARM
+  raises: [EVT-TEMP-HIGH]
+  next: [ack]
+```
+
+`engmodel.FlowPath(bundle, flow, choices)` gives the path of the ways chosen
+at the forks, and `engmodel.ReplayFlow(bundle, flow, path)` replays the
+machines along it: per step, the state of every machine before and after, the
+transitions taken (guards are not evaluated) and the events no machine
+handles in its state. A raises entry that names no event is
+`raises_unknown_event`, a raised event no transition has as `on`
+`raised_event_unhandled`, and, once a model writes raises, a transition on an
+event no step raises `transition_unreached`; the three are warnings in v0.22.
 
 #### Typed relationships
 

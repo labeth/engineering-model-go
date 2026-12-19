@@ -122,6 +122,18 @@ var engineRollouts = []RuleRollout{
 		Note: "an extension namespace given twice in a module (ADR-EMG-300); a warning in v0.20, at enforce-new since v0.21, enforce planned for v0.22"},
 	{Code: "capability.fit_missing", Maturity: MaturityEnforceNew, Since: "v0.21",
 		Note: "a link to a business capability without fit (ADR-EMG-296); a warning in v0.20, at enforce-new since v0.21, enforce planned for v0.22"},
+	// The raises rules (ADR-EMG-336) fire only on the raises field of a flow
+	// step, new in v0.22; they still start at warn for one minor release, as
+	// the step groups of ADR-EMG-305 did, so a project that adds raises to
+	// its flows sees what it has to fix before the rules are enforced.
+	// behavior.raises_unknown_event is an error at every tier from
+	// enforce-new; the other two stay warnings.
+	{Code: "behavior.raises_unknown_event", Maturity: MaturityWarn, Since: "v0.22",
+		Note: "a raises entry of a flow step that names no behavior or catalog event (ADR-EMG-336); a warning in v0.22, enforce-new planned for v0.23"},
+	{Code: "behavior.raised_event_unhandled", Maturity: MaturityWarn, Since: "v0.22",
+		Note: "a raised event that no machine transition has as on (ADR-EMG-336); a warning in v0.22, enforce-new planned for v0.23"},
+	{Code: "behavior.transition_unreached", Maturity: MaturityWarn, Since: "v0.22",
+		Note: "a transition whose on event no flow step raises, in a model with raises (ADR-EMG-336); a warning in v0.22, enforce-new planned for v0.23"},
 	// The datasheet rules (ADR-EMG-337) start at warn in v0.22: a model of
 	// v0.21 with parts that carry supply pin, thermal or regulator values
 	// gets datasheet_missing for each, and the other three fire on the new
@@ -134,7 +146,7 @@ var engineRollouts = []RuleRollout{
 		Note: "a part outside the covers of its datasheet, or a symbol whose Datasheet is not its part's (ADR-EMG-337); a warning in v0.22, enforce-new planned for v0.23"},
 	{Code: "electronics.source_quote_missing", Maturity: MaturityWarn, Since: "v0.22",
 		Note: "a value an AI agent read from a page without its quote (ADR-EMG-337); a warning in v0.22, enforce-new planned for v0.23"},
-	// The 14 rows above the datasheet rules went from warn (v0.20) to enforce-new in v0.21; none
+	// The 14 rows above the raises and datasheet rules went from warn (v0.20) to enforce-new in v0.21; none
 	// is a core or gate code. No rule of v0.19 or earlier is below enforce.
 	// model.prefix_reserved (the prefix registry of the strategy documents,
 	// ADR-EMG-293), a warning in v0.17 and at enforce-new in v0.18, is

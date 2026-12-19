@@ -1,0 +1,122 @@
+[
+ {
+  "file": "internal/model/flow_replay.go",
+  "find": "\tr.current[i] = strings.TrimSpace(t.To)",
+  "replace": "\tr.current[i] = from",
+  "req": "REQ-EMG-372"
+ },
+ {
+  "file": "internal/model/flow_replay.go",
+  "find": "UnevaluatedGuard: strings.TrimSpace(t.Guard)})",
+  "replace": "UnevaluatedGuard: \"\"})",
+  "req": "REQ-EMG-372"
+ },
+ {
+  "file": "internal/model/flow_replay.go",
+  "find": "\tif len(matches) > 1 {",
+  "replace": "\tif len(matches) > 2 {",
+  "req": "REQ-EMG-372"
+ },
+ {
+  "file": "internal/model/flow_replay.go",
+  "find": "\t\tif listens {",
+  "replace": "\t\tif !listens {",
+  "req": "REQ-EMG-372"
+ },
+ {
+  "file": "internal/model/flow_replay.go",
+  "find": "\tif !r.handled[event] {",
+  "replace": "\tif r.handled[event] {",
+  "req": "REQ-EMG-372"
+ },
+ {
+  "file": "internal/model/flow_replay.go",
+  "find": "\tif containsTrimmed(prev.Next.Steps(), id) || containsTrimmed(prev.OnError, id) {",
+  "replace": "\tif id != \"\" {",
+  "req": "REQ-EMG-372"
+ },
+ {
+  "file": "internal/model/flow_replay.go",
+  "find": "len(f.Entry) > 0 && !containsTrimmed(f.Entry, id) {",
+  "replace": "len(f.Entry) < 0 && !containsTrimmed(f.Entry, id) {",
+  "req": "REQ-EMG-372"
+ },
+ {
+  "file": "internal/model/flow_replay.go",
+  "find": "\t\tr.current[i] = strings.TrimSpace(m.Initial)",
+  "replace": "\t\tr.current[i] = strings.TrimSpace(m.ID)",
+  "req": "REQ-EMG-372"
+ },
+ {
+  "file": "internal/model/flow_replay.go",
+  "find": "\t\tif strings.TrimSpace(t.From) == from {",
+  "replace": "\t\tif strings.TrimSpace(t.From) != \"\" {",
+  "req": "REQ-EMG-372"
+ },
+ {
+  "file": "internal/model/flow_replay.go",
+  "find": "\t\treturn nil, fmt.Errorf(\"the path through flow %q has no step\", f.ID)",
+  "replace": "\t\treturn nil, nil",
+  "req": "REQ-EMG-372"
+ },
+ {
+  "file": "api_flow_replay.go",
+  "find": "\treturn bundle.Architecture.AuthoredArchitecture.ReplayFlow(flowID, path)",
+  "replace": "\treturn FlowReplay{}, nil",
+  "req": "REQ-EMG-372"
+ },
+ {
+  "file": "internal/model/flow_path.go",
+  "find": "return c != \"\" && strings.EqualFold(c, choice)",
+  "replace": "return c != \"\" && c == choice",
+  "req": "REQ-EMG-373"
+ },
+ {
+  "file": "internal/model/flow_path.go",
+  "find": "\t\treturn choice == FlowChoiceOtherwise",
+  "replace": "\t\treturn false",
+  "req": "REQ-EMG-373"
+ },
+ {
+  "file": "internal/model/flow_path.go",
+  "find": "\tif containsTrimmed(s.OnError, choice) {",
+  "replace": "\tif choice == \"\" {",
+  "req": "REQ-EMG-373"
+ },
+ {
+  "file": "internal/model/flow_path.go",
+  "find": "\tcase 1:\n\t\treturn strings.TrimSpace(s.Next[0].To), nil",
+  "replace": "\tcase 1, 2:\n\t\treturn strings.TrimSpace(s.Next[0].To), nil",
+  "req": "REQ-EMG-373"
+ },
+ {
+  "file": "internal/model/flow_path.go",
+  "find": "\t\tif _, ok := byID[id]; !ok {\n\t\t\treturn nil, fmt.Errorf(\"a way is chosen",
+  "replace": "\t\tif _, ok := byID[id]; ok && !ok {\n\t\t\treturn nil, fmt.Errorf(\"a way is chosen",
+  "req": "REQ-EMG-373"
+ },
+ {
+  "file": "internal/model/flow_path.go",
+  "find": "\tcase len(f.Entry) == 1:",
+  "replace": "\tcase len(f.Entry) >= 1:",
+  "req": "REQ-EMG-373"
+ },
+ {
+  "file": "internal/model/flow_path.go",
+  "find": "\tcase start != \"\" && len(f.Entry) > 0 && !containsTrimmed(f.Entry, start):",
+  "replace": "\tcase start == \"-\":",
+  "req": "REQ-EMG-373"
+ },
+ {
+  "file": "internal/model/flow_path.go",
+  "find": "\t\t\tout[id] = strings.TrimSpace(ways[k])",
+  "replace": "\t\t\tout[k] = strings.TrimSpace(ways[k])",
+  "req": "REQ-EMG-373"
+ },
+ {
+  "file": "api_flow_replay.go",
+  "find": "\treturn bundle.Architecture.AuthoredArchitecture.FlowPath(flowID, choices)",
+  "replace": "\treturn nil, nil",
+  "req": "REQ-EMG-373"
+ }
+]

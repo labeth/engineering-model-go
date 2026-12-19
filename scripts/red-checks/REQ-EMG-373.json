@@ -1,0 +1,68 @@
+{
+  "requirement": "REQ-EMG-373",
+  "checks": [
+    {
+      "file": "internal/model/flow_path.go",
+      "find": "return c != \"\" && strings.EqualFold(c, choice)",
+      "replace": "return c != \"\" && c == choice",
+      "command": ["go", "test", "-count=1", "-p", "1", ".", "./internal/model", "-run", "ReplayFlow|FlowPath"],
+      "expected": { "verdict": "RED", "assertion": "TestFlowPathOfTheWaysChosenAtTheForks" }
+    },
+    {
+      "file": "internal/model/flow_path.go",
+      "find": "\t\treturn choice == FlowChoiceOtherwise",
+      "replace": "\t\treturn false",
+      "command": ["go", "test", "-count=1", "-p", "1", ".", "./internal/model", "-run", "ReplayFlow|FlowPath"],
+      "expected": { "verdict": "RED", "assertion": "TestFlowPathOfTheFacade" }
+    },
+    {
+      "file": "internal/model/flow_path.go",
+      "find": "\tif containsTrimmed(s.OnError, choice) {",
+      "replace": "\tif choice == \"\" {",
+      "command": ["go", "test", "-count=1", "-p", "1", ".", "./internal/model", "-run", "ReplayFlow|FlowPath"],
+      "expected": { "verdict": "RED", "assertion": "TestFlowPathOfTheWaysChosenAtTheForks" }
+    },
+    {
+      "file": "internal/model/flow_path.go",
+      "find": "\tcase 1:\n\t\treturn strings.TrimSpace(s.Next[0].To), nil",
+      "replace": "\tcase 1, 2:\n\t\treturn strings.TrimSpace(s.Next[0].To), nil",
+      "command": ["go", "test", "-count=1", "-p", "1", ".", "./internal/model", "-run", "ReplayFlow|FlowPath"],
+      "expected": { "verdict": "RED", "assertion": "TestFlowPathRefusesAnOpenOrUnknownChoice" }
+    },
+    {
+      "file": "internal/model/flow_path.go",
+      "find": "\t\tif _, ok := byID[id]; !ok {\n\t\t\treturn nil, fmt.Errorf(\"a way is chosen",
+      "replace": "\t\tif _, ok := byID[id]; ok && !ok {\n\t\t\treturn nil, fmt.Errorf(\"a way is chosen",
+      "command": ["go", "test", "-count=1", "-p", "1", ".", "./internal/model", "-run", "ReplayFlow|FlowPath"],
+      "expected": { "verdict": "RED", "assertion": "TestFlowPathRefusesAnOpenOrUnknownChoice" }
+    },
+    {
+      "file": "internal/model/flow_path.go",
+      "find": "\tcase len(f.Entry) == 1:",
+      "replace": "\tcase len(f.Entry) >= 1:",
+      "command": ["go", "test", "-count=1", "-p", "1", ".", "./internal/model", "-run", "ReplayFlow|FlowPath"],
+      "expected": { "verdict": "RED", "assertion": "TestFlowPathRefusesAnOpenOrUnknownChoice" }
+    },
+    {
+      "file": "internal/model/flow_path.go",
+      "find": "\tcase start != \"\" && len(f.Entry) > 0 && !containsTrimmed(f.Entry, start):",
+      "replace": "\tcase start == \"-\":",
+      "command": ["go", "test", "-count=1", "-p", "1", ".", "./internal/model", "-run", "ReplayFlow|FlowPath"],
+      "expected": { "verdict": "RED", "assertion": "TestFlowPathRefusesAnOpenOrUnknownChoice" }
+    },
+    {
+      "file": "internal/model/flow_path.go",
+      "find": "\t\t\tout[id] = strings.TrimSpace(ways[k])",
+      "replace": "\t\t\tout[k] = strings.TrimSpace(ways[k])",
+      "command": ["go", "test", "-count=1", "-p", "1", ".", "./internal/model", "-run", "ReplayFlow|FlowPath"],
+      "expected": { "verdict": "RED", "assertion": "TestFlowPathOfTheWaysChosenAtTheForks" }
+    },
+    {
+      "file": "api_flow_replay.go",
+      "find": "\treturn bundle.Architecture.AuthoredArchitecture.FlowPath(flowID, choices)",
+      "replace": "\treturn nil, nil",
+      "command": ["go", "test", "-count=1", "-p", "1", ".", "./internal/model", "-run", "ReplayFlow|FlowPath"],
+      "expected": { "verdict": "RED", "assertion": "TestFlowPathOfTheFacade" }
+    }
+  ]
+}

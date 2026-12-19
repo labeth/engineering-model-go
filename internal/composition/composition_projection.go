@@ -560,6 +560,7 @@ func (entity PublishedProjectionEntity) qualifyStep(step model.FlowStep) model.F
 	step.DataRefs = entity.QualifyList(step.DataRefs)
 	step.InterfaceRef = entity.qualify(step.InterfaceRef)
 	step.TrustBoundaryRef = entity.qualify(step.TrustBoundaryRef)
+	step.Raises = entity.QualifyList(step.Raises)
 	return step
 }
 
