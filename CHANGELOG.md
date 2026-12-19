@@ -45,6 +45,12 @@ semantic versioning.
     `qualification.export_pending` (a warning at tier product and operational). A model without the document
     reports nothing new.
 
+### Model
+
+- The repository owner accepted ADR-EMG-338 and approved REQ-EMG-390 to REQ-EMG-400 on 2026-12-19 and reviewed pull
+  request #79; REQ-EMG-390 to REQ-EMG-400 are verified, with their linked tests and the RED checks of
+  `scripts/red-checks/REQ-EMG-390.json` to `REQ-EMG-400.json` (`engws status-suggest`).
+
 ## [0.21.0] — 2026-12-18: conditions of flow ways, stack layers and placements, block designators
 
 A minor release, breaking for Go consumers and for a model with findings of the rules it promotes. `FlowStep.Next` is

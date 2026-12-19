@@ -4346,7 +4346,13 @@ decisions:
   - 'Open for later: a network link element whose ends may be deployment targets (a device to a cloud region), and placements of interfaces or data objects.'
 - id: ADR-EMG-338
   title: A qualification document of certification bases, environment profiles and a qualification matrix tied to configurations
-  status: proposed
+  status: accepted
+  acceptedBy:
+    actor: "@labeth"
+    date: "2026-12-19"
+    statement: 'The repository owner, 2026-12-19, verbatim: "start form the bottom and release everythgin and use the new release as you go up and merge all pr and approve anything your recommedn", then "i will accept your recommendations" and "you can record teh approval in my name", the owner''s instruction to the supervising agent to release the engine and merge its open pull requests, approving what the agent recommends; the agent recommends accepting ADR-EMG-338 of pull request #79. Recorded by the supervising agent on the owner''s instruction.'
+    role: owner
+    independence: author
   date: 2026-12-18
   context: |-
     A hardware programme, above all a defence one, is judged on its qualification evidence as much as on its design.
@@ -4377,7 +4383,7 @@ decisions:
     the checks: warnings in v0.22, so a model that adopts the document fills its matrix before the rules bite. For the
     current configuration: the boards' revisions and release manifests come from the electronics document; the product
     revision, the firmware versions and the enclosure revision, which the model does not hold elsewhere, from a
-    baseline on the certification basis. Proposed by the implementing agent; it needs the acceptance of a person.
+    baseline on the certification basis. Proposed by the implementing agent and accepted by the repository owner on 2026-12-19 (acceptedBy).
   decision: |-
     documents.qualification (#QualificationDocument) holds ladders {infoClass, exportClass} (the organisation's
     classes, low to high), bases (CB-*), profiles (ENV-*), items (QI-*), deltas (DELTA-*) and sensitivity (SENS-*); each
