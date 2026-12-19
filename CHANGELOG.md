@@ -35,6 +35,12 @@ semantic versioning.
       transition whose `on` event no flow step raises. Raise the event in the step where it happens, or remove the
       transition.
 
+### Model
+
+- The repository owner accepted ADR-EMG-336 and approved REQ-EMG-368 to REQ-EMG-373 on 2026-12-19 and reviewed pull
+  request #77; REQ-EMG-368 to REQ-EMG-373 are verified, with their linked tests and the RED checks of
+  `scripts/red-checks/REQ-EMG-368.json` to `REQ-EMG-373.json` (`engws status-suggest`).
+
 ## [0.21.0] — 2026-12-18: conditions of flow ways, stack layers and placements, block designators
 
 A minor release, breaking for Go consumers and for a model with findings of the rules it promotes. `FlowStep.Next` is

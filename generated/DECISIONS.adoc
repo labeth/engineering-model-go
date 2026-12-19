@@ -4396,8 +4396,10 @@ a hardware item above hal (architecture.hardware_item_above_hal).
 [[ADR-EMG-336]]
 == ADR-EMG-336: A flow step states the events it raises, so the machines can be replayed along a flow
 
-Status:: proposed
+Status:: accepted
 Date:: 2026-12-18
+Accepted by:: @labeth, on 2026-12-19, role owner, independence author
+Acceptance statement:: The repository owner, 2026-12-19, verbatim: "start form the bottom and release everythgin and use the new release as you go up and merge all pr and approve anything your recommedn", then "i will accept your recommendations" and "you can record teh approval in my name", the owner's instruction to the supervising agent to release the engine and merge its open pull requests, approving what the agent recommends; the agent recommends accepting ADR-EMG-336 of pull request #77. Recorded by the supervising agent on the owner's instruction.
 
 === Context
 
@@ -4419,7 +4421,7 @@ is a fact about the scenario even when no machine handles it yet, which behavior
 replay: a pure helper of the Go model that takes the step IDs of a path, with a second helper that gives the path of
 the ways chosen at the forks (chosen: a viewer picks the ways, a test or a script gives the steps), instead of a tool
 that runs the flow (not chosen: nothing in the model is executable; guards are source strings the replay does not
-evaluate). Proposed by the implementing agent; it needs the acceptance of a person.
+evaluate). Proposed by the implementing agent and accepted by the repository owner on 2026-12-19 (acceptedBy).
 
 === Decision
 
